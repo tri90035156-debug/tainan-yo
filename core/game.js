@@ -5,6 +5,25 @@
 var ERA0=typeof ERA0==='string'?ERA0:'now';
 var LEARN=typeof LEARN==='string'?LEARN:'';
 var NOTE=typeof NOTE==='string'?NOTE:'';
+// 發現錯誤：完成頁小字的最後一行（2026-11-13）。信箱要和首頁最下面「寫信給我們」的一樣，工具/全站檢查.py 會比對
+var MAIL='tri90035156@gmail.com';
+function reportLink(){var h=document.querySelector('h1'),n=h?h.textContent.trim():document.title;
+  return '發現錯誤？<a class="rep" href="mailto:'+MAIL+'?subject='+encodeURIComponent('臺南yo：'+n+' 的內容有誤')+'">告訴我們</a>'}
+// 分享給朋友（完成頁，架構審查 3-2，2026-11-13）：分享出去的一律是正式網站的網址（合輯、本機也一樣）。
+// SITE 要和首頁 index.html 的 SITE 一樣，工具/全站檢查.py 會比對。
+// 遊戲的網址：正式站每頁有 <link rel="canonical">（上線版/製作上線版.py 加的）就用它；沒有就看檔名（分享版、外語版的 oldtree.html、en/nanke.html）；
+// 都看不出來（本機的 資料夾/kids-cute.html）就分享首頁。
+var SITE='https://tainanyo.tw';
+function shareUrl(){var c=document.querySelector('link[rel="canonical"]'),h=c&&c.getAttribute('href')||'';if(h.indexOf(SITE+'/')===0)return h;
+  var m=location.pathname.match(/\/((?:en|ja|ko)\/)?([a-z][a-z0-9-]*)\.html$/);if(m&&m[2]!=='kids-cute'&&m[2]!=='index')return SITE+'/'+(m[1]||'')+m[2]+'.html';
+  return SITE+'/'}
+// 手機用系統的分享（LINE、訊息⋯）；不支援就複製網址，按鈕的字變「已經複製網址」2 秒
+function shareGame(btn){var h=document.querySelector('h1'),title=(h?h.textContent.trim():document.title)+'｜臺南yo',url=shareUrl(),t0=btn.textContent;
+  function done(){btn.textContent='已經複製網址';clearTimeout(btn._t);btn._t=setTimeout(function(){btn.textContent=t0},2000)}
+  function old(){var ok=false;try{var ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}
+    if(ok)done();else window.prompt('複製這個網址：',url)}
+  function copy(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,old);else old()}
+  if(navigator.share)navigator.share({title:title,url:url}).catch(function(e){if(!e||e.name!=='AbortError')copy()});else copy()}
 // 注音（ZY，工具/做注音.py 做的）和詞卡（WORDS：點粗體字看小圖），遊戲沒有就不出現（2026-10-26）
 var ZY=typeof ZY==='object'?ZY:null,WORDS=typeof WORDS==='object'?WORDS:null;
 
@@ -168,7 +187,7 @@ GAMES.end=function(area,i,l){
     // 回顧：每一段把鏡頭飛到那一關的地點，下面講那一關做了什麼
     var steps=[];LV.forEach(function(v,k){if(v.stamp&&k>0)steps.push(k)});
     var n=-1,firstTime=nStamps()===steps.length;
-    area.innerHTML='<div class="recap" aria-live="polite"></div><button class="big" type="button">開始<br>回顧</button><p class="rn"></p>'+(LEARN?'<p class="learn"><a class="learn-btn" href="'+LEARN+'" target="_blank" rel="noopener">給大人：延伸閱讀</a></p>':'')+'<p><button class="again-btn" type="button">重新開始遊戲</button></p><p class="note" style="margin-top:20px">'+NOTE+'</p>';
+    area.innerHTML='<div class="recap" aria-live="polite"></div><button class="big" type="button">開始<br>回顧</button><p class="rn"></p><p class="share"><button class="share-btn" type="button">分享給朋友</button></p>'+(LEARN?'<p class="learn"><a class="learn-btn" href="'+LEARN+'" target="_blank" rel="noopener">給大人：延伸閱讀</a></p>':'')+'<p><button class="again-btn" type="button">重新開始遊戲</button></p><p class="note" style="margin-top:20px">'+(NOTE?NOTE+'<br>':'')+reportLink()+'</p>';
     var box=area.querySelector('.recap'),btn=area.querySelector('.big'),cnt=area.querySelector('.rn');
     function stopOf(k){var s=null;STOPS.forEach(function(t){if(t.lv===k)s=t});if(!s&&LV[k].pin!==undefined)s=STOPS[LV[k].pin];return s}
     function show(){
@@ -183,6 +202,7 @@ GAMES.end=function(area,i,l){
       cnt.textContent='第 '+(n+1)+' / '+steps.length+' 段';
     }
     btn.addEventListener('click',function(){n=n<steps.length-1?n+1:-1;show();into(btn)});
+    var shb=area.querySelector('.share-btn');shb.addEventListener('click',function(){shareGame(shb)});
     area.querySelector('.again-btn').addEventListener('click',function(){st={far:0,done:{0:1},name:''};save();chips();setEra(ERA0);go(0)});
     show();
     if(!reduce&&firstTime)confetti();
