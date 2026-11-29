@@ -99,12 +99,13 @@ function el(html){var d=document.createElement('div');d.innerHTML=html;return d}
 function say(box,text,again){box.hidden=false;box.className='say'+(again?' again':'');box.innerHTML=text}
 function later(fn,ms){var t=setTimeout(fn,reduce?0:ms);loops.push(function(){clearTimeout(t)})}
 // 捲到看得到 node：手機上圓黏在畫面上方、上一關／下一關黏在下面，要捲到兩個中間，不能躲在圓的後面（2026-10-25：選項的上半被圓蓋住，按不到）
-function into(node){setTimeout(function(){var bh=reduce?'auto':'smooth';
+// topNode：放不下時，至少要露出它的上緣（題目用：「想一想」小標可以躲到圓後面，題目那一句和三個選項要看得到，2026-11-29）
+function into(node,topNode){setTimeout(function(){var bh=reduce?'auto':'smooth';
   if(getComputedStyle(stage).position!=='sticky'){node.scrollIntoView({block:'nearest',behavior:bh});return}
   // 圓黏住以後的下緣＝圓的高度；捲完還沒黏住的話，圓會跟著往上，不會蓋到
-  var r=node.getBoundingClientRect(),ft=document.querySelector('.foot'),H=stage.offsetHeight+12,bot=(ft?ft.getBoundingClientRect().top:innerHeight)-10,
+  var r=node.getBoundingClientRect(),ft=document.querySelector('.foot'),H=stage.offsetHeight+12,bot=(ft?ft.getBoundingClientRect().top:innerHeight)-(topNode?3:10),
     nat=document.getElementById('top').getBoundingClientRect().bottom,d=Math.max(0,r.bottom-bot);
-  if(nat-d<=0&&r.top-d<H)d=r.top-H;
+  var rt=(topNode||node).getBoundingClientRect().top;if(nat-d<=0&&rt-d<H)d=rt-H;
   if(Math.abs(d)>1)window.scrollBy({top:d,behavior:bh})},50)}
 // 按鈕：手指放開就算（手機上 click 有時候會被吃掉，要按很用力才有反應）；滑動捲頁不算
 function tap(b,fn){var id=null,sx=0,sy=0,t=0;
@@ -137,7 +138,7 @@ function render(i){
   var area=document.createElement('div');card.appendChild(area);
   // 提醒、給大人：全部移到卡片最下面
   var ns=card.querySelectorAll(':scope>p.note');if(ns.length){var nb=document.createElement('div');nb.className='notes';
-    [].forEach.call(ns,function(n){if(!/^\s*For grown-ups/.test(n.textContent))n.insertAdjacentHTML('afterbegin','<b>Tip</b>　');nb.appendChild(n)});card.appendChild(nb)}
+    [].forEach.call(ns,function(n){if(!/^\s*For grown-ups/.test(n.textContent)){n.innerHTML=n.innerHTML.replace(/^\s*提醒\s*[：:]\s*/,'');n.insertAdjacentHTML('afterbegin','<b>Tip</b>　')}nb.appendChild(n)});card.appendChild(nb)}
   // 去現場看看：Google 地圖連結放在卡片最下面的小字（完成頁列出全部）
   var mp=MAPS[i];if(l.game==='end'){var seen={};mp=[];Object.keys(MAPS).forEach(function(k){MAPS[k].forEach(function(m){if(!seen[m[0]]){seen[m[0]]=1;mp.push(m)}})})}
   if(mp&&mp.length){var nb2=card.querySelector(':scope>.notes');if(!nb2){nb2=document.createElement('div');nb2.className='notes';card.appendChild(nb2)}
@@ -173,7 +174,7 @@ function quiz(area,l,done){
     });opts.appendChild(b)});
   box.appendChild(opts);var msg=document.createElement('p');msg.hidden=true;box.appendChild(msg);
   var sk=null;if(q.field){sk=el('<button class="skip" type="button">Not there now? Skip</button>').firstChild;tap(sk,function(){opts.querySelectorAll('.opt').forEach(function(x){x.disabled=true});say(msg,'Skipped. '+q.e);sk.remove();done()});box.appendChild(sk)}
-  area.appendChild(box);into(box);
+  area.appendChild(box);into(box,box.children[1]);
 }
 // 把螢幕上的點換成插圖裡的座標
 function toSvg(svg,e){var m=svg.getScreenCTM();if(!m)return {x:-999,y:-999};var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m.inverse())}
