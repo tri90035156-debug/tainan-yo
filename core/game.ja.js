@@ -84,7 +84,9 @@ function setScene(html,delay){
   return sceneEl;
 }
 function clearScene(){clearTimeout(sceneTimer);stopLoops();sceneEl.innerHTML='';showMap()}
-peek.addEventListener('click',function(){if(sceneEl.hidden)showGame();else showMap()});
+// 手指按完按鈕、畫面馬上換掉時，瀏覽器補送的那一下 click 會落在剛出現的「ここはどこ？」上，把遊戲切回地圖（開了減少動態效果按「出發」會中）；按完按鈕 700 毫秒內不算（2026-11-29）
+var tapT=0;
+peek.addEventListener('click',function(){if(Date.now()-tapT<700)return;if(sceneEl.hidden)showGame();else showMap()});
 
 /* ---------- 卡片 ---------- */
 var card=document.getElementById('card'),cur=0;
@@ -107,7 +109,7 @@ function into(node){setTimeout(function(){var bh=reduce?'auto':'smooth';
 // 按鈕：手指放開就算（手機上 click 有時候會被吃掉，要按很用力才有反應）；滑動捲頁不算
 function tap(b,fn){var id=null,sx=0,sy=0,t=0;
   b.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;id=e.pointerId;sx=e.clientX;sy=e.clientY});
-  b.addEventListener('pointerup',function(e){if(e.pointerId!==id)return;id=null;if(!b.disabled&&Math.hypot(e.clientX-sx,e.clientY-sy)<16){t=Date.now();fn()}});
+  b.addEventListener('pointerup',function(e){if(e.pointerId!==id)return;id=null;if(!b.disabled&&Math.hypot(e.clientX-sx,e.clientY-sy)<16){t=tapT=Date.now();fn()}});
   b.addEventListener('pointercancel',function(){id=null});
   b.addEventListener('click',function(){if(Date.now()-t<700||b.disabled)return;fn()})}
 function onKey(node,fn){node.addEventListener('click',fn);node.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})}
@@ -115,7 +117,7 @@ function onKey(node,fn){node.addEventListener('click',fn);node.addEventListener(
 function fastClick(b){var id=null,sx=0,sy=0,t=0;
   b.addEventListener('click',function(e){if(e._fast)return;if(Date.now()-t<700){e.stopImmediatePropagation();e.preventDefault()}},true);
   b.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;id=e.pointerId;sx=e.clientX;sy=e.clientY});
-  b.addEventListener('pointerup',function(e){if(e.pointerId!==id)return;id=null;if(b.disabled||Math.hypot(e.clientX-sx,e.clientY-sy)>=16)return;t=Date.now();var ev=new MouseEvent('click',{bubbles:true,cancelable:true});ev._fast=1;b.dispatchEvent(ev)});
+  b.addEventListener('pointerup',function(e){if(e.pointerId!==id)return;id=null;if(b.disabled||Math.hypot(e.clientX-sx,e.clientY-sy)>=16)return;t=tapT=Date.now();var ev=new MouseEvent('click',{bubbles:true,cancelable:true});ev._fast=1;b.dispatchEvent(ev)});
   b.addEventListener('pointercancel',function(){id=null});return b}
 function bigBtn(area,text,blue){var b=el('<button class="big'+(blue?' blue':'')+'" type="button">'+text+'</button>').firstChild;fastClick(b);area.appendChild(b);into(b);return b}
 
