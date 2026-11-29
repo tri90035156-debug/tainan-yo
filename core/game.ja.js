@@ -97,7 +97,8 @@ function chips(pop){
 }
 function el(html){var d=document.createElement('div');d.innerHTML=html;return d}
 function say(box,text,again){box.hidden=false;box.className='say'+(again?' again':'');box.innerHTML=text}
-function later(fn,ms){var t=setTimeout(fn,reduce?0:ms);loops.push(function(){clearTimeout(t)})}
+// 減少動態效果時只把短的動畫等待歸零；3 秒以上的是「玩家沒動作才出現的提示」，照原本時間（2026-11-30：8 秒提示一進關就跑出來、在畫面外）
+function later(fn,ms){var t=setTimeout(fn,reduce&&ms<3000?0:ms);loops.push(function(){clearTimeout(t)})}
 // 捲到看得到 node：手機上圓黏在畫面上方、上一關／下一關黏在下面，要捲到兩個中間，不能躲在圓的後面（2026-10-25：選項的上半被圓蓋住，按不到）
 // topNode：放不下時，至少要露出它的上緣（題目用：「想一想」小標可以躲到圓後面，題目那一句和三個選項要看得到，2026-11-29）
 function into(node,topNode){setTimeout(function(){var bh=reduce?'auto':'smooth';
@@ -170,7 +171,7 @@ function quiz(area,l,done){
     var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=t;
     tap(b,function(){if(b.disabled)return;
       if(j===q.a){opts.querySelectorAll('.opt').forEach(function(x){x.disabled=true});b.classList.add('yes');say(msg,q.e);if(sk)sk.remove();done()}
-      else{b.classList.add('no');b.disabled=true;say(msg,q.hint,1)}
+      else{b.classList.add('no');b.disabled=true;say(msg,q.hint,1);into(msg,opts.querySelector('.opt:not(:disabled)')||opts)}
     });opts.appendChild(b)});
   box.appendChild(opts);var msg=document.createElement('p');msg.hidden=true;box.appendChild(msg);
   var sk=null;if(q.field){sk=el('<button class="skip" type="button">いまは現地にいないので、とばす</button>').firstChild;tap(sk,function(){opts.querySelectorAll('.opt').forEach(function(x){x.disabled=true});say(msg,'とばしました。'+q.e);sk.remove();done()});box.appendChild(sk)}
