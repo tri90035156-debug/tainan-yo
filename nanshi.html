@@ -155,7 +155,7 @@ var LV=[
    html:'<p>竹筏靠岸了！這座廟就在港口旁邊，叫做<b>藥王廟</b>。</p>',
    task:'先卸貨：點一點竹筏上的貨箱，搬上岸。',game:'unload',stamp:['crate','港口卸貨'],
    why:['藥王廟拜的是誰？','<b>藥王</b>是保佑大家身體健康的神明。你的船上剛好也載著藥材喔！有資料說，這裡拜的藥王是<b>神農大帝</b>，傳說祂嚐過很多種草，找出能治病的藥草；也有別的說法，還沒有定論。有兩份資料說，旁邊那條街後來叫<b>神農街</b>，就是因為這座廟。'],
-   q:{t:'有資料說，藥王廟拜的藥王是哪一位神明？',o:['媽祖','神農大帝','土地公'],a:1,hint:'提示：廟旁邊那條街叫神農街，想想看。',
+   q:{t:'有資料說，藥王廟拜的藥王是哪一位神明？',o:['媽祖','神農大帝','土地公'],a:1,hint:'廟旁邊那條街叫神農街，想想看。',
       e:'對，有資料說是<b>神農大帝</b>，傳說祂嚐過很多草，教人認識藥草。藥王是誰還有別的說法，還沒有定論。'}},
   {cam:[465,205,320,240],kick:'第 4 關',h:'海安宮',pin:1,
    html:'<p>貨上岸了！大家來到<b>海安宮</b>拜<b>媽祖</b>，謝謝媽祖讓船平安到港。</p><p class="note">這是手機上的擲筊練習。到了廟裡，請小聲一點，不要打擾正在拜拜的人。</p>',
@@ -350,11 +350,11 @@ function quiz(area,l,done){
     b.innerHTML=q.cards?(j===0?'<svg viewBox="0 0 120 90"><rect x="0" y="78" width="120" height="12" fill="#D9C7B0"/><text x="60" y="88" font-size="10" fill="#fff" text-anchor="middle">街</text><rect x="15" y="40" width="90" height="34" rx="3" fill="#F7D9B9" stroke="#9C6B48" stroke-width="2"/><rect x="52" y="70" width="16" height="5" fill="#E2574C"/></svg>':'<svg viewBox="0 0 120 90"><rect x="0" y="78" width="120" height="12" fill="#D9C7B0"/><text x="60" y="88" font-size="10" fill="#fff" text-anchor="middle">街</text><rect x="47" y="2" width="26" height="72" rx="3" fill="#F7D9B9" stroke="#9C6B48" stroke-width="2"/><rect x="52" y="70" width="16" height="5" fill="#E2574C"/></svg>')+t:t;
     tap(b,function(){if(b.disabled)return;
       if(j===q.a){opts.querySelectorAll('.opt').forEach(function(x){x.disabled=true});b.classList.add('yes');msg.className='say';msg.innerHTML=q.e;msg.hidden=false;if(sk)sk.remove();done()}
-      else{b.classList.add('no');b.disabled=true;msg.className='say again';msg.textContent=q.hint;msg.hidden=false}
+      else{b.classList.add('no');b.disabled=true;msg.className='say again';msg.textContent=q.hint;msg.hidden=false;var en=opts.querySelectorAll('.opt:not(:disabled)');into(msg,en[en.length-1]||opts)}
     });opts.appendChild(b)});
   box.appendChild(opts);var msg=document.createElement('p');msg.hidden=true;box.appendChild(msg);
   var sk=null;if(q.field){sk=el('<button class="skip" type="button">不在現場，先跳過</button>').firstChild;tap(sk,function(){opts.querySelectorAll('.opt').forEach(function(x){x.disabled=true});msg.className='say';msg.innerHTML='先跳過。'+q.e;msg.hidden=false;sk.remove();done()});box.appendChild(sk)}
-  area.appendChild(box);into(box);
+  area.appendChild(box);into(box,box.children[1]);
 }
 </script>
 </body>
