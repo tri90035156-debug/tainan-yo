@@ -71,4 +71,4 @@
 - 古蹟再利用、各時期的痕跡、導覽 App：[政府] 文化部活動頁〈親愛的州廳1916〉 https://event.culture.tw/mocweb/reg/NMTL/Detail.init.ctr?actId=40025
 
 ---
-出處：臺南yo（https://tainanyo.tw/learn/zhouting.html），最後更新 2026-11-29。
+出處：臺南yo（https://tainanyo.tw/learn/zhouting.html），最後更新 2026-11-30。

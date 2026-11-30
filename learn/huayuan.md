@@ -83,4 +83,4 @@
 - 鐵盆和鐵夾、加熱滷味可以殺菌、食材要冷藏：[新聞] 食力 foodNEXT 2018-09-06〈冷滷下肚前必知事 7個食安隱藏點！〉 https://www.foodnext.net/life/lifesafe/paper/5470136186
 
 ---
-出處：臺南yo（https://tainanyo.tw/learn/huayuan.html），最後更新 2026-11-29。
+出處：臺南yo（https://tainanyo.tw/learn/huayuan.html），最後更新 2026-11-30。

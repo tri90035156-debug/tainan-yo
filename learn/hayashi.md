@@ -72,4 +72,4 @@
 - 1932 年 12 月 5 日、1998 年 6 月 26 日、1950 年代各樓層的使用單位、長期閒置：[導覽網站] 中文維基百科〈林百貨〉 https://zh.wikipedia.org/wiki/林百貨
 
 ---
-出處：臺南yo（https://tainanyo.tw/learn/hayashi.html），最後更新 2026-11-29。
+出處：臺南yo（https://tainanyo.tw/learn/hayashi.html），最後更新 2026-11-30。

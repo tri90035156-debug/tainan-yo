@@ -66,4 +66,4 @@
 - 月世界分布、白堊土：[政府] 農業部《農政與農情》 https://www.moa.gov.tw/ws.php?id=4454
 
 ---
-出處：臺南yo（https://tainanyo.tw/learn/erliao.html），最後更新 2026-11-29。
+出處：臺南yo（https://tainanyo.tw/learn/erliao.html），最後更新 2026-11-30。
