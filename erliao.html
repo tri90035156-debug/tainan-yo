@@ -173,10 +173,10 @@ var LV=[
       e:'答對了！先申請、得到同意，才派人清理。'}},
   {cam:[0,0,300,225],kick:'第 3 關・山谷',h:'雲海怎麼鋪開',
    html:'<p>國立自然科學博物館說，地面的水氣會往上飄，飄到高的地方遇冷，變成雲。</p><p>水氣飄到一層很穩定的空氣（叫<b>逆溫層</b>），就被擋住，停在那個高度往旁邊鋪開，在山谷間變成起起伏伏的<b>雲海</b>。</p><p class="note">這是博物館對雲海的一般說明。二寮的雲海是不是這樣來的，沒有查到專門的資料。</p>',
-   task:'按住山谷裡的水氣泡泡往上拖，再放開讓它自己飄。碰到虛線的<b>逆溫層</b>，它會被擋住、往旁邊鋪開。把三個山谷都鋪滿雲。',game:'rise',stamp:['cloud','鋪滿雲海'],
-   win:'三個山谷的雲連成一片，從高的地方看，像一片白白的海！',
+   task:'用手指在天空橫著畫一條線，當作<b>逆溫層</b>。線要比觀日平台低、比中間的小山頭高，水氣碰到它，才會鋪成一片雲海。',game:'rise',stamp:['cloud','鋪滿雲海'],
+   win:'三個山谷的雲連成一片，從高高的觀日平台看下去，像一片白白的海！',
    why:['為什麼雲不會一直往上飄？','博物館說，水滴飄到一層很穩定的空氣，就會被擋住，停在那個高度，往旁邊平平地鋪開。'],
-   q:{t:'雲海的雲，為什麼會平平地鋪在山谷上？',o:['被風吹平的','有人把它鋪平','被一層很穩定的空氣擋住'],a:2,hint:'剛剛泡泡飄到虛線那裡，發生了什麼事？',
+   q:{t:'雲海的雲，為什麼會平平地鋪在山谷上？',o:['被風吹平的','有人把它鋪平','被一層很穩定的空氣擋住'],a:2,hint:'剛剛水氣飄到你畫的線那裡，發生了什麼事？',
       e:'答對了！被<b>逆溫層</b>擋住，雲就往旁邊鋪開。'}},
   {cam:[0,0,300,225],kick:'第 4 關・觀日平台',h:'明天看得到嗎',
    html:'<p>食尚玩家說，看日出要看老天爺：天氣不好、雲層太厚，就看不到日出。</p><p>美國的氣象局說，夜裡起的<b>霧</b>，最容易出現在有遮蔽、風很小的山谷；風會讓這種霧起不來。</p><p>天亮前先看看：竹子搖得很厲害，就是風很大；天上看不到星星，就是被厚厚的雲擋住了。</p><p class="note">風和霧是一般的氣象說明，這一關的結果是示意。報導說，二寮最好看的季節大約是 4 到 9 月；哪一天有雲海、看不看得到日出，沒有查到專門的紀錄，出發前先看天氣預報。</p>',
@@ -341,55 +341,62 @@ var GAMES={
     later(function(){if(phase===1&&!L.hold)say(msg,'按住左下角的<b>申請信</b>，拖到右邊綠色的林務局信箱。')},8000);
   },
 
-  /* 第 3 關：按住山谷裡的水氣泡泡往上拖、放開，它自己往上飄，碰到逆溫層被擋住、往旁邊鋪開（3 個山谷各 2 次） */
+  /* 第 3 關：手指在天空橫著畫一條線當逆溫層，水氣飄上來碰到線就停住、往旁邊鋪開；線要比觀日平台低、比中間的小山高，才會變成雲海 */
   rise:function(area,i,l){
-    // 三個山谷的底寬寬的，中間兩個山頭圓圓的、比逆溫層低：雲鋪滿以後蓋過山頭，連成一片
-    var LID=92,V=[80,160,240],SPAN=[[44,120],[120,200],[200,276]],C=[0,0,0],B=V.map(function(v,j){return {j:j,x:v,y:136,hx:v,hy:136}}),hold=null,fly=[],done=false,tries=0;
-    function half(y){return clamp(16+(150-y)*.5,16,34)}
+    // 兩邊是高山（右邊山頂有觀日平台），中間兩座小山頭（頂 y104）隔出三個山谷（底 y150）
+    var HI=66,LO=102,V=[80,160,240],line=null,pts=null,busy=false,done=false,tries=0,puffT=0,cur=150,stopPuff=null;
     var prof='M-400 230V58L14 58Q34 58 42 90Q50 150 80 150Q108 150 114 118Q118 104 120 104Q122 104 126 118Q132 150 160 150Q188 150 194 118Q198 104 200 104Q202 104 206 118Q212 150 240 150Q270 150 278 90Q286 58 306 58L720 58V230Z';
-    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#D8E4EE;overflow:visible"><defs><linearGradient id="erliaoDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8DCD0"/><stop offset="1" stop-color="#D8E4EE"/></linearGradient></defs><rect x="-400" y="-100" width="1200" height="160" fill="url(#erliaoDawn)"/>'+
-      '<path d="M-400 '+LID+'H720" stroke="#2E7AB0" stroke-width="2.2" stroke-dasharray="7 5"/><g id="lo"></g>'+
-      '<path d="'+prof+'" fill="'+HILL2+'"/><rect x="-400" y="150" width="1200" height="300" fill="'+HILL2+'"/>'+bamboo(26,60,.6)+bamboo(120,106,.55)+bamboo(200,106,.55)+bamboo(294,60,.6)+
-      '<text x="160" y="36" font-size="14" font-weight="700" fill="#2E5A7A" text-anchor="middle" stroke="#D8E4EE" stroke-width="4" paint-order="stroke">逆溫層（很穩定的一層空氣）</text><path d="M160 42V'+(LID-4)+'" stroke="#2E7AB0" stroke-width="1.4"/>'+
-      '<g id="fg"></g><g id="bg"></g></svg>';
-    var sc=setScene(s,1100),svg=sc.querySelector('svg'),lo=svg.querySelector('#lo'),fg=svg.querySelector('#fg'),bgE=svg.querySelector('#bg');
+    var basin='M14 40H306V58Q286 58 278 90Q270 150 240 150H80Q50 150 42 90Q34 58 14 58Z';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#BCD0E0;overflow:visible"><defs><linearGradient id="erliaoDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8DCD0"/><stop offset="1" stop-color="#BCD0E0"/></linearGradient><clipPath id="erliaoBasin"><path d="'+basin+'"/></clipPath></defs><rect x="-400" y="-100" width="1200" height="160" fill="url(#erliaoDawn)"/>'+
+      '<g id="lo"></g><path d="'+prof+'" fill="'+HILL2+'"/><rect x="-400" y="150" width="1200" height="300" fill="'+HILL2+'"/>'+bamboo(26,60,.6)+bamboo(120,106,.55)+bamboo(200,106,.55)+platform(296,58,.7)+
+      '<text x="292" y="34" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#C8D8E6" stroke-width="3" paint-order="stroke">觀日平台</text>'+
+      '<g id="fg"></g><g id="pg"></g><g id="ln"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),lo=svg.querySelector('#lo'),fg=svg.querySelector('#fg'),pg=svg.querySelector('#pg'),ln=svg.querySelector('#ln');
     area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
     var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
     // 一層雲：x1..x2、上緣 y、到 y2，上緣圓圓鼓鼓
-    function band(x1,x2,y,y2,op){var g='<g opacity="'+op+'"><rect x="'+x1+'" y="'+(y+3)+'" width="'+(x2-x1)+'" height="'+(y2-y-3)+'" rx="8" fill="'+CLOUD+'"/>';
-      for(var x=x1+5;x<=x2-4;x+=9)g+='<circle cx="'+f1(x)+'" cy="'+(y+4)+'" r="5.5" fill="'+CLOUD+'"/>';return g+'</g>'}
-    function draw(){var h='',lh='';V.forEach(function(v,j){var a=SPAN[j][0],b=SPAN[j][1];
-        // 第一層：在山的後面，只看得到山谷裡的那一塊；第二層：鋪到逆溫層，蓋過中間的山頭
-        if(C[j]>=1)lh+=band(a,b,C[j]>1?LID:120,152,.92);
-        if(C[j]>=2)h+=band(a-(j?4:0),b+(j<2?4:0),LID,114,.96)});
-      if(done)h+=band(40,280,LID,114,1);
-      lo.innerHTML=lh;fg.innerHTML=h;h='';
-      B.forEach(function(b){if(!b.gone&&!b.up){h+=bub(b,b===hold);if(b!==hold&&!fly.length&&!done)h+='<circle cx="'+b.hx+'" cy="'+b.hy+'" r="17" fill="none" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="4 3"/>'}});
-      fly.forEach(function(b){h+=bub(b)});bgE.innerHTML=h;
-      bar.style.width=(done?100:(C[0]+C[1]+C[2])/6*90)+'%'}
-    function bub(b,lit){var w=b.flat?9+b.flat*16:9,hh=b.flat?9-b.flat*5:9;return '<ellipse cx="'+f1(b.x)+'" cy="'+f1(b.y)+'" rx="'+f1(w)+'" ry="'+f1(hh)+'" fill="#fff" fill-opacity=".85" stroke="'+(lit?'#DB2E27':'#8AA8C0')+'" stroke-width="2"/>'}
-    draw();
-    function launch(b){b.up=true;var f={j:b.j,x:b.x,y:b.y,flat:0};fly.push(f);tries++;
-      if(tries===1)say(msg,'水氣泡泡自己往上飄……');
-      anim(function(dt){if(f.y>LID+10){f.y-=dt*70;draw();return}
-        f.flat=Math.min(1,f.flat+dt*2.5);draw();if(f.flat<1)return;
-        fly.splice(fly.indexOf(f),1);C[f.j]++;
-        var left=6-(C[0]+C[1]+C[2]);
-        if(!left){done=true;draw();wait(function(){lvDone(area,i,l,msg,'三個山谷的雲連成一片了！雲被逆溫層擋住，平平地鋪開，只露出竹子的頭。')},400);return false}
-        if(C[f.j]<2){b.up=false;b.x=b.hx;b.y=b.hy;say(msg,'碰到<b>逆溫層</b>，被擋住了，往旁邊鋪開！這個山谷再一次就鋪滿。')}
-        else{b.gone=true;say(msg,'這個山谷鋪滿了，雲蓋過旁邊的山頭。還有 '+V.filter(function(v,k){return C[k]<2}).length+' 個山谷。')}
-        draw();return false})}
-    drag(svg,function(t,p){if(done)return;
-      if(t==='down'){var b=null,bd=26;B.forEach(function(q){if(q.gone||q.up)return;var d=dist(p,q);if(d<bd){bd=d;b=q}});
-        if(!b){say(msg,'按住山谷底下的<b>水氣泡泡</b>（紅色虛線圈圈），往上拖。',1);return}hold=b;draw();return}
-      if(t==='move'&&hold){hold.y=clamp(p.y,LID+12,142);var hw=half(hold.y)-8;hold.x=clamp(p.x,hold.hx-hw,hold.hx+hw);draw();return}
-      if(t==='up'&&hold){var b=hold;hold=null;
-        if(b.y<hold_need(b)){launch(b);draw();return}
-        b.x=b.hx;b.y=b.hy;draw();say(msg,'往上拖高一點再放開，水氣才飄得起來。',1)}});
-    function hold_need(b){return b.hy-14}
-    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','三個山谷和水氣泡泡，按 Enter 讓一個泡泡往上飄');
-    svg.addEventListener('keydown',function(e){if(done||fly.length)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var b=B.filter(function(q){return !q.gone&&!q.up})[0];if(b)launch(b)}});
-    later(function(){if(!tries)say(msg,'按住一個山谷底下的<b>水氣泡泡</b>，往上拖一點再放開。')},8000);
+    function band(x1,x2,y,y2,op){var g='<g opacity="'+op+'">';
+      for(var x=x1+5;x<=x2-4;x+=9)g+='<circle cx="'+f1(x)+'" cy="'+f1(y+4)+'" r="5.5" fill="'+CLOUD+'" stroke="#AEBCCA" stroke-width="1.6"/>';
+      return g+'<rect x="'+x1+'" y="'+f1(y+4)+'" width="'+(x2-x1)+'" height="'+f1(Math.max(0,y2-y-4))+'" fill="'+CLOUD+'"/></g>'}
+    function draw(){var lh='',h='';
+      if(line!==null&&cur<149){
+        if(line<HI)h=band(-400,720,cur,200,.93);                               // 太高：整片山都包在雲裡
+        else if(line<=LO)h='<g clip-path="url(#erliaoBasin)">'+band(30,290,cur,152,.95)+'</g>'; // 剛好：蓋過小山頭，連成一片
+        else lh=band(30,290,cur,152,.95)}                                       // 太低：被小山頭隔開
+      lo.innerHTML=lh;fg.innerHTML=h;
+      h='';if(pts&&pts.length>1){h='<path d="M'+pts.map(function(q){return f1(q.x)+' '+f1(q.y)}).join('L')+'" stroke="#2E7AB0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}
+      else if(line!==null)h='<path d="M-400 '+f1(line)+'H720" stroke="#2E7AB0" stroke-width="2.2" stroke-dasharray="7 5"/><text x="160" y="'+f1(line-7)+'" font-size="13" font-weight="700" fill="#2E5A7A" text-anchor="middle" stroke="#C8D8E6" stroke-width="3" paint-order="stroke">逆溫層</text>';
+      ln.innerHTML=h;
+      bar.style.width=(done?100:line!==null&&line>=HI&&line<=LO?80:tries?30:0)+'%'}
+    // 還沒有逆溫層：水氣一直往上飄、散掉
+    function puffs(){var h='';if(line===null){V.forEach(function(v,j){var k=(puffT*.45+j*.33)%1,y=146-k*170;
+        h+='<circle cx="'+f1(v+Math.sin(k*9+j)*6)+'" cy="'+f1(y)+'" r="'+f1(6+k*6)+'" fill="#fff" fill-opacity="'+f1(.85*(1-k))+'" stroke="#8AA8C0" stroke-opacity="'+f1(1-k)+'" stroke-width="1.4"/>'})}
+      pg.innerHTML=h}
+    stopPuff=anim(function(dt){puffT+=dt;puffs()});
+    draw();say(msg,'還沒有<b>逆溫層</b>，水氣一直往上飄，飄走、散掉了。');
+    function rise(){busy=true;cur=150;tries++;draw();
+      anim(function(dt){cur=Math.max(line,cur-dt*45);
+        var h='';if(cur>line+2)V.forEach(function(v){h+='<circle cx="'+v+'" cy="'+f1(cur-6)+'" r="7" fill="#fff" fill-opacity=".85" stroke="#8AA8C0" stroke-width="1.4"/>'});pg.innerHTML=h;
+        draw();if(cur>line)return;busy=false;
+        if(line<HI)say(msg,'雲停在線那裡，可是線太高了，連<b>觀日平台</b>都包在雲裡，只看到白茫茫一片。再畫一次，畫在觀日平台下面。',1);
+        else if(line>LO)say(msg,'雲停在線那裡，可是線太低了，雲被中間的小山頭隔開，三個山谷各一小塊。再畫一次，畫在小山頭上面一點。',1);
+        else{done=true;draw();wait(function(){lvDone(area,i,l,msg,'水氣碰到<b>逆溫層</b>，被擋住，往旁邊鋪開。三個山谷的雲連成一片，從觀日平台看下去，像一片白白的海！')},400)}
+        return false})}
+    function setLine(y){if(stopPuff){stopPuff();stopPuff=null;pg.innerHTML=''}line=y;pts=null;rise()}
+    drag(svg,function(t,p){if(done||busy)return;
+      if(t==='down'){pts=[{x:p.x,y:p.y}];draw();return}
+      if(!pts)return;
+      if(t==='move'){pts.push({x:p.x,y:p.y});draw();return}
+      if(t==='up'){var xs=pts.map(function(q){return q.x}),ys=pts.map(function(q){return q.y}),
+          w=Math.max.apply(0,xs)-Math.min.apply(0,xs),hh=Math.max.apply(0,ys)-Math.min.apply(0,ys),
+          y=ys.reduce(function(a,b){return a+b},0)/ys.length;pts=null;
+        if(w<90){draw();say(msg,'在天空<b>橫著</b>畫一條長長的線，從左邊畫到右邊。',1);return}
+        if(hh>32){draw();say(msg,'線歪掉了。要<b>平平的</b>，像一個蓋子。',1);return}
+        if(y>146){draw();say(msg,'要畫在山谷上面的天空。',1);return}
+        setLine(clamp(y,30,146))}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','山谷和觀日平台，按 Enter 在剛好的高度放逆溫層');
+    svg.addEventListener('keydown',function(e){if(done||busy)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();setLine(84)}});
+    later(function(){if(!tries)say(msg,'用手指在天空<b>橫著</b>畫一條線，比觀日平台低、比中間的小山頭高。')},8000);
   },
 
   /* 第 4 關：看晚上的竹子搖不搖（風）、星星多不多（天上的雲），點兩個牌子猜明天有沒有雲海、日出，再按圓形按鈕等到天亮對答案（3 個晚上，猜錯同一晚再猜） */
