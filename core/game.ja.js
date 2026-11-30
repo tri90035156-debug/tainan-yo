@@ -171,7 +171,8 @@ function quiz(area,l,done){
     var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=t;
     tap(b,function(){if(b.disabled)return;
       if(j===q.a){opts.querySelectorAll('.opt').forEach(function(x){x.disabled=true});b.classList.add('yes');say(msg,q.e);if(sk)sk.remove();done()}
-      else{b.classList.add('no');b.disabled=true;say(msg,q.hint,1);into(msg,opts.querySelector('.opt:not(:disabled)')||opts)}
+      // 答錯：提示整行露出來；放不下時，上面的選項可以躲到圓後面，至少留最後一個還能按的（2026-11-30：矮手機上提示下半被底部列蓋住）
+      else{b.classList.add('no');b.disabled=true;say(msg,q.hint,1);var en=opts.querySelectorAll('.opt:not(:disabled)');into(msg,en[en.length-1]||opts)}
     });opts.appendChild(b)});
   box.appendChild(opts);var msg=document.createElement('p');msg.hidden=true;box.appendChild(msg);
   var sk=null;if(q.field){sk=el('<button class="skip" type="button">いまは現地にいないので、とばす</button>').firstChild;tap(sk,function(){opts.querySelectorAll('.opt').forEach(function(x){x.disabled=true});say(msg,'とばしました。'+q.e);sk.remove();done()});box.appendChild(sk)}
