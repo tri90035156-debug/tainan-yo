@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>太鼓ミッション・仁徳の十鼓文創園区</title>
+<meta name="description" content="いとこと十鼓文創園区の高い煙突を見上げよう。五分車の車両をつなぎ、昔の糖蜜タンクを発見。同じ音の太鼓をさがし、十字に並ぶ太鼓でリレーをして、煙突の中で天灯を上げよう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/tendrum.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/tendrum.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/tendrum.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/tendrum.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/tendrum.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/tendrum.html">
+<meta property="og:title" content="太鼓ミッション・仁徳の十鼓文創園区">
+<meta property="og:description" content="いとこと十鼓文創園区の高い煙突を見上げよう。五分車の車両をつなぎ、昔の糖蜜タンクを発見。同じ音の太鼓をさがし、十字に並ぶ太鼓でリレーをして、煙突の中で天灯を上げよう。">
+<meta property="og:image" content="https://tainanyo.tw/img/tendrum.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="太鼓ミッション・仁徳の十鼓文創園区">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"太鼓ミッション","url":"https://tainanyo.tw/ja/tendrum.html","description":"いとこと十鼓文創園区の高い煙突を見上げよう。五分車の車両をつなぎ、昔の糖蜜タンクを発見。同じ音の太鼓をさがし、十字に並ぶ太鼓でリレーをして、煙突の中で天灯を上げよう。","inLanguage":"ja","image":"https://tainanyo.tw/img/tendrum.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/tendrum.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"十鼓（臺南市仁德區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"仁德區"},"geo":{"@type":"GeoCoordinates","latitude":22.9303,"longitude":120.2495}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>太鼓ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="仁徳の十鼓文創園区のイラスト地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="いまと製糖時代を切り替える"><button type="button" data-era="now" aria-pressed="true">いま</button><button type="button" data-era="past" aria-pressed="false">製糖時代</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#E6E0CC',PLAZA='#EFE6D2',RED='#C8402E',RED2='#8A2A1E',ROOF='#7A5A4A',GOLD='#D8A040',WOOD='#8A5A3A',WOOD2='#5E3A22',LEAF='#5E9A48',WATER='#8EC5E0';
+var CON='#C9BBA8',CON2='#9A8A78',STEEL='#8E9AA2',STEEL2='#5E6A72',RUST='#A8643A',CANE='#7EA850',MOL='#5A3418';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 古い煙突：x,y 是煙突底部中間；H 高度；o.smoke 冒煙、o.door 底下的煙突の上
+function chimney(x,y,s,o){o=o||{};var H=o.H||180,h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<path d="M-17 0L-10 '+(-H)+'H10L17 0Z" fill="'+CON+'" stroke="'+CON2+'" stroke-width="1.4"/>';
+  for(var j=30;j<H;j+=30){var w=17-7*j/H;h+='<path d="M'+f1(-w)+' '+(-j)+'H'+f1(w)+'" stroke="'+CON2+'" stroke-width="1" opacity=".7"/>'}
+  h+='<rect x="-12" y="'+(-H-6)+'" width="24" height="7" rx="1.5" fill="'+CON2+'"/><ellipse cx="0" cy="'+(-H-6)+'" rx="9" ry="2.6" fill="#4A3A30"/>';
+  if(o.door)h+='<path d="M-9 0V-14Q0 -22 9 -14V0Z" fill="#4A3A30"/>';
+  if(o.smoke)h+='<g opacity=".75"><circle cx="4" cy="'+(-H-18)+'" r="9" fill="#D8D2CA"/><circle cx="16" cy="'+(-H-34)+'" r="12" fill="#E2DCD4"/><circle cx="32" cy="'+(-H-52)+'" r="15" fill="#ECE8E2"/></g>';
+  return h+'</g>'}
+// 倉庫：x,y 是地面中間
+function warehouse(x,y,s,o){o=o||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<rect x="-44" y="-38" width="88" height="38" fill="'+(o.c||'#D8C8A8')+'" stroke="#A8987A" stroke-width="1.2"/>';
+  h+='<path d="M-50 -36L0 -60L50 -36Z" fill="'+(o.roof||'#8A7A6A')+'" stroke="#5E5040" stroke-width="1.2" stroke-linejoin="round"/>';
+  h+='<rect x="-12" y="-26" width="24" height="26" fill="#6A5040"/><path d="M0 -26V0" stroke="#4A3A30" stroke-width="1"/>';
+  h+='<rect x="-36" y="-28" width="14" height="10" fill="#F4E8C8" stroke="#A8987A"/><rect x="22" y="-28" width="14" height="10" fill="#F4E8C8" stroke="#A8987A"/>';
+  return h+'</g>'}
+// 糖蜜タンク（圓圓的大鐵桶）：o.cafe いま的窗戶和門；o.mol 剖開看到裡面的糖蜜
+function tank(x,y,s,o){o=o||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<rect x="-24" y="-62" width="48" height="62" fill="'+(o.mol?'#B8C0C4':STEEL)+'" stroke="'+STEEL2+'" stroke-width="1.4"/>';
+  if(o.mol)h+='<rect x="-21" y="-46" width="42" height="45" fill="'+MOL+'"/><path d="M-21 -46Q-10 -50 0 -46T21 -46" stroke="#8A5A30" stroke-width="2" fill="none"/>';
+  else{h+='<path d="M-24 -40H24M-24 -20H24" stroke="'+STEEL2+'" stroke-width="1" opacity=".6"/><path d="M-14 -62V-50M10 -40V-30" stroke="'+RUST+'" stroke-width="3" opacity=".6"/>';
+    if(o.cafe)h+='<rect x="-17" y="-34" width="12" height="12" rx="2" fill="#F8E8B0" stroke="'+STEEL2+'"/><rect x="5" y="-34" width="12" height="12" rx="2" fill="#F8E8B0" stroke="'+STEEL2+'"/><path d="M-7 0V-14Q0 -20 7 -14V0Z" fill="#6A4A30"/>'}
+  h+='<ellipse cx="0" cy="-62" rx="24" ry="6" fill="'+(o.mol?'#C8CED2':'#A8B2B8')+'" stroke="'+STEEL2+'" stroke-width="1.2"/>';
+  return h+'</g>'}
+// 水塔（高腳的水箱）；o.water 剖開看到水
+function watertower(x,y,s,o){o=o||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<path d="M-14 0L-10 -40M14 0L10 -40M-12 -20H12M-13 -8L11 -32M13 -8L-11 -32" stroke="'+STEEL2+'" stroke-width="2.4"/>';
+  h+='<rect x="-18" y="-66" width="36" height="28" rx="3" fill="'+(o.water?'#C8CED2':'#A8A098')+'" stroke="'+STEEL2+'" stroke-width="1.4"/>';
+  if(o.water)h+='<rect x="-15" y="-56" width="30" height="16" fill="'+WATER+'"/>';
+  return h+'</g>'}
+// 鼓（從旁邊看）：x,y 是鼓的底部中間；r 鼓面半徑；o.loose 鬆的鼓面
+function drum(x,y,r,o){o=o||{};var hh=r*1.05,h='<g transform="translate('+f1(x)+' '+f1(y)+')">';
+  h+='<path d="M'+f1(-r)+' '+f1(-hh)+'Q'+f1(-r*1.14)+' '+f1(-hh/2)+' '+f1(-r)+' 0H'+f1(r)+'Q'+f1(r*1.14)+' '+f1(-hh/2)+' '+f1(r)+' '+f1(-hh)+'Z" fill="'+(o.c||'#A0522D')+'" stroke="'+WOOD2+'" stroke-width="1.4"/>';
+  h+='<path d="M'+f1(-r*1.06)+' '+f1(-hh/2)+'H'+f1(r*1.06)+'" stroke="'+GOLD+'" stroke-width="'+f1(Math.max(1.4,r*.08))+'"/>';
+  for(var k=-2;k<=2;k++)h+='<circle cx="'+f1(k*r*.42)+'" cy="'+f1(-hh+r*.12)+'" r="'+f1(Math.max(1,r*.06))+'" fill="'+GOLD+'"/>';
+  h+='<ellipse cx="0" cy="'+f1(-hh)+'" rx="'+f1(r)+'" ry="'+f1(r*.3)+'" fill="'+(o.lit?'#FFE680':(o.loose?'#E4D4B0':'#F6ECD4'))+'" stroke="'+WOOD2+'" stroke-width="1.4"/>';
+  if(o.loose)h+='<path d="M'+f1(-r*.6)+' '+f1(-hh)+'Q0 '+f1(-hh+r*.2)+' '+f1(r*.6)+' '+f1(-hh)+'" stroke="#B8A47E" stroke-width="1.4" fill="none"/>';
+  return h+'</g>'}
+// 從旁邊看的人
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.long?'<path d="M-8 -38Q-8 -49 0 -48Q8 -49 8 -40Q4 -45 -2 -44L-6 -30Z" fill="#3A2E28"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="#3A2E28"/>';
+  if(opt.stick)h+='<path d="M6 -24L20 -40" stroke="'+WOOD+'" stroke-width="2.4" stroke-linecap="round"/>';
+  if(opt.point)h+='<path d="M6 -26L16 -44" stroke="#E8B890" stroke-width="3.4" stroke-linecap="round"/>';
+  return h+'</g>'}
+// 五分車：火車頭（車頭朝右）
+function loco(x,y,s){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<rect x="-30" y="-30" width="60" height="22" rx="3" fill="#3A4A5A" stroke="#22303C" stroke-width="1.4"/><rect x="-30" y="-46" width="24" height="18" rx="2" fill="#4A5E70" stroke="#22303C" stroke-width="1.2"/><rect x="-26" y="-42" width="10" height="8" fill="#F4E8C8"/>';
+  h+='<rect x="14" y="-42" width="8" height="12" fill="#22303C"/><circle cx="30" cy="-20" r="3" fill="#F5C842"/>';
+  h+='<circle cx="-16" cy="-6" r="7" fill="#22303C"/><circle cx="14" cy="-6" r="7" fill="#22303C"/><circle cx="-16" cy="-6" r="2.4" fill="#8A9AA2"/><circle cx="14" cy="-6" r="2.4" fill="#8A9AA2"/>';
+  h+='<path d="M-30 -18H-38" stroke="#22303C" stroke-width="3"/>';
+  return h+'</g>'}
+// サトウキビ車廂：x,y 是車輪底部中間；dir 掛鉤在右邊(1)或左邊(-1)
+function canecar(x,y,s,dir,o){o=o||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  for(var k=0;k<7;k++)h+='<path d="M'+(-24+k*7)+' -24L'+(-20+k*7)+' -40" stroke="'+(k%2?CANE:'#6A9440')+'" stroke-width="5" stroke-linecap="round"/>';
+  h+='<rect x="-27" y="-26" width="54" height="16" rx="2" fill="'+(o.c||'#7A5A3A')+'" stroke="'+WOOD2+'" stroke-width="1.4"/>';
+  h+='<circle cx="-15" cy="-6" r="5.5" fill="#22303C"/><circle cx="15" cy="-6" r="5.5" fill="#22303C"/>';
+  if(dir)h+='<path d="M'+(dir*27)+' -18H'+(dir*36)+'V-24" stroke="#DB2E27" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
+  return h+'</g>'}
+// 天灯：x,y 是天灯底部中間；o.lit 点火了；o.wish 貼上的心願字
+function lantern(x,y,s,o){o=o||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<path d="M-14 0L-18 -40Q0 -50 18 -40L14 0Z" fill="'+(o.lit?'#FFD870':'#F4E8D0')+'" stroke="#C89A50" stroke-width="1.4" stroke-linejoin="round"/>';
+  if(o.lit)h+='<path d="M0 -2Q5 -8 0 -14Q-5 -8 0 -2Z" fill="#F07030"/>';
+  if(o.wish)h+='<rect x="-11" y="-34" width="22" height="22" rx="2" fill="#DB2E27"/><text x="0" y="-18" font-size="13" font-weight="900" fill="#fff" text-anchor="middle">'+o.wish+'</text>';
+  return h+'</g>'}
+// 交差した2本のバチ（十）
+function sticks(x,y,s,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-14 14L14 -14M14 14L-14 -14" stroke="'+(c||WOOD)+'" stroke-width="4.4" stroke-linecap="round"/><circle cx="-14" cy="-14" r="3.6" fill="'+(c||WOOD)+'"/><circle cx="14" cy="-14" r="3.6" fill="'+(c||WOOD)+'"/></g>'}
+var ICON={
+  chimney:'<path d="M-5 11L-3 -10H3L5 11Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-11 11H11" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M4 -12Q9 -14 8 -9" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+  train:'<rect x="-11" y="-6" width="15" height="9" rx="1.5" fill="none" stroke="#fff" stroke-width="1.9"/><rect x="5" y="-9" width="7" height="12" rx="1.5" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="-6" cy="6" r="2.4" fill="#fff"/><circle cx="2" cy="6" r="2.4" fill="#fff"/><circle cx="9" cy="6" r="2.4" fill="#fff"/><path d="M-12 10H13" stroke="#fff" stroke-width="1.6"/>',
+  tank:'<ellipse cx="0" cy="-8" rx="9" ry="3" fill="none" stroke="#fff" stroke-width="1.9"/><path d="M-9 -8V9Q0 12 9 9V-8" fill="none" stroke="#fff" stroke-width="1.9"/><path d="M-9 1Q0 4 9 1" stroke="#fff" stroke-width="1.6" fill="none"/>',
+  drum:'<ellipse cx="0" cy="-5" rx="10" ry="3.6" fill="none" stroke="#fff" stroke-width="1.9"/><path d="M-10 -5Q-12 3 -10 9H10Q12 3 10 -5" fill="none" stroke="#fff" stroke-width="1.9"/><path d="M-11 2H11" stroke="#fff" stroke-width="1.4"/>',
+  sticks:'<path d="M-10 10L10 -10M10 10L-10 -10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="-10" cy="-10" r="2.4" fill="#fff"/><circle cx="10" cy="-10" r="2.4" fill="#fff"/>',
+  lantern:'<path d="M-6 9L-8 -7Q0 -12 8 -7L6 9Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M0 7Q3 4 0 1Q-3 4 0 7Z" fill="#fff"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF2F4" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="168" width="1200" height="60" fill="'+PLAZA+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EAF2F4" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="22" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#EAF2F4" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#5A4A3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：仁德十鼓文創園区（昔的仁德製糖工場）。南邊是線路和入口，中間是古い煙突，東北是糖蜜タンク，西北是鼓博館，東南是舞台。
+// 「いま」（地圖一開始的樣子）；「製糖時代」煙突冒煙、五分車載サトウキビ進來
+var STOPS=[{lv:1,n:'古い煙突',x:400,y:300,k:'chimney'},{lv:2,n:'線路',x:420,y:560,k:'rail'},{lv:3,n:'糖蜜タンク',x:620,y:200,k:'tank'},{lv:4,n:'鼓博館',x:200,y:210,k:'museum'},{lv:5,n:'舞台',x:620,y:420,k:'stage'},{lv:6,n:'煙突の上',x:290,y:360,k:'lantern'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='chimney')return t+chimney(0,16,.62,{door:1})+'</g>';
+  if(s.k==='rail')return t+'<path d="M-50 10H50M-50 18H50" stroke="#6A5A4A" stroke-width="2.4"/>'+[-40,-24,-8,8,24,40].map(function(x){return '<path d="M'+x+' 6V22" stroke="'+WOOD+'" stroke-width="3"/>'}).join('')+'</g>';
+  if(s.k==='tank')return t+tank(-30,16,.62)+tank(0,16,.62,{cafe:1})+tank(30,16,.62)+'</g>';
+  if(s.k==='museum')return t+warehouse(0,16,.7)+drum(0,-24,8)+'</g>';
+  if(s.k==='stage')return t+'<ellipse cx="0" cy="12" rx="44" ry="12" fill="#D8C8A8"/>'+drum(-20,12,9)+drum(0,6,9)+drum(20,12,9)+'</g>';
+  return t+lantern(0,14,.8,{lit:1})+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 園區外面的田和路
+  [[-200,-80],[-200,220],[880,-80],[880,220]].forEach(function(p){h+='<rect x="'+p[0]+'" y="'+p[1]+'" width="260" height="260" rx="6" fill="#C8DCA8" stroke="#D8CCA8" stroke-width="10"/>'});
+  h+='<path d="M-400 700H1200" stroke="#D8D0C0" stroke-width="40"/>';
+  // 園區
+  h+='<rect x="120" y="80" width="600" height="540" rx="12" fill="'+PLAZA+'" stroke="#C8B898" stroke-width="5"/>';
+  // 園區裡的大樹
+  [[160,420],[200,470],[500,140],[700,560],[150,580]].forEach(function(p){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="26" fill="#9CC488"/><circle cx="'+(p[0]+10)+'" cy="'+(p[1]-8)+'" r="16" fill="#B4D49C"/>'});
+  // 線路（橫過園區南邊）
+  h+='<path d="M-400 572H1200M-400 580H1200" stroke="#8A7A6A" stroke-width="2"/>';
+  for(var x=-400;x<1200;x+=18)h+='<path d="M'+x+' 568V584" stroke="#B89A78" stroke-width="3"/>';
+  h+='<g id="deco"></g>';
+  // 路線
+  h+='<path d="M400 300Q420 440 420 560Q560 420 620 200Q400 120 200 210Q420 320 620 420Q460 470 290 360" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('十鼓文創園区',420,660,24,'#6C2024');
+  h+=T('仁徳区・元製糖工場',420,684,14,'#8A7A70');
+  h+='<g transform="translate(680 120)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+=T('イメージ図です（実際の縮尺ではありません）',420,740,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+38)+'" cy="'+(s.y-38)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+38)+'" y="'+(s.y-33.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){
+  var p='',q='',C=['#C8402E','#3E7EA8','#E0A030','#5E9A48','#8A4AA0'];
+  // いま：來玩的人、打鼓的人
+  [[340,470],[470,330],[560,500],[250,280]].forEach(function(a,k){q+=person(a[0],a[1],.6,C[k%5],{dir:k%2?-1:1})});
+  q+=person(590,452,.6,'#DB2E27',{stick:1})+person(650,452,.6,'#2A2A2A',{stick:1,dir:-1});
+  q+='<text x="560" y="390" font-size="20" font-weight="900" fill="#DB2E27" stroke="'+PLAZA+'" stroke-width="4" paint-order="stroke">ドン</text><text x="672" y="384" font-size="16" font-weight="900" fill="#DB2E27" stroke="'+PLAZA+'" stroke-width="4" paint-order="stroke">ドン</text>';
+  // 製糖時代：煙突冒煙、五分車載サトウキビ、サトウキビ堆
+  p+='<g opacity=".8"><circle cx="404" cy="170" r="12" fill="#D8D2CA"/><circle cx="420" cy="146" r="16" fill="#E2DCD4"/><circle cx="444" cy="120" r="20" fill="#ECE8E2"/></g>';
+  p+=canecar(540,584,.8,0)+canecar(590,584,.8,0)+canecar(640,584,.8,0)+loco(700,584,.8);
+  [[540,520],[580,530],[250,470]].forEach(function(a){for(var k=0;k<6;k++)p+='<path d="M'+(a[0]-18+k*7)+' '+a[1]+'L'+(a[0]-12+k*7)+' '+(a[1]-20)+'" stroke="'+(k%2?CANE:'#6A9440')+'" stroke-width="5" stroke-linecap="round"/>'});
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'<text x="420" y="712" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">昔は煙が上がり列車で原料を運ぶ</text></g><g id="now">'+q+'<text x="420" y="712" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">今は太鼓のテーマパーク</text></g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[100,40,640,640],kick:'太鼓ミッション',h:'十鼓文創園区',
+   html:'<p>仁徳の<b>十鼓文創園区</b>は、もとは<b><ruby>製糖工場<rt>せいとうこうじょう</rt></ruby></b>だったんだ。<b>車路墘</b>製糖所として<b>1910年</b>に砂糖作りを始め、のちに仁徳糖廠という名前になったよ。</p><p><b>2003年</b>に砂糖作りが終わったよ。その後、打楽器のグループ<b>十鼓</b>がやって来て、古い倉庫や煙突が生まれ変わったんだ。</p><p class="task">太鼓をたたきに来たいとこのお姉さんと、古い煙突から太鼓のある場所まで歩こう。ステージをクリアするたびにスタンプが1つもらえるよ！</p>',
+   after:'<p class="note">地図の右上で<b>いま</b>と<b>製糖時代</b>を切り替えてみよう。<br>おうちの方へ：民間の会社が運営する施設です。開園時間や公演、イベントはよく変わるので、お出かけ前に園のお知らせをご確認ください。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・古い煙突',h:'古い煙突を見上げよう',
+   html:'<p>園に入ると、すぐにとっても高い<b><ruby>煙突<rt>えんとつ</rt></ruby></b>が見えるよ。昔、工場で砂糖を作っていたころは、てっぺんから煙が出ていたんだ。</p><p>一説では<b>1938年</b>に造られ、高さは<b>67メートル</b>。20階建てのビルくらいあるよ！下から少しずつ見上げてみよう。</p><p class="note">おうちの方へ：1938年建設、高さ67m、鉄筋コンクリート造は『南瀛糖廠誌』を引用したウィキペディアのみで確認。2018年に公共テレビが伝えた築約80年と合います。内部への立ち入りの可否は現地でご確認ください。倉庫、木、煙突の高さの比はイメージです。</p>',
+   task:'画面を指で<b>上へスワイプ</b>すると、煙突を上へと見ていけるよ。途中で止まったら上に出る「<b>探そう</b>」の札を見てね。書かれたものをタップすると先に進めるよ！',game:'climb',stamp:['chimney','煙突の先'],
+   win:'煙の出口が見えたよ！本当に高いね！',
+   why:['砂糖作りが終わったのに、どうして煙突を残したの？','仁徳糖廠は<b>2003年</b>に砂糖作りを終えたよ。その後、十鼓が古い煙突と倉庫を残して、見学したり太鼓を聞いたりできる園にしたんだ。高い煙突を見ると、昔は製糖工場だったとわかるね。'],
+   q:{t:'園にある古い煙突は、もともとどこのもの？',o:['製糖工場','駅','パン屋'],a:0,hint:'ここは昔、何を作る工場だったかな？',
+      e:'正解！<b>製糖工場</b>の煙突だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・線路',h:'五分車の車両をつなごう',era:'past',
+   html:'<p>製糖工場には<b><ruby>五分車<rt>ごぶしゃ</rt></ruby></b>と呼ばれる小さな列車があったよ。レールの間はわずか<b>762ミリメートル</b>。約76センチで、ふつうの鉄道よりずっとせまいんだ。</p><p>いちばん大切な仕事は畑から工場へ<b>サトウキビ</b>を運ぶこと。工場が動いていたころに戻って、機関車にサトウキビを積んだ貨車をつなごう！</p><p class="note">おうちの方へ：ウィキペディア「Taiwan Sugar Railways」に軌間762mm、主にサトウキビの輸送、1907年開始、戦後最長約3,000km、1982年に定期旅客輸送終了とあります。今の線路やTVBS食尚玩家が紹介した園内列車が当時のものかは未確認です。連結の手順はゲーム用です。</p>',
+   task:'貨車の片側だけに赤い<b>連結器</b>があるよ。機関車の方を向いていなければ貨車を<b>タップ</b>して向きを変えよう。列車のいちばん後ろに<b>ドラッグ</b>して、3両ともつないでね！',game:'couple',stamp:['train','車両を連結'],
+   win:'3両ともつながったよ！五分車がサトウキビを積んで工場に入っていくね。',
+   why:['どうして五分車というの？','一説では、レールの間がふつうの鉄道の約<b>半分</b>だからだよ。十分の半分が五分だね。名前の由来にはほかの説もあるよ。'],
+   q:{t:'五分車のいちばん大切な仕事は？',o:['魚を市場に運ぶ','サトウキビを工場に運ぶ','人を空港に運ぶ'],a:1,hint:'さっきつないだ貨車には何が乗っていたかな？',
+      e:'正解！主に<b>サトウキビ</b>を工場に運んだよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・糖蜜タンク',h:'時をさかのぼって糖蜜タンク探し',
+   html:'<p>園には丸くて大きな鉄の<b>糖蜜タンク</b>が3基あるよ。<b><ruby>糖蜜<rt>とうみつ</rt></ruby></b>は砂糖を作るときに残る黒くてねばねばしたみつ。工場では大きなタンクに入れておいたよ。</p><p>砂糖作りが終わり、休憩所やカフェに変わったタンクもあるよ。そばには古い<b><ruby>倉庫<rt>そうこ</rt></ruby></b>と給水塔も。いとこの「昔が見えるレンズ」で、昔は何が入っていたか見てみよう！</p><p class="note">おうちの方へ：台南旅遊網は鋼製タンクを休憩所やカフェに改装したと紹介。ウィキペディアによると現存する3基のうち1基は日本統治時代の1941年、2基は戦後に造られました。現在の用途は現地でご確認ください。レンズ、内部、建物の配置はゲーム用です。</p>',
+   task:'<b>指で引いて</b>レンズを動かすと、<b>昔</b>の姿が見えるよ。黒くてねばねばした<b>糖蜜</b>が入っていたら、そのタンクを<b>タップ</b>しよう。3基とも見つけてね！',game:'lens',stamp:['tank','タンクを発見'],
+   win:'糖蜜タンクを3基とも見つけたね！昔は糖蜜を入れたところで、今はひと休みできるよ。',
+   why:['古い建物の使い方を変えるのはなぜ？','砂糖作りが終わって、倉庫もタンクも空っぽになったよ。十鼓はそこを公演会場や展示室、カフェに変えたんだ。空いた建物に新しい使い道を見つけることを<b><ruby>再活用<rt>さいかつよう</rt></ruby></b>というよ。'],
+   q:{t:'糖蜜タンクには昔、何を入れていたの？',o:['牛乳','雨水','砂糖を作るときに残った糖蜜'],a:2,hint:'レンズで見たタンクの中の黒くてねばねばしたものは何だったかな？',
+      e:'正解！砂糖作りで残った<b>糖蜜</b>を入れていたよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・鼓博館',h:'同じ音の太鼓はどれ？',
+   html:'<p>園内の<b>鼓博館</b>ではいろいろな太鼓に出会えるよ。<b>2007年</b>には太鼓を作る工場も園内に引っ越してきたんだ。</p><p>いとこのお姉さんが「太鼓には高い音と低い音があるよ。<b>太鼓の皮</b>が大きくてゆるいと低い音、小さくてぴんと張っていると高い音がするよ」と教えてくれたよ。</p><p class="note">おうちの方へ：鼓博館はTVBS食尚玩家とYam旅行、清渓林製鼓廠の2007年の移転と太鼓の大きさ・皮の張りと音の関係はウィキペディアを参照。輪と音はイメージです。音を消しても輪を見て遊べます。展示内容は現地でご確認ください。</p>',
+   task:'左の<b>いとこの太鼓</b>をたたいて輪を見よう。右の太鼓と比べて、同じ音がする方へ赤い<b>同じ</b>の札を運ぼう。2回やってね！',game:'pitch',stamp:['drum','同じ音'],
+   win:'2回とも正解！輪の間が広いほど音が低いね。',
+   why:['なぜ大きな太鼓は低い音がするの？','小学校の理科で考えてみよう。太鼓をたたくと皮が<b>振動</b>するよ。皮が大きくてゆるいとゆっくりふるえて音が<b>低く</b>、小さくてぴんと張っていると速くふるえて音が<b>高く</b>なるよ。'],
+   q:{t:'どちらの太鼓が低い音を出す？',o:['皮が小さくてぴんと張った太鼓','皮が大きくてゆるい太鼓'],a:1,hint:'いとこの話を思い出そう。輪の間が広かったのはどっち？',
+      e:'正解！皮が<b>大きくてゆるい</b>太鼓の音が低いよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・舞台',h:'十字に並んで太鼓リレー',
+   html:'<p>園には<b>十鼓</b>の太鼓の公演や、自分でもたたいてみる体験教室があるよ。</p><p>十鼓の楽団は<b>2000年</b>の春にできたよ。「十」はバチを2本重ねた形に見えるね。太鼓を5つ十字に並べてリレーをしよう！</p><p class="note">太鼓の音は大きいよ。耳がつらいときは手でふさいでね。<br>おうちの方へ：十鼓公式サイトによると2000年春に結成、2007年に仁徳に十鼓文化村を開設。「十」はバチが重なる形と十方の力を表します。公演はYam旅行とウィキペディア、体験教室はTVBS食尚玩家を参照。最新の予定は園の案内をご確認ください。十字の配置とリレーはゲーム用です。</p>',
+   task:'十字の太鼓が<b>一つずつ光って</b>すぐ消えるよ。<b>光っている間に</b>タップしよう！毎回場所が変わって、どんどん速くなるよ。10回たたけたらクリア！',game:'relay',stamp:['sticks','太鼓リレー'],
+   win:'10回たたけた！太鼓の音が次々につながってリレー成功だね！',
+   why:['どうして十鼓というの？','十鼓の公式サイトによると、「十」は<b>バチを交差させた形</b>だよ。それに、<b>十方</b>、つまりあらゆる方向から力を集めて、みんなが一つになるという意味もあるんだ。'],
+   q:{t:'十鼓の「十」は何に似ている？',o:['交差した2本のバチ','10人','木が10本'],a:0,hint:'絵の2人は何を持っているかな？2本を交差させると「十」だよ。',
+      e:'正解！2本の<b>交差したバチ</b>だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・煙突のてっぺん',h:'煙突の中で天灯を飛ばそう',
+   html:'<p>最後に古い煙突に戻ろう。<b>2018年</b>のニュースで園のアイデアが紹介されたよ。煙突の中で<b><ruby>天灯<rt>てんとう</rt></ruby></b>を飛ばすんだ。みんな願い事を書いて、煙突の入り口から中に入れたよ。</p><p>天灯は空まで飛んでいかないよ。煙突の中を上がって、熱が逃げるとゆっくり下りてくるんだ。ゲームでやってみよう！</p><p class="note">天灯は火を使うよ。必ず大人といっしょにね。自分だけで外に飛ばさないでね。<br>おうちの方へ：公共テレビ（2018年10月8日）によると、祈願、平安橋渡り、太鼓の後に願いを書きました。園が天灯を煙突内にとどめ、冷えて下りたら再利用や持ち帰りができました。熱で煙突を乾かし長持ちさせるとの説明もあります。現在の実施は園へご確認ください。願い札と点火はゲーム用です。</p>',
+   task:'<b>願い</b>を選んで天灯に貼ろう。<b>煙突の入り口</b>へ運び、引っかからないように真ん中で離して、<b>点火</b>を押そう！',game:'lantern',stamp:['lantern','天灯を飛ばした'],
+   win:'天灯が煙突の中をゆっくり上がり、またふわりと下りてきたね！',
+   why:['どうして煙突の中で天灯を飛ばすの？','ニュースによると、古い煙突を<b>もう一度活用</b>するためだよ。天灯は外に飛んでいかずにまた使えるね。園の人は、熱で煙突が<b>乾いて</b>長持ちするとも話していたよ。'],
+   q:{t:'煙突の中で飛ばした天灯は最後にどうなる？',o:['空の遠くへ飛んでいく','上に引っかかったまま','熱が逃げてゆっくり下りてくる'],a:2,hint:'カードを見よう。天灯が上がった後はどうなるかな？',
+      e:'正解！熱が逃げて天灯が<b>ゆっくり下りてくる</b>よ。'}},
+  {cam:[100,40,640,640],kick:'ミッションクリア',h:'十鼓文創園区',
+   html:'<p>煙突を見上げ、五分車をつなぎ、レンズで糖蜜タンクを探したね。同じ音の太鼓を見つけてリレーを終え、煙突で天灯も飛ばしたよ。仁徳の十鼓文創園区で太鼓の音を聞き、古い製糖工場を見てみよう！</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F0F2',W_LAND='#F4EADA';
+var WORDS={
+  '煙突':['昔、砂糖を作るときに煙が出た高い筒だよ。十鼓の煙突は一説では1938年に建てられ、高さ67メートルだよ。',chimney(0,50,.5,{smoke:1}),W_SKY],
+  '製糖工場':['サトウキビから砂糖を作る工場。仁徳糖廠は2003年に砂糖作りを終えたよ。',warehouse(-14,36,.8)+chimney(36,36,.38,{smoke:1}),W_SKY],
+  '車路墘':['仁徳のこの辺りの昔の地名だよ。工場は最初は車路墘製糖所といい、1910年に砂糖作りを始めたよ。',warehouse(0,30,.9),W_LAND],
+  '五分車':['製糖工場の小さな列車。レールの間がせまく、主にサトウキビを運んだよ。',canecar(-30,20,.9,1)+loco(34,20,.9),W_LAND],
+  'サトウキビ':['長いくきにふしがいくつもある植物。工場でこれから砂糖を作るよ。','<g transform="rotate(-10)">'+[-18,-6,6,18].map(function(x){return '<rect x="'+(x-4)+'" y="-40" width="8" height="80" rx="3" fill="'+CANE+'"/><path d="M'+(x-4)+' -14H'+(x+4)+'M'+(x-4)+' 12H'+(x+4)+'" stroke="#4E7430" stroke-width="2"/>'}).join('')+'</g>',W_LAND],
+  '糖蜜':['砂糖作りで残る黒くてねばねばしたみつだよ。工場では大きなタンクに入れておいたよ。',tank(0,38,1,{mol:1}),W_SKY],
+  '倉庫':['物をしまっておく大きな建物。砂糖作りが終わると十鼓が古い倉庫を何棟か借りたよ。',warehouse(0,30,1),W_SKY],
+  '再活用':['空いた古い建物に新しい使い道を見つけること。糖蜜タンクが休憩所になったのもその一つだよ。',tank(0,38,1,{cafe:1}),W_SKY],
+  '鼓博館':['十鼓文創園区で太鼓について学べる展示館だよ。',drum(-24,30,16)+drum(18,30,22,{c:'#7A3A2A'}),W_LAND],
+  '十鼓':['2000年の春にできた打楽器のグループだよ。「十」はバチを2本重ねた形に見えるね。',drum(0,40,24)+sticks(0,-28,1),W_LAND],
+  '天灯':['火で中の空気が温まると浮かぶ紙の灯り。2018年に園の煙突の中で飛ばしたよ。',lantern(0,30,1.4,{lit:1}),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["十鼓文創園区","十鼓文創園区"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+// 聲音：用瀏覽器自己做出來的簡單鼓聲（手機沒開聲音也能玩，畫面上有圈圈）
+var AC=null;
+function actx(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function thump(f,vol){var a=actx();if(!a)return;try{var o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type='sine';o.frequency.setValueAtTime(f*1.6,t);o.frequency.exponentialRampToValueAtTime(f,t+.06);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.35,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.55)}catch(e){}}
+var LEARN='';  // 延伸閱讀頁
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var KEY='tainan-tendrum';
+var NOTE='おうちの方へ：十鼓文創園区は台南市仁徳区文華路二段326号。旧仁徳製糖工場（当初は車路墘製糖所）を十鼓が運営する施設に変えたものです。開園時間、公演、催しは事前に園の案内をご確認ください。<br>出典：ウィキペディア「仁徳糖廠」「Taiwan Sugar Railways」「鼓」、台南旅遊網と十鼓公式サイト（楽団と工場の再活用）、公共テレビ（2018年10月8日、煙突の天灯）、TVBS食尚玩家（体験教室、鼓博館、列車）。煙突の建設年と高さは一つの資料、音の高さは一つの教材に基づき、五分車の名の由来には諸説があります。車両の連結、昔が見える鏡、太鼓の配置、願い札と点火はゲーム用のイメージです。地図は実際の縮尺とは異なるイメージです。';
+
+
+var GAMES={
+  start:function(area){
+    var art=warehouse(66,168,.9)+tank(150,168,.9,{cafe:1})+drum(194,168,13)+chimney(236,168,.85,{door:1})+person(276,168,.9,'#DB2E27',{long:1,stick:1,dir:-1});
+    setScene(idCard('十鼓文創園区','仁徳の製糖工場が太鼓の公園に',art,[['煙突',284,84,242,96],['糖蜜槽',150,80,150,112],['倉庫',58,100,66,126]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：按住上へスワイプ，眼睛沿著煙突一段一段往上爬；每一段停住，找到東西點一下才能再爬 */
+  climb:function(area,i,l){
+    var G=172,CX=180,H=370,SC=2,off=0,st=0,done=false,y0=0,off0=0,moved=false,down=false,warn=0;
+    var S=[{n:'木のてっぺん',p:{x:262,y:12},lock:100,say:'止まった！隣の木のてっぺんをタップしよう。'},
+           {n:'白い雲',p:{x:262,y:-252},lock:362,say:'また止まったよ！煙突の横の白い雲をタップしよう。'},
+           {n:'煙の出口',p:{x:CX,y:G-H*SC-8},lock:688,say:'頂上だ！昔、煙が出ていた<b>出口</b>をタップしよう。'}];
+    var w='<rect x="-400" y="'+G+'" width="1200" height="400" fill="'+PLAZA+'"/>';
+    // 大樹
+    w+='<path d="M254 '+G+'V60M262 '+G+'V40M270 '+G+'V64" stroke="'+WOOD+'" stroke-width="8" stroke-linecap="round"/><path d="M240 '+G+'V110M286 '+G+'V100" stroke="#9A7A5A" stroke-width="2"/>';
+    w+='<circle cx="238" cy="62" r="30" fill="#7EB06A"/><circle cx="290" cy="58" r="28" fill="#7EB06A"/><circle cx="262" cy="30" r="30" fill="#8CC078"/>';
+    // 倉庫、表姊
+    w+=warehouse(70,G,1.1)+person(126,G,1.1,'#DB2E27',{long:1,point:1});
+    // 煙突和高度的記號
+    w+=chimney(CX,G,SC,{H:H,door:1});
+    [20,40,60].forEach(function(m){var y=G-m*11.04;w+='<path d="M'+(CX-26)+' '+f1(y)+'H'+(CX-44)+'" stroke="#6C2024" stroke-width="2"/><text x="'+(CX-48)+'" y="'+f1(y+5)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="end" stroke="#DCEEF6" stroke-width="3" paint-order="stroke">'+m+' m</text>'});
+    // 鳥、雲
+    w+='<path d="M80 -120q6 -6 12 0q6 -6 12 0" stroke="#5A4E48" stroke-width="2" fill="none"/><path d="M110 -400q5 -5 10 0q5 -5 10 0" stroke="#5A4E48" stroke-width="2" fill="none"/>';
+    w+='<g><ellipse cx="262" cy="-252" rx="30" ry="14" fill="#fff"/><circle cx="248" cy="-260" r="12" fill="#fff"/><circle cx="270" cy="-264" r="14" fill="#fff"/></g>';
+    w+='<g opacity=".8"><ellipse cx="70" cy="-330" rx="26" ry="10" fill="#fff"/><circle cx="80" cy="-336" r="10" fill="#fff"/></g>';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEEF6"><g id="w">'+w+'<g id="fx"></g></g><g id="ui"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wg=svg.querySelector('#w'),fx=svg.querySelector('#fx'),ui=svg.querySelector('#ui');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function at(){return !done&&off>=S[st].lock-12}
+    function draw(){wg.setAttribute('transform','translate(0 '+f1(off)+')');
+      var u='';
+      if(!done&&at())u+='<rect x="70" y="8" width="180" height="26" rx="13" fill="#FFF8EC" stroke="#DB2E27" stroke-width="2"/><text x="160" y="26" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle">探そう：'+S[st].n+'</text>';
+      else if(!done)u+='<g transform="translate(286 120)"><circle r="22" fill="#FFF8EC" stroke="#DB2E27" stroke-width="2" opacity=".9"/><path d="M0 12V-10M-8 -2L0 -10L8 -2" stroke="#DB2E27" stroke-width="3" fill="none" stroke-linecap="round"/></g><text x="286" y="160" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#DCEEF6" stroke-width="3" paint-order="stroke">上へスワイプ</text>';
+      ui.innerHTML=u;
+      fx.innerHTML=S.map(function(t,k){return k<st?'<circle cx="'+t.p.x+'" cy="'+t.p.y+'" r="16" fill="none" stroke="#3F6B2E" stroke-width="3"/>':''}).join('');
+      bar.style.width=(done?100:(st+(at()?.5:off/S[st].lock*.5))/S.length*90)+'%'}
+    draw();
+    function found(){var t=S[st];st++;
+      if(st>=S.length){done=true;draw();lvDone(area,i,l,msg,'出口を発見！地面から煙突のてっぺんまで見上げたね。');return}
+      say(msg,'見つけた！'+t.n+'はここ。<b>上へスワイプ</b>して進もう。');draw()}
+    function tap(p){if(done)return;var q={x:p.x,y:p.y-off},t=S[st];
+      if(!at()){say(msg,'まだだよ。もう一度<b>上へスワイプ</b>。',1);return}
+      if(dist(q,t.p)<30){found();return}
+      say(msg,'ここじゃないよ。'+t.n+'はどこかな？',1)}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){down=true;moved=false;y0=p.y;off0=off;return}
+      if(t==='move'&&down){var dy=p.y-y0;if(Math.abs(dy)>6)moved=true;if(!moved)return;
+        var want=off0-dy;off=clamp(want,0,S[st].lock);
+        if(want>S[st].lock+24&&!warn){warn=1;say(msg,S[st].say,1)}
+        if(at()&&off===S[st].lock&&!S[st].told){S[st].told=1;warn=1;say(msg,S[st].say)}
+        draw();return}
+      if(t==='up'&&down){down=false;warn=0;if(!moved)tap(p)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで登って次のものを見つける。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();if(!at()){off=S[st].lock;S[st].told=1;say(msg,S[st].say);draw()}else found()}});
+    later(function(){if(!done&&off<10)say(msg,'ゆっくり<b>上へスワイプ</b>して見上げよう。')},6000);
+  },
+
+  /* 第 2 關：車廂只有一邊有掛鉤，點一下轉方向，再拖到五分車最後面掛上去 */
+  couple:function(area,i,l){
+    var MY=160,SY=100,n=0,done=false,hold=null,p0=null,moved=false,trainX=0;
+    var C=[{hx:66,d:-1},{hx:160,d:1},{hx:254,d:-1}];C.forEach(function(c){c.x=c.hx;c.y=SY;c.att=false});
+    function slot(){return 188-63*n}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2EAD8"><rect x="-400" y="'+(MY+6)+'" width="1200" height="60" fill="#D8C8A8"/>'+
+      '<path d="M-400 '+(SY+1)+'H720M-400 '+(MY+1)+'H720" stroke="#6A5A4A" stroke-width="2.4"/>'+
+      '<path d="M20 '+(SY+1)+'Q120 '+(SY+1)+' 160 '+(SY+30)+'" stroke="#9A8A7A" stroke-width="1.4" stroke-dasharray="3 3" fill="none"/>'+
+      '<text x="160" y="22" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle">つなぐ貨車</text><g id="tr"></g><g id="cc"></g><g id="ui"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tr=svg.querySelector('#tr'),cc=svg.querySelector('#cc'),ui=svg.querySelector('#ui');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){tr.innerHTML=loco(262+trainX,MY,1);
+      cc.innerHTML=C.map(function(c){return c===hold?'':canecar(c.x+(c.att?trainX:0),c.y,1,c.d)}).join('')+(hold?canecar(hold.x,hold.y,1.05,hold.d):'');
+      ui.innerHTML=done?'':'<rect x="'+(slot()-30)+'" y="'+(MY-30)+'" width="60" height="30" rx="4" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>';
+      bar.style.width=(done?100:n/3*90)+'%'}
+    draw();
+    function back(c){c.x=c.hx;c.y=SY}
+    function drop(c){var sx=slot();
+      if(Math.abs(c.x-sx)<44&&Math.abs(c.y-MY)<44){
+        if(c.d!==1){back(c);say(msg,'連結器が<b>反対側</b>だよ。貨車を<b>タップ</b>して機関車側へ向けよう。',1);return}
+        c.att=true;c.x=sx;c.y=MY;n++;
+        if(n>=3){done=true;draw();say(msg,'カチッ！3両つないで出発だ！');
+          anim(function(dt){trainX+=70*dt;draw();if(trainX>200)return false});
+          wait(function(){lvDone(area,i,l,msg,'カチッ！3両ともつながったよ。サトウキビを積んで出発！')},1600);return}
+        say(msg,'カチッ！つないだね。残り '+(3-n)+' 両を<b>列車の一番後ろ</b>の赤い点線につなごう。');return}
+      back(c);say(msg,'列車の<b>一番後ろ</b>の赤い点線に貨車を運ぼう。',1)}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var b=null,bd=36;C.forEach(function(c){var d=dist(p,{x:c.x,y:c.y-20});if(!c.att&&d<bd){bd=d;b=c}});
+        if(!b){say(msg,'上の<b>貨車</b>を押さえよう。タップで向きを変え、引くと移動できるよ。',1);return}
+        hold=b;p0=p;moved=false;return}
+      if(t==='move'&&hold){if(dist(p,p0)>8)moved=true;if(moved){hold.x=p.x;hold.y=p.y+4;draw()}return}
+      if(t==='up'&&hold){var h=hold;hold=null;
+        if(!moved){h.d=-h.d;say(msg,h.d===1?'連結器が<b>機関車</b>を向いたよ。運ぼう！':'連結器が<b>左</b>だね。列車に届かないよ。',h.d!==1);draw();return}
+        drop(h);draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで向きを合わせて貨車を1両つなぐ。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var c=C.filter(function(x){return !x.att})[0];c.d=1;c.x=slot();c.y=MY;drop(c);draw()}});
+    later(function(){if(!done&&!n)say(msg,'赤い<b>連結器</b>が<b>右</b>にあるとつながるよ。真ん中の貨車を下へ動かそう。')},7000);
+  },
+
+  /* 第 3 關：拖著時光鏡，鏡子裡看到昔的樣子；找出昔裝糖蜜的三座槽，點一下 */
+  lens:function(area,i,l){
+    var G=160,B=[{k:'water',x:52},{k:'tank',x:108},{k:'ware',x:166},{k:'tank',x:222},{k:'tank',x:276}],L={x:160,y:100},got=0,done=false,p0=null,moved=false,down=false;
+    B.forEach(function(b){b.ok=false});
+    function art(past){var h='';B.forEach(function(b,k){
+        if(b.k==='water')h+=watertower(b.x,G,1.1,{water:past});
+        else if(b.k==='ware')h+=warehouse(b.x,G,.62,{c:past?'#C8B48A':'#D8C8A8'})+(past?'<rect x="'+(b.x-8)+'" y="'+(G-12)+'" width="16" height="12" fill="#B8945A" stroke="#7A5A3A"/>':'');
+        else h+=tank(b.x,G,.92,{mol:past,cafe:!past&&k!==3})+(!past&&k===3?'<rect x="'+(b.x-16)+'" y="'+(G-8)+'" width="32" height="5" rx="2" fill="'+WOOD+'"/>':'')});
+      return h}
+    var s='<svg class="mini" viewBox="16 44 288 171" style="background:#E2EEF2"><defs><clipPath id="lensClip"><circle id="lc" cx="'+L.x+'" cy="'+L.y+'" r="40"/></clipPath></defs>'+
+      '<rect x="-400" y="'+G+'" width="1200" height="60" fill="'+PLAZA+'"/>'+art(false)+
+      '<g clip-path="url(#lensClip)"><rect x="0" y="-20" width="320" height="230" fill="#EADCC0"/><rect x="0" y="'+G+'" width="320" height="40" fill="#D8C49C"/>'+art(true)+'<g id="pl"></g></g>'+
+      '<g id="ok"></g><g id="ln"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),lc=svg.querySelector('#lc'),pl=svg.querySelector('#pl'),ok=svg.querySelector('#ok'),ln=svg.querySelector('#ln');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var NAME={water:'何が入っていた？',tank:'何が入っていた？',ware:'何が入っていた？'};
+    function over(b){return Math.abs(L.x-b.x)<32&&L.y>78&&L.y<156}
+    function draw(){lc.setAttribute('cx',f1(L.x));lc.setAttribute('cy',f1(L.y));
+      var b=B.filter(over)[0];
+      pl.innerHTML=b?'':'<text x="'+f1(L.x)+'" y="'+f1(L.y+5)+'" font-size="13" font-weight="700" fill="#8A6A4A" text-anchor="middle">昔</text>';
+      var lab=b&&!done?'<rect x="72" y="46" width="176" height="24" rx="13" fill="#FFF8EC" stroke="#BD9558" stroke-width="2"/><text x="160" y="63" font-size="15" font-weight="900" fill="#6C2024" text-anchor="middle">昔の姿：'+NAME[b.k]+'</text>':'';
+      ok.innerHTML=B.map(function(b){return b.ok?'<circle cx="'+b.x+'" cy="'+(G-74)+'" r="11" fill="#3F6B2E"/><path d="M'+(b.x-5)+' '+(G-74)+'l4 4l7 -8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>':''}).join('');
+      ln.innerHTML=done?'':'<circle cx="'+f1(L.x)+'" cy="'+f1(L.y)+'" r="41" fill="none" stroke="'+GOLD+'" stroke-width="5"/><path d="M'+f1(L.x+29)+' '+f1(L.y+29)+'l14 14" stroke="'+WOOD2+'" stroke-width="7" stroke-linecap="round"/>'+lab;
+      bar.style.width=(done?100:got/3*90)+'%'}
+    draw();
+    function pick(b){
+      if(!over(b)){say(msg,'<b>昔が見えるレンズ</b>を重ねて何が入っていたか見よう。',1);return}
+      if(b.k==='water'){say(msg,'これは<b>給水塔</b>。糖蜜ではなく水が入っていたよ。',1);return}
+      if(b.k==='ware'){say(msg,'これは荷物を置く<b>倉庫</b>。タンクを探そう。',1);return}
+      if(b.ok){say(msg,'もう見つけたよ。<b>別の</b>タンクを探そう。',1);return}
+      b.ok=true;got++;
+      if(got>=3){done=true;draw();lvDone(area,i,l,msg,'3基とも発見！黒くてねばねばの糖蜜を入れていたよ。');return}
+      say(msg,'<b>糖蜜</b>のタンクを発見！あと '+(3-got)+' 基。');draw()}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){down=true;p0=p;moved=false;return}
+      if(t==='move'&&down){if(dist(p,p0)>8)moved=true;if(moved){L.x=clamp(p.x,50,272);L.y=clamp(p.y-34,90,150);draw()}return}
+      if(t==='up'&&down){down=false;if(moved)return;
+        var b=null,bd=34;B.forEach(function(q){var d=Math.abs(p.x-q.x);if(d<bd&&p.y>70&&p.y<178){bd=d;b=q}});
+        if(!b){say(msg,'レンズを<b>動かして</b>、昔糖蜜が入っていたタンクを<b>タップ</b>しよう。',1);return}
+        pick(b)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで次の糖蜜タンクを見つける。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var b=B.filter(function(x){return x.k==='tank'&&!x.ok})[0];L.x=b.x;L.y=110;pick(b)}});
+    later(function(){if(!done&&!got)say(msg,'指で<b>引く</b>と金の輪が動くよ。建物の上に重ねよう。')},6000);
+  },
+
+  /* 第 4 關：點鼓看聲音的圈圈（大又鬆的圈圈寬、聲音低），把「同じ」牌子拖到和いとこの太鼓聲音同じ的鼓上 */
+  pitch:function(area,i,l){
+    var GY=150,R=[{s:{r:30,loose:1},c:[{r:16},{r:30,loose:1},{r:23}],a:1},{s:{r:16},c:[{r:16,loose:1},{r:30},{r:16}],a:2}];
+    var rd=0,done=false,tag={x:160,y:34},hold=null,ring=null,heard={};
+    function low(d){return d.r/30*(d.loose?1.6:1)}
+    function sp(d){return 13*low(d)}
+    function D(){var r=R[Math.min(rd,R.length-1)],a=[{x:58,d:r.s,me:1}];r.c.forEach(function(d,k){a.push({x:140+k*70,d:d,k:k})});return a}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EADA"><rect x="-400" y="'+(GY+14)+'" width="1200" height="60" fill="#D8C4A0"/>'+
+      '<rect x="-400" y="'+GY+'" width="1200" height="14" fill="#E8D8BC"/><path d="M100 40V'+GY+'" stroke="#C8B08A" stroke-width="2" stroke-dasharray="4 4"/>'+
+      '<text x="58" y="'+(GY+32)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">いとこの太鼓</text><g id="dr"></g><g id="rg"></g><g id="tg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),dr=svg.querySelector('#dr'),rg=svg.querySelector('#rg'),tg=svg.querySelector('#tg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function head(o){return {x:o.x,y:GY-o.d.r*1.05}}
+    function arcs(o){var h=head(o),q=sp(o.d)*.62,t='';for(var k=1;k<=3;k++){var rr=o.d.r*.5+q*k;t+='<path d="M'+f1(h.x-rr)+' '+f1(h.y-8)+'A'+f1(rr)+' '+f1(rr)+' 0 0 1 '+f1(h.x+rr)+' '+f1(h.y-8)+'" stroke="'+(o.me?'#DB2E27':'#6C2024')+'" stroke-width="2" fill="none" opacity="'+(1-k*.22)+'"/>'}return t}
+    function draw(){var a=D();
+      dr.innerHTML=a.map(function(o){return drum(o.x,GY,o.d.r,{loose:o.d.loose,lit:ring&&ring.o===o.x})+(heard[o.x]?arcs(o):'')}).join('');
+      var g='';if(ring){var o=ring.d,h={x:ring.o,y:GY-o.r*1.05};for(var k=0;k<3;k++){var rr=o.r+sp(o)*(k+ring.t*2);g+='<circle cx="'+h.x+'" cy="'+f1(h.y)+'" r="'+f1(rr)+'" fill="none" stroke="#DB2E27" stroke-width="2" opacity="'+f1(Math.max(0,.7-ring.t*.45-k*.12))+'"/>'}}
+      rg.innerHTML=g;
+      tg.innerHTML=done?'':'<circle cx="'+f1(tag.x)+'" cy="'+f1(tag.y)+'" r="20" fill="#DB2E27" stroke="#FFF8EC" stroke-width="3"/><text x="'+f1(tag.x)+'" y="'+f1(tag.y+5)+'" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">同じ</text>';
+      bar.style.width=(done?100:rd/2*90)+'%'}
+    draw();
+    anim(function(dt){if(!ring)return;ring.t+=dt;if(ring.t>1.4)ring=null;draw()});
+    function play(o){heard[o.x]=1;ring={o:o.x,d:o.d,t:0};thump(200/low(o.d));draw()}
+    function judge(o){var r=R[rd];
+      if(o.k===r.a){rd++;heard={};
+        if(rd>=2){done=true;draw();lvDone(area,i,l,msg,'同じだね！輪の幅も音の高さも同じだよ。');return}
+        say(msg,'同じだね！輪が広くて同じ<b>低い</b>音だよ。次の太鼓で比べよう！');draw();return}
+      var s0=r.s,why=low(o.d)>low(s0)?'輪の間が<b>広く</b>、音が<b>低い</b>よ':'輪の間が<b>せまく</b>、音が<b>高い</b>よ';
+      var how=o.d.r!==s0.r?(o.d.r>s0.r?'太鼓の面が大きいね。':'太鼓の面が小さいね。'):(o.d.loose?'同じ大きさだけど、こっちは皮が<b>ゆるい</b>よ。':'同じ大きさだけど、こっちは皮が<b>ぴんと張っている</b>よ。');
+      say(msg,'違うよ。'+why+'。'+how+'まずたたいて輪を比べよう。',1)}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,tag)<28){hold=1;return}
+        var b=null,bd=40;D().forEach(function(o){var d=dist(p,head(o));if(d<bd){bd=d;b=o}});
+        if(!b){say(msg,'<b>太鼓</b>をたたいて輪を見るか、赤い<b>同じ</b>の札を運ぼう。',1);return}
+        play(b);if(b.me&&!heard.x0){heard.x0=1;say(msg,'いとこの太鼓の<b>輪</b>の幅を覚えて、右の太鼓と比べよう。')}return}
+      if(t==='move'&&hold){tag.x=p.x;tag.y=p.y-14;draw();return}
+      if(t==='up'&&hold){hold=null;var b=null,bd=44;D().forEach(function(o){if(o.me)return;var d=dist(tag,head(o));if(d<bd){bd=d;b=o}});
+        tag.x=160;tag.y=34;if(b)judge(b);else say(msg,'右の太鼓の一つに<b>同じ</b>の札を置こう。',1);draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで同じ高さの音の太鼓を見つける。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var o=D().filter(function(x){return x.k===R[rd].a})[0];play(o);judge(o)}});
+    later(function(){if(!done&&!rd)say(msg,'左の大きくてゆるい太鼓は輪の幅が広いね。右のどれと同じかな？')},8000);
+  },
+
+  /* 第 5 關：五個鼓排成十字，亮一下就暗；在亮著的時候點它（位置每次換，越來越快），打中 10 下 */
+  relay:function(area,i,l){
+    var P=[{x:160,y:100},{x:160,y:46},{x:96,y:100},{x:224,y:100},{x:160,y:154}],lit=-1,last=-1,tm=0,win=1.4,gap=1.2,hits=0,done=false,miss=0,hitFx=null;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EFE4D0"><rect x="-400" y="176" width="1200" height="40" fill="#D8C4A0"/>'+
+      '<path d="M160 36V164M86 100H234" stroke="#C8B08A" stroke-width="10" stroke-linecap="round" opacity=".5"/>'+
+      person(36,172,1,'#DB2E27',{long:1,stick:1})+person(286,172,1,'#2A2A2A',{stick:1,dir:-1})+'<g id="dr"></g><g id="fx"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),dr=svg.querySelector('#dr'),fx=svg.querySelector('#fx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function top(p,on){return '<circle cx="'+p.x+'" cy="'+p.y+'" r="25" fill="#A0522D" stroke="'+WOOD2+'" stroke-width="2"/><circle cx="'+p.x+'" cy="'+p.y+'" r="20" fill="'+(on?'#FFE14A':'#F2E6CC')+'" stroke="'+(on?'#DB2E27':'#C8B08A')+'" stroke-width="'+(on?3:1.4)+'"/>'+(on?'<circle cx="'+p.x+'" cy="'+p.y+'" r="30" fill="none" stroke="#FFC820" stroke-width="3" opacity=".8"/>':'')}
+    function draw(){dr.innerHTML=P.map(function(p,k){return top(p,k===lit)}).join('');svg.dataset.lit=lit<0?'':lit;
+      fx.innerHTML=hitFx?'<circle cx="'+hitFx.x+'" cy="'+hitFx.y+'" r="'+f1(22+hitFx.t*40)+'" fill="none" stroke="#DB2E27" stroke-width="3" opacity="'+f1(Math.max(0,1-hitFx.t*2))+'"/><text x="'+hitFx.x+'" y="'+f1(hitFx.y-30-hitFx.t*20)+'" font-size="16" font-weight="900" fill="#DB2E27" text-anchor="middle" opacity="'+f1(Math.max(0,1-hitFx.t*2))+'">ドン</text>':'';
+      bar.style.width=(done?100:hits/10*90)+'%'}
+    draw();
+    function next(){var k;do{k=Math.floor(Math.random()*5)}while(k===last);lit=k;last=k;tm=0}
+    anim(function(dt){if(hitFx){hitFx.t+=dt;if(hitFx.t>.5)hitFx=null}
+      if(done){draw();if(!hitFx)return false;return}
+      if(lit>=0){tm+=dt;if(tm>win){lit=-1;gap=.45;miss++;if(miss===1||miss%4===0)say(msg,'少し遅かったね。次に光ったら<b>すぐタップ</b>！',1)}}
+      else{gap-=dt;if(gap<=0)next()}
+      draw()});
+    function hit(k){if(done)return;
+      if(lit<0){say(msg,'太鼓が<b>光る</b>まで待とう。',1);return}
+      if(k!==lit){say(msg,'<b>光っている</b>太鼓をタップしよう。',1);return}
+      hits++;hitFx={x:P[k].x,y:P[k].y,t:0};thump(150,.4);lit=-1;gap=.3;win=Math.max(.65,win-.08);
+      if(hits>=10){done=true;draw();lvDone(area,i,l,msg,'ドンドンドン！10回たたいて全部の太鼓が鳴ったね！');return}
+      if(hits===1)say(msg,'ドン！当たり！次は別の太鼓が光るよ。');else if(hits===5)say(msg,'5回当たり！速くなるよ！');draw()}
+    drag(svg,function(t,p){if(t!=='down'||done)return;var b=-1,bd=32;P.forEach(function(q,k){var d=dist(p,q);if(d<bd){bd=d;b=k}});
+      if(b<0){say(msg,'十字に並んだ中で<b>光る太鼓</b>をタップしよう。',1);return}hit(b)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','太鼓が光ったらEnterキーでたたく。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();if(lit<0)next();hit(lit)}});
+    later(function(){if(!done&&!hits)say(msg,'<b>黄色</b>く光った太鼓をすぐタップしよう。')},7000);
+  },
+
+  /* 第 6 關：點一張心願貼到天灯上，把天灯拖到煙突の上對準中間，再点火：天灯在煙突裡升上去又慢慢降下來 */
+  lantern:function(area,i,l){
+    var G=168,DX=214,W=[{t:'平安',y:46},{t:'健康',y:92},{t:'幸せ',y:138}],step=0,wish='',L={x:110,y:G-4,s:1.3},HOME={x:110,y:G-4},hold=null,done=false,fly=null;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEAF2"><rect x="-400" y="'+G+'" width="1200" height="40" fill="'+PLAZA+'"/>'+
+      // 剖開的煙突：兩邊的牆、裡面、底下的煙突の上
+      '<path d="M170 '+G+'L182 -20H246L258 '+G+'Z" fill="'+CON+'" stroke="'+CON2+'" stroke-width="1.6"/><path d="M186 '+(G-44)+'L194 -20H234L242 '+(G-44)+'Z" fill="#6A5A50"/>'+
+      '<path d="M186 '+G+'V'+(G-36)+'Q'+DX+' '+(G-56)+' 242 '+(G-36)+'V'+G+'Z" fill="#4A3A30"/>'+
+      '<text x="'+DX+'" y="'+(G+16)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">煙突の上</text>'+
+      '<text x="'+DX+'" y="6" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">内側</text>'+
+      '<g id="ui"></g><g id="ln"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ui=svg.querySelector('#ui'),ln=svg.querySelector('#ln');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var u='';
+      if(step===0)W.forEach(function(w){u+='<rect x="18" y="'+(w.y-17)+'" width="60" height="34" rx="17" fill="#FFF8EC" stroke="#DB2E27" stroke-width="2"/><text x="48" y="'+(w.y+6)+'" font-size="16" font-weight="900" fill="#DB2E27" text-anchor="middle">'+w.t+'</text>'});
+      if(step===1&&!hold)u+='<path d="M'+DX+' '+(G-60)+'V'+G+'" stroke="#FFF8EC" stroke-width="2" stroke-dasharray="4 4"/>';
+      if(step===2)u+='<circle cx="80" cy="120" r="26" fill="#DB2E27" stroke="#F3E8D6" stroke-width="4"/><text x="80" y="126" font-size="16" font-weight="900" fill="#fff" text-anchor="middle">点火</text>';
+      ui.innerHTML=u;
+      ln.innerHTML=lantern(L.x,L.y,L.s,{wish:wish,lit:step>=3})+(step===1&&!hold?'<circle cx="'+f1(L.x)+'" cy="'+f1(L.y-30)+'" r="34" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>':'');
+      bar.style.width=(done?100:step/4*90)+'%'}
+    draw();
+    function pickW(w){wish=w.t;step=1;say(msg,'願いは「'+w.t+'」だね。<b>天灯を煙突の入り口へ</b>運んで、真ん中で離そう。');draw()}
+    function place(){
+      var dx=L.x-DX,nearY=L.y>G-60;
+      if(Math.abs(dx)<22&&nearY){L.x=DX;L.y=G-4;step=2;say(msg,'ぴったり！左の<b>点火</b>を押そう。');return}
+      if(Math.abs(dx)<58&&nearY){L.x=HOME.x;L.y=HOME.y;say(msg,'<b>ふち</b>に引っかかった！もう一度、白い点線の<b>真ん中</b>に合わせよう。',1);return}
+      L.x=HOME.x;L.y=HOME.y;say(msg,'右の黒い<b>入り口</b>へ運ぼう。',1)}
+    function fire(){step=3;fly={t:0};say(msg,'火がついた！中の空気が温まって天灯が上がるよ…');
+      anim(function(dt){fly.t+=dt;var t=fly.t;
+        if(t<2.2)L.y=G-4-(G-4-58)*(t/2.2);
+        else if(t<2.8){if(!fly.top){fly.top=1;say(msg,'上に着いた！空気が冷めるとゆっくり下りるよ。')}}
+        else if(t<5.3)L.y=58+(G-4-58)*((t-2.8)/2.5);
+        else{done=true;step=4;draw();lvDone(area,i,l,msg,'ゆっくり下りたよ！飛んでいかないからまた使えるね！');return false}
+        draw()})}
+    drag(svg,function(t,p){if(done||step>=3)return;
+      if(step===0){if(t!=='down')return;var b=null,bd=30;W.forEach(function(w){var d=dist(p,{x:48,y:w.y});if(d<bd){bd=d;b=w}});
+        if(!b){say(msg,'まず左の<b>願い</b>を選ぼう。',1);return}pickW(b);return}
+      if(step===1){
+        if(t==='down'){if(dist(p,{x:L.x,y:L.y-30})<40){hold=1;L.x=p.x;L.y=p.y+18;draw()}else say(msg,'赤い点線の<b>天灯</b>を入り口まで運ぼう。',1);return}
+        if(t==='move'&&hold){L.x=clamp(p.x,50,272);L.y=clamp(p.y+18,60,G-4);draw();return}
+        if(t==='up'&&hold){hold=null;place();draw()}return}
+      if(step===2&&t==='down'){if(dist(p,{x:80,y:120})<34)fire();else say(msg,'左の赤い<b>点火</b>をタップしよう。',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで天灯を上げる手順を一つ進める。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();if(step===0)pickW(W[0]);else if(step===1){L.x=DX;L.y=G-4;place();draw()}else if(step===2)fire()}});
+    later(function(){if(!done&&step===0)say(msg,'左の<b>願い</b>を選ぼう。平安、健康、幸せのどれかな？')},6000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coffee Mission · Tainan Fruits</title>
+<meta name="description" content="Join a young farmer who grows coffee in Dongshan. Piece together the first coffee tree on Mt. Kantou, push the leaves aside to pick only red coffee cherries, twist one open to find two seeds, dry the cherries in the sun, shake a net to roast the beans, and drive up Route 175 to the coffee festival.">
+<link rel="canonical" href="https://tainanyo.tw/en/coffee.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/coffee.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/coffee.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/coffee.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/coffee.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/coffee.html">
+<meta property="og:title" content="Coffee Mission · Tainan Fruits">
+<meta property="og:description" content="Join a young farmer who grows coffee in Dongshan. Piece together the first coffee tree on Mt. Kantou, push the leaves aside to pick only red coffee cherries, twist one open to find two seeds, dry the cherries in the sun, shake a net to roast the beans, and drive up Route 175 to the coffee festival.">
+<meta property="og:image" content="https://tainanyo.tw/img/coffee.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coffee Mission · Tainan Fruits">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Coffee Mission","url":"https://tainanyo.tw/en/coffee.html","description":"Join a young farmer who grows coffee in Dongshan. Piece together the first coffee tree on Mt. Kantou, push the leaves aside to pick only red coffee cherries, twist one open to find two seeds, dry the cherries in the sun, shake a net to roast the beans, and drive up Route 175 to the coffee festival.","inLanguage":"en","image":"https://tainanyo.tw/img/coffee.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/coffee.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"東山（臺南市東山區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"東山區"},"geo":{"@type":"GeoCoordinates","latitude":23.3262,"longitude":120.4036}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Coffee Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of a Dongshan coffee farm"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between green and red fruit"><button type="button" data-era="past" aria-pressed="false">Green</button><button type="button" data-era="now" aria-pressed="true">Red</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var RED='#C8323A',REDD='#8E1F26',GRN='#8DB24E',BLK='#4A2E22',LEAFC='#4E8A3A',LEAFD='#3C6E2C',BEAN='#C9B27A';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 一顆Coffee fruit。c：red 熟、green 沒熟、black 過熟乾掉
+function cherry(x,y,r,c){var f=c==='green'?GRN:c==='black'?BLK:RED,k=c==='green'?'#5E7A30':c==='black'?'#2A1A12':REDD;
+  return '<g transform="translate('+f1(x)+' '+f1(y)+')"><ellipse rx="'+f1(r)+'" ry="'+f1(r*1.12)+'" fill="'+f+'" stroke="'+k+'" stroke-width="'+f1(r*.1)+'"/><circle cx="'+f1(r*.1)+'" cy="'+f1(r*1)+'" r="'+f1(r*.18)+'" fill="'+k+'"/><path d="M'+f1(-r*.45)+' '+f1(-r*.4)+'Q'+f1(-r*.55)+' 0 '+f1(-r*.35)+' '+f1(r*.35)+'" stroke="#fff" stroke-opacity=".45" stroke-width="'+f1(r*.18)+'" fill="none" stroke-linecap="round"/></g>'}
+// 一顆coffee beans（平的那面朝外看得到中間的線）
+function bean(x,y,s,c,rot){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(rot||0)+') scale('+f1(s)+')"><ellipse rx="7" ry="9.5" fill="'+(c||BEAN)+'" stroke="#7A6030" stroke-width=".8"/><path d="M0 -8Q-2.4 -3 0 0Q2.4 3 0 8" stroke="#7A6030" stroke-width="1" fill="none"/></g>'}
+// 咖啡樹（地圖上的小樹）
+function bush(x,y,s,c){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><ellipse rx="10" ry="8" fill="'+LEAFD+'"/><ellipse cx="-2" cy="-2" rx="6" ry="4" fill="'+LEAFC+'"/>';
+  if(c)h+='<circle cx="-4" cy="2" r="1.8" fill="'+c+'"/><circle cx="3" cy="3" r="1.8" fill="'+c+'"/><circle cx="5" cy="-2" r="1.6" fill="'+c+'"/>';return h+'</g>'}
+// longan trees
+function longan(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-3 0L-2 -16H2L3 0Z" fill="#7A5A3A"/><ellipse cy="-26" rx="20" ry="14" fill="#3E6E34"/><ellipse cx="-6" cy="-30" rx="11" ry="7" fill="#4E8A3A"/></g>'}
+var ICON={
+  puzzle:'<path d="M-9 -9H-2Q-2 -12 0 -12Q2 -12 2 -9H9V-2Q12 -2 12 0Q12 2 9 2V9H-9Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  cherry:'<circle cx="-4" cy="3" r="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="5" cy="4" r="4.4" fill="none" stroke="#fff" stroke-width="2"/><path d="M-4 -2Q0 -10 8 -10M5 0Q4 -6 8 -10" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+  bean:'<ellipse cx="-4" rx="5" ry="7.5" fill="none" stroke="#fff" stroke-width="2"/><ellipse cx="5" rx="5" ry="7.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M-4 -6Q-6 0 -4 6M5 -6Q3 0 5 6" stroke="#fff" stroke-width="1.4" fill="none"/>',
+  sun:'<circle r="5" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 -11V-8M0 8V11M-11 0H-8M8 0H11M-8 -8L-6 -6M6 6L8 8M8 -8L6 -6M-6 6L-8 8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+  roast:'<ellipse cy="-1" rx="9" ry="3.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 -1H12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M-4 10Q-6 6 -3 4Q-2 7 0 5Q2 8 4 6Q5 9 3 10" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>',
+  road:'<path d="M-6 -10H6L10 -2L6 10H-6L-10 -2Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-4 -1H4M-4 3H4" stroke="#fff" stroke-width="1.6"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+// 開場的認Coffee fruit圖：一枝Coffee fruit，加上剖開的果子
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F1F0E2" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="170" width="1200" height="60" fill="#D8DDB8"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F1F0E2" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="34" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#F1F0E2" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="188" font-size="14" font-weight="700" fill="#5A6A2E" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Dongshan的山上，Route 175 彎彎曲曲穿過Farm，Mt. Kantou在東北邊；切到「Green」，Coffee fruit還是綠的
+var STOPS=[{lv:1,n:'Mt. Kantou',x:640,y:120,k:'mount'},{lv:2,n:'Farm',x:420,y:210,k:'farm'},{lv:3,n:'Inside',x:610,y:300,k:'open'},{lv:4,n:'Sun drying',x:270,y:410,k:'dry'},{lv:5,n:'Roasting',x:540,y:440,k:'roast'},{lv:6,n:'Route 175',x:165,y:490,k:'road'}];
+var ROAD='M-60 580C80 540 120 470 250 440S430 410 470 350S380 260 430 225S560 190 620 150S760 70 900 40';
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='mount')return t+'<path d="M-30 14L-6 -22L4 -10L12 -18L32 14Z" fill="#7FA05A" stroke="#4E6E34" stroke-width="1.2"/><path d="M-6 -22L-1 -14L4 -10L7 -14L12 -18" stroke="#fff" stroke-width="1.4" fill="none"/>'+bush(-10,10,.7,RED)+bush(10,10,.7,RED)+'</g>';
+  if(s.k==='farm')return t+longan(-18,12,.8)+bush(4,8,1.3,RED)+bush(20,10,1.1,RED)+'</g>';
+  if(s.k==='open')return t+cherry(-8,2,8,'red')+bean(10,0,.9)+bean(20,2,.9,null,10)+'</g>';
+  if(s.k==='dry')return t+'<rect x="-26" y="-4" width="52" height="14" rx="2" fill="#B88A55" stroke="#7A5530" stroke-width="1"/>'+[-18,-10,-2,6,14].map(function(x,k){return cherry(x+2,2,3.2,k%2?'red':'black')}).join('')+'<circle cx="20" cy="-18" r="7" fill="#F7D35A"/></g>';
+  if(s.k==='roast')return t+'<path d="M-14 12Q-16 4 -10 0Q-8 6 -4 2Q0 8 4 2Q8 6 10 0Q16 4 14 12Z" fill="#F29A3A"/><ellipse cy="-4" rx="18" ry="6" fill="#8A949A" stroke="#5E676C" stroke-width="1"/><path d="M18 -4H32" stroke="#8A6A3A" stroke-width="3" stroke-linecap="round"/>'+bean(-6,-6,.5,'#8A5A32')+bean(4,-6,.5,'#8A5A32')+'</g>';
+  return t+'<path d="M-14 -16H14L20 -4L14 14H-14L-20 -4Z" fill="#fff" stroke="#2E6A80" stroke-width="2"/><text y="3" font-size="12" font-weight="700" fill="#2E6A80" text-anchor="middle">175</text></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#E4E2C4"/>';
+  // 山
+  h+='<path d="M-400 360Q-100 260 120 300Q300 200 480 240Q600 80 760 120Q900 60 1200 100V-300H-400Z" fill="#CFD8A8"/><path d="M400 -300Q560 40 640 100Q720 40 900 60V-300Z" fill="#B8C890"/><g id="trees"></g><g id="past"><g id="frPast"></g></g><g id="now"><g id="frNow"></g></g>';
+  h+='<path d="'+ROAD+'" stroke="#F5EEDC" stroke-width="16" fill="none" stroke-linecap="round"/><path d="'+ROAD+'" stroke="#E0D2B0" stroke-width="2" fill="none" stroke-dasharray="8 8"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||'#E4E2C4')+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Dongshan',230,270,26,'#7A4A2E','#D8DDB0')+T('Route 175',740,96,15,'#2E6A80','#CFD8A8');
+  h+='<g transform="translate(90 400)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+='<g id="eraT">'+T('',420,575,15,'#6C2024')+'</g>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+24)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+24)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+34)+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function near(x,y,w,hh){return STOPS.some(function(s){return Math.abs(s.x-x)<w&&Math.abs(s.y-y)<hh})}
+function decorate(){
+  var r=rnd(17),t='',p='',q='';
+  for(var x=10;x<820;x+=34)for(var y=60;y<560;y+=30){
+    var cx=x+(r()-.5)*10,cy=y+(r()-.5)*8;
+    if(near(cx,cy,64,62))continue;
+    if(Math.abs(cx-230)<50&&Math.abs(cy-262)<24)continue; // Dongshan
+    if(Math.abs(cx-740)<50&&Math.abs(cy-90)<18)continue;
+    if(Math.abs(cx-90)<26&&Math.abs(cy-400)<26)continue;
+    if(cy>540&&Math.abs(cx-420)<200)continue;
+    if(r()<.5)continue;
+    if(r()<.12){t+=longan(cx,cy+8,.6);continue}
+    t+=bush(cx,cy,1);
+    q+='<g transform="translate('+f1(cx)+' '+f1(cy)+')"><circle cx="-4" cy="2" r="1.8" fill="'+RED+'"/><circle cx="3" cy="3" r="1.8" fill="'+RED+'"/><circle cx="5" cy="-2" r="1.6" fill="'+RED+'"/></g>';
+    p+='<g transform="translate('+f1(cx)+' '+f1(cy)+')"><circle cx="-4" cy="2" r="1.8" fill="'+GRN+'"/><circle cx="3" cy="3" r="1.8" fill="'+GRN+'"/><circle cx="5" cy="-2" r="1.6" fill="'+GRN+'"/></g>';
+  }
+  map.querySelector('#trees').innerHTML=t;
+  map.querySelector('#frPast').innerHTML=p;
+  map.querySelector('#frNow').innerHTML=q;
+  var e=map.querySelector('#eraT text');
+  new MutationObserver(function(){e.textContent=map.classList.contains('now')?'Red fruit: pick one by one':'Green fruit: still growing'}).observe(map,{attributes:true,attributeFilter:['class']});
+  e.textContent='Red fruit: pick one by one';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[25,-45,720,720],kick:'Coffee Mission',h:'A splash of red in Dongshan',
+   html:'<p>In fall, fruit on coffee trees in the hills of <b>Dongshan</b>, Tainan, turns <b>red</b>. Each ripe fruit looks like a little cherry. It’s called a <b>coffee cherry</b>.</p><p>Dongshan holds a <b>coffee festival</b> around <b>October</b> each year.</p><p class="task">Join a <b>young grower</b> to see how red fruit becomes coffee beans. Earn a stamp at each stop!</p>',
+   after:'<p class="note">Switch between <b>green and red</b> fruit at the top right.<br>Note: Coffee contains caffeine. Kids, enjoy the smell and skip the drink.<br>For grown-ups: Fruit turns red in fall. Harvest peaks in winter. Please don’t enter farms or pick without permission.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Mt. Kantou in the Japanese period',h:'How coffee came to Dongshan',
+   html:'<p>During the Japanese period, <b>Zeng Lyu-bo</b> from <b>Nanshi</b> in Dongshan worked on a Japanese <b>coffee research farm</b>.</p><p>He brought <b>coffee seedlings</b> home and planted them on <b>Mt. Kantou</b>. That’s how it all began!</p><p class="note">For grown-ups: A 2007 Soil and Water Conservation Bureau article describes Arabica grown mainly at 500–800 m on Mt. Kantou near Nanshi and Gaoyuan.</p>',
+   task:'Tap a tile <b>next to the gap</b> to slide it. Make the <b>coffee tree on Mt. Kantou</b>. Copy the picture on the left.',game:'slide',stamp:['puzzle','Mountain puzzle'],
+   win:'Done! Mt. Kantou’s coffee trees started with the seedlings Zeng brought home.',
+   why:['Where did Zeng learn to grow coffee?','He learned at a Japanese <b>coffee research farm</b> and took <b>seedlings</b> home. Today coffee grows at about <b>500–800 m</b> above sea level.'],
+   q:{t:'When did coffee growing begin in Dongshan?',o:['The Japanese period','Last year','A hundred years from now'],a:0,hint:'When did Zeng work at the farm?',
+      e:'Yes! During the <b>Japanese period</b>, Zeng brought seedlings to <b>Mt. Kantou</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Farm in fall and winter',h:'Part the leaves. Pick red!',
+   html:'<p>Many coffee trees grow beneath <b>longan trees</b>. Look behind the <b>leaves</b> for fruit.</p><p>One branch can have <b>red</b>, <b>green</b> and dried <b>black</b> fruit. Pick only <b>red</b> ones. Come back for the green ones in a few days.</p><p class="note">For grown-ups: Foodnext describes longan shade. Overseas harvest guides explain mixed ripeness and picking in rounds.</p>',
+   task:'<b>Swipe sideways</b> to part the leaves. Tap <b>8 red cherries</b> to pick them!',game:'pick',stamp:['cherry','Red cherries'],
+   win:'Eight red cherries! The green ones will turn red in a few days.',
+   why:['Why pick in several rounds?','They ripen at different times. <b>Ripe red cherries</b> make sweet, fragrant coffee. Green ones taste grassy and bitter.'],
+   q:{t:'Which color means ready to pick?',o:['Red','Green','Black'],a:0,hint:'What color is a ripe cherry?',
+      e:'Right! A ripe coffee cherry is <b>red</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Inside the cherry',h:'Twist to find two seeds',
+   html:'<p>What’s inside a red coffee cherry?</p><p><b>Two seeds</b> sit with their flat sides together. Those are <b>coffee beans</b>!</p>',
+   task:'<b>Twist</b> with two fingers or trace a circle with one. Open <b>3 cherries</b>!',game:'twist',stamp:['bean','Two seeds'],
+   win:'All three open! Two seeds in each, flat sides together.',
+   why:['Are coffee beans really beans?','They’re <b>seeds</b> inside a fruit. They just look like beans!']},
+  {cam:[0,0,300,225],kick:'Level 4 · Drying by Route 175',h:'Follow the sunshine',
+   html:'<p>Time to <b>dry</b> the cherries. Along <b>Route 175</b> you’ll often see farmers drying fruit beside the road.</p><p>Drying the whole fruit before taking out the seeds is the <b>natural process</b>. Watch the tree shadows move with the sun!</p><p class="note">For grown-ups: In the washed process, growers remove the skin and pulp, ferment and wash the seeds, then dry them.</p>',
+   task:'Drag the <b>drying tray</b> left and right. Keep it in the <b>sun</b> until the fruit turns <b>dark brown</b>!',game:'sun',stamp:['sun','Sun-dried'],
+   win:'Dry and hard! The cherries are dark brown. Now we can take the seeds out.',
+   why:['Why do shadows move?','The sun crosses the sky from <b>east</b> to <b>west</b>. As it moves, shadows change direction.'],
+   q:{t:'How does the natural process work?',o:['Dry whole cherries with the skin on','Peel them before drying','Put them in the fridge'],a:0,hint:'Did you dry the whole red fruit?',
+      e:'Right! Dry <b>whole cherries</b>, then take out the seeds.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Roasting',h:'Keep shaking!',
+   html:'<p>Once dried and shelled, <b>green beans</b> are <b>pale green</b>. They don’t smell like coffee yet.</p><p><b>Roast</b> them over heat. They turn <b>yellow</b>, then <b>brown</b>. Hear that <b>pop, pop</b>? It’s the <b>first crack</b>!</p><p class="note">Only grown-ups should handle the hot fire and roaster. Coffee contains caffeine. Kids, just enjoy the smell.<br>For grown-ups: Taiwan’s FDA advises children to avoid or limit caffeinated drinks. The first crack is a series of pops at about 185–195°C.</p>',
+   task:'Shake the <b>roasting basket</b> <b>side to side</b> over the fire until you hear <b>pops</b>. Stop too long and the beans burn!',game:'roast',stamp:['roast','Roasted'],
+   win:'Pop, pop! First crack! The beans are brown and fragrant. The grower pours them out to cool.',
+   why:['Why keep shaking?','One side would <b>burn</b> while the other stayed raw. Shaking cooks every bean <b>evenly</b>.'],
+   q:{t:'How do beans change color?',o:['Green → yellow → brown','Brown → green','Always white'],a:0,hint:'What color were they at first?',
+      e:'Right! <b>Green</b> to <b>yellow</b> to <b>brown</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Coffee Road in October',h:'Route 175 to the festival',
+   html:'<p>Dongshan’s <b>Route 175</b> runs for about 20 km. It has so many <b>cafés</b> that people call it <b>Coffee Road</b>.</p><p>Every <b>October</b> or so, Dongshan holds a <b>coffee festival</b>. Let’s bring our roasted beans!</p><p class="note">For grown-ups: Tainan began specialty coffee judging in 2013. Dongshan’s festival is around October. Check the dates and location before visiting. Drive carefully on winding roads.</p>',
+   task:'Set the route! <b>Swipe up or down</b> on each digit or tap above or below it. Dial <b>1, 7, 5</b>!',game:'dial',stamp:['road','On Coffee Road'],
+   win:'Off we go! Route 175 winds uphill past café after café. The air smells like coffee.',
+   why:['Why call it Coffee Road?','Route 175 passes many <b>coffee farms</b> and <b>cafés</b> in Dongshan’s hills.'],
+   q:{t:'When is Dongshan’s coffee festival?',o:['Around October','July','Lunar New Year'],a:0,hint:'It’s the month in this level!',
+      e:'Yes! Around <b>October</b> every year.'}},
+  {cam:[25,-45,720,720],kick:'Mission complete',h:'From red fruit to coffee aroma',
+   html:'<p>From the first trees on Mt. Kantou, you picked red fruit, found two seeds, followed the sun, shook the roaster and took Route 175 to the festival. Think of Dongshan next time you smell coffee!</p>',game:'end'}
+];
+
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F2E0',W_LAND='#F1E6CC';
+var WORDS={
+  'coffee cherry':['A ripe coffee fruit is bright red like a cherry.','<path d="M-30 -14Q0 -20 30 -12" stroke="#7A5A3A" stroke-width="2.4" fill="none"/>'+cherry(-14,0,8,'red')+cherry(4,2,8,'red')+cherry(20,-2,7,'green'),W_SKY],
+  'longan trees':['Many Dongshan coffee trees grow under these fruit trees.',longan(0,0,1)+bush(14,0,.6),W_SKY],
+  'coffee beans':['The two seeds inside a coffee cherry sit flat sides together.',cherry(-18,0,11,'red')+bean(8,0,1,null,-10)+bean(24,0,1,null,10),W_SKY],
+  'natural process':['Dry the whole cherry in the sun, then remove the seeds.','<circle cx="22" cy="-26" r="10" fill="#F5C842"/><rect x="-36" y="4" width="64" height="10" rx="3" fill="#B88A50"/>'+cherry(-24,0,4,'black')+cherry(-14,0,4,'red')+cherry(-4,0,4,'black')+cherry(6,0,4,'red')+cherry(16,0,4,'black'),W_LAND],
+  'drying tray':['A big tray for drying cherries. Keep it in the sun, away from shade.','<rect x="-36" y="0" width="72" height="10" rx="3" fill="#B88A50"/>'+cherry(-24,-4,4.5,'red')+cherry(-12,-4,4.5,'red')+cherry(0,-4,4.5,'black')+cherry(12,-4,4.5,'red')+cherry(24,-4,4.5,'black'),W_LAND],
+  'green beans':['Dried and shelled coffee seeds. They’re pale green and don’t smell like coffee yet.',bean(-8,0,1,'#C9CF9A',-10)+bean(8,0,1,'#C9CF9A',10),W_LAND],
+  'first crack':['The first popping sounds the beans make as they roast.',bean(-6,4,1,'#8A5A30',-10)+'<text x="12" y="-8" font-size="10" font-weight="900" fill="#DB2E27">Pop!</text>',W_LAND],
+  'roasting basket':['A mesh basket for roasting beans. Shaking it over the fire keeps them from burning.','<path d="M-26 -4H18V10Q18 18 -4 18Q-26 18 -26 10Z" fill="#C8C8C0" stroke="#7A7A74" stroke-width="1.4"/><path d="M-20 -4V16M-12 -4V18M-4 -4V18M4 -4V18M12 -4V16" stroke="#9A9A94" stroke-width=".8"/><path d="M18 2H42" stroke="#7A5A3A" stroke-width="4" stroke-linecap="round"/>'+bean(-14,6,.6,'#C9A060')+bean(0,8,.6,'#B88A50')+'<path d="M-14 34Q-10 24 -6 30Q-2 20 2 30Q6 24 8 34Z" fill="#F08A3A"/>',W_LAND],
+  'Coffee Road':['Dongshan’s Route 175 stretches about 20 km past coffee farms and cafés.','<path d="M-40 34Q-10 20 -14 0T10 -24T34 -40" stroke="#9A9A94" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-40 34Q-10 20 -14 0T10 -24T34 -40" stroke="#fff" stroke-width="1.4" stroke-dasharray="4 4" fill="none"/><rect x="10" y="4" width="26" height="14" rx="3" fill="#2E6AA8"/><text x="23" y="15" font-size="10" font-weight="900" fill="#fff" text-anchor="middle">175</text>'+bush(-26,-10,.5),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0": [["Dongshan District", "Dongshan District, Tainan"]], "1": [["Mt. Kantou", "Mt. Kantou, Dongshan, Tainan"]], "6": [["Dongshan Coffee Road (Route 175)", "Dongshan Coffee Road 175 Tainan"]]};
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-coffee';
+var NOTE='For grown-ups: Map not to scale. Taiwan’s FDA advises children to avoid or limit caffeine. Let kids enjoy the aroma. Please don’t enter farms or pick fruit without permission.<br>Sources: Soil and Water Conservation Bureau (2007) on Zeng, Mt. Kantou, Nanshi, Gaoyuan, elevation and Arabica. Foodnext on Route 175, the festival, longan trees and roadside drying. Smile Taiwan and Dongshan Coffee Road guide on harvest and distance. China Medical University and The News Lens on fruit and seeds. Coffee Review and Red Cherry Project reports on ripeness and picking. TVBS Health on processing and FDA guidance. Manager Today and Foodnext on roasting and first crack.';
+
+
+var GAMES={
+  start:function(area){
+    var art='<path d="M20 70Q90 60 150 74" stroke="#7A5A3A" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+      '<ellipse cx="44" cy="54" rx="20" ry="8" fill="'+LEAFC+'" transform="rotate(-20 44 54)"/><ellipse cx="128" cy="96" rx="20" ry="8" fill="'+LEAFD+'" transform="rotate(25 128 96)"/>'+
+      cherry(66,84,11,'red')+cherry(86,90,11,'red')+cherry(106,84,11,'red')+cherry(96,104,10,'green')+cherry(76,106,10,'red')+
+      '<g transform="translate(236 102)"><ellipse rx="34" ry="38" fill="'+RED+'" stroke="'+REDD+'" stroke-width="2"/><ellipse rx="27" ry="31" fill="#F2D9B0"/></g>'+bean(224,102,2.1)+bean(248,102,2.1,null,180);
+    setScene(idCard('Coffee fruit','Dongshan · Red in fall',art,[['Cherry red',86,152,86,118],['Two seeds',236,164,236,142],['Seeds are beans',236,62,248,82]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：滑動拼圖，Mountain puzzle的咖啡樹 */
+  slide:function(area,i,l){
+    var S=54,X0=106,Y0=14,b=[0,1,2,3,4,5,6,7,-1],done=false,moves=0,last=-1;
+    var pic='<rect width="162" height="162" fill="#DDEFF4"/><circle cx="130" cy="30" r="14" fill="#F7D35A"/><path d="M-10 110L50 30L80 62L104 40L172 110V170H-10Z" fill="#7FA05A"/><path d="M50 30L62 46L80 62L92 50L104 40" stroke="#fff" stroke-width="3" fill="none"/>'+
+      '<text x="78" y="96" font-size="17" font-weight="900" fill="#fff" text-anchor="middle" font-family="Noto Serif,serif">Mt. Kantou</text><rect y="122" width="162" height="40" fill="#B8C890"/>'+
+      [[24,128],[60,134],[100,128],[138,134]].map(function(p){return bush(p[0],p[1],2.2,RED)}).join('')+'<path d="M8 160H154" stroke="#8A6A3A" stroke-width="2"/>';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F1F0E2"><defs><g id="kpic">'+pic+'</g></defs><rect x="-400" y="182" width="1200" height="40" fill="#D8DDB8"/>'+
+      '<text x="51" y="52" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">Goal</text><svg x="14" y="60" width="74" height="74" viewBox="0 0 162 162"><use href="#kpic"/></svg><rect x="14" y="60" width="74" height="74" fill="none" stroke="#BD9558" stroke-width="1.4"/>'+
+      '<rect x="'+(X0-4)+'" y="'+(Y0-4)+'" width="'+(S*3+8)+'" height="'+(S*3+8)+'" rx="6" fill="#8A6A3A"/><rect x="'+X0+'" y="'+Y0+'" width="'+(S*3)+'" height="'+(S*3)+'" fill="#5E4A32"/><g id="tl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tl=svg.querySelector('#tl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function nb(c){var r=Math.floor(c/3),q=c%3,o=[];if(r>0)o.push(c-3);if(r<2)o.push(c+3);if(q>0)o.push(c-1);if(q<2)o.push(c+1);return o}
+    function empty(){return b.indexOf(-1)}
+    function swap(c){var e=empty();b[e]=b[c];b[c]=-1}
+    // 從排好的樣子隨便滑幾步打亂（一定解得開）
+    var prev=-1;for(var k=0;k<6;k++){var e=empty(),o=nb(e).filter(function(c){return c!==prev}),c=o[Math.floor(Math.random()*o.length)];prev=e;swap(c)}
+    while(b.every(function(t,c){return c===8||t===c})){swap(nb(empty())[0])}
+    function good(){var n=0;for(var c=0;c<8;c++)if(b[c]===c)n++;return n}
+    function draw(){
+      tl.innerHTML=b.map(function(t,c){if(t<0)return '';var x=X0+(c%3)*S,y=Y0+Math.floor(c/3)*S,sx=(t%3)*S,sy=Math.floor(t/3)*S;
+        return '<svg x="'+x+'" y="'+y+'" width="'+S+'" height="'+S+'" viewBox="'+sx+' '+sy+' '+S+' '+S+'"><use href="#kpic"/></svg><rect x="'+(x+.5)+'" y="'+(y+.5)+'" width="'+(S-1)+'" height="'+(S-1)+'" fill="none" stroke="#FFF8EC" stroke-width="1.6"/>'}).join('');
+      if(!done)bar.style.width=f1(good()/8*100)+'%';
+    }
+    draw();
+    function solved(){return b.slice(0,8).every(function(t,c){return t===c})}
+    function tap(c){
+      if(done)return;var e=empty();
+      if(nb(e).indexOf(c)<0){if(c!==e)say(msg,'Tap a tile <b>beside the gap</b>, above, below, left or right.',1);return}
+      swap(c);moves++;draw();
+      if(solved()){done=true;b[8]=8;draw();bar.style.width='100%';say(msg,'Solved!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1100)}
+      else if(moves===1)say(msg,'It slid! Match the picture on the left one tile at a time.');
+    }
+    svg.addEventListener('pointerdown',function(e){var p=toSvg(svg,e),c=Math.floor((p.x-X0)/S),r=Math.floor((p.y-Y0)/S);if(c<0||c>2||r<0||r>2)return;tap(r*3+c)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to solve the puzzle');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();b=[0,1,2,3,4,5,6,-1,7];tap(8);}});
+    later(function(){if(!moves&&!done)say(msg,'Find the dark <b>gap</b>. Tap a tile beside it to slide it in.')},8000);
+  },
+
+  /* 第 2 關：左右撥開葉子，只摘Red的Coffee fruit */
+  pick:function(area,i,l){
+    var C=[{x:66,y:62,c:['red','red','green']},{x:160,y:52,c:['red','green','black']},{x:254,y:64,c:['red','red','black']},{x:104,y:126,c:['green','red','black']},{x:216,y:128,c:['red','red','green']}],
+      N=8,n=0,done=false,st=null,moved=0,raf=0,last=performance.now(),fly=[];
+    C.forEach(function(g){g.o=0;g.k=g.c.map(function(c,j){return {c:c,x:g.x+(j-1)*25,y:g.y+(j===1?8:0),on:1}})});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF1E6"><rect x="-400" y="166" width="1200" height="80" fill="#CDBB8E"/>'+
+      '<path d="M-20 40Q80 30 160 44T340 40M60 60Q80 100 104 120M200 50Q220 100 216 122" stroke="#7A5A3A" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+      '<g id="lb"></g><g id="ck"></g><g id="lf"></g><path d="M134 158H186L180 182H140Z" fill="#B88A55" stroke="#7A5530" stroke-width="1.2"/><g id="bk"></g><g id="fl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ck=svg.querySelector('#ck'),lf=svg.querySelector('#lf'),lb=svg.querySelector('#lb'),bk=svg.querySelector('#bk'),flG=svg.querySelector('#fl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function leaf(x,y,a,c){return '<ellipse cx="'+f1(x)+'" cy="'+f1(y)+'" rx="27" ry="13" fill="'+c+'" stroke="#2C501E" stroke-width=".8" transform="rotate('+a+' '+f1(x)+' '+f1(y)+')"/><path d="M'+f1(x-22)+' '+f1(y)+'H'+f1(x+22)+'" stroke="#2C501E" stroke-width=".8" transform="rotate('+a+' '+f1(x)+' '+f1(y)+')"/>'}
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      C.forEach(function(g){if(g.open&&g.o<1)g.o=Math.min(1,g.o+dt*4)});
+      ck.innerHTML=C.map(function(g){return g.k.filter(function(k){return k.on}).map(function(k){return cherry(k.x,k.y,11,k.c)}).join('')}).join('');
+      var LF=function(g){var d=g.o*44;return leaf(g.x-8-d,g.y+2-g.o*16,-15-g.o*30,LEAFC)+leaf(g.x+8+d,g.y+2-g.o*16,15+g.o*30,LEAFD)};lf.innerHTML=C.filter(function(g){return g.o<.6}).map(LF).join('');lb.innerHTML=C.filter(function(g){return g.o>=.6}).map(LF).join('');
+      fly=fly.filter(function(o){o.t+=dt/.5;return o.t<1});
+      flG.innerHTML=fly.map(function(o){var q=o.t;return cherry(o.x+(160-o.x)*q,o.y+(162-o.y)*q-30*Math.sin(Math.PI*q),9*(1-q*.4),'red')}).join('');
+      bk.innerHTML=n?Array.apply(null,{length:n}).map(function(_,j){return cherry(144+(j%4)*10,162+(j>3?-6:0),5,'red')}).join(''):'';
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function openNear(p){var g=null,bd=40;C.forEach(function(o){var d=Math.hypot(p.x-o.x,p.y-o.y);if(!o.open&&d<bd){bd=d;g=o}});if(g){g.open=1;if(C.filter(function(o){return o.open}).length===1)say(msg,'There’s the fruit! Tap only <b>red</b> cherries.')}return g}
+    function tap(p){
+      var best=null,bd=22;C.forEach(function(g){g.k.forEach(function(k){if(!k.on)return;var d=Math.hypot(p.x-k.x,p.y-k.y);if(d<bd){bd=d;best={g:g,k:k}}})});
+      if(!best){if(C.some(function(g){return !g.open&&Math.hypot(p.x-g.x,p.y-g.y)<36}))say(msg,'<b>Swipe sideways</b> to part the leaves first.',1);return}
+      if(!best.g.open){say(msg,'Leaves in the way! <b>Swipe sideways</b> first.',1);return}
+      var k=best.k;
+      if(k.c==='green'){say(msg,'Still <b>green</b>. Leave it a few more days.',1);return}
+      if(k.c==='black'){say(msg,'<b>Dry and black</b>. Too ripe!',1);return}
+      k.on=0;fly.push({x:k.x,y:k.y,t:0});n++;bar.style.width=(n/N*100)+'%';
+      if(n>=N){done=true;say(msg,'All picked!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1000)}
+      else say(msg,'One red cherry! Just '+(N-n)+' more.');
+    }
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){st=p;moved=0;return}
+      if(!st)return;
+      if(t==='move'){moved=Math.max(moved,Math.abs(p.x-st.x));if(Math.abs(p.x-st.x)>22){openNear(st)||openNear(p)}return}
+      if(t==='up'){if(moved<10)tap(p);st=null}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to part leaves and pick a red cherry');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var g=C.filter(function(o){return o.k.some(function(k){return k.on&&k.c==='red'})})[0];if(!g)return;g.open=1;g.o=1;var k=g.k.filter(function(k){return k.on&&k.c==='red'})[0];tap({x:k.x,y:k.y})}});
+    later(function(){if(!n&&!done&&!C.some(function(g){return g.open}))say(msg,'Press the <b>leaves</b> and slide left or right.')},8000);
+  },
+
+  /* 第 3 關：扭開Coffee fruit，Two seeds */
+  twist:function(area,i,l){
+    var CX=160,CY=94,acc=0,NEED=110,n=0,N=3,done=false,open=0,ptrs={},prevA=null,raf=0,last=performance.now(),busy=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6EEDF"><defs><clipPath id="cTop"><rect x="-400" y="-400" width="1200" height="'+(400+CY)+'"/></clipPath><clipPath id="cBot"><rect x="-400" y="'+CY+'" width="1200" height="600"/></clipPath></defs>'+
+      '<rect x="-400" y="156" width="1200" height="120" fill="#C9A774"/><g id="bn"></g><g id="hv"></g><g id="dn"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bn=svg.querySelector('#bn'),hv=svg.querySelector('#hv'),dn=svg.querySelector('#dn');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function half(clip,rot,dx,dy){return '<g transform="translate('+f1(dx)+' '+f1(dy)+') rotate('+f1(rot)+' '+CX+' '+CY+')"><g clip-path="url(#'+clip+')"><ellipse cx="'+CX+'" cy="'+CY+'" rx="46" ry="52" fill="'+RED+'" stroke="'+REDD+'" stroke-width="3"/><ellipse cx="'+CX+'" cy="'+CY+'" rx="38" ry="44" fill="'+(open?'#F2D9B0':RED)+'"/>'+(clip==='cTop'?'<path d="M'+CX+' '+(CY-52)+'Q'+(CX+4)+' '+(CY-64)+' '+(CX+12)+' '+(CY-68)+'" stroke="#6E7A3A" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M'+(CX-26)+' '+(CY-28)+'Q'+(CX-32)+' '+(CY-8)+' '+(CX-26)+' '+(CY+4)+'" stroke="#fff" stroke-opacity=".4" stroke-width="5" fill="none" stroke-linecap="round"/>':'<circle cx="'+(CX+4)+'" cy="'+(CY+48)+'" r="6" fill="'+REDD+'"/>')+'</g></g>'}
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      if(open&&open<1)open=Math.min(1,open+dt*2.5);
+      var tw=Math.min(acc,NEED)*.35;
+      bn.innerHTML=open?bean(CX-14,CY,3,null,0)+bean(CX+14,CY,3,null,180):'';
+      hv.innerHTML=open?half('cTop',-18*open,-40*open,-22*open)+half('cBot',18*open,40*open,22*open):half('cTop',tw,0,0)+half('cBot',-tw,0,0);
+      dn.innerHTML=Array.apply(null,{length:N}).map(function(_,j){return '<circle cx="'+(140+j*20)+'" cy="174" r="6" fill="'+(j<n?'#3F6B2E':'#fff')+'" stroke="#8A6A3A" stroke-width="1.2"/>'}).join('');
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function prog(){bar.style.width=f1((n+(open?0:Math.min(1,acc/NEED)))/N*100)+'%'}
+    function addRot(d){if(busy||done)return;if(Math.abs(d)>1)return;acc+=Math.abs(d)*57.3;prog();if(acc>=NEED)pop()}
+    function pop(){busy=true;open=.01;n++;prog();
+      if(n>=N){done=true;say(msg,'Open! Two seeds, flat sides together.');later(function(){say(msg,l.win);finish(i)},1300)}
+      else{say(msg,'Open! <b>Two seeds</b> fit together. Those are <b>coffee beans</b>. Twist another!');later(function(){open=0;acc=0;busy=false;prog()},1600)}}
+    function ang(p){return Math.atan2(p.y-CY,p.x-CX)}
+    svg.style.touchAction='none';
+    svg.addEventListener('pointerdown',function(e){var p=toSvg(svg,e);ptrs[e.pointerId]=p;try{svg.setPointerCapture(e.pointerId)}catch(_){}prevA=null});
+    svg.addEventListener('pointermove',function(e){if(!ptrs[e.pointerId])return;var p=toSvg(svg,e);ptrs[e.pointerId]=p;var k=Object.keys(ptrs);
+      var a;if(k.length>=2){var A=ptrs[k[0]],B=ptrs[k[1]];a=Math.atan2(B.y-A.y,B.x-A.x)}else{if(Math.hypot(p.x-CX,p.y-CY)<12)return;a=ang(p)}
+      if(prevA!==null){var d=a-prevA;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;addRot(d)}prevA=a});
+    ['pointerup','pointercancel'].forEach(function(t){svg.addEventListener(t,function(e){delete ptrs[e.pointerId];prevA=null})});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to open one cherry');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!busy){e.preventDefault();acc=NEED;pop()}});
+    later(function(){if(!n&&acc<20&&!done)say(msg,'<b>Circle the fruit</b> with one finger or <b>twist</b> with two like a bottle cap.')},8000);
+  },
+
+  /* 第 4 關：拖著drying tray，一直待在有太陽的地方 */
+  sun:function(area,i,l){
+    var T=[64,166,262],tx=160,dry=0,done=false,shadeT=0,raf=0,last=performance.now(),t0=performance.now(),said=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF4F7"><rect x="-400" y="134" width="1200" height="120" fill="#D9C9A0"/><g id="sn"></g><g id="sh"></g>'+T.map(function(x){return longan(x,134,1.5)}).join('')+'<g id="tr"></g><text id="tx" x="160" y="186" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#D9C9A0" stroke-width="4" paint-order="stroke"></text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sn=svg.querySelector('#sn'),sh=svg.querySelector('#sh'),tr=svg.querySelector('#tr'),txt=svg.querySelector('#tx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function mix(q){var a=[200,50,58],b=[74,46,34];return 'rgb('+a.map(function(v,k){return Math.round(v+(b[k]-v)*q)}).join(',')+')'}
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      var q=((now-t0)/1000/16)%1,sx=30+q*260,sy=40-Math.sin(Math.PI*q)*22;
+      sn.innerHTML='<circle cx="'+f1(sx)+'" cy="'+f1(sy)+'" r="13" fill="#F7D35A"/><circle cx="'+f1(sx)+'" cy="'+f1(sy)+'" r="19" fill="#F7D35A" opacity=".3"/>';
+      var S=T.map(function(x){return x+(x-sx)*.4});
+      sh.innerHTML=S.map(function(x){return '<ellipse cx="'+f1(x)+'" cy="152" rx="40" ry="12" fill="#6E6450" opacity=".45"/>'}).join('');
+      var shade=S.some(function(x){return Math.abs(x-tx)<44});
+      if(!done){if(shade){shadeT+=dt;if(shadeT>1.4&&said<3){said++;shadeT=-3;say(msg,'The tray is in the <b>shade</b>! Drag it into the sun.',1)}}else{shadeT=0;dry=Math.min(1,dry+dt/9)}
+        bar.style.width=f1(dry*100)+'%';txt.textContent=shade?'In shade':dry<.5?'Drying…':'Almost dry!';
+        if(dry>=1){done=true;txt.textContent='Dry!';say(msg,'Done drying!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1000)}}
+      var c=mix(dry),h='<rect x="'+f1(tx-40)+'" y="150" width="80" height="14" rx="2" fill="#B88A55" stroke="#7A5530" stroke-width="1.2"/>';
+      for(var k=0;k<8;k++)h+='<circle cx="'+f1(tx-31.5+k*9)+'" cy="'+(k%2?154:156)+'" r="4.6" fill="'+c+'" stroke="#3A2018" stroke-width=".5"/>';
+      tr.innerHTML=h;raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(t,p){if(done||t==='hover'||t==='up')return;tx=Math.max(50,Math.min(270,p.x))});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to dry the cherries');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();dry=1}});
+    later(function(){if(dry<.1&&!done)say(msg,'<b>Drag sideways</b>. Keep the tray in the <b>light</b>, away from the shadow.')},8000);
+  },
+
+  /* 第 5 關：拿著roasting basket在火上一直左右搖 */
+  roast:function(area,i,l){
+    var nx=160,prog=0,burn=0,moveE=0,lastX=160,done=false,cracked=false,raf=0,last=performance.now(),offT=0,pops=[],smoke=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F3EEE4"><rect x="-400" y="150" width="1200" height="120" fill="#8A7A70"/><rect x="104" y="124" width="112" height="28" rx="4" fill="#4A4A4A"/><g id="fi"></g><g id="nt"></g><g id="pp"></g><text id="tx" x="160" y="182" font-size="15" font-weight="700" fill="#fff" text-anchor="middle"></text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fi=svg.querySelector('#fi'),nt=svg.querySelector('#nt'),pp=svg.querySelector('#pp'),txt=svg.querySelector('#tx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var Bp=[[-24,-2],[-12,-5],[0,-3],[12,-6],[24,-2],[-18,4],[-6,3],[6,5],[18,3]];
+    function col(q){var st=[[157,179,106],[217,194,106],[138,90,50]],a,b,t;if(q<.5){a=st[0];b=st[1];t=q/.5}else{a=st[1];b=st[2];t=(q-.5)/.5}return 'rgb('+a.map(function(v,k){return Math.round(v+(b[k]-v)*t)}).join(',')+')'}
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      moveE=moveE*Math.exp(-3*dt);var over=Math.abs(nx-160)<50,moving=moveE>30;
+      if(!done){
+        if(over&&moving){prog=Math.min(1,prog+dt/8);burn=Math.max(0,burn-dt)}
+        else if(over){burn+=dt;if(burn>1.6){burn=0;prog=Math.max(0,prog-.06);smoke=1;say(msg,'Smoke! The beans <b>burned</b> a little. Keep <b>shaking sideways</b>.',1)}}
+        else{offT+=dt;if(offT>2.5){offT=-4;say(msg,'Shake over the <b>fire</b> to heat the beans.',1)}}
+        if(prog>=.85&&!cracked){cracked=true;say(msg,'Hear that? Pop, pop! First crack! Keep shaking a bit longer.')}
+        if(cracked&&Math.random()<dt*6)pops.push({x:nx+(Math.random()-.5)*50,y:70,t:0});
+        if(prog>=1){done=true;say(msg,'Roasted!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1200)}
+        bar.style.width=f1(prog*100)+'%';
+        txt.textContent=prog<.3?'Green beans':prog<.6?'Yellow now':prog<.85?'Brown now':'First crack!';
+      }
+      smoke=Math.max(0,smoke-dt*.6);
+      var fl='';for(var k=0;k<5;k++){var x=116+k*22,h=14+Math.sin(now/90+k*1.7)*5;fl+='<path d="M'+(x-8)+' 126Q'+(x-6)+' '+f1(126-h)+' '+x+' '+f1(122-h)+'Q'+(x+6)+' '+f1(126-h)+' '+(x+8)+' 126Z" fill="#F29A3A"/><path d="M'+(x-4)+' 126Q'+x+' '+f1(124-h*.6)+' '+(x+4)+' 126Z" fill="#F7D35A"/>'}
+      fi.innerHTML=fl;
+      var c=col(prog),jig=moving?1.5:0,h='<path d="M'+f1(nx+46)+' 88H'+f1(nx+96)+'" stroke="#8A6A3A" stroke-width="5" stroke-linecap="round"/><ellipse cx="'+f1(nx)+'" cy="90" rx="48" ry="14" fill="#C9D2D8" fill-opacity=".5" stroke="#6E777D" stroke-width="2"/>';
+      Bp.forEach(function(b,k){h+=bean(nx+b[0]+(Math.random()-.5)*jig,88+b[1]+(Math.random()-.5)*jig,.85,c,k*40)});
+      h+='<path d="M'+f1(nx-46)+' 90Q'+f1(nx)+' 112 '+f1(nx+46)+' 90" stroke="#6E777D" stroke-width="1.4" fill="none"/>';
+      if(smoke>0)h+='<g opacity="'+f1(smoke)+'"><circle cx="'+f1(nx-10)+'" cy="58" r="10" fill="#9A9A9A"/><circle cx="'+f1(nx+6)+'" cy="46" r="13" fill="#B0B0B0"/></g>';
+      nt.innerHTML=h;
+      pops=pops.filter(function(o){o.t+=dt;return o.t<.6});
+      pp.innerHTML=pops.map(function(o){return '<text x="'+f1(o.x)+'" y="'+f1(o.y-o.t*30)+'" font-size="15" font-weight="900" fill="#DB2E27" text-anchor="middle" opacity="'+f1(1-o.t/.6)+'">Pop</text>'}).join('');
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(t,p){if(done||t==='hover')return;if(t==='down'){lastX=p.x;return}if(t==='move'){var x=Math.max(70,Math.min(250,p.x));moveE+=Math.abs(x-lastX)*3;lastX=x;nx=x}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to roast the beans');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();prog=1}});
+    later(function(){if(prog<.05&&!done)say(msg,'Keep dragging <b>back and forth</b> over the fire to shake the basket.')},7000);
+  },
+
+  /* 第 6 關：上下滑數字，在導航上轉出 175 */
+  dial:function(area,i,l){
+    var D=[3,0,8],G=[1,7,5],X=[150,192,234],done=false,drv=0,act=null,acc=0,moved=0,raf=0,last=performance.now();
+    if(D.every(function(d,k){return d===G[k]}))D=[2,0,8];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF2F4"><rect x="-400" y="158" width="1200" height="100" fill="#CFD8A8"/>'+
+      '<path id="rd" d="M-10 176C40 166 70 186 120 176S200 164 240 176S300 184 330 172" stroke="#F5EEDC" stroke-width="9" fill="none"/>'+
+      '<rect x="72" y="24" width="190" height="124" rx="14" fill="#2E3A40"/><text x="167" y="44" font-size="14" font-weight="700" fill="#BFE3F0" text-anchor="middle">Which route?</text>'+
+      '<text x="106" y="102" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">Route</text><g id="wh"></g><g id="car"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wh=svg.querySelector('#wh'),car=svg.querySelector('#car'),rd=svg.querySelector('#rd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){
+      wh.innerHTML=D.map(function(d,k){var x=X[k],ok=d===G[k];return '<rect x="'+(x-18)+'" y="56" width="36" height="78" rx="8" fill="'+(ok?'#3F6B2E':'#46555C')+'"/>'+
+        '<text x="'+x+'" y="72" font-size="13" fill="#9AB0BC" text-anchor="middle">'+((d+1)%10)+'</text><text x="'+x+'" y="106" font-size="32" font-weight="900" fill="#fff" text-anchor="middle">'+d+'</text><text x="'+x+'" y="128" font-size="13" fill="#9AB0BC" text-anchor="middle">'+((d+9)%10)+'</text>'+
+        '<path d="M'+(x-6)+' 54L'+x+' 47L'+(x+6)+' 54Z" fill="#BFE3F0"/><path d="M'+(x-6)+' 136L'+x+' 143L'+(x+6)+' 136Z" fill="#BFE3F0"/>'}).join('');
+      var ok=D.filter(function(d,k){return d===G[k]}).length;if(!done)bar.style.width=f1(ok/3*90)+'%';
+    }
+    draw();
+    var L=rd.getTotalLength?rd.getTotalLength():300;
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      if(done&&drv<1)drv=Math.min(1,drv+dt/1.8);
+      var p=rd.getPointAtLength?rd.getPointAtLength(L*(.05+drv*.9)):{x:20+drv*280,y:176};
+      car.innerHTML='<g transform="translate('+f1(p.x)+' '+f1(p.y-6)+')"><rect x="-12" y="-6" width="24" height="10" rx="3" fill="#DB2E27"/><rect x="-7" y="-11" width="13" height="6" rx="2" fill="#F2B0A8"/><circle cx="-7" cy="5" r="3" fill="#2A2020"/><circle cx="7" cy="5" r="3" fill="#2A2020"/></g>';
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function step(k,d){if(done)return;D[k]=(D[k]+d+10)%10;draw();
+      if(D.every(function(v,j){return v===G[j]})){done=true;bar.style.width='100%';say(msg,'Route 175. Let’s go!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},2000)}}
+    function wheelAt(p){for(var k=0;k<3;k++)if(Math.abs(p.x-X[k])<22&&p.y>40&&p.y<150)return k;return -1}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){var w=wheelAt(p);moved=0;if(w<0){act=null;say(msg,'Swipe on the <b>digits</b> or tap above or below them.',1)}else act={k:w,y:p.y};return}
+      if(!act)return;
+      if(t==='move'){var dy=p.y-act.y;moved=Math.max(moved,Math.abs(dy));if(Math.abs(dy)>16){step(act.k,dy<0?1:-1);act.y=p.y}return}
+      if(t==='up'){if(moved<6)step(act.k,p.y<95?1:-1);act=null}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to set Route 175');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();D=[1,7,4];step(2,1)}});
+    later(function(){if(!done&&D.join('')==='308')say(msg,'<b>Swipe up</b> to raise a digit and <b>down</b> to lower it. You can also tap the little triangle above.')},8000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

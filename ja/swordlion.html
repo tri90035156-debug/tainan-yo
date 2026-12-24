@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>剣獅ミッション・安平老街</title>
+<meta name="description" content="おばあちゃんと安平の門の上にいる剣獅と屋根の風獅爺をさがそう。伝説の盾でどろぼうを追い払い、願いに合わせて剣をくわえさせよう。手紙を配り、海山館でびょうぶを置いて、自分だけの番地札も作ろう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/swordlion.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/swordlion.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/swordlion.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/swordlion.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/swordlion.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/swordlion.html">
+<meta property="og:title" content="剣獅ミッション・安平老街">
+<meta property="og:description" content="おばあちゃんと安平の門の上にいる剣獅と屋根の風獅爺をさがそう。伝説の盾でどろぼうを追い払い、願いに合わせて剣をくわえさせよう。手紙を配り、海山館でびょうぶを置いて、自分だけの番地札も作ろう。">
+<meta property="og:image" content="https://tainanyo.tw/img/swordlion.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="剣獅ミッション・安平老街">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"剣獅ミッション","url":"https://tainanyo.tw/ja/swordlion.html","description":"おばあちゃんと安平の門の上にいる剣獅と屋根の風獅爺をさがそう。伝説の盾でどろぼうを追い払い、願いに合わせて剣をくわえさせよう。手紙を配り、海山館でびょうぶを置いて、自分だけの番地札も作ろう。","inLanguage":"ja","image":"https://tainanyo.tw/img/swordlion.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/swordlion.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"安平（臺南市安平區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"安平區"},"geo":{"@type":"GeoCoordinates","latitude":23.0016,"longitude":120.1605}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>剣獅ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="安平老街のイラスト地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="いまとむかしを切り替える"><button type="button" data-era="now" aria-pressed="true">いま</button><button type="button" data-era="past" aria-pressed="false">むかし</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#E6DCC4',SEA='#7EB8D6',SEA2='#5A9AC0',SAND='#EED9A4',SAND2='#D8BE84',WALL='#E8D8BC',WALL2='#B89A70',ROOF='#B8503A',ROOF2='#8A3A28',WOOD='#7A4A2A',LANE='#D8CCB0';
+var LRED='#C8402E',LBLK='#3E4A50',LYEL='#C89A50',MANE={'#C8402E':'#8A2A1E','#3E4A50':'#22292E','#C89A50':'#8A6A30'};
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 劍（從旁邊看）：dir 1 柄が左、劍尖朝右
+function sword(x,y,dir,len,rot){var L=len/2,h='<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+(rot||0)+') scale('+dir+' 1)">';
+  h+='<path d="M'+(-L+15)+' -2.8H'+(L-7)+'L'+L+' 0L'+(L-7)+' 2.8H'+(-L+15)+'Z" fill="#D8DCE0" stroke="#7A8088" stroke-width="1"/><path d="M'+(-L+16)+' 0H'+(L-9)+'" stroke="#9AA0A8" stroke-width=".8"/>';
+  h+='<rect x="'+(-L+13)+'" y="-6.5" width="3.4" height="13" rx="1.2" fill="#BD9558"/><rect x="'+(-L)+'" y="-2.6" width="14" height="5.2" rx="2.2" fill="'+WOOD+'"/>';
+  return h+'</g>'}
+// 剣獅：o.c 臉的顏色、o.f 額頭（'王'、'卦'、''）、o.w 劍（'L' 柄が左、'R' 柄が右、'2' 兩把、'' 沒有）
+function lion(x,y,s,o){o=o||{};var c=o.c||LRED,m=MANE[c]||'#8A2A1E',h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')">';
+  for(var k=0;k<12;k++){var a=k*Math.PI/6;h+='<circle cx="'+f1(Math.cos(a)*22)+'" cy="'+f1(Math.sin(a)*22)+'" r="8.5" fill="'+m+'"/>'}
+  h+='<circle r="22" fill="'+c+'" stroke="'+m+'" stroke-width="1.6"/>';
+  if(o.f==='王')h+='<path d="M-6 -18H6M-5 -13.5H5M-6.5 -9H6.5M0 -18V-9" stroke="#FFE6A0" stroke-width="2" stroke-linecap="round"/>';
+  if(o.f==='卦')h+='<path d="M0 -20.5L5 -18.4L7 -13.5L5 -8.6L0 -6.5L-5 -8.6L-7 -13.5L-5 -18.4Z" fill="none" stroke="#FFE6A0" stroke-width="1.6"/><path d="M-3.4 -16H3.4M-3.4 -13.5H-.8M.8 -13.5H3.4M-3.4 -11H3.4" stroke="#FFE6A0" stroke-width="1.3"/>';
+  h+='<path d="M-15 -5Q-9 -9 -3 -5M3 -5Q9 -9 15 -5" stroke="'+K+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  h+='<circle cx="-8.5" cy="0" r="5" fill="#fff" stroke="'+K+'" stroke-width="1.2"/><circle cx="8.5" cy="0" r="5" fill="#fff" stroke="'+K+'" stroke-width="1.2"/><circle cx="-8.5" cy=".6" r="2.4" fill="'+K+'"/><circle cx="8.5" cy=".6" r="2.4" fill="'+K+'"/>';
+  h+='<ellipse cy="7" rx="4.6" ry="3.2" fill="'+m+'"/><rect x="-12" y="10.5" width="24" height="8.5" rx="3.5" fill="#5A1A14"/>';
+  if(o.w==='L'||o.w==='R')h+=sword(0,14.6,o.w==='L'?1:-1,64);
+  if(o.w==='2')h+=sword(0,14.6,1,64,-11)+sword(0,14.6,-1,64,-11);
+  h+='<path d="M-11 10.5L-8.5 14L-6 10.5M6 10.5L8.5 14L11 10.5" fill="#fff"/>';
+  return h+'</g>'}
+// 風獅爺：站在屋頂上的整隻獅子（腳在 y）
+function windLion(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><rect x="-6.5" y="-19" width="13" height="19" rx="4.5" fill="'+LYEL+'" stroke="#8A6A30" stroke-width="1.2"/><circle cy="-26" r="9.5" fill="#8A6A30"/><circle cy="-26" r="6.8" fill="'+LYEL+'"/><circle cx="-2.6" cy="-27" r="1.3" fill="'+K+'"/><circle cx="2.6" cy="-27" r="1.3" fill="'+K+'"/><path d="M-3 -22.5H3" stroke="'+K+'" stroke-width="1.4"/></g>'}
+// 老房子（從前面看）：左 x、地面 y、寬 w、牆高 h；o.lion まぐさ上的剣獅、o.wind 屋頂上的風獅爺、o.bagua 門上的八卦
+function house(x,y,w,h,o){o=o||{};var dw=w*.4,dh=Math.min(h*.72,o.dh||999),cx=x+w/2,s='';
+  s+='<rect x="'+x+'" y="'+(y-h)+'" width="'+w+'" height="'+h+'" fill="'+(o.wall||WALL)+'" stroke="'+WALL2+'" stroke-width="1.4"/>';
+  s+='<path d="M'+(x-7)+' '+(y-h)+'Q'+cx+' '+(y-h-10)+' '+(x+w+7)+' '+(y-h)+'L'+(x+w-6)+' '+(y-h-24)+'H'+(x+6)+'Z" fill="'+ROOF+'"/><path d="M'+(x+3)+' '+(y-h-24)+'H'+(x+w-3)+'" stroke="'+ROOF2+'" stroke-width="4" stroke-linecap="round"/>';
+  s+='<rect x="'+f1(cx-dw/2)+'" y="'+f1(y-dh)+'" width="'+f1(dw)+'" height="'+f1(dh)+'" fill="'+WOOD+'"/><path d="M'+f1(cx)+' '+f1(y-dh)+'V'+y+'" stroke="#4A2A14" stroke-width="1.6"/>';
+  if(o.win)s+='<rect x="'+(x+6)+'" y="'+f1(y-dh*.8)+'" width="'+f1(w*.18)+'" height="'+f1(w*.2)+'" fill="'+o.win+'" stroke="'+WOOD+'" stroke-width="2"/><rect x="'+f1(x+w-6-w*.18)+'" y="'+f1(y-dh*.8)+'" width="'+f1(w*.18)+'" height="'+f1(w*.2)+'" fill="'+o.win+'" stroke="'+WOOD+'" stroke-width="2"/>';
+  if(o.lion)s+=lion(cx,y-dh-(o.ls||.6)*30,o.ls||.6,o.lion);
+  if(o.bagua)s+=bagua(cx,y-dh-14,1.4);
+  if(o.wind)s+=windLion(cx,y-h-24,1.2);
+  return s}
+// 八卦：八角形，三條長線、斷線
+function bagua(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><path d="M0 -10L7 -7L10 0L7 7L0 10L-7 7L-10 0L-7 -7Z" fill="#F4E4B0" stroke="#8A6A30" stroke-width="1.6"/><path d="M-5 -3.5H5M-5 0H-1.2M1.2 0H5M-5 3.5H5" stroke="'+K+'" stroke-width="1.4"/></g>'}
+// 人（從旁邊看）：opt.hair 頭髮、opt.hat 帽子、opt.mask 小偷的眼罩、opt.bun 阿嬤的髮髻
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hat?'<path d="M-12 -44Q0 -54 12 -44Z" fill="#3A3434"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  if(opt.bun)h+='<circle cx="-6" cy="-46" r="4" fill="'+(opt.hair||'#B8B0A8')+'"/>';
+  if(opt.mask)h+='<rect x="-7.5" y="-43" width="15" height="4.6" rx="2" fill="#141418"/><circle cx="3" cy="-40.8" r="1.1" fill="#fff"/>';
+  return h+'</g>'}
+// 獅面盾牌＋劍（傳說裡士兵放在門口的）
+function shield(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')">'+sword(0,26,1,60,-28)+'<circle r="27" fill="#8A5A3A" stroke="#BD9558" stroke-width="3"/>'+lion(0,-2,.78,{c:LRED})+'</g>'}
+// 腳印（a：腳尖的方向，0 是往上）
+function foot(x,y,a){return '<ellipse rx="3.6" ry="5.6" transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(a)+')" fill="#F2E6C8" opacity=".85"/>'}
+// 刀剣のびょうぶ（從上面看）
+function screenTop(x,y,w){return '<g transform="translate('+f1(x)+' '+f1(y)+')"><rect x="'+f1(-w/2)+'" y="-6" width="'+f1(w)+'" height="12" rx="3" fill="#8A3A28" stroke="#4A1E14" stroke-width="1.6"/>'+sword(0,0,1,w*.6)+'</g>'}
+// 番地札：方形陶板上一隻剣獅
+function plate(x,y,s,o,red){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><rect x="-34" y="-34" width="68" height="68" rx="10" fill="#E8CFA8" stroke="'+(red?'#DB2E27':'#A8865A')+'" stroke-width="'+(red?5:2.4)+'"/>'+lion(0,-2,.95,o)+'</g>'}
+
+var ICON={
+  look:'<circle cx="-3" cy="-1" r="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M1.5 3.5L8 10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M-3 -11V-8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  shield:'<circle r="9" fill="none" stroke="#fff" stroke-width="2"/><circle cx="-3" cy="-1.5" r="1.4" fill="#fff"/><circle cx="3" cy="-1.5" r="1.4" fill="#fff"/><path d="M-4 3.5H4" stroke="#fff" stroke-width="1.8"/>',
+  sword:'<path d="M-10 0H8L11 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M-5 -5V5" stroke="#fff" stroke-width="2.2"/>',
+  letter:'<rect x="-10" y="-7" width="20" height="14" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M-10 -6L0 2L10 -6" stroke="#fff" stroke-width="1.8" fill="none"/>',
+  screen:'<path d="M-10 -8V8M10 -8V8" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 2"/><rect x="-7" y="-2.5" width="14" height="5" rx="1.5" fill="#fff"/><path d="M0 -11V-5M0 5V11" stroke="#fff" stroke-width="1.6"/>',
+  plate:'<rect x="-9" y="-9" width="18" height="18" rx="3" fill="none" stroke="#fff" stroke-width="2"/><circle r="4.6" fill="#fff"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF0F2" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="168" width="1200" height="60" fill="'+LANE+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EAF0F2" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#EAF0F2" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：安平老街一帶。左上是安平古堡，真ん中橫的是延平街（安平老街），下面是安平運河；海山館在老街東南邊。
+// 「いま」是老街和巷子（地圖一開始的樣子）；「むかし」安平是三面靠海的小沙洲
+var STOPS=[{lv:1,n:'老街',x:330,y:250,k:'look'},{lv:2,n:'剣獅埕',x:510,y:230,k:'shield'},{lv:3,n:'路地',x:250,y:380,k:'sword'},{lv:4,n:'番地なし',x:420,y:410,k:'letter'},{lv:5,n:'海山館',x:610,y:350,k:'screen'},{lv:6,n:'番地札',x:560,y:470,k:'plate'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='look')return t+lion(0,0,.62,{c:LRED,f:'王',w:'L'})+'</g>';
+  if(s.k==='shield')return t+shield(0,0,.62)+'</g>';
+  if(s.k==='sword')return t+lion(0,0,.62,{c:LBLK,f:'卦',w:'2'})+'</g>';
+  if(s.k==='letter')return t+'<rect x="-18" y="-12" width="36" height="24" rx="3" fill="#FFF8EC" stroke="#8A7A70" stroke-width="2"/><path d="M-18 -11L0 3L18 -11" stroke="#8A7A70" stroke-width="2" fill="none"/></g>';
+  if(s.k==='screen')return t+'<rect x="-26" y="-22" width="52" height="44" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="2"/>'+screenTop(0,4,30)+'</g>';
+  return t+plate(0,0,.5,{c:LYEL,f:'王',w:'R'})+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // いま：運河、巷子、房子
+  h+='<g id="now"><path d="M-400 545Q200 525 400 548T1200 540V900H-400Z" fill="'+SEA+'"/>';
+  var R=[[150,300],[200,320],[420,300],[470,320],[300,180],[360,200],[560,190],[180,430],[330,450],[480,470],[660,430],[720,330],[260,300],[600,300]];
+  R.forEach(function(q,k){h+='<rect x="'+(q[0]-22)+'" y="'+(q[1]-16)+'" width="44" height="32" rx="3" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.4"/><path d="M'+(q[0]-24)+' '+(q[1]-16)+'H'+(q[0]+24)+'" stroke="'+ROOF+'" stroke-width="6"/>'});
+  h+='<text x="400" y="590" font-size="15" fill="#2E5A74" text-anchor="middle" stroke="'+SEA+'" stroke-width="4" paint-order="stroke">安平運河</text>';
+  h+='<text x="430" y="622" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">路地で見上げると剣獅</text></g>';
+  // むかし：三面靠海的小沙洲
+  h+='<g id="past"><path d="M-400 -300H1200V70Q700 40 400 80T110 100V520Q400 500 700 520T1200 520V900H-400Z" fill="'+SEA+'"/>'+
+    [[200,240],[260,260],[320,240],[400,250],[460,240],[520,260],[300,330],[380,340],[460,330]].map(function(q){return '<rect x="'+(q[0]-18)+'" y="'+(q[1]-13)+'" width="36" height="26" rx="3" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.4"/><path d="M'+(q[0]-20)+' '+(q[1]-13)+'H'+(q[0]+20)+'" stroke="'+ROOF+'" stroke-width="5"/>'}).join('')+
+    '<text x="0" y="300" font-size="16" fill="#2E5A74" text-anchor="middle" stroke="'+SEA+'" stroke-width="4" paint-order="stroke">海</text>'+
+    '<text x="430" y="622" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+SEA+'" stroke-width="4" paint-order="stroke">昔は砂州に家がぎっしり</text></g>';
+  // 延平街（老街）和巷子
+  h+='<path d="M110 255H760" stroke="'+LANE+'" stroke-width="22" stroke-linecap="round"/><path d="M250 255V500M420 255V500M560 255V500" stroke="'+LANE+'" stroke-width="10" stroke-linecap="round"/>';
+  h+='<text x="640" y="243" font-size="15" fill="#5A4E48" text-anchor="middle" stroke="'+LANE+'" stroke-width="4" paint-order="stroke">延平街</text>';
+  // 安平古堡
+  h+='<g transform="translate(170 150)"><rect x="-30" y="-20" width="60" height="40" fill="#C0603A" stroke="#8A3E24" stroke-width="2"/><rect x="-12" y="-44" width="24" height="24" fill="#FFF8EC" stroke="#8A7A70" stroke-width="2"/><path d="M-16 -44L0 -58L16 -44Z" fill="'+ROOF+'"/></g>';
+  h+='<text x="170" y="196" font-size="14" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">安平古堡</text>';
+  h+='<path d="M330 250Q420 230 510 230Q380 300 250 380Q340 400 420 410Q520 380 610 350Q590 410 560 470" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('安平老街',440,110,26,'#6C2024');
+  h+=T('安平区',440,130,14,'#8A7A70');
+  h+='<g transform="translate(680 120)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+=T('イメージ図です（実際の縮尺ではありません）',430,642,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+30)+'" cy="'+(s.y-30)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+30)+'" y="'+(s.y-25.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+38)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'剣獅ミッション',h:'安平の剣獅',
+   html:'<p>台南の<b>安平</b>の古い通りや路地で、家の門を見上げてみて。剣をくわえた<b>獅子の顔</b>があるよ。家を守ってくれる<b><ruby>剣獅<rt>けんし</rt></ruby></b>なんだ。</p><p>安平老街は長さが700メートルあまり。新しいものも古いものも合わせると、<b>100体以上</b>の剣獅がいるよ。しかも<b>みんな顔がちがう</b>んだ！</p><p class="task">安平に住むおばあちゃんと、古い通りや路地に剣獅を探しに行こう。ステージをクリアするたびにスタンプが1つもらえるよ！</p>',
+   after:'<p class="note">地図の右上で<b>いま</b>と<b>むかし</b>を切り替えてみよう。<br>人の多い通りでは大人からはなれないでね。人の家の門だから、さわったり登ったりせず、静かに見よう。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・老街',h:'見上げてさがそう',
+   html:'<p><b>延平街</b>ではみんなが屋台やお店を見ているよ。おばあちゃんが「剣獅を探すなら<b>上を見て</b>ごらん」だって。</p><p>昔の剣獅がよくいるのは、門の上の横木「<b>まぐさ</b>」や門の前の<b>目隠しの壁</b>。屋根の上に<b>風獅爺</b>が立つ古い家もあるよ。</p><p class="note">おうちの方へ：TVBS食尚玩家は明・清から日本統治時代の門や目隠し壁の剣獅、旅行会社の安平ガイドは屋根の風獅爺とまぐさの剣獅を紹介。今周刊（2012年8月16日）では老街は700m余り、剣獅は新旧合わせて100体以上です。家の絵はイメージです。</p>',
+   task:'画面を<b>下へ引く</b>と高いところが見えるよ。<b>剣獅を2体</b>と<b>風獅爺を1体</b>見つけて、それぞれタップしよう！',game:'look',stamp:['look','剣獅を発見'],
+   win:'見つけた！まぐさに剣獅が2体、屋根に風獅爺が1体いるね。',
+   why:['剣獅と風獅爺はどこがちがうの？','<b>剣獅</b>は剣をくわえた獅子の顔。門の上によくいるよ。<b>風獅爺</b>は屋根に立つ獅子で、全身が見えるんだ。どちらも<b>魔よけ</b>になって家族を守るよ。'],
+   q:{t:'安平で剣獅を探すときはどこを見る？',o:['下の地面','門の上','空の雲'],a:1,hint:'さっきどうやって見つけたかな？',
+      e:'正解！門の上を<b>見上げる</b>んだね。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・剣獅埕',h:'獅子の顔の盾の伝説',
+   html:'<p>老街に<b>剣獅埕</b>という広場があるよ。ここでおばあちゃんが<b>言い伝え</b>を聞かせてくれたよ。</p><p>昔、<b><ruby>鄭成功<rt>ていせいこう</rt></ruby></b>の<b><ruby>水軍<rt>すいぐん</rt></ruby></b>の兵士が安平に住んでいたよ。訓練から帰ると、<b>獅子の顔を描いた盾</b>と<b>剣</b>を門に置いたんだ。夜、どろぼうはそれを見てびっくり！みんながまねをするうち、門の剣獅になったんだって。</p><p class="note">おうちの方へ：史料による裏づけのない伝説です。盾と剣の話は遠見雑誌の微笑台湾「安平の散歩コース」、鄭成功の水軍との関連は今周刊（2012年8月16日）を参照。どろぼうと足あとはゲーム用です。</p>',
+   task:'夜にどろぼうが来た！<b>足あと</b>がどの家に続くか見よう。その門に<b>獅子の盾</b>を運んで、どろぼうを追い払おう。<b>3回</b>守ってね。',game:'thief',stamp:['shield','どろぼう退散'],
+   win:'獅子の顔を見たとたん、どろぼうが逃げたよ！3軒とも無事だね。',
+   why:['この話は本当なの？','本当かどうか証明できないから<b>言い伝え</b>なんだ。でも、鄭成功の軍が安平にいたことと、安平の家々が何百年も剣獅を飾ってきたことは確かだよ。'],
+   q:{t:'言い伝えでは何が剣獅になったの？',o:['兵士の盾と剣','廟のお香をたく器','漁師の網'],a:0,hint:'カードの2番目の段落を見てください。',
+      e:'正解！兵士の<b>盾と剣</b>だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・路地',h:'剣はどっち向き？',
+   html:'<p>おばあちゃんと細い路地に入ったよ。剣獅はみんな<b>剣のくわえ方</b>が少しずつちがうね。</p><p>安平でよく聞く話では、<b>剣の柄が左</b>なら<b>幸せを祈る</b>、<b>柄が右</b>なら魔よけ。<b>剣を2本</b>くわえるのは<b>家を守る</b>ためだよ。</p><p class="note">おうちの方へ：剣の向きには諸説があります。ブログのまとめでは柄が左なら招福、右なら魔よけ、双剣なら家内安全。TVBS食尚玩家では右から左に向く1本の剣は魔よけです。左右は剣獅に向かって見た方向です。</p>',
+   task:'3軒の願いはそれぞれちがうよ。願いを見て、獅子の口に<b>左</b>か<b>右</b>から剣を横にすべらせよう。2本なら2回入れてね。',game:'bite',stamp:['sword','剣をくわえた'],
+   win:'3体とも剣をくわえたね！1体は幸せを願い、1体は魔よけ。2本くわえた剣獅は家を守るよ。',
+   why:['どうして剣獅は剣をくわえるの？','獅子はただでさえ強そうだね。<b>剣</b>までくわえたらもっと強そう！安平の人は、これなら悪いものが門に近づけないと信じているよ。'],
+   q:{t:'剣獅が剣を2本くわえる意味は？',o:['おなかがすいたから','家全体を守るため','ドアがこわれたから'],a:1,hint:'カードの2段落目を見よう。剣が2本だとどんな意味かな？',
+      e:'正解！<b>家を守る</b>ためだよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・番地のない家',h:'手紙はどの家に？',
+   html:'<p>昔の安平の家には<b>番地がなかった</b>よ。どうやって友だちの家を見つけたのかな？</p><p><b>剣獅</b>を見よう！額には「<b>王</b>」の字や<b><ruby>八卦<rt>はっけ</rt></ruby></b>の印。剣は1本だったり2本だったり。顔の色もちがうよ。<b>一説では</b>、赤はお金持ちの家、青黒い色はふつうの家だったんだって。</p><p class="note">おうちの方へ：番地のない時代の目印と額の王・八卦の印はブログのまとめを参照。朱色と青黒い色を家の豊かさに結びつける説はTVBS食尚玩家でのみ確認できました。手紙の配達はゲームの設定です。</p>',
+   task:'郵便屋さんの手紙には剣獅の特徴しか書いていないよ。<b>ヒント</b>を一つずつ読んで、<b>合わないものをタップして消そう</b>。残った家が届け先だよ！',game:'post',stamp:['letter','手紙を配達'],
+   win:'手紙が届いたよ！番地がなくても剣獅で家がわかったね。',
+   why:['剣獅の顔はみんなちがうの？','昔の剣獅は<b>木や石</b>を彫ったり、<b>土や陶土</b>で形を作ったりしたよ。大きさも色も表情もいろいろ。安平には<b>同じ剣獅は二つとない</b>といわれるよ。'],
+   q:{t:'安平に番地がなかったころ、何を目印に家を見分けたの？',o:['門の上の剣獅','屋根の鳥','道ばたの車'],a:0,hint:'さっきどうやって手紙を届けたかな？',
+      e:'正解！門の上の<b>剣獅</b>だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・海山館',h:'真ん中に刀剣のびょうぶを置こう',
+   html:'<p>おばあちゃんと<b>海山館</b>に来たよ。中庭を囲む<b><ruby>三合院<rt>さんごういん</rt></ruby></b>で、安平に残るいちばん大きな古い家だよ。清の時代には福建から来た<b>交代制の兵士</b>がここに住み、順番に港を守ったんだ。</p><p>門を開けると広間が正面にあるよ。その間の<b>刀剣のびょうぶ</b>が、まっすぐ入ってくるものをさえぎるんだ。人は横を回って通れるよ。</p><p class="note">おうちの方へ：微笑台湾の海山館の記事は三合院と付属家屋、兵士の集会・宿泊場所、目隠しと魔よけを兼ねた刀剣のびょうぶ、八角窓を紹介。福建からの交代派遣と海壇鎮の兵士による建設は厦門大学の文史資料を参照。びょうぶの位置はイメージです。開館時間は事前にご確認ください。</p>',
+   task:'門から広間に<b>赤い点線</b>が伸びているよ。<b>刀剣のびょうぶ</b>を中庭の真ん中に運んで点線をさえぎろう。両側に<b>通り道</b>をあけてね！',game:'screen',stamp:['screen','ついたて完成'],
+   win:'門の外から広間が見えなくなったね！びょうぶの両側から回って入れるよ。',
+   why:['海山館にはほかにどんな魔よけがあるの？','窓は<b>八卦</b>の印に合わせて<b>八角形</b>になっているよ。これも魔よけなんだ。館内には剣獅の展示もあるよ。'],
+   q:{t:'昔、海山館に住んでいたのは？',o:['清の交代制の兵士','オランダの王さま','豆花屋さん'],a:0,hint:'カードの最初の段落を見てみてください。',
+      e:'正解！清の<b>交代制の兵士</b>だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・剣獅の番地札',h:'自分だけの剣獅の番地札',
+   html:'<p>道が広がり、家が建て替わって、古い剣獅が<b>少なくなった</b>よ。<b>2007年</b>から安平の人たちは<b>200〜300年前の剣獅を20体以上</b>探し出して、専門家に修理を頼んだんだ。新しい剣獅も作り始めたよ。</p><p>陶芸の先生と町の人たちは陶土で<b>剣獅の番地札</b>も作ったよ。5年あまりで<b>400枚以上</b>。<b>1枚ずつ全部ちがう</b>んだ！</p><p class="note">おうちの方へ：今周刊（2012年8月16日）は2007年からの古い剣獅の発見と修復、遠見雑誌は陶芸家の宋健誠と住民が5年余りで400枚以上の異なる番地札を作ったことを紹介。道路整備や建て替えによる減少はブログのまとめを参照。札作りの手順はゲーム用です。</p>',
+   task:'剣獅の<b>額、剣、ほお</b>をタップ。上のどの札とも<b>2か所以上</b>違う姿にしよう。赤枠は似すぎの印だよ。できたら「焼いて飾る」を押そう！',game:'plate',stamp:['plate','表札完成'],
+   win:'剣獅の番地札が焼き上がったよ！どれともちがう、きみの家にぴったりの札だね。',
+   why:['今はほかにどんなところで剣獅を見かけるの？','剣獅は安平のシンボル。台湾の「13番目の干支」と呼ぶ人もいるんだ。お店の看板やおみやげ、区役所の<b>防災バンダナ</b>にもかわいい剣獅がいるよ。'],
+   q:{t:'安平の人たちが作った剣獅の番地札の特徴は？',o:['全部同じ','1枚ずつ全部ちがう','全部プラスチック製'],a:1,hint:'カードの2番目の段落を見てください。',
+      e:'正解！<b>1枚ずつ全部ちがう</b>よ。'}},
+  {cam:[40,-40,740,740],kick:'ミッションクリア',h:'安平の剣獅',
+   html:'<p>見上げて剣獅を探し、獅子の盾の話を聞いて、3軒の剣獅に剣をくわえさせたね。剣獅を目印に手紙も届けたよ。海山館にびょうぶを置き、自分だけの番地札も作ったね。安平老街でも見上げて探してみよう！</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點關鍵字看小圖和解釋 ---------- */
+var W_SKY='#E6F0F2',W_LAND='#F1E6CC',W_NIGHT='#DCE2EC';
+var WORDS={
+  '剣獅':['安平の家の門にある、剣をくわえた獅子の顔。家族を守る神さまだよ。',lion(0,0,1.6,{c:LRED,f:'王',w:'L'}),W_LAND],
+  'まぐさ':['門の上に渡した横木のこと。昔の剣獅がよくいる場所だよ。','<rect x="-26" y="-6" width="52" height="44" fill="'+WOOD+'"/><rect x="-34" y="-12" width="68" height="8" fill="'+WALL2+'"/>'+lion(0,-30,.7,{c:LRED,w:'R'}),W_LAND],
+  '目隠しの壁':['門の前で中を隠す壁。照壁とも呼ばれ、剣獅がいることもあるよ。','<rect x="-44" y="-26" width="88" height="56" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="2"/><path d="M-50 -26H50" stroke="'+ROOF+'" stroke-width="6"/>'+lion(0,2,.8,{c:LBLK,f:'卦',w:'2'}),W_LAND],
+  '風獅爺':['屋根の上で家を守る獅子だよ。立った姿が全身見えるよ。','<path d="M-40 30L-30 6H30L40 30Z" fill="'+ROOF+'"/>'+windLion(0,8,2.2),W_SKY],
+  '魔よけ':['悪いものを追い払い、みんなの安全を守ることだよ。',lion(0,0,1.5,{c:LBLK,f:'卦',w:'R'}),W_LAND],
+  '剣獅埕':['安平老街の一角で、剣獅の作品や小さなお店がいっぱいあるよ。','<rect x="-46" y="-6" width="92" height="36" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="2"/><path d="M-50 -6H50" stroke="'+ROOF+'" stroke-width="6"/>'+lion(-24,12,.5,{c:LRED,w:'L'})+lion(0,12,.5,{c:LBLK,w:'2'})+lion(24,12,.5,{c:LYEL,w:'R'}),W_LAND],
+  '水軍':['船に乗って海で戦ったり、港の入り口を守ったりする軍隊だよ。','<path d="M-40 10H40L30 26H-30Z" fill="'+WOOD+'"/><path d="M0 10V-34" stroke="#5A3A20" stroke-width="3"/><path d="M2 -32Q26 -14 2 6Z" fill="#FFF8EC" stroke="#8A7A70" stroke-width="1.4"/><path d="M-60 30Q-30 22 0 30T60 30" stroke="'+SEA2+'" stroke-width="5" fill="none"/>',W_SKY],
+  '幸せを祈る':['幸運や無事を願うことだよ。',lion(0,0,1.5,{c:LYEL,f:'王',w:'L'}),W_LAND],
+  '家を守る':['家全体とそこに住む人を守ることだよ。',lion(0,0,1.5,{c:LRED,f:'卦',w:'2'}),W_LAND],
+  '八卦':['長い線と切れ目のある線を組み合わせた模様だよ。魔よけとして門や窓に描かれるよ。',bagua(0,0,3.2),W_LAND],
+  '三合院':['中庭を囲んで三方に建物が並ぶ、昔ながらの家だよ。','<path d="M-40 -30H40V30H20V-12H-20V30H-40Z" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="2"/><rect x="-20" y="-12" width="40" height="42" fill="'+LANE+'"/>',W_LAND],
+  '交代制の兵士':['清の時代に福建から台湾へ交代で派遣された兵士たちだよ。',person(-14,30,1.1,'#3A5A8A',{hat:true})+person(14,30,1.1,'#3A5A8A',{hat:true}),W_SKY],
+  '刀剣のびょうぶ':['門と広間の間に置くびょうぶ。中を隠して、魔よけにもなるよ。','<rect x="-40" y="-26" width="80" height="50" rx="4" fill="#8A3A28" stroke="#4A1E14" stroke-width="2"/>'+sword(0,0,1,60,-20)+sword(0,0,-1,60,-20)+'<path d="M-34 24V34M34 24V34" stroke="#4A1E14" stroke-width="4"/>',W_LAND]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["安平老街（延平街）","安平老街 延平街"]],"2":[["剣獅埕","安平 剣獅埕"]],"5":[["海山館","安平 海山館"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-swordlion';
+var NOTE='おうちの方へ：安平老街や路地の剣獅の多くは個人の家にあります。触ったり登ったりせず、静かにご覧ください。海山館の開館時間も事前にご確認ください。<br>出典：微笑台湾（路地、盾の伝説、海山館）、今周刊（2012年8月16日）と遠見雑誌（剣獅の修復と番地札）、TVBS食尚玩家とブログ（素材、色、剣、額の印）、厦門大学の文史資料（水軍と交代制の兵士）、安平区公所（防災用の布）。剣獅の由来は伝説で、剣の向きや色の意味は伝えられている説です。どろぼう、手紙の配達、びょうぶの位置、番地札の作り方はゲーム用のイメージです。地図は実際の縮尺とは異なるイメージです。';
+
+
+var GAMES={
+  start:function(area){
+    var art=house(96,168,128,96,{lion:{c:LRED,f:'王',w:'L'},ls:.95,dh:64,win:'#F4E4B0'})+person(250,168,1.1,'#6C8A5A',{hair:'#B8B0A8',bun:true,dir:-1});
+    setScene(idCard('安平の剣獅','安平の家の守り神',art,[['獅子の顔',58,80,132,72],['剣',262,112,190,90],['門の上',58,142,140,112]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：畫面往下拖抬頭看，點まぐさ上的剣獅、屋頂上的風獅爺 */
+  look:function(area,i,l){
+    var TOP0=250,MAX=128,off=0,got=[],done=false,d0=null,o0=0,mv=0;
+    // 要找的（插圖裡的座標）：兩隻まぐさ上的剣獅、一隻屋頂上的風獅爺；真ん中那家門上是八卦
+    var T=[{x:62,y:231,n:'剣獅'},{x:258,y:231,n:'剣獅'},{x:160,y:158,n:'風獅爺'}],BG={x:160,y:236};
+    var W='<rect x="-400" y="120" width="1200" height="320" fill="#DCEAF0"/>'+
+      house(14,400,96,196,{lion:{c:LRED,f:'王',w:'L'},ls:.62,dh:150,win:'#F4E4B0'})+house(112,400,96,196,{bagua:true,wind:true,dh:150,win:'#F4E4B0'})+house(210,400,96,196,{lion:{c:LBLK,f:'卦',w:'2'},ls:.62,dh:150,win:'#F4E4B0'})+
+      '<rect x="-400" y="400" width="1200" height="40" fill="'+LANE+'"/>'+person(36,404,1.1,'#4A86B8')+person(128,406,1.1,'#E8A040',{dir:-1})+person(196,404,1.1,'#6C8A5A',{hair:'#B8B0A8',bun:true})+person(286,406,1.1,'#DB2E27',{dir:-1})+
+      '<rect x="112" y="350" width="40" height="20" rx="3" fill="#FFF8EC" stroke="#8A7A70" stroke-width="1.2"/><text x="132" y="365" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">軽食</text>';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEAF0"><g id="w"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),w=svg.querySelector('#w'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var top=TOP0-off;
+      w.innerHTML='<g transform="translate(0 '+f1(-top)+')">'+W+got.map(function(k){var t=T[k];return '<circle cx="'+t.x+'" cy="'+t.y+'" r="'+(k===2?24:22)+'" fill="none" stroke="#3F6B2E" stroke-width="3.5"/>'}).join('')+'</g>';
+      hd.innerHTML=off<20&&!done?'<g transform="translate(160 22)"><rect x="-74" y="-15" width="148" height="24" rx="12" fill="#FFF8EC" opacity=".92"/><text y="2" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">下に引いて見上げよう ↓</text></g>':'';
+      bar.style.width=(done?100:got.length/3*90)+'%'}
+    draw();
+    function hit(p){var q={x:p.x,y:p.y+TOP0-off},b=-1,bd=99;
+      T.forEach(function(t,k){var d=dist(q,t);if(d<bd){bd=d;b=k}});
+      if(bd<26){if(got.indexOf(b)>=0){say(msg,'見つけた獅子だよ。別の所を探そう。',1);return}
+        got.push(b);draw();var n1=got.filter(function(k){return k<2}).length;
+        if(got.length>=3){done=true;draw();lvDone(area,i,l,msg,'剣獅2匹と風獅爺1体、全部見つけたね！');return}
+        say(msg,b===2?'屋根の<b>風獅爺</b>だ！立っている獅子の全身が見えるね。':'門の上に<b>剣獅</b>！これで '+n1+' 匹。');return}
+      if(dist(q,BG)<20){say(msg,'それは<b>八卦</b>。これも魔よけだよ。剣獅を探し続けよう。',1);return}
+      if(off<30)say(msg,'剣獅は高い所だよ。<b>下に引いて</b>門の上を見よう。',1);else say(msg,'門の上や屋根を見てみよう。',1)}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){d0=p;o0=off;mv=0;return}
+      if(t==='move'&&d0){mv=Math.max(mv,dist(p,d0));off=clamp(o0+(p.y-d0.y),0,MAX);draw();return}
+      if(t==='up'&&d0){var a=d0;d0=null;if(mv<8)hit(a)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで獅子を全部見つける。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();got=[0,1,2];off=MAX;done=true;draw();lvDone(area,i,l,msg,'剣獅2匹と風獅爺1体、全部見つけたね！')}});
+    say(msg,'ここからは門とお店だけ。<b>下へ引いて</b>見上げよう。');
+  },
+
+  /* 第 2 關：看腳印往哪一家，把獅面盾牌拖到那一家門口 */
+  thief:function(area,i,l){
+    var DX=[70,160,250],R=[2,0,1],k=0,sh={x:288,y:62},HOME={x:288,y:62},at=-1,hold=false,busy=true,done=false,pts=[],shown=0,th=null;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#24324A"><circle cx="40" cy="26" r="11" fill="#F4E8B0"/>'+
+      DX.map(function(x){return house(x-40,150,80,92,{dh:56,win:'#F4D870',wall:'#A89880'})}).join('')+
+      '<rect x="-400" y="150" width="1200" height="50" fill="#5A5248"/><g id="fp"></g><g id="sh"></g><g id="th"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fp=svg.querySelector('#fp'),shg=svg.querySelector('#sh'),thg=svg.querySelector('#th');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function path(d){var a=[],x=30,n=0;while(x<d-22){a.push({x:x,y:174+(n%2?4:-4),a:90});x+=20;n++}a.push({x:d-8,y:172,a:40});a.push({x:d+3,y:164,a:10});a.push({x:d-4,y:156,a:0});return a}
+    function draw(){fp.innerHTML=pts.slice(0,shown).map(function(q){return foot(q.x,q.y,q.a)}).join('');
+      shg.innerHTML=shield(sh.x,sh.y,.62)+(at<0&&!hold&&!busy?'<circle cx="'+sh.x+'" cy="'+sh.y+'" r="24" fill="none" stroke="#F4D870" stroke-width="2" stroke-dasharray="4 3"/>':'');
+      thg.innerHTML=th?person(th.x,th.y,1,'#2A2A3A',{mask:true,hat:true,dir:th.d}):'';
+      bar.style.width=(done?100:k/3*90)+'%'}
+    function round(){pts=path(DX[R[k]]);shown=0;at=-1;sh={x:HOME.x,y:HOME.y};th=null;busy=true;draw();
+      say(msg,k?'また足あと！今度はどこへ？':'しっ…<b>足あと</b>だよ！どの家に向かうかな？');
+      var t=0;anim(function(dt){if(done)return false;t+=dt;var n=Math.min(pts.length,Math.floor(t/.22)+1);if(n!==shown){shown=n;draw()}if(shown>=pts.length){busy=false;draw();say(msg,'どの門まで続くかな？右上の<b>獅子の盾</b>をそこへ！');return false}})}
+    function walk(){busy=true;var dst=DX[R[k]],j=0,ok=at===R[k];th={x:20,y:174,d:1};draw();
+      anim(function(dt){if(done&&k>=3&&!th)return false;var q=pts[Math.min(j,pts.length-1)];var dx=q.x-th.x,dy=q.y+4-th.y,d=Math.hypot(dx,dy),sp=90*dt;
+        if(d<=sp){th.x=q.x;th.y=q.y+4;j++;if(j>=pts.length||(ok&&j>=pts.length-1)){
+          if(ok){th.d=-1;draw();say(msg,'<b>獅子の顔</b>にびっくりして泥棒が逃げたよ！');
+            anim(function(dt){th.x-=dt*200;draw();if(th.x<-30){th=null;k++;draw();if(k>=3){done=true;draw();lvDone(area,i,l,msg,'3回とも守れた！泥棒はもう来ないよ。');return false}wait(round,reduce?100:700);return false}});return false}
+          th.y=150;draw();say(msg,'泥棒が'+['左','真ん中','右'][R[k]]+'の家に行ったよ！<b>最後の二つの足あと</b>をよく見て、もう一度。',1);
+          wait(function(){th=null;at=-1;sh={x:HOME.x,y:HOME.y};busy=false;draw()},reduce?100:1200);return false}}
+        else{th.x+=dx/d*sp;th.y+=dy/d*sp}draw()})}
+    drag(svg,function(t,p){if(done||busy)return;
+      if(t==='down'){if(dist(p,sh)<30){hold=true;at=-1}else say(msg,'右上の<b>獅子の盾</b>を門まで運ぼう。',1);return}
+      if(t==='move'&&hold){sh={x:clamp(p.x,20,300),y:clamp(p.y,30,176)};draw();return}
+      if(t==='up'&&hold){hold=false;var b=-1,bd=99;DX.forEach(function(x,n){var d=Math.hypot(sh.x-x,sh.y-124);if(d<bd){bd=d;b=n}});
+        if(bd<40){at=b;sh={x:DX[b],y:112};draw();walk()}else{sh={x:HOME.x,y:HOME.y};draw();say(msg,'泥棒に見えるように<b>門</b>の少し上に置こう。',1)}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで家を全部守る。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();done=true;k=3;th=null;shown=0;sh={x:HOME.x,y:HOME.y};draw();lvDone(area,i,l,msg,'3回とも守れた！泥棒はもう来ないよ。')}});
+    round();
+  },
+
+  /* 第 3 關：從左或右把劍橫著推進獅子的嘴巴 */
+  bite:function(area,i,l){
+    var H=[{t:'幸せを祈る',need:'L',c:LRED,f:'王'},{t:'魔よけ',need:'R',c:LBLK,f:'卦'},{t:'家を守る',need:'2',c:LYEL,f:''}],k=0,inn=[],sw=null,hold=false,busy=false,done=false;
+    var LX=160,LY=84,S=1.55,MY=LY+14.6*S,HOME={x:160,y:170};
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EDE4D2"><rect x="-400" y="-50" width="1200" height="210" fill="'+WALL+'"/><rect x="-400" y="160" width="1200" height="40" fill="'+LANE+'"/><g id="lb"></g><g id="li"></g><g id="sw"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),lb=svg.querySelector('#lb'),li=svg.querySelector('#li'),swg=svg.querySelector('#sw');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function dir(){return sw.x<LX?1:-1}
+    function draw(){var h=H[Math.min(k,2)],w=inn.length===2?'2':(inn[0]||'');
+      lb.innerHTML='<g transform="translate(160 20)"><rect x="-86" y="-15" width="172" height="26" rx="13" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.4"/><text y="4" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle">'+(Math.min(k,2)+1)+'軒目の願い：'+h.t+'</text></g>';
+      li.innerHTML=lion(LX,LY,S,{c:h.c,f:h.f,w:w})+(sw&&hold?'':'');
+      swg.innerHTML=sw&&!busy?sword(sw.x,sw.y,dir(),70)+(hold?'':'<rect x="'+(sw.x-40)+'" y="'+(sw.y-11)+'" width="80" height="22" rx="11" fill="none" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="4 3"/>'):'';
+      bar.style.width=(done?100:(k+(inn.length&&H[k]&&H[k].need==='2'?.5:0))/3*90)+'%'}
+    function newSword(){sw={x:HOME.x,y:HOME.y}}
+    newSword();draw();
+    function put(side){var h=H[k];hold=false;inn.push(side);sw=null;draw();
+      if(h.need==='2'){if(inn.length<2){say(msg,'1本くわえたよ！<b>もう1本</b>入れよう。');wait(function(){newSword();draw()},reduce?50:500);return}}
+      else if(side!==h.need){say(msg,'柄が'+(side==='L'?'左':'右')+'なら'+(side==='L'?'幸せを祈る':'魔よけ')+'だよ！この家の願いは'+h.t+'。柄は'+(h.need==='L'?'左':'右')+'にしよう。',1);
+        busy=true;wait(function(){busy=false;inn=[];newSword();draw()},reduce?100:1300);return}
+      busy=true;say(msg,'くわえたね！この家の願いは'+h.t+'。');
+      wait(function(){k++;inn=[];busy=false;if(k>=3){done=true;draw();lvDone(area,i,l,msg,'3匹とも剣をくわえたよ！');return}newSword();draw();say(msg,'次の願いは'+H[k].t+'。')},reduce?150:1100)}
+    drag(svg,function(t,p){if(done||busy||!sw)return;
+      if(t==='down'){if(Math.abs(p.x-sw.x)<44&&Math.abs(p.y-sw.y)<22){hold=true;sw.ox=p.x-sw.x;sw.oy=p.y-sw.y}else say(msg,'下の<b>剣</b>を獅子の左か右へ運ぼう。',1);return}
+      if(t==='move'&&hold){sw.x=clamp(p.x-sw.ox,20,300);sw.y=clamp(p.y-sw.oy,30,178);        var ox=Math.abs(sw.x-LX);if(Math.abs(sw.y-MY)<16&&ox>=18&&ox<=46){put(dir()>0?'L':'R');return}draw();return}
+      if(t==='up'&&hold){hold=false;if(Math.abs(sw.x-LX)<50&&Math.abs(sw.y-MY)>=16)say(msg,'<b>口</b>の高さに合わせて<b>横から</b>入れよう。',1);else if(Math.abs(sw.x-LX)>=60)say(msg,'もう少し口に向かって押そう！',1);draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで願いに合う向きで獅子に剣をくわえさせる。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!busy){e.preventDefault();var h=H[k];inn=h.need==='2'?['L']:[];put(h.need==='2'?'R':h.need)}});
+    say(msg,'柄を<b>左</b>にするなら左から、<b>右</b>なら右から。剣を口に向けて押し込もう！');
+  },
+
+  /* 第 4 關：照ヒント一條一條點掉不對的剣獅，找到收信的那一家 */
+  post:function(area,i,l){
+    var G={c:LBLK,f:'卦',w:'2'},L=[{c:LBLK,f:'王',w:'2'},{c:LBLK,f:'卦',w:'L'},{c:LRED,f:'卦',w:'2'},G],X=[52,124,196,268],C=[['額に八卦','f'],['剣が2本','w'],['青黒い顔','c']],k=0,out=[],done=false;
+    for(var n=L.length-1;n>0;n--){var j=Math.floor(Math.random()*(n+1)),t=L[n];L[n]=L[j];L[j]=t}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF0F2"><rect x="-400" y="50" width="1200" height="120" fill="'+WALL+'"/><path d="M-400 50H720" stroke="'+ROOF+'" stroke-width="8"/>'+
+      X.map(function(x){return '<rect x="'+(x-21)+'" y="104" width="42" height="66" fill="'+WOOD+'"/><path d="M'+x+' 104V170" stroke="#4A2A14" stroke-width="1.4"/>'}).join('')+
+      '<rect x="-400" y="170" width="1200" height="30" fill="'+LANE+'"/><g id="li"></g><g id="cl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),li=svg.querySelector('#li'),cl=svg.querySelector('#cl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){li.innerHTML=L.map(function(o,n){var g=out.indexOf(n)>=0;return '<g opacity="'+(g?.28:1)+'">'+lion(X[n],78,1.02,o)+'</g>'+(g?'<path d="M'+(X[n]-14)+' 66L'+(X[n]+14)+' 94M'+(X[n]+14)+' 66L'+(X[n]-14)+' 94" stroke="#8A7A70" stroke-width="3" stroke-linecap="round"/>':'')+(done&&o===G?'<g transform="translate('+X[n]+' 140)"><rect x="-16" y="-11" width="32" height="22" rx="3" fill="#FFF8EC" stroke="#8A7A70" stroke-width="1.6"/><path d="M-16 -10L0 2L16 -10" stroke="#8A7A70" stroke-width="1.6" fill="none"/></g>':'')}).join('');
+      cl.innerHTML=done||k>=C.length?'':'<g transform="translate(160 26)"><rect x="-104" y="-16" width="208" height="28" rx="14" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.4"/><text y="4" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle">ヒント '+(k+1)+'：'+C[k][0]+'</text></g>';
+      bar.style.width=(done?100:out.length/3*90)+'%'}
+    draw();
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      var b=-1,bd=99;X.forEach(function(x,n){var d=Math.abs(p.x-x);if(d<bd&&p.y>46&&p.y<176){bd=d;b=n}});
+      if(b<0||bd>32){say(msg,'<b>剣獅</b>か下の門をタップしよう。',1);return}
+      if(out.indexOf(b)>=0){say(msg,'ここはもう消したよ！',1);return}
+      var key=C[k][1];if(L[b][key]===G[key]){say(msg,'この獅子も'+(key==='f'?'額に八卦がある':key==='w'?'剣を2本くわえている':'青黒い顔だ')+'よ。ヒントと合うので残そう。',1);return}
+      out.push(b);k++;
+      if(k>=3){done=true;draw();lvDone(area,i,l,msg,'残り1軒！額に八卦、剣が2本、青黒い顔。手紙が届いたね！');return}
+      draw();say(msg,'消えたね！次のヒントは'+C[k][0]+'。')});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで手紙を届ける。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();out=[0,1,2,3].filter(function(n){return L[n]!==G});k=3;done=true;draw();lvDone(area,i,l,msg,'残り1軒！額に八卦、剣が2本、青黒い顔。手紙が届いたね！')}});
+    say(msg,'最初のヒントは'+C[0][0]+'。当てはまらない獅子を消そう。');
+  },
+
+  /* 第 5 關：把刀剣のびょうぶ拖到院子真ん中，擋住門直通広間的線，兩邊留路 */
+  screen:function(area,i,l){
+    var SW=70,HOME={x:270,y:110},sc0={x:HOME.x,y:HOME.y},hold=false,done=false,man=null,off=null;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6EEE2"><rect x="-400" y="176" width="1200" height="30" fill="'+LANE+'"/>'+
+      '<rect x="20" y="18" width="200" height="160" fill="'+LANE+'" stroke="'+WALL2+'" stroke-width="2"/>'+
+      '<rect x="20" y="18" width="40" height="160" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="2"/><rect x="180" y="18" width="40" height="160" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="2"/><rect x="60" y="18" width="120" height="42" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="2"/>'+
+      bagua(40,98,1.3)+bagua(200,98,1.3)+'<rect x="106" y="54" width="28" height="8" fill="'+WOOD+'"/><text x="120" y="44" font-size="15" font-weight="700" fill="#FFF8EC" text-anchor="middle">広間</text>'+
+      '<path d="M20 176H106M134 176H220" stroke="'+WALL2+'" stroke-width="5"/><text x="120" y="190" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">門</text>'+
+      '<path id="ln" d="M120 172V64" stroke="#DB2E27" stroke-width="3" stroke-dasharray="6 5"/><g id="sc"></g><g id="mn"></g></svg>';
+    var sce=setScene(s,1100),svg=sce.querySelector('svg'),g=svg.querySelector('#sc'),mn=svg.querySelector('#mn'),ln=svg.querySelector('#ln');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){g.innerHTML=screenTop(sc0.x,sc0.y,SW)+(sc0.x===HOME.x&&sc0.y===HOME.y?'<text x="'+HOME.x+'" y="'+(HOME.y+28)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">ついたて</text>':'')+(hold||done?'':'<rect x="'+(sc0.x-SW/2-6)+'" y="'+(sc0.y-12)+'" width="'+(SW+12)+'" height="24" rx="12" fill="none" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="4 3"/>');
+      ln.setAttribute('d',(sc0.x-SW/2<120&&sc0.x+SW/2>120&&sc0.y>64&&sc0.y<172)?'M120 172V'+(sc0.y+6):'M120 172V64');
+      mn.innerHTML=man?person(man.x,man.y,.62,'#3A5A8A',{hat:true}):'';
+      bar.style.width=(done?100:0)+'%'}
+    draw();
+    function check(){var x=sc0.x,y=sc0.y,inYard=x>56&&x<184&&y>58&&y<176;
+      if(!inYard){sc0={x:HOME.x,y:HOME.y};draw();say(msg,'門と広間の間の<b>中庭</b>に置こう。',1);return}
+      if(y>156){say(msg,'門がふさがるよ。もう少し奥へ。',1);return}
+      if(y<78){say(msg,'広間から出られないよ。もう少し門の方へ。',1);return}
+      if(!(x-SW/2<120&&x+SW/2>120)){say(msg,'赤い点線が通っているよ。びょうぶで<b>さえぎろう</b>。',1);return}
+      var gl=(x-SW/2)-60,gr=180-(x+SW/2);
+      if(gl<10||gr<10){say(msg,'もっと中央に寄せて。'+(gl<10?'左':'右')+'側の壁との間に<b>通り道</b>をあけよう。',1);return}
+      done=true;draw();say(msg,'できた！横を通れるね。');
+      var P=[{x:120,y:186},{x:120,y:y+22},{x:(gl>=gr?x-SW/2-gl/2:x+SW/2+gr/2),y:y+16},{x:(gl>=gr?x-SW/2-gl/2:x+SW/2+gr/2),y:y-16},{x:120,y:y-22},{x:120,y:76}],j=1;man={x:P[0].x,y:P[0].y};
+      anim(function(dt){var q=P[j],dx=q.x-man.x,dy=q.y-man.y,d=Math.hypot(dx,dy),sp=70*dt;if(d<=sp){man.x=q.x;man.y=q.y;j++;if(j>=P.length){draw();lvDone(area,i,l,msg,'真ん中にびょうぶを置くと、外から広間が見えないね。');return false}}else{man.x+=dx/d*sp;man.y+=dy/d*sp}draw()})}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(Math.abs(p.x-sc0.x)<SW/2+8&&Math.abs(p.y-sc0.y)<22){hold=true;off={x:p.x-sc0.x,y:p.y-sc0.y}}else say(msg,'赤い<b>刀剣のびょうぶ</b>を中庭へ運ぼう。',1);return}
+      if(t==='move'&&hold){sc0={x:clamp(p.x-off.x,40,300),y:clamp(p.y-off.y,20,180)};draw();return}
+      if(t==='up'&&hold){hold=false;draw();check()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーでついたてを置く。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();sc0={x:120,y:118};draw();check()}});
+    say(msg,'右の赤い板は<b>刀剣のびょうぶ</b>。中庭へ運ぼう。');
+  },
+
+  /* 第 6 關：點額頭、劍、臉頰換樣子，做出和每一片都有兩個地方不一樣的番地札 */
+  plate:function(area,i,l){
+    var FS=['王','卦',''],WS=['L','R','2'],CS=[LRED,LBLK,LYEL],N=[{f:'王',w:'L',c:LRED},{f:'卦',w:'R',c:LBLK},{f:'',w:'2',c:LYEL},{f:'王',w:'2',c:LBLK}],me={f:'王',w:'L',c:LRED},done=false,PX=[52,124,196,268];
+    var CX=160,CY=128,S=1.14,FY=CY-2.4-13.5*S,SY=CY-2.4+14.6*S;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EDE4D2"><rect x="-400" y="-50" width="1200" height="110" fill="'+WALL+'"/><path d="M-400 60H720" stroke="'+WALL2+'" stroke-width="2"/><rect x="-400" y="176" width="1200" height="30" fill="'+LANE+'"/><g id="nb"></g><g id="me"></g>'+
+      '<text x="62" y="'+(FY+5)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">額 →</text><text x="258" y="'+(CY-8)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">← ほお</text><text x="240" y="'+(SY+6)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">← 剣</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),nb=svg.querySelector('#nb'),mg=svg.querySelector('#me');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var bk=el('<button class="big" type="button">焼いて<br>飾る</button>').firstChild;fastClick(bk);area.insertBefore(bk,msg);
+    function diff(a){return (a.f!==me.f)+(a.w!==me.w)+(a.c!==me.c)}
+    function draw(){var bad=N.filter(function(a){return diff(a)<2}).length;
+      nb.innerHTML=N.map(function(a,n){return plate(PX[n],32,.64,a,!done&&diff(a)<2)}).join('');
+      mg.innerHTML=plate(CX,CY,1.2,me,false);
+      bar.style.width=(done?100:(4-bad)/4*90)+'%'}
+    draw();
+    function cyc(A,v){return A[(A.indexOf(v)+1)%A.length]}
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      var df=Math.hypot(p.x-CX,p.y-FY),inS=Math.abs(p.y-SY)<12&&Math.abs(p.x-CX)>=20&&Math.abs(p.x-CX)<48,inF=Math.hypot(p.x-CX,p.y-CY)<40;
+      if(df<14){me.f=cyc(FS,me.f);say(msg,'額は'+(me.f==='王'?'「王」の字':me.f==='卦'?'<b>八卦</b>':'空白')+'。')}
+      else if(inS){me.w=cyc(WS,me.w);say(msg,me.w==='2'?'剣2本は<b>家を守る</b>。':'柄が'+(me.w==='L'?'左なら<b>福を願う</b>':'右なら<b>魔よけ</b>')+'。')}
+      else if(inF){me.c=cyc(CS,me.c);say(msg,'顔は'+(me.c===LRED?'赤':me.c===LBLK?'青黒':'黄土色')+'。')}
+      else{say(msg,'<b>自分の剣獅</b>の額、剣、ほおをタップして姿を変えよう。',1);return}
+      draw()});
+    function fire(){if(done)return;var bad=N.filter(function(a){return diff(a)<2}).length;
+      if(bad){say(msg,'まだ似ている札が<b>'+bad+'枚</b>あるよ。赤枠の札ともう1か所違うようにしよう。',1);return}
+      done=true;bk.remove();draw();lvDone(area,i,l,msg,'焼けたよ！どれとも違う剣獅の番地札だね。')}
+    bk.addEventListener('click',fire);
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで剣獅の番地札を仕上げる。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();me={f:'卦',w:'L',c:LYEL};fire()}});
+    say(msg,'今は赤い枠の<b>1枚目</b>とそっくり。額や剣やほおをタップして変えよう！');
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

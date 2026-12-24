@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>城門ミッション・新港墘港</title>
+<meta name="description" content="新しい水路をほったり、下肥（人のうんちのこやし）を運んだり、赤い光について媽祖楼（海の女神・媽祖のお宮）までこいだり。さいごは、いまも通れる清の時代の城門兌悦門をくぐります。">
+<link rel="canonical" href="https://tainanyo.tw/ja/xingang.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/xingang.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/xingang.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/xingang.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/xingang.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/xingang.html">
+<meta property="og:title" content="城門ミッション・新港墘港">
+<meta property="og:description" content="新しい水路をほったり、下肥（人のうんちのこやし）を運んだり、赤い光について媽祖楼（海の女神・媽祖のお宮）までこいだり。さいごは、いまも通れる清の時代の城門兌悦門をくぐります。">
+<meta property="og:image" content="https://tainanyo.tw/img/xingang.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="城門ミッション・新港墘港">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"城門ミッション","url":"https://tainanyo.tw/ja/xingang.html","description":"新しい水路をほったり、下肥（人のうんちのこやし）を運んだり、赤い光について媽祖楼（海の女神・媽祖のお宮）までこいだり。さいごは、いまも通れる清の時代の城門兌悦門をくぐります。","inLanguage":"ja","image":"https://tainanyo.tw/img/xingang.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/xingang.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"府城（臺南市中西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"中西區"},"geo":{"@type":"GeoCoordinates","latitude":22.996,"longitude":120.197}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>城門ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="新港墘港の絵地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="時代を切りかえる"><button type="button" data-era="past" aria-pressed="true">むかし</button><button type="button" data-era="now" aria-pressed="false">いま</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="兌悦門の通行証"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">通行証をとじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+function boat(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><path d="M-34 -4H34L26 8H-26Z" fill="#B5794A" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><path d="M-32 0H32" stroke="#E2574C" stroke-width="2"/></g>'}
+function temple(x,y,s){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-15" y="-6" width="30" height="16" rx="2" fill="#FFF6E6" stroke="#7A4A2E" stroke-width="2"/><rect x="-5" y="0" width="10" height="10" rx="1" fill="#C0392B"/><path d="M-22 -4Q-15 -6 -13 -14H13Q15 -6 22 -4Z" fill="#E2574C" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><path d="M-15 -14Q0 -17 15 -14M-17 -16L-13 -14M17 -16L13 -14" stroke="#7A4A2E" stroke-width="2" fill="none" stroke-linecap="round"/></g>'}
+// 媽祖楼：廟上面多一層小閣樓
+function tower(x,y,s,glow){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-9" y="-29" width="18" height="15" fill="#FFF6E6" stroke="#7A4A2E" stroke-width="2"/><rect class="loft" x="-4" y="-25" width="8" height="7" fill="'+(glow?'#FFD54F':'#F3D3A0')+'"/><path d="M-14 -28Q-9 -30 -8 -35H8Q9 -30 14 -28Z" fill="#E2574C" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/></g>'+temple(x,y,s)}
+function house(x,y,c){return '<g transform="translate('+x+' '+y+')"><rect x="-7" y="-3" width="14" height="9" fill="#FFF6E6" stroke="#C99A6B" stroke-width="1.2"/><path d="M-9 -2L0 -9L9 -2Z" fill="'+c+'" stroke="#9C6B48" stroke-width="1.2" stroke-linejoin="round"/></g>'}
+function tree(x,y){return '<g transform="translate('+x+' '+y+')"><circle r="7" fill="#8CCB82"/><circle cx="-4" cy="2" r="5" fill="#7BC47F"/></g>'}
+function person(x,y,hat){return '<g transform="translate('+x+' '+y+')"><path d="M-4 -16L-5 0M4 -16L5 0" stroke="#5A3E2B" stroke-width="3.5" stroke-linecap="round"/><rect x="-7" y="-34" width="14" height="20" rx="6" fill="#F3E3C6" stroke="#9C6B48" stroke-width="1.5"/><circle cy="-40" r="7" fill="#F5CFA8"/><circle cx="-2.5" cy="-40" r="1.1" fill="#5A3E2B"/><circle cx="2.5" cy="-40" r="1.1" fill="#5A3E2B"/><path d="M-12 -45L0 -54L12 -45Z" fill="'+hat+'" stroke="#7A4A2E" stroke-width="1.5" stroke-linejoin="round"/></g>'}
+// こえおけ：有蓋子，上面飄著綠綠的臭味線
+function bucket(x,y,id){return '<g class="item"'+(id!=null?' data-c="'+id+'" role="button" tabindex="0" aria-label="こえおけ"':'')+' style="transform:translate('+x+'px,'+y+'px)"><path d="M-4 -14q-2 -3 0 -6t0 -6M4 -14q-2 -3 0 -6t0 -6" stroke="#9BBF6A" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M-9 -8H9L7 9H-7Z" fill="#B5794A" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><path d="M-8.4 -2H8.4M-7.6 4H7.6" stroke="#7A4A2E" stroke-width="1.4"/><rect x="-10.5" y="-11" width="21" height="4" rx="2" fill="#8C5A2E" stroke="#7A4A2E" stroke-width="1.2"/></g>'}
+// 兌悦門：底座是サンゴ石（有小洞），上面赤れんが、刷しっくい，牆上有門の名札
+var CORAL_DOTS=[[-50,-38],[-40,-20],[-52,-8],[-30,-34],[-28,-10],[34,-36],[46,-22],[28,-12],[50,-6],[40,-40],[-6,-40],[8,-38]];
+function gateBase(){return '<path d="M-60 0V-46H60V0H18V-24A18 18 0 0 0 -18 -24V0Z" fill="#ECE5D2" stroke="#7A6A55" stroke-width="2" stroke-linejoin="round"/>'+CORAL_DOTS.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2" fill="#CFC6AE"/>'}).join('')}
+function crenels(fill){var s='';for(var j=0;j<8;j++)s+='<rect x="'+(-60+j*109/7)+'" y="-89" width="11" height="10" fill="'+fill+'" stroke="#7A4A2E" stroke-width="1.6"/>';return s}
+function gateUpper(){return crenels('#C9533F')+'<path d="M-60 -46V-80H60V-46Z" fill="#C9533F" stroke="#7A4A2E" stroke-width="2"/><path d="M-60 -57H60M-60 -68H60M-30 -46V-57M10 -46V-57M-10 -57V-68M30 -57V-68M-40 -68V-80M20 -68V-80" stroke="#9C3F30" stroke-width="1.2"/>'}
+function gatePlaster(){return crenels('#F5EFE4')+'<path d="M-60 -46V-80H60V-46Z" fill="#F5EFE4" stroke="#7A4A2E" stroke-width="2"/>'}
+function gatePlaque(){return '<rect x="-18" y="-74" width="36" height="15" rx="2" fill="#D8D2C4" stroke="#7A6A55" stroke-width="1.5"/><path d="M-11 -66.5H11" stroke="#9A8B76" stroke-width="1.6" stroke-linecap="round"/>'}
+function gateFull(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')">'+gatePlaster()+gatePlaque()+gateBase()+'</g>'}
+var ICON={
+  shovel:'<path d="M0 -11V2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M-4.5 -11H4.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M-6 1H6L5 7Q0 12 -5 7Z" fill="#fff"/>',
+  sprout:'<path d="M0 10V-2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -1C-2 -8 -8 -9 -10 -7C-8 -2 -3 -1 0 -1Z" fill="#fff"/><path d="M0 2C2 -5 8 -6 10 -4C8 1 3 2 0 2Z" fill="#fff"/>',
+  light:'<path d="M0 -11V-8" stroke="#fff" stroke-width="2"/><rect x="-6" y="-8" width="12" height="15" rx="5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M-6 -0.5H6" stroke="#fff" stroke-width="1.6"/><path d="M-3 7V10H3V7" stroke="#fff" stroke-width="2" fill="none"/>',
+  stone:'<path d="M-9 4C-11 -3 -6 -9 1 -9C8 -9 11 -3 9 4C7 9 -6 10 -9 4Z" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="-3" cy="-3" r="1.7" fill="#fff"/><circle cx="3" cy="0" r="1.7" fill="#fff"/><circle cx="-1" cy="4" r="1.5" fill="#fff"/>',
+  gate:'<path d="M-10 9V-5H10V9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-4 9V3A4 4 0 0 1 4 3V9" fill="#fff"/><path d="M-10 -5V-10M-3.5 -5V-10M3.5 -5V-10M10 -5V-10" stroke="#fff" stroke-width="2.2"/>',
+  pass:'<rect x="-10" y="-7" width="20" height="14" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="-4" cy="-1" r="2.6" fill="#fff"/><path d="M2 -2H6.5M2 2H6.5M-7.5 4.5H-0.5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+
+/* ---------- 地圖 ---------- */
+// 五条港由北到南；新港墘港在最北邊，沿著いま的文賢路通到兌悦門
+var CANALS=[['新港墘港','M190 318C240 280 262 222 320 200S470 186 560 182S660 176 712 172'],['佛頭港','M190 324C250 310 300 290 380 284S520 286 600 290'],['南勢港','M190 330C260 340 330 360 420 360S560 362 610 372'],['南河港','M190 336C250 380 320 410 420 415S540 420 600 432'],['安海港','M190 340C240 410 300 470 400 480S520 488 580 500']];
+var ROUTE='M96 318L190 318C240 280 262 222 320 200S470 186 560 182S660 176 712 172';
+var STOPS=[{lv:1,n:'水路ほり',x:205,y:252,k:'shovel'},{lv:2,n:'畑',x:300,y:140,k:'bucket'},{lv:3,n:'媽祖楼',x:640,y:150,k:'tower'},{lv:4,n:'老古石街',x:530,y:156,k:'stone'},{lv:5,n:'兌悦門',x:420,y:168,k:'gate'},{lv:6,n:'通過',x:356,y:146,k:'sign'}];
+function marker(s){
+  if(s.k==='tower')return tower(s.x,s.y,1.15);
+  if(s.k==='gate')return gateFull(s.x,s.y,.36);
+  if(s.k==='bucket')return '<g transform="translate('+s.x+' '+s.y+') scale(1.3)">'+bucket(0,0).replace(' class="item"','')+'</g>';
+  if(s.k==='shovel')return '<g transform="translate('+s.x+' '+s.y+')"><path d="M0 -26V2" stroke="#7A4A2E" stroke-width="3.5" stroke-linecap="round"/><path d="M-6 -26H6" stroke="#7A4A2E" stroke-width="3.5" stroke-linecap="round"/><path d="M-9 0H9L7 9Q0 15 -7 9Z" fill="#B8C2C8" stroke="#6B7A86" stroke-width="2" stroke-linejoin="round"/></g>';
+  if(s.k==='stone')return '<g transform="translate('+s.x+' '+s.y+')"><path d="M-14 5C-17 -5 -9 -13 2 -13C13 -13 17 -4 14 5C11 13 -9 14 -14 5Z" fill="#ECE5D2" stroke="#7A6A55" stroke-width="2"/><circle cx="-5" cy="-4" r="2.2" fill="#CFC6AE"/><circle cx="4" cy="0" r="2.2" fill="#CFC6AE"/><circle cx="-2" cy="6" r="2" fill="#CFC6AE"/><circle cx="8" cy="-6" r="1.8" fill="#CFC6AE"/></g>';
+  return '<g transform="translate('+s.x+' '+s.y+')"><path d="M0 14V-18" stroke="#7A4A2E" stroke-width="3" stroke-linecap="round"/><path d="M0 -18H-20L-26 -12L-20 -6H0Z" fill="#FFF6E6" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/></g>';
+}
+function buildMap(){
+  var h='<defs><pattern id="wave" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M4 12q6 -6 12 0t12 0" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/></pattern></defs>';
+  h+='<rect x="-400" y="-300" width="1600" height="1200" fill="#9ED9EC"/><rect x="-400" y="-300" width="1600" height="1200" fill="url(#wave)"/>';
+  // むかし
+  h+='<g id="past"><path d="M178 -300H1200V900H178C162 520 188 420 172 330C160 250 186 120 178 -300Z" fill="#F8E7C2"/>';
+  // 新しい畑
+  [[220,70],[262,70],[304,70],[220,104],[262,104],[304,104],[244,170],[286,170]].forEach(function(p){h+='<rect x="'+p[0]+'" y="'+p[1]+'" width="36" height="26" rx="5" fill="#CDE6B5" stroke="#A9CC8C" stroke-width="1.5"/><path d="M'+(p[0]+6)+' '+(p[1]+9)+'H'+(p[0]+30)+'M'+(p[0]+6)+' '+(p[1]+17)+'H'+(p[0]+30)+'" stroke="#8FBE6E" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>'});
+  h+='<path d="M60 318H190" stroke="#6EC3DD" stroke-width="16" fill="none" stroke-linecap="round"/>';
+  CANALS.forEach(function(c,k){h+='<path class="cn" d="'+c[1]+'" stroke="'+(k?'#8FD3E8':'#3FA9CC')+'" stroke-width="'+(k?9:15)+'" fill="none" stroke-linecap="round"/>'});
+  // 外城（1835 年蓋），兌悦門在信義街出城的地方
+  h+='<path d="M420 26V136M420 206V330" stroke="#B5794A" stroke-width="7" stroke-dasharray="14 6" stroke-linecap="round"/>';
+  h+='<g id="houses"></g>';
+  h+=temple(484,102,1)+'<text x="484" y="125" font-size="12" fill="#5A3E2B" text-anchor="middle" stroke="#F8E7C2" stroke-width="3" paint-order="stroke">集福宮</text>';
+  h+='<text x="560" y="214" font-size="24" fill="#1F6F8C" text-anchor="middle" stroke="#F8E7C2" stroke-width="4" paint-order="stroke">新港墘港</text>';
+  [['佛頭港',560,306],['南勢港',560,384],['南河港',560,442],['安海港',540,512]].forEach(function(t){h+='<text x="'+t[1]+'" y="'+t[2]+'" font-size="12" fill="#5B9DB5" text-anchor="middle">'+t[0]+'</text>'});
+  h+='<text x="290" y="58" font-size="15" fill="#5E8F45" text-anchor="middle">新しい畑</text><text x="430" y="20" font-size="12" fill="#9C6B48">外城</text>';
+  h+='<text x="232" y="440" font-size="18" fill="#1F6F8C" text-anchor="middle">五条港</text><text x="92" y="300" font-size="15" fill="#2E7FA0" text-anchor="middle">安平へ</text><text x="690" y="96" font-size="24" fill="#7A4A2E" text-anchor="middle">府城</text>';
+  h+='</g>';
+  // いま
+  h+='<g id="now"><rect x="-400" y="-300" width="1600" height="1200" fill="#F3E3C6"/><g id="blocks"></g>';
+  h+='<path d="M-400 236H1200M-400 330H1200M250 -300V900M560 -300V900" stroke="#fff" stroke-width="12"/><path d="M190 330L330 214L420 176L470 -300" stroke="#fff" stroke-width="12" fill="none" stroke-linejoin="round"/><path d="M420 168H800M610 -300V236" stroke="#fff" stroke-width="7"/>';
+  h+='<path d="'+CANALS[0][1]+'" stroke="#6EC3DD" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none" opacity=".9"/>';
+  h+=temple(484,102,1)+'<text x="484" y="125" font-size="12" fill="#5A3E2B" text-anchor="middle" stroke="#F3E3C6" stroke-width="3" paint-order="stroke">集福宮</text>';
+  var L=function(t,x,y,rot){return '<text x="'+x+'" y="'+y+'" font-size="14" fill="#9A7B62"'+(rot?' transform="rotate('+rot+' '+x+' '+y+')"':'')+'>'+t+'</text>'};
+  h+=L('信義街',480,211)+L('成功路',365,252)+L('民族路',300,346)+L('文賢路',268,262,-40)+L('金華路',244,520,-90)+L('海安路',554,520,-90)+L('忠孝街',604,90,-90);
+  h+='<text x="150" y="372" font-size="14" fill="#7A4A2E" text-anchor="middle">協進小学校</text>';
+  h+='<text x="620" y="214" font-size="14" fill="#2E7FA0" text-anchor="middle" stroke="#F3E3C6" stroke-width="4" paint-order="stroke">むかしの新港墘港</text><text x="620" y="230" font-size="11" fill="#2E7FA0" text-anchor="middle" stroke="#F3E3C6" stroke-width="4" paint-order="stroke">（いまは道路の下）</text>';
+  h+='</g>';
+  // 走路路線、關卡、船
+  h+='<path d="M640 150L530 156L420 168L356 146" stroke="#E2574C" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round" fill="none"/>';
+  h+='<path id="route" d="'+ROUTE+'" fill="none" stroke="none"/>';
+  STOPS.forEach(function(s){var big=s.k==='tower'||s.k==='gate';h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+(big?24:19))+'" cy="'+(s.y-(big?32:24))+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+(big?24:19))+'" y="'+(s.y-(big?27.5:19.5))+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+(s.k==='shovel'?28:22))+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="boat">'+boat(0,0,.8)+'</g>';
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+// 地圖畫好以後，再把房子撒在水道之間；「いま」的街廓避開馬路
+function decorate(){
+  var pts=[];map.querySelectorAll('.cn').forEach(function(p){var n=p.getTotalLength();for(var d=0;d<n;d+=8){var q=p.getPointAtLength(d);pts.push([q.x,q.y])}});
+  var avoid=STOPS.map(function(s){return [s.x,s.y]}).concat([[484,102]]);
+  var r=rnd(23),h='';
+  for(var y=50;y<580;y+=30)for(var x=200;x<800;x+=32){
+    var px=x+r()*10,py=y+r()*8;
+    if(px<345&&py<200)continue; // 田
+    if(Math.abs(px-420)<14&&py<340)continue; // 城牆
+    if(pts.some(function(p){return Math.abs(p[0]-px)<16&&Math.abs(p[1]-py)<16}))continue;
+    if(avoid.some(function(a){return Math.abs(a[0]-px)<40&&Math.abs(a[1]-py)<38}))continue;
+    if(py>400&&px<260)continue;
+    h+=r()<.16?tree(px,py):house(px,py,r()<.5?'#E2574C':'#C98A5B');
+  }
+  map.querySelector('#houses').innerHTML=h;
+  function nearSeg(x,y,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)}
+  var W=[[[190,330],[330,214]],[[330,214],[420,176]],[[420,176],[470,-300]]];
+  var b='',cs=['#F7D9B9','#EED7C3','#FBE5CF','#E9DCC9'];
+  for(var bx=-120;bx<900;bx+=36)for(var by=-60;by<660;by+=30){
+    var cx=bx+14,cy=by+10;
+    if([236,330].some(function(v){return Math.abs(cy-v)<17}))continue;
+    if([250,560].some(function(v){return Math.abs(cx-v)<22}))continue;
+    if(cx>410&&Math.abs(cy-168)<15)continue;
+    if(cy<236&&Math.abs(cx-610)<18)continue;
+    if(W.some(function(s){return nearSeg(cx,cy,s[0],s[1])<24}))continue;
+    b+='<rect x="'+bx+'" y="'+by+'" width="28" height="20" rx="5" fill="'+cs[Math.floor(r()*4)]+'"/>';
+  }
+  map.querySelector('#blocks').innerHTML=b;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[125,-105,600,600],kick:'城門ミッション',h:'小さな船頭さんと新しい水路へ！',
+   html:'<p><ruby>清<rt>しん</rt></ruby>の時代（日本の江戸時代ごろ）、<b>府城（フーチェン）</b>という城下町の西に、小川のような水路が5本ありました。これが<b>五条港</b>。海から町まで船で行けたんだよ。</p><p>いちばん北に最後にできたのが<b>新港墘港</b>です。</p><p class="task">水路をほって、荷物を運んで、最後は<b>城門</b>をくぐろう。クリアするたびにスタンプがもらえるよ！</p>',
+   after:'<p class="note">地図の右上で<b>むかし／いま</b>を切りかえよう。<br>おとなの方へ：ステージ1、2は家で遊べます。3からは<b>信義街</b>の周辺へ。<b>媽祖楼</b>（忠孝街）→ 信義街 → <b>兌悦門</b>（文賢路と信義街の角）の順です。</p>',
+   game:'start'},
+  {cam:[90,160,300,225],kick:'ステージ1・金華路と文賢路の角',h:'新しい水路をほろう',
+   html:'<p>海から<b>五条港</b>に着いたよ。いちばん北はまだ砂地。これじゃ船が通れない！</p><p>むかしの商人は砂地に水路をほって、町まで船で行けるようにしたよ。</p>',
+   task:'点線を指でなぞって砂をほろう。砂山を一つずつタップしてもいいよ。',game:'dig',stamp:['shovel','水路ほり'],
+   win:'ほれた！<b>五条港</b>のいちばん北に最後にできた<b>新港墘港</b>だよ。',
+   why:['新港墘港の<b>新</b>ってどういうこと？','<b>五条港</b>で最後にできたから<b>新港</b>。台湾語で<b>墘</b>は<b>そば</b>という意味だよ。<b>新港墘</b>は新しい水路のそばなんだね。']},
+  {cam:[180,50,300,225],kick:'ステージ2・町の外の畑',h:'ちょっとくさいお仕事',
+   html:'<p>水洗トイレがなかったころ、みんなのうんちをおけに集めたよ。これを<b>こえ</b>といいます。</p><p><b>新港墘港</b>の船は<b>こえ</b>を町の外の新しい畑へ運んだよ。</p>',
+   task:'<b>こえ</b>のおけをタップして船に積もう。ちょっとくさいよ！',game:'manure',stamp:['sprout','肥料まき'],
+   win:'野菜がぐんぐん育った！<b>こえ</b>を運んだので、<b>屎溝墘港</b>（うんちのみぞのそばの水路）とも呼ばれたよ。',
+   why:['どうしてうんちを町の外へ運ぶの？','工場で肥料を作る前は、うんちをねかせて野菜の肥料にしたよ。町の外の新しい畑に肥料が届いて、町もきれいになる。一石二鳥だね！']},
+  {cam:[470,50,300,225],kick:'ステージ3・媽祖楼（忠孝街）',h:'赤い光を追おう',pin:2,
+   html:'<p>ここには船乗りの休み小屋があったそうです。ある人が屋根裏に海の女神<b><ruby>媽祖<rt>まそ</rt></ruby></b>のお香を置き、持ち帰るのを忘れたんだって。</p><p>それから夜に船をこぐと、小さな赤い光がよく道を教えてくれたそうです。みんなは<b>媽祖</b>のおかげだと言ったよ。</p><p class="note"><ruby>廟<rt>びょう</rt></ruby>は神さまをまつる場所。おいのりする人のために、静かにしようね。</p>',
+   task:'暗くなったよ！水面の赤い光をタップして、<b>媽祖楼</b>まで船をこごう。',game:'night',stamp:['light','光を追う'],
+   win:'着いた！<b>1755年</b>にみんながお金を出し合って建てたそうだよ。お香が屋根裏にあったので<b>媽祖楼</b>と名づけたんだって。',
+   why:['媽祖<b>楼</b>の「楼」って何？','<b>楼</b>は上の階がある建物のこと。伝説では<b>媽祖</b>のお香が船乗りの小屋の屋根裏にあったので、<b>媽祖楼</b>と名づけたそうだよ。'],
+   q:{field:1,t:'廟の屋根のすみを下からささえている小さな像はだれ？',o:['外国の人','媽祖','子犬'],a:0,hint:'鼻が高くて、わたしたちとちがう服を着ているよ。',
+      e:'外国の人だよ！台湾の古い廟には、<b>外国の人が屋根をささえる飾り</b>がよくあるよ。'}},
+  {cam:[380,60,300,225],kick:'ステージ4・信義街',h:'老古石街',pin:3,
+   html:'<p><b>媽祖楼</b>から西へ行くと<b>信義街</b>。むかしは<b>老古石街</b>という、<b>城門</b>に通じる道だったよ。</p><p><b>老古石</b>は<b>サンゴ石</b>のこと。白っぽくて小さな穴がいっぱいだよ。</p><p class="note"><b>信義街</b>の<b>老古石集福宮</b>は<b>玄天上帝</b>という神さまをまつり、黄さんという名字の港の働き手がよくお参りしたよ。古い家のかべを見てみよう。</p>',
+   task:'古いかべにかくれた<b>サンゴ石</b>を6個さがそう！',game:'coral',stamp:['stone','石さがし'],
+   win:'全部見つけた！<b>サンゴ石</b>は穴が多くてもかたいので、家や<b>城門</b>を作るのに使ったよ。',
+   why:['なぜ<b>老古石街</b>と呼ばれたの？','<b>老古石</b>と<b>咾咕石</b>は同じ読み方で、どちらもサンゴ石のこと。<b>兌悦門</b>へ続く道で、<b>城門</b>の土台がサンゴ石だから<b>咾咕石街</b>と呼ばれたよ。いまの<b>信義街</b>だね。'],
+   q:{t:'サンゴ石はもともと何だった？',o:['海のサンゴ','山の大木','焼いたれんが'],a:0,hint:'小さな穴がいっぱい。海に関係があるよ。',
+      e:'海のサンゴ！死んだサンゴが何層も積み重なり、小さな穴のある石になったよ。'}},
+  {cam:[290,60,300,225],kick:'ステージ5・兌悦門',h:'城門を作ろう',pin:4,
+   html:'<p>1832年に台湾で大きな争いが起きたよ。その後、役所はみんなが安心できるように<b>府城</b>の西にもう一つ城壁を作ったんだ。これが<b>外城</b>だよ。</p><p>1835年、<b>新港墘港</b>のそばに<b>外城</b>の<b>城門</b>ができたよ。名前は<b>兌悦門</b>。</p>',
+   task:'右の材料を順にタップして、下から<b>城門</b>を作ろう。',game:'build',stamp:['gate','門づくり'],
+   win:'完成！下は<b>サンゴ石</b>、上は赤れんが。表面に白いしっくいをぬり、最後に<b>城門</b>の名札をかけたよ。',
+   why:['なぜ<b>兌悦門</b>というの？','むかしは<b><ruby>八卦<rt>はっけ</rt></ruby></b>という8つのしるしで方角を表したよ。<b><ruby>兌<rt>だ</rt></ruby></b>は西のこと。<b>府城</b>の西にあるから<b>兌悦門</b>なんだね。']},
+  {cam:[250,50,300,225],kick:'ステージ6・門をくぐろう',h:'むかしといま',pin:5,
+   html:'<p><b>兌悦門</b>は台南に残る清の時代の<b>城門</b>で、いまも歩いて通れるただ一つの門だよ！</p>',
+   task:'<b>いまを見る</b>でくらべよう。変わっていないものをタップしてね。',game:'era',stamp:['pass','通過'],
+   win:'<b>城門</b>はそのまま！むかしは荷物をかついだ人が、いまは歩く人やスクーターが通るよ。',
+   why:['門のそばに石のライオンがいるのはなぜ？','伝説では門のアーチが弓、長い石だたみが矢に見えたんだって。人々は縁起が悪いと心配し、<b>石獅公</b>と呼ぶ石のライオンに守ってもらったそうだよ。'],
+   q:{field:1,t:'門のそばにいる小さな見張りはだれ？',o:['小さな石のライオン','石のカメ','銅像'],a:0,hint:'石でできていて、ガオーッとほえる動物だよ。',
+      e:'小さな石のライオンだよ！<b>石獅公</b>と呼ばれ、ずっと<b>城門</b>のそばを守っているよ。'}},
+  {cam:[125,-105,600,600],kick:'ミッションクリア',h:'城門をくぐったよ！',
+   html:'<p>水路をほり、<b>こえ</b>を運び、赤い光を追い、<b>城門</b>を作ったね。これが<b>新港墘港</b>のお話だよ。</p>',game:'end'}
+];
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"1": [["金華路と文賢路の角", "台南 金華路 文賢路 交差点"]], "3": [["媽祖楼", "台南 媽祖楼 忠孝街"]], "4": [["信義街", "台南 信義街 中西区"]], "5": [["兌悦門", "台南 兌悦門"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function billHTML(){
+  var h='<div class="doc"><h3>兌悦門の通行証</h3><dl><dt>港</dt><dd>新港墘港</dd><dt>城門</dt><dd>兌悦門（府城の西の門）</dd><dt>できること</dt><dd>ここから府城に出入りする</dd><dt>名前</dt><dd class="who"></dd></dl><ol>';
+  LV.forEach(function(l,i){if(l.stamp)h+='<li><div class="seal'+(st.done[i]?'':' empty')+'">'+(st.done[i]?icon(l.stamp[0]):'')+'</div>'+l.stamp[1]+'</li>'});
+  return h+'</ol></div>';
+}
+function fillWho(root){root.querySelectorAll('.who').forEach(function(d){d.textContent=st.name||'＿＿＿＿＿＿'})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var KEY='tainan-xingang';
+var ERA0='past';  // 地圖一開始是哪一邊
+var NOTE='おとなの方へ：地図は縮尺どおりではありません。媽祖楼の1755年建立と屋根裏のお香・赤い光の伝説は資料が1件のみです。屋根の人形、兌悦門の石獅子、信義街の古い家のサンゴ石とあわせて現地でご確認ください。サンゴ石を中国大陸から船の重しとして運んだという説は確かな資料がなく、ゲームでは省きました。1832年の争いは張丙事件です。<br>出典：ウィキペディア「五條港 (臺南)」（張耘書の旧街研究2017年、洪敏麟の史跡調査1979年、傅朝卿の古跡・歴史建築総覧2001年を引用）と「兌悅門」、南台科技大学教養教育センターの新港墘港付近の媽祖楼の記事、同電子報の陳雯宜による五条港の水路の記事、Spectral Codex「Tainan Mazulou Temple」。古地図は中央研究院の台南歴史地図所収の1875年の府城・安平港図を参照。';
+
+var GAMES={
+  start:function(area){var b=el('<button class="big" type="button">スタート</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：手指沿著虛線畫過去，把沙挖開 */
+  dig:function(area,i,l){
+    var N=8,k=0,drawing=false,D='M36 128C90 128 120 92 170 86S260 70 306 56';
+    var s='<svg class="mini" viewBox="0 0 320 180" style="background:#F8E7C2;touch-action:none"><rect x="-400" y="-400" width="440" height="580" fill="#9ED9EC"/><path d="M0 128H44" stroke="#6EC3DD" stroke-width="16"/>'+
+      house(270,28,'#E2574C')+house(292,36,'#C98A5B')+house(250,40,'#C98A5B')+tree(304,18)+tree(232,30)+tree(120,160)+tree(250,150)+house(200,150,'#E2574C')+
+      '<text x="282" y="14" font-size="14" fill="#7A4A2E" text-anchor="middle">府城</text><text x="20" y="170" font-size="14" fill="#2E7FA0" text-anchor="middle">海</text>'+
+      '<path id="guide" d="'+D+'" stroke="#C9A06B" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>'+
+      '<path id="water" d="'+D+'" pathLength="100" stroke="#6EC3DD" stroke-width="16" stroke-dasharray="0 100" stroke-linecap="round" fill="none"/><g id="piles"></g>'+
+      '<g id="db" transform="translate(22 128)">'+boat(0,0,.5)+'</g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),P=svg.querySelector('#guide'),L=P.getTotalLength(),pts=[];
+    for(var j=1;j<=N;j++){var q=P.getPointAtLength(L*(j-.3)/N);pts.push(q)}
+    svg.querySelector('#piles').innerHTML=pts.map(function(q,j){return '<g class="pile tap" data-k="'+j+'" role="button" tabindex="0" aria-label="砂山 '+(j+1)+'" transform="translate('+q.x+' '+q.y+')"><ellipse class="ring" rx="15" ry="9" fill="#E2C590" stroke="#C9A06B" stroke-width="2"/><path d="M-7 -2Q0 -9 7 -2" stroke="#D2AE6E" stroke-width="2" fill="none" stroke-linecap="round"/><path class="hint" d="M0 -26V-14M-4 -18L0 -13L4 -18" stroke="#E2574C" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0"/></g>'}).join('');
+    var piles=svg.querySelectorAll('.pile'),water=svg.querySelector('#water');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function mark(){piles.forEach(function(g,j){g.querySelector('.hint').setAttribute('opacity',j===k?'1':'0')})}
+    function dig(){
+      if(k>=N)return;piles[k].style.display='none';k++;
+      water.setAttribute('stroke-dasharray',(k===N?100:(k-.3)/N*100)+' 100');bar.style.width=(k/N*100)+'%';mark();
+      if(k<N)return;drawing=false;
+      var db=svg.querySelector('#db'),t0=performance.now(),T=reduce?1:1200;
+      (function step(now){var q=Math.min(1,(now-t0)/T),p=P.getPointAtLength(q*L);db.setAttribute('transform','translate('+p.x+' '+p.y+')');if(q<1)requestAnimationFrame(step)})(t0);
+      say(msg,l.win);moveBoat(T1);finish(i);
+    }
+    function test(e){if(k>=N)return;var p=toSvg(svg,e),q=pts[k];if(Math.hypot(p.x-q.x,p.y-q.y)<24)dig()}
+    svg.addEventListener('pointerdown',function(e){drawing=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}test(e)});
+    svg.addEventListener('pointermove',function(e){if(drawing)test(e)});
+    ['pointerup','pointercancel'].forEach(function(t){svg.addEventListener(t,function(){drawing=false})});
+    piles.forEach(function(g,j){g.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();if(j===k){dig();if(piles[k])piles[k].focus()}else say(msg,'赤い矢印の砂山からほろう！',1)})});
+    mark();
+  },
+
+  /* 第 2 關：水肥搬上船，載到畑肥料まき */
+  manure:function(area,i,l){
+    var SLOT=[[112,116],[128,116],[144,116]],n=0;
+    var s='<svg class="mini" viewBox="0 0 320 180" style="background:#F8E7C2"><rect y="122" width="320" height="58" fill="#7CCBE2"/>'+
+      house(22,52,'#E2574C')+house(46,60,'#C98A5B')+house(70,50,'#E2574C')+house(34,80,'#C98A5B')+house(62,84,'#E2574C')+
+      '<rect x="6" y="104" width="94" height="18" fill="#C9A06B" stroke="#9C6B48" stroke-width="1.5"/><text x="53" y="117" font-size="15" fill="#FFF6E6" text-anchor="middle">町の船着き場</text><text x="258" y="22" font-size="15" fill="#5E8F45" text-anchor="middle">新しい畑</text>';
+    [0,1,2].forEach(function(r){s+='<g class="row tap" data-k="'+r+'" role="button" tabindex="0" aria-label="畑の '+(r+1)+' 列目"><rect class="ring" x="200" y="'+(28+r*22)+'" width="112" height="18" rx="8" fill="#B98A5B" stroke="#8C6440" stroke-width="1.5"/><g class="veg"></g></g>'});
+    s+='<g id="mb" style="transform:translate(0px,0px)'+(reduce?'':';transition:transform 1s ease-in-out')+'">'+boat(128,134,.9)+'<g id="mbLoad" style="display:none">'+bucket(112,116)+bucket(128,116)+bucket(144,116)+'</g></g>'+
+      bucket(30,96,0)+bucket(52,96,1)+bucket(74,96,2)+'</svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),mb=svg.querySelector('#mb'),rows=svg.querySelectorAll('.row'),fed=[0,0,0],sailed=false;
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    svg.querySelectorAll('.item[data-c]').forEach(function(g){var moved=false;onKey(g,function(){
+      if(moved)return;moved=true;g.style.transform='translate('+SLOT[n][0]+'px,'+SLOT[n][1]+'px)';n++;
+      if(n<3)return;
+      later(function(){svg.querySelectorAll('.item[data-c]').forEach(function(x){x.style.display='none'});svg.querySelector('#mbLoad').style.display='';
+        say(msg,'全部積めたよ！');
+        var b=bigBtn(area,'こぐ',1);
+        b.addEventListener('click',function(){b.remove();sailed=true;mb.style.transform='translate(110px,0px)';
+          area.appendChild(el('<p class="task">着いた！畑の3列をタップして肥料をまこう。</p>'));area.appendChild(msg);msg.hidden=true;into(area.lastChild.previousSibling)});
+      },560);
+    })});
+    rows.forEach(function(g,r){onKey(g,function(){
+      if(!sailed){say(msg,'先にこえを運ぼう！',1);return}
+      if(fed[r])return;fed[r]=1;var y=37+r*22,v='';
+      for(var x=212;x<306;x+=18)v+='<g transform="translate('+x+' '+y+')"><circle r="7" fill="#7BC47F" stroke="#5A9E5E" stroke-width="1.5"/><path d="M-3 -1Q0 -6 3 -1" stroke="#A6D96A" stroke-width="2" fill="none"/></g>';
+      g.querySelector('.veg').innerHTML=v;
+      if(fed.indexOf(0)>=0){say(msg,'芽が出た！あと '+fed.filter(function(f){return !f}).length+' 列だよ。');return}
+      say(msg,l.win);finish(i);
+    })});
+  },
+
+  /* 第 3 關：晚上光を追う划到媽祖楼 */
+  night:function(area,i,l){
+    var X=[86,134,182,226,262],Y=[96,118,92,116,100],k=0,BX=30,BY=106;
+    var s='<svg class="mini" viewBox="0 0 320 180" style="background:#2E3B5E"><g fill="#fff">'+[[40,20],[90,34],[150,14],[200,30],[250,12],[300,28],[120,48],[230,50]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.4" opacity=".8"/>'}).join('')+'</g>'+
+      '<rect y="64" width="320" height="20" fill="#3F4E73"/><rect y="84" width="320" height="56" fill="#35607E"/><rect y="140" width="320" height="40" fill="#3F4E73"/>'+
+      [30,70,110,150,190,230].map(function(x){return '<path d="M'+(x-10)+' 64V54L'+x+' 46L'+(x+10)+' 54V64Z" fill="#2A3555"/>'}).join('')+
+      [20,60,100,140,180,220,260,300].map(function(x){return '<path d="M'+(x-9)+' 180V160L'+x+' 152L'+(x+9)+' 160V180Z" fill="#2A3555"/>'}).join('')+
+      '<g id="mz" opacity=".55">'+tower(290,70,1.3)+'</g><circle id="mzGlow" cx="290" cy="38" r="20" fill="#FFD54F" opacity="0"/>'+
+      '<g id="nb" style="transform:translate('+BX+'px,'+BY+'px)'+(reduce?'':';transition:transform .7s ease-in-out')+'">'+boat(0,0,.55)+'<circle cx="0" cy="-8" r="3.5" fill="#F5CFA8"/></g>'+
+      '<g id="lt" class="tap" role="button" tabindex="0" aria-label="赤い光" transform="translate('+X[0]+' '+Y[0]+')"><circle r="24" fill="transparent"/><circle class="halo" r="16" fill="#FF6B5B" opacity=".3"/><circle class="ring" r="7" fill="#FF8A73" stroke="#FFD2C8" stroke-width="2"/></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),lt=svg.querySelector('#lt'),nb=svg.querySelector('#nb'),halo=lt.querySelector('.halo');
+    if(!reduce){var a=0,id=setInterval(function(){a=1-a;halo.setAttribute('r',a?19:14)},500);loops.push(function(){clearInterval(id)})}
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);var done=false;
+    onKey(lt,function(){
+      if(done)return;nb.style.transform='translate('+(X[k]-12)+'px,'+(Y[k]+8)+'px)';k++;bar.style.width=(k/X.length*100)+'%';
+      if(k<X.length){lt.setAttribute('transform','translate('+X[k]+' '+Y[k]+')');say(msg,['光が先に進んだよ！','追いかけよう！','もうすぐだよ！','廟が見えるかな？'][k-1]);return}
+      done=true;lt.style.display='none';svg.querySelector('#mz').setAttribute('opacity','1');svg.querySelector('#mzGlow').setAttribute('opacity','.5');
+      svg.querySelector('#mz .loft').setAttribute('fill','#FFD54F');
+      say(msg,l.win);quiz(area,l,function(){finish(i)});
+    });
+    svg.addEventListener('click',function(e){if(!done&&!e.target.closest('#lt'))say(msg,'赤い光はどこかな？',1)});
+  },
+
+  /* 第 4 關：在老牆裡找出サンゴ石 */
+  coral:function(area,i,l){
+    var C=[[52,58,16,11,-10],[130,104,18,12,8],[214,46,15,10,0],[272,118,17,12,-6],[88,146,16,10,12],[190,150,15,10,-4]],got=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#FBEBD3"><g id="bricks"><rect x="8" y="20" width="304" height="152" fill="#E9D9C0"/>';
+    for(var r=0;r<11;r++)for(var x=8-(r%2?15:0);x<312;x+=30){var x0=Math.max(8,x),x1=Math.min(312,x+28);if(x1<=x0)continue;s+='<rect x="'+x0+'" y="'+(21+r*14)+'" width="'+(x1-x0)+'" height="12" rx="1.5" fill="'+((r+Math.round(x/30))%3?'#C9533F':'#B94A38')+'"/>'}
+    s+='</g>';
+    C.forEach(function(c,k){var h='';for(var j=0;j<4;j++)h+='<circle cx="'+((j-1.5)*c[2]*.42)+'" cy="'+((j%2?.3:-.3)*c[3])+'" r="'+(1.6+(j%2))+'" fill="#C8BEA4"/>';
+      s+='<g class="cs tap" data-k="'+k+'" role="button" tabindex="0" aria-label="石" transform="translate('+c[0]+' '+c[1]+') rotate('+c[4]+')"><ellipse rx="'+(c[2]+2)+'" ry="'+(c[3]+2)+'" fill="#E9D9C0"/><ellipse class="ring" rx="'+c[2]+'" ry="'+c[3]+'" fill="#EDE6D3" stroke="#A89F88" stroke-width="1.5"/>'+h+'<ellipse class="ok" rx="'+(c[2]+5)+'" ry="'+(c[3]+5)+'" fill="none" stroke="#7BC47F" stroke-width="3" opacity="0"/></g>'});
+    s+='<rect y="172" width="320" height="18" fill="#E8D5B8"/></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    svg.querySelector('#bricks').addEventListener('click',function(){if(got<6)say(msg,'それは赤れんが。白っぽくて穴がいっぱいの石だよ。',1)});
+    svg.querySelectorAll('.cs').forEach(function(g){var found=false;onKey(g,function(){
+      if(found)return;found=true;got++;g.querySelector('.ok').setAttribute('opacity','1');bar.style.width=(got/6*100)+'%';
+      if(got<6){say(msg,'見つけた！あと '+(6-got)+' 個だよ。');return}
+      say(msg,l.win);quiz(area,l,function(){finish(i)});
+    })});
+  },
+
+  /* 第 5 關：照順序把城門蓋起來 */
+  build:function(area,i,l){
+    var ORDER=['coral','brick','plaster','plaque'],NAME={coral:'サンゴ石',brick:'赤れんが',plaster:'しっくい',plaque:'門の名札'},SHOW=['brick','plaque','coral','plaster'],k=0;
+    var SW={coral:'<rect x="-14" y="-9" width="28" height="18" rx="4" fill="#ECE5D2" stroke="#7A6A55" stroke-width="1.5"/><circle cx="-6" cy="-2" r="2" fill="#CFC6AE"/><circle cx="4" cy="3" r="2" fill="#CFC6AE"/><circle cx="7" cy="-4" r="1.6" fill="#CFC6AE"/>',
+      brick:'<rect x="-14" y="-9" width="28" height="8" rx="1" fill="#C9533F" stroke="#7A4A2E" stroke-width="1.2"/><rect x="-14" y="1" width="13" height="8" rx="1" fill="#C9533F" stroke="#7A4A2E" stroke-width="1.2"/><rect x="1" y="1" width="13" height="8" rx="1" fill="#C9533F" stroke="#7A4A2E" stroke-width="1.2"/>',
+      plaster:'<path d="M-12 8H12L10 -4H-10Z" fill="#B5794A" stroke="#7A4A2E" stroke-width="1.5"/><path d="M-11 -4Q0 -12 11 -4Z" fill="#F5EFE4" stroke="#7A4A2E" stroke-width="1.5"/>',
+      plaque:'<rect x="-14" y="-7" width="28" height="14" rx="2" fill="#D8D2C4" stroke="#7A6A55" stroke-width="1.5"/><path d="M-8 0H8" stroke="#9A8B76" stroke-width="1.6" stroke-linecap="round"/>'};
+    var s='<svg class="mini" viewBox="0 0 320 200" style="background:#DFF3F8"><rect y="176" width="320" height="24" fill="#E8D5B8"/>'+
+      '<g transform="translate(112 176)"><path d="M-60 0V-80H60V0" fill="none" stroke="#C9A06B" stroke-width="2" stroke-dasharray="5 5"/><g id="gL"></g></g>';
+    SHOW.forEach(function(m,j){var y=20+j*40;s+='<g class="mat tap" data-m="'+m+'" role="button" tabindex="0" aria-label="'+NAME[m]+'"><rect class="ring" x="228" y="'+y+'" width="86" height="34" rx="10" fill="#fff" stroke="#EBD9BF" stroke-width="2"/><g transform="translate(250 '+(y+17)+')">'+SW[m]+'</g><text x="292" y="'+(y+22)+'" font-size="16" fill="#5A3E2B" text-anchor="middle">'+NAME[m]+'</text></g>'});
+    var sc=setScene(s+'</svg>',1100),svg=sc.querySelector('svg'),gL=svg.querySelector('#gL');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var LAYER={coral:gateBase(),brick:gateUpper(),plaster:gatePlaster(),plaque:gatePlaque()};
+    svg.querySelectorAll('.mat').forEach(function(g){onKey(g,function(){
+      var m=g.dataset.m;if(k>=4||ORDER.indexOf(m)<k)return;
+      if(m!==ORDER[k]){say(msg,k===0?'下から作ろう！いちばん下は海から来たかたい石だよ。':(k===1?'土台ができたよ。次はかべを積もう。':(k===2?'かべができた！名札の前に白いものをぬろう。':'')),1);return}
+      gL.insertAdjacentHTML('beforeend',LAYER[m]);
+      g.querySelector('.ring').setAttribute('fill','#EEF8EC');g.querySelector('.ring').setAttribute('stroke','#7BC47F');g.style.opacity='.6';k++;
+      if(k<4){say(msg,['サンゴ石の土台ができた！','赤れんがのかべができた！','しっくいで真っ白になったよ！'][k-1]);return}
+      say(msg,l.win);finish(i);
+    })});
+  },
+
+  /* 第 6 關：切換むかし／いま，找出沒有變的東西 */
+  era:function(area,i,l){
+    var now=false,ok=false;
+    var past='<g id="p6"><rect width="320" height="150" fill="#DFF3F8"/>'+tree(30,120)+tree(290,112)+tree(250,126)+
+      '<path d="M140 150H180L204 190H116Z" fill="#E2C590"/><rect x="220" y="152" width="100" height="38" fill="#7CCBE2"/>'+
+      '<g class="tap thing" data-n="むかしは門の外に水路と船があったよ。いまは水路がうめられて船は見えないね。" role="button" tabindex="0" aria-label="船">'+boat(272,164,.55)+'<rect class="ring" x="248" y="152" width="48" height="20" fill="transparent"/></g>'+
+      '<g class="tap thing" data-n="むかしはてんびん棒で荷物を運ぶ人が城門を通ったよ。いまは見かけないね。" role="button" tabindex="0" aria-label="荷物をかつぐ人">'+person(70,168,'#D9B26B')+'<path d="M50 136H90" stroke="#8C5A2E" stroke-width="3" stroke-linecap="round"/><path d="M50 136V146M90 136V146" stroke="#8C5A2E" stroke-width="1.5"/><path d="M44 146H56L54 156H46Z M84 146H96L94 156H86Z" fill="#D9B26B" stroke="#8C5A2E" stroke-width="1.5"/></g></g>';
+    var nowg='<g id="n6" style="display:none"><rect width="320" height="150" fill="#E6F2F7"/>'+
+      '<rect x="6" y="70" width="70" height="80" fill="#F7D9B9" stroke="#C99A6B" stroke-width="1.5"/><rect x="240" y="60" width="74" height="90" fill="#EED7C3" stroke="#C99A6B" stroke-width="1.5"/>'+
+      [[18,84],[48,84],[18,112],[48,112],[252,74],[284,74],[252,104],[284,104]].map(function(p){return '<rect x="'+p[0]+'" y="'+p[1]+'" width="16" height="14" rx="2" fill="#9ED9EC" stroke="#C99A6B" stroke-width="1"/>'}).join('')+
+      '<path d="M138 150H182L214 190H106Z" fill="#9AA3A8"/><path d="M160 156V164M160 172V182" stroke="#fff" stroke-width="2"/>'+
+      '<g class="tap thing" data-n="電柱はいまの絵にしかないよ！" role="button" tabindex="0" aria-label="電柱"><path d="M94 40V150" stroke="#8C7F68" stroke-width="5"/><path d="M84 50H104" stroke="#8C7F68" stroke-width="3"/><path d="M104 52Q160 70 230 60" stroke="#5A3E2B" stroke-width="1" fill="none"/></g>'+
+      '<g class="tap thing" data-n="スクーターはいまの絵にしかないよ！" role="button" tabindex="0" aria-label="スクーター" transform="translate(236 158)"><rect x="-24" y="-32" width="48" height="48" fill="transparent"/><circle cx="-12" cy="8" r="7" fill="#5A3E2B"/><circle cx="14" cy="8" r="7" fill="#5A3E2B"/><path d="M-16 2H14L18 -6H6L2 -14" stroke="#2E93B8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+'<circle cx="-2" cy="-22" r="6" fill="#F5CFA8"/><path d="M-8 -26Q-2 -34 4 -26Z" fill="#E2574C"/><path d="M-2 -16L-6 -2" stroke="#5A3E2B" stroke-width="4" stroke-linecap="round"/></g></g>';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DFF3F8"><rect y="150" width="320" height="40" fill="#E8D5B8"/>'+past+nowg+
+      '<g id="g6" class="tap" role="button" tabindex="0" aria-label="兌悦門"><rect x="103" y="64" width="114" height="86" fill="transparent"/>'+gateFull(160,150,.95)+'</g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg');
+    var b=bigBtn(area,'いまを見る',1),msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    b.addEventListener('click',function(){now=!now;svg.querySelector('#p6').style.display=now?'none':'';svg.querySelector('#n6').style.display=now?'':'none';b.textContent=now?'昔を見る':'いまを見る';sceneEl.style.background=now?'#E6F2F7':'#DFF3F8'});
+    svg.querySelectorAll('.thing').forEach(function(g){onKey(g,function(){if(!ok)say(msg,g.dataset.n,1)})});
+    onKey(svg.querySelector('#g6'),function(){
+      if(ok)return;ok=true;say(msg,l.win);quiz(area,l,function(){finish(i)});
+    });
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+<script>
+/* ---------- 五条港自己的：船沿著港道走（要等共用核心畫好地圖才能接上） ---------- */
+var routeEl=document.getElementById('route'),RL=routeEl.getTotalLength(),boatEl=document.getElementById('boat');
+function tAtX(x){var a=0,b=1;for(var k=0;k<24;k++){var m=(a+b)/2;if(routeEl.getPointAtLength(m*RL).x<x)a=m;else b=m}return a}
+var T1=tAtX(262),T2=tAtX(600);
+var boatT=0,boatRaf=0;
+function placeBoat(t){var p=routeEl.getPointAtLength(t*RL);boatEl.setAttribute('transform','translate('+p.x+' '+(p.y+1)+')');boatT=t}
+function moveBoat(t){
+  cancelAnimationFrame(boatRaf);var a=boatT,t0=performance.now(),D=reduce?1:900;
+  (function step(now){var q=Math.max(0,Math.min(1,(now-t0)/D));placeBoat(a+(t-a)*(1-Math.pow(1-q,3)));if(q<1)boatRaf=requestAnimationFrame(step)})(t0);
+}
+// 換關（或重新玩這一關）的時候，船放到這一關開始的位置；定位針的高度照這張地圖
+function atLevel(i){var l=LV[i];
+  cancelAnimationFrame(boatRaf);placeBoat(i===0?0:i===1?(st.done[1]?T1:0):i===2?T1:i===3?(st.done[3]?T2:T1):T2);
+  if(l.pin!==undefined){var s=STOPS[l.pin];pinEl.setAttribute('transform','translate('+s.x+' '+(s.y-(s.k==='tower'||s.k==='gate'?30:18))+')')}
+}
+var setUp=-1,go0=go,restart0=restart,render0=render;
+go=function(i){setUp=i;go0(i)};
+restart=function(i){setUp=i;restart0(i)};
+render=function(i){if(setUp===i){setUp=-1;atLevel(i)}render0(i)};
+atLevel(cur);
+</script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fossil Mission · Cailiao, Zuozhen</title>
+<meta name="description" content="Explore Cailiao River with a museum guide. Find fossils, see how they form, clean a tooth, scan a rhino skull, fit a skull together and find a missing specimen.">
+<link rel="canonical" href="https://tainanyo.tw/en/fossil.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/fossil.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/fossil.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/fossil.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/fossil.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/fossil.html">
+<meta property="og:title" content="Fossil Mission · Cailiao, Zuozhen">
+<meta property="og:description" content="Explore Cailiao River with a museum guide. Find fossils, see how they form, clean a tooth, scan a rhino skull, fit a skull together and find a missing specimen.">
+<meta property="og:image" content="https://tainanyo.tw/img/fossil.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fossil Mission · Cailiao, Zuozhen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Fossil Mission","url":"https://tainanyo.tw/en/fossil.html","description":"Explore Cailiao River with a museum guide. Find fossils, see how they form, clean a tooth, scan a rhino skull, fit a skull together and find a missing specimen.","inLanguage":"en","image":"https://tainanyo.tw/img/fossil.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/fossil.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"左鎮（臺南市左鎮區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"左鎮區"},"geo":{"@type":"GeoCoordinates","latitude":23.0641,"longitude":120.3894}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Fossil Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cailiao, Zuozhen illustrated map"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Now and Long ago"><button type="button" data-era="now" aria-pressed="true">Now</button><button type="button" data-era="past" aria-pressed="false">Long ago</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var ROCK='#B8B0A0',ROCK2='#8A8274',LAND='#D8DCB0',WATER='#7EB8D6',BONE='#E8DCC0',FOS='#8A6A48',FOS2='#5A4430',LEAF='#5E9A48';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 犀牛（從旁邊看）：bone 畫成骨架
+function rhino(x,y,s,dir,bone){var c=bone?BONE:'#8A8A84',st=bone?'#A8987A':'#5A5A54',h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((dir||1)*s)+' '+f1(s)+')">';
+  if(bone){h+='<g stroke="'+st+'" stroke-width="3" stroke-linecap="round" fill="none"><path d="M-28 -26Q0 -34 26 -26"/>';for(var k=-22;k<=18;k+=8)h+='<path d="M'+k+' -28Q'+(k+2)+' -18 '+(k+1)+' -12"/>';h+='<path d="M-20 -14V0M-12 -14V0M14 -14V0M20 -14V0"/></g>';
+    return h+'<path d="M24 -32L44 -30Q50 -24 46 -18L28 -18Z" fill="'+c+'" stroke="'+st+'" stroke-width="1.4"/><circle cx="34" cy="-26" r="2.4" fill="'+st+'"/></g>'}
+  h+='<g stroke="'+st+'" stroke-width="6" stroke-linecap="round"><path d="M-18 -10V0M-10 -10V0M12 -10V0M19 -10V0"/></g><ellipse cx="0" cy="-22" rx="28" ry="15" fill="'+c+'" stroke="'+st+'" stroke-width="1.4"/>';
+  return h+'<path d="M22 -30L42 -28Q48 -22 44 -14L26 -14Z" fill="'+c+'" stroke="'+st+'" stroke-width="1.4"/><path d="M42 -26L48 -36L46 -24Z" fill="#D8D0C0"/><circle cx="32" cy="-24" r="1.8" fill="#2A2020"/><path d="M26 -32l-2 -5" stroke="'+st+'" stroke-width="2.4" stroke-linecap="round"/></g>'}
+// elephant（剪影）
+function elephant(x,y,s,dir){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((dir||1)*s)+' '+f1(s)+')"><g stroke="#6A6A64" stroke-width="7" stroke-linecap="round"><path d="M-16 -12V0M-6 -12V0M10 -12V0M18 -12V0"/></g><ellipse cx="0" cy="-26" rx="26" ry="18" fill="#7A7A74"/><circle cx="26" cy="-30" r="12" fill="#7A7A74"/><path d="M34 -24Q40 -8 34 0" stroke="#7A7A74" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M32 -20Q42 -16 44 -24" stroke="#F0E8D8" stroke-width="3" fill="none" stroke-linecap="round"/></g>'}
+// 博物館的房子（清水模）
+function hall(x,y,s,w){w=w||40;return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="'+(-w/2)+'" y="-26" width="'+w+'" height="26" fill="#C8C4BC" stroke="#8A8680" stroke-width="1.4"/><path d="M'+(-w/2-4)+' -26H'+(w/2+4)+'" stroke="#8A6A4A" stroke-width="4"/><path d="M'+(-w/2+6)+' -18H'+(w/2-6)+'M'+(-w/2+6)+' -10H'+(w/2-6)+'" stroke="#A8A49C" stroke-width="1.2"/></g>'}
+// 牙齒fossil
+function tooth(x,y,s,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-22 -12Q-24 -20 -14 -20H14Q24 -20 22 -12L18 6Q16 16 8 16L6 8H-6L-8 16Q-16 16 -18 6Z" fill="'+(c||FOS)+'" stroke="'+FOS2+'" stroke-width="1.6"/><path d="M-14 -14Q-8 -8 -14 -2M-4 -16Q2 -8 -4 0M6 -16Q12 -8 6 0M14 -14Q18 -8 14 -2" stroke="'+FOS2+'" stroke-width="1.4" fill="none"/></g>'}
+var ICON={
+  lens:'<circle cx="-2" cy="-2" r="7" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M3 3L10 10" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="-4" cy="-3" r="1.2" fill="#fff"/><circle cx="0" cy="-1" r="1.2" fill="#fff"/>',
+  layer:'<path d="M-11 -6H11M-11 0H11M-11 6H11" stroke="#fff" stroke-width="2"/><path d="M-5 3q3 -3 6 0" stroke="#fff" stroke-width="1.8" fill="none"/>',
+  brush:'<path d="M-9 9L3 -3" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M2 -6L8 -12L12 -8L6 -2Z" fill="#fff"/>',
+  scan:'<path d="M-11 -5V-11H-5M5 -11H11V-5M11 5V11H5M-5 11H-11V5" stroke="#fff" stroke-width="2" fill="none"/><path d="M-8 0H8" stroke="#fff" stroke-width="2"/>',
+  skull:'<path d="M-8 4Q-11 -8 0 -10Q11 -8 8 4V8H-8Z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="-3" cy="-1" r="2" fill="#fff"/><circle cx="4" cy="-1" r="2" fill="#fff"/>',
+  drawer:'<rect x="-11" y="-9" width="22" height="18" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M-11 0H11M-3 -5h6M-3 4h6" stroke="#fff" stroke-width="1.8"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EFE8DA" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="168" width="1200" height="60" fill="'+ROCK2+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EFE8DA" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#EFE8DA" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Zuozhen DistrictCailiao一帶。Cailiao River從北往南流，溪的東邊是Zuozhen Fossil Park（5 個展館和Guangrong Elementary School）。
+// 「Now」溪邊是fossil園區（地圖一開始的樣子）；「Long ago」這裡是叢林，有犀牛、elephant在溪邊
+var STOPS=[{lv:1,n:'River',x:200,y:430,k:'stone'},{lv:2,n:'Nature',x:340,y:300,k:'layer'},{lv:3,n:'Explore',x:480,y:240,k:'brush'},{lv:4,n:'Fossils',x:600,y:330,k:'rhino'},{lv:5,n:'Stories',x:470,y:420,k:'skull'},{lv:6,n:'Research',x:630,y:480,k:'drawer'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='stone')return t+'<ellipse cx="-12" cy="6" rx="14" ry="9" fill="'+ROCK+'" stroke="'+ROCK2+'" stroke-width="1.6"/><ellipse cx="12" cy="8" rx="12" ry="8" fill="'+FOS+'" stroke="'+FOS2+'" stroke-width="1.6"/><circle cx="9" cy="6" r="1.4" fill="'+FOS2+'"/><circle cx="14" cy="9" r="1.4" fill="'+FOS2+'"/></g>';
+  if(s.k==='layer')return t+'<rect x="-24" y="-14" width="48" height="9" fill="#D8C49C"/><rect x="-24" y="-5" width="48" height="9" fill="#C0A87C"/><rect x="-24" y="4" width="48" height="10" fill="#A88E64"/><path d="M-8 8q8 -6 16 0" stroke="'+BONE+'" stroke-width="3" fill="none"/></g>';
+  if(s.k==='brush')return t+tooth(0,4,.8)+'<path d="M14 -16L28 -30" stroke="#8A6A4A" stroke-width="4" stroke-linecap="round"/></g>';
+  if(s.k==='rhino')return t+rhino(-6,16,.7,1,true)+'</g>';
+  if(s.k==='skull')return t+'<path d="M-16 8Q-20 -14 0 -16Q20 -14 16 8V14H-16Z" fill="'+BONE+'" stroke="#A8987A" stroke-width="1.6"/><circle cx="-6" cy="0" r="4" fill="#5A4430"/><circle cx="6" cy="0" r="4" fill="#5A4430"/></g>';
+  return t+'<rect x="-22" y="-16" width="44" height="32" rx="3" fill="#C8A878" stroke="#8A6A4A" stroke-width="1.6"/><path d="M-22 0H22M-6 -9h12M-6 8h12" stroke="#8A6A4A" stroke-width="1.6"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 山（東邊、西邊）
+  [[-60,200],[60,140],[760,160],[820,420],[740,640]].forEach(function(q){h+='<path d="M'+(q[0]-90)+' '+(q[1]+60)+'L'+q[0]+' '+(q[1]-60)+'L'+(q[0]+90)+' '+(q[1]+60)+'Z" fill="#B8C890" stroke="#8AA068" stroke-width="2"/>'});
+  // Cailiao River
+  h+='<path d="M180 -300Q230 100 200 300Q170 480 240 620Q290 720 260 900" stroke="'+WATER+'" stroke-width="22" fill="none"/>';
+  // Now：fossil園區
+  h+='<g id="now"><rect x="300" y="200" width="380" height="320" rx="20" fill="#E8E2D4" stroke="#BDB4A0" stroke-width="2"/>'+hall(340,320,1.4)+hall(480,260,1.3)+hall(600,350,1.5,48)+hall(470,440,1.3)+hall(630,500,1.2)+
+    '<rect x="350" y="380" width="70" height="40" fill="#E8C8A0" stroke="#B8986A" stroke-width="1.6"/><text x="385" y="405" font-size="14" fill="#6A4A2E" text-anchor="middle">School</text>'+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Now: Fossil Park by the river</text></g>';
+  // Long ago：叢林和動物
+  h+='<g id="past">'+[[360,260],[440,380],[560,300],[640,440],[380,480],[520,520]].map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="36" fill="'+LEAF+'" opacity=".75"/>'}).join('')+rhino(470,330,1.2,-1)+elephant(600,420,1.1,1)+rhino(280,500,1,1)+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Long ago: rhinos and elephants</text></g>';
+  h+='<path d="M200 430Q270 330 340 300Q420 250 480 240Q560 270 600 330Q540 400 470 420Q560 470 630 480" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Cailiao',120,560,28,'#6C2024');
+  h+=T('Zuozhen District',120,580,14,'#8A7A70');
+  h+=T('Cailiao River',150,200,15,'#2E5A74');
+  h+=T('Zuozhen Fossil Park',490,180,16,'#5A4A3A');
+  h+='<g transform="translate(760 80)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',420,640,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'Fossil Mission',h:'Cailiao in Zuozhen',
+   html:'<p>In <b>Zuozhen</b>, located to the east of Tainan, there flows the <b>Cailiao River</b>. Over the past few decades, people living near the riverbank have discovered <b>more than 1,000</b> fossils, including those of ancient rhinos, elephants, crocodiles, and deer…</p><p>A <b>fossil</b> is a trace of life from long ago. Remains buried underground can slowly turn to stone.</p><p class="task">Follow your fossil park guide from the riverbank to the research lab. Earn a stamp for each level!</p>',
+   after:'<p class="note">In the upper right corner of the map, you can switch between <b>today / a long, long time ago</b> to see the two different appearances of the Cailiao River.<br>The Zuozhen Fossil Park is closed on Tuesdays. After it rains, the water flow in the stream becomes rapid, so do not go into the stream by yourself.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · River',h:'Hunt for fossils by the river',
+   html:'<p>In the past, the principals and students of <b>Guangrong Elementary School</b> in Zuozhen often went to the <b>Cailiao River</b> to collect fossils after class. By <b>1978</b>, they had already collected <b>more than 1,000</b> fossil specimens, and later the <b>Cailiao Fossil Museum</b> was established.</p><p>Fossils look very much like ordinary stones. If you look closely at fossilized bones, you will often notice <b>small holes</b> in them.</p><p class="note">For grown-ups: Reference: NOWnews, August 31, 2021 (”The principal of Guangrong Elementary School and teachers and students participated in the fossil collection along the Cailiao River in their spare time;”) In 1978, more than 1,000 fossils were collected, and a local cultural relics exhibition room was established; subsequently, the Cailiao Fossil Museum was founded. (According to Far-Sighted Magazine, August 8, 2019: Over the past half century, villagers living along the Cailiao River have collected more than 1,000 fossils.) The small pore patterns on the fossil bones are simplified for the game; To determine whether it is possible to collect fossils along the Cailiao River today, one must first consult the Fossil Park.</p>',
+   task:'Hold and move your finger to look through the magnifying glass. Tap stones with patterns of tiny holes. Find <b>3 fossils</b>!',game:'lens',stamp:['lens','Fossil found'],
+   win:'We have found 3 fossils! Take them back to the fossil museum.',
+   why:['Who found all these fossils in the fossil museum?','Many of these fossils were picked up by people living in Zuozhen by the stream. <b>Chen Chunmu</b>, who is known as “<b>Grandpa Fossil</b>”, has spent his entire life collecting fossils. His manuscripts can be found in the story hall of the Fossil Park.'],
+   q:{t:'About how many fossils did people find along the Cailiao River?',o:['10 pieces','100 pieces','More than 1,000 pieces'],a:2,hint:'Let’s take a look at the first paragraph of the card.',
+      e:'That’s right! About <b>1,000 pieces</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Nature',h:'How do fossils form?',
+   html:'<p>The <b>Natural History Museum</b> in the park explains how fossilized organisms came into existence.</p><p>After an animal died, it was covered layer by layer by <b>silt</b>. After a very long time, the silt turned into <b>rock</b>, and the bones gradually became part of the rock. Later, the ground was <b>elevated</b>, and the streams carried away the rocks on top, exposing the fossil.</p><p class="note">For grown-ups: See NOWnews 2021 (the Natural History Museum, Exhibition B1, explains the process of fossil formation by simulating the Cailiao River strata profile and the environmental conditions of the Cailiao River basin), and Vision Magazine 2019 (the wooden-patterned fair-faced concrete panels used in the building of the park convey the concept of strata). The steps involved in fossil formation are principles of general earth sciences; the number of strata and the corresponding time periods are illustrated through the game illustration.</p>',
+   task:'Tap the water <b>4 times</b>. Each tap covers the rhino bones with another layer of mud and sand. Then press and hold to speed up time and watch the fossil appear!',game:'layers',stamp:['layer','Layers formed'],
+   win:'The fossil has emerged! It has been lying underground for hundreds of thousands of years.',
+   why:['Why are the lower layers of the strata always older?','Sediment is deposited in layers, <b>going upwards</b>: the earlier layers are at the bottom, while the later layers are on top. Therefore, the lower the geological layer, the older it is, and the more ancient the fossil contained within it.'],
+   q:{t:'What has to happen for bones to turn into fossils?',o:['Stay buried under mud and sand for a very long time','Let it dry in the sun.','Soak in seawater for a whole day'],a:0,hint:'Think about how many layers of silt have accumulated and how much time has passed.',
+      e:'That’s right! It would have to be <b>covered by sediment</b>, and then it would take <b>a very, very long time</b> before anything happened again.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Explore',h:'Brush gently',
+   html:'<p>The fossil brought back from the stream was still covered with <b>stones</b> on the outside. In the <b>fossil preparation lab</b> of the <b>Exploration Museum</b>, experts carefully remove the stones layer by layer to expose the fossil, and then proceed with restoration work.</p><p>Patience is essential when cleaning fossil specimens: moving too quickly or applying too much force may <b>scratch</b> the fossil.</p><p class="note">For grown-ups: See NOWnews 2021: The fossil preparation lab of the Exploration Museum is open for visits from 1 pm to 3 pm on Saturdays and Sundays. Experts will provide explanations regarding the excavation, preparation, and restoration of fossils. The game illustration indicates that using a brush too quickly may cause scratches; in reality, various tools are used during the preparation process. Please confirm the opening hours before heading there.</p>',
+   task:'Use your finger as a brush. Sweep slowly back and forth to remove the gray rock around the fossil tooth. Too fast and you’ll scratch it!',game:'clean',stamp:['brush','Tooth cleaned'],
+   win:'The fossil teeth have become visible! The distinct lines on them can be seen quite clearly.',
+   why:['What can we learn by looking at teeth?','By looking at the shape of <b>teeth</b>, one can infer what kind of food this animal eats: Herbivores have flatter teeth, which are used for grinding grass; carnivores, on the other hand, have sharper teeth.'],
+   q:{t:'What should you remember when cleaning a fossil?',o:['The faster, the better.','Take your time; be careful not to scratch the fossil.','Just rinse it with water.'],a:1,hint:'Think about what happened when I was brushing too fast just now.',
+      e:'That’s right! Be <b>careful</b> not to scratch the fossil.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Fossils',h:'Scan the rhino skull',
+   html:'<p>The most famous specimen in the park is the <b>Hayasaka’s rhino</b>. It lived around <b>900,000 to 450,000 years ago</b>, and the park houses its complete skeleton. In 1984, it was referred to as the “Hayasaka’s Chinese rhino”; however, recent research has determined that it is actually a rhino species that is <b>unique to Taiwan</b>, and it should be called the “<b>Hayasaka’s island rhino</b>”.</p><p>Researchers perform <b>3D scanning</b> of the fossil: by taking images from all directions, a computer can create a three-dimensional model.</p><p class="note">For grown-ups: See Vision Magazine 2019 (“Hayasaka’s island rhino lived between 900,000 and 450,000 years ago; the museum displays a complete skeleton”), and Liberty Times 2024-04-16 (“Hayasaka’s island rhino was first described by Osamu Otsuka and Chao-pu Lin in 1984; it is now classified as a Taiwan-endemic species. The museum collaborated with National Taiwan University to perform 3D scanning of these fossil remains”). Moving in 4 directions is part of the game illustration.</p>',
+   task:'Drag left or right to turn the skull of <b>Hayasaka’s island rhino</b>. Scan it once from each side — front, right, back and left.',game:'scan',stamp:['scan','Skull scanned'],
+   win:'After scanning all four sides, the computer generated a three-dimensional model of the skull.',
+   why:['What is the use of 3D scanning?','Fossils are very precious and should not be handled frequently. After being scanned, researchers can <b>rotate</b> them on a computer, measure their size, and even compare them with fossils from other locations.'],
+   q:{t:'What kind of animal was Hayasaka’s island rhino?',o:['Dinosaurs','elephant','An ancient rhinoceros that is unique to Taiwan'],a:2,hint:'Let’s take a look at the first paragraph of the card.',
+      e:'That’s right! It is an <b>ancient rhinoceros that only existed in Taiwan</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Stories',h:'A skull from Zuozhen',
+   html:'<p>Fragments of human skulls have also been found in the area around the Cailiao River, and these are referred to as “<b>Zuozhen Man</b>“.</p><p>Previously, people thought that Zuozhen Man had lived <b>20,000 to 30,000 years ago</b>. Later, researchers used <b>computers</b> to reassemble the fragments in their original positions and conducted further studies, concluding that Zuozhen Man probably lived <b>around 3,000 years ago</b>. With new research methods, the answers also change accordingly.</p><p class="note">For grown-ups: See CTI’s report on December 24, 2015, “Who Were Taiwan’s First Humans? Major Academic Debates“: In the past, Zuozhen Man was considered to have lived during the Paleolithic Age, around 20,000 to 30,000 years ago. The National Taiwan Museum and the research team used 3D modeling to reconstitute the position of the skull; the research results indicate that it dates back to about 3,000 years ago, to the Neolithic period. NOWnews 2021 also reported that in the 1970s, fossil enthusiasts discovered fossil remains of Zuozhen Man in the Cailiao River area. The shape of the fragment is simplified for the game.</p>',
+   task:'Tap each of the <b>3 pieces</b> to turn it. When it faces the right way, drag it to its dashed outline on the skull.',game:'skull',stamp:['skull','Skull rebuilt'],
+   win:'All three pieces have been reassembled!',
+   why:['Where were the Zuozhen Man found?','In the area around the <b>Cailiao River</b>, in the 1970s, fossil enthusiasts who came here to search for fossils discovered fragments of the Zuozhen Man skull.'],
+   q:{t:'According to the newer research, how long ago did Zuozhen Man live?',o:['About 3,000 years ago','200 to 300 million years ago','last year'],a:0,hint:'Look at the second paragraph of the card.',
+      e:'That’s right! These people lived about <b>3 thousand years ago</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Research',h:'Find the missing specimen',
+   html:'<p>The park is home to a <b>research and collections center</b> dedicated to the care and study of <b>more than 4,600</b> fossils.</p><p>There were originally <b>22</b> specimens of the Hayasaka’s island rhino in total, but <b>4</b> of them have been missing for nearly <b>50 years</b>. Researchers compared each specimen one by one using the photos in old research papers and finally <b>recovered</b> them from the museum’s collection.</p><p class="note">For grown-ups: See Liberty Times, April 16, 2024: The research and collections center was established in the park in 2023; A total of 22 original specimens of the Hayasaka’s island rhino exist. During the comparison and investigation, 4 original specimens that had been missing for nearly half a century were found in the museum’s collection. The research team conducted another search, this time using catalog numbers and filming feature records from different perspectives; the public television program from 2019 also included more than 4,600 items from the collection. The method of comparing photos is simplified for the game.</p>',
+   task:'Look at the old photo above. Tap the matching fossil in the drawer. It may be turned around! Find all <b>4</b>.',game:'match',stamp:['drawer','Specimen found'],
+   win:'All 4 missing specimens have been recovered!',
+   why:['Why are fossils numbered?','There are thousands of fossils, and each one must be given a <b>number</b> to indicate where it was found and which animal it belongs to. In this way, even after several decades, others will still be able to locate them and continue their research.'],
+   q:{t:'How did researchers find the missing specimens of Hayasaka’s island rhino?',o:['Use a metal detector','Compare the old photos one by one.','Please let the dog smell it.'],a:1,hint:'Look at the second paragraph of the card.',
+      e:'That’s right! Compare <b>each old photo one by one</b>.'}},
+  {cam:[40,-40,740,740],kick:'Mission complete',h:'Cailiao in Zuozhen',
+   html:'<p>Using a magnifying glass, you discovered three fossils in the Cailiao River. You observed how layers of sediment gradually covered these fossils, and then carefully cleaned away the sediment to expose the tooth fossils. You also scanned the skull of the Hayasaka’s island rhino and pieced together the fragments of the Zuozhen Man’s skull, in addition to finding four missing specimens. Come to the Zuozhen Fossil Park and see these real fossils for yourself!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字看小圖（共用核心會讀） ---------- */
+var W_SAND='#EFE8DA',W_SKY='#E6F0E0',W_LAB='#E8EEF2';
+function wSkull(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-16 8Q-20 -14 0 -16Q20 -14 16 8V14H-16Z" fill="'+BONE+'" stroke="#A8987A" stroke-width="1.6"/><circle cx="-6" cy="0" r="4" fill="#5A4430"/><circle cx="6" cy="0" r="4" fill="#5A4430"/><path d="M-8 14V9M-3 14V9M2 14V9M7 14V9" stroke="#A8987A" stroke-width="1.2"/></g>'}
+function wLayers(w,h){return '<rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+(h/3)+'" fill="#D8C49C"/><rect x="'+(-w/2)+'" y="'+(-h/6)+'" width="'+w+'" height="'+(h/3)+'" fill="#C0A87C"/><rect x="'+(-w/2)+'" y="'+(h/6)+'" width="'+w+'" height="'+(h/3)+'" fill="#A88E64"/>'}
+var WORDS={
+  'fossil':['Organisms that lived a very, very long time ago were buried underground and gradually turned into stone, leaving behind these remains.',wLayers(130,96)+'<g transform="translate(-12 30) scale(1.6)">'+rhino(0,0,1,1,true)+'</g>',W_SAND],
+  'Cailiao River':['A stream in Zuozhen. Over the past few decades, people living near this stream have collected more than 1,000 fossil specimens along its banks.','<path d="M-70 -30Q-20 -40 10 -14T70 0" stroke="'+WATER+'" stroke-width="30" fill="none" stroke-linecap="round"/>'+'<ellipse cx="-40" cy="34" rx="16" ry="10" fill="'+ROCK+'" stroke="'+ROCK2+'" stroke-width="1.6"/><ellipse cx="0" cy="40" rx="14" ry="9" fill="'+FOS+'" stroke="'+FOS2+'" stroke-width="1.6"/><circle cx="-4" cy="38" r="1.6" fill="'+FOS2+'"/><circle cx="4" cy="42" r="1.6" fill="'+FOS2+'"/><ellipse cx="40" cy="34" rx="16" ry="10" fill="'+ROCK+'" stroke="'+ROCK2+'" stroke-width="1.6"/>',W_SKY],
+  'Guangrong Elementary School':['A primary school in Zuozhen. In the past, after class, the principal and students would often go to the Cailiao River to collect fossils; today, the school has also become part of the fossil park area.','<rect x="-70" y="-20" width="140" height="60" fill="#E8C8A0" stroke="#B8986A" stroke-width="2"/><path d="M-78 -20H78" stroke="#B8986A" stroke-width="5"/>'+[-50,-25,0,25,50].map(function(x){return '<rect x="'+(x-8)+'" y="-6" width="16" height="16" fill="#F8F2E4" stroke="#B8986A" stroke-width="1.4"/>'}).join('')+'<path d="M0 -20V-56" stroke="#8A7A70" stroke-width="2.4"/><path d="M0 -56H24V-42H0Z" fill="#DB2E27"/>',W_SKY],
+  'Cailiao Fossil Museum':['The former fossil museum in Zuozhen opened in 1981. It was later transformed into the current Zuozhen Fossil Park, while the old museum building was also preserved.',hall(0,20,2.6,44)+tooth(0,-30,.8),W_SAND],
+  'Grandpa Fossil':['How people referred to Chen Chunmu. He spent his entire life collecting fossils, and his manuscripts can be found in the story hall of the Fossil Park.','<rect x="-56" y="-46" width="74" height="92" rx="4" fill="#FFF8EC" stroke="#A8987A" stroke-width="2"/>'+[-30,-16,-2,12,26].map(function(y){return '<path d="M-46 '+y+'H8" stroke="#8A7A70" stroke-width="2" stroke-dasharray="7 4"/>'}).join('')+tooth(38,20,1.1),W_SAND],
+  'fossil preparation lab':['A room in the exploration museum. Here, experts carefully remove the rocks surrounding the fossil, and then carry out restoration work to restore it to its original state.','<ellipse cx="-6" cy="10" rx="56" ry="36" fill="'+ROCK+'" stroke="'+ROCK2+'" stroke-width="2"/>'+tooth(-6,10,1.3)+'<path d="M40 -10L72 -42" stroke="#8A6A4A" stroke-width="6" stroke-linecap="round"/><path d="M36 -6L44 -14L32 -2Z" fill="#E8C060" stroke="#8A6A4A" stroke-width="2"/>',W_LAB],
+  'Hayasaka’s rhino':['An ancient rhinoceros that lived in Taiwan about 900,000 to 450,000 years ago. The fossil park contains its complete skeleton.',rhino(-6,30,2,1),W_SKY],
+  'Hayasaka’s island rhino':['This is the current name of Hayasaka’s rhino. When it was first described in 1984, it was called “Hayasaka’s Chinese rhino”; subsequent research however confirmed that it is a species unique to Taiwan.',rhino(-6,30,2,1,true),W_SAND],
+  '3D scanning':['By taking pictures of objects from all directions, the computer can create a three-dimensional model that can be rotated in various ways.',wSkull(0,0,3.2)+'<path d="M-62 -40V-62H-40M40 -62H62V-40M62 40V62H40M-40 62H-62V40" stroke="#DB2E27" stroke-width="4" fill="none"/><path d="M-60 8H60" stroke="#5AA0D0" stroke-width="3"/>',W_LAB],
+  'Zuozhen Man':['Fragments of human skulls were found in the area around the Cailiao River. They were initially thought to belong to people who lived 20,000 to 30,000 years ago, but after further research, it is now believed that they date back to around 3,000 years ago.',wSkull(0,0,3),W_SAND],
+  'research and collections center':['The Fossil Park, a place dedicated to the care and study of fossils, was established in 2023. It houses more than 4,600 fossils, each of which is numbered.','<rect x="-66" y="-50" width="132" height="100" rx="5" fill="#C8A878" stroke="#8A6A4A" stroke-width="2.4"/><path d="M-66 -17H66M-66 17H66" stroke="#8A6A4A" stroke-width="2.4"/>'+[-34,0,34].map(function(y){return '<rect x="-12" y="'+(y-4)+'" width="24" height="8" rx="3" fill="#8A6A4A"/>'}).join('')+tooth(40,-60,.7),W_SAND]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Zuozhen Fossil Park","Tainan Zuozhen Fossil Park"]],"1":[["Cailiao River","Cailiao River, Zuozhen"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-fossil';
+var NOTE='For grown-ups: The Zuozhen Fossil Park is located in Ronghe Li, Zuozhen District. It is closed on Tuesdays. Please confirm the ticket prices and opening hours before visiting. The fossil preparation lab is open for visits on weekends in the afternoons (data from 2021). After it rains, the water flow in the Cailiao River becomes rapid; do not allow children to go into the river by themselves. Please inquire with the park in advance before trying to collect fossils.<br>Sources: CTV, May 8, 2019 (The park opened on May 12, 2019; its predecessor was the Cailiao Fossil Museum, which houses more than 4,600 fossils); Liberty Times, August 8, 2019 (Integration of museum and school education; locals along the Cailiao River collected over 1,000 fossils; the Hayasaka’s island rhino dates back 900,000 to 450,000 years); NOWnews, August 31, 2021 (Collected by teachers and students from Guangrong Elementary School; established in 1978 as a local cultural relics museum; consists of 5 exhibition halls; covers the formation process of fossils; includes a fossil preparation lab and Grandpa Fossil, Chen Chunmu); Liberty Times, April 16, 2024 (Hayasaka’s island rhino; 22 original specimens; 4 lost specimens have been recovered; 3D scanning; research and collections center; Taiwan’s mammoth); CTV, December 24, 2015 (Zuozhen Man has been restudied in detail, with findings dating back about 3,000 years). The patterns on the stones, the number of sediment layers, the method of polishing the stones, scanning in four directions, the shape of the skull fragments, and the fossil inside the drawer – all these elements serve as the game illustration. Maps are schematic representations and do not reflect actual proportions.';
+
+
+var GAMES={
+  start:function(area){
+    var art='<rect x="-400" y="70" width="1200" height="34" fill="#D8C49C"/><rect x="-400" y="104" width="1200" height="34" fill="#C0A87C"/><rect x="-400" y="138" width="1200" height="32" fill="#A88E64"/>'+
+      '<g transform="translate(150 140)">'+rhino(0,14,1.25,1,true).replace(/#E8DCC0/g,FOS).replace(/#A8987A/g,FOS2)+'</g>'+
+      '<path d="M266 92q8 -8 16 0q-8 8 -16 0Z" fill="'+FOS+'" stroke="'+FOS2+'" stroke-width="1.2"/><path d="M268 92h12M274 86v12" stroke="'+FOS2+'" stroke-width="1"/>';
+    setScene(idCard('Fossils','Life preserved in stone',art,[['Layers',78,62,40,80],['Bones',186,62,170,108],['Shell',272,62,274,88]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：放大鏡跟著手指，看到小孔紋路就點那顆石頭；找出 3 個fossil */
+  lens:function(area,i,l){
+    var C=['#B8B0A0','#9A8E7E','#A8987A','#C2B49A','#8E8678'],R=rnd(21);
+    var S=[[48,96],[106,84],[166,98],[226,86],[276,104],[78,142],[140,136],[200,148],[256,144]].map(function(q,k){return {x:q[0],y:q[1],f:[2,5,8].indexOf(k)>=0,c:C[k%5],r:(k*29)%40-20,got:false}});
+    var F=null,down=null,done=false,n=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#D8D0BC"><rect x="-400" y="-100" width="1200" height="156" fill="'+WATER+'"/><path d="M-400 56H720" stroke="#E8E0CC" stroke-width="5"/><rect x="-400" y="168" width="1200" height="60" fill="#C8BEA6"/>'+
+      '<g id="st"></g><defs><clipPath id="lcp"><circle id="lcc" cx="-999" cy="-999" r="30"/></clipPath></defs><g id="ln"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),stE=svg.querySelector('#st'),ln=svg.querySelector('#ln'),lcc=svg.querySelector('#lcc');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function stone(q,zoom){var g='<g transform="translate('+q.x+' '+q.y+') rotate('+q.r+')"><ellipse rx="19" ry="12" fill="'+q.c+'" stroke="#6A6458" stroke-width="1.2"/>';
+      if(zoom){if(q.f){var r2=rnd(q.x);for(var k=0;k<16;k++)g+='<circle cx="'+f1((r2()-.5)*28)+'" cy="'+f1((r2()-.5)*16)+'" r="'+f1(.8+r2()*1.1)+'" fill="#4A3A2A"/>'}
+        else g+='<path d="M-12 -4L10 -6M-10 3L12 1M-6 8L6 7" stroke="#7A7468" stroke-width=".8"/>'}
+      return g+'</g>'+(q.got?'<circle cx="'+q.x+'" cy="'+q.y+'" r="23" fill="none" stroke="#3F6B2E" stroke-width="2.6"/>':'')}
+    function draw(){stE.innerHTML=S.map(function(q){return stone(q,false)}).join('');
+      if(F){var L={x:clamp(F.x,30,290),y:clamp(F.y-40,30,160)};lcc.setAttribute('cx',f1(L.x));lcc.setAttribute('cy',f1(L.y));
+        ln.innerHTML='<circle cx="'+f1(L.x)+'" cy="'+f1(L.y)+'" r="30" fill="#E8E0CC"/><g clip-path="url(#lcp)"><g transform="translate('+f1(L.x)+' '+f1(L.y)+') scale(1.8) translate('+f1(-F.x)+' '+f1(-F.y)+')"><rect x="-400" y="-100" width="1200" height="156" fill="'+WATER+'"/>'+S.map(function(q){return stone(q,true)}).join('')+'</g></g><circle cx="'+f1(L.x)+'" cy="'+f1(L.y)+'" r="30" fill="none" stroke="#5A4A3A" stroke-width="4"/><path d="M'+f1(L.x+20)+' '+f1(L.y+22)+'L'+f1(L.x+30)+' '+f1(L.y+34)+'" stroke="#5A4A3A" stroke-width="6" stroke-linecap="round"/>'}
+      else{lcc.setAttribute('cx','-999');ln.innerHTML=''}
+      bar.style.width=(done?100:n/3*90)+'%'}
+    draw();
+    function pick(p){var best=24,q=null;S.forEach(function(o){var d=dist(p,o);if(d<best){best=d;q=o}});
+      if(!q){say(msg,'Tap the <b>stone</b>.',1);return}
+      if(q.got)return;
+      if(!q.f){say(msg,'Take a closer look under a magnifying glass: this stone <b>does not have any small holes</b> on it; it is just an ordinary stone.',1);return}
+      q.got=true;n++;draw();if(n>=3){done=true;F=null;draw();lvDone(area,i,l,msg,'All three fossils have been found!');return}
+      say(msg,'A fossil! See the tiny holes? Just '+(3-n)+'  left.')}
+    drag(svg,function(t,p,e){if(done)return;
+      if(t==='down'){F={x:p.x,y:p.y};down={x:p.x,y:p.y,t:Date.now()};draw();return}
+      if(t==='move'&&F){F={x:p.x,y:p.y};draw();return}
+      if(t==='up'){var d=down;F=null;down=null;draw();if(d&&dist(d,p)<10&&Date.now()-d.t<450)pick(d)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to find a fossil.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();pick(S.filter(function(q){return q.f&&!q.got})[0])}});
+    later(function(){if(!n)say(msg,'<b>Hold down</b> the finger near the stone and move it slowly; the magnifying glass on top will enlarge the stone. Once you see the small hole, <b>release the finger</b> and then <b>tap once</b> on that stone.')},7000);
+  },
+
+  /* 第 2 關：點水noodle蓋 4 層泥沙，再Hold down the fast-forward button：變成石頭、地noodle抬高、溪水沖出fossil */
+  layers:function(area,i,l){
+    var LC=['#D8C49C','#C8B088','#B89C74','#A88A64'],BOT=150,TH=12,n=0,falling=0,hold=false,pg=0,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8EEF0"><g id="bk"></g><rect x="-400" y="168" width="1200" height="60" fill="#8A7A64"/><g id="fx"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bk=svg.querySelector('#bk'),fx=svg.querySelector('#fx'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function mix(a,b,t){var A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),f=function(sh){return Math.round(((A>>sh)&255)*(1-t)+((B>>sh)&255)*t)};return 'rgb('+f(16)+','+f(8)+','+f(0)+')'}
+    function draw(){var p1=clamp(pg/.4,0,1),p2=clamp((pg-.4)/.3,0,1),p3=clamp((pg-.7)/.3,0,1),up=40*p2;
+      var h='<g transform="translate(0 '+f1(-up)+')">';
+      h+='<rect x="-400" y="'+BOT+'" width="1200" height="'+(80+up)+'" fill="#9A8A70"/>';
+      var bones='<g transform="translate(160 '+(BOT-2)+')">'+rhino(0,2,1,1,true).replace(/#E8DCC0/g,mix(BONE,FOS,p1)).replace(/#A8987A/g,mix('#A8987A',FOS2,p1))+'</g>';
+      h+=bones;
+      // 泥沙層（最上noodle的會被溪水沖掉）
+      for(var k=0;k<n;k++){var y=BOT-TH*(k+1);
+        h+='<rect x="-400" y="'+y+'" width="1200" height="'+TH+'" fill="'+mix(LC[k],'#8E806C',p1*.6)+'"/>';}
+      // 溪水沖出的凹槽
+      if(p3>0)h+='<path d="M'+f1(160-70*p3)+' '+f1(BOT-TH*n-1)+'Q160 '+f1(BOT-TH*n+(TH*n-4)*p3*1.25)+' '+f1(160+70*p3)+' '+f1(BOT-TH*n-1)+'Z" fill="#E8EEF0"/>'+(p3>.3?'<path d="M'+f1(160-40*p3)+' '+f1(BOT-6+4)+'Q160 '+f1(BOT-2)+' '+f1(160+40*p3)+' '+f1(BOT-2)+'" stroke="'+WATER+'" stroke-width="3" fill="none" opacity="'+f1(p3)+'"/>':'');
+      // 溪水沖到骨頭的地方，fossil露出來
+      if(p3>.5)h+='<g opacity="'+f1((p3-.5)*2)+'">'+bones+'</g>';
+      h+='</g>';
+      // 水（湖）
+      if(p1<1)h+='<rect x="-400" y="-100" width="1200" height="'+(BOT-TH*n+100)+'" fill="'+WATER+'" opacity="'+f1(.85*(1-p1))+'"/>';
+      bk.innerHTML=h;
+      fx.innerHTML=falling>0?[0,1,2,3,4,5,6,7,8,9].map(function(k){var x=30+k*28,y=20+(1-falling)*(BOT-TH*n-30)+((k*13)%20);return '<circle cx="'+x+'" cy="'+f1(y)+'" r="2.4" fill="'+LC[Math.min(n,3)]+'"/>'}).join(''):'';
+      ct.innerHTML='<rect x="96" y="6" width="128" height="24" rx="12" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="160" y="23" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">'+(n<4?'Sediment:'+n+'/4':pg<1?(hold?'Loading...':'Hold down the fast-forward button'):'The fossil became exposed.')+'</text>';
+      bar.style.width=(done?100:n/4*45+pg*45)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;
+      if(falling>0){falling=Math.max(0,falling-dt*1.6);if(falling===0){n++;draw();if(n<4)say(msg,'One more layer! Add '+(4-n)+' more.');else say(msg,'The bones were covered by four layers of mud and sand. Now, <b>hold down the screen</b> to speed up time!')}}
+      if(n>=4&&hold){pg=Math.min(1,pg+dt*.33);if(pg>=1){done=true;draw();lvDone(area,i,l,msg,'The stream washed away the rocks above, and the fossil was exposed.');return false}}
+      draw()});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(n<4){if(falling>0)return;if(p.y<BOT-TH*n-4)falling=1;else say(msg,'The <b>water on the surface</b> helps the sediment settle to the bottom.',1);return}hold=true;return}
+      if(t==='up')hold=false});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to add sediment and skip ahead.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();if(n<4){n++;draw();if(n>=4)say(msg,'The bones were covered by four layers of sediment.')}else{pg=1;done=true;draw();lvDone(area,i,l,msg,'The stream washed away the rocks above, and the fossil was exposed.')}}});
+    later(function(){if(!n&&!falling)say(msg,'Point the <b>water above</b> and watch the sediment sink to the bottom.')},6000);
+  },
+
+  /* 第 3 關：手指當刷子慢慢刷，把石頭刷掉露出牙齒fossil；刷太快會刮傷 */
+  clean:function(area,i,l){
+    var X0=70,Y0=40,CS=12,NC=15,NR=10,G=[],TB={x0:112,x1:208,y0:60,y1:140},last=null,scr=[],lastS=0,done=false,FAST=450;
+    for(var r=0;r<NR;r++)for(var c=0;c<NC;c++){var x=X0+c*CS+CS/2,y=Y0+r*CS+CS/2;G.push({x:x,y:y,a:1,t:x>TB.x0-4&&x<TB.x1+4&&y>TB.y0-4&&y<TB.y1+4})}
+    var NT=G.filter(function(g){return g.t}).length;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6DED0"><rect x="-400" y="160" width="1200" height="60" fill="#C8BCA8"/><rect x="60" y="34" width="200" height="132" rx="10" fill="#F0E8D8" stroke="#BDB09A" stroke-width="2"/>'+
+      tooth(160,100,2.2)+'<g id="sc"></g><g id="rk"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),scE=svg.querySelector('#sc'),rk=svg.querySelector('#rk'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function cleared(){var k=0;G.forEach(function(g){if(g.t&&g.a<.15)k++});return k/NT}
+    function draw(){rk.innerHTML=G.map(function(g){return g.a>.02?'<rect x="'+f1(g.x-CS/2-.5)+'" y="'+f1(g.y-CS/2-.5)+'" width="'+(CS+1)+'" height="'+(CS+1)+'" fill="'+ROCK+'" opacity="'+f1(g.a)+'"/>':''}).join('');
+      scE.innerHTML=scr.map(function(q){return '<path d="M'+f1(q.x-8)+' '+f1(q.y-3)+'L'+f1(q.x+8)+' '+f1(q.y+3)+'" stroke="#F4EEE0" stroke-width="2" stroke-linecap="round"/>'}).join('');
+      ct.innerHTML='<text x="160" y="24" font-size="13" font-weight="700" fill="'+(scr.length?'#DB2E27':'#5A4E48')+'" text-anchor="middle">Scratches '+scr.length+' marks</text>';
+      bar.style.width=(done?100:Math.min(1,cleared()/.9)*90)+'%'}
+    draw();
+    function brush(p,v){
+      if(v>FAST){var onT=p.x>TB.x0&&p.x<TB.x1&&p.y>TB.y0&&p.y<TB.y1,exposed=G.some(function(g){return g.t&&g.a<.6&&dist(g,p)<14});
+        if(onT&&exposed&&Date.now()-lastS>350){lastS=Date.now();scr.push({x:p.x,y:p.y});say(msg,'It’s too fast! The fossil has been <b>scratched</b> in one place. Brush <b>slowly</b>.',1)}
+        else if(Date.now()-lastS>900)say(msg,'If you scrub too fast, the stones won’t come off. <b>Scrub slowly</b> back and forth.',1);return}
+      G.forEach(function(g){var d=dist(g,p);if(d<16)g.a=Math.max(0,g.a-.22*(1-d/20))});
+      if(!done&&cleared()>=.9){done=true;G.forEach(function(g){g.a=0});draw();lvDone(area,i,l,msg,scr.length?'Done! Scratches — '+scr.length+' in all. Brush more slowly next time.':'It’s done! Not a single scratch—how amazing!');return}
+      draw()}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){last={x:p.x,y:p.y,t:performance.now()};brush(p,0);return}
+      if(t==='move'&&last){var now=performance.now(),dt=Math.max(1,now-last.t)/1000,v=dist(p,last)/dt;last={x:p.x,y:p.y,t:now};brush(p,v);return}
+      if(t==='up')last=null});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to brush off the rock.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();G.forEach(function(g){g.a=0});done=true;draw();lvDone(area,i,l,msg,'It’s done!')}});
+    later(function(){if(cleared()<.05)say(msg,'The finger pressed against the gray stone, <b>slowly</b> rubbing back and forth.')},6000);
+  },
+
+  /* 第 4 關：leftright拖轉動頭骨，轉到front、right、later、left各按一次「Scan」 */
+  scan:function(area,i,l){
+    var V=[{a:0,n:'front'},{a:90,n:'right'},{a:180,n:'later'},{a:270,n:'left'}],a=30,hold=null,done=false,sw=-1,BT={x:160,y:170};
+    V.forEach(function(v){v.ok=false});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#20283A"><rect x="-400" y="150" width="1200" height="60" fill="#2E3850"/><ellipse cx="160" cy="146" rx="80" ry="10" fill="#3A4660"/><g id="sk"></g><g id="sw"></g><g id="ui"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sk=svg.querySelector('#sk'),swE=svg.querySelector('#sw'),ui=svg.querySelector('#ui');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function nrm(x){return ((x%360)+360)%360}
+    function diff(x,y){var d=Math.abs(nrm(x)-nrm(y));return Math.min(d,360-d)}
+    function view(){var best=99,v=null;V.forEach(function(q){var d=diff(a,q.a);if(d<best){best=d;v=q}});return {v:v,d:best}}
+    function skull(k){var c=FOS,st=FOS2,g='<g transform="translate(160 96)">';
+      if(k==='right'||k==='left')g+='<g transform="scale('+(k==='right'?1:-1)+' 1)"><path d="M-62 -6Q-60 -30 -30 -34Q10 -38 40 -26Q60 -18 66 -4Q60 10 40 14L-40 18Q-62 14 -62 -6Z" fill="'+c+'" stroke="'+st+'" stroke-width="2"/><path d="M30 -30Q36 -42 46 -36M8 -36Q12 -46 22 -42" stroke="'+st+'" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-10" cy="-10" r="8" fill="#3A2A1C"/><path d="M-40 18V26M-28 18V26M-16 18V26M-4 18V24M8 18V24" stroke="#F0E4C8" stroke-width="4"/></g>';
+      else if(k==='front')g+='<path d="M-30 -30Q0 -46 30 -30Q36 0 22 30Q0 40 -22 30Q-36 0 -30 -30Z" fill="'+c+'" stroke="'+st+'" stroke-width="2"/><circle cx="-14" cy="-8" r="8" fill="#3A2A1C"/><circle cx="14" cy="-8" r="8" fill="#3A2A1C"/><ellipse cx="0" cy="18" rx="8" ry="5" fill="#3A2A1C"/><path d="M-10 -34Q0 -44 10 -34" stroke="'+st+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
+      else g+='<path d="M-36 -20Q0 -44 36 -20Q40 12 20 26Q0 32 -20 26Q-40 12 -36 -20Z" fill="'+c+'" stroke="'+st+'" stroke-width="2"/><circle cx="0" cy="10" r="7" fill="#3A2A1C"/><path d="M-24 -16Q0 -28 24 -16" stroke="'+st+'" stroke-width="2" fill="none"/>';
+      return g+'</g>'}
+    function draw(){var o=view(),sq=Math.max(.35,Math.cos(Math.min(45,o.d)*Math.PI/180*2));
+      sk.innerHTML='<g transform="translate(160 96) scale('+f1(sq)+' 1) translate(-160 -96)">'+skull(o.v.n)+'</g>';
+      ui.innerHTML=V.map(function(v,k){var x=106+k*36;return '<rect x="'+(x-15)+'" y="6" width="30" height="24" rx="12" fill="'+(v.ok?'#3F6B2E':'#3A4660')+'"/><text x="'+x+'" y="23" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">'+v.n+'</text>'}).join('')+
+        '<text x="160" y="140" font-size="13" font-weight="700" fill="#C8D4E0" text-anchor="middle">'+(o.d<=18?'Currently, it is:'+o.v.n+'noodle':'Turn it around...')+'</text>'+
+        '<rect x="'+(BT.x-36)+'" y="'+(BT.y-14)+'" width="72" height="28" rx="14" fill="'+(o.d<=18&&!o.v.ok?'#DB2E27':'#5A6478')+'"/><text x="'+BT.x+'" y="'+(BT.y+5)+'" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Scan</text>';
+      swE.innerHTML=sw>=0?'<rect x="80" y="'+f1(40+sw*100)+'" width="160" height="4" fill="#7AE0F0" opacity=".9"/><rect x="80" y="40" width="160" height="'+f1(sw*100)+'" fill="#7AE0F0" opacity=".12"/>':'';
+      bar.style.width=(done?100:V.filter(function(v){return v.ok}).length/4*90)+'%'}
+    draw();
+    function doScan(){var o=view();if(sw>=0)return;
+      if(o.d>18){say(msg,'I haven’t yet become a full-time employee. Move the device to one of the <b>front, right, back, or left</b> sides, and then scan again.',1);return}
+      if(o.v.ok){say(msg,'<b>'+o.v.n+' was already scanned. Turn to another side.',1);return}
+      a=o.v.a;sw=0;anim(function(dt){sw+=dt*1.2;draw();if(sw>=1){sw=-1;o.v.ok=true;draw();var left=V.filter(function(v){return !v.ok}).length;
+        if(!left){done=true;draw();lvDone(area,i,l,msg,'Swept the front, right, back, and left sides—all done!');}else say(msg,'<b>'+o.v.n+'scanned! Just '+left+' to go.');return false}})}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(Math.abs(p.x-BT.x)<40&&Math.abs(p.y-BT.y)<22){doScan();hold=null}else hold={x:p.x,a:a};return}
+      if(t==='move'&&hold&&sw<0){a=hold.a-(p.x-hold.x)*1.2;draw();return}
+      if(t==='up')hold=null});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to turn and scan the next side.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&sw<0){e.preventDefault();var v=V.filter(function(v){return !v.ok})[0];a=v.a;draw();doScan()}});
+    later(function(){if(!V.some(function(v){return v.ok}))say(msg,'Hold down the skull and <b>drag it left and right</b> to see it rotate. When it rotates to the position where it reads “Currently: ○ side”, then hold down the button and <b>scan</b>.')},6000);
+  },
+
+  /* 第 5 關：3 塊頭骨碎片，點一下轉方向，轉對了再拖到虛線位置 */
+  skull:function(area,i,l){
+    var SX=106,SY=96,KS=1.4,done=false,hold=null,off=null,down=null;
+    var P=[{pts:[[-34,4],[-34,-14],[-24,-30],[-6,-36],[-2,-14],[-8,4]],eye:[-17,-10],hx:214,hy:42,rot:90},
+           {pts:[[-6,-36],[10,-36],[26,-28],[34,-10],[32,4],[-8,4],[-2,-14]],eye:[15,-10],hx:282,hy:76,rot:180},
+           {pts:[[-34,4],[-8,4],[32,4],[28,22],[14,32],[-12,32],[-28,22]],nose:1,hx:234,hy:140,rot:270}];
+    P.forEach(function(p){var cx=0,cy=0;p.pts.forEach(function(q){cx+=q[0];cy+=q[1]});p.cx=cx/p.pts.length;p.cy=cy/p.pts.length;p.x=p.hx;p.y=p.hy;p.on=false});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EFE8DA"><rect x="-400" y="172" width="1200" height="60" fill="#C8BCA8"/>'+
+      '<g transform="translate('+SX+' '+SY+') scale('+KS+')">'+P.map(function(p){return '<path d="M'+p.pts.map(function(q){return q[0]+' '+q[1]}).join('L')+'Z" fill="#F8F2E4" stroke="#BD9558" stroke-width="2" stroke-dasharray="4 3"/>'}).join('')+'</g>'+
+      '<text x="'+SX+'" y="168" font-size="13" font-weight="700" fill="#8A6A3A" text-anchor="middle">A skull from Zuozhen</text><g id="pc"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pc=svg.querySelector('#pc');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function piece(p){var tx=p.on?SX+p.cx*KS:p.x,ty=p.on?SY+p.cy*KS:p.y,r=p.on?0:p.rot;
+      return '<g transform="translate('+f1(tx)+' '+f1(ty)+') rotate('+r+') scale('+KS+') translate('+f1(-p.cx)+' '+f1(-p.cy)+')"><path d="M'+p.pts.map(function(q){return q[0]+' '+q[1]}).join('L')+'Z" fill="'+BONE+'" stroke="#A8987A" stroke-width="1.6"/>'+
+        (p.eye?'<circle cx="'+p.eye[0]+'" cy="'+p.eye[1]+'" r="7" fill="#7A6A54"/>':'')+(p.nose?'<path d="M-4 8L0 2L4 8Z" fill="#7A6A54"/><path d="M-18 18H18" stroke="#A8987A" stroke-width="1.4" stroke-dasharray="3 2"/>':'')+'</g>'}
+    function draw(){pc.innerHTML=P.map(piece).join('');bar.style.width=(done?100:P.filter(function(p){return p.on}).length/3*90)+'%'}
+    draw();
+    function put(p){var d=Math.hypot(p.x-(SX+p.cx*KS),p.y-(SY+p.cy*KS));
+      if(d>30){p.x=p.hx;p.y=p.hy;draw();say(msg,'Drag the fragments to the position of the dotted line on the left skull that <b>has the same shape</b>.',1);return}
+      if(p.rot%360!==0){p.x=p.hx;p.y=p.hy;draw();say(msg,'The position is correct, but the <b>direction</b> is still wrong. First, <b>tap once</b> on the fragment to align it properly.',1);return}
+      p.on=true;draw();var left=P.filter(function(q){return !q.on}).length;
+      if(!left){done=true;draw();lvDone(area,i,l,msg,'The skull is assembled!');return}
+      say(msg,'One piece fits! Just '+left+' to go.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){hold=null;var best=30;P.forEach(function(q){if(q.on)return;var d=Math.hypot(p.x-q.x,p.y-q.y);if(d<best){best=d;hold=q}});
+        if(hold){off={x:p.x-hold.x,y:p.y-hold.y};down={x:p.x,y:p.y,t:Date.now()}}else say(msg,'Hold down the <b>fragment</b> on the right: tap once to rotate it, and drag it to move it around.',1);return}
+      if(t==='move'&&hold){if(dist(p,down)>8){hold.x=p.x-off.x;hold.y=p.y-off.y;draw()}return}
+      if(t==='up'&&hold){var q=hold;hold=null;if(dist(p,down)<8&&Date.now()-down.t<500){q.rot=(q.rot+90)%360;draw();say(msg,q.rot===0?'You’ve been officially hired now! Drag it onto the skull.':'It turned 90 degrees.');return}put(q)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to fit one piece.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var q=P.filter(function(q){return !q.on})[0];q.rot=0;q.x=SX+q.cx*KS;q.y=SY+q.cy*KS;put(q)}});
+    later(function(){if(!P.some(function(q){return q.on||q.rot===0}))say(msg,'First, <b>tap once</b> on the fragment on the right to see how it changes direction.')},6000);
+  },
+
+  /* 第 6 關：看老照片的形狀，在抽屜裡找出一樣的fossil（方向可能轉了）；找回 4 件 */
+  match:function(area,i,l){
+    var SH={
+      bone:'<path d="M-20 -6Q-26 -12 -20 -14Q-14 -16 -14 -8H14Q14 -16 20 -14Q26 -12 20 -6Q26 0 20 6Q14 8 14 0H-14Q-14 8 -20 6Q-26 0 -20 -6Z"/>',
+      tooth:'<path d="M-14 -10Q-16 -14 -10 -14H10Q16 -14 14 -10L12 4Q10 12 4 12L3 6H-3L-4 12Q-10 12 -12 4Z"/>',
+      jaw:'<path d="M-22 -4L12 -4Q20 -4 20 -12L20 -16L26 -16V2Q26 8 18 8H-22Z"/>',
+      vert:'<path d="M-6 -14H6V-6H16V6H6V14H-6V6H-16V-6H-6Z"/>',
+      horn:'<path d="M-18 10Q-14 -6 4 -14Q10 -16 8 -8Q2 0 4 10Z"/>',
+      rib:'<path d="M-22 6Q0 -22 22 6L18 8Q0 -14 -18 8Z"/>'};
+    var KEYS=Object.keys(SH),TG=['horn','jaw','tooth','bone'],round=0,done=false,busy=false,R=rnd(17),D=[];
+    var CX=[55,125,195,265],CY=[114,160];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EDE4D2"><rect x="-400" y="184" width="1200" height="60" fill="#B8A278"/>'+
+      '<rect x="118" y="2" width="84" height="62" fill="#F4ECD8" stroke="#8A7A64" stroke-width="2"/><text x="160" y="80" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">Old photo</text><g id="ph"></g>'+
+      CY.map(function(y){return CX.map(function(x){return '<rect x="'+(x-31)+'" y="'+(y-22)+'" width="62" height="44" rx="4" fill="#C8A878" stroke="#8A6A4A" stroke-width="1.6"/>'}).join('')}).join('')+
+      '<g id="dw"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ph=svg.querySelector('#ph'),dw=svg.querySelector('#dw'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function deal(){var t=TG[round],others=KEYS.filter(function(k){return k!==t}),ans=Math.floor(R()*8);D=[];
+      for(var k=0;k<8;k++){var key=k===ans?t:others[Math.floor(R()*others.length)];D.push({k:key,rot:[0,90,180,270][Math.floor(R()*4)],x:CX[k%4],y:CY[k>3?1:0],ok:false,no:false})}
+      if(D[ans].rot===0)D[ans].rot=90}
+    function draw(){ph.innerHTML=done?'':'<g transform="translate(160 33) scale(1.3)" fill="#6A5A46">'+SH[TG[round]]+'</g>';
+      dw.innerHTML=D.map(function(d){return '<g transform="translate('+d.x+' '+d.y+') rotate('+d.rot+')" fill="'+(d.ok?'#3F6B2E':d.no?'#B8A890':FOS)+'" stroke="'+FOS2+'" stroke-width="1">'+SH[d.k]+'</g>'+(d.ok?'<circle cx="'+d.x+'" cy="'+d.y+'" r="24" fill="none" stroke="#3F6B2E" stroke-width="2.6"/>':'')}).join('');
+      ct.innerHTML='<text x="276" y="40" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">'+round+'/4</text>';
+      bar.style.width=(done?100:round/4*90)+'%'}
+    deal();draw();
+    function pick(d){if(busy||d.ok)return;
+      if(d.k!==TG[round]){d.no=true;draw();say(msg,'They come in different shapes. Try <b>turning it around</b> in your mind and compare it with the photo.',1);return}
+      d.ok=true;busy=true;round++;draw();
+      if(round>=4){done=true;draw();lvDone(area,i,l,msg,'All 4 missing specimens have been recovered!');return}
+      say(msg,'A match! Same shape, different angle. Just '+(4-round)+' to go.');wait(function(){busy=false;deal();draw()},reduce?200:1200)}
+    drag(svg,function(t,p){if(done||t!=='down')return;var best=28,q=null;D.forEach(function(d){var dd=dist(p,d);if(dd<best){best=dd;q=d}});
+      if(q)pick(q);else say(msg,'Tap the <b>fossil</b> in the drawer below.',1)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to find a specimen.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!busy){e.preventDefault();pick(D.filter(function(d){return d.k===TG[round]})[0])}});
+    later(function(){if(!round)say(msg,'Look at the <b>shape</b> in the photo above, and find something similar below. It may have <b>changed direction</b>, you know.')},6000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

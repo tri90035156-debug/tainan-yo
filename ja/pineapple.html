@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>パインミッション・関廟のパイナップル</title>
+<meta name="description" content="関廟のおばあちゃんと山西宮の敷居をまたごう。光を引いて日当たりのよい坂を探し、春にとれるよう秋に花をさかせよう。トラックに積んで関廟区農会で割れた実をよけ、箱につめよう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/pineapple.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/pineapple.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/pineapple.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/pineapple.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/pineapple.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/pineapple.html">
+<meta property="og:title" content="パインミッション・関廟のパイナップル">
+<meta property="og:description" content="関廟のおばあちゃんと山西宮の敷居をまたごう。光を引いて日当たりのよい坂を探し、春にとれるよう秋に花をさかせよう。トラックに積んで関廟区農会で割れた実をよけ、箱につめよう。">
+<meta property="og:image" content="https://tainanyo.tw/img/pineapple.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="パインミッション・関廟のパイナップル">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"パインミッション","url":"https://tainanyo.tw/ja/pineapple.html","description":"関廟のおばあちゃんと山西宮の敷居をまたごう。光を引いて日当たりのよい坂を探し、春にとれるよう秋に花をさかせよう。トラックに積んで関廟区農会で割れた実をよけ、箱につめよう。","inLanguage":"ja","image":"https://tainanyo.tw/img/pineapple.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/pineapple.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"關廟區農會（臺南市關廟區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"關廟區"},"geo":{"@type":"GeoCoordinates","latitude":22.962,"longitude":120.328}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>パインミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="関廟の畑と農会の絵地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="花をさかせる時と実る時を切りかえる"><button type="button" data-era="past" aria-pressed="false">花のころ</button><button type="button" data-era="now" aria-pressed="true">実るころ</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var HILL='#C2D394',SOIL='#C8794E',SOILD='#8E5A40',LEAF='#5E8E4A',LEAFD='#3F6E34',RIPE='#E8B83A',GREEN='#A8C060';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 鳳梨：上面是冠芽，身上一格一格是目（c 是顏色，rot 轉方向）
+function pine(x,y,s,c,rot){c=c||RIPE;var h='<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+(rot||0)+') scale('+f1(s)+')">'+
+  '<path d="M0 -11L-9 -28L-3 -16L-4 -33L1 -17L5 -32L4 -16L10 -26L3 -11Z" fill="#4E8A3A" stroke="#2F6A2A" stroke-width="1" stroke-linejoin="round"/>'+
+  '<ellipse cy="3" rx="11" ry="15" fill="'+c+'" stroke="#9A6A20" stroke-width="1.2"/>';
+  for(var j=-3;j<=3;j++)for(var i=-2;i<=2;i++){var ex=i*5+(j%2?2.5:0),ey=3+j*4.2;if(Math.pow(ex/10,2)+Math.pow((ey-3)/14,2)<.72)h+='<path d="M'+f1(ex-1.8)+' '+f1(ey-1)+'L'+f1(ex)+' '+f1(ey+1.2)+'L'+f1(ex+1.8)+' '+f1(ey-1)+'" stroke="#9A6A20" stroke-width=".9" fill="none"/>'}
+  return h+'</g>'}
+// 鳳梨裂開的地方
+function crack(x,y,s){return '<path transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')" d="M-2 -8L1 -3L-2 1L2 5L0 10" stroke="#6A3A10" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}
+// 一株鳳梨：長長尖尖的葉子，fruit=有沒有結果，flower=正在開花
+function plant(x,y,s,fruit,ripe,flower){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')">';
+  for(var k=0;k<9;k++){var a=(-72+k*18)*Math.PI/180,L=k%2?22:27,tx=Math.sin(a)*L,ty=-Math.cos(a)*L*.9;
+    h+='<path d="M'+f1(-1.8*Math.cos(a))+' 0L'+f1(tx)+' '+f1(ty)+'L'+f1(1.8*Math.cos(a))+' 0Z" fill="'+(k%2?LEAF:LEAFD)+'"/>'}
+  if(flower)h+='<path d="M0 -6V-16" stroke="#6E8A40" stroke-width="2.4"/><ellipse cy="-21" rx="6" ry="8" fill="#D9789E" stroke="#A84870" stroke-width="1"/><path d="M-4 -24h8M-5 -20h10M-4 -16h8" stroke="#8E66C8" stroke-width="1.6" stroke-dasharray="1.5 1.5"/>';
+  else if(fruit)h+='<path d="M0 -6V-14" stroke="#6E8A40" stroke-width="2.4"/>'+pine(0,-24,.55,ripe?RIPE:GREEN);
+  return h+'</g>'}
+// 從旁邊看的人：c 衣服顏色；hat 斗笠；kid 小朋友比較矮
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  var H=opt.kid?.78:1;
+  h+='<path d="M-4 0V'+f1(-14*H)+'M4 0V'+f1(-14*H)+'" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 '+f1(-13*H)+'Q-10 '+f1(-30*H)+' 0 '+f1(-32*H)+'Q10 '+f1(-30*H)+' 9 '+f1(-13*H)+'Z" fill="'+c+'"/>';
+  if(opt.arm)h+='<path d="M6 '+f1(-26*H)+'L16 '+f1(-34*H)+'" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/><circle cx="17" cy="'+f1(-35*H)+'" r="2.6" fill="#E8B890"/>';
+  h+='<circle cy="'+f1(-39*H)+'" r="7.5" fill="#E8B890"/><circle cx="3" cy="'+f1(-40*H)+'" r="1.1" fill="#2A2020"/>';
+  if(opt.hat)h+='<path d="M-14 '+f1(-42*H)+'L0 '+f1(-54*H)+'L14 '+f1(-42*H)+'Z" fill="#E6CC88" stroke="#A88A48" stroke-width="1"/>';
+  else h+='<path d="M-7 '+f1(-41*H)+'Q-6 '+f1(-48*H)+' 0 '+f1(-47.5*H)+'Q6 '+f1(-48*H)+' 7 '+f1(-41*H)+'" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  return h+'</g>'}
+var ICON={
+  step:'<path d="M-11 6H11" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M-9 1Q-5 -12 1 -6Q6 -2 9 -9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="2.5 2.5"/><ellipse cx="-8" cy="-1" rx="2.6" ry="1.8" fill="#fff"/><ellipse cx="9" cy="-9" rx="2.6" ry="1.8" fill="#fff"/>',
+  sun:'<circle r="5" fill="#fff"/><path d="M0 -11V-8M0 8V11M-11 0H-8M8 0H11M-7.8 -7.8L-5.6 -5.6M5.6 5.6L7.8 7.8M-7.8 7.8L-5.6 5.6M5.6 -5.6L7.8 -7.8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  flag:'<path d="M-6 11V-11" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-6 -11H9L5 -6L9 -1H-6" fill="#fff"/><circle cx="4" cy="7" r="3" fill="none" stroke="#fff" stroke-width="1.6"/>',
+  truck:'<path d="M-11 -4H3V6H-11ZM3 -1H8L11 3V6H3Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="-7" cy="8" r="2.4" fill="#fff"/><circle cx="7" cy="8" r="2.4" fill="#fff"/><ellipse cx="-4" cy="-8" rx="3.4" ry="4" fill="#fff"/>',
+  pick:'<path d="M-10 2H10L7 11H-7Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><ellipse cy="-4" rx="4.5" ry="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M-2 -8L1 -4L-1 -1" stroke="#fff" stroke-width="1.4" fill="none"/>',
+  box:'<path d="M-10 -5L0 -10L10 -5V7L0 12L-10 7Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-10 -5L0 0L10 -5M0 0V12" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M3 4V9M5 3.2V8.2M7 2.4V7.4" stroke="#fff" stroke-width="1"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F3EED8" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="170" width="1200" height="60" fill="#B9A070"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F3EED8" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#F3EED8" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="187" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：関廟。左下是町（山西宮、関廟区農会），右上是坂の畑。「花のころ」是秋還沒開花的鳳梨，「実るころ」是春天長大的鳳梨
+var STOPS=[{lv:1,n:'山西宮',x:150,y:470,k:'temple'},{lv:2,n:'日なた',x:560,y:190,k:'slope'},{lv:3,n:'秋の花',x:650,y:330,k:'flower'},{lv:4,n:'春の収穫',x:540,y:400,k:'harvest'},{lv:5,n:'集荷場',x:255,y:330,k:'sort'},{lv:6,n:'箱づめ',x:385,y:285,k:'box'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='temple')return t+'<rect x="-28" y="-8" width="56" height="22" fill="#F2E0C0" stroke="#8A6A4A" stroke-width="1.2"/><path d="M-36 -6Q-18 -10 0 -20Q18 -10 36 -6L40 -13M-36 -6L-40 -13" fill="#C8463A" stroke="#8A2A20" stroke-width="1.4" stroke-linejoin="round"/><rect x="-6" y="0" width="12" height="14" fill="#8A2A20"/><ellipse cx="-17" cy="3" rx="3.5" ry="4.5" fill="#E2574C"/><ellipse cx="17" cy="3" rx="3.5" ry="4.5" fill="#E2574C"/></g>';
+  if(s.k==='slope')return t+'<circle cx="20" cy="-28" r="10" fill="#F5C040"/>'+plant(-14,12,.7,true,true)+plant(12,14,.7,true,true)+'</g>';
+  if(s.k==='flower')return t+plant(-12,12,.75,false,false,true)+plant(14,14,.75,false,false,true)+'</g>';
+  if(s.k==='harvest')return t+'<rect x="-30" y="-6" width="40" height="16" rx="2" fill="#5E86B8" stroke="#3E5E88" stroke-width="1.2"/><rect x="10" y="-14" width="18" height="24" rx="3" fill="#7EA0CC" stroke="#3E5E88" stroke-width="1.2"/><circle cx="-20" cy="12" r="5" fill="#3A3A3A"/><circle cx="18" cy="12" r="5" fill="#3A3A3A"/>'+pine(-20,-12,.5)+pine(-6,-12,.5)+'</g>';
+  if(s.k==='sort')return t+'<rect x="-34" y="-24" width="68" height="38" fill="#F4F0E6" stroke="#8A7A60" stroke-width="1.2"/><path d="M-38 -24H38L30 -34H-30Z" fill="#9AAA8A" stroke="#6A7A5A" stroke-width="1"/><rect x="-28" y="2" width="56" height="7" rx="3" fill="#7A6A5A"/>'+pine(-14,-6,.45)+pine(2,-6,.45)+pine(18,-6,.45)+'</g>';
+  return t+'<rect x="-30" y="-20" width="60" height="34" fill="#F4F0E6" stroke="#8A7A60" stroke-width="1.2"/><rect x="-24" y="-31" width="48" height="13" rx="3" fill="#3F7A34"/><text y="-20.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">農会</text><rect x="-22" y="-4" width="20" height="16" fill="#D8A860" stroke="#9A7038" stroke-width="1"/><rect x="2" y="-4" width="20" height="16" fill="#D8A860" stroke="#9A7038" stroke-width="1"/><rect x="-12" y="-14" width="20" height="10" fill="#D8A860" stroke="#9A7038" stroke-width="1"/></g>';
+}
+var HC={x:650,y:250,rx:290,ry:215};
+function inHill(x,y){return Math.pow((x-HC.x)/HC.rx,2)+Math.pow((y-HC.y)/HC.ry,2)<1}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#EEE6CF"/>';
+  // 斜面
+  h+='<ellipse cx="'+HC.x+'" cy="'+HC.y+'" rx="'+(HC.rx+20)+'" ry="'+(HC.ry+20)+'" fill="#B4C888"/><ellipse cx="'+HC.x+'" cy="'+HC.y+'" rx="'+HC.rx+'" ry="'+HC.ry+'" fill="'+HILL+'"/><ellipse cx="'+(HC.x+40)+'" cy="'+(HC.y-40)+'" rx="150" ry="110" fill="#B4C888" opacity=".6"/>';
+  // 街上的路和房子
+  h+='<path d="M-60 400H430M215 170V660M215 400Q330 340 440 320Q520 300 560 240" stroke="#F8F2E4" stroke-width="20" fill="none" stroke-linecap="round"/>';
+  var r=rnd(17);[[60,330],[110,330],[60,460],[90,540],[300,460],[350,470],[300,540],[150,540],[150,230],[100,230]].forEach(function(p){var w=26+r()*12;h+='<rect x="'+f1(p[0]-w/2)+'" y="'+(p[1]-14)+'" width="'+f1(w)+'" height="22" fill="#F4ECDC" stroke="#B8A888" stroke-width="1"/><path d="M'+f1(p[0]-w/2-3)+' '+(p[1]-14)+'L'+p[0]+' '+(p[1]-24)+'L'+f1(p[0]+w/2+3)+' '+(p[1]-14)+'Z" fill="#C88A6A"/>'});
+  // 走過的路
+  h+='<path d="M150 470Q190 420 215 400Q260 360 255 330Q330 300 385 285Q470 250 560 190Q630 250 650 330Q610 390 540 400" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  h+='<g id="past"><g id="frPast"></g><text x="470" y="566" font-size="15" fill="#6C2024" text-anchor="middle" stroke="#EEE6CF" stroke-width="4" paint-order="stroke">秋・まだ花がさいていないよ</text></g>';
+  h+='<g id="now"><g id="frNow"></g><text x="470" y="566" font-size="15" fill="#6C2024" text-anchor="middle" stroke="#EEE6CF" stroke-width="4" paint-order="stroke">春から初夏・実が大きくなったよ</text></g>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||'#EEE6CF')+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('関廟',300,190,30,'#6C2024');
+  h+=T('町',110,400-14,14,'#8A7A70');
+  h+=T('坂の畑',600,96,16,'#3F6B2E',HILL);
+  h+='<g transform="translate(130 76)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+=T('イメージ図です（実際の縮尺ではありません）',220,620,12,'#8A7A70');
+  STOPS.forEach(function(s){var bg=inHill(s.x,s.y)?HILL:'#FFF8EC';h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+36)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function near(x,y,w,hh){return STOPS.some(function(s){return Math.abs(s.x-x)<w&&Math.abs(s.y-y)<hh})}
+// 往山坡的路經過的點（路上不種鳳梨）
+var RD=[];(function(){function qd(a,b,c){for(var t=0;t<=1;t+=.05)RD.push([(1-t)*(1-t)*a[0]+2*t*(1-t)*b[0]+t*t*c[0],(1-t)*(1-t)*a[1]+2*t*(1-t)*b[1]+t*t*c[1]])}qd([215,400],[330,340],[440,320]);qd([440,320],[520,300],[560,240])})();
+function decorate(){
+  var r=rnd(31),p='',q='';
+  for(var y=70;y<470;y+=30)for(var x=380;x<940;x+=34){
+    var cx=x+(y/30%2?17:0)+(r()-.5)*6,cy=y+(r()-.5)*4;
+    if(!inHill(cx,cy+10)||near(cx,cy,60,62))continue;
+    if(Math.abs(cx-600)<80&&Math.abs(cy-92)<16)continue;
+    if(RD.some(function(q){return Math.hypot(q[0]-cx,q[1]-cy)<22}))continue;
+    // 一排一排赤い砂土
+    var soil='<ellipse cx="'+f1(cx)+'" cy="'+f1(cy+1)+'" rx="14" ry="4" fill="'+SOIL+'" opacity=".55"/>';
+    p+=soil+plant(cx,cy,.42,false);
+    q+=soil+plant(cx,cy,.42,true,r()<.6);
+  }
+  map.querySelector('#frPast').innerHTML=p;
+  map.querySelector('#frNow').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[60,20,640,640],kick:'パインミッション',h:'関廟のパイナップル',
+   html:'<p>台南の南東にある<b>関廟（グアンミャオ）</b>は<b>斜面</b>が多く、台南でいちばん多くの<b>パイナップル</b>を育てているよ。</p><p>台湾語でパイナップルは、福が来るという<b>旺来</b>と同じように聞こえるよ。</p><p class="task"><b>おばあちゃん</b>と町から坂の畑へ行こう。最後は農家の組合、<b>関廟区農会</b>に届けよう。クリアするたびにスタンプがもらえるよ！</p>',
+   after:'<p class="note">右上の<b>花のころと実るころ</b>で秋と春を見くらべよう。<br>おうちの方へ：台南南東の関廟の三宝は<b>パイナップル</b>、<b>タケノコ</b>、<b>関廟麺</b>。畑に入る前に持ち主の許可を得てください。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・山西宮',h:'敷居をまたごう',
+   html:'<p>朝はまず神さまをまつる<b><ruby>山西宮<rt>さんせいきゅう</rt></ruby></b>へ。ここは<b><ruby>関聖帝君<rt>かんせいていくん</rt></ruby></b>、みんなが<b>関羽</b>と呼ぶ神さまの廟だよ。</p><p><b>関廟</b>の名前はこの廟から来たよ。<b>300年以上</b>前からあるともいわれるよ。</p><p class="note">お参りする人のじゃまにならないよう、小声でゆっくり歩こう。</p><p class="note">おうちの方へ：微笑台湾（地名）。約355年は報道のみです。敷居をふまずにまたぐ習慣は廟により異なります（TVBS・関鍵評論網）。絵はイメージです。</p>',
+   task:'<b>自分</b>を門へ動かそう。<b>敷居をふまない</b>習慣があるよ。手前で<b>指をはなし</b>、<b>向こう側</b>をタップしてまたごう。',game:'sill',stamp:['step','またげた'],
+   win:'敷居をまたいで静かに入れたね。',
+   why:['なぜ関廟というの？','<b>山西宮</b>で<b>関羽</b>をまつるから、<b>関廟</b>と呼ぶよ。'],
+   q:{t:'地名の由来は？',o:['関所が多い','山西宮の関羽','関という名字の人'],a:1,hint:'だれをまつっているかな？',
+      e:'正解！<b>関羽</b>の廟から<b>関廟</b>になったよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・日なたの坂',h:'日が当たるのは？',
+   html:'<p>町の外の<b>丘</b>におばあちゃんの<b>パイナップル畑</b>があるよ。多くは<b>日なた</b>の斜面にあるよ。</p><p><b>日なた</b>は太陽に向いて光が当たる所だよ。</p><p class="note">おうちの方へ：台南市・NOWnews・Newtalk 2025年（日当たり、水はけ、弱酸性の赤い砂土）、教材「探尋香洋」（斜面）。山と太陽の位置はゲーム用。</p>',
+   task:'<b>4つの畑</b>へ<b>太陽</b>から光を引こう。<b>日が当たる</b>のはどこ？植えたい側をタップ。',game:'ray',stamp:['sun','日なたを発見'],
+   win:'植えたよ！こちら側は日がよく当たるね。',
+   why:['なぜ日なたの坂で育てるの？','パイナップルは<b>太陽</b>が大好き。坂なら雨水も<b>流れ落ちる</b>よ。関廟の少し酸性の<b>赤い砂土</b>もぴったり。'],
+   q:{field:true,t:'土は何色？',o:['黒','白','赤'],a:2,hint:'坂を見てね。',
+      e:'正解！<b>赤い砂土</b>だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・秋の畑',h:'いつ花をさかせる？',era:'past',
+   html:'<p>実がなる前に<b>花</b>がさくよ。農家が時期を選んで<b>花をさかせる</b>手伝いをするよ。</p><p>約3週間かけて<b>50～150個の花</b>が<b>下から輪になって順にさく</b>よ。1つの花が実の<b>目</b>になるんだ。</p><p class="note">おうちの方へ：農業部の台農17号資料（9～10月に開花を促し3～5月に収穫）と栽培技術資料（50～150の花、約3週間、果実の目）。約半年は品種や天候で変わります。</p>',
+   task:'<b>春</b>に収穫したいよ。<b>花</b>の旗を月に合わせると<b>収穫</b>の旗も動くよ。<b>春</b>の3～5月をねらおう。',game:'bloom',stamp:['flag','時期が決まった'],
+   win:'秋に花をさかせて春に収穫！農業部は台農17号に<b>9月か10月</b>をすすめているよ。',
+   why:['なぜ花の時期をそろえるの？','いっせいに花がさくよ。<b>秋</b>に始めると<b>春</b>に収穫できるよ。'],
+   q:{t:'実の目は何からできる？',o:['種1つ','小さな花1つ','葉1枚'],a:1,hint:'輪になって開いたのは？',
+      e:'正解！1つの<b>小さな花</b>から目が1つできるよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・春の畑',h:'トラックに投げよう',
+   html:'<p><b>春</b>には大きくなるよ。台農17号は<b>とり遅れに注意</b>。熟しすぎると味が変わり、運びにくいよ。</p><p>おばあちゃんがとった実を<b>トラック</b>に積んで<b>農会</b>へ行こう。</p><p class="note">おうちの方へ：農業部の台農17号資料（収穫の遅れ）、中央社2022年（4～6月が最盛期、関廟は市の約3割）。投げるのはゲームだけです。</p>',
+   task:'足もとの<b>パイナップル</b>をトラックへ<b>すべらせてはなそう</b>。速いほど遠くへ飛ぶよ。<b>6個</b>入れよう！',game:'toss',stamp:['truck','荷台に乗った'],
+   win:'6個積めた！農会へ出発。',
+   why:['なぜ早めにとるの？','<b>熟しすぎる</b>と味が変わり、遠くに運ぶ途中で傷みやすいよ。'],
+   q:{t:'いちばん多い季節は？',o:['冬','春から初夏','秋'],a:1,hint:'収穫の旗はどの季節だった？',
+      e:'正解！<b>春から初夏</b>だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・集荷場',h:'割れた実を探そう',
+   html:'<p><b>関廟区農会</b>に着いたよ。農家から実を<b>買い取り</b>、整えて売りに出すよ。</p><p>まず<b>選別</b>。昼と夜の温度差が大きいと皮が<b>割れる</b>よ。割れた実は市場に出さず<b>加工品</b>にするよ。</p><p class="note">おうちの方へ：中央社2023年（昼夜差13度超で割れやすく、2月に農会が買い取り加工へ）、自由時報2024年（選別、防カビ、ほこり取り、袋づめ）。ベルトと割れ方は例です。</p>',
+   task:'<b>割れた実が3個</b>あるよ。<b>ベルト</b>を左右に動かし、タップして<b>加工</b>のかごへ。',game:'belt',stamp:['pick','選別完了'],
+   win:'3個見つけた！残りはほこりを取って袋に入れるよ。',
+   why:['なぜ実が割れるの？','農会の話では<b>昼と夜</b>の差が13度をこえると割れやすいよ。2023年2月は寒気が続いてたくさん割れたよ。'],
+   q:{t:'割れた実はどうする？',o:['すてる','加工品にする','畑にもどす'],a:1,hint:'どのかごに入れた？',
+      e:'正解！<b>加工</b>に回すよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・出荷の準備',h:'箱につめよう',
+   html:'<p><b>ほこりを取り</b>、<b>カビ対策</b>をして、<b>1つずつ袋に入れて</b>箱につめるよ。</p><p>箱には<b>生産記録</b>のバーコードを貼るよ。<b>2024年</b>の総統就任を祝う<b>公式晩さん会</b>にもここの実が出たよ。</p><p class="note">おうちの方へ：自由時報2024年（5月20日の晩さん会、選別、防カビ、ほこり取り、袋、農会の箱とバーコード）。マスはゲーム用。見学は農会にお問い合わせください。</p>',
+   task:'<b>実を箱へ動かそう</b>。<b>タップ</b>で向きを変え、転がらないように<b>すき間なく</b>つめよう。',game:'pack',stamp:['box','箱づめ完了'],
+   win:'箱がいっぱい！バーコードを貼って出発。',
+   why:['何のためのバーコード？','<b>生産記録</b>のバーコードを読むと<b>どこで</b>、<b>だれが</b>育てたかわかるよ。'],
+   q:{t:'箱につめる前に何をする？',o:['皮をむいて切る','選んでほこりを取り袋に入れる','一日中水につける'],a:1,hint:'上の話を読もう。',
+      e:'正解！<b>選んで</b>、<b>ほこりを取り</b>、<b>カビ対策</b>をして、<b>袋に入れて</b>箱へ。'}},
+  {cam:[60,20,640,640],kick:'ミッションクリア',h:'関廟のパイナップル',
+   html:'<p>敷居をまたぎ、日なたを探して花の時期を決めたね。トラックに積んで割れた実を選び、箱につめたよ。春の関廟で<b>旺来</b>をひと口どうぞ！</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字看小圖（共用核心會讀） ---------- */
+var W_SKY='#E6F0EE',W_LAND='#F3EED8',W_WARM='#F6E2DA';
+// 紙箱
+function wBox(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><path d="M-40 -20L0 -36L40 -20V24L0 40L-40 24Z" fill="#D8A860" stroke="#9A7038" stroke-width="2" stroke-linejoin="round"/><path d="M-40 -20L0 -4L40 -20M0 -4V40" stroke="#9A7038" stroke-width="2" fill="none"/></g>'}
+var WORDS={
+  '斜面':['山の坂になった土地。関廟には多く、雨水がたまらないよ。','<path d="M-110 50L-40 -40Q-10 -60 20 -40L110 50Z" fill="'+HILL+'" stroke="#9AAE6A" stroke-width="2"/>'+plant(-50,26,1.5,true,true)+plant(-12,-16,1.5,true,true)+plant(30,16,1.5,true,true),W_SKY],
+  '旺来':['台湾語のパイナップルと同じように聞こえる縁起のいい言葉だよ。',pine(0,10,3)+'<g fill="#E8B83A"><path d="M-60 -50l4 10l10 4l-10 4l-4 10l-4 -10l-10 -4l10 -4Z"/><path d="M58 -20l3 8l8 3l-8 3l-3 8l-3 -8l-8 -3l8 -3Z"/><path d="M-56 30l3 7l7 3l-7 3l-3 7l-3 -7l-7 -3l7 -3Z"/></g>',W_WARM],
+  '山西宮':['関羽をまつる廟。関廟の地名の由来だよ。','<g transform="scale(2.6)">'+marker({x:0,y:0,k:'temple'}).replace(/^<g transform="translate\(0 0\)">/,'<g>')+'</g>',W_WARM],
+  '関聖帝君':['関羽とも呼ばれる、山西宮の神さまだよ。','<path d="M-50 40Q-50 0 0 0Q50 0 50 40Z" fill="#B8902E" stroke="#8A6A20" stroke-width="2"/><rect x="-56" y="36" width="112" height="12" rx="4" fill="#8A6A20"/><path d="M-40 0Q-46 -10 -36 -14M40 0Q46 -10 36 -14" stroke="#8A6A20" stroke-width="5" fill="none"/><path d="M-14 0V-60M0 0V-66M14 0V-60" stroke="#B8463A" stroke-width="3"/><circle cx="-14" cy="-60" r="2.6" fill="#F08A40"/><circle cy="-66" r="2.6" fill="#F08A40"/><circle cx="14" cy="-60" r="2.6" fill="#F08A40"/><path d="M0 -70Q8 -80 0 -90Q-8 -100 0 -110" stroke="#C8C0B8" stroke-width="2.4" fill="none"/>',W_WARM],
+  '日なた':['太陽に向いた場所。関廟では多くが日なたの坂で育つよ。','<circle cx="-80" cy="-60" r="18" fill="#F5C040"/><path d="M-80 -88V-80M-80 -40V-32M-108 -60H-100M-60 -60H-52" stroke="#F5C040" stroke-width="3"/><path d="M-60 -40L-10 0" stroke="#F5C040" stroke-width="4" stroke-dasharray="6 5"/><path d="M-100 60L20 -30L110 60Z" fill="#8AA068"/><path d="M-100 60L20 -30L40 60Z" fill="'+HILL+'"/>'+plant(-40,30,.9,true,true)+plant(0,10,.9,true,true),W_SKY],
+  '赤い砂土':['関廟でパイナップルが育つ少し酸性の赤い土。','<rect x="-60" y="0" width="120" height="50" fill="'+SOIL+'"/>'+[[-40,20],[-20,40],[30,14],[44,38],[0,30],[-48,42]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.4" fill="'+SOILD+'"/>'}).join('')+plant(0,4,2.4,false),W_LAND],
+  '花をさかせる':['農業部は台農17号の花を9～10月に促すことをすすめているよ。収穫は3～5月だよ。',plant(0,40,2.6,false,false,true),W_LAND],
+  '目':['実の表面にある小さな花のあと。',pine(0,10,3.4),W_WARM],
+  '関廟区農会':['実を買い、選び、袋や箱に入れて売りに出す農家の組合。','<g transform="scale(2.6)">'+marker({x:0,y:0,k:'box'}).replace(/^<g transform="translate\(0 0\)">/,'<g>')+'</g>',W_LAND],
+  '加工品':['農産物を工場で別の食品にしたもの。割れた実も使うよ。','<rect x="-36" y="-30" width="72" height="80" rx="10" fill="#F8E8B0" stroke="#B89A40" stroke-width="3"/><rect x="-40" y="-46" width="80" height="18" rx="4" fill="#DB2E27"/><rect x="-28" y="0" width="56" height="34" rx="4" fill="#fff"/>'+pine(0,18,.8),W_WARM],
+  'カビ対策':['カビが生えないようにすること。ほこりも取ってから袋に入れるよ。',pine(-10,10,3)+'<g transform="translate(46 -30)"><path d="M0 -24L22 -16V2Q22 18 0 28Q-22 18 -22 2V-16Z" fill="#3F7A34" stroke="#fff" stroke-width="3"/><path d="M-10 2L-2 10L12 -6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>',W_LAND],
+  '生産記録':['バーコードでどこでだれが育てたかわかるよ。',wBox(0,0,2)+'<g transform="translate(-40 20) skewY(22)"><rect x="-26" y="-18" width="52" height="34" fill="#fff" stroke="#5A4E48" stroke-width="1.6"/>'+[-20,-16,-11,-8,-3,2,5,10,14,19].map(function(x,k){return '<rect x="'+x+'" y="-12" width="'+(k%3?1.6:3)+'" height="22" fill="#2A2020"/>'}).join('')+'</g>',W_LAND],
+  '公式晩さん会':['国がお客さんを招く食事会。2024年に関廟の実が出たよ。','<ellipse cx="0" cy="40" rx="70" ry="18" fill="#fff" stroke="#BD9558" stroke-width="3"/><ellipse cx="0" cy="40" rx="56" ry="12" fill="none" stroke="#DB2E27" stroke-width="1.6"/>'+pine(0,0,3.2),W_WARM]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["関廟区農会","関廟区農会"]],"1":[["山西宮","関廟山西宮"]],"5":[["関廟区農会","関廟区農会"]],"6":[["関廟区農会","関廟区農会"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-pineapple';
+var NOTE='おうちの方へ：関廟は台南の南東。畑は持ち主、集荷場は農会に許可を得てください。<br>出典：微笑台湾（地名）、NOWnews・Newtalk 2025年の台南市資料（日照、排水、赤い土）、探尋香洋（斜面と三宝）、農業部台農17号資料（9～10月に開花を促し3～5月に収穫、熟しすぎ）と栽培技術資料（50～150の花、3週間、目）、中央社2022年（4～6月と3割）・2023年（温度差と割れた実）、自由時報2024年（選別、包装、バーコード、晩さん会）、TVBS・関鍵評論網（敷居）。約355年は報道のみ。地図の縮尺は実際と異なります。';
+
+
+var GAMES={
+  start:function(area){
+    var art=plant(66,170,1.5,false)+pine(168,128,2.1);
+    setScene(idCard('関廟のパイナップル','台南一のパイン産地',art,[['冠芽',246,64,178,76],['実の目',250,140,186,130],['長い葉',66,112,62,134]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：拖著走到敷居前，放開手指，再在敷居另一邊押す一下（跨過去，不踩敷居） */
+  sill:function(area,i,l){
+    var X0=36,SILL=174,X2=196,X3=218,FY=168,kx=X0,ky=0,hold=false,state=0,done=false,hop=false,warned=0;
+    // state 0：走到敷居前；1：手指放開了，等在另一邊押す；2：跨過去了，走進廟裡
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6EBD8"><rect x="-400" y="168" width="1200" height="80" fill="#D9C7A4"/>'+
+      '<path d="M-400 176H800M20 168V190M80 168V190M140 168V190" stroke="#C4B08A" stroke-width="1"/>'+
+      '<g transform="translate(-26 0)"><rect x="176" y="70" width="160" height="98" fill="#F2E0C0" stroke="#8A6A4A" stroke-width="1.4"/>'+
+      '<path d="M166 72Q210 64 256 48Q300 64 346 72L352 60M166 72L160 60" fill="#C8463A" stroke="#8A2A20" stroke-width="1.6" stroke-linejoin="round"/>'+
+      '<rect x="206" y="98" width="88" height="70" fill="#7A3A2A"/><rect x="214" y="104" width="72" height="64" fill="#9A5038"/>'+
+      '<rect x="270" y="138" width="24" height="30" fill="#6A2A20"/><path d="M276 138V124M282 138V122M288 138V125" stroke="#E8C060" stroke-width="1.4"/><circle cx="282" cy="120" r="3" fill="#F5C040" opacity=".8"/>'+
+      '<rect x="220" y="76" width="64" height="20" fill="#3A2A20"/><text x="252" y="91" font-size="13" font-weight="700" fill="#E8C878" text-anchor="middle">山西宮</text>'+
+      '<ellipse cx="190" cy="106" rx="6" ry="8" fill="#E2574C"/><path d="M190 114V120" stroke="#E8B020" stroke-width="1.4"/>'+
+      '<rect x="194" y="150" width="12" height="18" rx="2" fill="#8A5A30" stroke="#5A3A20" stroke-width="1"/>'+
+      '<text x="200" y="144" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F6EBD8" stroke-width="3" paint-order="stroke">敷居</text>'+
+      person(262,168,1,'#8A9AB8',{dir:1,arm:true,hair:'#9A9088'})+'</g>'+
+      '<g id="kid"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),kid=svg.querySelector('#kid');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){
+      kid.innerHTML='<g transform="translate(0 '+f1(ky)+')">'+person(kx,FY,1.05,'#E2574C',{kid:true,dir:1})+'</g>'+
+        (state===1?'<circle cx="'+(SILL+24)+'" cy="152" r="15" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/><text x="'+(SILL+24)+'" y="157" font-size="14" font-weight="700" fill="#DB2E27" text-anchor="middle">押す</text>':'');
+      bar.style.width=(done?100:state===0?(kx-X0)/(SILL-15-X0)*50:state===1?55:60+(kx-X2)/(X3-X2)*40)+'%'}
+    draw();
+    function win(){done=true;hold=false;state=2;kx=X3;ky=0;draw();lvDone(area,i,l,msg,'またげた！')}
+    function jump(){hop=true;var t=0,a=kx;
+      anim(function(dt){t+=dt/.45;var q=Math.min(1,t);kx=a+(X2-a)*q;ky=-Math.sin(q*Math.PI)*24;draw();
+        if(q>=1){hop=false;ky=0;draw();say(msg,'またげた！ゆっくり入ろう。');return false}})}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){
+        if(state===1){if(p.x>SILL+8&&p.x<304){state=2;hold=true;jump()}else say(msg,'右の赤い丸、<b>向こう側</b>を押そう。',1);return}
+        if(Math.abs(p.x-kx)<32&&p.y>100)hold=true;else say(msg,'赤い服の<b>自分</b>を右へ動かそう。',1);return}
+      if(t==='move'&&hold){
+        if(state===0){kx=clamp(p.x,X0,SILL-15);
+          if(p.x>SILL-4&&!warned){warned=1;say(msg,'<b>敷居</b>をふまず、まず<b>指をはなそう</b>。',1)}
+          else if(kx>=SILL-15&&warned<2&&p.x<=SILL-4){warned=2;say(msg,'着いた！<b>指をはなそう</b>。')}
+          draw()}
+        else if(state===2&&!hop){kx=clamp(p.x,X2,X3);draw();if(kx>=X3-1)win()}
+        return}
+      if(t==='up'){hold=false;
+        if(state===0&&kx>=SILL-16){state=1;draw();say(msg,'いいね！<b>向こう側</b>の赤い丸を押そう。')}}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','門。Enterでまたぐ');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();win()}});
+    later(function(){if(!done&&state===0&&kx===X0)say(msg,'左の赤い服の<b>自分</b>をゆっくり右の敷居の前へ。')},8000);
+  },
+
+  /* 第 2 關：從太陽拉一條陽光到 4 塊田，被山擋住的日かげ；再點要種的那一面 */
+  ray:function(area,i,l){
+    var SUN={x:70,y:42},PK={x:178,y:72},BL={x:36,y:170},BR={x:302,y:170},hold=false,fp=null,done=false,phase=0;
+    function surf(x){return x<PK.x?BL.y-(x-BL.x)*(BL.y-PK.y)/(PK.x-BL.x):PK.y+(x-PK.x)*(BR.y-PK.y)/(BR.x-PK.x)}
+    var F=[88,134,222,266].map(function(x,k){return {x:x,y:surf(x)-3,side:k<2?0:1,res:null}});
+    // 光線從太陽走到 q：碰到山就停（回傳停下來的點，沒碰到就回傳 null）
+    function block(q){for(var k=1;k<=60;k++){var t=k/60*.93,x=SUN.x+(q.x-SUN.x)*t,y=SUN.y+(q.y-SUN.y)*t;if(x>BL.x&&x<BR.x&&y>surf(x)+.5)return {x:x,y:y}}return null}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEFF6"><rect x="-400" y="168" width="1200" height="80" fill="#C9DA9A"/>'+
+      '<path d="M'+BL.x+' '+BL.y+'L'+PK.x+' '+PK.y+'L'+PK.x+' 170Z" fill="#D08550"/><path d="M'+PK.x+' '+PK.y+'L'+BR.x+' '+BR.y+'L'+PK.x+' 170Z" fill="#9A6448"/>'+
+      '<path d="M'+BL.x+' '+BL.y+'L'+PK.x+' '+PK.y+'L'+BR.x+' '+BR.y+'" fill="none" stroke="#7A4A30" stroke-width="2" stroke-linejoin="round"/>'+
+      '<text x="96" y="160" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">赤い砂土</text>'+
+      '<g transform="translate('+SUN.x+' '+SUN.y+')"><circle r="24" fill="#F7C948" opacity=".25"/><circle r="15" fill="#F7C948" stroke="#E0A020" stroke-width="1.5"/><path d="M0 -22V-19M0 19V22M-22 0H-19M19 0H22M-15 -15L-13 -13M13 13L15 15M-15 15L-13 13M13 -13L15 -15" stroke="#E0A020" stroke-width="2" stroke-linecap="round"/></g>'+
+      '<g id="fd"></g><g id="ry"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fd=svg.querySelector('#fd'),ry=svg.querySelector('#ry');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';
+      F.forEach(function(f,k){var a=f.side?39:-35;
+        if(done&&f.side===0)h+=plant(f.x,f.y+3,.55,true,false);
+        else h+='<g transform="translate('+f.x+' '+f.y+') rotate('+a+')"><rect x="-15" y="-4" width="30" height="8" rx="3" fill="#B86A3E" stroke="#7A4A30" stroke-width="1"/><path d="M-10 -4V4M-3 -4V4M4 -4V4M11 -4V4" stroke="#7A4A30" stroke-width=".8"/></g>';
+        if(f.res===1)h+='<text x="'+f.x+'" y="'+f1(f.y-12)+'" font-size="13" font-weight="700" fill="#3F6B2E" text-anchor="middle" stroke="#FFF8EC" stroke-width="3" paint-order="stroke">日なた</text>';
+        else if(f.res===0)h+='<text x="'+f.x+'" y="'+f1(f.y-12)+'" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle" stroke="#FFF8EC" stroke-width="3" paint-order="stroke">日かげ</text>';
+        else h+='<circle cx="'+f.x+'" cy="'+f1(f.y-16)+'" r="9" fill="#fff" stroke="#BD9558" stroke-width="1.5"/><text x="'+f.x+'" y="'+f1(f.y-11.5)+'" font-size="13" fill="#6C2024" text-anchor="middle">'+(k+1)+'</text>'});
+      fd.innerHTML=h;
+      var r='';if(hold&&fp){var b=block(fp),e=b||fp;
+        r='<path d="M'+SUN.x+' '+SUN.y+'L'+f1(e.x)+' '+f1(e.y)+'" stroke="#F5B820" stroke-width="5" stroke-linecap="round" opacity=".85"/>';
+        if(b)r+='<path d="M'+f1(b.x)+' '+f1(b.y)+'L'+f1(fp.x)+' '+f1(fp.y)+'" stroke="#8A7A70" stroke-width="2" stroke-dasharray="3 4"/><path d="M'+f1(b.x-5)+' '+f1(b.y-5)+'l10 10m0 -10l-10 10" stroke="#DB2E27" stroke-width="2.4" stroke-linecap="round"/>'}
+      ry.innerHTML=r;
+      bar.style.width=(done?100:F.filter(function(f){return f.res!==null}).length/4*80)+'%'}
+    draw();
+    function win(){done=true;phase=2;F.forEach(function(f){if(f.res===null)f.res=f.side?0:1});draw();lvDone(area,i,l,msg,'植えた！')}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(phase===1){if(t!=='down')return;
+        if(p.y>surf(p.x)-6&&p.y<176&&p.x>BL.x&&p.x<BR.x){if(p.x<PK.x)win();else say(msg,'山のかげだよ。<b>反対側</b>を押そう。',1)}
+        else say(msg,'左右どちらかの<b>坂</b>を押して植えよう。',1);return}
+      if(t==='down'){if(dist(p,SUN)<36){hold=true;fp=p;draw()}else say(msg,'左上の<b>太陽</b>から畑へ引こう。',1);return}
+      if(t==='move'&&hold){fp=p;draw();return}
+      if(t==='up'&&hold){hold=false;fp=null;var best=null,bd=28;F.forEach(function(f){var d=dist(p,f);if(d<bd){bd=d;best=f}});
+        if(!best){draw();say(msg,'<b>数字</b>のある畑ではなそう。',1);return}
+        best.res=block(best)?0:1;draw();
+        say(msg,best.res?'<b>日が当たる</b>よ！':'ここは<b>山のかげ</b>で日が当たらないよ。',!best.res);
+        if(F.every(function(f){return f.res!==null})){phase=1;later(function(){say(msg,'左の畑は日なた！植える<b>坂</b>を押そう。')},900)}}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','太陽と坂。Enterで植える');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();win()}});
+    later(function(){if(!done&&F.every(function(f){return f.res===null}))say(msg,'<b>太陽</b>から数字の畑まで引いてはなそう。')},8000);
+  },
+
+  /* 第 3 關：拖花をさかせる的旗子，収穫的旗子跟著動（約半年後），讓収穫落在春天；再看小花一圈一圈開 */
+  bloom:function(area,i,l){
+    var M=[7,8,9,10,11,12,1,2,3,4,5,6],X0=28,CW=22,Y0=82,idx=0,hold=false,done=false;
+    function cx(k){return X0+k*CW+CW/2}
+    var SEA=[[0,1,'夏','#F5C26B'],[2,4,'秋','#E89A5A'],[5,7,'冬','#9EC4E0'],[8,10,'春','#A8D08A'],[11,11,'夏','#F5C26B']];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F3ECD8"><rect x="-400" y="178" width="1200" height="60" fill="#C8B488"/>';
+    SEA.forEach(function(e){var x=X0+e[0]*CW+1,w=(e[1]-e[0]+1)*CW-2;s+='<rect x="'+x+'" y="58" width="'+w+'" height="20" rx="4" fill="'+e[3]+'"/><text x="'+f1(x+w/2)+'" y="73" font-size="14" font-weight="700" fill="#5A3A20" text-anchor="middle">'+e[2]+'</text>'});
+    M.forEach(function(m,k){s+='<rect x="'+(X0+k*CW+1)+'" y="'+Y0+'" width="'+(CW-2)+'" height="28" rx="4" fill="#FFF8EC" stroke="#BD9558" stroke-width="1"/><text x="'+cx(k)+'" y="'+(Y0+19)+'" font-size="'+(m>9?13:15)+'" font-weight="700" fill="#2A2020" text-anchor="middle">'+m+'</text>'});
+    s+='<path d="M'+(X0+6*CW)+' 52V114" stroke="#8A7A70" stroke-width="1.4" stroke-dasharray="3 3"/><text x="'+(X0+3*CW)+'" y="52" font-size="13" fill="#8A7A70" text-anchor="middle">今年</text><text x="'+(X0+9*CW)+'" y="52" font-size="13" fill="#8A7A70" text-anchor="middle">来年</text>';
+    s+='<g id="dyn"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),dyn=svg.querySelector('#dyn');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h=idx+6,a=cx(idx),b=cx(h),m=(a+b)/2,ok=h>=8&&h<=10;
+      var d='<path d="M'+a+' '+(Y0+30)+'Q'+m+' 156 '+b+' '+(Y0+30)+'" stroke="#BD9558" stroke-width="2" fill="none" stroke-dasharray="4 4"/><text x="'+m+'" y="148" font-size="13" fill="#8A6A3A" text-anchor="middle" stroke="#F3ECD8" stroke-width="3" paint-order="stroke">約半年</text>';
+      d+='<path d="M'+a+' '+Y0+'V16" stroke="#6A4A30" stroke-width="2.4"/><rect x="'+a+'" y="16" width="44" height="22" rx="3" fill="#DB2E27"/><text x="'+(a+22)+'" y="32" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">花</text>'+
+        (hold?'':'<circle cx="'+a+'" cy="'+(Y0+14)+'" r="15" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>');
+      d+='<rect x="'+(X0+h*CW+1)+'" y="'+Y0+'" width="'+(CW-2)+'" height="28" rx="4" fill="'+(ok?'#A8D08A':'#F0D8C0')+'" opacity=".6"/>';
+      d+='<path d="M'+b+' '+(Y0+28)+'V134" stroke="#3F6B2E" stroke-width="2"/>'+pine(b,152,.6)+'<text x="'+(b-16)+'" y="160" font-size="14" font-weight="700" fill="#3F6B2E" text-anchor="end" stroke="#F3ECD8" stroke-width="3" paint-order="stroke">収穫</text>';
+      dyn.innerHTML=d;bar.style.width=(done?100:ok?90:30)+'%'}
+    draw();
+    function setIdx(x){idx=clamp(Math.round((x-X0-CW/2)/CW),0,5);draw()}
+    function check(){var h=idx+6;
+      if(h>=8&&h<=10){done=true;draw();say(msg,'<b>春</b>の収穫（'+M[h]+' 月）だ！');later(flowers,900)}
+      else if(h<8)say(msg,'<b>冬</b>の収穫（'+M[h]+' 月）。<b>遅めに</b>さかせよう。',1);
+      else say(msg,'<b>夏</b>の収穫（'+M[h]+' 月）。<b>早めに</b>さかせよう。',1)}
+    // 下から順にさくよ
+    function flowers(){
+      var f='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF1DC"><rect x="-400" y="172" width="1200" height="60" fill="#B9CC88"/>'+plant(160,176,2.3,false)+'<path d="M160 160V128" stroke="#6E8A40" stroke-width="5"/><ellipse cx="160" cy="96" rx="25" ry="36" fill="#D9789E" stroke="#A84870" stroke-width="1.4"/>';
+      for(var r=0;r<6;r++){var y=122-r*10,w=Math.sqrt(1-Math.pow((y-96)/36,2))*22;f+='<g class="ring" data-r="'+r+'">';for(var k=-2;k<=2;k++)f+='<circle cx="'+f1(160+k*w/2.5)+'" cy="'+y+'" r="3.4" fill="#E8B8C8"/>';f+='</g>'}
+      f+='<path d="M150 62L160 46L170 62Z" fill="#4E8A3A"/><text x="160" y="24" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle">下から順にさくよ</text><g id="wk"></g></svg>';
+      setScene(f);var g=sceneEl.querySelector('svg'),wk=g.querySelector('#wk');
+      [0,1,2,3,4,5].forEach(function(r){later(function(){g.querySelectorAll('.ring[data-r="'+r+'"] circle').forEach(function(c){c.setAttribute('fill','#8E66C8')});
+        wk.innerHTML='<text x="246" y="'+(126-r*10)+'" font-size="14" font-weight="700" fill="#5A3A70">'+(Math.floor(r/2)+1)+'週目</text>'},400+r*380)});
+      later(function(){lvDone(area,i,l,msg,'3週間で全部さいた！')},400+6*380+300)}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){if(p.y<Y0+30){hold=true;setIdx(p.x)}else say(msg,'赤い<b>花</b>の旗を動かそう。',1);return}
+      if(t==='move'&&hold){setIdx(p.x);return}
+      if(t==='up'&&hold){hold=false;draw();check()}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','暦。左右で花の旗を動かしEnterで決定');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();idx=clamp(idx+(e.key==='ArrowRight'?1:-1),0,5);draw()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();check()}});
+    later(function(){if(!done&&idx===0)say(msg,'今は<b>7月</b>で収穫は冬。<b>花</b>の旗を右へ。')},8000);
+  },
+
+  /* 第 4 關：押す住鳳梨往荷台一滑就放開，滑得快丟得遠 */
+  toss:function(area,i,l){
+    var HX=86,HY=146,BED={x0:212,x1:292,y:122},n=0,NEED=6,hold=false,fly=false,done=false,smp=[],cur={x:HX,y:HY};
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEFF6"><path d="M-400 120Q60 96 200 130L800 140V300H-400Z" fill="#C2D394"/><rect x="-400" y="164" width="1200" height="80" fill="#B9A070"/>';
+    var r0=rnd(8);for(var q=0;q<7;q++)s+=plant(12+q*26+r0()*6,124+r0()*8,.5,true,true);
+    s+=person(40,166,1.1,'#7A9AC8',{dir:1,hat:true})+pine(70,160,.6,RIPE,80)+pine(58,162,.6,RIPE,100);
+    s+='<rect x="206" y="122" width="92" height="30" fill="#5E86B8" stroke="#3E5E88" stroke-width="1.4"/><path d="M298 152V104H318L332 124V152Z" fill="#7EA0CC" stroke="#3E5E88" stroke-width="1.4"/><rect x="302" y="110" width="14" height="12" fill="#DCEFF6"/>'+
+      '<rect x="200" y="148" width="136" height="8" fill="#3E5E88"/><circle cx="230" cy="158" r="9" fill="#3A3A3A"/><circle cx="230" cy="158" r="3.5" fill="#9A9A9A"/><circle cx="290" cy="158" r="9" fill="#3A3A3A"/><circle cx="290" cy="158" r="3.5" fill="#9A9A9A"/>'+
+      '<text x="252" y="142" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">荷台</text><g id="bd"></g><g id="pn"></g><text id="ct" x="160" y="26" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle"></text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bd=svg.querySelector('#bd'),pn=svg.querySelector('#pn'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';for(var k=0;k<n;k++)h+=pine(222+(k%4)*20,114-Math.floor(k/4)*10,.62,RIPE,(k%2?82:98));bd.innerHTML=h;
+      pn.innerHTML=(cur?pine(cur.x,cur.y,.75,RIPE)+(!hold&&!fly?'<circle cx="'+cur.x+'" cy="'+(cur.y-4)+'" r="20" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>':''):'');
+      ct.textContent='ここへ '+n+' / '+NEED;bar.style.width=(n/NEED*100)+'%'}
+    draw();
+    function next(){if(n>=NEED){done=true;cur=null;draw();lvDone(area,i,l,msg,'6個積めた！');return}cur={x:HX,y:HY};draw()}
+    function throwIt(v){
+      var sx=cur.x,sy=cur.y,D=260*(1-Math.exp(-v/1.2)),lx=HX+D,inBed=lx>=BED.x0&&lx<=BED.x1,ly=inBed?BED.y-6:(lx>BED.x1?150:160),t=0;fly=true;
+      anim(function(dt){t+=dt/.8;var q=Math.min(1,t);cur={x:sx+(lx-sx)*q,y:sy+(ly-sy)*q-80*4*q*(1-q)};draw();
+        if(q<1)return;fly=false;
+        if(inBed){n++;cur=null;draw();say(msg,n<NEED?'入った！あと '+(NEED-n)+' 個。':'入った！')}
+        else{cur=null;draw();say(msg,lx<BED.x0?'届かないよ。<b>速く</b>すべらせよう。':'飛びすぎ！<b>ゆっくり</b>すべらせよう。',1)}
+        later(next,450);return false})}
+    drag(svg,function(t,p,e){
+      if(done||fly||!cur)return;
+      var now=performance.now();
+      if(t==='down'){if(dist(p,cur)<36){hold=true;smp=[{t:now,x:p.x,y:p.y}];draw()}else say(msg,'足もとの赤い丸の<b>実</b>を押さえよう。',1);return}
+      if(t==='move'&&hold){cur={x:clamp(p.x,40,150),y:clamp(p.y,90,170)};smp.push({t:now,x:p.x,y:p.y});draw();return}
+      if(t==='up'&&hold){hold=false;smp.push({t:now,x:p.x,y:p.y});
+        // 只看放開前一下下的速度（手機的移動事件比較少時，至少用最後兩點）
+        var rec=smp.filter(function(q){return now-q.t<150});if(rec.length<2)rec=smp.slice(-2);
+        var a=rec[0],b=rec[rec.length-1],dt=Math.max(16,b.t-a.t),v=(b.x-a.x)/dt;
+        if(v<.15){cur={x:HX,y:HY};draw();say(msg,'荷台のある<b>右</b>へ<b>すべらせて</b>はなそう。',1);return}
+        throwIt(v)}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','畑と車。Enterで全部積む');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!fly){e.preventDefault();n=NEED;next()}});
+    later(function(){if(!done&&n===0&&!fly)say(msg,'赤い丸の実を<b>右上</b>へすべらせてはなそう。')},8000);
+  },
+
+  /* 第 5 關：左右拖輸送帶，點裂開的鳳梨放進加工的籃子 */
+  belt:function(area,i,l){
+    var N=12,SP=58,BAD=[2,6,10],off=0,MINO=-(N-1)*SP+230,it=[],hold=false,moved=false,p0=null,o0=0,tg=-1,done=false,got=0;
+    for(var k=0;k<N;k++)it.push({bad:BAD.indexOf(k)>=0,out:false});
+    function X(k){return 40+k*SP+off}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#ECE6DA"><rect x="-400" y="170" width="1200" height="60" fill="#B8AE9C"/>'+
+      '<rect x="-400" y="120" width="1200" height="24" fill="#5A5A5A"/><rect x="-400" y="118" width="1200" height="4" fill="#8A8A8A"/><g id="rl"></g>'+
+      '<path d="M40 150H92L86 178H46Z" fill="#C8A060" stroke="#8A6A30" stroke-width="1.4"/><path d="M44 158H88M45 166H87" stroke="#8A6A30" stroke-width="1"/><text x="66" y="173" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">加工</text><g id="bk"></g>'+
+      '<text x="200" y="166" font-size="13" fill="#8A7A70" text-anchor="middle">← 左右に動かそう →</text><g id="pp"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rl=svg.querySelector('#rl'),pp=svg.querySelector('#pp'),bk=svg.querySelector('#bk');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var r='',o=((off%24)+24)%24;for(var x=-24+o;x<340;x+=24)r+='<circle cx="'+f1(x)+'" cy="132" r="5" fill="#7A7A7A" stroke="#4A4A4A" stroke-width="1"/>';rl.innerHTML=r;
+      var h='';it.forEach(function(q,k){if(q.out)return;var x=X(k);if(x<-20||x>340)return;h+=pine(x,100,.92)+(q.bad?crack(x+3,104,1):'')});pp.innerHTML=h;
+      var b='';for(var j=0;j<got;j++)b+=pine(54+j*12,146,.42,RIPE,(j%2?-20:20))+crack(56+j*12,148,.4);bk.innerHTML=b;
+      bar.style.width=(got/3*100)+'%'}
+    draw();
+    function hit(p){for(var k=0;k<N;k++){if(it[k].out)continue;var x=X(k);if(Math.abs(p.x-x)<24&&p.y>62&&p.y<130)return k}return -1}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){hold=true;moved=false;p0=p;o0=off;tg=hit(p);return}
+      if(t==='move'&&hold){if(Math.abs(p.x-p0.x)>6)moved=true;if(moved){off=clamp(o0+(p.x-p0.x),MINO,0);draw()}return}
+      if(t==='up'&&hold){hold=false;if(moved)return;
+        if(tg<0){say(msg,'黒い線のある<b>割れた</b>実を押そう。ベルトを動かして探してね。',1);return}
+        if(!it[tg].bad){say(msg,'割れていないよ。そのまま送ろう。',1);return}
+        it[tg].out=true;got++;draw();
+        if(got>=3){done=true;lvDone(area,i,l,msg,'3個見つけた！')}
+        else say(msg,'選んだのは '+got+' 個。あと '+(3-got)+' 個、動かして探そう。')}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','ベルト。Enterで割れた実を選ぶ');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();it.forEach(function(q){if(q.bad)q.out=true});got=3;draw();done=true;lvDone(area,i,l,msg,'3個見つけた！')}});
+    later(function(){if(!done&&got<3)say(msg,'<b>左右に動かす</b>とまだあるよ。')},9000);
+  },
+
+  /* 第 6 關：把袋入りの実拖進箱排滿；點一下轉方向 */
+  pack:function(area,i,l){
+    var BX=34,BY=42,CS=34,NC=4,NR=3,P=[],occ=[],ord=[],hold=-1,p0=null,moved=false,off={x:0,y:0},done=false;
+    for(var r=0;r<NR;r++){occ.push([]);for(var c=0;c<NC;c++)occ[r].push(-1)}
+    for(var k=0;k<6;k++){var hx=184+(k%3)*36+17,hy=26+Math.floor(k/3)*74+34;P.push({w:1,h:2,hx:hx,hy:hy,x:hx-17,y:hy-34,c:-1,r:-1,pc:-1,pr:-1});ord.push(k)}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EDE6DA"><rect x="-400" y="172" width="1200" height="60" fill="#C8BCA8"/>'+
+      '<rect x="'+(BX-7)+'" y="'+(BY-7)+'" width="'+(NC*CS+14)+'" height="'+(NR*CS+14)+'" rx="4" fill="#C89A5A" stroke="#8A6030" stroke-width="1.6"/><rect x="'+BX+'" y="'+BY+'" width="'+(NC*CS)+'" height="'+(NR*CS)+'" fill="#E8C890"/>';
+    for(var c2=0;c2<NC;c2++)for(var r2=0;r2<NR;r2++)s+='<rect x="'+(BX+c2*CS+2)+'" y="'+(BY+r2*CS+2)+'" width="'+(CS-4)+'" height="'+(CS-4)+'" rx="5" fill="none" stroke="#B8905A" stroke-width="1" stroke-dasharray="3 3"/>';
+    s+='<text x="'+(BX+NC*CS/2)+'" y="'+(BY-12)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">箱</text><text x="237" y="18" font-size="13" fill="#8A7A70" text-anchor="middle">袋入りの実</text><g id="pc"></g><g id="lb"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pc=svg.querySelector('#pc'),lb=svg.querySelector('#lb');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function filled(){var n=0;occ.forEach(function(row){row.forEach(function(v){if(v>=0)n++})});return n}
+    function draw(){pc.innerHTML=ord.map(function(k){var o=P[k],w=o.w*CS,h=o.h*CS,cx=o.x+w/2,cy=o.y+h/2;
+        return '<g'+(k===hold?' opacity=".9"':'')+'><rect x="'+f1(o.x+2)+'" y="'+f1(o.y+2)+'" width="'+(w-4)+'" height="'+(h-4)+'" rx="9" fill="#F6EED6" stroke="#C8B88A" stroke-width="1.4" stroke-dasharray="2 2"/>'+(o.h>o.w?pine(cx,cy+8,1):pine(cx-8,cy,1,RIPE,90))+'</g>'}).join('');
+      bar.style.width=(filled()/12*100)+'%'}
+    draw();
+    function fits(o,c,r){if(c<0||r<0||c+o.w>NC||r+o.h>NR)return false;for(var y=r;y<r+o.h;y++)for(var x=c;x<c+o.w;x++)if(occ[y][x]>=0)return false;return true}
+    function place(k,c,r){var o=P[k];for(var y=r;y<r+o.h;y++)for(var x=c;x<c+o.w;x++)occ[y][x]=k;o.c=c;o.r=r;o.x=BX+c*CS;o.y=BY+r*CS}
+    function lift(k){var o=P[k];o.pc=o.c;o.pr=o.r;if(o.c<0)return;for(var y=o.r;y<o.r+o.h;y++)for(var x=o.c;x<o.c+o.w;x++)occ[y][x]=-1;o.c=o.r=-1}
+    function home(k){var o=P[k];o.c=o.r=-1;o.x=o.hx-o.w*CS/2;o.y=o.hy-o.h*CS/2}
+    function turn(o){var t=o.w;o.w=o.h;o.h=t}
+    function canAny(k,w,h){var o={w:w,h:h};for(var r=0;r<NR;r++)for(var c=0;c<NC;c++)if(fits(o,c,r))return true;return false}
+    function check(){var n=filled();
+      if(n>=12){done=true;draw();lb.innerHTML='<rect x="'+(BX+NC*CS-58)+'" y="'+(BY+NR*CS-24)+'" width="54" height="20" fill="#fff" stroke="#5A4E48" stroke-width="1"/><path d="M'+(BX+NC*CS-54)+' '+(BY+NR*CS-21)+'v14m3 -14v14m2 -14v14m4 -14v14m2 -14v14m3 -14v14m4 -14v14m2 -14v14" stroke="#2A2020" stroke-width="1.4"/><text x="'+(BX+NC*CS/2)+'" y="'+(BY+NR*CS+26)+'" font-size="13" font-weight="700" fill="#3F6B2E" text-anchor="middle">記録コード</text>';
+        lvDone(area,i,l,msg,'いっぱい！');return}
+      var left=P.map(function(o,k){return k}).filter(function(k){return P[k].c<0});
+      if(left.length&&left.every(function(k){var o=P[k];return !canAny(k,o.w,o.h)})&&left.some(function(k){var o=P[k];return canAny(k,o.h,o.w)}))
+        say(msg,'たてでは入らないよ。<b>タップ</b>で<b>横</b>にしよう。',1)}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){hold=-1;for(var j=ord.length-1;j>=0;j--){var o=P[ord[j]];if(p.x>=o.x&&p.x<=o.x+o.w*CS&&p.y>=o.y&&p.y<=o.y+o.h*CS){hold=ord[j];break}}
+        if(hold<0){say(msg,'右の<b>袋入りの実</b>を箱へ動かそう。',1);return}
+        ord.splice(ord.indexOf(hold),1);ord.push(hold);lift(hold);p0=p;moved=false;off={x:p.x-P[hold].x,y:p.y-P[hold].y};draw();return}
+      if(hold<0)return;
+      var o=P[hold];
+      if(t==='move'){if(dist(p,p0)>6)moved=true;if(moved){o.x=p.x-off.x;o.y=p.y-off.y;draw()}return}
+      if(t==='up'){var k=hold;hold=-1;
+        if(!moved){turn(o);
+          if(o.pc>=0){if(fits(o,o.pc,o.pr))place(k,o.pc,o.pr);else{turn(o);place(k,o.pc,o.pr);say(msg,'ここはせまいよ。外に出して回そう。',1)}}
+          else home(k);
+          draw();check();return}
+        var c=Math.round((o.x-BX)/CS),r=Math.round((o.y-BY)/CS);
+        if(fits(o,c,r)){place(k,c,r);draw();say(msg,'入った！');check()}
+        else{var over=o.x+o.w*CS/2<BX+NC*CS+10;home(k);draw();if(over)say(msg,'はみ出すか重なっているよ。<b>タップ</b>で回そう。',1);check()}}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','箱。Enterでつめる');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();occ.forEach(function(row){row.fill(-1)});P.forEach(function(o,k){o.w=2;o.h=1;place(k,(k%2)*2,Math.floor(k/2))});draw();check()}});
+    later(function(){if(!done&&filled()===0)say(msg,'右の実を左の<b>箱</b>に運ぼう。<b>タップ</b>で回せるよ。')},8000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

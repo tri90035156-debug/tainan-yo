@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guanyin Walk · Tainan Traditions</title>
+<meta name="description" content="Follow Grandpa to Dongshan to see Guanyin off. Duck under her sedan chair at Bixuan Temple and walk up to Huoshan Biyun Temple. After the New Year, carry a torch at midnight. Exchange incense, flowers and sedan chairs to welcome Guanyin home.">
+<link rel="canonical" href="https://tainanyo.tw/en/yingfozu.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/yingfozu.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/yingfozu.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/yingfozu.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/yingfozu.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/yingfozu.html">
+<meta property="og:title" content="Guanyin Walk · Tainan Traditions">
+<meta property="og:description" content="Follow Grandpa to Dongshan to see Guanyin off. Duck under her sedan chair at Bixuan Temple and walk up to Huoshan Biyun Temple. After the New Year, carry a torch at midnight. Exchange incense, flowers and sedan chairs to welcome Guanyin home.">
+<meta property="og:image" content="https://tainanyo.tw/img/yingfozu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guanyin Walk · Tainan Traditions">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Guanyin Walk","url":"https://tainanyo.tw/en/yingfozu.html","description":"Follow Grandpa to Dongshan to see Guanyin off. Duck under her sedan chair at Bixuan Temple and walk up to Huoshan Biyun Temple. After the New Year, carry a torch at midnight. Exchange incense, flowers and sedan chairs to welcome Guanyin home.","inLanguage":"en","image":"https://tainanyo.tw/img/yingfozu.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/yingfozu.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"東山（臺南市東山區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"東山區"},"geo":{"@type":"GeoCoordinates","latitude":23.3262,"longitude":120.4036}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Guanyin Walk</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map of Dongshan’s Guanyin procession"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between the trip uphill and the return"><button type="button" data-era="now" aria-pressed="true">Uphill</button><button type="button" data-era="past" aria-pressed="false">Return</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var SKY='#F3ECE0',ROAD='#D9CDB6',FIELD='#E9E2C4',HILL='#A9C48A',HILL2='#8DB070',NIGHT='#1E2742',WOOD='#7A5236',WOOD2='#4E3424',ROOF='#B5553C',TEMPLE='#C8412F',GOLD='#E8C24A',FLAME='#F5A623';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 廟（正面）：x 左邊，y 地面，w 寬，h 牆高；o.pl 匾上的字，o.wall 牆的顏色
+function temple(x,y,w,h,o){o=o||{};var t=y-h,g='<rect x="'+f1(x)+'" y="'+f1(t)+'" width="'+f1(w)+'" height="'+f1(h)+'" fill="'+(o.wall||'#E8D8C0')+'" stroke="'+WOOD2+'" stroke-width="1.2"/>';
+  g+='<path d="M'+f1(x-6)+' '+f1(t+2)+'Q'+f1(x+w/2)+' '+f1(t-8)+' '+f1(x+w+6)+' '+f1(t+2)+'L'+f1(x+w-2)+' '+f1(t-6)+'Q'+f1(x+w/2)+' '+f1(t-14)+' '+f1(x+2)+' '+f1(t-6)+'Z" fill="'+ROOF+'" stroke="'+WOOD2+'" stroke-width="1"/>';
+  g+='<path d="M'+f1(x)+' '+f1(t-14)+'Q'+f1(x+w/2)+' '+f1(t-20)+' '+f1(x+w)+' '+f1(t-14)+'" stroke="'+TEMPLE+'" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M'+f1(x)+' '+f1(t-14)+'l-5 -7M'+f1(x+w)+' '+f1(t-14)+'l5 -7" stroke="'+TEMPLE+'" stroke-width="2.4" stroke-linecap="round"/>';
+  var dw=w*.5,dx=x+(w-dw)/2,dh=h*.52;g+='<rect x="'+f1(dx)+'" y="'+f1(y-dh)+'" width="'+f1(dw)+'" height="'+f1(dh)+'" fill="'+(o.open?'#4A2A22':TEMPLE)+'" stroke="#7A2A22" stroke-width="1.2"/>'+(o.open?'':'<path d="M'+f1(x+w/2)+' '+f1(y-dh)+'V'+f1(y)+'" stroke="#7A2A22" stroke-width="1"/>');
+  g+='<rect x="'+f1(x+w*.16)+'" y="'+f1(t+h*.1)+'" width="'+f1(w*.68)+'" height="'+f1(h*.2)+'" rx="1.5" fill="'+(o.pc||'#2A2020')+'" stroke="#BD9558" stroke-width="1"/>';
+  if(o.pl)g+='<text x="'+f1(x+w/2)+'" y="'+f1(t+h*.1+h*.2*.8)+'" font-size="'+f1(o.fs||h*.16)+'" font-weight="900" fill="#F6E2B0" text-anchor="middle">'+o.pl+'</text>';
+  return g}
+// 一個人（從旁邊看）：x 腳的中間，y 腳底，s 大小，c 衣服顏色；o.old Grandpa（灰頭髮），o.low 蹲低趴著，o.pray 雙手合十，o.torch 舉torch（1 亮、0 沒亮），o.red 很累（臉紅流汗）
+function person(x,y,s,c,o){o=o||{};var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  if(o.low){g+='<ellipse cx="0" cy="-6" rx="13" ry="6" fill="'+(c||'#6C2024')+'"/><circle cx="13" cy="-7" r="5.5" fill="#F2D2B4" stroke="#8A6A50" stroke-width=".8"/><path d="M8.5 -9Q13 -14 18 -9Q14 -11 8.5 -9Z" fill="#3A2A22"/>';return g+'</g>'}
+  g+='<path d="M-4 0V-12M4 0V-12" stroke="#4A3A30" stroke-width="3" stroke-linecap="round"/><path d="M-7 -12Q-8 -28 0 -29Q8 -28 7 -12Z" fill="'+(c||'#6C2024')+'"/>';
+  g+='<circle cy="-35" r="6.5" fill="'+(o.red?'#F0A090':'#F2D2B4')+'" stroke="#8A6A50" stroke-width=".8"/>';
+  g+='<path d="M-6.5 -36Q-6 -43 0 -43Q6 -43 6.5 -36Q3 -39 0 -39Q-3 -39 -6.5 -36Z" fill="'+(o.old?'#B8B2AC':'#3A2A22')+'"/>';
+  if(o.red)g+='<path d="M9 -40q2 3 0 5q-2 -2 0 -5M-10 -34q2 3 0 5q-2 -2 0 -5" fill="#6EC3DD"/>';
+  if(o.pray)g+='<path d="M3 -22L10 -27" stroke="#F2D2B4" stroke-width="3" stroke-linecap="round"/>';
+  if(o.torch!==undefined)g+='<path d="M6 -20L12 -40" stroke="'+WOOD+'" stroke-width="2.6" stroke-linecap="round"/>'+(o.torch?'<path d="M12 -40q-7 -8 0 -17q7 9 0 17" fill="'+FLAME+'"/><path d="M12 -41q-3 -4 0 -9q3 5 0 9" fill="#FFE9A8"/>':'<circle cx="12" cy="-41" r="2.6" fill="#5A4A40"/>');
+  return g+'</g>'}
+// 佛祖神像（示意）：x 中間，y 底，s 大小，lab 下面的名字
+function buddha(x,y,s,lab,o){o=o||{};var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  g+='<path d="M-11 0Q-13 -18 0 -20Q13 -18 11 0Z" fill="#F6F0E2" stroke="#BD9558" stroke-width="1.2"/><circle cy="-25" r="6.5" fill="#F7E2C8" stroke="#BD9558" stroke-width=".8"/>';
+  g+='<path d="M-7 -29L-5 -37L-2.5 -32L0 -39L2.5 -32L5 -37L7 -29Z" fill="'+GOLD+'" stroke="#A8822E" stroke-width=".8"/>';
+  if(o.fl)g+='<circle cx="-5" cy="-37" r="2" fill="#DB2E27"/><circle cx="0" cy="-39" r="2" fill="#DB2E27"/><circle cx="5" cy="-37" r="2" fill="#DB2E27"/>';
+  g+='<path d="M-3 -10Q0 -7 3 -10" stroke="#BD9558" stroke-width="1" fill="none"/></g>';
+  if(lab)g+='<text x="'+f1(x)+'" y="'+f1(y+14)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="3" paint-order="stroke">'+lab+'</text>';
+  return g}
+// 神轎（從旁邊看）：x 中間，y 轎底，s 大小；o.big large palanquin，o.in 裡面坐著神像
+function jiao(x,y,s,o){o=o||{};var w=o.big?24:16,h=o.big?34:24,g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  g+='<path d="M'+(-w-22)+' -6H'+(w+22)+'" stroke="'+WOOD+'" stroke-width="3.2" stroke-linecap="round"/>';
+  g+='<rect x="'+(-w)+'" y="'+(-h)+'" width="'+(w*2)+'" height="'+h+'" rx="2" fill="#FFF3D6" stroke="'+TEMPLE+'" stroke-width="2"/>';
+  g+='<rect x="'+(-w+4)+'" y="'+(-h+5)+'" width="'+(w*2-8)+'" height="'+(h-10)+'" rx="2" fill="#7A2A22"/>';
+  if(o.in)g+='<g transform="translate(0 -6) scale('+(o.big?.72:.5)+')"><path d="M-11 0Q-13 -18 0 -20Q13 -18 11 0Z" fill="#F6F0E2"/><circle cy="-25" r="6.5" fill="#F7E2C8"/><path d="M-7 -29L-5 -37L-2.5 -32L0 -39L2.5 -32L5 -37L7 -29Z" fill="'+GOLD+'"/></g>';
+  g+='<path d="M'+(-w-6)+' '+(-h+1)+'Q0 '+(-h-(o.big?16:10))+' '+(w+6)+' '+(-h+1)+'Z" fill="'+TEMPLE+'" stroke="#7A2A22" stroke-width="1.2"/><circle cy="'+(-h-(o.big?10:7))+'" r="'+(o.big?3.4:2.4)+'" fill="'+GOLD+'"/>';
+  if(o.big)g+='<path d="M'+(-w)+' 0v6M'+(-w/2)+' 0v6M0 0v6M'+(w/2)+' 0v6M'+w+' 0v6" stroke="'+GOLD+'" stroke-width="2"/>';
+  return g+'</g>'}
+function torch(x,y,lit){return '<g transform="translate('+f1(x)+' '+f1(y)+')"><path d="M0 14V-2" stroke="'+WOOD+'" stroke-width="3.4" stroke-linecap="round"/>'+(lit?'<path d="M0 -2q-9 -10 0 -22q9 12 0 22" fill="'+FLAME+'"/><path d="M0 -3q-4 -5 0 -12q4 7 0 12" fill="#FFE9A8"/>':'<circle cy="-4" r="3.4" fill="#6A5A50"/>')+'</g>'}
+// chun flowers（示意）：c 顏色
+function chun(x,y,s,c){var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';for(var k=0;k<5;k++)g+='<ellipse cx="0" cy="-6" rx="3.6" ry="6" fill="'+(c||'#DB2E27')+'" stroke="#7A2A22" stroke-width=".7" transform="rotate('+(k*72)+')"/>';return g+'<circle r="2.6" fill="'+GOLD+'"/><path d="M0 6V14" stroke="#4E7A3A" stroke-width="1.6"/></g>'}
+function tree(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M0 0V-12" stroke="'+WOOD+'" stroke-width="3"/><circle cy="-20" r="11" fill="#6E9A54"/><circle cx="-7" cy="-14" r="7" fill="#7FA964"/></g>'}
+function burner(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-12 -10H12L9 2H-9Z" fill="#B88A3A" stroke="#7A5A22" stroke-width="1.2"/><path d="M-7 2V7M7 2V7" stroke="#7A5A22" stroke-width="2.4"/><path d="M-14 -10H14" stroke="#7A5A22" stroke-width="2.4" stroke-linecap="round"/><path d="M-3 -14q-4 -6 0 -11q4 -5 0 -11M4 -14q-4 -6 0 -11" stroke="#B8B2AC" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>'}
+var ICON={
+  jiao:'<path d="M-11 5H11" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="-6" y="-5" width="12" height="10" fill="none" stroke="#fff" stroke-width="2"/><path d="M-8 -5Q0 -12 8 -5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-7 10q3 -3 6 0M1 10q3 -3 6 0" stroke="#fff" stroke-width="1.6" fill="none"/>',
+  miao:'<path d="M-9 10V-2H9V10M-11 -2Q0 -9 11 -2" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-11 -2l-2 -4M11 -2l2 -4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-3 10V3H3V10" fill="none" stroke="#fff" stroke-width="1.8"/>',
+  hill:'<path d="M-11 9L-3 -6L2 2L5 -3L11 9Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-6 9q3 -4 6 -2t6 -4" stroke="#fff" stroke-width="1.4" fill="none"/>',
+  torch:'<path d="M0 11V1" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M0 1q-7 -6 0 -13q7 7 0 13Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  flower:'<circle r="2.6" fill="#fff"/><path d="M0 -4V-10M3.8 -1.2L9.5 -3M2.4 3.2L6 8M-2.4 3.2L-6 8M-3.8 -1.2L-9.5 -3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+  swap:'<path d="M-9 -4H7M3 -8L7 -4L3 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 5H-7M-3 1L-7 5L-3 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖（不是真實比例）：左邊是東山的平地和Bixuan Temple，右上是關子嶺山上的Huoshan Biyun Temple. 
+// 上面那條是Uphill走的路，下面繞一圈的是Return走的路. 「Uphill」（一開始的樣子）是白天；「Return」是半夜，路上有torch. 
+var STOPS=[{lv:1,n:'Bixuan',x:112,y:420,k:'jiao'},{lv:2,n:'Three temples',x:330,y:300,k:'miao'},{lv:3,n:'Biyun',x:668,y:150,k:'hill'},{lv:4,n:'Citongqi',x:610,y:452,k:'torch'},{lv:5,n:'Zhuweizi',x:452,y:508,k:'flower'},{lv:6,n:'Zhongzhou',x:278,y:440,k:'swap'}];
+var UP='M112 420L190 392L262 352L330 300L420 262L500 232L560 196L620 172L668 150',DOWN='M668 150L724 226L716 330L680 410L610 452L530 486L452 508L360 486L278 440L190 432L112 420';
+var DPTS=[[690,180],[720,226],[722,280],[716,330],[700,372],[680,410],[646,432],[610,452],[570,470],[530,486],[490,498],[452,508],[404,498],[360,486],[318,464],[278,440],[234,436],[190,432],[150,426]];
+function marker(s){return '<g transform="translate('+s.x+' '+s.y+')"><circle r="21" fill="#DB2E27" stroke="#fff" stroke-width="3"/><g transform="scale(1.3)">'+ICON[s.k]+'</g></g>'}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+FIELD+'"/>';
+  // 山
+  h+='<path d="M420 -300Q470 60 560 60Q500 240 640 330Q560 470 760 620L1200 900V-300Z" fill="'+HILL+'"/><path d="M560 -300Q600 20 700 40Q660 200 800 300Q760 460 900 600L1200 800V-300Z" fill="'+HILL2+'" opacity=".7"/>';
+  [[540,110],[600,70],[710,90],[760,180],[640,250],[770,330],[690,300],[590,330],[760,450],[660,520],[560,400]].forEach(function(q,k){h+=tree(q[0],q[1],1.2+(k%3)*.2)});
+  // 溪
+  h+='<path d="M830 250Q700 300 650 380Q600 470 470 560Q400 610 330 700" stroke="#9CCBE0" stroke-width="12" fill="none" stroke-linecap="round"/>';
+  // 田
+  [[60,220],[180,180],[300,160],[80,560],[230,560],[40,330]].forEach(function(q){h+='<rect x="'+q[0]+'" y="'+q[1]+'" width="86" height="50" rx="6" fill="#DDD9AE" stroke="#C8C08E" stroke-width="1.5"/><path d="M'+(q[0]+8)+' '+(q[1]+16)+'h70M'+(q[0]+8)+' '+(q[1]+32)+'h70" stroke="#C8C08E" stroke-width="1.5"/>'});
+  // 兩條路
+  h+='<path d="'+DOWN+'" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="'+DOWN+'" stroke="#8A6AA8" stroke-width="4" fill="none" stroke-dasharray="3 9" stroke-linecap="round"/>';
+  h+='<path d="'+UP+'" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="'+UP+'" stroke="#DB2E27" stroke-width="4" fill="none" stroke-dasharray="3 9" stroke-linecap="round"/>';
+  // 兩間廟
+  h+=temple(72,404,80,56,{pl:'Bixuan',fs:12})+temple(630,134,78,54,{pl:'Biyun',fs:12,wall:'#E4DCC8'});
+  h+='<g id="deco"></g>';
+  h+='<text x="400" y="590" font-size="13" fill="#5A6A74" text-anchor="middle" stroke="'+FIELD+'" stroke-width="4" paint-order="stroke">Picture map, not to scale</text>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+30)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+30)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+40)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var lab=function(t,c,bg){return '<text x="330" y="96" font-size="16" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="'+bg+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  // Uphill：白天，The sun、走在紅色路上的神轎和跟著走的人
+  var q='<circle cx="150" cy="60" r="26" fill="#F7D774"/>'+jiao(420,256,1.3,{in:1})+person(384,268,.9,'#5E8AB4')+person(456,254,.9,'#6C2024')+person(360,282,.8,'#E8B83A')+person(340,292,.8,'#7FA65A')+lab('Uphill on the morning of lunar 12/23','#6C2024',FIELD);
+  // Return：半夜，天黑、月亮、紫色路上一點一點的torch
+  var p='<rect x="-400" y="-300" width="1600" height="1200" fill="'+NIGHT+'" opacity=".62"/><circle cx="150" cy="60" r="22" fill="#F6EEC8"/><circle cx="160" cy="54" r="20" fill="#3A4466"/>';
+  DPTS.forEach(function(d){p+='<circle cx="'+d[0]+'" cy="'+d[1]+'" r="13" fill="'+FLAME+'" opacity=".28"/><circle cx="'+d[0]+'" cy="'+d[1]+'" r="4.5" fill="#FFD36A"/>'});
+  p+=jiao(646,436,1.2,{in:1})+lab('Return on lunar 1/9 at night into 1/10','#FFF3D6',NIGHT);
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'</g><g id="now">'+q+'</g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[0,-50,760,760],kick:'Guanyin Walk',h:'Welcoming Guanyin in Dongshan',
+   html:'<p>In <b>Dongshan</b>, Tainan, people come to <b>Bixuan Temple</b> to pray to <b>Guanyin</b>, the goddess of compassion. They call this statue of her <b>Zheng Erma</b>.</p><p>Before Lunar New Year each year, people walk with her up to <b>Biyun Temple</b> for the holiday. After New Year they hike back up to bring her home. Today you’re joining Grandpa for the trip.</p><p class="task">Join Grandpa to see Guanyin up the mountain and bring her back. Earn a stamp for each level you finish.</p>',
+   after:'<p class="note">Switch between <b>Uphill</b> and <b>Return</b> at the top right of the map. The climb is by day. On the way home at night, look for little dots of torchlight.<br>The climb is on day 23 of the 12th lunar month. This falls around late January or February, depending on the year.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Bixuan Temple',h:'Bow under the palanquin',
+   html:'<p>At dawn on day 23 of lunar month 12, a long line already stretches outside <b>Bixuan Temple</b>. Guanyin rides in a shrine called a palanquin, carried on people’s shoulders. They set out around 7 a.m.</p><p>Before they leave, many people <b>bow under the palanquin</b>. They kneel down low and pray for safety as it passes overhead.</p><p class="note">For grown-ups. United Daily News (February 2026) reports a long line at Bixuan Temple and time set aside for people to bow under the palanquin. Departure times vary, from 7:08 in 2018 to 7:20 in 2026. The line and poses are illustrative. Follow staff directions and don’t push. The type of palanquin used uphill is unconfirmed, so the picture shows a typical one.</p>',
+   task:'Drag the people by the road one at a time onto the <b>dashed line</b> in the middle. Line them up low so the palanquin can pass over them.',game:'zuan',stamp:['jiao','A blessing'],
+   win:'The palanquin passed over the whole line. Guanyin is on her way!',
+   why:['Where is Guanyin going?','Every year on day 23 of lunar month 12, people take <b>Zheng Erma</b> to <b>Huoshan Biyun Temple</b> in Guanziling, Baihe, for New Year. On the night of day 9 of the first month, they set out to bring her back to Bixuan Temple on day 10.'],
+   q:{t:'Where does Guanyin spend Lunar New Year?',o:['Biyun Temple on the mountain','A lighthouse by the sea','Tainan Station'],a:0,hint:'Which temple is at the top right of the map?',
+      e:'Right! Guanyin returns to <b>Huoshan Biyun Temple</b> for New Year.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Road to the foothills',h:'On foot',
+   html:'<p>The procession leaves town, crosses <b>Xingxiang Bridge</b> and heads for the mountain. Everyone goes <b>on foot</b>. Nobody rides in a car.</p><p>On the way, it passes temples in three places, <b>Kanzitou</b>, <b>Zhongzhou</b> and <b>Hangnei</b>.</p><p class="note">For grown-ups. The Ministry of Culture’s Taiwan Cultural Memory Bank records the 2019 route via Bixuan Temple, Zhongxing Road, Xingxiang Bridge, Bao’an Temple in Kanzitou, Mingsheng Temple in Zhongzhou, Xiezilin, Sheng’an Temple in Hangnei and the old pilgrimage trail. Routes may vary. The short prayer stops are game scenes.</p>',
+   task:'The palanquin moves on its own. When it reaches a temple <b>gate</b>, tap that temple to stop for a prayer. Visit all three.',game:'pass',stamp:['miao','Three stops'],
+   win:'You prayed at all three! The mountain is just ahead. Time to climb.',
+   why:['Why walk the whole way?','Reports say the procession still follows an old custom. Every year, people go <b>on foot</b> along the same <b>old pilgrimage trail</b> used long ago.'],
+   q:{t:'How do people take Guanyin to Biyun Temple?',o:['By train','On foot','By boat'],a:1,hint:'Did you see anyone riding in a car?',
+      e:'Right! Everyone goes <b>on foot</b> along the old pilgrimage trail.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · The old pilgrimage trail',h:'Climb to Biyun Temple',
+   html:'<p>After <b>Hangnei</b>, the <b>old pilgrimage trail</b> climbs the mountain. <b>Biyun Temple</b> is halfway up the slope in Guanziling. Go up step by step.</p><p>It’s a long climb. When the carriers get tired, someone else takes a turn so the palanquin can keep moving.</p><p class="note">For grown-ups. United Daily News and Taronews (2026) place the temple midway up the slope. The Taiwan Cultural Memory Bank lists the old trail, Biyun Park in Jiuguzi and Huoshan Biyun Temple in this order. How carriers change shifts is unconfirmed. The game illustrates one way.</p>',
+   task:'When a carrier <b>turns red and sweats</b>, it’s time for a rest. Drag a rested helper up from below to take over. Keep going to Biyun Temple.',game:'shift',stamp:['hill','At the temple'],
+   win:'You made it! Guanyin is back at <b>Huoshan Biyun Temple</b> for New Year.',
+   why:['Why is Biyun Temple her first home?','The story goes that a fire struck <b>Biyun Temple</b> in 1832. Guanyin was moved to <b>Dongshan</b> for safety. Bixuan Temple was built there in 1844. Biyun Temple was her <b>first home</b>, so she returns every New Year.'],
+   q:{t:'Where is Huoshan Biyun Temple?',o:['On a sandy beach','Halfway up a slope in Guanziling','In downtown Dongshan'],a:1,hint:'Did you just bring the palanquin uphill or downhill?',
+      e:'Right! It’s <b>halfway up a slope in Guanziling</b>.'}},
+  {cam:[0,0,300,225],era:'past',kick:'Level 4 · Citongqi',h:'Pass the flame, renew incense',
+   html:'<p>After New Year, it’s time to bring Guanyin back. At <b>midnight</b> on the night of day 9 of the first lunar month, people light a fire at Biyun Temple. They pass the flame from one <b>torch</b> to the next.</p><p>The mountain trail is pitch-dark. People hold torches high to light the way as they walk downhill with Guanyin.</p><p class="note">For grown-ups. The Taiwan Cultural Memory Bank records lighting the fire at Biyun Temple and passing the flame before the return. Liberty Times (2024) and United Daily News (2026) describe torches held high along the trail. The return starts shortly after midnight and covers about 23.4 km. The mountain walk at night is unsuitable for children. Families can wait in Dongshan by day instead.</p>',
+   task:'Hold the <b>lit torch</b> and drag its flame to the one next to it. Pass the flame all the way to Citongqi.',game:'fire',stamp:['torch','All lit'],
+   win:'All the torches are lit! You can see the trail now. At <b>Citongqi</b>, it’s time to <b>renew the incense</b>.',
+   why:['Why renew the incense?','People say <b>Zheng Erma</b> left incense at <b>Citongqi</b> to protect the village. Seeing it is like seeing her. It’s replaced each year when she passes. Since Fuxing Hall was built in 2002, the incense has stood in its burner.'],
+   q:{t:'What lights the mountain trail at night?',o:['torch','The sun','Fireflies'],a:0,hint:'What did you just light one by one?',
+      e:'Right! Each person holds a <b>torch</b> high to light the path.'}},
+  {cam:[0,0,300,225],era:'past',kick:'Level 5 · Zhuweizi',h:'Replace the flowers',
+   html:'<p>Next comes the Su family home in <b>Zhuweizi</b>. Guanyin’s crown is decorated with bright red <b>chun flowers</b>.</p><p>The Su family prepares fresh decorations every year. When Guanyin arrives, it’s time to <b>replace the flowers</b> on her crown.</p><p class="note">For grown-ups. The Taiwan Cultural Memory Bank and Taiwan Wenmin place the flower exchange at the Su residence in Zhuweizi. Color, number and position on the crown are unconfirmed and illustrated for the game. Temple staff do the actual exchange.</p>',
+   task:'Tap an <b>old flower</b> on the crown to remove it. Drag a <b>new flower</b> from the tray below into the empty spot. Replace all 3.',game:'hua',stamp:['flower','New flowers'],
+   win:'All 3 new chun flowers are in place. Look how red they are!',
+   why:['Why at the Su family home?','A story says that long ago a woman in the Su family fell ill. Guanyin asked people to give her the <b>chun flowers</b> from her crown. Ever since, the family has prepared new ones every year.'],
+   q:{t:'Which flowers get replaced?',o:['Wildflowers by the trail','Flowers on Guanyin’s crown','Flowers in a vase'],a:1,hint:'Where did you take the old flowers from?',
+      e:'Right! It’s the <b>chun flowers on Guanyin’s crown</b>.'}},
+  {cam:[0,0,300,225],era:'past',kick:'Level 6 · Zhongzhou',h:'Change rides for home',
+   html:'<p>Back on level ground, you’ve reached <b>Zhongzhou</b>. On the mountain, Guanyin rode in a <b>four-person palanquin</b>, a small shrine carried by four people.</p><p>Here it’s time to <b>change palanquins</b>. Help Guanyin into the <b>large palanquin</b>. Another statue, <b>Zheng Sanma</b>, will ride in the small one.</p><p class="note">For grown-ups. The Taiwan Cultural Memory Bank describes the small palanquin on the trail, transferring to a larger one at Zhongzhou and Zheng Sanma riding out in front in the small one. The number of carriers for the large one is unconfirmed and not shown. The statues and palanquins are illustrative.</p>',
+   task:'Drag <b>Zheng Erma</b> (Erma) to the large palanquin and <b>Zheng Sanma</b> (Sanma) to the small one. Then tap the palanquin that should go <b>first</b>.',game:'huan',stamp:['swap','Switched'],
+   win:'Ready! The small palanquin leads the big one back to Bixuan Temple. Tonight the procession will go around the streets of Dongshan.',
+   why:['Why change palanquins?','They take the small <b>four-person palanquin</b> on the trail and switch to the <b>large palanquin</b> in flat Zhongzhou. One story says that when a flash flood struck, villagers helped carry the big one across a stream.'],
+   q:{t:'Who rides in the small palanquin next?',o:['No one','Grandpa','Zheng Sanma'],a:2,hint:'Who did you drag to the small palanquin?',
+      e:'Right! <b>Zheng Sanma</b> rides in the small palanquin ahead of the large one.'}},
+  {cam:[0,-50,760,760],kick:'Mission complete',h:'Dongshan’s Guanyin procession',
+   html:'<p>You helped people bow under the palanquin, visited three temples and climbed to Biyun Temple. You passed the flame at night and brought Guanyin back to Bixuan Temple. Changing incense, flowers and palanquins together is called the <b>Three Changes</b>. This local tradition helped earn the procession national recognition as an <b>Important Folk Custom</b>.</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）. [解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#F3ECE0',W_HILL='#DCE8CC',W_RED='#F6E2DC',W_NIGHT='#2A3454';
+function wGround(c){return '<rect x="-90" y="44" width="180" height="16" fill="'+(c||ROAD)+'"/>'}
+var WORDS={
+  'Bixuan Temple':['A temple in Dongshan built in 1844 for the worship of Guanyin.',wGround()+temple(-40,44,80,64,{pl:'Bixuan',fs:12}),W_RED],
+  'Guanyin':['The one honored at both Bixuan and Biyun temples. People in Dongshan call the statue they welcome home Zheng Erma.',buddha(0,36,2.6,'',{fl:1}),W_RED],
+  'Zheng Erma':['The Guanyin of Bixuan Temple who returns to Biyun Temple for New Year each year.',buddha(0,36,2.6,'',{fl:1}),W_RED],
+  'Biyun Temple':['Guanyin’s first home, halfway up a slope in Guanziling, Baihe. Its full name is Huoshan Biyun Temple.','<path d="M-90 60L-30 -40L10 10L40 -20L90 60Z" fill="'+HILL+'"/>'+temple(-30,50,60,44,{pl:'Biyun',fs:10,wall:'#E4DCC8'}),W_HILL],
+  'Huoshan Biyun Temple':['A temple halfway up a slope in Guanziling, Baihe. Guanyin came from here.','<path d="M-90 60L-30 -40L10 10L40 -20L90 60Z" fill="'+HILL+'"/>'+temple(-30,50,60,44,{pl:'Biyun',fs:10,wall:'#E4DCC8'}),W_HILL],
+  'first home':['The place someone came from. Biyun Temple was Guanyin’s first home.','<path d="M-90 60L-30 -40L10 10L40 -20L90 60Z" fill="'+HILL+'"/>'+temple(8,50,50,38,{wall:'#E4DCC8'})+temple(-70,54,40,30)+'<path d="M-36 30Q-10 0 8 22" stroke="#DB2E27" stroke-width="2.4" fill="none" stroke-dasharray="4 4"/><path d="M8 22l-9 -1l5 -7z" fill="#DB2E27"/>',W_HILL],
+  'bow under the palanquin':['People kneel low and pray for safety as the palanquin passes over their heads.',wGround()+jiao(0,14,1.5,{in:1})+person(-52,44,1.2,'#5E8AB4')+person(52,44,1.2,'#6C2024')+person(-8,44,1.2,'#E8B83A',{low:1}),W_SKY],
+  'old pilgrimage trail':['The route people have walked for generations from Dongshan to Biyun Temple. Part is a mountain trail.','<path d="M-90 60L-20 -44L20 0L50 -24L90 60Z" fill="'+HILL+'"/><path d="M-80 54Q-40 40 -30 20Q-10 0 10 10Q30 14 40 -10" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-80 54Q-40 40 -30 20Q-10 0 10 10Q30 14 40 -10" stroke="#DB2E27" stroke-width="2.4" fill="none" stroke-dasharray="3 6" stroke-linecap="round"/>'+tree(-56,16,1)+tree(56,40,1),W_HILL],
+  'torch':['A stick with fire at one end. People hold it high to light Guanyin’s way down the mountain at night.','<rect x="-90" y="-60" width="180" height="120" fill="'+NIGHT+'"/><circle r="40" fill="'+FLAME+'" opacity=".25"/>'+person(-8,46,2,'#5E8AB4',{torch:1}),W_NIGHT],
+  'Citongqi':['A small village in Dongshan. The incense is changed here on Guanyin’s return.',wGround('#5A5A6A')+temple(-34,44,68,56,{fs:11})+burner(0,56,1),W_NIGHT],
+  'renew the incense':['People replace the incense at Citongqi when Guanyin returns to Dongshan.',wGround()+burner(0,30,2.4),W_RED],
+  'chun flowers':['Small flower decorations on Guanyin’s crown. She gets new ones in Zhuweizi every year.',chun(-34,6,2.2)+chun(0,-10,2.6)+chun(34,6,2.2),W_RED],
+  'replace the flowers':['At the Su home in Zhuweizi, the old flowers on Guanyin’s crown are replaced as she returns to Dongshan.',buddha(0,44,2.4,'',{fl:1})+chun(48,-20,1.6),W_RED],
+  'four-person palanquin':['A small shrine carried by four people on the mountain trail.',wGround()+jiao(0,24,1.9,{in:1})+person(-58,44,1.2,'#5E8AB4')+person(58,44,1.2,'#6C2024'),W_SKY],
+  'large palanquin':['The bigger shrine Guanyin rides from Zhongzhou back to Bixuan Temple.',wGround()+jiao(0,26,1.7,{big:1,in:1}),W_SKY],
+  'change palanquins':['On her way back to Dongshan, Guanyin changes from the small to the large palanquin in Zhongzhou.',wGround()+jiao(-46,30,1.1,{})+jiao(40,30,1.2,{big:1,in:1})+'<path d="M-30 -30Q0 -52 26 -32" stroke="#DB2E27" stroke-width="2.4" fill="none"/><path d="M26 -32l-9 -2l5 -7z" fill="#DB2E27"/>',W_SKY],
+  'Zheng Sanma':['Another statue of Guanyin at Bixuan Temple. After the switch she rides in the small palanquin, out in front.',buddha(0,36,2.6,''),W_RED],
+  'Important Folk Custom':['A tradition the nation recognizes and wants to pass on. Dongshan’s Guanyin procession was designated in 2011.',wGround()+jiao(0,26,1.5,{big:1,in:1})+'<rect x="-44" y="-70" width="88" height="22" rx="3" fill="#fff" stroke="#BD9558" stroke-width="2"/><text y="-54" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">Important Folk Custom</text>',W_RED]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Bixuan Temple, Dongshan","Bixuan Temple, Dongshan"]],"1":[["Bixuan Temple, Dongshan","Bixuan Temple, Dongshan"]],"3":[["Huoshan Biyun Temple","Huoshan Biyun Temple, Baihe"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-yingfozu';
+var NOTE='For grown-ups. Bixuan Temple stands in Dongshan District, Tainan. Huoshan Biyun Temple is halfway up a slope in Guanziling, Baihe. The procession leaves on the morning of day 23 of lunar month 12 and returns on the night of day 9 into day 10 of the first lunar month. Calendar dates vary. Check temple notices, follow staff directions and avoid pushing in crowds. The mountain walk at night is unsuitable for children. Keep quiet around worshippers.<br>Sources include the Ministry of Culture’s Taiwan Cultural Memory Bank on Bixuan Temple’s procession (national designation in 2011, routes in 2019, the Three Changes, the fire and torches, and the small palanquin carrying Zheng Sanma ahead of the larger one from Zhongzhou), Taiwan Wenmin on the old pilgrimage trail (origin and flower legends and a story of crossing a stream), United Daily News, 2026-02-10 (queues, blessings and temple location) and 2026-02-26 (return at 00:13 over about 23.4 km), Taronews, 2026-02-10 (1844 temple and local Three Changes), Liberty Times, 2018 (7:08 departure and Three Changes), 2024 (torches) and 2026-02-08 (7:20 departure and police crowd advice), and Yam, 2020 (00:12 return departure). Poses, prayer stops, carrier changes, passing the flame, flowers and their number, statues and palanquins are game illustrations. The map is not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var b=el('<button class="big" type="button">Go</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：Bixuan Temple前. 把路邊站著的人一個一個拖到路中間的虛線上趴好，4 個都趴好，神轎從大家頭上過去 */
+  zuan:function(area,i,l){
+    var LY=150,SL=[100,140,180,220].map(function(x){return {x:x,y:LY,p:-1}}),
+        P=[{x:40,y:112,c:'#5E8AB4',s:-1},{x:118,y:108,c:'#E8B83A',s:-1},{x:204,y:108,c:'#7FA65A',s:-1},{x:282,y:112,c:'#C86A8A',s:-1}],
+        hold=-1,hx=0,hy=0,n=0,done=false,tries=0,jx=-80;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'">'+temple(4,112,74,50,{})+'<text x="41" y="36" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="'+SKY+'" stroke-width="3" paint-order="stroke">Bixuan</text>'+
+      '<rect x="-400" y="112" width="1200" height="8" fill="#E8DCC4"/><rect x="-400" y="118" width="1200" height="58" fill="'+ROAD+'"/><rect x="-400" y="176" width="1200" height="80" fill="#E8DCC4"/>'+
+      '<path d="M76 '+LY+'H244" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/>'+
+      '<text x="196" y="24" font-size="14" font-weight="700" fill="#5A4E48" text-anchor="middle">Outside Bixuan Temple</text>'+
+      '<g id="ly"></g><g id="jz"></g><g id="up"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ly=svg.querySelector('#ly'),jz=svg.querySelector('#jz'),up=svg.querySelector('#up');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';
+      SL.forEach(function(q){if(q.p<0&&!done)h+='<ellipse cx="'+q.x+'" cy="'+q.y+'" rx="16" ry="8" fill="none" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="3 3"/>'});
+      P.forEach(function(p){if(p.s>=0)h+=person(SL[p.s].x-4,LY+6,1,p.c,{low:1})});
+      ly.innerHTML=h;h='';
+      P.forEach(function(p,k){if(p.s<0&&k!==hold)h+=person(p.x,p.y,.9,p.c)});
+      if(hold>=0)h+=person(hx,hy,.9,P[hold].c);
+      up.innerHTML=h;
+      if(done)jz.innerHTML=jiao(jx,144,1.1,{in:1})+person(jx-40,172,1,'#6C2024')+person(jx+40,172,1,'#6C2024');
+      bar.style.width=(done?100:n/4*90)+'%'}
+    draw();
+    function place(k,q){P[k].s=SL.indexOf(q);q.p=k;n++;draw();
+      if(n<4){say(msg,n===1?'In place! Drag the next person.':'Just '+(4-n)+' to go.');return}
+      done=true;say(msg,'Everyone’s down in a line. Here comes the palanquin!');draw();
+      anim(function(dt){jx+=(reduce?240:110)*dt;draw();if(jx>380){lvDone(area,i,l,msg,'The palanquin passed overhead!');return false}})}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){tries++;var best=-1,bd=28;P.forEach(function(q,k){if(q.s>=0)return;var d=dist(p,{x:q.x,y:q.y-18});if(d<bd){bd=d;best=k}});
+        if(best<0){say(msg,'Hold a <b>standing person</b> by the road and drag them to the dashed line in the middle.',1);return}
+        hold=best;hx=p.x;hy=p.y-2;draw();return}
+      if(t==='move'&&hold>=0){hx=clamp(p.x,10,310);hy=clamp(p.y-2,40,186);draw();return}
+      if(t==='up'&&hold>=0){var k=hold,c={x:hx,y:hy-18},bq=null,bd=34;hold=-1;
+        SL.forEach(function(q){var d=dist(c,q);if(d<bd){bd=d;bq=q}});
+        if(bq&&bq.p<0){place(k,bq);return}
+        draw();say(msg,bq?'Someone’s already there. Try another <b>red dashed circle</b>.':'Use a <b>red circle on the dashed line</b> in the middle.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Outside Bixuan Temple. Press Enter to move the next person into line and have them bow.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      var k=P.findIndex(function(p){return p.s<0}),q=SL.filter(function(q){return q.p<0})[0];if(k>=0&&q)place(k,q)}});
+    later(function(){if(!tries)say(msg,'Hold someone by the road. Drag to a red circle on the middle line and let go.')},8000);
+  },
+
+  /* 第 2 關：神轎自己往右走. 走到廟的門口（紅色虛線圈）時點那間廟，停下來拜一拜；走過頭就繞回來再走一次 */
+  pass:function(area,i,l){
+    var G=150,WIN=22,T=[{x:70,n:'Kanzitou',pl:'Bao’an Temple'},{x:160,n:'Zhongzhou',pl:'Mingsheng Temple'},{x:250,n:'Hangnei',pl:'Sheng’an Temple'}],jx=-40,stopT=0,done=false,tries=0,hint=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="'+(G-8)+'" width="1200" height="8" fill="#E8DCC4"/><rect x="-400" y="'+G+'" width="1200" height="80" fill="'+ROAD+'"/>'+
+      T.map(function(t){return temple(t.x-30,G-8,60,46,{})+'<text x="'+t.x+'" y="'+(G-80)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="'+SKY+'" stroke-width="3" paint-order="stroke">'+t.n+'</text>'}).join('')+
+      '<text x="160" y="24" font-size="14" font-weight="700" fill="#5A4E48" text-anchor="middle">To the foothills →</text>'+
+      '<g id="mk"></g><g id="jz"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),mk=svg.querySelector('#mk'),jz=svg.querySelector('#jz');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function nOk(){return T.filter(function(t){return t.ok}).length}
+    function draw(){var h='';
+      T.forEach(function(t){
+        if(t.ok)h+='<circle cx="'+(t.x+22)+'" cy="'+(G-52)+'" r="9" fill="#3F6B2E"/><path d="M'+(t.x+18)+' '+(G-52)+'l3 3l5 -6" stroke="#fff" stroke-width="2" fill="none"/>';
+        else if(Math.abs(jx-t.x)<=WIN)h+='<circle cx="'+t.x+'" cy="'+(G-26)+'" r="34" fill="none" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="5 4"/><text x="'+t.x+'" y="'+(G-64)+'" font-size="13" font-weight="700" fill="#DB2E27" text-anchor="middle" stroke="'+SKY+'" stroke-width="3" paint-order="stroke">Tap now</text>'});
+      mk.innerHTML=h;
+      var pr=stopT>0;
+      jz.innerHTML=jiao(jx,G+8,1,{in:1})+person(jx-34,G+30,.9,'#6C2024',{pray:pr})+person(jx+34,G+30,.9,'#6C2024',{pray:pr});
+      bar.style.width=(done?100:nOk()/3*90)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;
+      if(stopT>0){stopT-=dt;if(stopT<=0&&nOk()===3){done=true;draw();lvDone(area,i,l,msg,'You prayed at all three temples!');return false}draw();return}
+      jx+=26*dt;
+      T.forEach(function(t){if(!t.ok&&!t.miss&&jx>t.x+WIN){t.miss=true;say(msg,'You passed <b>'+t.n+'</b> without stopping. The palanquin will come around again.',1)}});
+      if(jx>350){jx=-40;T.forEach(function(t){t.miss=false});if(nOk()<3)say(msg,'Here it comes again. Tap a temple when the palanquin reaches its <b>gate</b>.')}
+      draw()});
+    function tapT(k){var t=T[k];tries++;
+      if(t.ok){say(msg,'<b>'+t.n+'</b> is done.');return}
+      if(stopT>0)return;
+      if(Math.abs(jx-t.x)<=WIN){t.ok=true;stopT=reduce?.3:1.4;draw();say(msg,'We stopped to pray at <b>'+t.n+'</b>’s '+t.pl+'. '+(nOk()<3?'Just '+(3-nOk())+' to go.':''));return}
+      say(msg,jx<t.x?'Wait until the palanquin reaches <b>'+t.n+'</b> before tapping.':'You passed it. The palanquin will return soon.',1)}
+    drag(svg,function(t,p){if(t!=='down'||done)return;var best=-1,bd=44;T.forEach(function(q,k){var d=Math.abs(p.x-q.x);if(d<bd&&p.y<G+44){bd=d;best=k}});
+      if(best>=0)tapT(best);else say(msg,'Tap a <b>temple</b> when the palanquin reaches its gate.',1)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Moving palanquin. Press Enter to pray at the nearest temple.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var best=0;T.forEach(function(q,k){if(Math.abs(jx-q.x)<Math.abs(jx-T[best].x))best=k});tapT(best)}});
+    later(function(){if(!tries)say(msg,'Watch the palanquin. When a <b>red dashed circle</b> appears by a temple, tap the temple.')},8000);
+  },
+
+  /* 第 3 關：old pilgrimage trail的山路. 抬轎的人會累（臉紅流汗），累了神轎就停. 把下面Resting拖上去換他，一路抬到Biyun Temple */
+  shift:function(area,i,l){
+    function pt(u){return {x:20+270*u,y:158-104*u}}
+    var u=.14,END=.78,C=[{c:'#5E8AB4',t:0},{c:'#6C2024',t:.45}],RS=[{x:132,y:180,c:'#E8B83A'},{x:176,y:180,c:'#7FA65A'}],
+        hold=-1,hx=0,hy=0,done=false,swaps=0,told=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><path d="M-400 300V172L20 158L290 54L700 40V300Z" fill="'+HILL+'"/>'+
+      '<path d="M-400 172L20 158L290 54L700 40" stroke="'+ROAD+'" stroke-width="10" fill="none" stroke-linejoin="round"/>'+
+      tree(60,120,1)+tree(120,80,.9)+tree(220,40,.8)+temple(272,54,42,30,{wall:'#E4DCC8'})+'<text x="292" y="82" font-size="15" font-weight="700" fill="#2E4A22" text-anchor="middle">Biyun</text>'+
+      '<text x="96" y="24" font-size="14" font-weight="700" fill="#5A4E48" text-anchor="middle">Old trail uphill</text>'+
+      '<text x="154" y="134" font-size="13" font-weight="700" fill="#2E4A22" text-anchor="middle">Resting</text>'+
+      '<g id="jz"></g><g id="rs"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),jz=svg.querySelector('#jz'),rs=svg.querySelector('#rs'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function cpos(j){return pt(u+(j?.1:-.1))}
+    function tired(){return C.findIndex(function(c){return c.t>=1})}
+    function draw(){var p=pt(u),h='<g transform="translate('+f1(p.x)+' '+f1(p.y)+') rotate(-21)">'+jiao(0,-22,1,{in:1})+'</g>';
+      C.forEach(function(c,j){var q=cpos(j),r=c.t>=1;h+=person(q.x,q.y,.9,c.c,{red:r});
+        if(r)h+='<circle cx="'+f1(q.x)+'" cy="'+f1(q.y-18)+'" r="20" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>'});
+      jz.innerHTML=h;h='';
+      RS.forEach(function(r,k){if(k!==hold)h+=person(r.x,r.y,.9,r.c)});
+      rs.innerHTML=h;
+      hd.innerHTML=hold>=0?person(hx,hy,.9,RS[hold].c):'';
+      bar.style.width=(done?100:(u-.14)/(END-.14)*90)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;
+      var tj=tired();
+      if(tj<0){u+=.05*dt;C.forEach(function(c){c.t+=.22*dt});
+        if(u>=END){u=END;done=true;draw();lvDone(area,i,l,msg,'You made it! Taking turns kept the stops short.');return false}}
+      else if(!told){told=true;say(msg,(tj?'The front':'The rear')+' carrier is red and sweaty and needs a break. Drag a <b>rested helper</b> up from below.')}
+      draw()});
+    function swap(j,k){var tmp=C[j].c;C[j].c=RS[k].c;C[j].t=0;RS[k].c=tmp;swaps++;told=false;draw();
+      say(msg,swaps===1?'Good switch! The tired carrier can rest. Off you go!':'Good switch. Keep climbing!')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var best=-1,bd=26;RS.forEach(function(r,k){var d=dist(p,{x:r.x,y:r.y-18});if(d<bd){bd=d;best=k}});
+        if(best<0){say(msg,tired()<0?'Wait until a <b>face turns red</b>, then drag up a rested helper.':'Hold a <b>rested helper</b> below and drag them onto the tired person.',1);return}
+        hold=best;hx=p.x;hy=p.y-2;draw();return}
+      if(t==='move'&&hold>=0){hx=clamp(p.x,10,310);hy=clamp(p.y-2,40,186);draw();return}
+      if(t==='up'&&hold>=0){var k=hold,c={x:hx,y:hy-18},bj=-1,bd=32;hold=-1;
+        C.forEach(function(q,j){var o=cpos(j),d=dist(c,{x:o.x,y:o.y-16});if(d<bd){bd=d;bj=j}});
+        if(bj<0){draw();say(msg,'Release on a carrier.',1);return}
+        if(C[bj].t<1){draw();say(msg,'This carrier still has energy. Wait for a <b>red, sweaty face</b>.',1);return}
+        swap(bj,k)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Mountain climb. Press Enter to replace a tired carrier with a rested helper.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var j=tired();if(j>=0)swap(j,0)}});
+    later(function(){if(!swaps)say(msg,'A red face and a dashed red circle mean someone’s tired. Drag a rested helper up onto that person.')},9000);
+  },
+
+  /* 第 4 關：半夜. 按住亮著的torch，把火拖到下一支（紅色虛線圈），一支傳一支，從Biyun Temple一路亮到山下 */
+  fire:function(area,i,l){
+    var S=.85,P=[{x:282,y:84},{x:240,y:100},{x:196,y:116},{x:152,y:132},{x:108,y:148},{x:64,y:164}],lit=1,hold=false,hx=0,hy=0,done=false,tries=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+NIGHT+'"><path d="M-400 300V184L64 168L282 88L700 70V300Z" fill="#2E3A3A"/>'+
+      '<path d="M-400 184L64 168L282 88L700 70" stroke="#4A4A56" stroke-width="10" fill="none"/>'+temple(270,62,44,32,{wall:'#9A9488'})+
+      '<circle cx="40" cy="40" r="14" fill="#F6EEC8"/><circle cx="47" cy="36" r="13" fill="'+NIGHT+'"/>'+
+      '<text x="150" y="24" font-size="14" font-weight="700" fill="#FFF3D6" text-anchor="middle">Down from Biyun</text>'+
+      '<g id="pp"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pp=svg.querySelector('#pp'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var CL=['#5E8AB4','#6C2024','#E8B83A','#7FA65A','#C86A8A','#8A6AA8'];
+    function fl(p){return {x:p.x+12*S,y:p.y-41*S}}
+    function draw(){var h='';
+      P.forEach(function(p,k){var f=fl(p);if(k<lit)h+='<circle cx="'+f1(f.x)+'" cy="'+f1(f.y-4)+'" r="20" fill="'+FLAME+'" opacity=".25"/>';
+        h+=person(p.x,p.y,S,CL[k],{torch:k<lit?1:0});
+        if(k===lit&&!done)h+='<circle cx="'+f1(f.x)+'" cy="'+f1(f.y)+'" r="15" fill="none" stroke="#FF7A6A" stroke-width="2" stroke-dasharray="4 3"/>'});
+      pp.innerHTML=h;
+      hd.innerHTML=hold?'<path d="M'+f1(hx)+' '+f1(hy+6)+'q-8 -9 0 -19q8 10 0 19" fill="'+FLAME+'"/><path d="M'+f1(hx)+' '+f1(hy+5)+'q-3 -4 0 -9q3 5 0 9" fill="#FFE9A8"/>':'';
+      bar.style.width=(done?100:(lit-1)/(P.length-1)*90)+'%'}
+    draw();
+    function light(){lit++;draw();
+      if(lit>=P.length){done=true;draw();lvDone(area,i,l,msg,'You passed the flame and lit every torch!');return}
+      say(msg,lit===2?'It’s lit! Pass the flame to the next torch.':'Just '+(P.length-lit)+' to light.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){tries++;var best=-1,bd=26;P.forEach(function(q,k){var d=dist(p,fl(q));if(d<bd){bd=d;best=k}});
+        if(best<0||best>=lit){say(msg,'Hold a <b>lit torch</b> and drag to the next one.',1);return}
+        hold=true;hx=p.x;hy=p.y-20;draw();return}
+      if(t==='move'&&hold){hx=clamp(p.x,10,310);hy=clamp(p.y-20,20,180);draw();return}
+      if(t==='up'&&hold){hold=false;var c={x:hx,y:hy},best=-1,bd=30;P.forEach(function(q,k){var d=dist(c,fl(q));if(d<bd){bd=d;best=k}});
+        if(best===lit){light();return}
+        draw();if(best>lit)say(msg,'One at a time. Start with the <b>nearest torch</b> in the red dashed circle.',1);else if(best<0)say(msg,'Drag the fire to the torch in the <b>red dashed circle</b>, then let go.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Pass the flame. Press Enter to light the next torch.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();light()}});
+    later(function(){if(!tries)say(msg,'Hold the <b>lit torch</b> at top right and drag to the next one in the red dashed circle.')},8000);
+  },
+
+  /* 第 5 關：Zhuweizi蘇家. 點頭冠上Old拿下來，再把盤子裡的新花拖到空位，3 朵都換 */
+  hua:function(area,i,l){
+    var SL=[{x:134,y:62,s:0},{x:160,y:46,s:0},{x:186,y:62,s:0}],N=[{x:34,y:150},{x:62,y:140},{x:90,y:150}],old=0,hold=-1,hx=0,hy=0,done=false,tries=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#3A3550"><rect x="-400" y="178" width="1200" height="80" fill="#7A4E36"/>'+
+      buddha(160,182,3.4,'')+
+      '<ellipse cx="62" cy="160" rx="42" ry="9" fill="#E8D8C0" stroke="#BD9558" stroke-width="1.6"/><text x="62" y="184" font-size="13" font-weight="700" fill="#FFF3D6" text-anchor="middle">New</text>'+
+      '<path d="M240 150h44l-6 22h-32z" fill="#B8885A" stroke="#7A5236" stroke-width="1.4"/><text x="262" y="186" font-size="13" font-weight="700" fill="#FFF3D6" text-anchor="middle">Old</text>'+
+      '<text x="160" y="22" font-size="14" font-weight="700" fill="#FFF3D6" text-anchor="middle">Flowers at the Su home</text>'+
+      '<g id="fl"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),flg=svg.querySelector('#fl'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function nNew(){return SL.filter(function(q){return q.s===2}).length}
+    function draw(){var h='';
+      SL.forEach(function(q){if(q.s===0)h+=chun(q.x,q.y,1.1,'#A8908A');else if(q.s===2)h+=chun(q.x,q.y,1.1,'#DB2E27');else h+='<circle cx="'+q.x+'" cy="'+q.y+'" r="11" fill="none" stroke="#FF7A6A" stroke-width="2" stroke-dasharray="4 3"/>'});
+      for(var k=0;k<old;k++)h+=chun(252+k*10,148-(k%2)*4,.8,'#A8908A');
+      N.forEach(function(q,k){if(!q.used&&k!==hold)h+=chun(q.x,q.y,1.1,'#DB2E27')});
+      flg.innerHTML=h;
+      hd.innerHTML=hold>=0?chun(hx,hy,1.2,'#DB2E27'):'';
+      bar.style.width=(done?100:(old+nNew())/6*90)+'%'}
+    draw();
+    function takeOld(q){q.s=1;old++;draw();say(msg,old===1?'One old flower off. Drag a <b>new flower</b> from the tray into the empty spot.':'Another old flower off!')}
+    function putNew(k,q){N[k].used=true;q.s=2;draw();
+      if(nNew()>=3){done=true;draw();lvDone(area,i,l,msg,'All the new flowers are in place!');return}
+      say(msg,'One new flower is on! '+(SL.some(function(x){return x.s===0})?'Tap another old flower to remove it.':'Drag another one.'))}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){tries++;
+        var bo=null,bd=22;SL.forEach(function(q){var d=dist(p,q);if(q.s===0&&d<bd){bd=d;bo=q}});if(bo){takeOld(bo);return}
+        var best=-1;bd=22;N.forEach(function(q,k){var d=dist(p,q);if(!q.used&&d<bd){bd=d;best=k}});
+        if(best>=0){hold=best;hx=p.x;hy=p.y-20;draw();return}
+        say(msg,'Tap a <b>faded flower</b> on the crown or hold a <b>new flower</b> on the tray at bottom left.',1);return}
+      if(t==='move'&&hold>=0){hx=clamp(p.x,10,310);hy=clamp(p.y-20,20,180);draw();return}
+      if(t==='up'&&hold>=0){var k=hold,c={x:hx,y:hy},bq=null,bd=26;hold=-1;
+        SL.forEach(function(q){var d=dist(c,q);if(d<bd){bd=d;bq=q}});
+        if(!bq){draw();say(msg,'Release on an <b>empty spot</b> inside a red dashed circle on the crown.',1);return}
+        if(bq.s===0){draw();say(msg,'There’s still an old flower here. <b>Tap it</b> to remove it first.',1);return}
+        if(bq.s===2){draw();say(msg,'That one’s done. Find another empty spot.',1);return}
+        putNew(k,bq)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Flower exchange. Press Enter for the next step.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      var o=SL.filter(function(q){return q.s===0})[0],em=SL.filter(function(q){return q.s===1})[0],k=N.findIndex(function(q){return !q.used});
+      if(em&&k>=0)putNew(k,em);else if(o)takeOld(o)}});
+    later(function(){if(!tries)say(msg,'There are 3 <b>faded flowers</b> on the crown. Tap one to remove it.')},8000);
+  },
+
+  /* 第 6 關：Zhongzhou. Zheng Erma拖到large palanquin、Zheng Sanma拖到four-person palanquin，再點要走The front的轎（four-person palanquin） */
+  huan:function(area,i,l){
+    var ST=[{n:'Erma',x:40,y:166,to:1},{n:'Sanma',x:92,y:166,to:0}],J=[{n:'Small',x:166,y:160,s:1,big:0,who:-1},{n:'Big',x:258,y:160,s:1.05,big:1,who:-1}],
+        hold=-1,hx=0,hy=0,phase=0,done=false,tries=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#3A3550"><rect x="-400" y="168" width="1200" height="80" fill="#6A6070"/>'+
+      '<rect x="12" y="166" width="108" height="8" rx="2" fill="'+WOOD+'"/>'+
+      '<text x="250" y="40" font-size="14" font-weight="700" fill="#FFF3D6" text-anchor="middle">To Bixuan →</text>'+
+      '<text x="96" y="24" font-size="14" font-weight="700" fill="#FFF3D6" text-anchor="middle">Zhongzhou</text>'+
+      '<g id="jz"></g><g id="st"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),jz=svg.querySelector('#jz'),stg=svg.querySelector('#st'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function lab(t,x,y){return '<text x="'+f1(x)+'" y="'+f1(y)+'" font-size="13" font-weight="700" fill="#FFF3D6" text-anchor="middle">'+t+'</text>'}
+    function draw(){var h='';
+      J.forEach(function(j){h+=jiao(j.x,j.y,j.s,{big:j.big,in:j.who>=0})+lab(j.who>=0?ST[j.who].n:j.n,j.x,j.y+22);
+        if(phase===0&&j.who<0)h+='<rect x="'+f1(j.x-24)+'" y="'+f1(j.y-46)+'" width="48" height="50" rx="8" fill="none" stroke="#FF7A6A" stroke-width="2" stroke-dasharray="4 3"/>'});
+      jz.innerHTML=h;h='';
+      ST.forEach(function(q,k){if(!q.seat&&k!==hold)h+=buddha(q.x,q.y,1.4,'')+lab(q.n,q.x,q.y-62)});
+      stg.innerHTML=h;
+      hd.innerHTML=hold>=0?buddha(hx,hy,1.4,''):'';
+      var n=ST.filter(function(q){return q.seat}).length;bar.style.width=(done?100:n*30+(phase>1?30:0))+'%'}
+    draw();
+    function seat(k,jj){ST[k].seat=true;J[jj].who=k;draw();
+      if(ST.every(function(q){return q.seat})){phase=1;draw();say(msg,'Both are seated. Go right toward Bixuan Temple. Which palanquin goes <b>first</b>? Tap it.');return}
+      say(msg,'<b>'+ST[k].n+'</b> is seated. Now move the other statue.')}
+    function pick(jj){tries++;
+      if(jj===1){say(msg,'Zheng Sanma rides in the small palanquin <b>ahead</b> of the large one.',1);return}
+      phase=2;var a0=J[0].x,b0=J[1].x,tt=0;
+      anim(function(dt){tt=Math.min(1,tt+dt/(reduce?.2:1.2));J[0].x=a0+(262-a0)*tt;J[1].x=b0+(150-b0)*tt;draw();
+        if(tt>=1){done=true;draw();lvDone(area,i,l,msg,'The small palanquin leads, the large one follows. Back to Bixuan Temple!');return false}})}
+    function jAt(c,r){var b=-1,bd=r;J.forEach(function(j,k){var d=dist(c,{x:j.x,y:j.y-16});if(d<bd){bd=d;b=k}});return b}
+    drag(svg,function(t,p){if(done||phase===2)return;
+      if(t==='down'){tries++;
+        if(phase===1){var jj=jAt(p,40);if(jj>=0)pick(jj);else say(msg,'Tap a <b>palanquin</b>.',1);return}
+        var best=-1,bd=30;ST.forEach(function(q,k){var d=dist(p,{x:q.x,y:q.y-24});if(!q.seat&&d<bd){bd=d;best=k}});
+        if(best<0){say(msg,'Hold a <b>statue of Guanyin</b> on the left and drag it to a palanquin.',1);return}
+        hold=best;hx=p.x;hy=p.y+4;draw();return}
+      if(t==='move'&&hold>=0){hx=clamp(p.x,10,310);hy=clamp(p.y+4,60,186);draw();return}
+      if(t==='up'&&hold>=0){var k=hold,jj=jAt({x:hx,y:hy-24},36);hold=-1;
+        if(jj<0){draw();say(msg,'Release on the palanquin inside a red dashed box.',1);return}
+        if(J[jj].who>=0){draw();say(msg,'This one is already taken.',1);return}
+        if(ST[k].to!==jj){draw();say(msg,k===0?'On level ground, Zheng Erma switches to the <b>large palanquin</b>.':'The large one is for Zheng Erma. Zheng Sanma takes the <b>four-person palanquin</b>.',1);return}
+        seat(k,jj)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Change palanquins. Press Enter for the next step.');
+    svg.addEventListener('keydown',function(e){if(done||phase===2)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      if(phase===1){pick(0);return}var k=ST.findIndex(function(q){return !q.seat});if(k>=0)seat(k,ST[k].to)}});
+    later(function(){if(!tries)say(msg,'Hold <b>Zheng Erma</b> (Erma) on the left and drag her onto the large palanquin on the right.')},8000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

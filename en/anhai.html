@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sugar Boat Mission · Anhai Canal</title>
+<meta name="description" content="Load bags of sugar onto the boat, connect three little canals, toss the moon blocks (two wooden blocks people use to ask the gods a question), dodge the sandbars, and deliver it all to Anping.">
+<link rel="canonical" href="https://tainanyo.tw/en/anhai.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/anhai.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/anhai.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/anhai.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/anhai.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/anhai.html">
+<meta property="og:title" content="Sugar Boat Mission · Anhai Canal">
+<meta property="og:description" content="Load bags of sugar onto the boat, connect three little canals, toss the moon blocks (two wooden blocks people use to ask the gods a question), dodge the sandbars, and deliver it all to Anping.">
+<meta property="og:image" content="https://tainanyo.tw/img/anhai.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sugar Boat Mission · Anhai Canal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Sugar Boat Mission","url":"https://tainanyo.tw/en/anhai.html","description":"Load bags of sugar onto the boat, connect three little canals, toss the moon blocks (two wooden blocks people use to ask the gods a question), dodge the sandbars, and deliver it all to Anping.","inLanguage":"en","image":"https://tainanyo.tw/img/anhai.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/anhai.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"府城（臺南市中西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"中西區"},"geo":{"@type":"GeoCoordinates","latitude":22.996,"longitude":120.197}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Sugar Boat Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Picture map of Anhai Canal"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch eras"><button type="button" data-era="past" aria-pressed="true">Then</button><button type="button" data-era="now" aria-pressed="false">Now</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+function boat(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><path d="M-34 -4H34L26 8H-26Z" fill="#B5794A" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><path d="M-32 0H32" stroke="#E2574C" stroke-width="2"/></g>'}
+function temple(x,y,s){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-15" y="-6" width="30" height="16" rx="2" fill="#FFF6E6" stroke="#7A4A2E" stroke-width="2"/><rect x="-5" y="0" width="10" height="10" rx="1" fill="#C0392B"/><path d="M-22 -4Q-15 -6 -13 -14H13Q15 -6 22 -4Z" fill="#E2574C" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><path d="M-15 -14Q0 -17 15 -14M-17 -16L-13 -14M17 -16L13 -14" stroke="#7A4A2E" stroke-width="2" fill="none" stroke-linecap="round"/></g>'}
+function house(x,y,c){return '<g transform="translate('+x+' '+y+')"><rect x="-7" y="-3" width="14" height="9" fill="#FFF6E6" stroke="#C99A6B" stroke-width="1.2"/><path d="M-9 -2L0 -9L9 -2Z" fill="'+c+'" stroke="#9C6B48" stroke-width="1.2" stroke-linejoin="round"/></g>'}
+function tree(x,y){return '<g transform="translate('+x+' '+y+')"><circle r="7" fill="#8CCB82"/><circle cx="-4" cy="2" r="5" fill="#7BC47F"/></g>'}
+function person(x,y,hat){return '<g transform="translate('+x+' '+y+')"><path d="M-4 -16L-5 0M4 -16L5 0" stroke="#5A3E2B" stroke-width="3.5" stroke-linecap="round"/><rect x="-7" y="-34" width="14" height="20" rx="6" fill="#F3E3C6" stroke="#9C6B48" stroke-width="1.5"/><circle cy="-40" r="7" fill="#F5CFA8"/><circle cx="-2.5" cy="-40" r="1.1" fill="#5A3E2B"/><circle cx="2.5" cy="-40" r="1.1" fill="#5A3E2B"/><path d="M-12 -45L0 -54L12 -45Z" fill="'+hat+'" stroke="#7A4A2E" stroke-width="1.5" stroke-linejoin="round"/></g>'}
+// Sugar簍：麻布袋上寫「Sugar」，有小臉
+function sack(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><path d="M-13 10Q-16 -4 -9 -10L-6 -14H6L9 -10Q16 -4 13 10Z" fill="#E9D3A6" stroke="#A8743A" stroke-width="2" stroke-linejoin="round"/><path d="M-7 -11H7" stroke="#A8743A" stroke-width="2"/><text y="3" font-size="8" textLength="17" lengthAdjust="spacingAndGlyphs" fill="#A8743A" text-anchor="middle">Sugar</text><circle cx="-5" cy="6" r="1.1" fill="#5A3E2B"/><circle cx="5" cy="6" r="1.1" fill="#5A3E2B"/></g>'}
+var ICON={
+  sugar:'<path d="M-8 9Q-10 -2 -5 -6L-3 -9H3L5 -6Q10 -2 8 9Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-4 -6H4" stroke="#fff" stroke-width="2"/><circle cy="2" r="2" fill="#fff"/>',
+  join:'<path d="M10 -8Q2 -8 0 0M10 0H-10M10 8Q2 8 0 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',
+  jiao:'<path d="M-11 2C-11 -6 -2 -6 -2 2C-5 -1 -8 -1 -11 2Z" fill="#fff"/><path d="M2 2C2 -6 11 -6 11 2C8 -1 5 -1 2 2Z" fill="none" stroke="#fff" stroke-width="2"/>',
+  queue:'<circle cx="-6" cy="-4" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="6" cy="4" r="4" fill="none" stroke="#fff" stroke-width="2"/><path d="M-6 -2V-6M5 2.5H7.5L5 6H7.5" stroke="#fff" stroke-width="1.6" fill="none"/>',
+  sand:'<path d="M-10 6Q-5 2 0 6T10 6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-7 1Q0 -9 7 1Z" fill="#fff"/>',
+  canal:'<path d="M-11 4H11M-11 8H11" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-9 4V-2Q0 -10 9 -2V4" fill="none" stroke="#fff" stroke-width="2.4"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+
+/* ---------- 地圖 ---------- */
+// 五條港由北到南；Anhai在最南邊，最裡面分成Songzijiao、Waixin、Fanshu三條小港
+var CANALS=[['Xingangqian','M190 318C240 280 262 222 320 200S470 186 560 182'],['Fotou','M190 324C250 300 300 284 380 280S520 284 600 288'],['Nanshi','M190 330C260 334 330 344 420 344S560 346 610 352'],['Nanhe','M190 336C240 360 300 392 380 398S560 404 650 400'],['Anhai','M190 344C230 420 300 470 400 480S500 486 560 486']];
+var BRANCH=[['Songzijiao','M560 486C600 470 650 436 720 430'],['Waixin','M560 486C610 486 660 484 735 484'],['Fanshu','M560 486C600 504 650 536 720 542']];
+var HL=4;
+var ROUTE='M748 484L735 484C660 484 610 486 560 486C500 486 500 490 400 480C300 470 230 420 190 344L96 344';
+var STOPS=[{lv:1,n:'Waixin',x:770,y:426,k:'sack'},{lv:2,n:'Three canals',x:548,y:528,k:'sign'},{lv:3,n:'Jusong',x:440,y:522,k:'temple'},{lv:4,n:'Zhendu',x:214,y:420,k:'post'},{lv:5,n:'Old Canal',x:118,y:384,k:'sign'},{lv:6,n:'Tainan Canal',x:128,y:470,k:'sign'}];
+function marker(s){
+  if(s.k==='temple')return temple(s.x,s.y,1.15);
+  if(s.k==='sack')return sack(s.x-8,s.y+4,1.1)+sack(s.x+10,s.y+6,1)+sack(s.x+1,s.y-12,.95);
+  if(s.k==='post')return '<g transform="translate('+s.x+' '+s.y+')"><rect x="-16" y="-4" width="32" height="8" rx="2" fill="#C9A06B" stroke="#9C6B48" stroke-width="1.5"/><path d="M-10 -4V-18M10 -4V-18" stroke="#7A4A2E" stroke-width="4" stroke-linecap="round"/></g>';
+  return '<g transform="translate('+s.x+' '+s.y+')"><path d="M0 14V-18" stroke="#7A4A2E" stroke-width="3" stroke-linecap="round"/><path d="M0 -18H-20L-26 -12L-20 -6H0Z" fill="#FFF6E6" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/></g>';
+}
+function buildMap(){
+  var h='<defs><pattern id="wave" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M4 12q6 -6 12 0t12 0" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/></pattern></defs>';
+  h+='<rect x="-400" y="-300" width="1600" height="1200" fill="#9ED9EC"/><rect x="-400" y="-300" width="1600" height="1200" fill="url(#wave)"/>';
+  h+='<g id="past"><path d="M178 -300H1200V900H178C162 520 188 420 172 330C160 250 186 120 178 -300Z" fill="#F8E7C2"/>';
+  h+='<path d="M-60 344H190" stroke="#6EC3DD" stroke-width="16" fill="none" stroke-linecap="round"/>';
+  CANALS.forEach(function(c,k){h+='<path class="cn" d="'+c[1]+'" stroke="'+(k===HL?'#3FA9CC':'#8FD3E8')+'" stroke-width="'+(k===HL?15:9)+'" fill="none" stroke-linecap="round"/>'});
+  BRANCH.forEach(function(b){h+='<path class="cn" d="'+b[1]+'" stroke="#3FA9CC" stroke-width="9" fill="none" stroke-linecap="round"/>'});
+  h+='<g id="houses"></g>';
+  h+='<text x="330" y="452" font-size="24" fill="#1F6F8C" text-anchor="middle" stroke="#F8E7C2" stroke-width="4" paint-order="stroke">Anhai</text>';
+  [['Xingangqian',600,176],['Fotou',640,292],['Nanshi',650,356],['Nanhe',600,392]].forEach(function(t){h+='<text x="'+t[1]+'" y="'+t[2]+'" font-size="12" fill="#5B9DB5" text-anchor="middle">'+t[0]+'</text>'});
+  [['Songzijiao',690,420],['Waixin',690,474],['Fanshu',690,556]].forEach(function(t){h+='<text x="'+t[1]+'" y="'+t[2]+'" font-size="11" fill="#1F6F8C" text-anchor="middle" stroke="#F8E7C2" stroke-width="3" paint-order="stroke">'+t[0]+'</text>'});
+  h+='<text x="60" y="330" font-size="14" fill="#2E7FA0" text-anchor="middle">Old Canal to Anping</text><text x="690" y="110" font-size="24" fill="#7A4A2E" text-anchor="middle">Fucheng</text>';
+  h+='</g>';
+  h+='<g id="now"><rect x="-400" y="-300" width="1600" height="1200" fill="#F3E3C6"/><g id="blocks"></g>';
+  h+='<path d="M-400 470H180" stroke="#6EC3DD" stroke-width="30" stroke-linecap="round"/><text x="40" y="438" font-size="15" fill="#2E7FA0" text-anchor="middle">Tainan Canal (1926)</text>';
+  h+='<path d="M180 470H1200M-400 356H1200M250 -300V900M520 -300V900M660 -300V900" stroke="#fff" stroke-width="12"/><path d="M600 -300V900M720 300V900" stroke="#fff" stroke-width="6"/>';
+  h+='<path d="'+CANALS[HL][1]+'" stroke="#6EC3DD" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none" opacity=".9"/>';
+  BRANCH.forEach(function(b){h+='<path d="'+b[1]+'" stroke="#6EC3DD" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none" opacity=".9"/>'});
+  var L=function(t,x,y,rot){return '<text x="'+x+'" y="'+y+'" font-size="14" fill="#9A7B62"'+(rot?' transform="rotate('+rot+' '+x+' '+y+')"':'')+'>'+t+'</text>'};
+  h+=L('Minsheng Rd.',300,464)+L('Minquan Rd.',300,350)+L('Jinhua Rd.',244,240,-90)+L('Kangle St.',514,240,-90)+L('Haian Rd.',654,240,-90)+L('Zhengxing St.',726,600,-90);
+  h+='<text x="400" y="510" font-size="13" fill="#2E7FA0" text-anchor="middle" stroke="#F3E3C6" stroke-width="4" paint-order="stroke">Old Anhai Canal (under the road today)</text>';
+  h+='</g>';
+  h+='<path d="M762 466L548 528L440 522L214 420" stroke="#E2574C" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round" fill="none"/>';
+  h+='<path id="route" d="'+ROUTE+'" fill="none" stroke="none"/>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+19)+'" cy="'+(s.y-24)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+19)+'" y="'+(s.y-19.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+(s.k==='sack'?38:s.k==='temple'?26:22))+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="boat">'+boat(0,0,.7)+sack(-10,-12,.7)+sack(8,-12,.7)+'</g>';
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var pts=[];map.querySelectorAll('.cn').forEach(function(p){var n=p.getTotalLength();for(var d=0;d<n;d+=8){var q=p.getPointAtLength(d);pts.push([q.x,q.y])}});
+  var avoid=STOPS.map(function(s){return [s.x,s.y]});
+  var r=rnd(41),h='';
+  for(var y=50;y<580;y+=30)for(var x=200;x<800;x+=32){
+    var px=x+r()*10,py=y+r()*8;
+    if(pts.some(function(p){return Math.abs(p[0]-px)<16&&Math.abs(p[1]-py)<16}))continue;
+    if(avoid.some(function(a){return Math.abs(a[0]-px)<40&&Math.abs(a[1]-py)<38}))continue;
+    if(py>440&&px<230)continue;
+    h+=r()<.16?tree(px,py):house(px,py,r()<.5?'#E2574C':'#C98A5B');
+  }
+  map.querySelector('#houses').innerHTML=h;
+  var b='',cs=['#F7D9B9','#EED7C3','#FBE5CF','#E9DCC9'];
+  for(var bx=-120;bx<900;bx+=36)for(var by=-60;by<660;by+=30){
+    var cx=bx+14,cy=by+10;
+    if([356,470].some(function(v){return Math.abs(cy-v)<(v===470&&cx<200?24:17)}))continue;
+    if([250,520,660].some(function(v){return Math.abs(cx-v)<22}))continue;
+    if(Math.abs(cx-600)<16||(cy>300&&Math.abs(cx-720)<16))continue;
+    b+='<rect x="'+bx+'" y="'+by+'" width="28" height="20" rx="5" fill="'+cs[Math.floor(r()*4)]+'"/>';
+  }
+  map.querySelector('#blocks').innerHTML=b;
+}
+// 地圖上的Sugar船：FromWaixinGo，一路往西划出去（路線是由東往西，所以用自己的找位置方法）
+function tAt(x){var a=0,b=1;for(var k=0;k<24;k++){var m=(a+b)/2;if(routeEl.getPointAtLength(m*RL).x>x)a=m;else b=m}return a}
+function boatFor(i){
+  if(i<=1)return 0;
+  if(i===2)return st.done[2]?tAt(560):0;
+  if(i===3)return tAt(470);
+  if(i===4)return st.done[4]?tAt(196):tAt(470);
+  if(i===5)return st.done[5]?1:tAt(196);
+  return 1;
+}
+var BILL={title:'Sugar boat pass',rows:[['Cargo','Sugar'],['From','Waixin'],['Via','Anhai, Zhendu Landing, Old Canal'],['To','Anping']]};
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,55,800,800],kick:'Sugar Boat Mission',h:'Ship sugar out of Fucheng!',
+   html:'<p>During the Qing dynasty, five little waterways ran west of <b>Fucheng</b>, the old walled city. People called them the <b>Five Canals</b>.</p><p><b>Anhai Canal</b> was farthest south. At its inner end were three branches. One, <b>Waixin</b>, carried mostly <b>sugar</b>.</p><p class="task">Load the <b>sugar</b> and row from <b>Anhai Canal</b> to <b>Anping</b>. Collect a stamp at each stop!</p>',
+   after:'<p class="note">Switch between <b>Then and Now</b> at the top right of the map.<br>For grown-ups: Play levels 1, 2 and 5 at home. Visit <b>Jusong Temple</b> near Kangle Street for level 3, <b>Zhendu Landing</b> at Jinhua and Minsheng Roads for level 4, and the end of <b>Tainan Canal</b> near The Spring plaza for level 6.</p>',
+   game:'start'},
+  {cam:[560,330,300,225],kick:'Level 1 · Waixin Canal',h:'Load the sugar',
+   html:'<p>Workers carried sacks of <b>sugar</b> to the dock. A crane lifts each sack and swings it from side to side.</p>',
+   task:'Tap <b>Drop</b> when the <b>sugar</b> is right over the boat. Load 4 sacks!',game:'stack',stamp:['sugar','Loaded'],
+   win:'All 4 sacks of <b>sugar</b> are aboard. Ready to go!',
+   why:['Why ship sugar?','Southern Taiwan grew lots of <b>sugarcane</b> to make <b>sugar</b>. Merchants in <b>Fucheng</b> shipped it across the strait to mainland China. The city’s largest merchants’ group, the <b>Sanjiao</b>, even had a special <b>sugar guild</b>.']},
+  {cam:[430,360,300,225],kick:'Level 2 · Three canals meet',h:'Connect the canals',
+   html:'<p>The <b>sugar</b> boat starts at Waixin. Three waterways feed <b>Anhai Canal</b>. They are <b>Songzijiao</b> in the north, <b>Waixin</b> in the middle and <b>Fanshu</b> in the south.</p><p>All three join to form <b>Anhai Canal</b>. But the way is blocked!</p>',
+   task:'Tap the middle tiles to turn them sideways. Let all three streams flow into <b>Anhai Canal</b>.',game:'pipes',stamp:['join','Three canals'],
+   win:'Connected! All three flow into <b>Anhai Canal</b>. The <b>sugar</b> boat can head out!',
+   why:['Why dig so many canals?','<b>Taijiang Lagoon</b> became too shallow for ships. Merchants dug through <b>sandbars</b> so small boats could reach shops and warehouses. <b>Anhai Canal</b> had three branches at its inner end.']},
+  {cam:[300,370,300,225],kick:'Level 3 · Jusong Temple',h:'Will the god stay?',pin:2,
+   html:'<p><b>Jusong Temple</b> honors Lord Ji. Legend says he sailed from Fujian to Taiwan on a merchant ship in <b>1809</b>, keeping vessels safe.</p><p>People asked him to stay by tossing two crescent-shaped wooden blocks called moon blocks. The story says they got <b>yes</b> 13 times in a row!</p><p class="note">Practice throwing moon blocks on your phone only. Please keep quiet around people praying at the temple.</p>',
+   task:'Tap <b>Toss</b> to get 3 <b>yes</b> answers in a row. The legend says 13!',game:'jiao3',stamp:['jiao','Three yeses'],
+   win:'Three <b>yes</b> answers in a row! The god will watch over the <b>sugar</b> boat.',
+   why:['How do moon blocks say yes?','People toss moon blocks to ask a god a question. One flat side and one round side up mean <b>yes</b>. Two flat sides mean a <b>smile</b>, an unclear answer. Two round sides mean <b>no</b>.']},
+  {cam:[100,290,300,225],kick:'Level 4 · Zhendu, Jinhua & Minsheng',h:'Take turns at the landing',pin:3,
+   html:'<p><b>Nanhe</b> and <b>Anhai</b> meet at <b>Zhendu Landing</b> and flow into the <b>Old Canal</b>. Boats from both canals have to line up here!</p><p class="note">Today this is the busy junction of Jinhua and Minsheng Roads. Hold your grown-up’s hand.</p>',
+   task:'Tap boats 1, 2, 3, 4 in order. First to arrive, first to go!',game:'queue',stamp:['queue','Take turns at the landing'],
+   win:'Everyone took turns. No bumps!',
+   why:['What is a <b>landing</b>?','A <b>landing</b> is where people and goods get on and off boats. The old landing was by the <b>Great Well</b> in the east. As <b>mud and sand</b> piled up, it moved west to this spot.']},
+  {cam:[-20,250,300,225],kick:'Level 5 · Old Canal',h:'Watch for sandbars!',
+   html:'<p>The <b>sugar</b> boat heads west through the <b>Old Canal</b> to <b>Anping</b>. Hit a <b>sandbar</b> and you’ll get stuck!</p>',
+   task:'Tap <b>Up</b> or <b>Down</b> to dodge the <b>sandbars</b>!',game:'dodge',stamp:['sand','Dodge sandbars'],
+   win:'You passed every <b>sandbar</b> and reached <b>Anping</b>! A ship can take the <b>sugar</b> across the sea to sell.',
+   why:['How do sandbars form?','Rivers carry <b>mud and sand</b>. Where the water slows, grains sink and build up into <b>sandbars</b>. A storm in <b>1823</b> brought much more sediment, making the <b>Old Canal</b> and <b>Five Canals</b> shallower.']},
+  {cam:[-20,330,300,225],kick:'Level 6 · Tainan Canal',h:'A new canal',pin:5,
+   html:'<p>Boats struggled as the <b>Old Canal</b> got shallower. During the Japanese period, the government dug a wider, deeper canal to the south.</p><p>Work began in 1922 and finished in <b>1926</b>. Today’s <b>Tainan Canal</b> turned 100 in <b>2026</b>!</p><p class="note">Visit the inner end of <b>Tainan Canal</b> near The Spring plaza. Take care by the water.</p>',
+   task:'Drag the slider all the way left and right to compare the <b>Old Canal</b> with today’s <b>Tainan Canal</b>.',game:'slider',stamp:['canal','New canal'],
+   win:'See the difference? The <b>Old Canal</b> was narrow and shallow. <b>Tainan Canal</b> is wide and straight.',
+   why:['Why dig a new canal?','<b>Mud and sand</b> blocked the <b>Old Canal</b> and the <b>Five Canals</b>. Big ships couldn’t enter. During the Japanese period the government dug a wide, deep canal from <b>Anping</b> into Tainan.'],
+   q:{t:'When was today’s Tainan Canal completed?',o:['1823','1926','2026'],a:1,hint:'It was built during the Japanese period and turned 100 in <b>2026</b>.',
+      e:'<b>1926</b>! That made it 100 in <b>2026</b>.'}},
+  {cam:[40,55,800,800],kick:'Mission complete',h:'The sugar reached Anping!',
+   html:'<p>You loaded <b>sugar</b> at <b>Waixin</b> and passed through <b>Anhai</b>, <b>Zhendu Landing</b> and the <b>Old Canal</b> to reach <b>Anping</b>. That’s how sugar left <b>Fucheng</b>.</p>',game:'end'}
+];
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"3": [["Jusong", "Jusong Temple Tainan"]], "4": [["Jinhua & Minsheng Roads", "Jinhua Road and Minsheng Road Tainan"]], "6": [["Tainan Canal", "Tainan Canal"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function billHTML(){
+  var h='<div class="doc"><h3>'+BILL.title+'</h3><dl>'+BILL.rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('')+'<dt>Name</dt><dd class="who"></dd></dl><ol>';
+  LV.forEach(function(l,i){if(l.stamp)h+='<li><div class="seal'+(st.done[i]?'':' empty')+'">'+(st.done[i]?icon(l.stamp[0]):'')+'</div>'+l.stamp[1]+'</li>'});
+  return h+'</ol></div>';
+}
+function fillWho(root){root.querySelectorAll('.who').forEach(function(d){d.textContent=st.name||'______'})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var KEY='tainan-anhai';
+var ERA0='past';  // 地圖一開始是哪一邊
+var NOTE='For grown-ups: Map not to scale. Only one source mentions Lord Ji arriving by merchant ship in 1809 and 13 yes answers in a row. These are told as legends. Sources disagree about which temples the branches led to, so we left this out. The origins of the names Anhai and Fanshu still need reliable sources.<br>Sources: Wikipedia on Tainan’s Five Canals (citing Hong Minlin, 1979, Fu Chaoching, 2001, Fan Shengxiong, 1997, and the Jusong Temple festival booklet, 2020). Chen Wenyi on the canals, STUST newsletter. Spectral Codex, Tainan Jusong Temple. United Daily News and The News Lens reports on Tainan Canal. Map reference: Academia Sinica’s 1875 map of Fucheng and Anping Harbor.';
+
+var GAMES={
+  start:function(area){var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：吊桿左右晃，抓準時間把Sugar袋放到船上 */
+  stack:function(area,i,l){
+    var N=4,n=0,x=70,dir=1,raf=0,last=0,busy=false,tol=20,miss=0,SP=reduce?60:110,BX=160,TOP=132;
+    var s='<svg class="mini" viewBox="0 0 320 180" style="background:#DFF3F8"><rect x="-400" y="140" width="1200" height="200" fill="#7CCBE2"/>'+
+      '<rect x="-400" y="96" width="440" height="44" fill="#C9A06B"/>'+house(16,82,'#E2574C')+'<path d="M30 96V24H290" stroke="#8C5A2E" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+      '<g id="ship">'+boat(BX,150,1.2)+'</g><g id="pile"></g><g id="hang"><path id="rope" d="M70 24V44" stroke="#B08A4A" stroke-width="2"/><g id="sk" transform="translate(70 56)">'+sack(0,0,1.1)+'</g></g><g id="fx"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sk=svg.querySelector('#sk'),rope=svg.querySelector('#rope'),pile=svg.querySelector('#pile'),fx=svg.querySelector('#fx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var b=bigBtn(area,'Drop'),msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function place(){sk.setAttribute('transform','translate('+x+' 56)');rope.setAttribute('d','M'+x+' 24V44')}
+    function step(now){var dt=Math.min(100,now-last);last=now;if(!busy){x+=dir*SP*dt/1000;if(x>270){x=270;dir=-1}if(x<70){x=70;dir=1}place()}if(n<N)raf=requestAnimationFrame(step)}
+    last=performance.now();raf=requestAnimationFrame(step);loops.push(function(){cancelAnimationFrame(raf)});
+    b.addEventListener('click',function(){
+      if(busy||n>=N)return;busy=true;var hit=Math.abs(x-BX)<=tol,dx=x;
+      sk.style.visibility='hidden';
+      if(hit){pile.insertAdjacentHTML('beforeend',sack(BX+((n%2)?10:-10),TOP-Math.floor(n/2)*20,1.1));n++;bar.style.width=(n/N*100)+'%';say(msg,n<N?'Loaded! Just '+(N-n)+' to load.':l.win)}
+      else{miss++;if(miss>=2)tol=30;fx.innerHTML='<g transform="translate('+dx+' 146)"><path d="M-12 0Q-6 -10 0 0Q6 -10 12 0" stroke="#fff" stroke-width="3" fill="none"/></g>';say(msg,'Splash! Wait until the sack is right over the boat.',1)}
+      later(function(){fx.innerHTML='';busy=false;if(n<N){x=70;dir=1;sk.style.visibility='';place()}},500);
+      if(n>=N){b.disabled=true;b.textContent='Done';finish(i)}
+    });
+  },
+
+  /* 第 2 關：轉動水道片，讓三條小港接進Anhai */
+  pipes:function(area,i,l){
+    var Y=[44,96,148],rot=[90,90,0],NM=['Songzijiao','Waixin','Fanshu'];
+    rot[2]=90;if(Math.random()<.5)rot[1]=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F8E7C2"><g id="wet" opacity="0">';
+    Y.forEach(function(y){s+='<path d="M300 '+y+'H120" stroke="#6EC3DD" stroke-width="16"/>'});
+    s+='<path d="M120 44V148" stroke="#6EC3DD" stroke-width="16" stroke-linecap="round"/><path d="M120 96H0" stroke="#3FA9CC" stroke-width="22"/></g>';
+    Y.forEach(function(y,k){s+='<path d="M320 '+y+'H262" stroke="#6EC3DD" stroke-width="16"/><path d="M198 '+y+'H120" stroke="#C9DDE3" stroke-width="16"/><text x="314" y="'+(y-14)+'" font-size="14" fill="#1F6F8C" text-anchor="end">'+NM[k]+'</text>'});
+    s+='<path d="M120 44V148" stroke="#C9DDE3" stroke-width="16" stroke-linecap="round"/><path d="M120 96H0" stroke="#9ED9EC" stroke-width="22"/><text x="10" y="80" font-size="15" fill="#1F6F8C">Anhai</text>';
+    Y.forEach(function(y,k){s+='<g class="tap tile" data-k="'+k+'" role="button" tabindex="0" aria-label="'+NM[k]+' tile, tap to turn" transform="translate(230 '+y+')"><g class="spin" transform="rotate('+rot[k]+')"><rect class="ring" x="-26" y="-22" width="52" height="44" rx="8" fill="#E2C590" stroke="#9C6B48" stroke-width="2"/><path d="M-26 0H26" stroke="#6EC3DD" stroke-width="16"/></g><path d="M-6 -30A10 10 0 1 1 6 -30" stroke="#E2574C" stroke-width="2" fill="none" opacity=".7"/></g>'});
+    s+='<g id="sb" transform="translate(286 96)">'+boat(0,0,.42)+sack(0,-8,.55)+'</g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),done=false;
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function check(){
+      var ok=rot.map(function(r){return r%180===0});
+      if(ok.indexOf(false)>=0){say(msg,'Connected: '+ok.filter(Boolean).length+' so far. Still '+ok.filter(function(o){return !o}).length+' to go.');return}
+      done=true;svg.querySelector('#wet').setAttribute('opacity','1');
+      var sb=svg.querySelector('#sb'),t0=performance.now(),T=reduce?1:1400;
+      (function step(now){var q=Math.min(1,(now-t0)/T),xx=286-266*q,yy=q<.5?96:96;sb.setAttribute('transform','translate('+xx+' '+yy+')');if(q<1)requestAnimationFrame(step)})(t0);
+      say(msg,l.win);moveBoat(tAt(560));finish(i);
+    }
+    svg.querySelectorAll('.tile').forEach(function(g){onKey(g,function(){if(done)return;var k=+g.dataset.k;rot[k]=(rot[k]+90)%360;g.querySelector('.spin').setAttribute('transform','rotate('+rot[k]+')');check()})});
+  },
+
+  /* 第 3 關：Toss，要連續 3 個聖筊 */
+  jiao3:function(area,i,l){
+    function blk(x,flat){return '<g transform="translate('+x+' 96)"><g transform="scale(1.7)"><path d="M-30 0C-30 -24 30 -24 30 0C18 -9 -18 -9 -30 0Z" fill="'+(flat?'#F4A08F':'#D2493A')+'" stroke="#8E2C20" stroke-width="2.5" stroke-linejoin="round"/>'+(flat?'<path d="M-22 -6C-10 -11 10 -11 22 -6" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none"/>':'<path d="M-18 -14C-8 -19 8 -19 18 -14" stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/>')+'</g><text y="36" font-size="17" fill="#9A7B62" text-anchor="middle">'+(flat?'Flat side up':'Round side up')+'</text></g>'}
+    var streak=0,tries=0;
+    function draw(a,b){var s='<svg class="mini" viewBox="0 0 320 150" style="background:#FBEBD3"><rect y="104" width="320" height="46" fill="#E8CFA8"/>'+blk(105,a)+blk(215,b)+'<g transform="translate(160 22)">';
+      for(var k=0;k<3;k++)s+='<circle cx="'+((k-1)*26)+'" r="9" fill="'+(k<streak?'#E2574C':'#fff')+'" stroke="#E2574C" stroke-width="2"/>';
+      return s+'</g></svg>'}
+    setScene(draw(true,false),1100);
+    var b=bigBtn(area,'Toss'),msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    b.addEventListener('click',function(){
+      tries++;var holy=tries>6||Math.random()<.6,a=Math.random()<.5,c=holy?!a:a; // 擲超過 6 次就一定是聖筊，免得小朋友卡太久
+      if(holy)streak++;else streak=0;
+      sceneEl.innerHTML=draw(a,c);sceneEl.querySelector('svg').setAttribute('preserveAspectRatio','xMidYMax meet');
+      if(holy&&streak>=3){b.remove();say(msg,l.win);finish(i);return}
+      if(holy)say(msg,'Yes! One flat, one round. That’s '+streak+' in a row!');
+      else say(msg,(a?'A smile! Both flat.':'No. Both round.')+' Start counting again!',1);
+    });
+  },
+
+  /* 第 4 關：照號碼順序讓船通過Zhendu */
+  queue:function(area,i,l){
+    var B=[[2,250,46,'Nanhe'],[1,250,140,'Anhai'],[4,292,46,'Nanhe'],[3,292,140,'Anhai']],next=1;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F8E7C2"><path d="M330 46H200Q150 46 130 92M330 140H200Q150 140 130 98" stroke="#7CCBE2" stroke-width="40" fill="none"/><path d="M140 95H-20" stroke="#6EC3DD" stroke-width="44"/>'+
+      '<text x="314" y="22" font-size="14" fill="#1F6F8C" text-anchor="end">Nanhe</text><text x="314" y="178" font-size="14" fill="#1F6F8C" text-anchor="end">Anhai</text><text x="40" y="66" font-size="15" fill="#1F6F8C">To Old Canal</text>'+
+      '<rect x="108" y="64" width="16" height="10" fill="#C9A06B"/><rect x="108" y="116" width="16" height="10" fill="#C9A06B"/><text x="116" y="140" font-size="14" fill="#7A4A2E" text-anchor="middle">Zhendu</text>';
+    B.forEach(function(q,k){s+='<g class="tap qb" data-n="'+q[0]+'" role="button" tabindex="0" aria-label="'+q[3]+' boat '+q[0]+'" style="transform:translate('+q[1]+'px,'+q[2]+'px)'+(reduce?'':';transition:transform .9s ease-in')+'"><ellipse class="ring" cx="0" cy="-2" rx="24" ry="16" fill="transparent"/>'+boat(0,6,.6)+sack(0,-4,.6)+'<circle cx="16" cy="-14" r="9" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="16" y="-10" font-size="15" fill="#E2574C" text-anchor="middle">'+q[0]+'</text></g>'});
+    var sc=setScene(s+'</svg>',1100),svg=sc.querySelector('svg');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    svg.querySelectorAll('.qb').forEach(function(g){var gone=false;onKey(g,function(){
+      if(gone)return;var n=+g.dataset.n;
+      if(n!==next){say(msg,'Wait, boat '+n+'! Boat '+next+' arrived first, so boat '+next+' goes first.',1);return}
+      gone=true;next++;g.style.transform='translate(-60px,95px)';
+      if(next<=4){say(msg,n+' is off! Boat '+next+' is next.');return}
+      say(msg,l.win);moveBoat(tAt(196));finish(i);
+    })});
+  },
+
+  /* 第 5 關：上下Dodge sandbars */
+  dodge:function(area,i,l){
+    var LANE=[58,100,142],lane=1,bars=[],spawned=0,N=6,passed=0,raf=0,last=0,next=0,hitT=0,done=false,SP=reduce?80:115;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F8E7C2;touch-action:none"><rect x="-400" y="36" width="1200" height="128" fill="#7CCBE2"/><path d="M-400 79H800M-400 121H800" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="8 10"/>'+
+      '<text x="10" y="182" font-size="15" fill="#7A4A2E">← Anping</text><g id="bars"></g><g id="me" transform="translate(52 100)">'+boat(0,0,.6)+sack(-6,-8,.55)+sack(8,-8,.55)+'</g><text id="ouch" x="52" y="30" font-size="16" fill="#E2574C" text-anchor="middle" opacity="0">Stuck!</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),me=svg.querySelector('#me'),gb=svg.querySelector('#bars'),ouch=svg.querySelector('#ouch');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var row=el('<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="big blue" type="button">↑ Up</button><button class="big blue" type="button">↓ Down</button></div>').firstChild;area.appendChild(row);into(row);
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function move(d){if(done)return;lane=Math.max(0,Math.min(2,lane+d));me.setAttribute('transform','translate(52 '+LANE[lane]+')')}
+    row.children[0].addEventListener('click',function(){move(-1)});row.children[1].addEventListener('click',function(){move(1)});
+    svg.addEventListener('pointerdown',function(e){var p=toSvg(svg,e);move(p.y<LANE[lane]?-1:1)});
+    function step(now){
+      var dt=Math.min(100,now-last);last=now;
+      if(now>next&&spawned<N){var ln=Math.floor(Math.random()*3);if(spawned===0)ln=lane;bars.push({x:340,ln:ln,el:null});spawned++;next=now+(reduce?2000:1450)}
+      bars.forEach(function(b){
+        if(!b.el){b.el=document.createElementNS('http://www.w3.org/2000/svg','g');b.el.innerHTML='<ellipse rx="22" ry="10" fill="#E2C590" stroke="#C9A06B" stroke-width="2"/><path d="M-10 -2Q0 -9 10 -2" stroke="#D2AE6E" stroke-width="2" fill="none"/>';gb.appendChild(b.el)}
+        if(now>hitT)b.x-=SP*dt/1000;
+        b.el.setAttribute('transform','translate('+b.x+' '+(LANE[b.ln]+4)+')');
+        if(!b.hit&&b.ln===lane&&Math.abs(b.x-52)<34){b.hit=true;hitT=now+700;ouch.setAttribute('opacity','1');say(msg,'Stuck! Quick, switch lanes.',1)}
+        if(!b.gone&&b.x<-30){b.gone=true;b.el.remove();passed++;bar.style.width=(passed/N*100)+'%'}
+      });
+      if(now>hitT)ouch.setAttribute('opacity','0');
+      if(passed>=N){done=true;say(msg,l.win);moveBoat(1);finish(i);row.querySelectorAll('button').forEach(function(x){x.disabled=true});return}
+      raf=requestAnimationFrame(step);
+    }
+    later(function(){last=performance.now();next=last+600;raf=requestAnimationFrame(step)},1100);
+    loops.push(function(){cancelAnimationFrame(raf)});
+  },
+
+  /* 第 6 關：拖滑桿比較Old Canal和Tainan Canal */
+  slider:function(area,i,l){
+    var seenL=false,seenR=false,ok=false;
+    var past='<rect width="320" height="190" fill="#DFF3F8"/><rect y="70" width="320" height="120" fill="#F8E7C2"/><path d="M0 128Q80 118 160 130T320 124" stroke="#9ED9EC" stroke-width="26" fill="none"/>'+
+      '<ellipse cx="120" cy="128" rx="18" ry="5" fill="#E2C590"/><ellipse cx="236" cy="130" rx="14" ry="4" fill="#E2C590"/>'+boat(70,122,.55)+sack(64,114,.5)+sack(76,114,.5)+house(40,82,'#E2574C')+house(200,84,'#C98A5B')+tree(260,80)+'<text x="10" y="22" font-size="16" fill="#7A4A2E">Then · Old Canal</text>';
+    var now='<rect width="320" height="190" fill="#E6F2F7"/><rect y="64" width="320" height="126" fill="#F3E3C6"/><rect y="98" width="320" height="64" fill="#6EC3DD"/><path d="M0 98H320M0 162H320" stroke="#9AA3A8" stroke-width="4"/>'+
+      '<path d="M190 98V162" stroke="#fff" stroke-width="0"/><path d="M170 92Q200 74 230 92" stroke="#E2574C" stroke-width="5" fill="none"/><path d="M168 92H232" stroke="#9AA3A8" stroke-width="4"/>'+
+      [[20,30],[80,24],[260,20]].map(function(p){return '<rect x="'+p[0]+'" y="'+p[1]+'" width="44" height="40" fill="#EED7C3" stroke="#C99A6B" stroke-width="1.5"/><rect x="'+(p[0]+8)+'" y="'+(p[1]+8)+'" width="10" height="8" fill="#9ED9EC"/><rect x="'+(p[0]+26)+'" y="'+(p[1]+8)+'" width="10" height="8" fill="#9ED9EC"/>'}).join('')+
+      '<g transform="translate(110 132)"><path d="M-22 -4H22L16 8H-16Z" fill="#fff" stroke="#2E93B8" stroke-width="2"/><rect x="-8" y="-12" width="16" height="8" rx="2" fill="#2E93B8"/></g><text x="312" y="22" font-size="16" fill="#2E5F86" text-anchor="end">Now · Tainan Canal</text>';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DFF3F8"><defs><clipPath id="cut"><rect id="cutR" x="0" y="0" width="160" height="190"/></clipPath></defs>'+now+'<g clip-path="url(#cut)">'+past+'</g><path id="line" d="M160 0V190" stroke="#fff" stroke-width="4"/><g id="knob" transform="translate(160 40)"><circle r="14" fill="#fff" stroke="#E2574C" stroke-width="3"/><path d="M-5 -5L-9 0L-5 5M5 -5L9 0L5 5" stroke="#E2574C" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg');
+    var box=el('<p><label for="cmp" style="font-size:18px">← Then · Slide · Now →</label><input id="cmp" type="range" min="0" max="100" value="50" style="margin:0;width:100%;height:44px;accent-color:#E2574C"></p>').firstChild;area.appendChild(box);into(box);
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var inp=box.querySelector('input');
+    // 滑桿拉到最左邊全部是「Then」，拉到最右邊全部是「Now」
+    inp.addEventListener('input',function(){
+      var v=+inp.value,x=(100-v)*3.2;svg.querySelector('#cutR').setAttribute('width',x);svg.querySelector('#line').setAttribute('d','M'+x+' 0V190');svg.querySelector('#knob').setAttribute('transform','translate('+x+' 40)');
+      if(v<=5)seenL=true;if(v>=95)seenR=true;
+      if(ok)return;
+      if(seenL&&seenR){ok=true;say(msg,l.win);quiz(area,l,function(){finish(i)});return}
+      if(v<=5)say(msg,'The Old Canal was narrow with sandbars. Slide right to see today!');
+      if(v>=95)say(msg,'Today’s Tainan Canal is wide and straight, with a bridge. Slide left to see the past!');
+    });
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+<script>
+/* ---------- 五條港自己的：船沿著港道走（要等共用核心畫好地圖才能接上） ---------- */
+var routeEl=document.getElementById('route'),RL=routeEl.getTotalLength(),boatEl=document.getElementById('boat');
+function tAtX(x){var a=0,b=1;for(var k=0;k<24;k++){var m=(a+b)/2;if(routeEl.getPointAtLength(m*RL).x<x)a=m;else b=m}return a}
+var boatT=0,boatRaf=0;
+function placeBoat(t){var p=routeEl.getPointAtLength(t*RL);boatEl.setAttribute('transform','translate('+p.x+' '+(p.y+1)+')');boatT=t}
+function moveBoat(t){
+  cancelAnimationFrame(boatRaf);var a=boatT,t0=performance.now(),D=reduce?1:900;
+  (function step(now){var q=Math.max(0,Math.min(1,(now-t0)/D));placeBoat(a+(t-a)*(1-Math.pow(1-q,3)));if(q<1)boatRaf=requestAnimationFrame(step)})(t0);
+}
+// 換關（或重新玩這一關）的時候，船放到這一關開始的位置；定位針的高度照這張地圖
+function atLevel(i){var l=LV[i];
+  cancelAnimationFrame(boatRaf);placeBoat(boatFor(i));
+  if(l.pin!==undefined){var s=STOPS[l.pin];pinEl.setAttribute('transform','translate('+s.x+' '+(s.y-(s.k==='temple'?24:18))+')')}
+}
+var setUp=-1,go0=go,restart0=restart,render0=render;
+go=function(i){setUp=i;go0(i)};
+restart=function(i){setUp=i;restart0(i)};
+render=function(i){if(setUp===i){setUp=-1;atLevel(i)}render0(i)};
+atLevel(cur);
+</script>
+</body>
+</html>

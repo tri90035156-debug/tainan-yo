@@ -221,10 +221,34 @@ b{font-weight:700;color:var(--ink)}
 .filters .sub[hidden]{display:none}
 .filters .sub button{min-height:38px;padding:0 14px;border-width:1.5px;border-color:#E2D3BA;font-size:14px;color:var(--ink2,#5A4E48)}
 .filters .sub button[aria-pressed="true"]{background:#F3E8D6;border-color:var(--maroon);color:var(--maroon)}
-.ghead{margin-top:40px}
-.ghead h2{margin:0;font:900 26px/1.25 'Noto Serif',serif;color:var(--maroon)}
-.ghead p{margin:4px 0 0;font-size:14px;font-weight:700;color:var(--muted)}
-.ghead+.theme{border-top:0;margin-top:0;padding-top:12px}
+.acc{margin-top:28px;padding-top:26px;border-top:1px solid var(--line)}
+.acc .head h2{margin:6px 0 8px;font:900 24px/1.3 'Noto Serif',serif}
+.ghead{display:flex;align-items:center;gap:10px;width:100%;min-height:68px;padding:10px 2px;border:0;border-bottom:1.5px solid var(--line);background:none;color:var(--ink,#2A2020);font:700 20px var(--f);text-align:left;cursor:pointer;scroll-margin-top:118px;-webkit-tap-highlight-color:transparent}
+.ghead span{margin-left:auto;font-size:14px;font-weight:400;color:var(--muted)}
+.ghead i{flex:none;width:11px;height:11px;margin:0 8px 0 4px;border-right:2.5px solid var(--red,#DB2E27);border-bottom:2.5px solid var(--red,#DB2E27);transform:rotate(-45deg);transition:transform .2s}
+.ghead[aria-expanded="true"]{color:var(--red,#DB2E27);border-bottom-color:transparent}
+.ghead[aria-expanded="true"] i{transform:translateY(-3px) rotate(45deg)}
+.ghead:focus-visible,.tiles button:focus-visible,.found button:focus-visible{outline:3px solid var(--maroon);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:2px 0 18px;border-bottom:1.5px solid var(--line);scroll-margin-top:118px}
+.tiles button{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:112px;padding:12px 4px 10px;border-radius:22px;border:1.5px solid var(--line);background:#FFFDF8;color:var(--ink,#2A2020);font:700 16px var(--f);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tiles .pic{width:60px;height:60px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #F3E8D6}
+.tiles .pic svg,.found .pic svg{display:block;width:100%;height:100%}
+.tiles small{position:absolute;top:7px;right:11px;font-size:13px;font-weight:400;color:var(--muted)}
+.tiles button[aria-pressed="true"]{border:2.5px solid var(--red,#DB2E27);background:#FFF3F0;color:var(--red,#DB2E27)}
+.slot{padding:4px 0 14px;border-bottom:1.5px solid var(--line)}
+.app .slot .theme{margin-top:0;padding-top:14px;border-top:0}
+.app .slot .theme .by,.app .slot .theme h2,.app .slot .arrows{display:none}
+.app .slot .theme .lead,.app .slot .theme .small-map,.app .slot .theme .mapnote{display:block}
+.app .slot .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible;scroll-snap-type:none;margin:0;padding:6px 0 10px}
+.app .slot .games .game{width:auto}
+.find{margin-top:26px}
+.find input{width:100%;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#FFFDF8;font:400 16px var(--f);color:var(--ink,#2A2020)}
+.find input::placeholder{color:var(--muted)}
+.found{margin-top:10px}.found p{margin:8px 4px;color:var(--muted);font-size:15px}
+.found button{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 6px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font:900 18px 'Noto Serif',serif;color:var(--ink,#2A2020);cursor:pointer}
+.found .pic{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden}
+.found small{display:block;font:700 12px var(--f);color:var(--red,#DB2E27)}
+@media (min-width:700px){.tiles{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.app .slot .games{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.find input{max-width:420px}}
 .filters button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--gold);background:#FFFDF8;color:var(--maroon);font:700 15px var(--f);cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--maroon);border-color:var(--maroon);color:#fff}
 .app .theme{margin-top:6px;padding-top:22px}
@@ -270,6 +294,7 @@ b{font-weight:700;color:var(--ink)}
 .arrows button:disabled{opacity:.35;cursor:default}
 .arrows button:not(:disabled):active{background:var(--goldsoft)}
 .app.one .arrows{display:none}
+.sheet-in .game h3{hyphens:auto;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -350,15 +375,530 @@ b{font-weight:700;color:var(--ink)}
   <!-- 推薦路線那一排（由 工具/更新遊戲清單.py 從 遊戲清單.json 的 routes 產生，不要手改；「全部」時放在「○ 月推薦」下面） -->
   <!--自動產生:路線卡:開始-->
   <!--自動產生:路線卡:結束-->
+  <section class="theme" id="wutiaogang" aria-label="Five Canals">
+    <div class="themehead">
+      <div class="head">
+        <p class="by">Theme · Five Canals</p>
+        <!--自動產生:主題:wutiaogang:開始-->
+        <h2>Pick a canal and <br>row into the old city</h2>
+        <p class="lead">Long ago, when China’s Qing dynasty ruled Taiwan (1683–1895), the old walled city of Tainan had five little canals on its west side. People called them the <b>Five Canals</b>. Boats rowed in from the sea, carrying <b>cloth, medicine, fir logs and sugar</b>.</p>
+        <!--自動產生:主題:wutiaogang:結束-->
+      </div>
+      <div>
+        <div class="mapbox small-map">
+        <svg viewBox="0 0 300 300" role="img" aria-label="Picture map of the Five Canals, north to south: Xingangqian, Fotou, Nanshi, Nanhe, Anhai. Tap a canal name to jump to its game">
+          <rect width="300" height="300" fill="#A9D8E6"/>
+          <path d="M118 0H300V300H110C118 262 104 230 114 196C122 166 106 140 116 110C122 80 106 40 118 0Z" fill="#F6E9D4"/>
+          <text x="40" y="118" font-size="12" fill="#3E7F95" font-family="Noto Sans,PingFang TC,sans-serif">Taijiang Bay</text>
+          <text x="34" y="134" font-size="11" fill="#3E7F95" font-family="Noto Sans,PingFang TC,sans-serif">to Anping</text>
+          <text x="214" y="54" font-size="14" fill="#6C2024" font-family="Noto Serif,serif" font-weight="900">Old City</text>
+          <path d="M20 150H114" stroke="#6EC3DD" stroke-width="10" stroke-linecap="round"/>
+          <g font-family="Noto Sans,PingFang TC,sans-serif" font-size="13" fill="#2A2020">
+            <a href="#xingang" aria-label="Xingangqian: Town Gate Mission"><path d="M114 150C150 110 168 86 196 80" fill="none" stroke="#6EC3DD" stroke-width="7" stroke-linecap="round"/><circle cx="198" cy="80" r="7" fill="#DB2E27"/><text x="211" y="85">Xingangqian</text></a>
+            <a href="#fotou" aria-label="Fotou: Fir Log Mission"><path d="M114 150C150 126 170 116 196 115" fill="none" stroke="#6EC3DD" stroke-width="7" stroke-linecap="round"/><circle cx="198" cy="115" r="7" fill="#DB2E27"/><text x="211" y="120">Fotou</text></a>
+            <a href="#nanshi" aria-label="Nanshi: Little Cargo Mission"><path d="M114 150H196" fill="none" stroke="#6EC3DD" stroke-width="7" stroke-linecap="round"/><circle cx="198" cy="150" r="7" fill="#DB2E27"/><text x="211" y="155">Nanshi</text></a>
+            <a href="#nanhe" aria-label="Nanhe: Welcome Mission"><path d="M114 150C150 174 170 184 196 185" fill="none" stroke="#6EC3DD" stroke-width="7" stroke-linecap="round"/><circle cx="198" cy="185" r="7" fill="#DB2E27"/><text x="211" y="190">Nanhe</text></a>
+            <a href="#anhai" aria-label="Anhai: Sugar Boat Mission"><path d="M114 150C150 190 168 214 196 220" fill="none" stroke="#6EC3DD" stroke-width="7" stroke-linecap="round"/><circle cx="198" cy="220" r="7" fill="#DB2E27"/><text x="211" y="225">Anhai</text></a>
+          </g>
+          <g transform="translate(66 190)"><path d="M-18 8H18L12 18H-12Z" fill="#6C2024"/><path d="M0 8V-16L14 4Z" fill="#FFFFFF"/></g>
+        </svg>
+        </div>
+        <p class="mapnote" style="margin-top:18px">Tap a canal name to jump to its game.</p>
+      </div>
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:wutiaogang:開始-->
+  <section class="games" aria-label="Five Canals games, north to south">
+    <article class="game" id="xingang" data-months="" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEFF3"/><rect y="66" width="88" height="22" fill="#E9D7B8"/><path d="M18 66V46H70V66H52V56A8 8 0 0 0 36 56V66Z" fill="#E6DFCC"/><circle cx="26" cy="58" r="1.6" fill="#C9BFA6"/><circle cx="62" cy="52" r="1.6" fill="#C9BFA6"/><path d="M18 46V30H70V46Z" fill="#FFFFFF"/><g fill="#FFFFFF"><rect x="18" y="24" width="7" height="6"/><rect x="29" y="24" width="7" height="6"/><rect x="40" y="24" width="7" height="6"/><rect x="52" y="24" width="7" height="6"/><rect x="63" y="24" width="7" height="6"/></g><rect x="36" y="34" width="16" height="6" fill="#BD9558"/></svg></div>
+      <p class="kick">Five Canals · Xingangqian</p>
+      <h3>Town Gate Mission</h3>
+      <a class="play" href="xingang.html">Play</a>
+      <p class="about">Dig a <b>new canal</b>, carry <b>night soil</b> (poop used to feed the crops), follow a <b>red light</b> to <b>Mazu Tower</b> (a temple of Mazu, goddess of the sea), and pass through <b>Duiyue Gate</b>, an old city gate you can still walk through.</p>
+<p class="meta"><span class="chip" data-progress="tainan-xingang" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="fotou" data-months="" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEFF3"/><rect y="62" width="88" height="26" fill="#9ED3E3"/><path d="M12 56H76L68 70H20Z" fill="#6C2024"/><rect x="18" y="44" width="52" height="12" rx="6" fill="#D9A066"/><rect x="24" y="32" width="46" height="12" rx="6" fill="#D9A066"/><rect x="30" y="20" width="34" height="12" rx="6" fill="#D9A066"/><g fill="#F3D3A0"><circle cx="64" cy="50" r="4"/><circle cx="64" cy="38" r="4"/><circle cx="58" cy="26" r="4"/></g></svg></div>
+      <p class="kick">Five Canals · Fotou</p>
+      <h3>Fir Log Mission</h3>
+      <a class="play" href="fotou.html">Play</a>
+      <p class="about">A small boat brings <b>fir logs</b> from <b>Fuzhou</b> in China into Fotou Canal. Row like a <b>dragon boat</b> team, <b>share the work fairly</b>, and help the timber shop get the logs to the right places.</p>
+<p class="meta"><span class="chip" data-progress="tainan-fotou" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="nanshi" data-months="" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEFF3"/><rect y="62" width="88" height="26" fill="#9ED3E3"/><path d="M14 56H74L66 70H22Z" fill="#DB2E27"/><circle cx="24" cy="62" r="2.5" fill="#FFFFFF"/><rect x="28" y="34" width="26" height="22" rx="4" fill="#E9B872"/><path d="M60 56V18L76 50Z" fill="#FFFFFF"/></svg></div>
+      <p class="kick">Five Canals · Nanshi</p>
+      <h3>Little Cargo Mission</h3>
+      <a class="play" href="nanshi.html">Play</a>
+      <p class="about">A big sailing ship is here! Move the <b>cloth and medicine</b> onto small boats and row all the way to <b>Shuixian Temple</b> (the temple of the water gods).</p>
+<p class="meta"><span class="chip" data-progress="wtg-nanshi-cute" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="nanhe" data-months="" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEFF3"/><rect y="62" width="88" height="26" fill="#9ED3E3"/><path d="M12 56H76L68 70H20Z" fill="#B5794A"/><path d="M30 56V18H52L56 56Z" fill="#FFFFFF"/><path d="M40 18V8H56V16H40" fill="#DB2E27"/><path d="M16 30Q26 24 22 18M12 40Q22 36 20 30" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+      <p class="kick">Five Canals · Nanhe</p>
+      <h3>Welcome Mission</h3>
+      <a class="play" href="nanhe.html">Play</a>
+      <p class="about">A new official is arriving by boat! Blow the boat to shore, lead him through the <b>stone welcome gate</b>, learn about Tainan’s <b>coming-of-age party at 16</b>, and fetch water at the <b>Great Well</b>.</p>
+<p class="meta"><span class="chip" data-progress="tainan-nanhe" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="anhai" data-months="" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEFF3"/><rect y="62" width="88" height="26" fill="#9ED3E3"/><path d="M12 56H76L68 70H20Z" fill="#6C2024"/><path d="M22 56Q19 42 26 38L28 34H38L40 38Q47 42 44 56Z" fill="#EFDDB8"/><path d="M44 56Q41 42 48 38L50 34H60L62 38Q69 42 66 56Z" fill="#EFDDB8"/><path d="M33 36Q30 24 36 20L38 16H48L50 20Q56 24 53 36Z" fill="#E4CC9C"/></svg></div>
+      <p class="kick">Five Canals · Anhai</p>
+      <h3>Sugar Boat Mission</h3>
+      <a class="play" href="anhai.html">Play</a>
+      <p class="about">Load bags of <b>sugar</b> onto the boat, connect <b>three little canals</b>, toss the <b>moon blocks</b> (two wooden blocks people use to ask the gods a question), dodge the <b>sandbars</b>, and deliver it all to <b>Anping</b>.</p>
+<p class="meta"><span class="chip" data-progress="tainan-anhai" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:wutiaogang:結束-->
 
+  <section class="theme" id="guji" aria-label="History">
+    <div class="head">
+      <p class="by">Theme · History</p>
+      <!--自動產生:主題:guji:開始-->
+      <h2>Step into history,<br>back to long ago</h2>
+      <p class="lead">Find <b>historic sites</b> all over Tainan. About 400 years ago, the <b>Dutch</b> built <b>Fort Zeelandia</b> on a sandbar in Anping. You can explore it today as <b>Anping Fort</b>. Join a guide any time of year.</p>
+      <!--自動產生:主題:guji:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:guji:開始-->
+  <section class="games" aria-label="History games">
+    <article class="game" id="anping" data-months="" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EAF2F4"/><rect y="66" width="88" height="22" fill="#D8CDB4"/><path d="M8 50H80V68H8Z" fill="#F4EFE6" stroke="#B8A890" stroke-width="1"/><path d="M8 50V45H14V50M20 50V45H26V50M32 50V45H38V50M50 50V45H56V50M62 50V45H68V50M74 50V45H80V50" fill="#F4EFE6" stroke="#B8A890" stroke-width="1"/><rect x="36" y="22" width="16" height="30" fill="#F4EFE6" stroke="#B8A890" stroke-width="1"/><rect x="41" y="30" width="6" height="8" fill="#8AA6B8"/><path d="M33 22L44 6L55 22Z" fill="#C8483A" stroke="#8A2A20" stroke-width="1"/><rect x="58" y="58" width="26" height="10" fill="#B8573E"/><path d="M58 63H84M64 58V63M72 58V63M80 58V63M68 63V68M76 63V68" stroke="#E8C8A8" stroke-width=".7"/><path d="M62 58Q60 64 63 68M74 58Q72 64 75 68" stroke="#6E5A3A" stroke-width="1.6" fill="none"/></svg></div>
+      <p class="kick">History · Anping Old Fort</p>
+      <h3>Fort Mission</h3>
+      <a class="play" href="anping.html">Play</a>
+      <p class="about">Join a volunteer at the old fort and go back 400 years. Mark out Fort Zeelandia on the <b>sandbar</b>, catch the ingredients to mix <b>mortar</b>, push crates in the storehouse, watch soldiers carry bricks away to build the <b>Eternal Golden Castle</b>, let a banyan’s roots grow into the <b>south wall</b>, and help the <b>sword lions</b> (lion faces holding swords in their mouths, to keep bad luck away) find their doors.</p>
+<p class="meta"><span class="chip" data-progress="tainan-anping" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="chihkan" data-months="" data-added="2026-10-25">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F2EADA"/><rect y="70" width="88" height="18" fill="#C8B898"/><rect x="8" y="56" width="72" height="16" fill="#C0603A" stroke="#8A3E24" stroke-width="1.2"/><path d="M36 72V64Q44 56 52 64V72" fill="#5A3020"/><g stroke="#9A2A1E" stroke-width="3"><path d="M24 56V34M36 56V34M52 56V34M64 56V34"/></g><rect x="20" y="30" width="48" height="5" fill="#D8A040"/><path d="M6 30Q16 29 22 20H66Q72 29 82 30L84 26Q72 25 66 14H22Q16 25 4 26Z" fill="#B8402E" stroke="#7A2418" stroke-width="1"/><circle cx="74" cy="12" r="6" fill="#F08A40"/></svg></div>
+      <p class="kick">History · Chihkan Tower, West Central District</p>
+      <h3>Tower Mission</h3>
+      <a class="play" href="chihkan.html">Play</a>
+      <p class="about">Explore <b>Chihkan Tower</b> with a guide. Trade 15 lengths of cloth for land, see the sunset over Taijiang, build pavilions, match nine steles to stone turtles and mend the cracks.</p>
+<p class="meta"><span class="chip" data-progress="tainan-chihkan" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="confucius" data-months="" data-added="2026-10-25">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F4EEE0"/><rect y="72" width="88" height="16" fill="#C8B898"/><rect x="14" y="44" width="60" height="28" fill="#C8402E" stroke="#8A2A1E" stroke-width="1.2"/><path d="M4 46Q14 44 18 34H70Q74 44 84 46L86 40Q74 38 70 26H18Q14 38 2 40Z" fill="#7A6A5A" stroke="#4A3A2E" stroke-width="1"/><rect x="38" y="56" width="12" height="16" fill="#5A2A1E"/><rect x="24" y="12" width="40" height="14" fill="#2A2020" stroke="#D8A040" stroke-width="1.6"/><text x="44" y="23" font-size="9" font-weight="700" fill="#D8A040" text-anchor="middle">Taiwan’s first school</text></svg></div>
+      <p class="kick">History · Tainan Confucius Temple</p>
+      <h3>School Mission</h3>
+      <a class="play" href="confucius.html">Play</a>
+      <p class="about">Visit <b>Taiwan’s first school</b>. Find the school and temple, make room in the hall, read imperial plaques, arrive at 5 a.m. for a ceremony and count on an abacus.</p>
+<p class="meta"><span class="chip" data-progress="tainan-confucius" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="wumiao" data-months="" data-added="2026-10-26">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F4EEE0"/><rect y="72" width="88" height="16" fill="#C8B898"/><path d="M4 72V44Q12 34 20 42Q28 32 36 42Q44 32 52 42Q60 32 68 42Q76 34 84 44V72Z" fill="#C8402E" stroke="#8A2A1E" stroke-width="1.2"/><rect x="30" y="46" width="28" height="26" fill="#B8302A" stroke="#6A1A12" stroke-width="1.2"/><path d="M44 46V72" stroke="#6A1A12" stroke-width="1.2"/><g fill="#D8A040"><circle cx="34" cy="51" r="1.3"/><circle cx="39" cy="51" r="1.3"/><circle cx="49" cy="51" r="1.3"/><circle cx="54" cy="51" r="1.3"/><circle cx="34" cy="57" r="1.3"/><circle cx="39" cy="57" r="1.3"/><circle cx="49" cy="57" r="1.3"/><circle cx="54" cy="57" r="1.3"/><circle cx="34" cy="63" r="1.3"/><circle cx="39" cy="63" r="1.3"/><circle cx="49" cy="63" r="1.3"/><circle cx="54" cy="63" r="1.3"/></g><circle cx="44" cy="22" r="12" fill="#8A8A84" stroke="#5A5A54" stroke-width="1.6"/><text x="44" y="21" font-size="8" font-weight="900" fill="#fff" text-anchor="middle">&#x6B66;</text><text x="44" y="30" font-size="8" font-weight="900" fill="#fff" text-anchor="middle">&#x5EDF;</text></svg></div>
+      <p class="kick">History · Grand Martial Temple, West Central District</p>
+      <h3>Wumiao Mission</h3>
+      <a class="play" href="wumiao.html">Play</a>
+      <p class="about">Follow a volunteer into the <b>Grand Martial Temple</b>. Can you measure a <b>66-meter red wall</b> with buses? Find writing on the roof tiles, feed Red Hare, help an old plum tree bloom and set out the offerings.</p>
+<p class="meta"><span class="chip" data-progress="tainan-wumiao" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="eternal" data-months="" data-added="2026-10-25">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#7EB8D6"/><circle cx="44" cy="44" r="38" fill="#EED9A4"/><path d="M30 26L44 10L58 26L74 30L62 44L74 58L58 62L44 78L30 62L14 58L26 44L14 30Z" fill="#9CB878" stroke="#8A3E24" stroke-width="2.4" stroke-linejoin="round"/><path d="M36 44L54 38V42L36 48Z" fill="#3A3A40"/><circle cx="38" cy="48" r="3" fill="#8A5A3A"/><circle cx="44" cy="44" r="38" fill="none" stroke="#5A9AC0" stroke-width="5"/></svg></div>
+      <p class="kick">History · Eternal Golden Castle, Anping</p>
+      <h3>Cannon Mission</h3>
+      <a class="play" href="eternal.html">Play</a>
+      <p class="about">Help build the <b>Eternal Golden Castle</b>. Pull out four pointed corners and bridge the moat. Turn five cannons toward the sea, load one from the front and look inside for the marks of a real old cannon. Which island did the fort stand on?</p>
+<p class="meta"><span class="chip" data-progress="tainan-eternal" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="feiyan" data-months="" data-added="2026-10-31">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E4E8CC"/><rect y="70" width="88" height="18" fill="#C8BC98"/><rect x="66" y="38" width="6" height="32" fill="#8A6A4A"/><circle cx="72" cy="32" r="14" fill="#5E8A4E"/><circle cx="68" cy="28" r="13" fill="#7FA866"/><rect x="14" y="44" width="52" height="26" fill="#B8866A" stroke="#946450" stroke-width="1.4"/><path d="M14 52H66M14 60H66" stroke="#946450" stroke-width=".7"/><rect x="10" y="36" width="60" height="9" rx="2" fill="#8E8C88" stroke="#6A6864" stroke-width="1.4"/><rect x="22" y="50" width="9" height="8" fill="#5A5450"/><rect x="50" y="50" width="9" height="8" fill="#5A5450"/><rect x="36" y="54" width="9" height="16" fill="#4A4644"/><g transform="translate(30 18) rotate(-30)"><path d="M0 -12Q2 -10 2 -6V-2L13 2V5L2 3V8L5 10V12L0 11L-5 12V10L-2 8V3L-13 5V2L-2 -2V-6Q-2 -10 0 -12Z" fill="#fff" stroke="#5A6A78" stroke-width="1.2" stroke-linejoin="round"/></g></svg></div>
+      <p class="kick">Historic buildings · Feiyan Village, Yongkang</p>
+      <h3>Feiyan Mission</h3>
+      <a class="play" href="feiyan.html">Play</a>
+      <p class="about">Turn a <b>loop antenna</b> to help a pilot find a radio station at <b>Feiyan Village</b>. Add thick walls and blast-resistant doors and windows. Stop work when you find ancient fragments, call the archaeologists and leave space for the trees.</p>
+<p class="meta"><span class="chip" data-progress="tainan-feiyan" data-levels="4" hidden></span></p>
+    </article>
+    <article class="game" id="zhouting" data-months="" data-added="2026-11-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEAF0"/><rect y="68" width="88" height="20" fill="#DDD2BE"/><path d="M8 47L13 36L22 31H66L75 36L80 47Z" fill="#C47A44" stroke="#8E5228" stroke-width="1.4"/><path d="M13 36H75" stroke="#8E5228" stroke-width="1"/><rect x="10" y="47" width="68" height="21" fill="#F1E8D8" stroke="#B8A88E" stroke-width="1.2"/><path d="M10 57H78" stroke="#B8A88E" stroke-width=".8"/><g fill="#7FA6B8"><rect x="14" y="49" width="4" height="6" rx="2"/><rect x="21" y="49" width="4" height="6" rx="2"/><rect x="14" y="59" width="4" height="7" rx="2"/><rect x="21" y="59" width="4" height="7" rx="2"/><rect x="63" y="49" width="4" height="6" rx="2"/><rect x="70" y="49" width="4" height="6" rx="2"/><rect x="63" y="59" width="4" height="7" rx="2"/><rect x="70" y="59" width="4" height="7" rx="2"/><rect x="41" y="49" width="6" height="6" rx="3"/></g><rect x="37" y="58" width="14" height="2" fill="#B8A88E"/><rect x="41" y="61" width="6" height="7" fill="#5A4034"/><rect x="29" y="30" width="7" height="38" fill="#F1E8D8" stroke="#B8A88E" stroke-width="1.2"/><rect x="52" y="30" width="7" height="38" fill="#F1E8D8" stroke="#B8A88E" stroke-width="1.2"/><path d="M28 31A4.5 4.5 0 0 1 37 31Z" fill="#C47A44" stroke="#8E5228" stroke-width="1"/><path d="M51 31A4.5 4.5 0 0 1 60 31Z" fill="#C47A44" stroke="#8E5228" stroke-width="1"/><path d="M32.5 26.5V23M55.5 26.5V23" stroke="#8E5228" stroke-width="1.2"/></svg></div>
+      <p class="kick">History · National Museum of Taiwan Literature</p>
+      <h3>Office Mission</h3>
+      <a class="play" href="zhouting.html">Play</a>
+      <p class="about">How did the old prefectural offices become the <b>National Museum of Taiwan Literature</b>? Match the architect’s plans, cover the roof with copper tiles and see what survived an air raid. Build a sloped roof, then restore the mansard roof.</p>
+<p class="meta"><span class="chip" data-progress="tainan-zhouting" data-levels="5" hidden></span></p>
+    </article>
+    <article class="game" id="hayashi" data-months="" data-added="2026-11-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F3ECE0"/><rect y="76" width="88" height="12" fill="#CFC6B8"/><rect x="18" y="26" width="52" height="50" fill="#EAD6B6" stroke="#9A7C58" stroke-width="1.4"/><rect x="15" y="23" width="58" height="4" fill="#C9AE88"/><rect x="30" y="13" width="28" height="11" fill="#EAD6B6" stroke="#9A7C58" stroke-width="1.2"/><g fill="#5E6E78"><rect x="23" y="31" width="7" height="7"/><rect x="34" y="31" width="7" height="7"/><rect x="47" y="31" width="7" height="7"/><rect x="58" y="31" width="7" height="7"/><rect x="23" y="42" width="7" height="7"/><rect x="34" y="42" width="7" height="7"/><rect x="47" y="42" width="7" height="7"/><rect x="58" y="42" width="7" height="7"/><rect x="23" y="53" width="7" height="7"/><rect x="34" y="53" width="7" height="7"/><rect x="47" y="53" width="7" height="7"/><rect x="58" y="53" width="7" height="7"/><rect x="35" y="16" width="6" height="5"/><rect x="47" y="16" width="6" height="5"/></g><rect x="37" y="64" width="14" height="12" fill="#6A4A34"/><rect x="31" y="58" width="26" height="5" rx="1" fill="#2A2020"/><g stroke="#B8B0A4"><path d="M63 23V13M69 23V13" stroke-width="2"/><path d="M60 12H72" stroke-width="2.4"/><path d="M62 15.5H70" stroke-width="1.4"/></g></svg></div>
+      <p class="kick">History · Hayashi Department Store, West Central District</p>
+      <h3>Hayashi Mission</h3>
+      <a class="play" href="hayashi.html">Play</a>
+      <p class="about">Step back with Grandpa to spot the hidden sixth floor of <b>Hayashi Department Store</b>. Work the elevator, put up a rooftop torii gate, mark bullet holes and change the signs. Take down the scaffolding for opening day!</p>
+<p class="meta"><span class="chip" data-progress="tainan-hayashi" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="tait" data-months="" data-added="2026-11-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEAF0"/><rect y="70" width="88" height="18" fill="#DCCFB4"/><path d="M8 34L16 25H64L72 34Z" fill="#8E8A84" stroke="#6A665F" stroke-width="1.2" stroke-linejoin="round"/><rect x="11" y="34" width="58" height="36" fill="#FBF9F4" stroke="#C9C0B0" stroke-width="1.2"/><path d="M11 52H69" stroke="#C9C0B0" stroke-width="1"/><g fill="#D8D0C2"><rect x="15" y="37" width="8" height="12"/><rect x="26" y="37" width="8" height="12"/><rect x="37" y="37" width="8" height="12"/><rect x="48" y="37" width="8" height="12"/><rect x="59" y="37" width="7" height="12"/></g><path d="M12 46H68" stroke="#5FA58A" stroke-width="3"/><g fill="#B9AF9E"><path d="M15 70V60A4 4 0 0 1 23 60V70Z"/><path d="M26 70V60A4 4 0 0 1 34 60V70Z"/><path d="M37 70V60A4 4 0 0 1 45 60V70Z"/><path d="M48 70V60A4 4 0 0 1 56 60V70Z"/><path d="M59 70V60A4 4 0 0 1 67 60V70Z"/></g><rect x="66" y="50" width="20" height="20" fill="#B8664A" stroke="#8A4A34" stroke-width="1"/><path d="M70 50Q68 60 71 70M80 50Q83 60 79 70" stroke="#8A6A4A" stroke-width="1.6" fill="none"/><ellipse cx="76" cy="44" rx="16" ry="10" fill="#5E8C4A"/><ellipse cx="70" cy="40" rx="8" ry="5" fill="#7BA85E"/></svg></div>
+      <p class="kick">History · Tait & Co., Anping</p>
+      <h3>Trade Mission</h3>
+      <a class="play" href="tait.html">Play</a>
+      <p class="about">Load a boat with sugar, <b>camphor</b> and tea at <b>Tait & Co.</b> Build an arch and fix the bottle railing. Behind the house, watch banyan seeds lodge in the wall and take the walkway up into the treetops.</p>
+<p class="meta"><span class="chip" data-progress="tainan-tait" data-levels="5" hidden></span></p>
+    </article>
+    <article class="game" id="court" data-months="" data-added="2026-11-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEAF0"/><rect y="68" width="88" height="20" fill="#DDD2BE"/><path d="M6 48L10 40L15 37H73L78 40L82 48Z" fill="#6F7A80" stroke="#4E585E" stroke-width="1.2"/><rect x="8" y="48" width="72" height="20" fill="#F4EEE2" stroke="#B9AE9A" stroke-width="1.2"/><g fill="#7FA6B8"><rect x="44" y="51" width="4" height="7" rx="2"/><rect x="52" y="51" width="4" height="7" rx="2"/><rect x="60" y="51" width="4" height="7" rx="2"/><rect x="44" y="60" width="4" height="7" rx="2"/><rect x="52" y="60" width="4" height="7" rx="2"/><rect x="60" y="60" width="4" height="7" rx="2"/></g><rect x="21" y="25" width="14" height="12" fill="#F4EEE2" stroke="#B9AE9A" stroke-width="1.2"/><circle cx="25" cy="31" r="1.8" fill="#7FA6B8"/><circle cx="31" cy="31" r="1.8" fill="#7FA6B8"/><path d="M19 26A9 9 0 0 1 37 26Z" fill="#6F7A80" stroke="#4E585E" stroke-width="1.1"/><path d="M28 17V13" stroke="#4E585E" stroke-width="1.4"/><path d="M14 50L28 43L42 50Z" fill="#F4EEE2" stroke="#B9AE9A" stroke-width="1.1"/><g fill="#fff" stroke="#B9AE9A" stroke-width=".5"><rect x="16" y="50" width="2" height="18"/><rect x="19.5" y="50" width="2" height="18"/><rect x="23" y="50" width="2" height="18"/><rect x="26.5" y="50" width="2" height="18"/><rect x="30" y="50" width="2" height="18"/><rect x="33.5" y="50" width="2" height="18"/><rect x="37" y="50" width="2" height="18"/><rect x="40.5" y="50" width="2" height="18"/></g><rect x="68" y="56" width="8" height="12" rx="1" fill="#5A4034"/></svg></div>
+      <p class="kick">History · Judicial Museum</p>
+      <h3>Court Mission</h3>
+      <a class="play" href="court.html">Play</a>
+      <p class="about">Explore the <b>1914 courthouse</b> with a master builder. Count eight columns, let light in through eight round windows and widen a catwalk. What happened to the tower plans? Try on a robe and peek inside the courtroom and holding cell.</p>
+<p class="meta"><span class="chip" data-progress="tainan-court" data-levels="5" hidden></span></p>
+    </article>
+    <article class="game" id="koxinga" data-months="" data-added="2026-11-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EFE6D6"/><rect y="74" width="88" height="14" fill="#D8CCB8"/><rect x="18" y="44" width="52" height="30" fill="#F1E4CC" stroke="#9A7C58" stroke-width="1.4"/><path d="M10 44Q20 40 24 32H64Q68 40 78 44Z" fill="#C46A3A" stroke="#8A3A24" stroke-width="1.4"/><rect x="38" y="56" width="12" height="18" fill="#7A3A2A"/><rect x="24" y="44" width="4" height="30" fill="#B23A2E"/><rect x="60" y="44" width="4" height="30" fill="#B23A2E"/><rect x="33" y="47" width="22" height="6" fill="#2A2020" stroke="#BD9558" stroke-width="1"/><g fill="#B8B0A4" stroke="#7E766C" stroke-width=".8"><rect x="6" y="52" width="4" height="22"/><rect x="20" y="52" width="4" height="22" opacity="0"/><rect x="78" y="52" width="4" height="22"/></g><path d="M4 58H12M76 58H84" stroke="#7E766C" stroke-width="2"/></svg></div>
+      <p class="kick">Shrines · Koxinga Shrine, West Central District</p>
+      <h3>Shrine Mission</h3>
+      <a class="play" href="koxinga.html">Play</a>
+      <p class="about">See how <b>Koxinga Shrine</b> changed over the years. Turn a torii gate into a stone archway, find the plaque’s characters in a grid and rebuild the shrine. Walk quietly to <b>Taifei Shrine</b> and change the museum sign next door.</p>
+<p class="meta"><span class="chip" data-progress="tainan-koxinga" data-levels="5" hidden></span></p>
+    </article>
+    <article class="game" id="danammen" data-months="" data-added="2026-11-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEAF0"/><rect y="68" width="88" height="20" fill="#B7D08F"/><rect x="14" y="46" width="60" height="22" fill="#CFC6B6" stroke="#8E857A" stroke-width="1.2"/><path d="M14 53H74M14 60H74" stroke="#B5AA98" stroke-width=".8"/><path d="M39 68V58A5 5 0 0 1 49 58V68Z" fill="#4A3E36"/><rect x="23" y="38" width="42" height="8" fill="#F4EEE4" stroke="#B8A88E" stroke-width="1"/><path d="M26 39V46M33 39V46M40 39V46M48 39V46M55 39V46M62 39V46" stroke="#8E3E22" stroke-width="1.2"/><path d="M16 40Q22 39 25 34H63Q66 39 72 40Q68 38 65 38H23Q20 38 16 40Z" fill="#C8643A" stroke="#8E3E22" stroke-width="1"/><rect x="31" y="27" width="26" height="7" fill="#F4EEE4" stroke="#B8A88E" stroke-width="1"/><path d="M24 29Q29 28 32 22H56Q59 28 64 29Q61 27 58 27H30Q27 27 24 29Z" fill="#C8643A" stroke="#8E3E22" stroke-width="1"/><path d="M34 22H54" stroke="#8E3E22" stroke-width="1.4"/></svg></div>
+      <p class="kick">History · Great South Gate, West Central District</p>
+      <h3>South Gate Mission</h3>
+      <a class="play" href="danammen.html">Play</a>
+      <p class="about">Discover the curved outer wall of the <b>Great South Gate</b>, the last of its kind in Taiwan. Pack the wall in layers, choose a spot for the outer gate and patch the inner one. Stand up old stone tablets and rebuild the tower from a photo.</p>
+<p class="meta"><span class="chip" data-progress="tainan-danammen" data-levels="5" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:guji:結束-->
 
+  <section class="theme" id="miaoyu" aria-label="Temples">
+    <div class="head">
+      <p class="by">Theme · Temples</p>
+      <!--自動產生:主題:miaoyu:開始-->
+      <h2>Visit a temple<br>and meet Tainan’s gods</h2>
+      <p class="lead">Old temples tell stories in <b>porcelain mosaics</b>, <b>painted beams</b> and <b>plaques</b>. Join volunteers and visitors to celebrate a god’s birthday or go on a <b>pilgrimage</b>. Keep quiet so others can pray.</p>
+      <!--自動產生:主題:miaoyu:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:miaoyu:開始-->
+  <section class="games" aria-label="Temple games">
+    <article class="game" id="taizigong" data-months="10" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F6EEDF"/><rect y="74" width="88" height="14" fill="#E4D2B0"/><g transform="translate(46 84) scale(0.47)"><path d="M-18 -76Q-58 -74 -52 -46Q-46 -20 -72 -8" stroke="#E0453A" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M18 -76Q50 -98 68 -86" stroke="#E0453A" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M31 -150V-4" stroke="#8A6A3A" stroke-width="3.4" stroke-linecap="round"/><path d="M31 -166L25 -148H37Z" fill="#C9CED6" stroke="#8A6A3A" stroke-width="1"/><path d="M27 -146Q22 -138 27 -132M35 -146Q40 -138 35 -132" stroke="#E0453A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-22 -2Q-31 2 -29 8Q-23 4 -18 3ZM-4 -2Q5 2 3 8Q-3 4 -8 3Z" fill="#F5A623"/><circle cx="-13" cy="-8" r="9" fill="none" stroke="#C9402F" stroke-width="4"/><circle cx="-13" cy="-8" r="2.6" fill="#C9402F"/><path d="M4 -2Q-5 2 -3 8Q3 4 8 3ZM22 -2Q31 2 29 8Q23 4 18 3Z" fill="#F5A623"/><circle cx="13" cy="-8" r="9" fill="none" stroke="#C9402F" stroke-width="4"/><circle cx="13" cy="-8" r="2.6" fill="#C9402F"/><rect x="-11" y="-38" width="9" height="22" rx="3" fill="#D8372C"/><rect x="2" y="-38" width="9" height="22" rx="3" fill="#D8372C"/><ellipse cx="-7" cy="-16" rx="6" ry="3" fill="#A97A1E"/><ellipse cx="7" cy="-16" rx="6" ry="3" fill="#A97A1E"/><path d="M-17 -78H17L21 -34H-21Z" fill="#E8B84A" stroke="#A97A1E" stroke-width="1.4"/><rect x="-21" y="-48" width="42" height="6" rx="2" fill="#A97A1E"/><circle cx="0" cy="-62" r="6" fill="none" stroke="#A97A1E" stroke-width="1.6"/><path d="M-15 -72L-34 -66" stroke="#E8B84A" stroke-width="8" stroke-linecap="round"/><circle cx="-35" cy="-66" r="4.5" fill="#F6D3B2"/><circle cx="-46" cy="-68" r="11" fill="none" stroke="#F2C14C" stroke-width="4.5"/><path d="M15 -72L29 -60" stroke="#E8B84A" stroke-width="8" stroke-linecap="round"/><circle cx="31" cy="-59" r="4.5" fill="#F6D3B2"/><path d="M-17 -75Q0 -62 17 -75" stroke="#E0453A" stroke-width="5" fill="none"/><circle cx="-13" cy="-117" r="7" fill="#2A2020"/><circle cx="13" cy="-117" r="7" fill="#2A2020"/><circle cx="0" cy="-97" r="19" fill="#F6D3B2"/><path d="M-19 -99A19 19 0 0 1 19 -99Q9 -109 0 -104Q-9 -109 -19 -99Z" fill="#2A2020"/><circle cx="-7" cy="-95" r="2.2" fill="#2A2020"/><circle cx="7" cy="-95" r="2.2" fill="#2A2020"/><path d="M-4 -88Q0 -84.5 4 -88" stroke="#2A2020" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="-12" cy="-89" r="3.4" fill="#F2A3A0" opacity=".7"/><circle cx="12" cy="-89" r="3.4" fill="#F2A3A0" opacity=".7"/></g></svg></div>
+      <p class="kick">Temples · Xinying Taizi Temple</p>
+      <h3>Nezha Mission</h3>
+      <a class="play" href="taizigong.html">Play</a>
+      <p class="about">Join Grandma, who lives next to <b>Taizi Temple</b>, to wish Prince Nezha a happy birthday. Photograph the four <b>magic weapons</b> held by the statue on the roof, circle and pull the weeds in the <b>carp pond</b>, walk softly in the main hall, flip cards to learn about the <b>old temple</b>, count the bats on the <b>big incense burner</b>, and follow the <b>god’s sedan chair</b> back home.</p>
+<p class="meta"><span class="chip" data-progress="tainan-taizigong" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="matsu" data-months="4,5" data-added="2026-11-01">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F4EEE0"/><rect y="72" width="88" height="16" fill="#C8B898"/><path d="M6 72V44H82V72Z" fill="#C8402E" stroke="#8A2A1E" stroke-width="1.2"/><path d="M0 44L10 32H78L88 44Z" fill="#6A5A4E" stroke="#3A2E28" stroke-width="1.2"/><path d="M12 32Q4 31 2 24M76 32Q84 31 86 24" stroke="#3A2E28" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="33" y="52" width="22" height="20" fill="#B8302A" stroke="#6A1A12" stroke-width="1.2"/><path d="M44 52V72" stroke="#6A1A12" stroke-width="1.2"/><rect x="24" y="12" width="40" height="16" rx="2" fill="#D8A040" stroke="#3A2E28" stroke-width="1.2"/><rect x="27" y="15" width="34" height="10" fill="#2A2020"/><path d="M34 20H54" stroke="#D8A040" stroke-width="2.4" stroke-dasharray="5 3"/><path d="M14 72V50M74 72V50" stroke="#8A2A1E" stroke-width="3"/></svg></div>
+      <p class="kick">Temples · Grand Mazu Temple, West Central District</p>
+      <h3>Mazu Mission</h3>
+      <a class="play" href="matsu.html">Play</a>
+      <p class="about">Unroll a letter at the <b>Grand Mazu Temple</b> to see how a prince’s home became a temple. Explore four halls and find the Taiwan Campaign Stele, copy a plaque and carry <b>Mazu’s palanquin</b> through town and back.</p>
+<p class="meta"><span class="chip" data-progress="tainan-matsu" data-levels="4" hidden></span></p>
+    </article>
+    <article class="game" id="nankunshen" data-months="" data-added="2026-10-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F4EEE0"/><rect y="72" width="88" height="16" fill="#E2D4B8"/><rect x="10" y="68" width="68" height="5" fill="#B8A88A"/><rect x="16" y="44" width="56" height="24" fill="#F2E2C8"/><g fill="#C8402E"><rect x="17" y="44" width="5" height="24"/><rect x="30" y="44" width="5" height="24"/><rect x="53" y="44" width="5" height="24"/><rect x="66" y="44" width="5" height="24"/></g><rect x="37" y="49" width="14" height="19" fill="#8A2A1E"/><path d="M44 49V68" stroke="#D8A040" stroke-width="1"/><path d="M6 45Q44 50 82 45L74 34Q44 39 14 34Z" fill="#7A5A4A" stroke="#4A3A30" stroke-width="1"/><path d="M15 33Q44 37 73 33" stroke="#8A2A1E" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M15 33Q9 31 6 23M73 33Q79 31 82 23" stroke="#8A2A1E" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="29" r="2.6" fill="#C8402E"/><circle cx="34" cy="28" r="2.6" fill="#2A2A2A"/><circle cx="44" cy="27.5" r="2.8" fill="#3E7EA8"/><circle cx="54" cy="28" r="2.6" fill="#5E9A48"/><circle cx="64" cy="29" r="2.6" fill="#E0A030"/><path d="M28 78H60L56 84H32Z" fill="#C8402E" stroke="#8A2A1E" stroke-width="1"/><path d="M44 78V64" stroke="#5E3A22" stroke-width="1.4"/><path d="M45 65Q52 71 45 77Z" fill="#F4E4B0"/><circle cx="33" cy="81" r="1.4" fill="#fff"/></svg></div>
+      <p class="kick">Temples · Nankunshen Daitian Temple, Beimen</p>
+      <h3>Wangye Mission</h3>
+      <a class="play" href="nankunshen.html">Play</a>
+      <p class="about">Join Grandpa on a pilgrimage to <b>Nankunshen Daitian Temple</b>. Pass under the arch, mend a rooftop mosaic and line up to meet the <b>Five Royal Lords</b>. Complete a painted pattern, fold a paper boat and bring visiting gods back to share incense.</p>
+<p class="meta"><span class="chip" data-progress="tainan-nankunshen" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:miaoyu:結束-->
 
+  <section class="theme" id="jieqing" aria-label="Festivals">
+    <div class="head">
+      <p class="by">Theme · Festivals</p>
+      <!--自動產生:主題:jieqing:開始-->
+      <h2>Follow the lunar calendar<br>to Tainan’s festivals</h2>
+      <p class="lead">Tainan celebrates all year. Many festivals follow the lunar calendar and honor temple gods. Hear local stories and learn how to prepare and stay safe. <b>Beehive fireworks</b> are dangerous. Kids must stay far away.</p>
+      <!--自動產生:主題:jieqing:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:jieqing:開始-->
+  <section class="games" aria-label="Festival games">
+    <article class="game" id="fengpao" data-months="1,2,3" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#2E3450"/><rect y="70" width="88" height="18" fill="#5A4E48"/><path d="M18 70V30H58V70" fill="none" stroke="#8A6A3A" stroke-width="3"/><path d="M14 27H62" stroke="#8A6A3A" stroke-width="4" stroke-linecap="round"/><rect x="21" y="32" width="34" height="34" fill="#5A3E2B"/><g fill="#E8D8B0" stroke="#5A3E2B" stroke-width=".6"><path d="M27 34l4 2.3v4.6l-4 2.3-4-2.3v-4.6z"/><path d="M36 34l4 2.3v4.6l-4 2.3-4-2.3v-4.6z"/><path d="M45 34l4 2.3v4.6l-4 2.3-4-2.3v-4.6z"/><path d="M31.5 42l4 2.3v4.6l-4 2.3-4-2.3v-4.6z"/><path d="M40.5 42l4 2.3v4.6l-4 2.3-4-2.3v-4.6z"/><path d="M27 50l4 2.3v4.6l-4 2.3-4-2.3v-4.6z"/><path d="M36 50l4 2.3v4.6l-4 2.3-4-2.3v-4.6z"/><path d="M45 50l4 2.3v4.6l-4 2.3-4-2.3v-4.6z"/></g><g fill="#DB2E27"><circle cx="27" cy="38.6" r="1.6"/><circle cx="36" cy="38.6" r="1.6"/><circle cx="45" cy="38.6" r="1.6"/><circle cx="31.5" cy="46.6" r="1.6"/><circle cx="40.5" cy="46.6" r="1.6"/><circle cx="27" cy="54.6" r="1.6"/><circle cx="36" cy="54.6" r="1.6"/><circle cx="45" cy="54.6" r="1.6"/></g><g stroke="#FFD86A" stroke-width="1.6" stroke-linecap="round"><path d="M62 30l8 -8M66 40l10 -6M60 20l4 -10"/></g><g transform="translate(74 16)"><path d="M0 -6V-3" stroke="#5A3E2B"/><ellipse rx="5" ry="6" fill="#F04A3A"/></g></svg></div>
+      <p class="kick">Festivals · Yanshui beehive fireworks</p>
+      <h3>Safety Mission</h3>
+      <a class="play" href="fengpao.html">Play</a>
+      <p class="about">Join Great-uncle, who lives in <b>Yanshui</b>. Hear the old story at <b>Yanshui Wu Temple</b> (Guan Gong’s temple), help Great-uncle put on his <b>safety gear</b>, measure a safe distance with a tape measure, draw a <b>beehive</b> design on paper, find the rocket racks with a <b>safety check mark</b>, and sweep up afterward. Beehive fireworks are very dangerous. Children must not go near them.</p>
+<p class="meta"><span class="chip" data-progress="tainan-fengpao" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="pujidian" data-months="1" data-added="2026-12-20">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#2B3558"/><circle cx="20" cy="12" r="1" fill="#fff"/><circle cx="70" cy="10" r="1" fill="#fff"/><g transform="translate(44 80)"><rect x="-26" y="-18" width="52" height="18" fill="#8E3B34"/><rect x="-8" y="-14" width="16" height="14" fill="#F2C879"/><path d="M0 -14V0" stroke="#8E3B34"/><path d="M-34 -19Q-24 -21 -18 -28H18Q24 -21 34 -19L30 -16H-30Z" fill="#C96A3C"/><path d="M-20 -28Q-12 -32 0 -32T20 -28" stroke="#E7A25C" stroke-width="2" fill="none"/></g><rect y="80" width="88" height="8" fill="#1F2742"/><path d="M0 8Q44 20 88 8" stroke="#E9C77A" fill="none"/><g transform="translate(18 26)"><path d="M0 -16V-8" stroke="#E9C77A"/><circle r="10.8" fill="#FFE2A0" opacity=".22"/><circle r="8" fill="#FFF4DC"/><path d="M-6.4 -4.8Q0 -2.4 6.4 -4.8L7.6 -2.4Q0 0 -7.6 -2.4Z" fill="#3E8E7E"/><path d="M-8 0Q0 2.4 8 0L7.7 2.2Q0 4.8 -7.7 2.2Z" fill="#E9A13B"/><path d="M-6.6 4.6Q0 6.8 6.6 4.6L4.8 6.4Q0 8.4 -4.8 6.4Z" fill="#DB2E27"/><rect x="-2.8" y="-10" width="5.6" height="4" rx="1" fill="#B8862E"/><rect x="-2.8" y="6" width="5.6" height="4" rx="1" fill="#B8862E"/><path d="M0 10v6" stroke="#DB2E27" stroke-width="2"/></g><g transform="translate(70 26)"><path d="M0 -16V-8" stroke="#E9C77A"/><circle r="10.8" fill="#FFE2A0" opacity=".22"/><circle r="8" fill="#FFF4DC"/><path d="M-6.4 -4.8Q0 -2.4 6.4 -4.8L7.6 -2.4Q0 0 -7.6 -2.4Z" fill="#E9A13B"/><path d="M-8 0Q0 2.4 8 0L7.7 2.2Q0 4.8 -7.7 2.2Z" fill="#4A78B5"/><path d="M-6.6 4.6Q0 6.8 6.6 4.6L4.8 6.4Q0 8.4 -4.8 6.4Z" fill="#3E8E7E"/><rect x="-2.8" y="-10" width="5.6" height="4" rx="1" fill="#B8862E"/><rect x="-2.8" y="6" width="5.6" height="4" rx="1" fill="#B8862E"/><path d="M0 10v6" stroke="#DB2E27" stroke-width="2"/></g><g transform="translate(44 31)"><path d="M0 -22V-14" stroke="#E9C77A"/><circle r="18.9" fill="#FFE2A0" opacity=".22"/><circle r="14" fill="#FFF4DC"/><path d="M-11.2 -8.4Q0 -4.2 11.2 -8.4L13.3 -4.2Q0 0 -13.3 -4.2Z" fill="#DB2E27"/><path d="M-14 0Q0 4.2 14 0L13.4 3.9Q0 8.4 -13.4 3.9Z" fill="#E9A13B"/><path d="M-11.5 8.0Q0 11.9 11.5 8.0L8.4 11.2Q0 14.7 -8.4 11.2Z" fill="#4A78B5"/><rect x="-4.9" y="-16" width="9.8" height="4" rx="1" fill="#B8862E"/><rect x="-4.9" y="12" width="9.8" height="4" rx="1" fill="#B8862E"/><path d="M0 16v6" stroke="#DB2E27" stroke-width="2"/></g></svg></div>
+      <p class="kick">Festivals · Puji Lantern Festival</p>
+      <h3>Lantern Mission</h3>
+      <a class="play" href="pujidian.html">Play</a>
+      <p class="about">Join a volunteer who grew up near <b>Puji Temple</b>. Paint a <b>lantern</b>, team up with the neighbors and hang a <b>tunnel of lanterns</b> on Guohua Street. Patch torn lanterns on a rainy night. When the Wangye deity returns, <b>open the temple doors</b>. Can you spot your own lantern in the sea of lights?</p>
+<p class="meta"><span class="chip" data-progress="tainan-pujidian" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:jieqing:結束-->
 
+  <section class="theme" id="shuiguo" aria-label="Fruit">
+    <div class="head">
+      <p class="by">Theme · Fruit</p>
+      <!--自動產生:主題:shuiguo:開始-->
+      <h2>Tainan’s fruit,<br>starting on the farm</h2>
+      <p class="lead">Fruit grows in Tainan all year round. Start at the <b>farm</b>. Why does each fruit grow here? How does it grow? What do farmers do each season, and how can you enjoy the fruit?</p>
+      <!--自動產生:主題:shuiguo:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:shuiguo:開始-->
+  <section class="games" aria-label="Fruit games">
+    <article class="game" id="lingjiao" data-months="9,10,11" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E4F1F4"/><rect y="58" width="88" height="30" fill="#8FC3CF"/><g fill="#5C9A3E" stroke="#3F7A2C" stroke-width=".6"><path d="M14 62L18 56L22 62L18 66Z"/><path d="M22 62L28 58L32 63L26 66Z"/><path d="M6 63L11 59L15 63L10 67Z"/><path d="M62 70L67 65L72 70L67 74Z"/><path d="M71 70L77 66L82 71L76 74Z"/></g><g transform="translate(44 38) scale(2.3)"><path d="M-6 -4Q-12 -7 -17 0Q-12 -2 -6 1ZM6 -4Q12 -7 17 0Q12 -2 6 1Z" fill="#8E3346"/><path d="M-7 -3Q-8 6 0 8Q8 6 7 -3Q4 -7 0 -7Q-4 -7 -7 -3Z" fill="#8E3346"/><rect x="-1.6" y="-10" width="3.2" height="3.6" rx="1" fill="#5A4030"/><path d="M-4 -3Q-4.5 2 -1.5 4.5" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" fill="none" stroke-linecap="round"/></g></svg></div>
+      <p class="kick">Fruit · Guantian water caltrop</p>
+      <h3>Water Caltrop Mission</h3>
+      <a class="play" href="lingjiao.html">Play</a>
+      <p class="about">Join Grandma, who grows water caltrops in <b>Guantian</b>, from June to October. Zoom in to see water from <b>Wushantou Reservoir</b> flow into the fields, lift the leaves to find <b>water caltrops</b> (a horned nut that grows under water), help a <b>jacana</b> dad keep his chicks out of the rain, then press the horns and sort the nuts in water into <b>hard</b> and <b>tender</b> ones.</p>
+<p class="meta"><span class="chip" data-progress="tainan-lingjiao" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="avocado" data-months="6,7,8,9,10,11,12,1,2" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EEF4EC"/><rect y="66" width="88" height="22" fill="#DCE7D2"/><g transform="translate(29 46) scale(2)"><path d="M0 -12V-17" stroke="#5E8A3A" stroke-width="2" stroke-linecap="round"/><path d="M0 -13C4 -13 5.5 -8 6.5 -3C10 3 10.5 14 0 14C-10.5 14 -10 3 -6.5 -3C-5.5 -8 -4 -13 0 -13Z" fill="#4F7A2E" stroke="#2C461B" stroke-width=".8"/><circle cx="2" cy="1" r=".9" fill="#EDE27E"/><circle cx="-3" cy="6" r=".9" fill="#EDE27E"/><circle cx="4" cy="8" r=".9" fill="#EDE27E"/><circle cx="-1" cy="-5" r=".9" fill="#EDE27E"/><path d="M-4 -4Q-6 2 -4 8" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" fill="none" stroke-linecap="round"/></g><g transform="translate(61 50) scale(1.75)"><path d="M0 -13C4 -13 5.5 -8 6.5 -3C10 3 10.5 14 0 14C-10.5 14 -10 3 -6.5 -3C-5.5 -8 -4 -13 0 -13Z" fill="#33521F"/><path d="M0 -13C4 -13 5.5 -8 6.5 -3C10 3 10.5 14 0 14C-10.5 14 -10 3 -6.5 -3C-5.5 -8 -4 -13 0 -13Z" transform="translate(0 .8) scale(.86)" fill="#BFD46A"/><path d="M0 -13C4 -13 5.5 -8 6.5 -3C10 3 10.5 14 0 14C-10.5 14 -10 3 -6.5 -3C-5.5 -8 -4 -13 0 -13Z" transform="translate(0 1.4) scale(.7)" fill="#ECE8A8"/><circle cy="5" r="4.8" fill="#8A5A36"/></g></svg></div>
+      <p class="kick">Fruit · Danei avocado</p>
+      <h3>Avocado Mission</h3>
+      <a class="play" href="avocado.html">Play</a>
+      <p class="about">Join an uncle who grows avocados in <b>Danei</b>, from January to October. <b>Graft</b> on a tasty kind, draw paths for the <b>bees</b> to carry pollen, pick off extra baby fruit, dig to see the shallow <b>roots</b>, snip ripe avocados off the stem, and find the place where avocados <b>get soft</b>.</p>
+<p class="meta"><span class="chip" data-progress="tainan-avocado" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="pomelo" data-months="10,11" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EEF4EC"/><rect y="66" width="88" height="22" fill="#DCE7D2"/><g transform="translate(30 50) scale(1.25)"><ellipse rx="18" ry="15.5" fill="#F0DC72" stroke="#B7A24A" stroke-width=".8"/><path d="M-2 -15Q0 -17 2 -15" stroke="#7A8A3A" stroke-width="1.6" fill="none"/><path d="M-11 -6Q-13 0 -10 6" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(64 50)"><circle r="18" fill="#F0DC72" stroke="#B7A24A" stroke-width=".8"/><circle r="15.6" fill="#FBF7EA"/><circle r="11" fill="#F4EEDB" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L11.0 0.0" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L9.9 4.8" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L6.9 8.6" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L2.4 10.7" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L-2.4 10.7" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L-6.9 8.6" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L-9.9 4.8" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L-11.0 0.0" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L-9.9 -4.8" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L-6.9 -8.6" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L-2.4 -10.7" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L2.4 -10.7" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L6.9 -8.6" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L9.9 -4.8" stroke="#E2D7BA" stroke-width=".6"/></g></svg></div>
+      <p class="kick">Fruit · Madou big pomelo</p>
+      <h3>White Pomelo Mission</h3>
+      <a class="play" href="pomelo.html">Play</a>
+      <p class="about">Join an aunt who grows pomelos in <b>Madou</b>, from winter to fall. <b>Prune</b> branches with shears, follow the smell to find <b>pomelo flowers</b>, cover the fruit with <b>paper bags</b>, keep the soil from getting too wet or too dry, pick the fruit at <b>Shuangjiang</b> by holding it and cutting twice, and peel the thick skin.</p>
+<p class="meta"><span class="chip" data-progress="tainan-pomelo" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="coffee" data-months="9,10,11,12,1,2,3" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F1F0E2"/><rect y="66" width="88" height="22" fill="#D8DDB8"/><path d="M6 30Q44 22 82 32" stroke="#7A5A3A" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="18" cy="22" rx="12" ry="5" fill="#4E8A3A" transform="rotate(-20 18 22)"/><ellipse cx="70" cy="22" rx="12" ry="5" fill="#3C6E2C" transform="rotate(20 70 22)"/><g fill="#C8323A" stroke="#8E1F26" stroke-width="1"><ellipse cx="30" cy="46" rx="9" ry="10"/><ellipse cx="46" cy="50" rx="9" ry="10"/><ellipse cx="62" cy="46" rx="9" ry="10"/></g><ellipse cx="46" cy="66" rx="8" ry="9" fill="#8DB24E" stroke="#5E7A30" stroke-width="1"/><path d="M27 42Q26 46 28 50M43 46Q42 50 44 54M59 42Q58 46 60 50" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+      <p class="kick">Fruit · Dongshan coffee</p>
+      <h3>Coffee Mission</h3>
+      <a class="play" href="coffee.html">Play</a>
+      <p class="about">Join a young farmer who grows coffee in <b>Dongshan</b>. Piece together the first coffee tree on <b>Mt. Kantou</b>, push the leaves aside to pick only <b>red</b> coffee cherries, twist one open to find two <b>seeds</b>, dry the cherries in the sun, shake a net to <b>roast the beans</b>, and drive up <b>Route 175</b> to the coffee festival.</p>
+<p class="meta"><span class="chip" data-progress="tainan-coffee" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="strawberry" data-months="11,12,1,2,3,4" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F4EEE8"/><rect y="66" width="88" height="22" fill="#E6CF8A"/><g transform="translate(44 18) scale(1.7)"><path d="M0 2C-10 2 -12 10 -10 16C-7 25 -2 30 0 32C2 30 7 25 10 16C12 10 10 2 0 2Z" fill="#E0303A" stroke="#A21E28" stroke-width="1"/><g fill="#F4D35E"><ellipse cx="-5" cy="8" rx=".9" ry="1.3"/><ellipse cx="0" cy="7" rx=".9" ry="1.3"/><ellipse cx="5" cy="8" rx=".9" ry="1.3"/><ellipse cx="-7" cy="14" rx=".9" ry="1.3"/><ellipse cx="-2" cy="13" rx=".9" ry="1.3"/><ellipse cx="3" cy="13" rx=".9" ry="1.3"/><ellipse cx="7" cy="14" rx=".9" ry="1.3"/><ellipse cx="-5" cy="20" rx=".9" ry="1.3"/><ellipse cx="0" cy="19" rx=".9" ry="1.3"/><ellipse cx="5" cy="20" rx=".9" ry="1.3"/><ellipse cx="0" cy="25" rx=".9" ry="1.3"/></g><path d="M0 3L-8 -1L-4 3L-9 6L-2 5L0 8L2 5L9 6L4 3L8 -1Z" fill="#3A7A2C"/></g></svg></div>
+      <p class="kick">Fruit · Shanhua strawberry</p>
+      <h3>Strawberry Mission</h3>
+      <a class="play" href="strawberry.html">Play</a>
+      <p class="about">Join an aunt who grows strawberries in <b>Shanhua</b>. In summer, root the baby plants from the <b>runners</b> in pots. In September, plant them on high beds and lay down <b>straw</b>. Pull off the petals to watch a strawberry grow, <b>snap</b> ripe ones upward to pick them, pack them in boxes, and find “<b>Dahu in the north, Shanhua in the south</b>” on a map of Taiwan.</p>
+<p class="meta"><span class="chip" data-progress="tainan-strawberry" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="ume" data-months="12,1,2,3,4" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F0F2EA"/><rect y="68" width="88" height="20" fill="#D2D8BE"/><path d="M6 56Q30 44 52 46Q66 40 80 26" stroke="#6E4A3A" stroke-width="3.4" fill="none" stroke-linecap="round"/><g fill="#fff" stroke="#E2CDD2" stroke-width=".6"><circle cx="22" cy="42" r="3.6"/><circle cx="28" cy="46" r="3.6"/><circle cx="25" cy="52" r="3.6"/><circle cx="19" cy="52" r="3.6"/><circle cx="16" cy="46" r="3.6"/></g><circle cx="22" cy="48" r="2" fill="#E8B830"/><g fill="#fff" stroke="#E2CDD2" stroke-width=".6"><circle cx="64" cy="30" r="3"/><circle cx="69" cy="33" r="3"/><circle cx="67" cy="38" r="3"/><circle cx="61" cy="38" r="3"/><circle cx="59" cy="33" r="3"/></g><circle cx="64" cy="35" r="1.6" fill="#E8B830"/><circle cx="50" cy="66" r="9" fill="#9CC25A" stroke="#6E8A30" stroke-width="1"/><circle cx="66" cy="68" r="8" fill="#B8C65A" stroke="#6E8A30" stroke-width="1"/></svg></div>
+      <p class="kick">Fruit · Meiling plum</p>
+      <h3>Ume Plum Mission</h3>
+      <a class="play" href="ume.html">Play</a>
+      <p class="about">Join an uncle who grows plums in <b>Meiling</b>. Change the “Banana Mountain” sign to <b>Meiling</b> (Plum Ridge), bring in <b>cold air</b> to open the blossoms all over the hill, hold an umbrella over the flowers, gently pick <b>green plums</b> without breaking branches, make crunchy pickled plums and jam, and cook a pot of <b>plum chicken soup</b>.</p>
+<p class="meta"><span class="chip" data-progress="tainan-ume" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="ponkan" data-months="10,11,12,1" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F2F1E4"/><rect y="66" width="88" height="22" fill="#D8DDB8"/><path d="M4 22Q44 12 84 24" stroke="#6E4A3A" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="16" rx="12" ry="5" fill="#4E8A3A" transform="rotate(-15 20 16)"/><ellipse cx="68" cy="16" rx="12" ry="5" fill="#3C6E2C" transform="rotate(15 68 16)"/><g stroke="rgba(60,50,20,.45)" stroke-width="1"><path d="M14 52C14 40 22 37 27 36Q30 33 33 36C38 37 46 40 46 52C46 62 38 66 30 66C22 66 14 62 14 52Z" fill="#7AA446"/><path d="M42 54C42 42 50 39 55 38Q58 35 61 38C66 39 74 42 74 54C74 64 66 68 58 68C50 68 42 64 42 54Z" fill="#9AA43E"/></g><path d="M30 35L27 32M30 35L33 32M58 37L55 34M58 37L61 34" stroke="#3C6E2C" stroke-width="1.6" stroke-linecap="round"/><path d="M21 46Q19 52 22 58M49 48Q47 54 50 60" stroke="#fff" stroke-opacity=".45" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div>
+      <p class="kick">Fruit · Dongshan ponkan</p>
+      <h3>Ponkan Mission</h3>
+      <a class="play" href="ponkan.html">Play</a>
+      <p class="about">Join an uncle who grows ponkan mandarins in <b>Dongshan</b>. Prop up branches with <b>bamboo poles</b> before a typhoon, move the sun to see that <b>green ponkans</b> are ripe even while their skin is green, sort them by <b>size</b> on a tilting board, turn them over to find bad ones, weigh <b>one catty</b> (600 grams) at a fruit stand, and share the segments with everyone.</p>
+<p class="meta"><span class="chip" data-progress="tainan-ponkan" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="pineapple" data-months="4,5,6" data-added="2026-10-21">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F3EED8"/><rect y="68" width="88" height="20" fill="#C8794E" opacity=".55"/><g fill="#5E8E4A"><path d="M44 72L14 54L42 68Z"/><path d="M44 72L74 54L46 68Z"/><path d="M44 72L22 46L44 66Z" fill="#3F6E34"/><path d="M44 72L66 46L44 66Z" fill="#3F6E34"/></g><path d="M44 24L34 6L40 18L39 2L44 17L49 2L48 18L54 6Z" fill="#4E8A3A" stroke="#2F6A2A" stroke-width="1" stroke-linejoin="round"/><ellipse cx="44" cy="44" rx="15" ry="21" fill="#E8B83A" stroke="#9A6A20" stroke-width="1.4"/><g stroke="#9A6A20" stroke-width="1.2" fill="none"><path d="M36 33l3 3 3-3M46 33l3 3 3-3M31 41l3 3 3-3M41 41l3 3 3-3M51 41l3 3 3-3M36 49l3 3 3-3M46 49l3 3 3-3M41 57l3 3 3-3"/></g><path d="M36 36Q33 44 36 54" stroke="#fff" stroke-opacity=".45" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div>
+      <p class="kick">Fruit · Guanmiao pineapples</p>
+      <h3>Ong-lai Mission</h3>
+      <a class="play" href="pineapple.html">Play</a>
+      <p class="about">Join Grandma in <b>Guanmiao</b>. Step over the sill at <b>Shanxi Temple</b>. Trace a ray to a <b>sunny slope</b> and time the <b>flowers</b> for a spring crop. Toss fruit onto the truck. At the <b>Guanmiao Farmers’ Association</b>, sort out cracked fruit and pack the rest.</p>
+<p class="meta"><span class="chip" data-progress="tainan-pineapple" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="sugarapple" data-months="7,8,9" data-added="2026-10-31">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EEF2DE"/><rect y="70" width="88" height="18" fill="#D8BE88" opacity=".7"/><path d="M14 14Q44 6 76 16" stroke="#8A6446" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="66" cy="14" rx="9" ry="4" transform="rotate(-15 66 14)" fill="#5E9A44" stroke="#3E7030" stroke-width="1"/><ellipse cx="22" cy="12" rx="9" ry="4" transform="rotate(20 22 12)" fill="#5E9A44" stroke="#3E7030" stroke-width="1"/><path d="M44 10V22" stroke="#8A6446" stroke-width="3" stroke-linecap="round"/><path d="M44 21C62 20 68 40 60 54C55 62 48 70 44 70C40 70 33 62 28 54C20 40 26 20 44 21Z" fill="#F2E0A6" stroke="#9AAE5E" stroke-width="1.6"/><g fill="#C8D88A" stroke="#9AAE5E" stroke-width="1"><circle cx="36" cy="30" r="5.4"/><circle cx="47" cy="29" r="5.4"/><circle cx="56" cy="34" r="5"/><circle cx="31" cy="40" r="5.4"/><circle cx="42" cy="39" r="5.4"/><circle cx="53" cy="44" r="5.4"/><circle cx="35" cy="50" r="5.4"/><circle cx="46" cy="50" r="5.4"/><circle cx="56" cy="54" r="4.4"/><circle cx="40" cy="60" r="5"/><circle cx="50" cy="61" r="4.6"/><circle cx="31" cy="58" r="3.6"/><circle cx="27" cy="46" r="3.2"/><circle cx="60" cy="44" r="3.4"/></g><path d="M33 28Q29 36 31 44" stroke="#fff" stroke-opacity=".5" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></div>
+      <p class="kick">Fruit · Guiren sugar apples</p>
+      <h3>Sugar Apple Mission</h3>
+      <a class="play" href="sugarapple.html">Play</a>
+      <p class="about">Join Uncle in <b>Guiren</b>. Pour water to find the sandy soil of <b>Lunding</b>. Trim thick branches and pollinate flowers with a <b>fine brush</b>. Plan when to thin, bag and pick. Look between the <b>scales</b> for color and set the temperature to soften fruit in two days.</p>
+<p class="meta"><span class="chip" data-progress="tainan-sugarapple" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="starfruit" data-months="10,11,12,1,2,3" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F2F4E6"/><rect y="68" width="88" height="20" fill="#CFE0A8"/><path d="M8 47Q10 31 34 31Q54 30 62 41Q65 46 62 51Q54 62 34 61Q10 61 8 47Z" fill="#F4CC3E" stroke="#C89A1E" stroke-width="1.6"/><path d="M10 46Q36 43 63 46M12 38Q36 33 61 41M12 55Q36 59 61 51" stroke="#C89A1E" stroke-width="1.3" fill="none" opacity=".8"/><path d="M8 47H3" stroke="#7A5A30" stroke-width="2.4" stroke-linecap="round"/><path d="M70 50L73 57.5L81 58L75 63L77 71L70 67L63 71L65 63L59 58L67 57.5Z" fill="#F8DC60" stroke="#C89A1E" stroke-width="1.4" stroke-linejoin="round"/><circle cx="70" cy="62" r="1.4" fill="#E8B830"/><rect x="66" y="12" width="12" height="17" rx="2" fill="#FFFDF4" stroke="#BFB49A" stroke-width="1.2"/><path d="M72 6V12" stroke="#7A5A30" stroke-width="1.6"/></svg></div>
+      <p class="kick">Fruit · Star fruit in Nanxi</p>
+      <h3>Star Mission</h3>
+      <a class="play" href="starfruit.html">Play</a>
+      <p class="about">Walk down <b>Star Fruit Road</b> with a grower. Cut a star, hang traps, bag the fruit, pick up fallen fruit and check the harvest before it goes overseas.</p>
+<p class="meta"><span class="chip" data-progress="tainan-starfruit" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="jujube" data-months="1" data-added="2026-12-10">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EEF2DE"/><rect y="72" width="88" height="16" fill="#D8BE88" opacity=".7"/><path d="M8 18Q40 8 80 20" stroke="#7A5236" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="12" rx="10" ry="4.5" transform="rotate(-12 22 12)" fill="#5E8E4A"/><ellipse cx="68" cy="13" rx="10" ry="4.5" transform="rotate(16 68 13)" fill="#76A55C"/><path d="M34 14V26M58 15V30" stroke="#4E3424" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="34" cy="46" rx="17" ry="20" fill="#BFDC8C" stroke="#4E6A32" stroke-width="1.6"/><ellipse cx="27" cy="38" rx="4" ry="6.5" fill="#fff" opacity=".55"/><ellipse cx="60" cy="52" rx="14" ry="17" fill="#A8CC74" stroke="#4E6A32" stroke-width="1.6"/><ellipse cx="55" cy="45" rx="3.4" ry="5.5" fill="#fff" opacity=".5"/></svg></div>
+      <p class="kick">Fruit · Nanhua jujubes</p>
+      <h3>Jujube Mission</h3>
+      <a class="play" href="jujube.html">Play</a>
+      <p class="about">Spend a year with a <b>jujube</b> grower in <b>Nanhua</b>. Use a color chart to pick pale green fruit and sort it by weight. Saw through the trunk 30 cm above the ground and switch on lights on summer nights. Pair morning and afternoon blooms, then cover the trees with a net before a typhoon arrives.</p>
+<p class="meta"><span class="chip" data-progress="tainan-jujube" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:shuiguo:結束-->
+
+  <section class="theme" id="daomi" aria-label="Rice">
+    <div class="head">
+      <p class="by">Theme · Rice</p>
+      <!--自動產生:主題:daomi:開始-->
+      <h2>One grain of rice,<br>from field to bowl</h2>
+      <p class="lead">Warm Tainan grows rice twice a year. The <b>second rice crop</b> bows and turns gold in October. Follow farmers through the mid-November harvest, drying and milling to see how rice reaches your bowl.</p>
+      <!--自動產生:主題:daomi:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:daomi:開始-->
+  <section class="games" aria-label="Rice games">
+    <article class="game" id="rice" data-months="6,10,11" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F2F1E4"/><rect y="64" width="88" height="24" fill="#E8C55A"/><path d="M0 64H88" stroke="#C4952C" stroke-width="1.4"/><path d="M30 86Q32 50 40 24" stroke="#A89A3A" stroke-width="2.4" fill="none"/><path d="M33 70Q18 54 14 40Q26 54 35 62Z" fill="#5E9A46"/><g transform="translate(40 24)"><path d="M0 0L30 20" stroke="#A89A3A" stroke-width="1.4"/><g fill="#E2B23C" stroke="#B98A24" stroke-width=".5"><ellipse cx="6" cy="0" rx="4.4" ry="2.5" transform="rotate(60 6 0)"/><ellipse cx="7" cy="8" rx="4.4" ry="2.5" transform="rotate(10 7 8)"/><ellipse cx="14" cy="5" rx="4.4" ry="2.5" transform="rotate(60 14 5)"/><ellipse cx="15" cy="13" rx="4.4" ry="2.5" transform="rotate(10 15 13)"/><ellipse cx="22" cy="11" rx="4.4" ry="2.5" transform="rotate(60 22 11)"/><ellipse cx="23" cy="19" rx="4.4" ry="2.5" transform="rotate(10 23 19)"/><ellipse cx="30" cy="17" rx="4.4" ry="2.5" transform="rotate(60 30 17)"/></g></g><g transform="translate(70 70)"><path d="M-12 0H12A12 10 0 0 1 -12 0Z" fill="#FBF8F0" stroke="#C9A774" stroke-width="1.2"/><path d="M-9 0Q-5 -6 0 -2Q5 -7 9 0" fill="#FBF8F0" stroke="#CFC6B2" stroke-width="1"/></g></svg></div>
+      <p class="kick">Rice · Jingliao, Houbi</p>
+      <h3>Rice Harvest Mission</h3>
+      <a class="play" href="rice.html">Play</a>
+      <p class="about">Join Grandpa, a rice farmer in <b>Jingliao</b>, from the old street to the fields. Dip white cloth into an <b>indigo dye pot</b> to learn where the name Jingliao comes from, lift the rice to find the <b>fullest heads</b>, drive a <b>harvester</b> across the whole field, beat the grain loose in a <b>threshing tub</b>, spread it flat in the <b>drying yard</b>, and rub it until it turns into <b>white rice</b>.</p>
+<p class="meta"><span class="chip" data-progress="tainan-rice" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:daomi:結束-->
+
+  <section class="theme" id="yangzhi" aria-label="Fish farms">
+    <div class="head">
+      <p class="by">Theme · Fish farms</p>
+      <!--自動產生:主題:yangzhi:開始-->
+      <h2>Along Tainan’s coast,<br>square fish ponds</h2>
+      <p class="lead">Coastal Tainan is dotted with <b>fish ponds</b>. About half of Taiwan’s <b>milkfish</b> are raised here. Look for <b>oyster racks</b> in the <b>lagoons</b>. Follow farmers from pond to plate.</p>
+      <!--自動產生:主題:yangzhi:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:yangzhi:開始-->
+  <section class="games" aria-label="Fish farm games">
+    <article class="game" id="milkfish" data-months="8,9,10,11,12" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E8F3F6"/><rect y="58" width="88" height="30" fill="#8CCBDA"/><path d="M0 64Q11 60 22 64T44 64T66 64T88 64" stroke="#B9E2EA" stroke-width="1.6" fill="none"/><g transform="translate(44 44) scale(1.15)"><path d="M-28 0L-40 -11L-35 0L-40 11Z" fill="#8EA2AE" stroke="#5E7684" stroke-width=".6"/><path d="M-30 0Q-10 -12 16 -7Q27 -4 31 0Q27 4 16 7Q-10 12 -30 0Z" fill="#E6EEF2" stroke="#5E7684" stroke-width=".8"/><path d="M-30 0Q-10 -12 16 -7Q27 -4 31 0Q14 -2 -30 0Z" fill="#8EA6B4"/><path d="M-6 -9L0 -15L6 -8Z" fill="#8EA6B4"/><circle cx="23" cy="-1.6" r="2.6" fill="#fff" stroke="#5E7684" stroke-width=".5"/><circle cx="23.4" cy="-1.6" r="1.5" fill="#2A2020"/></g></svg></div>
+      <p class="kick">Fish farms · Xuejia milkfish</p>
+      <h3>Milkfish Mission</h3>
+      <a class="play" href="milkfish.html">Play</a>
+      <p class="about">Join an uncle who raises milkfish in <b>Xuejia</b>. Scoop up <b>baby fish</b> from below, draw circles so the fish can eat the <b>algae</b>, pull the net from both sides to bring in the fish, herd small fish into a <b>winter ditch</b> when a cold snap comes, scrape off scales at the fish stall, and pick the <b>bones</b> out of your milkfish at breakfast.</p>
+<p class="meta"><span class="chip" data-progress="tainan-milkfish" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="oyster" data-months="3,4,5,6" data-added="2026-11-01">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EEF6F8"/><rect y="30" width="88" height="58" fill="#A8D4E4"/><path d="M0 36Q11 32 22 36T44 36T66 36T88 36" stroke="#D6ECF4" stroke-width="1.6" fill="none"/><rect y="78" width="88" height="10" fill="#9A7A58"/><rect x="14" y="25" width="60" height="8" rx="4" fill="#C8A868" stroke="#8A6A3A" stroke-width="1.4"/><path d="M14 29H74" stroke="#8A6A3A" stroke-width=".7"/><g stroke="#6A5A48" stroke-width="1.4"><path d="M26 33V72"/><path d="M44 33V72"/><path d="M62 33V72"/></g><g fill="#E6DED0" stroke="#8A8070" stroke-width="1"><path d="M20 42Q20 36 26 35Q32 36 32 42Q26 47 20 42Z"/><path d="M38 42Q38 36 44 35Q50 36 50 42Q44 47 38 42Z"/><path d="M56 42Q56 36 62 35Q68 36 68 42Q62 47 56 42Z"/><path d="M22 54Q22 48 28 47Q34 48 34 54Q28 59 22 54Z"/><path d="M40 54Q40 48 46 47Q52 48 52 54Q46 59 40 54Z"/><path d="M58 54Q58 48 64 47Q70 48 70 54Q64 59 58 54Z"/><path d="M20 66Q20 60 26 59Q32 60 32 66Q26 71 20 66Z"/><path d="M38 66Q38 60 44 59Q50 60 50 66Q44 71 38 66Z"/><path d="M56 66Q56 60 62 59Q68 60 68 66Q62 71 56 66Z"/></g></svg></div>
+      <p class="kick">Aquaculture · Qigu Lagoon</p>
+      <h3>Oyster Mission</h3>
+      <a class="play" href="oyster.html">Play</a>
+      <p class="about">Sail into <b>Qigu Lagoon</b> with the captain. Mark shallow water with poles and play a hungry <b>black porgy</b> looking for holes in the net. Watch oysters filter seawater, then string shells together and hang them on the racks.</p>
+<p class="meta"><span class="chip" data-progress="tainan-oyster" data-levels="4" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:yangzhi:結束-->
+
+  <section class="theme" id="houniao" aria-label="Birds">
+    <div class="head">
+      <p class="by">Theme · Birds</p>
+      <!--自動產生:主題:houniao:開始-->
+      <h2>Winter and summer,<br>birds fly to Tainan</h2>
+      <p class="lead">Each fall, birds fly south to winter in Tainan’s river mouths, lagoons and wetlands. Over half the world’s <b>black-faced spoonbills</b> spend winter in Taiwan. In summer other birds fly north to nest here. Learn to watch quietly without disturbing them.</p>
+      <!--自動產生:主題:houniao:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:houniao:開始-->
+  <section class="games" aria-label="Bird games">
+    <article class="game" id="heipi" data-months="10,11,12,1,2,3" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEFF3"/><circle cx="68" cy="20" r="8" fill="#F3D38A"/><rect y="64" width="88" height="24" fill="#DCC9A3"/><path d="M48 54L46 70M56 54L58 70" stroke="#2A2020" stroke-width="2.6" stroke-linecap="round"/><path d="M40 46Q32 38 34 28" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="52" cy="48" rx="17" ry="10" fill="#FFFFFF"/><circle cx="34" cy="26" r="7" fill="#FFFFFF"/><path d="M34 19A7 7 0 0 0 34 33Q30 31 28 26Q30 21 34 19Z" fill="#2A2020"/><path d="M29 24L14 28Q8 30 9 34Q11 37 16 34L29 29Z" fill="#2A2020"/></svg></div>
+      <p class="kick">Birds · Black-faced spoonbill</p>
+      <h3>Heipi’s Winter Mission</h3>
+      <a class="play" href="heipi.html">Play</a>
+      <p class="about">Meet <b>Heipi</b>, a black-faced spoonbill. From the <b>bird hide</b>, wait quietly for the birds to land. Find a <b>leg band</b> with binoculars, turn the <b>water gate</b> and wave as the birds <b>fly north</b>.</p>
+<p class="meta"><span class="chip" data-progress="tainan-heipi" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="tern" data-months="10,11,12,1,2" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F1C3A8"/><circle cx="66" cy="54" r="9" fill="#F47B4A"/><rect y="56" width="88" height="32" fill="#9DB3C9"/><path d="M8 60H40M50 60H82" stroke="#6E5236" stroke-width="2.2"/><path d="M12 60V70M24 60V70M36 60V70M54 60V70M66 60V70M78 60V70" stroke="#6E5236" stroke-width="1.6"/><g fill="none" stroke="#3B2A35" stroke-width="1.8" stroke-linecap="round"><path d="M22 18Q25 15 28 18Q31 15 34 18"/><path d="M44 12Q47 9 50 12Q53 9 56 12"/><path d="M58 24Q61 21 64 24Q67 21 70 24"/><path d="M34 30Q37 27 40 30Q43 27 46 30"/><path d="M48 38Q50 36 52 38Q54 36 56 38"/><path d="M38 44Q40 42 42 44Q44 42 46 44"/><path d="M16 32Q19 29 22 32Q25 29 28 32"/></g></svg></div>
+      <p class="kick">Birds · Whiskered tern</p>
+      <h3>Tern Twister Mission</h3>
+      <a class="play" href="tern.html">Play</a>
+      <p class="about">Go out with Grandpa on the <b>Beimen Lagoon</b> to keep a record of the “black-belly birds.” Spot the <b>whiskered terns</b>, watch them dip down for fish, spin a <b>bird tornado</b> with your finger, and steer the boat quietly home.</p>
+<p class="meta"><span class="chip" data-progress="tainan-tern" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="littletern" data-months="4,5,6,7,8" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEFF3"/><circle cx="18" cy="20" r="8" fill="#F3D38A"/><rect y="54" width="88" height="34" fill="#E6D6B0"/><ellipse cx="34" cy="68" rx="18" ry="7" fill="#CFBB90"/><ellipse cx="28" cy="66" rx="5" ry="6.5" fill="#D9C79F"/><ellipse cx="39" cy="67" rx="5" ry="6.5" fill="#D9C79F"/><g fill="#7A6A55"><circle cx="27" cy="63" r="1"/><circle cx="30" cy="68" r="1"/><circle cx="38" cy="64" r="1"/><circle cx="41" cy="69" r="1"/></g><path d="M62 56V64M68 56V64" stroke="#EBA43C" stroke-width="2.4" stroke-linecap="round"/><path d="M76 46L86 42L83 47L86 51Z" fill="#FFFFFF"/><ellipse cx="66" cy="50" rx="13" ry="7" fill="#FFFFFF"/><path d="M57 46Q68 41 84 47Q70 52 58 51Z" fill="#C9D0D6"/><circle cx="55" cy="38" r="6.5" fill="#FFFFFF"/><path d="M49 37.5L53 36L54 32Q58 31 61 35Q61 40 57 39Q54 38.5 49 39Z" fill="#2A2020"/><path d="M49 37L38 39L49 40.5Z" fill="#F2C230"/></svg></div>
+      <p class="kick">Birds · Little tern</p>
+      <h3>Sand Nest Mission</h3>
+      <a class="play" href="littletern.html">Play</a>
+      <p class="about">Be a young ranger at the <b>Qigu salt fields</b> in summer. Launch <b>little terns</b> with a slingshot so they island-hop from Australia, give the eggs <b>camouflage</b>, stack <b>hollow bricks</b> as rain shelters, and spin the 360° camera on the <b>floating ark</b>.</p>
+<p class="meta"><span class="chip" data-progress="tainan-littletern" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="sicao" data-months="10,11,12,1,2,3" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#3E7A40"/><path d="M0 50H88V88H0Z" fill="#5E8A66"/><path d="M22 50Q44 22 66 50Z" fill="#F4F8EE"/><path d="M22 50Q44 78 66 50Z" fill="#C8DCD4"/><circle cx="44" cy="50" r="7" fill="#3E7A40" opacity=".6"/><path d="M0 -4H18V92H0Z" fill="#2E5A2E"/><path d="M70 -4H88V92H70Z" fill="#2E5A2E"/><circle cx="18" cy="14" r="8" fill="#2E5A2E"/><circle cx="19" cy="36" r="8" fill="#2E5A2E"/><circle cx="70" cy="20" r="8" fill="#2E5A2E"/><circle cx="69" cy="40" r="8" fill="#2E5A2E"/><path d="M34 88Q44 74 54 88Z" fill="#B89060" stroke="#7A5A3A" stroke-width="1.6"/></svg></div>
+      <p class="kick">Migratory birds · Sicao</p>
+      <h3>Tunnel Mission</h3>
+      <a class="play" href="sicao.html">Play</a>
+      <p class="about">Put on a life jacket for a boat trip through <b>Sicao’s Green Tunnel</b>. Find the Green Eye, plant a mangrove, watch fiddler crabs, count ducks and visit the fort.</p>
+<p class="meta"><span class="chip" data-progress="tainan-sicao" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="jacana" data-months="1" data-added="2026-12-10">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E8EEF0"/><rect y="60" width="88" height="28" fill="#9CC6CC"/><ellipse cx="22" cy="72" rx="9" ry="3.4" fill="#8E9466"/><ellipse cx="70" cy="78" rx="8" ry="3" fill="#8E9466"/><g transform="translate(46 74) scale(1.8)"><path d="M-1 -16L-2 0M3 -16L4 0" stroke="#6E7F86" stroke-width="1.3" stroke-linecap="round"/><path d="M-13 0H8M-2 0L-6 2.6M-9 0L-11 2M4 0H17M4 0L8 2.6" stroke="#6E7F86" stroke-width="1" stroke-linecap="round"/><path d="M10 -21L17 -18.5L10 -16.5Z" fill="#6A4A32"/><ellipse cx="2" cy="-20" rx="10" ry="6" fill="#8A6648"/><ellipse cx="0" cy="-17.2" rx="7.6" ry="3" fill="#F4F1EA"/><path d="M-4 -23Q4 -27 11 -22Q4 -21 -3 -21.6Z" fill="#A88A6A"/><path d="M-5 -24Q-8 -30 -8 -34" stroke="#F4F1EA" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M-3.4 -26Q-5 -30 -4.6 -33" stroke="#D9B34A" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M-6 -35Q-7 -30 -5.6 -26Q-3 -22.6 3 -23.6" stroke="#3A2A22" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="-8.5" cy="-36" r="3.8" fill="#F4F1EA" stroke="#BDB3A8" stroke-width=".6"/><path d="M-12.3 -36.4A3.8 3.8 0 0 1 -4.7 -36.4Z" fill="#8A6648"/><path d="M-12 -35.4H-5" stroke="#3A2A22" stroke-width="1"/><circle cx="-9.6" cy="-35.6" r=".8" fill="#2A2020"/><path d="M-12 -35.8L-16.5 -34.8L-12 -34Z" fill="#8A98A8"/></g></svg></div>
+      <p class="kick">Birds · Jacanas in Guantian</p>
+      <h3>Jacanas in Winter</h3>
+      <a class="play" href="jacana.html">Play</a>
+      <p class="about">Spend winter in <b>Guantian</b> with a local <b>birdwatcher</b>. Help lost <b>jacanas</b> rejoin their flock. Mark the flocks on your map and learn how to count the birds. Coat rice seeds with <b>iron powder</b> before the birds reach them, move the scare balloons and keep the ponds at the <b>Jacana Education Park</b> from drying up.</p>
+<p class="meta"><span class="chip" data-progress="tainan-jacana" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:houniao:結束-->
+
+  <section class="theme" id="wenquan" aria-label="Hot springs">
+    <div class="head">
+      <p class="by">Theme · Hot springs</p>
+      <!--自動產生:主題:wenquan:開始-->
+      <h2>A hot spring in the hills<br>with an underground secret</h2>
+      <p class="lead">In the hills northeast of Tainan is <b>Guanziling Hot Spring</b>. Its water is a gray <b>mud hot spring</b>. When Japan ruled Taiwan, it was one of Taiwan’s four great hot springs. Nearby is the <b>Water and Fire Cave</b>, where fire burns right out of the water. In fall, when the weather cools down, there is a hot spring food festival.</p>
+      <!--自動產生:主題:wenquan:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:wenquan:開始-->
+  <section class="games" aria-label="Hot spring games">
+    <article class="game" id="guanziling" data-months="10,11,12,1,2" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EEF0EC"/><path d="M8 66Q6 50 26 46Q44 42 62 46Q82 50 80 66Q74 76 44 76Q14 76 8 66Z" fill="#A89C88" stroke="#7E7262" stroke-width="1.2"/><ellipse cx="44" cy="60" rx="30" ry="9" fill="#8E8A80"/><g stroke="#fff" stroke-opacity=".9" stroke-width="3" fill="none" stroke-linecap="round"><path d="M32 52q-4 -6 0 -12t0 -12"/><path d="M44 50q-4 -6 0 -12t0 -12"/><path d="M56 52q-4 -6 0 -12t0 -12"/></g></svg></div>
+      <p class="kick">Hot springs · Guanziling</p>
+      <h3>Mud Spring Mission</h3>
+      <a class="play" href="guanziling.html">Play</a>
+      <p class="about">Join a cousin who grew up on <b>Guanziling</b>’s hot spring street. Take the water’s temperature at <b>Baoquan Bridge</b>, push hot water up through <b>mudstone</b>, see the fire at the <b>Water and Fire Cave</b> that rain can’t put out, climb the <b>Brave Man’s Slope</b> one foot at a time, mix a bath that is just right, and snap a night photo at the <b>hot spring food festival</b>.</p>
+<p class="meta"><span class="chip" data-progress="tainan-guanziling" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:wenquan:結束-->
+
+  <section class="theme" id="laoshu" aria-label="Old trees">
+    <div class="head">
+      <p class="by">Theme · Old trees</p>
+      <!--自動產生:主題:laoshu:開始-->
+      <h2>Hug an old tree<br>and hear its 100-year story</h2>
+      <p class="lead">Many <b>old trees</b> in Tainan’s parks and schools are protected. They can get sick or face typhoons. Learn how to help care for them all year.</p>
+      <!--自動產生:主題:laoshu:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:laoshu:開始-->
+  <section class="games" aria-label="Old tree games">
+    <article class="game" id="oldtree" data-months="" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EEF4E2"/><rect y="68" width="88" height="20" fill="#8CB46A"/><path d="M36 70Q40 56 40 40L28 30M48 40L60 28M48 40Q48 56 52 70Z" stroke="#5A3E28" stroke-width="3" fill="#7A5638" stroke-linejoin="round"/><ellipse cx="44" cy="28" rx="30" ry="18" fill="#5E9A44"/><circle cx="26" cy="26" r="11" fill="#3F7A34"/><circle cx="60" cy="24" r="12" fill="#3F7A34"/><circle cx="44" cy="16" r="11" fill="#6EA850"/><path d="M72 46C76 42 82 46 80 52C79 55 76 57 74 63C72 57 69 55 68 52C66 46 70 42 72 46Z" fill="#8CC46A" stroke="#3F7A34" stroke-width=".8"/><circle cx="20" cy="66" r="4" fill="#E2574C"/><circle cx="20" cy="60" r="3" fill="#3A2E28"/><circle cx="66" cy="66" r="4" fill="#3E8ED0"/><circle cx="66" cy="60" r="3" fill="#3A2E28"/></svg></div>
+      <p class="kick">Old trees · Tainan Park</p>
+      <h3>Old Tree Mission</h3>
+      <a class="play" href="oldtree.html">Play</a>
+      <p class="about">Meet Tainan Park’s old trees with a tree doctor. Water the young trees in one line without lifting your finger, hold hands around a <b>100-year-old bodhi tree</b>, guide birds back to their nests in the <b>rain tree</b>, find out who is singing in the <b>orchid trees</b>, tap trunks to find <b>hollow</b> spots, and tie ropes to hold up young trees after a typhoon.</p>
+<p class="meta"><span class="chip" data-progress="tainan-oldtree" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="banyan" data-months="" data-added="2026-10-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E2EEF2"/><rect y="70" width="88" height="18" fill="#A8C47E"/><ellipse cx="44" cy="71" rx="36" ry="5" fill="#8CAE66"/><path d="M36 72Q41 62 40 42L30 36M48 42L58 35M48 42Q47 62 52 72Z" stroke="#5A3E28" stroke-width="2.4" fill="#8A6A4A" stroke-linejoin="round"/><path d="M17 72V40M71 72V40" stroke="#8A6A4A" stroke-width="3.4"/><g stroke="#9A7A58" stroke-width="1.1" fill="none"><path d="M24 40V54M30 40V50M60 40V52M65 40V48M12 40V47M76 40V49"/></g><path d="M4 40Q4 14 44 12Q84 14 84 40Q44 44 4 40Z" fill="#5E9A48"/><circle cx="18" cy="28" r="9" fill="#78B05A"/><circle cx="34" cy="19" r="10" fill="#4A8438"/><circle cx="54" cy="19" r="10" fill="#78B05A"/><circle cx="70" cy="28" r="9" fill="#4A8438"/><path d="M4 40Q44 44 84 40" stroke="#4A8438" stroke-width="2" fill="none"/><circle cx="78" cy="66" r="3.6" fill="#E2574C"/><circle cx="78" cy="60.5" r="2.8" fill="#3A2E28"/></svg></div>
+      <p class="kick">Old trees · NCKU Banyan Garden</p>
+      <h3>Banyan Mission</h3>
+      <a class="play" href="banyan.html">Play</a>
+      <p class="about">Rest in the shade of a <b>banyan planted in 1923</b>. Untangle its aerial roots, find the planting dates of two other trees and match the columns at Lixian Hall. Brace a branch before a typhoon, then lie down and count clouds.</p>
+<p class="meta"><span class="chip" data-progress="tainan-banyan" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:laoshu:結束-->
 
   <section class="theme" id="kaogu" aria-label="Archaeology">
     <div class="head">
@@ -383,19 +923,493 @@ b{font-weight:700;color:var(--ink)}
   </section>
   <!--自動產生:遊戲卡:kaogu:結束-->
 
+  <section class="theme" id="yugang" aria-label="Fishing ports">
+    <div class="head">
+      <p class="by">Theme · Fishing ports</p>
+      <!--自動產生:主題:yugang:開始-->
+      <h2>Fishing ports<br>and seaside villages</h2>
+      <p class="lead">Visit Tainan’s <b>fishing ports</b> and <b>villages</b>. Follow the catch from sea to auction to a tasty meal.</p>
+      <!--自動產生:主題:yugang:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:yugang:開始-->
+  <section class="games" aria-label="Fishing port games">
+    <article class="game" id="mullet" data-months="11,12,1" data-added="2026-10-21">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E8F3F6"/><rect y="62" width="88" height="26" fill="#C8A070"/><path d="M8 62V50M80 62V50" stroke="#8A6A4A" stroke-width="3"/><rect x="4" y="47" width="80" height="5" rx="1.5" fill="#C8A070" stroke="#8A6A4A" stroke-width="1"/><g transform="translate(46 30) scale(1.02)"><path d="M-25 0L-36 -8L-33 1L-36 9Z" fill="#56636C"/><path d="M-2 -8.5L2 -15L6 -8.2ZM-16 -6L-13 -11.5L-10 -6.8Z" fill="#56636C"/><path d="M-26 1Q-14 -10 8 -9Q22 -8 28 -1Q22 7 8 8Q-14 10 -26 1Z" fill="#D5DCE0" stroke="#4E5A62" stroke-width="1"/><path d="M-25 0Q-12 -9.4 8 -8.8Q21 -7.6 27.6 -1.6Q12 -3 -25 0Z" fill="#56636C"/><circle cx="20.5" cy="-2.2" r="2.4" fill="#fff"/><circle cx="21" cy="-2.2" r="1.3" fill="#2A2020"/></g><g transform="translate(26 44) rotate(-6) scale(.62)"><path d="M-23 0Q-21 -10 0 -10Q21 -10 25 0Q21 10 0 10Q-21 10 -23 0Z" fill="#E0922E" stroke="#A05A18" stroke-width="1.3"/><path d="M-20 0H22" stroke="#A05A18" stroke-width="1" opacity=".55"/></g><g transform="translate(62 44) rotate(5) scale(.62)"><path d="M-23 0Q-21 -10 0 -10Q21 -10 25 0Q21 10 0 10Q-21 10 -23 0Z" fill="#E0922E" stroke="#A05A18" stroke-width="1.3"/><path d="M-20 0H22" stroke="#A05A18" stroke-width="1" opacity=".55"/></g></svg></div>
+      <p class="kick">Fishing ports · Winter mullet</p>
+      <h3>Mullet Mission</h3>
+      <a class="play" href="mullet.html">Play</a>
+      <p class="about">In <b>Qingkunshen, Jiangjun</b>, turn the calendar to the <b>winter solstice</b>. Bid by hand at <b>Qingshan Fishing Port</b>. Support the roe with two fingers to wash it. Watch <b>mullet roe</b> dry, draw the <b>fan-shaped salt fields</b> and turn your phone to meet <b>upside-down jellyfish</b>.</p>
+<p class="meta"><span class="chip" data-progress="tainan-mullet" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:yugang:結束-->
 
+  <section class="theme" id="zaliang" aria-label="Field crops">
+    <div class="head">
+      <p class="by">Theme · Field crops</p>
+      <!--自動產生:主題:zaliang:開始-->
+      <h2>Beyond rice<br>in the fields</h2>
+      <p class="lead">Tainan farmers grow rice and many other <b>crops</b> like <b>sesame</b> and beans. Join them to plant, harvest and turn seeds into food.</p>
+      <!--自動產生:主題:zaliang:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:zaliang:開始-->
+  <section class="games" aria-label="Field crop games">
+    <article class="game" id="sesame" data-months="11,12" data-added="2026-10-23">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EEF4E4"/><rect y="64" width="88" height="24" fill="#D8C49A"/><path d="M0 72H88M0 80H88" stroke="#C4AE80" stroke-width="1.5"/><g transform="translate(34 68) scale(0.9)"><g transform="translate(8 -6) rotate(-98.7)" opacity="0.8"><path d="M0 -2L52.6 -6.4" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><path d="M0 -0.75L52.6 -2.4000000000000004" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><path d="M0 0.75L52.6 2.4000000000000004" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><path d="M0 2L52.6 6.4" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="22.1" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="26.3" cy="5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="30.5" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="34.7" cy="5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="38.9" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="43.1" cy="5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="47.4" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><rect x="14.7" y="-6" width="5" height="12" rx="1.5" fill="#D8B878" stroke="#A88A48" stroke-width=".8"/></g><g transform="translate(-24 0) rotate(-67.5)"><path d="M0 -2L62.8 -6.4" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><path d="M0 -0.75L62.8 -2.4000000000000004" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><path d="M0 0.75L62.8 2.4000000000000004" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><path d="M0 2L62.8 6.4" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="26.4" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="31.4" cy="5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="36.4" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="41.4" cy="5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="46.4" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="51.5" cy="5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="56.5" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><rect x="17.6" y="-6" width="5" height="12" rx="1.5" fill="#D8B878" stroke="#A88A48" stroke-width=".8"/></g><g transform="translate(24 0) rotate(-112.5)"><path d="M0 -2L62.8 -6.4" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><path d="M0 -0.75L62.8 -2.4000000000000004" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><path d="M0 0.75L62.8 2.4000000000000004" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><path d="M0 2L62.8 6.4" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="26.4" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="31.4" cy="5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="36.4" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="41.4" cy="5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="46.4" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="51.5" cy="5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="56.5" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><rect x="17.6" y="-6" width="5" height="12" rx="1.5" fill="#D8B878" stroke="#A88A48" stroke-width=".8"/></g><path d="M-5 -50H5" stroke="#A88A48" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(70 66) scale(0.6)"><defs><clipPath id="bt70"><path d="M-6 -48H6V-40L14 -30V10H-14V-30L-6 -40Z"/></clipPath></defs><g clip-path="url(#bt70)"><rect x="-16" y="-50" width="32" height="62" fill="#FFF8EC" opacity=".6"/><rect x="-16" y="-38" width="32" height="60" fill="#B8741C"/></g><path d="M-6 -48H6V-40L14 -30V10H-14V-30L-6 -40Z" fill="none" stroke="#8A5A20" stroke-width="2" stroke-linejoin="round"/><rect x="-7" y="-54" width="14" height="7" rx="2" fill="#DB2E27"/><rect x="-10" y="-16" width="20" height="14" fill="#FFF8EC" stroke="#BD9558" stroke-width="1"/><text y="-5.5" font-size="8" font-weight="700" fill="#6C2024" text-anchor="middle">sesame oil</text></g></svg></div>
+      <p class="kick">Field crops · Xigang sesame</p>
+      <h3>Sesame Mission</h3>
+      <a class="play" href="sesame.html">Play</a>
+      <p class="about">Join farmers in <b>Xigang</b>. Sow near <b>White Dew</b>, an early September marker. Hold <b>sesame</b> with one hand and cut with the other. Lean three bundles into a <b>drying stand</b>, tap out the seeds, sift and visit an <b>oil mill</b> to make sesame oil.</p>
+<p class="meta"><span class="chip" data-progress="tainan-sesame" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="blackbean" data-months="10,11,12,1" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F4F0E4"/><rect y="68" width="88" height="20" fill="#D8C8A0"/><path d="M14 64Q14 54 26 54Q38 53 50 54Q62 54 62 64Q62 72 50 72Q38 73 26 72Q14 72 14 64Z" fill="#9A7A4A" stroke="#5A4A2E" stroke-width="1.2" transform="rotate(-8 38 63)"/><ellipse cx="34" cy="36" rx="17" ry="13" fill="#2A2424"/><ellipse cx="28" cy="31" rx="5.6" ry="3" fill="#fff" opacity=".35"/><ellipse cx="34" cy="44" rx="5" ry="1.8" fill="#F4EEDC" opacity=".85"/><ellipse cx="64" cy="40" rx="13" ry="10" fill="#3A3434" opacity=".55"/><ellipse cx="64" cy="40" rx="11" ry="8" fill="#F0D070"/><path d="M64 32V48" stroke="#2A2020" stroke-width=".9" opacity=".5"/><ellipse cx="64" cy="40" rx="13" ry="10" fill="none" stroke="#2A2020" stroke-width="1.6"/></svg></div>
+      <p class="kick">Field crops · Xiaying black soybeans</p>
+      <h3>Bean Mission</h3>
+      <a class="play" href="blackbean.html">Play</a>
+      <p class="about">What color is a <b>black soybean</b> inside? Find out in Xiaying. Flood a field, choose when to water, harvest and dry the beans, then make soy sauce in jars.</p>
+<p class="meta"><span class="chip" data-progress="tainan-blackbean" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="edamame" data-months="11,12" data-added="2026-10-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EAF4EE"/><rect y="70" width="88" height="18" fill="#C8A878"/><path d="M44 72V18M44 34L30 24M44 48L58 38" stroke="#4E8A34" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse cx="27" cy="22" rx="9" ry="5.4" transform="rotate(-25 27 22)" fill="#6FA84A" stroke="#4E8A34"/><ellipse cx="61" cy="36" rx="9" ry="5.4" transform="rotate(25 61 36)" fill="#6FA84A" stroke="#4E8A34"/><ellipse cx="50" cy="15" rx="8" ry="5" transform="rotate(30 50 15)" fill="#6FA84A" stroke="#4E8A34"/><g transform="translate(44 58) rotate(-14)"><path d="M-30 0Q-30 -10 -21 -10H22Q31 -10 33 0Q31 10 22 10H-21Q-30 10 -30 0Z" fill="#8CC45A" stroke="#5E9A3A" stroke-width="1.4"/><ellipse cx="-14" cy="0" rx="8.6" ry="8" fill="#8CC45A" stroke="#5E9A3A" stroke-width="1.1"/><ellipse cx="2" cy="0" rx="8.6" ry="8" fill="#8CC45A" stroke="#5E9A3A" stroke-width="1.1"/><ellipse cx="18" cy="0" rx="8.6" ry="8" fill="#8CC45A" stroke="#5E9A3A" stroke-width="1.1"/><ellipse cx="-16" cy="-3" rx="3" ry="1.6" fill="#fff" opacity=".4"/><ellipse cx="0" cy="-3" rx="3" ry="1.6" fill="#fff" opacity=".4"/><ellipse cx="16" cy="-3" rx="3" ry="1.6" fill="#fff" opacity=".4"/><path d="M-30 -1Q-36 -2 -39 -8" stroke="#5E9A3A" stroke-width="2.4" fill="none" stroke-linecap="round"/><g stroke="#5E9A3A" stroke-width=".8" opacity=".7"><path d="M-22 -11l-1 -3M-14 -11l-1 -3M-6 -11l-1 -3M2 -11l-1 -3M10 -11l-1 -3M18 -11l-1 -3M-22 11l-1 3M-14 11l-1 3M-6 11l-1 3M2 11l-1 3M10 11l-1 3M18 11l-1 3"/></g></g></svg></div>
+      <p class="kick">Field crops · Xinshi edamame</p>
+      <h3>Pod Mission</h3>
+      <a class="play" href="edamame.html">Play</a>
+      <p class="about">Pop <b>edamame</b> out of a pod. Read a weather card, tend the furrows and count plump pods to decide when to harvest. Sort the beans and draw a pie chart.</p>
+<p class="meta"><span class="chip" data-progress="tainan-edamame" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:zaliang:結束-->
 
+  <section class="theme" id="lianhua" aria-label="Lotus">
+    <div class="head">
+      <p class="by">Theme · Lotus</p>
+      <!--自動產生:主題:lianhua:開始-->
+      <h2>Baihe’s lotus<br>flowers and roots</h2>
+      <p class="lead"><b>Baihe</b> grows more lotus seeds and roots than anywhere else in Taiwan. Come for flowers in summer and dig for roots in winter.</p>
+      <!--自動產生:主題:lianhua:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:lianhua:開始-->
+  <section class="games" aria-label="Lotus games">
+    <article class="game" id="oufen" data-months="11,12,1" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F4ECE4"/><rect y="58" width="88" height="30" fill="#8A6A4E"/><g transform="translate(20 58) scale(1.1)"><path d="M0 0Q-2 -14 4 -22L10 -16" stroke="#7A5A3A" stroke-width="1.8" fill="none" stroke-linecap="round"/></g><g transform="translate(62 58) scale(1)"><path d="M0 0Q-2 -14 4 -22L10 -16" stroke="#7A5A3A" stroke-width="1.8" fill="none" stroke-linecap="round"/></g><g transform="translate(8 48) rotate(0) scale(0.8)"><path d="M-2 0Q-1 -9 15 -10Q31 -9 32 0Q31 9 15 10Q-1 9 -2 0Z" fill="#EBCFC0" stroke="#B8846C" stroke-width="1.3"/><ellipse cx="13" cy="-4" rx="8" ry="2" fill="#fff" opacity=".4"/><circle cx="9" cy="3" r=".9" fill="#B8846C"/><circle cx="20" cy="5" r=".9" fill="#B8846C"/><path d="M31 0Q32 -9 48 -10Q64 -9 65 0Q64 9 48 10Q32 9 31 0Z" fill="#EBCFC0" stroke="#B8846C" stroke-width="1.3"/><ellipse cx="46" cy="-4" rx="8" ry="2" fill="#fff" opacity=".4"/><circle cx="42" cy="3" r=".9" fill="#B8846C"/><circle cx="53" cy="5" r=".9" fill="#B8846C"/><path d="M30.5 -5V5" stroke="#B8846C" stroke-width="2.2" stroke-linecap="round"/><path d="M64 0Q65 -9 81 -10Q97 -9 98 0Q97 9 81 10Q65 9 64 0Z" fill="#EBCFC0" stroke="#B8846C" stroke-width="1.3"/><ellipse cx="79" cy="-4" rx="8" ry="2" fill="#fff" opacity=".4"/><circle cx="75" cy="3" r=".9" fill="#B8846C"/><circle cx="86" cy="5" r=".9" fill="#B8846C"/><path d="M63.5 -5V5" stroke="#B8846C" stroke-width="2.2" stroke-linecap="round"/></g><g transform="translate(66 72)"><circle r="12" fill="#FBF0EA" stroke="#B8846C" stroke-width="1.6"/><circle r="2.2" fill="#D8B8A8"/><circle cx="7" cy="0" r="2" fill="#D8B8A8"/><circle cx="4.3" cy="5.4" r="2" fill="#D8B8A8"/><circle cx="-1.5" cy="6.8" r="2" fill="#D8B8A8"/><circle cx="-6.3" cy="3" r="2" fill="#D8B8A8"/><circle cx="-6.3" cy="-3" r="2" fill="#D8B8A8"/><circle cx="-1.5" cy="-6.8" r="2" fill="#D8B8A8"/><circle cx="4.3" cy="-5.4" r="2" fill="#D8B8A8"/></g></svg></div>
+      <p class="kick">Lotus · Baihe lotus starch</p>
+      <h3>Lotus Mission</h3>
+      <a class="play" href="oufen.html">Play</a>
+      <p class="about">Join Grandma in <b>Baihe</b>. Drain a field, feel for lotus roots in the mud, lift the filter cloth, let the starch settle and dry it in flakes. Blow on your hot drink!</p>
+<p class="meta"><span class="chip" data-progress="tainan-oufen" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:lianhua:結束-->
 
+  <section class="theme" id="shulin" aria-label="Woods">
+    <div class="head">
+      <p class="by">Theme · Woods</p>
+      <!--自動產生:主題:shulin:開始-->
+      <h2>Bald cypresses<br>turn red in winter</h2>
+      <p class="lead">Cold weather turns <b>bald cypress</b> leaves from green to yellow, orange and red. Look for their colors in winter.</p>
+      <!--自動產生:主題:shulin:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:shulin:開始-->
+  <section class="games" aria-label="Woods games">
+    <article class="game" id="cypress" data-months="12,1,2" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EEF2EA"/><rect y="66" width="88" height="22" fill="#7A6A4E"/><g transform="translate(30 68) scale(.9)"><path d="M0 0V-12" stroke="#6A4E36" stroke-width="5"/><path d="M0 -64Q5 -52 9 -42Q6 -42 13 -28Q8 -28 17 -11Q0 -6 -17 -11Q-8 -28 -13 -28Q-6 -42 -9 -42Q-5 -52 0 -64Z" fill="#B8452E" stroke="#82301E" stroke-width="1.6" stroke-linejoin="round"/></g><g transform="translate(60 70) scale(.72)"><path d="M0 0V-12" stroke="#6A4E36" stroke-width="5"/><path d="M0 -64Q5 -52 9 -42Q6 -42 13 -28Q8 -28 17 -11Q0 -6 -17 -11Q-8 -28 -13 -28Q-6 -42 -9 -42Q-5 -52 0 -64Z" fill="#E0893A" stroke="#B0602A" stroke-width="1.6" stroke-linejoin="round"/></g><g transform="translate(46 77)"><path d="M-7 1Q-6 -12 0 -14Q6 -12 7 1Z" fill="#A0805E" stroke="#6A4E36" stroke-width="1.4"/></g><g transform="translate(74 78) scale(.8)"><path d="M-7 1Q-6 -12 0 -14Q6 -12 7 1Z" fill="#A0805E" stroke="#6A4E36" stroke-width="1.4"/></g></svg></div>
+      <p class="kick">Woods · Liujia bald cypresses</p>
+      <h3>Cypress Mission</h3>
+      <a class="play" href="cypress.html">Play</a>
+      <p class="about">Take a train to <b>Linfengying</b>. Stop at the white line, bring on the cold, step around the roots and catch a feathery leaf. Protect the cows and photograph the trees in the pond.</p>
+<p class="meta"><span class="chip" data-progress="tainan-cypress" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:shulin:結束-->
 
+  <section class="theme" id="shucai" aria-label="Vegetables">
+    <div class="head">
+      <p class="by">Theme · Vegetables</p>
+      <!--自動產生:主題:shucai:開始-->
+      <h2>Vegetables<br>in the fields</h2>
+      <p class="lead">Tainan farmers grow <b>vegetables</b> outdoors and under insect nets. See how they care for the plants and bring in the harvest.</p>
+      <!--自動產生:主題:shucai:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:shucai:開始-->
+  <section class="games" aria-label="Vegetables games">
+    <article class="game" id="tomato" data-months="11,12,1,2,3,4" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F4EFE4"/><rect y="68" width="88" height="20" fill="#8A6E50"/><g transform="translate(42 50)"><ellipse rx="27" ry="23" fill="#E0453A" stroke="#B8302A" stroke-width="1.6"/><path d="M-12 -16Q-15 0 -10 17M12 -16Q15 0 10 17" stroke="#B8302A" stroke-width="1.2" fill="none" opacity=".5"/><ellipse cx="-10" cy="-8" rx="5" ry="3.4" fill="#fff" opacity=".45"/><path d="M0 -23l-12 -3l8 5l-3 8l7 -6l7 6l-3 -8l8 -5l-12 3Z" fill="#5E9A48" stroke="#3F7034" stroke-width="1" stroke-linejoin="round"/><path d="M0 -24V-31" stroke="#3F7034" stroke-width="2.6" stroke-linecap="round"/></g><g transform="translate(72 70)"><ellipse rx="9" ry="8" fill="#E0453A" stroke="#B8302A" stroke-width="1.2"/><path d="M0 -8l-4 -1l3 2l-1 3l2 -2l2 2l-1 -3l3 -2l-4 1Z" fill="#5E9A48"/></g></svg></div>
+      <p class="kick">Vegetables · Guantian tomatoes</p>
+      <h3>Tomato Mission</h3>
+      <a class="play" href="tomato.html">Play</a>
+      <p class="about">Help a <b>Guantian</b> grower graft tomatoes onto eggplant roots. Fix the net, tie the vines, remove side shoots, pollinate flowers and sort tomatoes by size.</p>
+<p class="meta"><span class="chip" data-progress="tainan-tomato" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:shucai:結束-->
 
+  <section class="theme" id="yantian" aria-label="Salt fields">
+    <div class="head">
+      <p class="by">Theme · Salt fields</p>
+      <!--自動產生:主題:yantian:開始-->
+      <h2>Making salt<br>in the sun</h2>
+      <p class="lead"><b>Beimen</b> and <b>Qigu</b> once had vast salt fields. Sun and wind turned seawater into white crystals.</p>
+      <!--自動產生:主題:yantian:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:yantian:開始-->
+  <section class="games" aria-label="Salt field games">
+    <article class="game" id="saltpan" data-months="10,11,12,1,2,3,4" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F6DCB8"/><circle cx="66" cy="30" r="12" fill="#F07840"/><rect y="40" width="88" height="48" fill="#C8B48C"/><g fill="#B8704A"><path d="M8 46h10v8H8zM20 46h9v8h-9zM31 46h10v8H31zM8 56h9v8H8zM19 56h10v8H19zM31 56h10v8H31zM8 66h10v8H8zM20 66h9v8h-9zM31 66h10v8H31z"/></g><g fill="#D49A70"><path d="M13 50h4v3h-4zM24 58h4v4h-4zM35 68h4v4h-4z"/></g><rect x="6" y="44" width="37" height="32" fill="#fff" opacity=".4"/><path d="M50 78Q60 50 66 48Q72 50 82 78Z" fill="#FBFBF6" stroke="#C8C8C0" stroke-width="1.6"/><path d="M60 64Q64 56 68 56" stroke="#fff" stroke-width="2.4" fill="none"/></svg></div>
+      <p class="kick">Salt fields · Jingzaijiao, Beimen</p>
+      <h3>Salt Mission</h3>
+      <a class="play" href="saltpan.html">Play</a>
+      <p class="about">Follow a salt worker in <b>Jingzaijiao</b>. Make seawater saltier, lay broken tiles, compare pond floors, rake the salt and pile it high. Which months are best for salt making?</p>
+<p class="meta"><span class="chip" data-progress="tainan-saltpan" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="saltmountain" data-months="10,11,12,1,2,3,4" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EAF2F6"/><rect y="66" width="88" height="22" fill="#E4D8B8"/><path d="M4 66Q16 40 30 24Q34 20 38 24Q52 40 70 66Z" fill="#FBFBF6" stroke="#D8DCDC" stroke-width="1.6"/><path d="M18 50Q24 40 30 32M44 44Q50 50 56 58" stroke="#E8ECEC" stroke-width="3" fill="none"/><path d="M60 66L72 46L84 66Z" fill="#FBFBF6" stroke="#C8C8C0" stroke-width="1.4"/><path d="M72 46L76 66" stroke="#E0E2E2" stroke-width="1.6"/><path d="M33 22V10" stroke="#5A4E48" stroke-width="1.6"/><path d="M33 10H43L40 13L43 16H33" fill="#DB2E27"/></svg></div>
+      <p class="kick">Salt fields · Qigu Salt Mountain</p>
+      <h3>Salt Hill Mission</h3>
+      <a class="play" href="saltmountain.html">Play</a>
+      <p class="about">A retired salt worker shows you <b>Qigu Salt Mountain</b>. Guess its height, walk around it, find the rainy season and repair the cracks. Climb to the top and build a white pyramid.</p>
+<p class="meta"><span class="chip" data-progress="tainan-saltmountain" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:yantian:結束-->
 
+  <section class="theme" id="haian" aria-label="Coast">
+    <div class="head">
+      <p class="by">Theme · Coast</p>
+      <!--自動產生:主題:haian:開始-->
+      <h2>Tainan’s<br>coast</h2>
+      <p class="lead">A chain of sandy islands called <b>kunshen</b> once lay off Tainan’s west coast. See how the shoreline changed.</p>
+      <!--自動產生:主題:haian:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:haian:開始-->
+  <section class="games" aria-label="Coast games">
+    <article class="game" id="goldcoast" data-months="" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F6E8D0"/><rect width="88" height="56" fill="#7EB8D6"/><circle cx="44" cy="40" r="15" fill="#F5A040"/><rect y="46" width="88" height="10" fill="#F5B860" opacity=".6"/><path d="M8 34q5 -5 10 0t10 0M60 30q5 -5 10 0t10 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="14" y="48" width="18" height="6" rx="2" fill="#B8B8B0" stroke="#7A7A74" stroke-width="1"/><rect x="56" y="48" width="18" height="6" rx="2" fill="#B8B8B0" stroke="#7A7A74" stroke-width="1"/><path d="M0 60Q44 54 88 60V88H0Z" fill="#EED9A4"/><path d="M0 60Q44 54 88 60" stroke="#fff" stroke-width="2.4" fill="none"/></svg></div>
+      <p class="kick">Coast · Gold Coast, South District</p>
+      <h3>Beach Mission</h3>
+      <a class="play" href="goldcoast.html">Play</a>
+      <p class="about">Explore the <b>Gold Coast</b> with Grandma. Join sandy islands to the land, put a leaf under a rice cake, clean a river and measure the beach. Block waves and bring sand back.</p>
+<p class="meta"><span class="chip" data-progress="tainan-goldcoast" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:haian:結束-->
+
+  <section class="theme" id="dadi" aria-label="Landforms">
+    <div class="head">
+      <p class="by">Theme · Landforms</p>
+      <!--自動產生:主題:dadi:開始-->
+      <h2>Tainan’s hills<br>and valleys</h2>
+      <p class="lead">In eastern Tainan, rain carves bare <b>mudstone</b> hills. Streams hide <b>fossils</b>. What can the land tell us about the past?</p>
+      <!--自動產生:主題:dadi:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:dadi:開始-->
+  <section class="games" aria-label="Landforms games">
+    <article class="game" id="longci" data-months="11,12,1,2,3" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCE4EA"/><path d="M0 70L10 48L20 56L32 28L44 40L56 20L68 38L78 30L88 52V88H0Z" fill="#C9C3B5" stroke="#A8A091" stroke-width="1.4"/><path d="M32 30V70M56 22V70M68 40V70M20 58V70" stroke="#A8A091" stroke-width="1.6"/><rect y="68" width="88" height="20" fill="#A8A091"/><path d="M74 70V40M80 70V34" stroke="#7FAE4E" stroke-width="2.6" stroke-linecap="round"/><path d="M74 42q6 1 9 6M80 36q-7 0 -10 5" stroke="#5E9A48" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="18" cy="18" r="7" fill="#F5D060"/></svg></div>
+      <p class="kick">Landforms · Niupu, Longci</p>
+      <h3>Moon Mission</h3>
+      <a class="play" href="longci.html">Play</a>
+      <p class="about">Hike through <b>Longci</b>. Carve gullies with rain, build an earth dam, weave a chair seat and make bamboo charcoal. Find the town’s name and light up the hill.</p>
+<p class="meta"><span class="chip" data-progress="tainan-longci" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="fossil" data-months="" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EFE8DA"/><rect y="30" width="88" height="18" fill="#D8C49C"/><rect y="48" width="88" height="18" fill="#C0A87C"/><rect y="66" width="88" height="22" fill="#A88E64"/><g stroke="#5A4430" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M18 52Q40 46 62 52"/><path d="M24 50V60M32 49V60M40 48V60M48 49V60M56 50V60"/></g><path d="M60 46L76 48Q80 52 77 57L62 57Z" fill="#8A6A48" stroke="#5A4430" stroke-width="1.4"/><circle cx="68" cy="51" r="2" fill="#5A4430"/><circle cx="64" cy="20" r="11" fill="none" stroke="#5A4A3A" stroke-width="3"/><path d="M72 28L80 36" stroke="#5A4A3A" stroke-width="4" stroke-linecap="round"/></svg></div>
+      <p class="kick">Landforms · Zuozhen fossils</p>
+      <h3>Fossil Mission</h3>
+      <a class="play" href="fossil.html">Play</a>
+      <p class="about">Explore <b>Cailiao River</b> with a museum guide. Find fossils, see how they form, clean a tooth, scan a rhino skull, fit a skull together and find a missing specimen.</p>
+<p class="meta"><span class="chip" data-progress="tainan-fossil" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="erliao" data-months="4,5,6,7,8,9,12,1" data-added="2026-11-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F6D49A"/><rect width="88" height="40" fill="#E8A27A" opacity=".55"/><circle cx="56" cy="40" r="15" fill="#FFE6A0" opacity=".5"/><circle cx="56" cy="40" r="8" fill="#FFC64A" stroke="#F0A030" stroke-width="1.4"/><path d="M0 44L14 36L26 44L40 32L56 42L70 34L88 42V88H0Z" fill="#46557A"/><rect x="0" y="46" width="88" height="14" rx="7" fill="#F4F6F8"/><circle cx="10" cy="48" r="6" fill="#F4F6F8"/><circle cx="30" cy="47" r="7" fill="#F4F6F8"/><circle cx="52" cy="48" r="6" fill="#F4F6F8"/><circle cx="74" cy="47" r="7" fill="#F4F6F8"/><path d="M-2 72Q30 62 50 66Q70 70 90 62V88H-2Z" fill="#5E7A52"/><rect y="78" width="88" height="10" fill="#5E7A52"/><rect x="16" y="66" width="26" height="5" rx="1" fill="#C8B898" stroke="#8A7A62" stroke-width="1"/><path d="M18 66V60M24 66V60M30 66V60M36 66V60M40 66V60M17 60H41" stroke="#8A6A4A" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M64 72Q65 62 67 56M70 72Q70 60 73 54" stroke="#4E7A38" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="70" cy="56" rx="7" ry="6" fill="#6E9A4E"/></svg></div>
+      <p class="kick">Landforms · Erliao, Zuozhen</p>
+      <h3>Sunrise Mission</h3>
+      <a class="play" href="erliao.html">Play</a>
+      <p class="about">Join a photographer at <b>Erliao</b>. Light the road, ask before trimming plants, make a sea of clouds and read the weather. Can you catch the sunrise above the clouds?</p>
+<p class="meta"><span class="chip" data-progress="tainan-erliao" data-levels="5" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:dadi:結束-->
+
+  <section class="theme" id="xumu" aria-label="Livestock">
+    <div class="head">
+      <p class="by">Theme · Livestock</p>
+      <!--自動產生:主題:xumu:開始-->
+      <h2>Tainan’s<br>farm animals</h2>
+      <p class="lead">Many dairy farms cluster around <b>Baweng</b> in Liuying. Meet the cows behind your milk.</p>
+      <!--自動產生:主題:xumu:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:xumu:開始-->
+  <section class="games" aria-label="Livestock games">
+    <article class="game" id="dairy" data-months="12,1,2,3" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E6F0E0"/><rect y="62" width="88" height="26" fill="#7FA858"/><path d="M60 64Q66 52 70 62M66 64Q70 50 76 60" stroke="#5E9A48" stroke-width="2.4" fill="none" stroke-linecap="round"/><g stroke="#3A3434" stroke-width="4" stroke-linecap="round"><path d="M22 56V66M30 56V66M46 56V66M52 56V66"/></g><ellipse cx="36" cy="46" rx="22" ry="12" fill="#FBFBF6" stroke="#3A3434" stroke-width="1.4"/><path d="M24 36Q34 38 32 46Q26 52 18 46Q18 38 24 36Z" fill="#2A2626"/><path d="M42 36Q50 36 50 44Q44 46 40 42Z" fill="#2A2626"/><ellipse cx="30" cy="57" rx="6" ry="3.5" fill="#F2A8B0"/><path d="M56 38L68 32Q74 38 72 46L62 50Z" fill="#FBFBF6" stroke="#3A3434" stroke-width="1.4"/><ellipse cx="72" cy="46" rx="4.5" ry="3.5" fill="#F2B8BE"/><circle cx="65" cy="39" r="1.5" fill="#2A2020"/><rect x="8" y="14" width="14" height="22" rx="4" fill="#fff" stroke="#8A9AA4" stroke-width="1.4"/><rect x="11" y="9" width="8" height="6" fill="#5AA0D0"/></svg></div>
+      <p class="kick">Livestock · Baweng, Liuying</p>
+      <h3>Milk Mission</h3>
+      <a class="play" href="dairy.html">Play</a>
+      <p class="about">Spend a day on a <b>Baweng</b> dairy farm. Herd cows, push feed to the fence and cool the herd. Trace a cow’s year, recycle manure and feed a calf.</p>
+<p class="meta"><span class="chip" data-progress="tainan-dairy" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:xumu:結束-->
+
+  <section class="theme" id="shuili" aria-label="Water">
+    <div class="head">
+      <p class="by">Theme · Water</p>
+      <!--自動產生:主題:shuili:開始-->
+      <h2>Water<br>in Tainan</h2>
+      <p class="lead">Where does our drinking water come from? How do farms get water? Follow it from the old <b>Shanshang Waterworks</b> to reservoirs and canals.</p>
+      <!--自動產生:主題:shuili:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:shuili:開始-->
+  <section class="games" aria-label="Water games">
+    <article class="game" id="waterworks" data-months="" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E8F0F4"/><path d="M48 88L62 40Q70 24 88 22V88Z" fill="#B8C890"/><rect x="62" y="22" width="22" height="10" fill="#C8C4BC" stroke="#8A8680" stroke-width="1.2"/><rect x="8" y="46" width="40" height="26" fill="#C8704A" stroke="#9A4E30" stroke-width="1.2"/><path d="M4 46L28 32L52 46Z" fill="#7A6A5A"/><rect x="14" y="52" width="8" height="12" rx="4" fill="#F4E8D0"/><rect x="26" y="52" width="8" height="12" rx="4" fill="#F4E8D0"/><rect x="38" y="52" width="6" height="12" rx="3" fill="#F4E8D0"/><rect y="72" width="88" height="16" fill="#A8B888"/><path d="M48 66H58Q64 66 66 54L72 32" stroke="#5A9AC0" stroke-width="3.4" fill="none"/></svg></div>
+      <p class="kick">Water · Shanshang Waterworks</p>
+      <h3>Water Mission</h3>
+      <a class="play" href="waterworks.html">Play</a>
+      <p class="about">Travel with a drop from the <b>Zengwen River</b>. Check it under a microscope, let mud settle, cool the filter room and run the pumps. Send clean water five floors up!</p>
+<p class="meta"><span class="chip" data-progress="tainan-waterworks" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="hutoupi" data-months="" data-added="2026-10-25">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E6F0EE"/><path d="M0 52L12 52L22 30L30 38L44 24L58 38L66 30L76 52L88 52V60H0Z" fill="#9CB878" stroke="#7A9A58" stroke-width="1.2"/><path d="M22 30L26 22L30 38Z" fill="#F0A0A8"/><path d="M66 30L62 22L58 38Z" fill="#F0A0A8"/><circle cx="38" cy="40" r="2.4" fill="#2A2020"/><circle cx="50" cy="40" r="2.4" fill="#2A2020"/><rect y="52" width="88" height="36" fill="#7EB8D6"/><path d="M10 66q6 -3 12 0t12 0M50 76q6 -3 12 0t12 0" stroke="#fff" stroke-width="2" fill="none"/><g transform="translate(66 56)"><path d="M-10 -12L0 -18L10 -12Z" fill="#B85A3A"/><path d="M-8 -12V0M8 -12V0M0 -12V0" stroke="#8A6A4A" stroke-width="2"/></g></svg></div>
+      <p class="kick">Water · Hutoupi, Xinhua</p>
+      <h3>Pond Mission</h3>
+      <a class="play" href="hutoupi.html">Play</a>
+      <p class="about">Find a tiger’s head in the hills of <b>Hutoupi</b>. Build a bank, send water to the fields, follow signs and enjoy the moon. Can you swim across the lake in the game?</p>
+<p class="meta"><span class="chip" data-progress="tainan-hutoupi" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="wushantou" data-months="" data-added="2026-10-25">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#9CB878"/><g transform="translate(-14 -6) scale(.58)"><path d="M160 96C150 70 128 66 116 46C108 30 92 34 96 48C100 62 118 74 112 86C100 84 78 72 64 78C52 84 58 98 72 98C88 98 104 100 108 110C96 120 76 126 70 142C66 154 80 160 90 150C100 140 114 126 128 124C132 140 126 158 140 166C152 172 160 160 156 146C152 132 156 118 168 116C182 128 196 150 214 154C228 156 232 142 220 134C206 126 190 116 186 104C200 98 220 104 236 96C250 88 246 74 232 74C216 74 202 86 188 84C188 70 198 54 192 40C186 28 172 32 172 46C172 62 170 80 160 96Z" fill="#7EB8D6" stroke="#5A9AC0" stroke-width="2"/></g><rect y="70" width="88" height="18" fill="#9CC860"/><path d="M0 70H88" stroke="#5A9AC0" stroke-width="3"/><path d="M22 70V88M44 70V88M66 70V88" stroke="#7FA858" stroke-width="1.4"/></svg></div>
+      <p class="kick">Water · Wushantou Reservoir</p>
+      <h3>Canal Mission</h3>
+      <a class="play" href="wushantou.html">Play</a>
+      <p class="about">A veteran engineer shows you <b>Wushantou Reservoir</b> and the Chianan Irrigation Canal. Dig a tunnel, build the dam, find a coral shape, plan crop rotations, open gates and rebuild Hatta’s house.</p>
+<p class="meta"><span class="chip" data-progress="tainan-wushantou" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="zengwen" data-months="12,1,2,3" data-added="2026-10-31">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCE6C4"/><path d="M-4 56Q14 26 30 34Q44 18 60 30Q74 22 92 40V88H-4Z" fill="#93B074"/><path d="M-4 48H50L40 74H-4Z" fill="#8EC6E0"/><path d="M38 76L52 44H60L80 76Z" fill="#C8B490" stroke="#8A7A5A" stroke-width="1.6"/><circle cx="56" cy="62" r="1.8" fill="#A8946C"/><circle cx="64" cy="68" r="2.2" fill="#A8946C"/><circle cx="52" cy="70" r="1.6" fill="#A8946C"/><rect y="76" width="88" height="12" fill="#B5CC95"/><path d="M80 78Q86 82 92 80" stroke="#9ECFE0" stroke-width="4" fill="none"/><path d="M20 22Q18 14 26 14Q30 6 38 10Q46 8 46 16Q50 18 46 22Z" fill="#fff" stroke="#B8C4CC" stroke-width="1.2"/></svg></div>
+      <p class="kick">Water · Zengwen Reservoir</p>
+      <h3>Dam Mission</h3>
+      <a class="play" href="zengwen.html">Play</a>
+      <p class="about">Visit <b>Zengwen Reservoir</b> between Tainan and Chiayi. Track rain, choose a strong dam and make electricity. Leave room for storms, flush mud and guide water through a mountain.</p>
+<p class="meta"><span class="chip" data-progress="tainan-zengwen" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="nanhua" data-months="11,12,1,2,3,4" data-added="2026-10-31">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEBF0"/><path d="M-6 52Q14 18 34 40Q50 14 70 34Q82 24 96 40V88H-6Z" fill="#9CB878"/><path d="M-6 58Q20 30 44 50Q64 30 96 50V88H-6Z" fill="#7FA858"/><path d="M14 60Q40 48 82 56V74H14Z" fill="#D8C08A"/><path d="M20 63Q44 54 80 61V74H20Z" fill="#7EB8D6"/><path d="M22 64Q44 56 78 62" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M6 76L12 56H24L30 76Z" fill="#C9B68C" stroke="#8E7A56" stroke-width="1.4"/><rect y="74" width="88" height="14" fill="#B6CB92"/><path d="M62 12Q55 22 55 27A7 7 0 0 0 69 27Q69 22 62 12Z" fill="#5E9EC4" stroke="#fff" stroke-width="1.6"/></svg></div>
+      <p class="kick">Water · Nanhua Reservoir</p>
+      <h3>Tap Water Mission</h3>
+      <a class="play" href="nanhua.html">Play</a>
+      <p class="about">Where does your tap water come from? Read the level at <b>Nanhua Reservoir</b>, send water through a mountain and link three reservoirs. Compare April and June 2024, trace the water back from the tap and save a little in the shower.</p>
+<p class="meta"><span class="chip" data-progress="tainan-nanhua" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:shuili:結束-->
+
+  <section class="theme" id="tangchang" aria-label="Sugar mills">
+    <div class="head">
+      <p class="by">Theme · Sugar mills</p>
+      <!--自動產生:主題:tangchang:開始-->
+      <h2>Tainan’s old<br>sugar mills</h2>
+      <p class="lead"><b>Sugarcane</b> fields once spread across Tainan. Each winter, little <b>sugar trains</b> brought cane to the mills. Today the old warehouses, tracks and trains are places to play and see art.</p>
+      <!--自動產生:主題:tangchang:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:tangchang:開始-->
+  <section class="games" aria-label="Sugar mill games">
+    <article class="game" id="soulangh" data-months="" data-added="2026-10-26">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E6F0F2"/><rect y="62" width="88" height="26" fill="#C8B898"/><path d="M8 62V38L28 26L48 38V62Z" fill="#C8B898" stroke="#8A7A60" stroke-width="1.2"/><path d="M4 40L28 22L52 40" fill="none" stroke="#7A6A5A" stroke-width="4"/><rect x="20" y="44" width="16" height="18" fill="#6A5240"/><path d="M48 62V42L64 32L80 42V62Z" fill="#D8CCB4" stroke="#8A7A60" stroke-width="1.2"/><path d="M45 44L64 29L83 44" fill="none" stroke="#7A6A5A" stroke-width="3.4"/><path d="M0 72H88" stroke="#5A4E48" stroke-width="3"/><rect x="44" y="56" width="22" height="10" rx="2" fill="#B8402E" stroke="#6A1A12" stroke-width="1"/><rect x="44" y="48" width="9" height="9" rx="1" fill="#B8402E" stroke="#6A1A12" stroke-width="1"/><circle cx="49" cy="68" r="3" fill="#2A2020"/><circle cx="61" cy="68" r="3" fill="#2A2020"/><rect x="18" y="58" width="22" height="5" fill="#6A5A4E"/><path d="M18 58Q29 48 40 58Z" fill="#7A9A48"/><circle cx="23" cy="68" r="3" fill="#2A2020"/><circle cx="35" cy="68" r="3" fill="#2A2020"/></svg></div>
+      <p class="kick">Sugar mills · Soulangh Cultural Park, Jiali</p>
+      <h3>Sugar Mission</h3>
+      <a class="play" href="soulangh.html">Play</a>
+      <p class="about">Tour <b>Soulangh Cultural Park</b> with Grandpa, who worked here. Count train cars, squeeze cane through three sets of rollers and spin sugar out of molasses. Deliver sugar to the <b>14 warehouses</b>, hang paintings and try the swing.</p>
+<p class="meta"><span class="chip" data-progress="tainan-soulangh" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="tendrum" data-months="" data-added="2026-10-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E6F0F2"/><rect y="72" width="88" height="16" fill="#E2D4B8"/><circle cx="66" cy="12" r="5" fill="#E2DCD4"/><circle cx="74" cy="6" r="4" fill="#ECE8E2"/><path d="M52 72L56 14H66L70 72Z" fill="#C9BBA8" stroke="#9A8A78" stroke-width="1.2"/><path d="M54.6 30H67.4M53.5 46H68.5M52.4 62H69.6" stroke="#9A8A78" stroke-width="1"/><rect x="54" y="10" width="14" height="5" rx="1" fill="#9A8A78"/><path d="M57 72V64Q61 59 65 64V72Z" fill="#4A3A30"/><path d="M8 52Q5 62 8 72H44Q47 62 44 52Z" fill="#A0522D" stroke="#5E3A22" stroke-width="1.4"/><path d="M6 62H46" stroke="#D8A040" stroke-width="2"/><g fill="#D8A040"><circle cx="13" cy="55" r="1.4"/><circle cx="21" cy="56" r="1.4"/><circle cx="31" cy="56" r="1.4"/><circle cx="39" cy="55" r="1.4"/></g><ellipse cx="26" cy="52" rx="18" ry="5.4" fill="#F6ECD4" stroke="#5E3A22" stroke-width="1.4"/><path d="M14 24L38 46M38 24L14 46" stroke="#8A5A3A" stroke-width="3.6" stroke-linecap="round"/><circle cx="14" cy="24" r="3" fill="#8A5A3A"/><circle cx="38" cy="24" r="3" fill="#8A5A3A"/></svg></div>
+      <p class="kick">Sugar mills · Ten Drum Cultural Village, Rende</p>
+      <h3>Drum Mission</h3>
+      <a class="play" href="tendrum.html">Play</a>
+      <p class="about">Look up the old chimney at <b>Ten Drum Cultural Village</b>. Hook up the sugar train cars and look back in time for a molasses tank. Match drum sounds, play a relay on drums set in a cross and launch a sky lantern inside the chimney.</p>
+<p class="meta"><span class="chip" data-progress="tainan-tendrum" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="sugartrain" data-months="" data-added="2026-10-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E6F0F2"/><rect y="66" width="88" height="22" fill="#D8CDB4"/><g fill="#B8946A"><rect x="4" y="68" width="5" height="10"/><rect x="18" y="68" width="5" height="10"/><rect x="32" y="68" width="5" height="10"/><rect x="46" y="68" width="5" height="10"/><rect x="60" y="68" width="5" height="10"/><rect x="74" y="68" width="5" height="10"/></g><path d="M0 70H88M0 76H88" stroke="#7A6A5A" stroke-width="2"/><rect x="8" y="34" width="72" height="30" rx="7" fill="#86D2C8" stroke="#4E9E94" stroke-width="1.6"/><rect x="10" y="30" width="68" height="6" rx="3" fill="#F4F0E4" stroke="#C8C0B0" stroke-width="1"/><rect x="11" y="39" width="9" height="10" rx="2.5" fill="#E8F6FA" stroke="#4E9E94"/><rect x="68" y="39" width="9" height="10" rx="2.5" fill="#E8F6FA" stroke="#4E9E94"/><g fill="#E8F6FA" stroke="#4E9E94" stroke-width=".9"><rect x="24" y="39" width="8" height="8" rx="1.5"/><rect x="36" y="39" width="8" height="8" rx="1.5"/><rect x="48" y="39" width="8" height="8" rx="1.5"/></g><path d="M8 53H80" stroke="#F4F0E4" stroke-width="2"/><text x="44" y="61" font-size="7" font-weight="900" fill="#2A4E4A" text-anchor="middle" font-family="sans-serif">538</text><g fill="#4A4040"><circle cx="20" cy="66" r="4"/><circle cx="30" cy="66" r="4"/><circle cx="58" cy="66" r="4"/><circle cx="68" cy="66" r="4"/></g><rect x="38" y="10" width="12" height="16" rx="2" fill="#fff" stroke="#6C2024" stroke-width="1.2"/><path d="M44 26V30" stroke="#6C2024" stroke-width="1.4"/><path d="M41 15H47M41 19H47" stroke="#6C2024" stroke-width="1.4"/></svg></div>
+      <p class="kick">Sugar mills · Xinying Railway Cultural Park</p>
+      <h3>Sugar Train Mission</h3>
+      <a class="play" href="sugartrain.html">Play</a>
+      <p class="about">Weigh a cane car at <b>Xinying Railway Cultural Park</b>. Help the driver switch ends, make room for passengers and trace the route to Huoshaodian. Print the mill’s dates with backward numbers and lay three rails for trains of different widths.</p>
+<p class="meta"><span class="chip" data-progress="tainan-sugartrain" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:tangchang:結束-->
+
+  <section class="theme" id="minsu" aria-label="Traditions">
+    <div class="head">
+      <p class="by">Theme · Traditions</p>
+      <!--自動產生:主題:minsu:開始-->
+      <h2>Tainan’s<br>traditions</h2>
+      <p class="lead">Why do <b>Sword Lions</b> guard old doorways? How do the <b>Siraya people</b> honor their ancestors at the <b>Night Festival</b>? Visit old streets and villages with local guides. Watch quietly and listen to the stories families pass down.</p>
+      <!--自動產生:主題:minsu:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:minsu:開始-->
+  <section class="games" aria-label="Games about traditions">
+    <article class="game" id="swordlion" data-months="" data-added="2026-10-26">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E8D8BC"/><circle cx="44" cy="44" r="38" fill="#F1E6CC"/><g transform="translate(44 42)"><g fill="#8A2A1E"><circle cx="22" cy="0" r="8.5"/><circle cx="19.1" cy="11" r="8.5"/><circle cx="11" cy="19.1" r="8.5"/><circle cx="0" cy="22" r="8.5"/><circle cx="-11" cy="19.1" r="8.5"/><circle cx="-19.1" cy="11" r="8.5"/><circle cx="-22" cy="0" r="8.5"/><circle cx="-19.1" cy="-11" r="8.5"/><circle cx="-11" cy="-19.1" r="8.5"/><circle cx="0" cy="-22" r="8.5"/><circle cx="11" cy="-19.1" r="8.5"/><circle cx="19.1" cy="-11" r="8.5"/></g><circle r="22" fill="#C8402E" stroke="#8A2A1E" stroke-width="1.6"/><path d="M-6 -18H6M-5 -13.5H5M-6.5 -9H6.5M0 -18V-9" stroke="#FFE6A0" stroke-width="2" stroke-linecap="round"/><path d="M-15 -5Q-9 -9 -3 -5M3 -5Q9 -9 15 -5" stroke="#2A2020" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="-8.5" cy="0" r="5" fill="#fff" stroke="#2A2020" stroke-width="1.2"/><circle cx="8.5" cy="0" r="5" fill="#fff" stroke="#2A2020" stroke-width="1.2"/><circle cx="-8.5" cy=".6" r="2.4" fill="#2A2020"/><circle cx="8.5" cy=".6" r="2.4" fill="#2A2020"/><ellipse cy="7" rx="4.6" ry="3.2" fill="#8A2A1E"/><rect x="-12" y="10.5" width="24" height="8.5" rx="3.5" fill="#5A1A14"/><path d="M-17 11.8H25L32 14.6L25 17.4H-17Z" fill="#D8DCE0" stroke="#7A8088" stroke-width="1"/><rect x="-19" y="8.1" width="3.4" height="13" rx="1.2" fill="#BD9558"/><rect x="-32" y="12" width="14" height="5.2" rx="2.2" fill="#7A4A2A"/><path d="M-11 10.5L-8.5 14L-6 10.5M6 10.5L8.5 14L11 10.5" fill="#fff"/></g><circle cx="44" cy="44" r="38" fill="none" stroke="#B8503A" stroke-width="5"/></svg></div>
+      <p class="kick">Traditions · Sword Lions of Anping Old Street</p>
+      <h3>Sword Lion Mission</h3>
+      <a class="play" href="swordlion.html">Play</a>
+      <p class="about">Look for <b>Sword Lions</b> above the doors with Grandma. Spot a Wind Lion God on a roof, scare off a thief in a legend and give each lion a sword. Deliver a letter, set up a screen at Haishan Hall and design a house number sign.</p>
+<p class="meta"><span class="chip" data-progress="tainan-swordlion" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="toushe" data-months="11,12" data-added="2026-10-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#2E3550"/><circle cx="20" cy="18" r="9" fill="#FFF4C8"/><rect y="66" width="88" height="22" fill="#4A4A5A"/><rect x="12" y="62" width="64" height="6" fill="#C8B890"/><rect x="18" y="40" width="52" height="22" fill="#6A5444"/><rect x="18" y="40" width="5" height="22" fill="#EFE2C4"/><rect x="65" y="40" width="5" height="22" fill="#EFE2C4"/><path d="M31 61H39Q42 56 41 52Q40 48 37 47V44H33V47Q30 48 29 52Q28 56 31 61Z" fill="#B8734A" stroke="#8A5234" stroke-width="1"/><path d="M45 61H59Q61 56 60 52Q59 48 57 47H47Q45 48 44 52Q43 56 45 61Z" fill="#B8734A" stroke="#8A5234" stroke-width="1"/><g fill="#A8B870" stroke="#7A8A48" stroke-width=".6"><rect x="26" y="40" width="3" height="22"/><rect x="59" y="40" width="3" height="22"/></g><path d="M6 42Q22 40 30 31Q44 23 58 31Q66 40 82 42Q44 37 6 42Z" fill="#B8925A" stroke="#8A6A3A" stroke-width="1"/><g fill="#FBFBF6" stroke="#C8C4B8" stroke-width=".6"><circle cx="14" cy="75" r="3"/><circle cx="26" cy="78" r="3"/><circle cx="38" cy="79" r="3"/><circle cx="50" cy="79" r="3"/><circle cx="62" cy="78" r="3"/><circle cx="74" cy="75" r="3"/></g><path d="M14 75Q44 84 74 75" stroke="#E8B890" stroke-width="1.2" fill="none"/></svg></div>
+      <p class="kick">Traditions · Toushe Night Festival, Danei</p>
+      <h3>Festival Mission</h3>
+      <a class="play" href="toushe.html">Play</a>
+      <p class="about">Visit the <b>Siraya ritual house</b> in Toushe with Grandma and her granddaughter. Find days 14 and 15 of the tenth lunar month. Why is the house north of the village, and why register it as a temple? Look at the jars from outside and watch the <b>Night Festival</b> quietly beyond the circle.</p>
+<p class="meta"><span class="chip" data-progress="tainan-toushe" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="yingfozu" data-months="1" data-added="2026-12-10">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F3ECE0"/><path d="M0 50L30 26L52 40L70 22L88 34V88H0Z" fill="#DCE8CC"/><rect y="66" width="88" height="22" fill="#E8DCC4"/><path d="M8 52H80" stroke="#8A5A3A" stroke-width="3.2" stroke-linecap="round"/><rect x="28" y="34" width="32" height="24" rx="2" fill="#FFF3D6" stroke="#B8372E" stroke-width="2"/><rect x="32" y="39" width="24" height="14" rx="2" fill="#7A2A22"/><path d="M38.5 52Q37.5 43 44 42Q50.5 43 49.5 52Z" fill="#F6F0E2"/><circle cx="44" cy="39.5" r="3.3" fill="#F7E2C8"/><path d="M40.5 37.5L41.5 33.5L42.8 36L44 32.5L45.2 36L46.5 33.5L47.5 37.5Z" fill="#E8B83A"/><path d="M22 35Q44 22 66 35Z" fill="#B8372E" stroke="#7A2A22" stroke-width="1.2"/><circle cx="44" cy="27" r="2.4" fill="#E8B83A"/><g transform="translate(14 74)"><path d="M-4 0V-12M4 0V-12" stroke="#4A3A30" stroke-width="3" stroke-linecap="round"/><path d="M-7 -12Q-8 -28 0 -29Q8 -28 7 -12Z" fill="#5E8AB4"/><circle cy="-35" r="6.5" fill="#F2D2B4" stroke="#8A6A50" stroke-width=".8"/><path d="M-6.5 -36Q-6 -43 0 -43Q6 -43 6.5 -36Q3 -39 0 -39Q-3 -39 -6.5 -36Z" fill="#3A2A22"/></g><g transform="translate(74 74)"><path d="M-4 0V-12M4 0V-12" stroke="#4A3A30" stroke-width="3" stroke-linecap="round"/><path d="M-7 -12Q-8 -28 0 -29Q8 -28 7 -12Z" fill="#6C2024"/><circle cy="-35" r="6.5" fill="#F2D2B4" stroke="#8A6A50" stroke-width=".8"/><path d="M-6.5 -36Q-6 -43 0 -43Q6 -43 6.5 -36Q3 -39 0 -39Q-3 -39 -6.5 -36Z" fill="#3A2A22"/></g></svg></div>
+      <p class="kick">Traditions · Bixuan Temple, Dongshan</p>
+      <h3>Guanyin Walk</h3>
+      <a class="play" href="yingfozu.html">Play</a>
+      <p class="about">Follow Grandpa to <b>Dongshan</b> to see <b>Guanyin</b> off. Duck under her sedan chair at <b>Bixuan Temple</b> and walk up to <b>Huoshan Biyun Temple</b>. After the New Year, carry a <b>torch</b> at midnight. Exchange incense, flowers and sedan chairs to welcome Guanyin home.</p>
+<p class="meta"><span class="chip" data-progress="tainan-yingfozu" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:minsu:結束-->
+
+  <section class="theme" id="tianwen" aria-label="Astronomy">
+    <div class="head">
+      <p class="by">Theme · Astronomy</p>
+      <!--自動產生:主題:tianwen:開始-->
+      <h2>Under<br>the stars</h2>
+      <p class="lead">Some nights, you might see a <b>meteor</b> streak across the sky. Where do meteors come from? Why do they return at the same time each year? Explore the night sky with a guide.</p>
+      <!--自動產生:主題:tianwen:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:tianwen:開始-->
+  <section class="games" aria-label="Astronomy games">
+    <article class="game" id="meteor" data-months="12" data-added="2026-10-31">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#1E2846"/><g fill="#FFF4C8"><circle cx="12" cy="14" r="1.4"/><circle cx="30" cy="8" r="1.1"/><circle cx="70" cy="12" r="1.6"/><circle cx="80" cy="30" r="1.1"/><circle cx="10" cy="36" r="1.1"/><circle cx="48" cy="22" r="1.2"/><circle cx="62" cy="36" r="1"/></g><path d="M20 20L48 38" stroke="#FFF4C8" stroke-width="2.4" stroke-linecap="round" opacity=".9"/><circle cx="48" cy="38" r="2.6" fill="#fff"/><path d="M58 10L70 18" stroke="#FFF4C8" stroke-width="1.6" stroke-linecap="round" opacity=".8"/><path d="M-4 66Q30 54 50 58Q70 52 92 60V88H-4Z" fill="#2E4636"/><rect x="24" y="48" width="32" height="16" fill="#C8C0B0" stroke="#8A8070" stroke-width="1"/><path d="M26 48A14 14 0 0 1 54 48Z" fill="#E4E0D6" stroke="#8A8070" stroke-width="1"/><path d="M38 34V42" stroke="#6A6458" stroke-width="2.4"/><rect x="36" y="55" width="8" height="9" fill="#5A5048"/><rect y="76" width="88" height="12" fill="#3A5A44"/></svg></div>
+      <p class="kick">Astronomy · Tainan Astronomical Education Area</p>
+      <h3>Meteor Mission</h3>
+      <a class="play" href="meteor.html">Play</a>
+      <p class="about">Watch the <b>Geminid meteor shower</b> in Danei. Switch off the lights, turn a speck of space dust into a meteor and guide Earth through the trail left by <b>Phaethon</b>. Trace the streaks backward, let your eyes adjust and pack for a visit to the museum.</p>
+<p class="meta"><span class="chip" data-progress="tainan-meteor" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:tianwen:結束-->
+
+  <section class="theme" id="yeshi" aria-label="Night markets">
+    <div class="head">
+      <p class="by">Theme · Night markets</p>
+      <!--自動產生:主題:yeshi:開始-->
+      <h2>Who’s setting up<br>at the night market?</h2>
+      <p class="lead">Tainan’s <b>night markets</b> take turns. Each one opens just a few nights a week. Follow the flags to hundreds of stalls and pick your own <b>luwei</b>, a snack simmered in a spiced broth.</p>
+      <!--自動產生:主題:yeshi:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:yeshi:開始-->
+  <section class="games" aria-label="Night market games">
+    <article class="game" id="huayuan" data-months="" data-added="2026-11-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#2E2A48"/><rect y="68" width="88" height="20" fill="#4A4658"/><path d="M0 14Q22 22 44 16T88 14" stroke="#5A5660" stroke-width="1" fill="none"/><g fill="#FFD36A"><circle cx="8" cy="17" r="2"/><circle cx="20" cy="19" r="2"/><circle cx="32" cy="18" r="2"/><circle cx="56" cy="16" r="2"/><circle cx="68" cy="15" r="2"/><circle cx="80" cy="14" r="2"/></g><g stroke="#7E848C" stroke-width="2" stroke-linecap="round"><path d="M18 46V24"/><path d="M44 46V20"/><path d="M66 46V26"/></g><rect x="18" y="24" width="18" height="12" rx="2" fill="#DB2E27" stroke="#fff" stroke-width="1.2"/><rect x="44" y="20" width="18" height="12" rx="2" fill="#2E7AB0" stroke="#fff" stroke-width="1.2"/><rect x="66" y="26" width="16" height="12" rx="2" fill="#E8A33A" stroke="#fff" stroke-width="1.2"/><rect x="14" y="52" width="60" height="18" fill="#FFF4D8" stroke="#7A5638" stroke-width="1.4"/><rect x="12" y="62" width="64" height="10" fill="#B88A5A" stroke="#7A5638" stroke-width="1.4"/><g stroke="#7A5638" stroke-width="1"><path d="M10 44H22V50Q16 55 10 50Z" fill="#DB2E27"/><path d="M22 44H34V50Q28 55 22 50Z" fill="#F4EDE0"/><path d="M34 44H46V50Q40 55 34 50Z" fill="#DB2E27"/><path d="M46 44H58V50Q52 55 46 50Z" fill="#F4EDE0"/><path d="M58 44H70V50Q64 55 58 50Z" fill="#DB2E27"/><path d="M70 44H78V50Q74 54 70 50Z" fill="#F4EDE0"/></g><circle cx="44" cy="58" r="3" fill="#FFD36A"/><circle cx="44" cy="58" r="7" fill="#FFD36A" opacity=".35"/></svg></div>
+      <p class="kick">Night markets · Huayuan, North District</p>
+      <h3>Night Market Mission</h3>
+      <a class="play" href="huayuan.html">Play</a>
+      <p class="about">Push a vendor’s cart through a week with the old rhyme <b>D D W H D W H</b>. Explore the four areas of <b>Huayuan Night Market</b>. Pick your own <b>luwei</b>, brush sauce on a <b>grilled chicken cutlet</b> and hoist your flag above a <b>sea of flags</b>.</p>
+<p class="meta"><span class="chip" data-progress="tainan-huayuan" data-levels="5" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:yeshi:結束-->
+
+  <section class="theme" id="laojie" aria-label="Old streets">
+    <div class="head">
+      <p class="by">Theme · Old streets</p>
+      <!--自動產生:主題:laojie:開始-->
+      <h2>Walk an old street.<br>What stories do the houses tell?</h2>
+      <p class="lead">On Tainan’s <b>old streets</b>, houses line both sides of the road. Walk past their doorways, picture how they used to look and listen to the stories of the people who lived here.</p>
+      <!--自動產生:主題:laojie:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:laojie:開始-->
+  <section class="games" aria-label="Old street games">
+    <article class="game" id="shennong" data-months="" data-added="2026-11-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F3ECE0"/><rect y="74" width="88" height="14" fill="#CFC6B8"/><g stroke="#4E3424" stroke-width="1.2"><rect x="10" y="30" width="22" height="44" fill="#D9BC94"/><rect x="33" y="30" width="22" height="44" fill="#E6CFAE"/><rect x="56" y="30" width="22" height="44" fill="#D9BC94"/></g><g fill="#8A5A48"><rect x="8" y="26" width="26" height="5" rx="1"/><rect x="31" y="26" width="26" height="5" rx="1"/><rect x="54" y="26" width="26" height="5" rx="1"/></g><g fill="#7A5236" stroke="#4E3424" stroke-width=".8"><rect x="15" y="35" width="12" height="10"/><rect x="38" y="35" width="12" height="10"/><rect x="61" y="35" width="12" height="10"/><rect x="14" y="56" width="14" height="18"/><rect x="37" y="56" width="14" height="18"/><rect x="60" y="56" width="14" height="18"/></g><path d="M10 52H78" stroke="#C9AE88" stroke-width="1.6"/><ellipse cx="44" cy="50" rx="4" ry="5" fill="#DB2E27"/><rect x="8" y="12" width="40" height="13" rx="2" fill="#2E6A4E" stroke="#2A2020" stroke-width="1"/><text x="28" y="22" font-size="9" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">&#x795E;&#x8FB2;&#x8857;</text></svg></div>
+      <p class="kick">Old streets · Shennong Street, West Central District</p>
+      <h3>Old Street Mission</h3>
+      <a class="play" href="shennong.html">Play</a>
+      <p class="about">Take a walk with Grandma along <b>Shennong Street</b>. Change the street sign and fit <b>wooden beams</b> of equal length. Step inside a long, narrow <b>shophouse</b>. Invite workers named Xu to <b>Jinhua Temple</b> and see how old houses become new shops.</p>
+<p class="meta"><span class="chip" data-progress="tainan-shennong" data-levels="5" hidden></span></p>
+    </article>
+    <article class="game" id="bajiaolou" data-months="" data-added="2026-11-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E3EEF2"/><rect y="70" width="88" height="18" fill="#DDD2BE"/><rect x="18" y="50" width="52" height="20" fill="#B8573E" stroke="#8A3A28" stroke-width="1.2"/><path d="M18 56H70M18 62H70" stroke="#8A3A28" stroke-width=".5" opacity=".6"/><rect x="39" y="58" width="10" height="12" fill="#5A4034"/><rect x="20" y="35" width="48" height="15" fill="#E8D4B0" stroke="#6E4A26" stroke-width="1"/><g fill="#A0703E"><rect x="22" y="36" width="2" height="13"/><rect x="31" y="36" width="2" height="13"/><rect x="40" y="36" width="2" height="13"/><rect x="49" y="36" width="2" height="13"/><rect x="58" y="36" width="2" height="13"/><rect x="65" y="36" width="2" height="13"/></g><path d="M20 44H68" stroke="#6E4A26" stroke-width="1"/><rect x="16" y="49" width="56" height="2.4" fill="#6E4A26"/><path d="M11 38Q14 36 17 34L25 26H63L71 34Q74 36 77 38Q74 37.5 72 37H16Q14 37.5 11 38Z" fill="#8A4B3A" stroke="#5E2E22" stroke-width="1.2" stroke-linejoin="round"/><path d="M31 26L44 17L57 26Z" fill="#8A4B3A" stroke="#5E2E22" stroke-width="1.2" stroke-linejoin="round"/><path d="M36 26L44 21L52 26" fill="#E8D4B0" stroke="#5E2E22" stroke-width=".8"/></svg></div>
+      <p class="kick">Old streets · Octagon House, Yanshui</p>
+      <h3>Octagon House Mission</h3>
+      <a class="play" href="bajiaolou.html">Play</a>
+      <p class="about">Explore Yanshui’s <b>Octagon House</b> with a volunteer guide. Cut an eight-sided balcony and try loading a ship with <b>ballast</b>, as one story describes. Carve a snug <b>tenon</b>, a wooden tongue that joins two pieces. See what remains of the three-part mansion and how <b>Yuejin Harbor</b> grew shallow.</p>
+<p class="meta"><span class="chip" data-progress="tainan-bajiaolou" data-levels="5" hidden></span></p>
+    </article>
+    <article class="game" id="nianhuo" data-months="1" data-added="2026-12-10">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EEE8DC"/><rect y="70" width="88" height="18" fill="#C9C2B4"/><g transform="translate(6 70)"><rect y="-46" width="34" height="46" fill="#D9D2C4" stroke="#9A8A70"/><path d="M0 -46Q4 -52 10 -51Q14 -58 17 -58Q20 -58 24 -51Q30 -52 34 -46Z" fill="#D9D2C4" stroke="#9A8A70"/><path d="M14 -54H20V-50Q20 -47 17 -46Q14 -47 14 -50Z" fill="#C8463A" opacity=".8"/><rect x="6" y="-38" width="7" height="11" rx="3" fill="#7A9AAA"/><rect x="21" y="-38" width="7" height="11" rx="3" fill="#7A9AAA"/><path d="M4 0V-12A13 13 0 0 1 30 -12V0Z" fill="#8A6A50" opacity=".55"/></g><g transform="translate(62 70)"><path d="M-20 0V-20M20 0V-20" stroke="#7A6A5A" stroke-width="2"/><rect x="-22" y="-11" width="44" height="11" fill="#F1E6D0" stroke="#9A8A70"/><path d="M-26 -20H26L20 -31H-20Z" fill="#C8463A"/><path d="M-26 -20q4.3 5 8.7 0q4.3 5 8.7 0q4.3 5 8.7 0q4.3 5 8.7 0q4.3 5 8.7 0q4.3 5 8.7 0" fill="#fff" opacity=".85"/><rect x="-14" y="-24" width="6" height="13" fill="#C8463A"/><rect x="8" y="-24" width="6" height="13" fill="#C8463A"/></g><g transform="translate(66 16)"><rect x="-9" y="-9" width="18" height="18" fill="#C8463A" transform="rotate(45)"/><text y="5" font-size="13" font-weight="700" fill="#F2D27A" text-anchor="middle" font-family="serif">&#x6625;</text></g></svg></div>
+      <p class="kick">Old streets · Xinhua New Year Market</p>
+      <h3>New Year Market</h3>
+      <a class="play" href="nianhuo.html">Play</a>
+      <p class="about">Shop with Grandpa on <b>Xinhua Old Street</b>. Widen the road for the <b>Western-style houses</b> on the west side. Draw the <b>three bays</b> of a house on the east side. Stock four kinds of stalls and pay the exact price. Go home to <b>see the gods off</b>, clean the house and spin the turntable at the <b>family reunion dinner</b>.</p>
+<p class="meta"><span class="chip" data-progress="tainan-nianhuo" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:laojie:結束-->
+
+  <section class="theme" id="shanghua" aria-label="Flower walks">
+    <div class="head">
+      <p class="by">Theme · Flower walks</p>
+      <!--自動產生:主題:shanghua:開始-->
+      <h2>Flower walks in Tainan,<br>season by season</h2>
+      <p class="lead">Winter covers <b>Meiling</b> in Nanxi with white <b>plum blossoms</b>. In March, the <b>kapok trees</b> in Baihe turn a whole road red. In May and June, as graduation draws near, <b>flame trees</b> bloom bright red along the <b>Tainan Canal</b>. Join a local guide to learn how flowers open and how to enjoy them without hurting the trees.</p>
+      <!--自動產生:主題:shanghua:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:shanghua:開始-->
+  <section class="games" aria-label="Flower games">
+    <article class="game" id="meihua" data-months="1" data-added="2026-12-10">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E6ECEE"/><path d="M-4 30Q30 36 50 52Q62 62 70 92" stroke="#5E4636" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 38Q34 22 46 14" stroke="#5E4636" stroke-width="2.6" fill="none" stroke-linecap="round"/><g transform="translate(52 50)"><g fill="#fff" stroke="#D6CCC2" stroke-width="1"><ellipse cy="-12.3" rx="9.2" ry="11" transform="rotate(0)"/><ellipse cy="-12.3" rx="9.2" ry="11" transform="rotate(72)"/><ellipse cy="-12.3" rx="9.2" ry="11" transform="rotate(144)"/><ellipse cy="-12.3" rx="9.2" ry="11" transform="rotate(216)"/><ellipse cy="-12.3" rx="9.2" ry="11" transform="rotate(288)"/></g><g stroke="#C8B88A" stroke-width=".8"><path d="M0 0V-10M0 0L7 -7M0 0L10 0M0 0L7 7M0 0V10M0 0L-7 7M0 0H-10M0 0L-7 -7"/></g><g fill="#E2B84A"><circle cy="-10" r="1.4"/><circle cx="7" cy="-7" r="1.4"/><circle cx="10" r="1.4"/><circle cx="7" cy="7" r="1.4"/><circle cy="10" r="1.4"/><circle cx="-7" cy="7" r="1.4"/><circle cx="-10" r="1.4"/><circle cx="-7" cy="-7" r="1.4"/></g><circle r="3.4" fill="#B9C46A"/></g><g transform="translate(46 14) scale(.5)"><g fill="#fff" stroke="#D6CCC2" stroke-width="1.4"><ellipse cy="-12.3" rx="9.2" ry="11"/><ellipse cy="-12.3" rx="9.2" ry="11" transform="rotate(72)"/><ellipse cy="-12.3" rx="9.2" ry="11" transform="rotate(144)"/><ellipse cy="-12.3" rx="9.2" ry="11" transform="rotate(216)"/><ellipse cy="-12.3" rx="9.2" ry="11" transform="rotate(288)"/></g><circle r="4" fill="#E2B84A"/></g><circle cx="16" cy="32" r="2.6" fill="#E7C6C0"/><circle cx="66" cy="74" r="2.6" fill="#E7C6C0"/></svg></div>
+      <p class="kick">Flower walks · Meiling, Nanxi</p>
+      <h3>Plum Blossom Mission</h3>
+      <a class="play" href="meihua.html">Play</a>
+      <p class="about">Join Grandma to see the <b>plum blossoms</b> on <b>Meiling</b>. Grow a white flower with 5 petals and chart the blooms from top to bottom. Push clouds aside so <b>bees</b> can fly. Wait over two months to pick <b>green plums</b>, choose an easy trail and learn the rules for visiting the orchard.</p>
+<p class="meta"><span class="chip" data-progress="tainan-meihua" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:shanghua:結束-->
 
 
   <p class="small">This is a test version. After you play, please tell us what was fun, what was hard to understand, and where you got stuck. Each game starts from the beginning every time you open it. When you play at a temple, please be quiet and don’t disturb people who are praying. When you go bird-watching, stay quiet and don’t get too close.<br>This English version was rewritten from the Chinese original for English-speaking children and families. The other games are only in Chinese for now.</p>
@@ -430,7 +1444,57 @@ function tgSetQ(o){try{var q=new URLSearchParams(location.search);Object.keys(o)
 (function(){
   /*自動產生:點:開始*/
   var P=[
-    {id:'nanke',name:'Nanke Museum',sub:'Xinshi · Archaeology',x:457.5,y:619,dist:'Xinshi'}
+    {ids:['tern','saltpan'],pic:'tern',name:'Beimen',sub:'Whiskered tern · Salt fields',pick:'Beimen · Pick a game',more:['#yantian','Explore salt fields'],x:206.3,y:336.6,dist:'Beimen'},
+    {ids:['littletern','saltmountain'],pic:'littletern',name:'Qigu Salt Mountain',sub:'Little tern · Salt Mountain',pick:'Qigu Salt Mountain · Pick a game',more:['#yantian','Explore salt fields'],x:193.8,y:521.9,dist:'Qigu'},
+    {id:'heipi',name:'Zengwen Estuary',sub:'Black-faced spoonbill',x:153.2,y:690.2,dist:'Qigu'},
+    {ids:['lingjiao','tomato','jacana'],pic:'lingjiao',name:'Guantian',sub:'Caltrops · Tomatoes · Jacanas',pick:'Guantian · Pick a game',more:['#shucai','Explore vegetables'],x:528,y:466,dist:'Guantian'},
+    {name:'Danei · Shanshang',sub:'Avocados · Waterworks',ids:['avocado','waterworks'],pic:'avocado',pick:'Danei and Shanshang · Pick a game',more:['#shuili','Explore water'],x:576,y:595,dist:'Danei'},
+    {id:'pomelo',name:'Madou',sub:'White pomelos and Wendan pomelos',x:378,y:497,dist:'Madou'},
+    {id:'rice',name:'Jingliao',sub:'Houbi · Rice and melons',x:596.3,y:161.8,dist:'Houbi'},
+    {id:'taizigong',name:'Xinying',sub:'Taizigong · Temple',x:459.6,y:297.5,dist:'Xinying'},
+    {id:'milkfish',name:'Xuejia',sub:'Milkfish and the Shangbaijiao festival',x:313.9,y:403.8,dist:'Xuejia'},
+    {ids:['coffee','ponkan','yingfozu'],pic:'coffee',name:'Dongshan',sub:'Coffee · Ponkan · Procession',pick:'Dongshan · Choose a game',more:['#shuiguo','Explore fruit'],x:662.1,y:244.5,left:1,dist:'Dongshan'},
+    {id:'guanziling',name:'Guanziling',sub:'Baihe · Mud springs',x:820.6,y:227.3,dist:'Baihe'},
+    {id:'strawberry',name:'Shanhua',sub:'Strawberries',x:495.2,y:573.8,left:1,dist:'Shanhua'},
+    {ids:['ume','starfruit','meihua'],pic:'ume',name:'Nanxi',sub:'Plums · Star fruit · Blossoms',pick:'Nanxi · Pick a game',more:['#shuiguo','Explore fruit'],x:790.5,y:503.9,left:1,dist:'Nanxi'},
+    {ids:['fengpao','bajiaolou'],pic:'fengpao',name:'Yanshui',sub:'Yanshui · Fireworks, Octagon House and lights',pick:'Yanshui · Pick a game',more:['#jieqing','Explore festivals'],x:447.8,y:255.5,dist:'Yanshui'},
+    {ids:['anping','eternal','swordlion','tait'],pic:'anping',name:'Anping',sub:'Forts, sword lions, trading houses and dragon boats',pick:'Anping · Pick a game',more:['#guji','Explore historic sites'],x:282.2,y:796.3,left:1,dist:'Anping'},
+    {id:'nanke',name:'Nanke Museum',sub:'Xinshi · Archaeology',x:457.5,y:619,dist:'Xinshi'},
+    {id:'edamame',name:'Xinshi',sub:'Xinshi · Edamame',x:492.8,y:663.9,dist:'Xinshi'},
+    {ids:['xingang','fotou','nanshi','nanhe','anhai','shennong'],pic:'anhai',name:'Fucheng',sub:'West Central District · Five Canals · Shennong Street',pick:'Fucheng · Choose a game',more:['#wutiaogang','About the Five Canals'],x:339.2,y:805.8,dist:'West Central'},
+    {id:'oldtree',name:'Tainan Park',sub:'North · Old trees',x:360.3,y:794.8,dist:'North'},
+    {id:'pineapple',name:'Guanmiao',sub:'Pineapple',x:544.0,y:863.6,dist:'Guanmiao'},
+    {id:'mullet',name:'Qingkunshen',sub:'Jiangjun · Mullet',x:170.2,y:477.5,dist:'Jiangjun'},
+    {id:'sesame',name:'Xigang',sub:'Sesame and the temple procession',x:347.9,y:588.9,dist:'Xigang'},
+    {id:'oufen',name:'Baihe',sub:'Lotus starch, lotuses and kapok flowers',x:672.2,y:170.0,dist:'Baihe'},
+    {id:'cypress',name:'Liujia',sub:'Cypress',x:534.6,y:394.4,dist:'Liujia'},
+    {id:'sicao',name:'Sicao',sub:'Annan · Birds',x:238.4,y:774.0,dist:'Annan'},
+    {id:'blackbean',name:'Xiaying',sub:'Black beans · Field crops',x:444.4,y:398.0,dist:'Xiaying'},
+    {id:'goldcoast',name:'Gold Coast',sub:'South District · Coast',x:306.8,y:915.0,dist:'South'},
+    {id:'longci',name:'Longci',sub:'Niupu · Moon World',x:673.4,y:920.7,dist:'Longci'},
+    {id:'dairy',name:'Liuying',sub:'Baweng · Dairy cows',x:503.0,y:338.0,dist:'Liuying'},
+    {id:'fossil',name:'Zuozhen',sub:'Cailiao · Fossils',x:640.0,y:690.0,dist:'Zuozhen'},
+    {id:'erliao',name:'Erliao',sub:'Zuozhen · Sunrise and clouds',x:671.7,y:811.2,dist:'Zuozhen'},
+    {ids:['hutoupi','nianhuo'],pic:'hutoupi',name:'Xinhua',sub:'Hutoupi · New Year market',pick:'Xinhua · Pick a game',x:564.2,y:748.5,dist:'Xinhua'},
+    {id:'wushantou',name:'Wushantou',sub:'Guantian · Reservoir',x:595.5,y:450.4,dist:'Guantian'},
+    {id:'zengwen',name:'Zengwen Reservoir',sub:'Nanxi · Reservoir',x:868.9,y:376.4,dist:'Nanxi'},
+    {ids:['chihkan','wumiao','matsu','pujidian'],pic:'chihkan',name:'Chihkan · Martial Temple',sub:'West Central · History · Mazu Temple · Puji Temple',pick:'Chihkan Tower, Martial Temple, Mazu Temple and Puji Temple · Pick a game',more:['#guji','Explore historic sites'],x:348.1,y:803.6,dist:'West Central'},
+    {ids:['confucius','hayashi','zhouting'],pic:'confucius',name:'Confucius Temple · Hayashi',sub:'West Central · Historic sites, literature and temples',pick:'Confucius Temple, Hayashi, the Literature Museum, Tiantan and Kailong Temple · Pick a game',more:['#guji','Explore historic sites'],x:350.6,y:815.1,dist:'West Central'},
+    {id:'soulangh',name:'Jiali',sub:'Soulangh · Sugar mill',x:307.8,y:502.6,dist:'Jiali'},
+    {id:'nankunshen',name:'Nankunshen',sub:'Beimen · Wangye Temple',x:239.2,y:311.4,dist:'Beimen'},
+    {id:'tendrum',name:'Ten Drum',sub:'Rende · Sugar mill',x:421.3,y:917.5,dist:'Rende'},
+    {id:'sugartrain',name:'Xinying Mill',sub:'Xinying · Sugar train',x:543.5,y:282.5,dist:'Liuying'},
+    {id:'toushe',name:'Toushe',sub:'Danei · Night Festival',x:631.2,y:547.5,dist:'Danei'},
+    {id:'banyan',name:'Banyan Garden',sub:'East District · Old tree',x:371.2,y:803.3,dist:'East'},
+    {ids:['nanhua','jujube'],pic:'nanhua',name:'Nanhua',sub:'Nanhua Reservoir · Jujubes',pick:'Nanhua · Pick a game',x:871.9,y:647.0,dist:'Nanhua'},
+    {id:'feiyan',name:'Feiyan Village',sub:'Yongkang · Historic building',x:375.2,y:762.0,dist:'Yongkang'},
+    {id:'meteor',name:'Astronomy Park',sub:'Danei · Astronomy',x:643.6,y:599.4,dist:'Danei'},
+    {id:'sugarapple',name:'Guiren',sub:'Guiren · Sugar apple',x:491.0,y:881.6,dist:'Guiren'},
+    {id:'oyster',name:'Qigu Lagoon',sub:'Qigu · Oyster racks',x:164.1,y:578.0,dist:'Qigu'},
+    {id:'huayuan',name:'Huayuan Night Market',sub:'North · Night market',x:343.2,y:781.3,dist:'North'},
+    {id:'court',name:'Judicial Museum',sub:'West Central · Old court',x:345.5,y:816.4,dist:'West Central'},
+    {id:'koxinga',name:'Koxinga Shrine',sub:'West Central · Shrine',x:356.0,y:819.8,dist:'West Central'},
+    {id:'danammen',name:'Great South Gate',sub:'West Central · City gate',x:349.4,y:821.2,dist:'West Central'}
   ];
   /*自動產生:點:結束*/
   var g=document.getElementById('pts'),h='';
@@ -677,7 +1741,7 @@ function tgSetQ(o){try{var q=new URLSearchParams(location.search);Object.keys(o)
   var qm=TGQ.get('m');if(qm&&/^(1[0-2]|[1-9])$/.test(qm))M=+qm;var MN=['January','February','March','April','May','June','July','August','September','October','November','December'][M-1],GN=function(n){return n+(n===1?' game':' games')};
   // 大類（由 工具/更新遊戲清單.py 從 遊戲清單.json 的 groups 產生，不要手改）
   /*自動產生:大類:開始*/
-  var G=[{id:'jianshe',name:'Landmarks & museums',themes:['kaogu']}];
+  var G=[{id:'lishi',name:'History & temples',themes:['wutiaogang','guji','miaoyu','jieqing','minsu','laojie']},{id:'wuchan',name:'Farms & fisheries',themes:['shuiguo','daomi','zaliang','lianhua','shucai','yantian','yangzhi','yugang','xumu']},{id:'ziran',name:'Nature',themes:['houniao','wenquan','laoshu','shulin','haian','dadi','shanghua']},{id:'jianshe',name:'Landmarks & museums',themes:['kaogu','shuili','tangchang','tianwen']},{id:'yeshi',name:'Night markets & snacks',themes:['yeshi']}];
   /*自動產生:大類:結束*/
   // 主題和它的遊戲（.theme 後面緊接著 .games）
   var T=[].slice.call(app.querySelectorAll('section.theme:not(.rhead)')).map(function(t){var g=t.nextElementSibling;return {id:t.id,name:t.getAttribute('aria-label'),t:t,g:g}});
@@ -692,7 +1756,7 @@ function tgSetQ(o){try{var q=new URLSearchParams(location.search);Object.keys(o)
     g.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);o.upd=upd;setTimeout(upd,50)}
   // 這個月推薦（使用者 2026-11-01：32 個太多，減少、重點往前排）：只挑 10 個。
   // 當季的照「季節多短」排（只有這一兩個月能玩的最前面；一樣短的，越快過季越前面），同一個主題最多 2 個（水果不會擠滿）；
-  // 最後放 1 個一年四季都能去的古蹟、廟宇或民俗，每個月輪一個。
+  // 最後放 1 個一年四季都能去的古蹟、廟宇或Traditions，每個月輪一個。
   var MAXPICK=10,PER_THEME=2,EXTRA=['guji','miaoyu','minsu'],thOf=function(a){var s=a.closest('section.games').previousElementSibling;return s?s.id:''};
   var all=[].slice.call(app.querySelectorAll('section.games .game:not(.rcard)'));
   // 新上架：上線 21 天內的遊戲，卡片小字旁加「新」（日期是 遊戲清單.json 的 added；架構審查 3-4）
@@ -737,7 +1801,27 @@ function tgSetQ(o){try{var q=new URLSearchParams(location.search);Object.keys(o)
   var byId={};T.forEach(function(o){byId[o.id]=o});
   G=G.map(function(g){return {id:g.id,name:g.name,themes:g.themes.filter(function(t){return byId[t]})}}).filter(function(g){return g.themes.length});
   var gOf={};G.forEach(function(g){var n=0;g.themes.forEach(function(t){gOf[t]=g;n+=byId[t].g.querySelectorAll('.game').length});
-    g.h=document.createElement('div');g.h.className='ghead';g.h.innerHTML='<h2>'+g.name+'</h2><p>'+GN(n)+'</p>';byId[g.themes[0]].t.insertAdjacentElement('beforebegin',g.h)});
+    g.n=n;
+    // 一層一層點開（使用者 2026-12-23 定的）：大類一列 → 點開是主題的圓圖 → 點主題才出現那個主題的遊戲
+    g.h=document.createElement('button');g.h.type='button';g.h.className='ghead';g.h.dataset.v=g.id;g.h.setAttribute('aria-expanded','false');
+    g.h.innerHTML='<b>'+g.name+'</b><span>'+n+(n===1?' game':' games')+'</span><i aria-hidden="true"></i>';
+    g.tiles=document.createElement('div');g.tiles.className='tiles';g.tiles.hidden=true;
+    g.tiles.innerHTML=g.themes.map(function(t){var c=byId[t].g.querySelector('.game .pic'),m=byId[t].g.querySelectorAll('.game').length;
+      return '<button type="button" data-v="'+t+'" aria-pressed="false"><span class="pic" aria-hidden="true">'+(c?c.innerHTML:'')+'</span><b>'+byId[t].name+'</b><small>'+m+'</small></button>'}).join('');
+    g.slot=document.createElement('div');g.slot.className='slot'});
+  var acc=document.createElement('section');acc.className='acc';acc.id='suoyou';acc.setAttribute('aria-label','All games');
+  acc.innerHTML='<div class="head"><p class="by">All games</p><h2>'+G.reduce(function(a,g){return a+g.n},0)+'  games. Tap to pick</h2></div>';
+  G.forEach(function(g){acc.appendChild(g.h);acc.appendChild(g.tiles);acc.appendChild(g.slot)});
+  app.appendChild(acc);
+  // 打字找（縮小放在最下面，給已經知道名字的人用）
+  acc.insertAdjacentHTML('beforeend','<div class="find"><input type="search" id="findq" placeholder="Know the name? Type it" aria-label="Type to find a game" autocomplete="off" enterkeyhint="search"><div class="found" hidden></div></div>');
+  (function(){var q=acc.querySelector('#findq'),out=acc.querySelector('.found');
+    var L=[];T.forEach(function(o){if(o.id==='tuijian')return;[].forEach.call(o.g.querySelectorAll('.game'),function(a){L.push({a:a,s:(a.textContent+o.name).toLowerCase()})})});
+    q.addEventListener('input',function(){var k=q.value.trim().toLowerCase();if(!k){out.hidden=true;out.innerHTML='';return}
+      var hit=L.filter(function(x){return x.s.indexOf(k)>=0}).slice(0,12);out.hidden=false;
+      out.innerHTML=hit.length?hit.map(function(x){var a=x.a;return '<button type="button" data-g="'+a.id+'"><span class="pic" aria-hidden="true">'+a.querySelector('.pic').innerHTML+'</span><span><small>'+a.querySelector('.kick').textContent+'</small><b>'+a.querySelector('h3').textContent+'</b></span></button>'}).join(''):'<p>Not found. Try another word</p>'});
+    out.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&window.tgOpen)tgOpen(b.dataset.g,b)});
+  })();
   // 篩選按鈕：上排是全部／○ 月推薦／大類；選了大類，下排出現那個大類的主題（小類）
   var F=[{v:'all',n:'All'},{v:'tuijian',n:MN+' picks'}].concat(G.map(function(g){return {v:g.id,n:g.name}}));
   function btns(L){return L.map(function(f){return '<button type="button" data-v="'+f.v+'" aria-pressed="false">'+f.n+'</button>'}).join('')}
@@ -754,18 +1838,25 @@ function tgSetQ(o){try{var q=new URLSearchParams(location.search);Object.keys(o)
     if(g&&g.themes.length>1){r2.innerHTML=btns([{v:g.id,n:'All'}].concat(g.themes.map(function(t){return {v:t,n:byId[t].name}})));r2.hidden=false;
       [].forEach.call(r2.children,function(b){b.setAttribute('aria-pressed',b.dataset.v===(theme||g.id)?'true':'false')})}
     else{r2.hidden=true;r2.innerHTML=''}
-    T.forEach(function(o){var show=v==='all'||(v==='tuijian'?o.id==='tuijian':theme?o.id===theme:(g&&gOf[o.id]===g));o.t.hidden=!show;o.g.hidden=!show});
-    G.forEach(function(x){x.h.hidden=!(v==='all'||(g===x&&!theme))});
-    if(window.tgRtShow)tgRtShow(v==='all');
-    app.classList.toggle('one',v==='tuijian'||!!theme);
-    T.forEach(function(o){var c=o.t.querySelector('.cnt');if(c)c.textContent=GN(o.g.querySelectorAll('.game').length)+(app.classList.contains('one')?'':' · swipe for more')});
+    var only=v==='tuijian';
+    if(theme){g.slot.appendChild(byId[theme].t);g.slot.appendChild(byId[theme].g)}
+    T.forEach(function(o){var show=o.id==='tuijian'||(!only&&o.id===theme);o.t.hidden=!show;o.g.hidden=!show});
+    acc.hidden=only;
+    G.forEach(function(x){var on=g===x;x.h.setAttribute('aria-expanded',on?'true':'false');x.tiles.hidden=!(on&&x.themes.length>1);x.slot.hidden=!(on&&theme);
+      [].forEach.call(x.tiles.children,function(b){b.setAttribute('aria-pressed',on&&b.dataset.v===theme?'true':'false')})});
+    if(window.tgRtShow)tgRtShow(!only);
+    app.classList.toggle('one',only);
+    T.forEach(function(o){var c=o.t.querySelector('.cnt');if(c)c.textContent=GN(o.g.querySelectorAll('.game').length)+(only||o.id!=='tuijian'?'':' · swipe for more')});
     T.forEach(function(o){if(o.upd)setTimeout(o.upd,50)});
     [].forEach.call(bar.querySelectorAll('[aria-pressed="true"]'),function(on){var row=on.parentNode;row.scrollLeft=Math.max(0,on.offsetLeft-(row.clientWidth-on.offsetWidth)/2)});
-    if(scroll)bar.scrollIntoView({behavior:'smooth',block:'start'});
+    if(scroll){var to=only||v==='all'?bar:theme&&g.themes.length>1?g.tiles:g.h;if(scroll!=='stay'||to!==bar)to.scrollIntoView({behavior:'smooth',block:'start'})}
     // 網址跟著改（不多出上一頁）：主題 ?t=、大類 ?c=、全部就拿掉；○ 月推薦是 ?t=tuijian
     if(user)tgSetQ(v==='all'?{t:null,c:null}:G.some(function(x){return x.id===v})?{t:null,c:v}:{t:v,c:null});
   }
   bar.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setF(b.dataset.v,true,true)});
+  // 點大類那一列：打開／再點一次收起來；點主題圓圖：出現那個主題的遊戲／再點一次收起來
+  acc.addEventListener('click',function(e){var b=e.target.closest('.ghead,.tiles button');if(!b)return;var v=b.dataset.v,open=b.getAttribute(b.classList.contains('ghead')?'aria-expanded':'aria-pressed')==='true';
+    setF(open?(b.classList.contains('ghead')?'all':gOf[v].id):v,'stay',true)});
   // 最上面的主題按鈕、地圖卡片裡「看○○的介紹」：改成切到那個主題
   document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);
     if(byId[id]||G.some(function(g){return g.id===id})){e.preventDefault();setF(id,true,true);return}

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>砲台ミッション・安平の億載金城</title>
+<meta name="description" content="億載金城の四すみをとがらせ、堀に木の橋をかけよう。海に向けた5門の大砲、砲口からの装填、古い砲の内側に残る溝。砲台を建てたのは何番目の島かな？">
+<link rel="canonical" href="https://tainanyo.tw/ja/eternal.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/eternal.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/eternal.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/eternal.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/eternal.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/eternal.html">
+<meta property="og:title" content="砲台ミッション・安平の億載金城">
+<meta property="og:description" content="億載金城の四すみをとがらせ、堀に木の橋をかけよう。海に向けた5門の大砲、砲口からの装填、古い砲の内側に残る溝。砲台を建てたのは何番目の島かな？">
+<meta property="og:image" content="https://tainanyo.tw/img/eternal.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="砲台ミッション・安平の億載金城">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"砲台ミッション","url":"https://tainanyo.tw/ja/eternal.html","description":"億載金城の四すみをとがらせ、堀に木の橋をかけよう。海に向けた5門の大砲、砲口からの装填、古い砲の内側に残る溝。砲台を建てたのは何番目の島かな？","inLanguage":"ja","image":"https://tainanyo.tw/img/eternal.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/eternal.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"安平（臺南市安平區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"安平區"},"geo":{"@type":"GeoCoordinates","latitude":23.0016,"longitude":120.1605}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>砲台ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="安平の億載金城のイラスト地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="いまと1876年を切り替える"><button type="button" data-era="now" aria-pressed="true">いま</button><button type="button" data-era="past" aria-pressed="false">1876年</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#E0DCC0',SEA='#7EB8D6',SEA2='#5A9AC0',GRASS='#9CB878',GRASS2='#7A9A58',BRICK='#C0603A',BRICK2='#8A3E24',SAND='#EED9A4',SAND2='#D8BE84',IRON='#3A3A40';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 大砲（從旁邊看）：dir 1 砲口朝右
+function cannon(x,y,s,dir,big){var L=big?34:24,h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-14 0L-6 -10H12L18 0Z" fill="#8A5A3A" stroke="#5A3A20" stroke-width="1.2"/><circle cx="-4" cy="0" r="6" fill="#5A3A20"/><circle cx="12" cy="0" r="6" fill="#5A3A20"/>';
+  h+='<path d="M-10 -14L'+L+' -18V-10L-10 -6Z" fill="'+IRON+'" stroke="#1A1A20" stroke-width="1.2"/><circle cx="-12" cy="-10" r="5" fill="'+IRON+'"/>';
+  return h+'</g>'}
+// 人（從旁邊看）
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hat?'<path d="M-12 -44Q0 -54 12 -44Z" fill="#3A3434"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="#3A2E28"/>';
+  return h+'</g>'}
+// 稜堡（從上面看）：四角突出的城
+function fortTop(cx,cy,r,s){var h='<g transform="translate('+f1(cx)+' '+f1(cy)+') scale('+f1(s||1)+')">',pts=[];
+  [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(c,k){var nx=[[1,-1],[1,1],[-1,1],[-1,-1]][k],px=[[-1,1],[-1,-1],[1,-1],[1,1]][k];
+    pts.push([c[0]*r+(px[0]-c[0])*r*.25,c[1]*r+(px[1]-c[1])*r*.25]);pts.push([c[0]*r*1.35,c[1]*r*1.35]);pts.push([c[0]*r+(nx[0]-c[0])*r*.25,c[1]*r+(nx[1]-c[1])*r*.25])});
+  return h+'<path d="M'+pts.map(function(p){return f1(p[0])+' '+f1(p[1])}).join('L')+'Z" fill="'+GRASS+'" stroke="'+BRICK2+'" stroke-width="3"/></g>'}
+var ICON={
+  star:'<path d="M0 -11L4 -4L11 -4L6 2L8 10L0 6L-8 10L-6 2L-11 -4L-4 -4Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  bridge:'<path d="M-12 4H12M-12 0H12" stroke="#fff" stroke-width="2"/><path d="M-8 0V4M-3 0V4M2 0V4M7 0V4" stroke="#fff" stroke-width="1.4"/><path d="M-12 9q4 -2 8 0t8 0t8 0" stroke="#fff" stroke-width="1.4" fill="none"/>',
+  cannon:'<path d="M-9 2L9 -6V-1L-9 6Z" fill="#fff"/><circle cx="-4" cy="7" r="3.4" fill="none" stroke="#fff" stroke-width="1.8"/>',
+  load:'<path d="M-11 2H6" stroke="#fff" stroke-width="5"/><circle cx="9" cy="2" r="3" fill="#fff"/><path d="M-11 -6H2" stroke="#fff" stroke-width="2"/>',
+  spiral:'<circle r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 -6Q6 -4 5 2Q3 6 -2 5Q-5 2 -3 -1" stroke="#fff" stroke-width="1.6" fill="none"/>',
+  island:'<ellipse cx="-6" cy="-5" rx="5" ry="3" fill="none" stroke="#fff" stroke-width="1.6"/><ellipse cx="2" cy="1" rx="5" ry="3" fill="#fff"/><ellipse cx="8" cy="7" rx="4" ry="2.6" fill="none" stroke="#fff" stroke-width="1.6"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF0F2" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="168" width="1200" height="60" fill="'+GRASS2+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EAF0F2" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#EAF0F2" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：安平区億載金城一帶。西邊是台湾海峡和安平港，城是四角突出的稜堡，外面圍著堀，門朝北有橋。
+// 「いま」是億載金城古蹟（地圖一開始的樣子）；「1876年」剛蓋好，砲口對著海
+var STOPS=[{lv:1,n:'稜堡',x:420,y:300,k:'star'},{lv:2,n:'堀',x:440,y:130,k:'bridge'},{lv:3,n:'海側の砲',x:250,y:300,k:'cannon'},{lv:4,n:'前装砲',x:330,y:420,k:'load'},{lv:5,n:'古い砲',x:560,y:400,k:'spiral'},{lv:6,n:'二鯤鯓',x:120,y:520,k:'island'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='star')return t+fortTop(0,0,16,1)+'</g>';
+  if(s.k==='bridge')return t+'<path d="M-30 0H30" stroke="'+SEA2+'" stroke-width="12"/><path d="M-12 -6V6M-4 -6V6M4 -6V6M12 -6V6" stroke="#8A5A3A" stroke-width="4"/></g>';
+  if(s.k==='cannon')return t+cannon(0,12,1,-1,true)+'</g>';
+  if(s.k==='load')return t+cannon(-4,12,.9,1,true)+'<circle cx="30" cy="-2" r="5" fill="#2A2020"/></g>';
+  if(s.k==='spiral')return t+'<circle r="14" fill="'+IRON+'"/><circle r="8" fill="#1A1A20"/><path d="M0 -6Q5 -3 4 2" stroke="#8A8A90" stroke-width="1.6" fill="none"/></g>';
+  return t+'<ellipse cx="-12" cy="-8" rx="14" ry="7" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="1.6"/><ellipse cx="10" cy="8" rx="14" ry="7" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="1.6"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  h+='<rect x="-400" y="-300" width="580" height="1200" fill="'+SEA+'"/><path d="M180 -300V900" stroke="'+SAND+'" stroke-width="30"/>';
+  // 堀和稜堡
+  h+='<circle cx="420" cy="300" r="170" fill="'+SEA+'" opacity=".85"/><circle cx="420" cy="300" r="140" fill="'+LAND+'"/>'+fortTop(420,300,90,1)+'<path d="M420 130V170" stroke="#8A5A3A" stroke-width="16"/>';
+  // いま：遊客、樹
+  h+='<g id="now">'+[[600,160],[640,480],[220,600],[700,300]].map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="24" fill="'+GRASS2+'" opacity=".8"/>'}).join('')+person(400,300,1,'#DB2E27')+person(440,310,1,'#4A86B8')+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">今は国指定の史跡</text></g>';
+  // 1876年：砲口對著海
+  h+='<g id="past">'+[0,1,2,3,4].map(function(k){return cannon(330,220+k*40,1.1,-1,true)}).join('')+person(420,300,1,'#3A5A8A',{hat:true})+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">1876年、海に向く大砲</text></g>';
+  h+='<path d="M420 300Q440 220 440 130Q340 200 250 300Q290 380 330 420Q450 420 560 400Q300 520 120 520" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('億載金城',660,90,26,'#6C2024');
+  h+=T('安平区',660,110,14,'#8A7A70');
+  h+=T('台湾海峡',0,300,16,'#2E5A74',SEA);
+  h+='<g transform="translate(760 80)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+=T('イメージ図です（実際の縮尺ではありません）',420,640,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'砲台ミッション',h:'安平の億載金城',
+   html:'<p>台南の<b>安平</b>の海辺に、四すみがとがったお城があるよ。<b>億載金城</b>は安平港を守るために<b>1876年</b>に完成した<b><ruby>砲台<rt>ほうだい</rt></ruby></b>なんだ。</p><p>門の上の「億載金城」は、当時の役人<b>沈葆楨</b>が書いた文字だよ。<b>いつまでも丈夫でありますように</b>という願いがこもっているんだ。</p><p class="task">ガイドのお兄さんと、砲台の設計から今の姿までをたどろう。ステージをクリアするたびにスタンプが1つもらえるよ！</p>',
+   after:'<p class="note">地図の右上で<b>いま</b>と<b>1876年</b>を切り替えてみよう。<br>水ぎわには近づかないでね。城壁やお堀のふち、昔の大砲には登らないでね。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],era:'past',kick:'ステージ1・稜堡（1874年）',h:'四すみをとがらせよう',
+   html:'<p><b>1874年</b>、日本が台湾に軍を送る牡丹社事件が起きたよ。清は海の守りを強めるために<b>沈葆楨</b>を派遣したんだ。沈葆楨は安平港のそばに砲台を造ることにして、<b>フランス人の技師</b>に設計を手伝ってもらったよ。</p><p>安平港の外には砂が積もった<b><ruby>砂州<rt>さす</rt></ruby></b>ばかりで、守りになる山がなかったよ。そこで四すみが<b>外にとがって出る</b>「<b><ruby>稜堡<rt>りょうほ</rt></ruby></b>」を造ったんだ。角に立つと、どの城壁もよく見えるよ。</p><p class="note">おうちの方へ：中央社（2024年7月9日）は1874年の沈葆楨への命と1876年の完成、遠見城市学（2023年8月3日）は牡丹社事件、港外の砂州、死角を減らす台湾唯一の現存稜堡について記載。建設を担当したフランス人には帛爾陀と日意格の説があり、ここでは「フランス人の技師」としました。</p>',
+   task:'今は四角いお城だよ。<b>角</b>の赤い点を押さえて<b>外へ</b>引こう。<b>4つの角</b>を全部とがった稜堡にしよう！',game:'bastion',stamp:['star','稜堡完成'],
+   win:'4つの角がとがった！先に立つと左右の城壁がよく見えるね。',
+   why:['稜堡はどこで生まれたの？','<b>500年以上前</b>にイタリアで広まったお城の形だよ。億載金城は<b>台湾にただ一つ残る稜堡のあるお城</b>なんだ。'],
+   q:{t:'どうして4つの角をとがらせたの？',o:['見た目がよくなる','守る人がすべての城壁を見渡せるから','雨水を流すため'],a:1,hint:'カードの2番目の段落を見てください。',
+      e:'正解！どの城壁も見えて、<b>死角がない</b>んだ。'}},
+  {cam:[0,0,300,225],era:'past',kick:'ステージ2・堀',h:'木の橋をかけよう',
+   html:'<p>お城の周りを<b>溝</b>のように掘って水を入れたよ。この<b><ruby>堀<rt>ほり</rt></ruby></b>があると、敵が近づきにくいんだ。</p><p>門の前にある<b>木の橋</b>を渡って中に入ったよ。日本統治時代に木の橋がこわれて、今のコンクリートの橋に変わったんだ。</p><p class="note">おうちの方へ：中央社（2024年7月9日）は外周の堀と、門前の木橋が日本統治時代にこわれ鉄筋コンクリート橋に替わった経緯を紹介しています。板の敷き方はイメージです。</p>',
+   task:'まだ橋がないよ！岸の<b>板</b>を1枚ずつ堀の上の点線にドラッグしよう。<b>6枚</b>並べたら兵士が渡れるよ。',game:'bridge',stamp:['bridge','木の橋'],
+   win:'木の橋ができたよ！兵士が堀を渡って門をくぐったね。',
+   why:['堀は何のためにあるの？','水があると、敵は城壁までなかなか近づけないよ。入り口が細い<b>橋</b>だけなら守りやすいね。'],
+   q:{t:'昔、億載金城に入るときは何で堀を渡ったの？',o:['木の橋','泳ぐ','飛行機に乗る'],a:0,hint:'カードの2番目の段落を見てください。',
+      e:'正解！<b>木の橋</b>を渡ったよ。'}},
+  {cam:[0,0,300,225],era:'past',kick:'ステージ3・海側の大砲',h:'大砲を海に向けよう',
+   html:'<p>億載金城は<b>港の入り口</b>を守る砲台。いちばん大きな大砲は<b>海</b>に向けたよ。</p><p><b>海側</b>にはイギリス製の<b>アームストロング砲</b>が<b>5門</b>。ほかの3面には小さな20ポンド砲と40ポンド砲があったよ。</p><p class="note">おうちの方へ：中央社（2024年7月9日）によると、海側に前装式アームストロング砲5門、ほかの面に20ポンド砲と40ポンド砲各4門、中央に練兵場がありました。大砲の位置はイメージです。</p>',
+   task:'<b>海</b>は左だよ。<b>大砲5門</b>を<b>海に面した</b>城壁の点線にドラッグしよう！',game:'aim',stamp:['cannon','海を向いた砲'],
+   win:'5門とも海を向いた！海から来る船がすぐに見えるね。',
+   why:['お城の真ん中の広場は何に使ったの？','<b>兵士が訓練する</b>場所だよ。ここで練習して、いざというときは城壁の大砲のところへ走ったんだ。'],
+   q:{t:'億載金城で海を向いていた大きな大砲は何門？',o:['大砲1門','大砲100門','大砲5門'],a:2,hint:'今置いた大砲を数えてみよう。',
+      e:'正解！<b>5門</b>だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・前装砲',h:'砲口から入れよう',
+   html:'<p>億載金城のアームストロング砲は<b><ruby>前装砲<rt>ぜんそうほう</rt></ruby></b>だよ。火薬と砲弾を<b>前の砲口</b>から入れるんだ。</p><p>今見られる大砲には、後から作った複製もあるよ。2024年には日本統治時代の写真をもとにした<b>実物大の模型</b>も1門加わったよ。</p><p class="note">おうちの方へ：中央社（2024年7月9日）は前装式アームストロング砲、1975年の見学用の複製、日本統治時代の写真を参考に2024年に追加されたガラス繊維製の実物大模型を紹介。ゲームでは装填を3段階に簡略化しました。</p>',
+   task:'順番に<b>砲口</b>へ動かそう。まず<b>火薬袋</b>、次に<b>砲弾</b>。最後は<b>長い棒</b>で奥まで押そう！',game:'load',stamp:['load','装填完了'],
+   win:'入った！前装砲にはこうして前から一つずつ入れるんだね。',
+   why:['どうして前装砲というの？','砲の筒の<b>前</b>にある口から入れるので前装砲というよ。後の時代には<b>後ろ</b>から入れる後装砲ができて、もっと早く入れられるようになったんだ。'],
+   q:{t:'前装砲の火薬と砲弾はどこから入れた？',o:['大砲の後ろ','前の砲口','横の小さな穴'],a:1,hint:'さっきどこに入れたか思い出そう。',
+      e:'正解！<b>前の砲口</b>からだよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・古い大砲',h:'本物の古い大砲をさがそう',
+   html:'<p>城壁の大砲の多くは<b>1975年</b>に昔の形をまねて作った<b>見学用の大砲</b>だよ。でも、昔の本物の<b>20ポンド砲</b>も<b>1門</b>残っているんだ！</p><p>どうやって見分けるのかな？本物の筒には<b>らせん状の溝</b>があるよ。これを<b>ライフリング</b>というんだ。砲弾が回転して、よりまっすぐ飛ぶよ。</p><p class="note">おうちの方へ：中央社（2024年7月9日）によると城壁上の大砲は1975年製の複製で、城内に残る当時の20ポンド砲1門には今も溝が見えます。溝は砲弾を回転させます。古い砲の位置はゲーム用の設定です。</p>',
+   task:'小さな大砲が<b>5門</b>あるよ。<b>砲口をタップ</b>して中を見て、<b>らせんの溝</b>がある1門を探そう！',game:'rifling',stamp:['spiral','古い砲を発見'],
+   win:'見つけた！溝のあるこの小さな大砲は1876年からずっとここにあるよ。',
+   why:['見学用の大砲を作ったのはなぜ？','昔の大砲はほとんど残っていなかったんだ。<b>1975年</b>に昔と同じ形の大砲を作って城壁に置き、昔の様子がわかるようにしたよ。'],
+   q:{t:'本物の古い大砲の筒の中にあるものは？',o:['らせんの溝','ネコ1匹','いっぱいの砂'],a:0,hint:'カードの2番目の段落を見てください。',
+      e:'正解！<b>らせんの溝</b>だよ。'}},
+  {cam:[0,0,300,225],era:'past',kick:'ステージ6・二鯤鯓',h:'2番目の小島',
+   html:'<p>億載金城の初めの名前は「<b>二鯤鯓砲台</b>」だよ。</p><p>昔、台江内海の外には<b>鯤鯓</b>と呼ばれる砂の島が北から南へ7つ並んでいたよ。<b>2番目</b>の島に造ったので二鯤鯓砲台。近くの安平小砲台と区別して、安平大砲台とも呼ばれたんだ。</p><p class="note">おうちの方へ：旧名は中央社（2024年7月9日）、台江内海の外の7島と最南端の湾裡については台南市水利局（2017年）を参照。「砂浜ミッション」でも紹介しています。島の位置はイメージで、今は陸続きです。</p>',
+   task:'昔の7つの島だよ。上の<b>北側</b>から数えて、<b>2番目</b>の島をタップし、砲台を造ろう！',game:'island',stamp:['island','二鯤鯓を発見'],
+   win:'ここが二鯤鯓！この島に億載金城ができたんだよ。',
+   why:['七鯤鯓は今のどこ？','砂や泥がたまって島は陸続きになったよ。いちばん南の<b>七鯤鯓</b>は今の南区の<b>湾裡</b>だよ。「砂浜ミッション」で遊んでみてね！'],
+   q:{t:'億載金城の初めの名前は？',o:['一鯤鯓城','七鯤鯓塔','二鯤鯓砲台'],a:2,hint:'カードの最初の文を見てみてください。',
+      e:'正解！<b>二鯤鯓砲台</b>だよ。'}},
+  {cam:[40,-40,740,740],kick:'ミッションクリア',h:'安平の億載金城',
+   html:'<p>四すみに稜堡を造り、堀に木の橋をかけて、大砲5門を海に向けたね。前装砲に前から砲弾を入れ、溝のある古い砲も見つけて、2番目の島に砲台を造ったよ。安平で築150年の砲台をぐるっと歩いてみよう！</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字看小圖（共用核心會讀） ---------- */
+var W_SKY='#E6F0F2',W_LAND='#F4EEE0',W_WARM='#F6E2DA';
+// 海上一串鯤鯓小島（從上面看），hi：第幾個塗紅邊
+function wIslands(hi){var s='';for(var k=0;k<7;k++){var x=-54+k*18,y=-78+k*26;s+='<ellipse cx="'+x+'" cy="'+y+'" rx="22" ry="10" fill="'+SAND+'" stroke="'+(k+1===hi?'#DB2E27':SAND2)+'" stroke-width="'+(k+1===hi?4:2)+'"/>'}return s}
+// 堀（從上面看）：一圈水、中間是稜堡、北邊有橋
+var W_MOAT='<circle r="96" fill="'+SEA+'"/><circle r="74" fill="'+LAND+'"/>'+fortTop(0,0,44,1)+'<path d="M0 -100V-70" stroke="#8A5A3A" stroke-width="16"/><path d="M-8 -98V-72M0 -98V-72M8 -98V-72" stroke="#5A3A20" stroke-width="1.4"/>';
+var WORDS={
+  '砲台':['大砲で港の入り口を守る場所だよ。億載金城は安平港を守るため、1876年に完成したんだ。','<rect x="-90" y="10" width="180" height="50" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="2"/><rect x="-90" y="2" width="180" height="10" fill="'+GRASS+'"/>'+cannon(-10,6,2.6,-1,true),W_SKY],
+  '沈葆楨':['1874年に海の守りを固めるため台湾に派遣された清の役人だよ。億載金城を造らせ、門の上の4文字を書いたんだ。',person(0,60,2.6,'#3A5A8A',{hat:true}),W_WARM],
+  '砂州':['海辺に砂がたまってできた低い地形。安平港の外は砂州ばかりで守りになる山がなく、稜堡を造ったんだ。','<ellipse cx="-30" cy="-18" rx="70" ry="14" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="2"/><ellipse cx="40" cy="26" rx="60" ry="12" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="2"/>',SEA],
+  '稜堡':['城壁からとがって出た角で、壁に沿ってよく見渡せるよ。億載金城には4つあり、台湾で唯一この形が残っているんだ。',fortTop(0,0,50,1),W_LAND],
+  '堀':['お城に敵が近づきにくいように水を入れた溝だよ。億載金城に入るときは門の前の橋を渡るよ。',W_MOAT,W_LAND],
+  'アームストロング砲':['海に向けて5門置かれた、前から砲弾を入れる大砲。2024年には古い写真をもとにした実物大の模型も1門加わったよ。',cannon(0,0,3.2,-1,true),W_SKY],
+  '前装砲':['火薬と砲弾を前の砲口から入れる大砲だよ。後にできた後ろから入れる大砲は後装砲というよ。',cannon(-30,20,2.6,1,true)+'<circle cx="104" cy="-26" r="10" fill="#2A2020"/><path d="M96 -48Q80 -60 70 -48" stroke="#DB2E27" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M64 -54l6 6l-8 2" stroke="#DB2E27" stroke-width="4" fill="none" stroke-linecap="round"/>',W_SKY],
+  '見学用の大砲':['城壁の上の大砲の多くは、昔の姿をみんなに見てもらうために1975年に作った複製だよ。',cannon(-20,20,2.6,1,false)+'<rect x="44" y="-50" width="60" height="28" rx="4" fill="#fff" stroke="#8A7A70" stroke-width="2"/><text x="74" y="-29" font-size="19" font-weight="900" fill="#6C2024" text-anchor="middle">1975</text>',W_SKY],
+  'ライフリング':['砲弾に回転をかけ、まっすぐ飛びやすくする筒の内側の溝だよ。城内の古い20ポンド砲1門に今も見えるよ。','<circle r="60" fill="'+IRON+'"/><circle r="40" fill="#1A1A20"/>'+[0,60,120,180,240,300].map(function(a){return '<path d="M0 -38Q22 -30 28 -8" stroke="#9A9AA0" stroke-width="4" fill="none" transform="rotate('+a+')"/>'}).join(''),W_LAND],
+  '鯤鯓':['昔、台江内海の外に北から南へ7つ並んでいた砂の島だよ。今は全部陸続きだよ。',wIslands(0),SEA],
+  '二鯤鯓砲台':['億載金城の初めの名前だよ。北から数えて2番目の砂の島に造られたんだ。',wIslands(2)+fortTop(-36,-52,15,1),SEA]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["億載金城","安平 億載金城"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-eternal';
+var NOTE='おうちの方へ：億載金城は安平区にあります。堀の水ぎわには近づかず、城壁や歴史ある大砲には登らないでください。入場料と開場時間は事前にご確認ください。<br>出典：中央社（2024年7月9日、沈葆楨、1874年着工・1876年完成、海側のアームストロング砲5門、堀と木橋、1975年と2024年の複製）、遠見城市学のコラム（2023年8月3日、稜堡の役割と1983年の国定史跡指定）、台南市水利局（2017年、七つの砂州）。築城の手順、大砲の位置や装填の順序、島の配置はゲーム用のイメージです。地図は実際の縮尺とは異なるイメージです。';
+
+
+var GAMES={
+  start:function(area){
+    var art='<rect x="-400" y="120" width="1200" height="20" fill="'+SEA+'"/><path d="M60 140V96H260V140Z" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="1.6"/><path d="M140 140V112Q160 96 180 112V140" fill="#5A3020"/>'+
+      '<rect x="128" y="74" width="64" height="18" fill="#F4ECD8" stroke="'+BRICK2+'" stroke-width="1.4"/><text x="160" y="88" font-size="12" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif">億載金城</text>'+cannon(90,96,1.1,-1,true)+cannon(232,96,1.1,1,true)+'<rect x="-400" y="140" width="1200" height="30" fill="'+GRASS+'"/>';
+    setScene(idCard('億載金城','1876年にできた砲台',art,[['沈葆楨の字',160,50,160,74],['大砲',70,62,84,82],['門',260,72,176,118]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：方城的 4 個角往外拉，變成尖尖的稜堡 */
+  bastion:function(area,i,l){
+    var C={x:160,y:96},R=46,D=[[-1,-1],[1,-1],[1,1],[-1,1]].map(function(d){return {d:d,o:0}}),hold=null,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SEA+'"><rect x="-400" y="-100" width="1200" height="400" fill="'+SEA+'"/><circle cx="160" cy="96" r="90" fill="'+SAND+'"/><g id="ft"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ft=svg.querySelector('#ft'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function corner(k){var d=D[k].d;return {x:C.x+d[0]*R,y:C.y+d[1]*R}}
+    function tipP(k){var d=D[k].d,o=D[k].o;return {x:C.x+d[0]*(R+o),y:C.y+d[1]*(R+o)}}
+    function draw(){var pts=[];D.forEach(function(q,k){var c=corner(k),prev=corner((k+3)%4),next=corner((k+1)%4),t=tipP(k);
+        pts.push([c.x+(prev.x-c.x)*.28,c.y+(prev.y-c.y)*.28]);pts.push([t.x,t.y]);pts.push([c.x+(next.x-c.x)*.28,c.y+(next.y-c.y)*.28])});
+      ft.innerHTML='<path d="M'+pts.map(function(p){return f1(p[0])+' '+f1(p[1])}).join('L')+'Z" fill="'+GRASS+'" stroke="'+BRICK2+'" stroke-width="4" stroke-linejoin="round"/>'+
+        (done?D.map(function(q,k){var t=tipP(k),a=corner((k+1)%4),b=corner((k+3)%4);return '<path d="M'+f1(t.x)+' '+f1(t.y)+'L'+f1(a.x)+' '+f1(a.y)+'M'+f1(t.x)+' '+f1(t.y)+'L'+f1(b.x)+' '+f1(b.y)+'" stroke="#F5D060" stroke-width="2" stroke-dasharray="4 4"/>'}).join(''):'');
+      hd.innerHTML=done?'':D.map(function(q,k){var t=tipP(k);return '<circle cx="'+f1(t.x)+'" cy="'+f1(t.y)+'" r="10" fill="#DB2E27" stroke="#fff" stroke-width="2" opacity="'+(q.o>=24?.4:1)+'"/>'}).join('');
+      bar.style.width=(done?100:D.filter(function(q){return q.o>=24}).length/4*90)+'%'}
+    draw();
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){hold=null;var best=24;D.forEach(function(q,k){var d=dist(p,tipP(k));if(d<best){best=d;hold=k}});if(hold===null)say(msg,'角の<b>赤い点</b>を外へ引こう。',1);return}
+      if(t==='move'&&hold!==null){var q=D[hold],dd=q.d,v=((p.x-C.x)*dd[0]+(p.y-C.y)*dd[1])/Math.SQRT2/1-R*Math.SQRT1_2*0;var o=clamp(((p.x-C.x)*dd[0]+(p.y-C.y)*dd[1])/2-R,0,40);q.o=o;draw();return}
+      if(t==='up'&&hold!==null){var q2=D[hold];hold=null;if(q2.o<24){say(msg,'もっと<b>外</b>に引いてとがらせよう。',1)}else{q2.o=34;var n=D.filter(function(q){return q.o>=24}).length;if(n>=4){done=true;draw();lvDone(area,i,l,msg,'四つの角が全部稜堡になったよ！');return}say(msg,'角が一つできた！あと '+(4-n)+' か所。')}draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで角を一つ引き出す。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var q=D.filter(function(q){return q.o<24})[0];q.o=34;if(D.every(function(q){return q.o>=24})){done=true;draw();lvDone(area,i,l,msg,'四つの角が全部稜堡になったよ！')}else draw()}});
+    later(function(){if(!D.some(function(q){return q.o>=24}))say(msg,'左上の<b>赤い点</b>を左上へ引こう。')},6000);
+  },
+
+  /* 第 2 關：把板一片一片拖到堀上，鋪滿 6 片 */
+  bridge:function(area,i,l){
+    var SX=[118,136,154,172,190,208],SY=118,slot=SX.map(function(){return false}),n=0,hold=null,PILE={x:56,y:120},done=false,wk=-1;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF0F2"><rect x="-400" y="128" width="1200" height="60" fill="'+SEA+'"/><path d="M-400 128H108V190H-400Z" fill="'+GRASS+'"/><path d="M218 128H720V190H218Z" fill="'+GRASS+'"/><rect x="-400" y="182" width="1200" height="60" fill="'+SEA2+'"/>'+
+      '<path d="M226 128V54H320V128Z" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="1.6"/><path d="M246 128V92Q262 78 278 92V128" fill="#5A3020"/><path d="M226 54L240 44H320" stroke="'+BRICK2+'" stroke-width="3" fill="none"/>'+
+      '<text x="160" y="160" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">堀</text><g id="bg"></g><g id="pl"></g><g id="wk"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bg=svg.querySelector('#bg'),pl=svg.querySelector('#pl'),wkE=svg.querySelector('#wk'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function plank(x,y){return '<rect x="'+f1(x-8)+'" y="'+f1(y-6)+'" width="16" height="12" rx="1.5" fill="#B8864A" stroke="#7A5A30" stroke-width="1.2"/>'}
+    function draw(){bg.innerHTML=SX.map(function(x,k){return slot[k]?plank(x,SY+6):'<rect x="'+(x-8)+'" y="'+SY+'" width="16" height="12" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 3"/>'}).join('');
+      pl.innerHTML=n<6?[0,1,2].slice(0,Math.min(3,6-n)).map(function(k){return plank(PILE.x+k*2,PILE.y-k*8)}).join('')+'<text x="'+PILE.x+'" y="148" font-size="12" font-weight="700" fill="#3F5A2A" text-anchor="middle">板 '+(6-n)+'</text>':'';
+      wkE.innerHTML=wk>=0?person(80+wk*170,120,.8,'#3A5A8A',{hat:true}):'';
+      hd.innerHTML=hold?plank(hold.x,hold.y):'';bar.style.width=(done?100:n/6*90)+'%'}
+    draw();
+    function drop(p){var best=14,k=-1;SX.forEach(function(x,j){if(slot[j])return;var d=Math.hypot(p.x-x,p.y-(SY+6));if(d<best){best=d;k=j}});
+      if(k<0){say(msg,'板を水の上の<b>白い点線</b>に合わせよう。',1);return}
+      slot[k]=true;n++;draw();
+      if(n>=6){done=true;wk=0;anim(function(dt){wk=Math.min(1,wk+dt*.6);draw();if(wk>=1){lvDone(area,i,l,msg,'橋が完成！兵士が砲台に入ったよ。');return false}});return}
+      say(msg,'板を1枚置いたよ！あと '+(6-n)+' 枚。')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(n<6&&dist(p,PILE)<28){hold={x:p.x,y:p.y};draw()}else say(msg,'左岸の<b>板</b>を押さえよう。',1);return}
+      if(t==='move'&&hold){hold.x=p.x;hold.y=p.y;draw();return}
+      if(t==='up'&&hold){var h=hold;hold=null;draw();drop(h)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーでお堀に板を1枚渡す。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var k=slot.indexOf(false);drop({x:SX[k],y:SY+6})}});
+    later(function(){if(!n)say(msg,'左岸の<b>板</b>を水の上の点線へ運ぼう。')},6000);
+  },
+
+  /* 第 3 關：大砲5門大砲拖到對著海的那面城牆 */
+  aim:function(area,i,l){
+    var SEAX=70,WS=[{x:118,y:40},{x:112,y:70},{x:108,y:100},{x:112,y:130},{x:118,y:160}].map(function(s){s.on=false;s.sea=true;return s});
+    var OTH=[{x:200,y:34},{x:238,y:96},{x:200,y:158}].map(function(s){s.sea=false;return s});
+    var n=0,hold=null,PILE={x:250,y:170},done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SEA+'"><rect x="-400" y="-100" width="490" height="400" fill="'+SEA+'"/><rect x="90" y="-100" width="700" height="400" fill="'+SAND+'"/>'+
+      '<text x="40" y="100" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">海</text>'+fortTop(170,96,52,1)+
+      '<g id="sl"></g><g id="pl"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sl=svg.querySelector('#sl'),pl=svg.querySelector('#pl'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function topCannon(x,y,ang){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+ang+')"><rect x="-6" y="-6" width="12" height="12" rx="2" fill="#8A5A3A"/><rect x="-2" y="-3" width="20" height="6" rx="2" fill="'+IRON+'"/></g>'}
+    function draw(){sl.innerHTML=WS.map(function(s){return s.on?topCannon(s.x,s.y,180):'<circle cx="'+s.x+'" cy="'+s.y+'" r="11" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>'}).join('')+OTH.map(function(s){return '<circle cx="'+s.x+'" cy="'+s.y+'" r="9" fill="none" stroke="#8A7A64" stroke-width="1.4" stroke-dasharray="3 3"/>'}).join('');
+      pl.innerHTML=n<5?topCannon(PILE.x,PILE.y,0)+'<text x="'+(PILE.x+30)+'" y="'+(PILE.y+4)+'" font-size="12" font-weight="700" fill="#5A4E48">×'+(5-n)+'</text>':'';
+      hd.innerHTML=hold?topCannon(hold.x,hold.y,180):'';bar.style.width=(done?100:n/5*90)+'%'}
+    draw();
+    function drop(p){var best=22,q=null;WS.concat(OTH).forEach(function(s){if(s.on)return;var d=dist(p,s);if(d<best){best=d;q=s}});
+      if(!q){say(msg,'城壁の<b>赤い点線の丸</b>に置こう。',1);return}
+      if(!q.sea){say(msg,'この面は<b>陸向き</b>だよ。大砲は海に向いた<b>左側</b>に置こう。',1);return}
+      q.on=true;n++;draw();if(n>=5){done=true;draw();lvDone(area,i,l,msg,'大砲が5門とも海を向いたね！');return}say(msg,'大砲を1門置いたよ！あと '+(5-n)+' 門。')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(n<5&&dist(p,PILE)<26){hold={x:p.x,y:p.y};draw()}else say(msg,'右下の<b>大砲</b>を押さえよう。',1);return}
+      if(t==='move'&&hold){hold.x=p.x;hold.y=p.y;draw();return}
+      if(t==='up'&&hold){var h=hold;hold=null;draw();drop(h)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで城壁に大砲を1門置く。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var q=WS.filter(function(s){return !s.on})[0];drop(q)}});
+    later(function(){if(!n)say(msg,'海は左だよ。左の城壁の赤い点線に<b>大砲</b>を運ぼう。')},6000);
+  },
+
+  /* 第 4 關：照順序從砲口放火薬袋、砲弾，再用棒推進去 */
+  load:function(area,i,l){
+    var MZ={x:236,y:84},IT=[{k:0,n:'火薬袋',x:90},{k:2,n:'棒',x:160},{k:1,n:'砲弾',x:230}].map(function(o){o.hx=o.x;o.y=o.hy=166;o.used=false;return o}),step=0,hold=null,off=null,done=false,push=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF0F2"><rect x="-400" y="140" width="1200" height="60" fill="'+GRASS+'"/>'+
+      '<path d="M40 140L60 114H150L166 140Z" fill="#8A5A3A" stroke="#5A3A20" stroke-width="1.6"/><circle cx="70" cy="140" r="14" fill="#5A3A20"/><circle cx="146" cy="140" r="14" fill="#5A3A20"/>'+
+      '<path d="M46 98L236 74V96L46 118Z" fill="'+IRON+'" stroke="#1A1A20" stroke-width="1.6"/><circle cx="44" cy="108" r="12" fill="'+IRON+'"/><ellipse cx="236" cy="85" rx="5" ry="11" fill="#1A1A20"/>'+
+      '<g id="in"></g><circle cx="'+MZ.x+'" cy="'+MZ.y+'" r="18" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3" id="mz"/><g id="it"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),inE=svg.querySelector('#in'),it=svg.querySelector('#it'),mz=svg.querySelector('#mz');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function item(o,x,y){var g='<g transform="translate('+f1(x)+' '+f1(y)+')">';
+      if(o.k===0)g+='<rect x="-12" y="-9" width="24" height="18" rx="5" fill="#E8D8B0" stroke="#8A6A4A" stroke-width="1.4"/><text y="4" font-size="9" fill="#5A3A20" text-anchor="middle">火薬</text>';
+      else if(o.k===1)g+='<circle r="10" fill="#2A2A30"/><circle cx="-3" cy="-3" r="3" fill="#6A6A70"/>';
+      else g+='<rect x="-30" y="-3" width="60" height="6" rx="3" fill="#B8864A" stroke="#7A5A30" stroke-width="1"/><rect x="26" y="-6" width="8" height="12" rx="2" fill="#8A6A4A"/>';
+      return g+'</g>'}
+    function draw(){inE.innerHTML=(step>0?'<rect x="64" y="94" width="14" height="14" rx="3" fill="#E8D8B0" opacity=".8"/>':'')+(step>1?'<circle cx="'+(step>2?90:200)+'" cy="99" r="7" fill="#5A5A60"/>':'');
+      it.innerHTML=IT.map(function(o){return o.used?'':item(o,o.x,o.y)+(hold===o?'':'<text x="'+o.hx+'" y="188" font-size="12" font-weight="700" fill="#2A2020" text-anchor="middle">'+o.n+'</text>')}).join('');
+      mz.setAttribute('opacity',done?0:1);bar.style.width=(done?100:step/3*90)+'%'}
+    draw();
+    function use(o){if(o.k!==step){o.x=o.hx;o.y=o.hy;draw();say(msg,step===0?'まず<b>火薬袋</b>だよ。':step===1?'火薬が入ったね。次は<b>砲弾</b>だよ。':'最後に<b>棒</b>で奥まで押し込もう。',1);return}
+      o.used=true;step++;draw();if(step>=3){done=true;draw();lvDone(area,i,l,msg,'装填できたよ！');return}say(msg,step===1?'火薬袋が入った！次は<b>砲弾</b>。':'砲弾が入った！<b>棒</b>で奥まで押そう。')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){hold=null;IT.forEach(function(o){if(!o.used&&Math.abs(p.x-o.x)<30&&Math.abs(p.y-o.y)<16)hold=o});if(hold)off={x:p.x-hold.x,y:p.y-hold.y};else say(msg,'下の<b>火薬袋、砲弾、棒</b>のどれかを押さえよう。',1);return}
+      if(t==='move'&&hold){hold.x=p.x-off.x;hold.y=p.y-off.y;draw();return}
+      if(t==='up'&&hold){var o=hold;hold=null;if(dist(o,MZ)<30)use(o);else{o.x=o.hx;o.y=o.hy;draw();say(msg,'右の赤い点線の<b>砲口</b>まで動かそう。',1)}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで大砲に道具を一つ入れる。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();use(IT.filter(function(o){return o.k===step})[0])}});
+    later(function(){if(!step)say(msg,'<b>火薬袋</b>を右の<b>砲口</b>へ動かそう。')},6000);
+  },
+
+  /* 第 5 關：點 大砲5門小砲的砲口看裡面，找有螺旋ライフリング的古い砲 */
+  rifling:function(area,i,l){
+    var X=[52,106,160,214,268],OLD=3,seen=[],peek=-1,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF0F2"><rect x="-400" y="150" width="1200" height="60" fill="'+GRASS+'"/><rect x="-400" y="120" width="1200" height="30" fill="'+BRICK+'"/>'+
+      X.map(function(x){return '<circle cx="'+x+'" cy="110" r="17" fill="'+IRON+'" stroke="#1A1A20" stroke-width="1.6"/><circle cx="'+x+'" cy="110" r="10" fill="#14141A"/>'}).join('')+'<g id="pk"></g><g id="mk"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pk=svg.querySelector('#pk'),mk=svg.querySelector('#mk');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){mk.innerHTML=seen.map(function(k){return k===OLD?'':'<path d="M'+(X[k]-7)+' 136l14 0" stroke="#8A7A70" stroke-width="2"/><text x="'+X[k]+'" y="146" font-size="11" fill="#5A4E48" text-anchor="middle">複製</text>'}).join('')+(done?'<circle cx="'+X[OLD]+'" cy="110" r="22" fill="none" stroke="#3F6B2E" stroke-width="3"/>':'');
+      if(peek<0){pk.innerHTML='';return}
+      var old=peek===OLD,h='<g transform="translate(160 50)"><circle r="38" fill="#2A2A30" stroke="#FFF8EC" stroke-width="3"/><circle r="30" fill="#14141A"/>';
+      if(old)for(var a=0;a<6;a++){var r=a*60;h+='<path d="M0 0" /><path d="M'+f1(Math.cos(r*Math.PI/180)*8)+' '+f1(Math.sin(r*Math.PI/180)*8)+'Q'+f1(Math.cos((r+40)*Math.PI/180)*22)+' '+f1(Math.sin((r+40)*Math.PI/180)*22)+' '+f1(Math.cos((r+80)*Math.PI/180)*30)+' '+f1(Math.sin((r+80)*Math.PI/180)*30)+'" stroke="#8A8A92" stroke-width="2.6" fill="none"/>'}
+      else h+='<circle r="20" fill="none" stroke="#2A2A32" stroke-width="2"/>';
+      pk.innerHTML=h+'<text y="52" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle" stroke="#EAF0F2" stroke-width="3" paint-order="stroke">'+(old?'らせんの溝だ！':'中がつるつる')+'</text></g>';
+      bar.style.width=(done?100:seen.length/5*60)+'%'}
+    draw();
+    drag(svg,function(t,p){if(done||t!=='down')return;var best=24,k=-1;X.forEach(function(x,j){var d=Math.hypot(p.x-x,p.y-110);if(d<best){best=d;k=j}});
+      if(k<0){say(msg,'小さな大砲の<b>砲口</b>をタップしてのぞこう。',1);return}
+      peek=k;if(seen.indexOf(k)<0)seen.push(k);draw();
+      if(k===OLD){done=true;draw();lvDone(area,i,l,msg,'らせんの溝のある古い大砲を見つけたよ！');}else say(msg,'中はつるつるで溝がないね。<b>後の複製</b>だよ。別のを見よう。')});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで大砲を1門のぞく。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();peek=OLD;seen.push(OLD);done=true;draw();lvDone(area,i,l,msg,'らせんの溝のある古い大砲を見つけたよ！')}});
+    later(function(){if(!seen.length)say(msg,'小さな大砲の<b>砲口</b>をタップすると上に大きく映るよ。')},6000);
+  },
+
+  /* 第 6 關：7 個鯤鯓小島，從北邊數，點第二個 */
+  island:function(area,i,l){
+    var IS=[[70,22],[96,46],[122,70],[148,94],[174,118],[200,142],[228,166]].map(function(q,k){return {x:q[0],y:q[1],k:k}}),done=false,wrong=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SEA+'"><rect x="-400" y="-100" width="1200" height="400" fill="'+SEA+'"/><path d="M250 -10H720V230H280Q262 160 270 100Q258 40 250 -10Z" fill="'+GRASS+'"/>'+
+      '<text x="290" y="96" font-size="13" font-weight="700" fill="#3F5A2A" text-anchor="middle">陸地</text><text x="160" y="40" font-size="13" font-weight="700" fill="#2E5A74" text-anchor="middle">台江 →</text>'+
+      '<g transform="translate(36 140)"><path d="M0 -12L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="16" font-size="13" fill="#2A2020" text-anchor="middle">北</text></g><g id="is"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),isE=svg.querySelector('#is');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){isE.innerHTML=IS.map(function(q){return '<ellipse cx="'+q.x+'" cy="'+q.y+'" rx="17" ry="9" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="1.6"/>'+(done&&q.k===1?fortTop(q.x,q.y-4,7,1):'')}).join('')+
+      (done?'<text x="'+(IS[1].x-22)+'" y="'+(IS[1].y+4)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="end" stroke="'+SEA+'" stroke-width="3" paint-order="stroke">二鯤鯓</text><text x="'+(IS[6].x-22)+'" y="'+(IS[6].y+4)+'" font-size="12" fill="#5A3A20" text-anchor="end" stroke="'+SEA+'" stroke-width="3" paint-order="stroke">湾里</text>':'');
+      bar.style.width=(done?100:0)+'%'}
+    draw();
+    drag(svg,function(t,p){if(done||t!=='down')return;var best=22,q=null;IS.forEach(function(o){var d=dist(p,o);if(d<best){best=d;q=o}});
+      if(!q){say(msg,'<b>砂の島</b>をタップしよう。',1);return}
+      if(q.k===1){done=true;draw();lvDone(area,i,l,msg,'2番目の二鯤鯓だよ！');return}
+      wrong++;say(msg,'ここは<b>'+(q.k+1)+'</b>番目の小島だよ。<b>上（北）</b>から一つ、二つ…と数えてね。',1)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで七つの島のうち2番目を選ぶ。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();done=true;draw();lvDone(area,i,l,msg,'2番目の二鯤鯓だよ！')}});
+    later(function(){if(!done)say(msg,'<b>一番上</b>から一つ、二つ。2番目の島をタップしよう。')},6000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

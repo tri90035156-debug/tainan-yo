@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Night Market Mission · Tainan Night Markets</title>
+<meta name="description" content="Push a vendor’s cart through a week with the old rhyme D D W H D W H. Explore the four areas of Huayuan Night Market. Pick your own luwei, brush sauce on a grilled chicken cutlet and hoist your flag above a sea of flags.">
+<link rel="canonical" href="https://tainanyo.tw/en/huayuan.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/huayuan.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/huayuan.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/huayuan.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/huayuan.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/huayuan.html">
+<meta property="og:title" content="Night Market Mission · Tainan Night Markets">
+<meta property="og:description" content="Push a vendor’s cart through a week with the old rhyme D D W H D W H. Explore the four areas of Huayuan Night Market. Pick your own luwei, brush sauce on a grilled chicken cutlet and hoist your flag above a sea of flags.">
+<meta property="og:image" content="https://tainanyo.tw/img/huayuan.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Night Market Mission · Tainan Night Markets">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Night Market Mission","url":"https://tainanyo.tw/en/huayuan.html","description":"Push a vendor’s cart through a week with the old rhyme D D W H D W H. Explore the four areas of Huayuan Night Market. Pick your own luwei, brush sauce on a grilled chicken cutlet and hoist your flag above a sea of flags.","inLanguage":"en","image":"https://tainanyo.tw/img/huayuan.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/huayuan.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"花園夜市（臺南市北區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"北區"},"geo":{"@type":"GeoCoordinates","latitude":23.0104,"longitude":120.1996}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Night Market Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Picture map of Huayuan Night Market"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between night and day"><button type="button" data-era="now" aria-pressed="true">Night</button><button type="button" data-era="past" aria-pressed="false">Day</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var SKY='#2E2A48',SKY2='#3E3A5E',LOT='#4A4658',LOT2='#5A566A',DAYLOT='#D8D2C4',DAYLOT2='#BDB5A4',GRASS='#C9D8B0',ROAD='#8A8690',ROAD2='#6E6A74',DAYROAD='#B8B2A8',LAMP='#FFD36A',LAMP2='#F2A93B',AWN='#DB2E27',AWN2='#F4EDE0',WOOD='#B88A5A',WOOD2='#7A5638',STEEL='#C8CCD2',STEEL2='#7E848C',SAUCE='#8A4A22',CHAR='#2E2826',EMBER='#F26B2A';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 一個攤子（從Front面看）：x 是Middle間，y 是地面，w 寬，c 遮雨棚的顏色，lit 有沒有開燈
+function stall(x,y,w,c,lit){var h='',hw=w/2,n=Math.max(3,Math.round(w/14));
+  h+='<rect x="'+f1(x-hw+3)+'" y="'+f1(y-30)+'" width="'+f1(w-6)+'" height="30" fill="'+(lit?'#FFF4D8':'#E8E0D0')+'" stroke="'+WOOD2+'" stroke-width="1.2"/>';
+  h+='<rect x="'+f1(x-hw)+'" y="'+f1(y-14)+'" width="'+w+'" height="14" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="1.2"/>';
+  for(var k=0;k<n;k++){var x0=x-hw+k*w/n;h+='<path d="M'+f1(x0)+' '+f1(y-40)+'h'+f1(w/n)+'v8q'+f1(-w/n/2)+' 6 '+f1(-w/n)+' 0Z" fill="'+(k%2?AWN2:c)+'" stroke="'+WOOD2+'" stroke-width=".8"/>'}
+  if(lit)h+='<circle cx="'+f1(x)+'" cy="'+f1(y-28)+'" r="3" fill="'+LAMP+'"/><circle cx="'+f1(x)+'" cy="'+f1(y-28)+'" r="7" fill="'+LAMP+'" opacity=".35"/>';
+  return h}
+// 廣告旗：x 是旗桿，top 旗子上緣，w 寬, h 高，c 顏色，t 字
+function flag(x,top,w,h,c,t,bot){var g='<path d="M'+f1(x)+' '+f1(bot||top+h+40)+'V'+f1(top-4)+'" stroke="'+STEEL2+'" stroke-width="2.4" stroke-linecap="round"/>';
+  g+='<rect x="'+f1(x)+'" y="'+f1(top)+'" width="'+w+'" height="'+h+'" rx="3" fill="'+c+'" stroke="#fff" stroke-width="1.6"/>';
+  if(t)g+='<text x="'+f1(x+w/2)+'" y="'+f1(top+h/2+6)+'" font-size="16" font-weight="900" fill="#fff" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">'+t+'</text>';
+  return g}
+// 攤車（從旁邊看）：x,y 是車輪下面，s D小，lit 燈亮
+function cart(x,y,s,lit){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-20" y="-26" width="40" height="18" rx="3" fill="#F4EDE0" stroke="'+WOOD2+'" stroke-width="1.4"/><path d="M-22 -32H22L18 -26H-18Z" fill="'+AWN+'" stroke="'+WOOD2+'" stroke-width="1"/><path d="M-20 -26V-32M20 -26V-32" stroke="'+WOOD2+'" stroke-width="1.2"/>'+(lit?'<circle cx="0" cy="-20" r="3" fill="'+LAMP+'"/>':'')+'<path d="M20 -14H30" stroke="'+WOOD2+'" stroke-width="2.4" stroke-linecap="round"/><circle cx="-11" cy="-5" r="5" fill="#5A4E48" stroke="#2A2020" stroke-width="1"/><circle cx="11" cy="-5" r="5" fill="#5A4E48" stroke="#2A2020" stroke-width="1"/><circle cx="-11" cy="-5" r="1.6" fill="#ddd"/><circle cx="11" cy="-5" r="1.6" fill="#ddd"/></g>'}
+// 一串小燈泡
+function bulbs(x1,y1,x2,y2,n){var h='<path d="M'+x1+' '+y1+'Q'+f1((x1+x2)/2)+' '+f1((y1+y2)/2+10)+' '+x2+' '+y2+'" stroke="#5A5660" stroke-width="1" fill="none"/>';
+  for(var k=1;k<n;k++){var t=k/n,x=(1-t)*(1-t)*x1+2*t*(1-t)*(x1+x2)/2+t*t*x2,y=(1-t)*(1-t)*y1+2*t*(1-t)*((y1+y2)/2+10)+t*t*y2;h+='<circle cx="'+f1(x)+'" cy="'+f1(y+2)+'" r="2.4" fill="'+LAMP+'"/>'}return h}
+// luwei的食材（示意）：Egg, Tofu, Meat
+function food(k,x,y,s){var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  if(k==='egg')g+='<ellipse rx="9" ry="11" fill="#9A6A3A" stroke="#5A3A1E" stroke-width="1.2"/><ellipse cx="-3" cy="-4" rx="2.4" ry="3" fill="#C8996A"/>';
+  else if(k==='tofu')g+='<rect x="-10" y="-8" width="20" height="16" rx="2" fill="#7A5230" stroke="#4A2E16" stroke-width="1.2"/><path d="M-6 -3H6M-6 2H6" stroke="#5A3A1E" stroke-width=".8"/>';
+  else g+='<path d="M-11 -6Q0 -12 11 -6Q12 6 0 9Q-12 6 -11 -6Z" fill="#8A4A2E" stroke="#4E2414" stroke-width="1.2"/><path d="M-6 -2Q0 -5 6 -2" stroke="#E8C8A8" stroke-width="1.6" fill="none"/>';
+  return g+'</g>'}
+// tongs：x,y 是夾子的尖端，shut 夾起來
+function tongs(x,y,shut){var a=shut?3:9;return '<g transform="translate('+f1(x)+' '+f1(y)+')"><path d="M-'+a+' 0L-4 -40M'+a+' 0L4 -40" stroke="'+STEEL2+'" stroke-width="3.2" stroke-linecap="round"/><path d="M-'+a+' 0L-4 -40M'+a+' 0L4 -40" stroke="'+STEEL+'" stroke-width="1.4" stroke-linecap="round"/><circle cy="-41" r="4" fill="none" stroke="'+STEEL2+'" stroke-width="2"/></g>'}
+// Bowl
+function basin(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-28 -10H28L22 10H-22Z" fill="'+STEEL+'" stroke="'+STEEL2+'" stroke-width="1.6"/><path d="M-28 -10H28" stroke="#fff" stroke-width="1.4"/></g>'}
+// Chicken（從上面看，示意）
+function cutlet(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-46 -18Q-20 -34 18 -28Q48 -22 46 4Q44 26 6 28Q-34 30 -46 10Q-54 -4 -46 -18Z" fill="#D8A060" stroke="#9A6430" stroke-width="2"/><path d="M-30 -10Q0 -18 30 -8M-34 6Q0 -2 34 8" stroke="#B07A3A" stroke-width="1.4" fill="none"/></g>'}
+var ICON={
+  cart:'<path d="M-9 -2H9V-8H-9Z" fill="none" stroke="#fff" stroke-width="2"/><path d="M-10 -11H10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="-5" cy="5" r="3.4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="5" cy="5" r="3.4" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 -4H12" stroke="#fff" stroke-width="2"/>',
+  zones:'<rect x="-10" y="-10" width="20" height="20" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 -10V10M-10 0H10" stroke="#fff" stroke-width="2"/>',
+  tongs:'<path d="M-6 9L-2 -10M6 9L2 -10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cy="-10" r="2.6" fill="none" stroke="#fff" stroke-width="1.8"/><ellipse cx="0" cy="9" rx="4" ry="3" fill="#fff"/>',
+  brush:'<path d="M-9 9L4 -4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M4 -4L10 -10M2 -6L8 -12M6 -2L12 -8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+  flag:'<path d="M-7 11V-11" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-7 -10H9V2H-7" fill="none" stroke="#fff" stroke-width="2"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Huayuan Night Market.上面是Hewei Rd., 右邊是Haian Rd.（示意，不是真實比例）.夜市分成4 zones：Food, Games, Goods, Clothes（各區的位置是示意）.
+// 「Night」（地圖一開始的樣子）：攤子開燈, Raise the flags；「Day」：這裡沒有攤子
+var STOPS=[{lv:1,n:'Cart',x:665,y:430,k:'cart'},{lv:2,n:'Gate',x:420,y:520,k:'gate'},{lv:3,n:'Luwei',x:250,y:410,k:'lu'},{lv:4,n:'Chicken',x:300,y:290,k:'grill'},{lv:5,n:'Flags',x:520,y:230,k:'flag'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='cart')return t+cart(0,16,1.2,1)+'</g>';
+  if(s.k==='gate')return t+'<path d="M-34 14V-26M34 14V-26" stroke="'+AWN+'" stroke-width="6"/><rect x="-42" y="-38" width="84" height="18" rx="4" fill="'+AWN+'" stroke="#fff" stroke-width="1.6"/><text y="-24" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Huayuan Night Market</text></g>';
+  if(s.k==='lu')return t+basin(0,0,.9)+food('egg',-10,-12,.7)+food('tofu',8,-12,.7)+'</g>';
+  if(s.k==='grill')return t+'<rect x="-30" y="-6" width="60" height="16" rx="3" fill="'+CHAR+'"/><path d="M-26 -6H26" stroke="'+EMBER+'" stroke-width="3"/>'+cutlet(0,-14,.45)+'</g>';
+  return t+flag(-22,-34,26,20,AWN,'',14)+flag(4,-46,26,20,'#2E7AB0','',14)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+GRASS+'"/>';
+  h+='<g id="deco"></g>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+40)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+40)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+46)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+// 共用的路和場地：night 是Night的顏色
+function ground(night){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+(night?SKY:GRASS)+'"/>';
+  // Hewei Rd.（上面）, Haian Rd.（右邊）
+  h+='<rect x="-400" y="40" width="1600" height="50" fill="'+(night?ROAD2:DAYROAD)+'"/><rect x="640" y="-300" width="50" height="1200" fill="'+(night?ROAD2:DAYROAD)+'"/>';
+  h+='<path d="M-400 65H1200M665 -300V900" stroke="'+(night?'#A8A4AE':'#fff')+'" stroke-width="2" stroke-dasharray="12 10"/>';
+  // 夜市的場地
+  h+='<rect x="160" y="110" width="460" height="390" rx="8" fill="'+(night?LOT:DAYLOT)+'" stroke="'+(night?LOT2:DAYLOT2)+'" stroke-width="3"/>';
+  var T=function(t,x,y,sz,c,st,r){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="'+st+'" stroke-width="4" paint-order="stroke"'+(r?' transform="rotate('+r+' '+x+' '+y+')"':'')+'>'+t+'</text>'};
+  h+=T('Hewei Rd.',300,72,16,night?'#fff':'#5A4E48',night?ROAD2:DAYROAD);
+  h+=T('Haian Rd.',665,330,16,night?'#fff':'#5A4E48',night?ROAD2:DAYROAD,90);
+  return h;
+}
+function decorate(){
+  var T=function(t,x,y,sz,c,st){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="'+st+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  // Night：攤子一排一排開燈, 旗子, 4 zones
+  var q=ground(1);
+  q+='<path d="M400 110V500M160 260H400M400 330H620" stroke="'+LOT2+'" stroke-width="3" stroke-dasharray="8 6"/>';
+  [[200,160],[260,160],[340,160],[200,230],[360,230],[450,160],[590,160],[460,390],[530,390],[590,390],[470,460],[590,460],[190,320],[190,470],[360,400]].forEach(function(p,k){q+=stall(p[0],p[1],48,k%3===0?AWN:k%3===1?'#E8A33A':'#2E7AB0',1)});
+  [[210,300,240,120],[440,130,600,130],[440,300,600,300],[200,420,380,420]].forEach(function(b){q+=bulbs(b[0],b[1],b[2],b[3],9)});
+  [[230,190,AWN],[310,200,'#2E7AB0'],[440,330,'#E8A33A'],[600,310,'#3F6B2E']].forEach(function(f){q+=flag(f[0],f[1]-60,24,18,f[2],'',f[1])});
+  q+=T('Games',280,132,18,'#FFE6A8',LOT)+T('Food',230,372,18,'#FFE6A8',LOT)+T('Goods',520,132,18,'#FFE6A8',LOT)+T('Clothes',530,488,18,'#FFE6A8',LOT);
+  q+=T('Huayuan at night',400,24,18,'#fff',SKY);
+  q+=T('Sketch',405,262,22,'#E8E0F0',LOT)+T('Not to scale',405,288,22,'#E8E0F0',LOT);
+  // Day：這裡沒有攤子
+  var p=ground(0);
+  p+=T('Closed by day',480,396,26,'#6C2024','#FFF8EC')+T('Stalls go up',480,428,22,'#5A4E48',DAYLOT)+T('around 5 pm',480,454,22,'#5A4E48',DAYLOT)+T('Sketch',405,262,22,'#5A4E48',DAYLOT)+T('Not to scale',405,288,22,'#5A4E48',DAYLOT);
+  p+=T('Huayuan by day',400,24,18,'#5A4E48','#FFF8EC');
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'</g><g id="now">'+q+'</g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[100,0,640,640],kick:'Night Market Mission',h:'A night at Huayuan',
+   html:'<p>Tainan’s night markets <b>take turns opening</b>. Reports say each market opens just a few days a week, so the stalls pop up in different places on different days.</p><p><b>Huayuan Night Market</b> in North District comes to life in the evening. Its name means Garden Night Market.</p><p class="task">Join a stall owner. Push his cart to the market, then take a look around. Earn a stamp for each level you finish.</p>',
+   after:'<p class="note">Tap <b>Where is this?</b> to see the map. Switch between <b>Day and Night</b> at the top right. What changes?<br>Market days and hours can change. Check before you go.</p><p class="note">For grown-ups, please keep children close in the crowds.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · The cart arrives',h:'Which market today?',
+   html:'<p>People in Tainan knew a <b>memory chant</b>. Here it is in initials, <b>DDWHDWH</b>. Read one letter a day, Monday to Sunday. D is <b>Dadong Night Market</b>, W is <b>Wusheng Night Market</b> and H is <b>Huayuan Night Market</b> (TVBS, 2018).</p><p>In one report, a <b>traveling vendor</b> said she set up her stall at whichever market opened that day.</p><p class="note">Days can change. Reports say Huayuan added Fridays in October 2025. The old chant is out of date, so check before you go.</p>',
+   task:'What day is it? Check the chant. <b>Hold the cart</b> and drag it along the road to that day’s market. Go from Monday to Sunday.',game:'week',stamp:['cart','Follow the chant'],
+   win:'You made it through the week! Each letter in DDWHDWH stands for one day.',
+   why:['Why use a chant?','Reports say markets take turns. Each opens just a few days a week. A chant helps you remember where to go each day. But <b>Huayuan Night Market</b> added Fridays in October 2025, according to reports. Check before you go.'],
+   q:{t:'In the old chant, which market opens on Sunday?',o:['Dadong Night Market','Huayuan Night Market','Wusheng Night Market'],a:1,hint:'What’s the last letter in the chant?',
+      e:'Right! The last letter is H, so on Sunday you go to <b>Huayuan Night Market</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Entrance',h:'Four zones. Which way?',
+   html:'<p><b>Huayuan Night Market</b> is on Section 3 of Haian Road in North District. Its hundreds of stalls fall into four main zones, <b>Food</b> for snacks, <b>Clothes</b> for outfits, <b>Goods</b> for everyday things and <b>Games</b> for fun (Super Taste and Travel Tainan).</p><p class="note">For grown-ups, the zone names follow Super Taste and Travel Tainan, which group stalls into food, fashion, general goods and recreation. Locations and sizes here are for the game.</p>',
+   task:'Each person at the gate wants something different. <b>Tap the arrows</b> to turn them. Make a path to the right zone, then tap <b>Walk</b>.',game:'zones',stamp:['zones','Find all four zones'],
+   win:'All four found the right zone!',
+   why:['How big is Huayuan Night Market?','Travel Tainan says nearly 400 stalls. Super Taste says about 400. The counts vary a little, but that’s hundreds of stalls! The four zones help you find your way.'],
+   q:{t:'How many main zones does Huayuan have?',o:['3 zones','4 zones','10 zones'],a:1,hint:'How many zones did those paths lead to?',
+      e:'Right! Reports describe four main zones, <b>Food</b>, <b>Clothes</b>, <b>Goods</b> and <b>Games</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Food',h:'Pick your own luwei',
+   html:'<p>Here’s a stall selling <b>luwei</b>, food simmered in seasoned broth. For the hot kind common at night markets, the cook lets the food cool so you can pick what you like. Then it goes <b>back in the pot</b> to warm up (Wikipedia).</p><p>A foodNEXT report says customers use a metal bowl and <b>tongs</b> from the stall to pick their own food.</p>',
+   task:'Check the order. <b>Hold</b> an item to grab it with the <b>tongs</b>. Drag it to the bowl and let go. When you have everything, drag the bowl to the pot of <b>broth</b> by the cook.',game:'lu',stamp:['tongs','Pick the luwei'],
+   win:'The luwei is hot again and ready to pack!',
+   why:['Why cook it again?','Wikipedia says cooked luwei cools before you choose it, then goes <b>back in the pot</b> of broth to heat up. FoodNEXT says simmering can kill germs, but ingredients still need to be kept cold.'],
+   q:{t:'What does the cook do after you pick your luwei?',o:['Pack it right away','Put it in the fridge','Heat it in broth'],a:2,hint:'Where did the cook put the food from your bowl?',
+      e:'Right! The food goes <b>back in the pot</b> to warm up in the broth.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Food',h:'Brush on the sauce',
+   html:'<p>The next stall serves <b>charcoal-grilled chicken</b>. Super Taste says the cook grills thick chicken slowly over hot coals until the outside browns, then brushes on a sweet and salty sauce. Smell that?</p><p class="note">The coals and pots are very hot. Watch from a safe spot and keep your hands away.</p>',
+   task:'<b>Hold</b> the brush in the jar on the right until the bar fills. <b>Swipe</b> across the chicken. Dip again when the sauce runs out. Cover the whole piece.',game:'grill',stamp:['brush','Brush on sauce'],
+   win:'Sauce on every bit. Smells great!',
+   why:['Why call it charcoal-grilled chicken?','It’s grilled over hot charcoal. Reports say the cook slowly browns the outside, then brushes on a sweet and salty sauce.'],
+   q:{t:'How does the sauce taste in the story?',o:['Sweet and salty','Sour','Super spicy'],a:0,hint:'How did the story describe the sauce?',
+      e:'Right! The story says the sauce is sweet and salty.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Look back',h:'A sea of flags',
+   html:'<p>Look up! Flags everywhere! Both Super Taste and Travel Tainan say that with so many stalls at Huayuan, sellers fly their signs high. From far away they look like a <b>sea of flags</b>.</p><p class="note">For grown-ups, the flag colors, lettering and heights are examples.</p>',
+   task:'The red flag in front, blue flag in the middle and green flag in back overlap. <b>Drag each flag up or down</b> until you can see all three.',game:'flags',stamp:['flag','Raise the flags'],
+   win:'All three flags are showing. Even the stalls in back stand out!',
+   why:['Why fly the flags so high?','Super Taste and Travel Tainan say vendors use high flags to catch shoppers’ eyes. Put lots of stalls together and you get a <b>sea of flags</b>.'],
+   q:{t:'From far away, what do the tall flags look like?',o:['A garden','A sea of flags','A mountain'],a:1,hint:'What was this level called?',
+      e:'Right! They look like a <b>sea of flags</b> from far away.'}},
+  {cam:[100,0,640,640],kick:'Mission complete',h:'Huayuan Night Market',
+   html:'<p>You took the cart to a different market each day of the chant, found the four zones, picked luwei, brushed sauce on chicken and raised the flags. Before your next visit, see which market is open that day.</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）.[解釋, 圖, 底色]：圖會自動縮放到圓的Middle間 ---------- */
+var W_NIGHT='#E6E2F0',W_WARM='#F6EEDC';
+var WORDS={
+  'memory chant':['A short rhythm to help you remember. People in Tainan used DDWHDWH, one sound per day, to remember market days (TVBS, 2018).','<rect x="-90" y="-40" width="180" height="80" rx="8" fill="#FFF8EC" stroke="#BD9558" stroke-width="2"/>'+'DDWHDWH'.split('').map(function(c,k){return '<text x="'+(-72+k*24)+'" y="10" font-size="22" font-weight="900" fill="'+(c==='H'?AWN:c==='W'?'#2E7AB0':'#6C2024')+'" text-anchor="middle">'+c+'</text>'}).join(''),W_WARM],
+  'Dadong Night Market':['In East District. The old chant gives Monday, Tuesday and Friday. Days may change, so check first.','<rect x="-90" y="-50" width="180" height="100" fill="'+SKY+'"/>'+stall(-40,40,56,AWN,1)+stall(30,40,56,'#E8A33A',1)+'<text y="-26" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">D</text>',W_NIGHT],
+  'Wusheng Night Market':['The W in the chant. It’s in West Central District. Days may change, so check first.','<rect x="-90" y="-50" width="180" height="100" fill="'+SKY+'"/>'+stall(-40,40,56,'#2E7AB0',1)+stall(30,40,56,AWN,1)+'<text y="-26" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">W</text>',W_NIGHT],
+  'Huayuan Night Market':['Hundreds of stalls line Section 3 of Haian Road in North District. Reports say the market opens at 5 pm four days a week. Check for changes before you go.','<rect x="-90" y="-50" width="180" height="100" fill="'+SKY+'"/>'+flag(-50,-40,30,20,AWN,'',20)+flag(10,-46,30,20,'#2E7AB0','',20)+stall(-30,44,60,AWN,1)+stall(36,44,56,'#E8A33A',1),W_NIGHT],
+  'traveling vendor':['A seller who moves from market to market. One vendor said she followed the markets’ opening days.','<rect x="-90" y="-50" width="180" height="100" fill="'+DAYROAD+'"/><path d="M-90 30H90" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/>'+cart(0,30,2.2,0)+'<path d="M56 0l16 0m-6 -6l6 6l-6 6" stroke="#6C2024" stroke-width="3" fill="none"/>',W_WARM],
+  'Games':['One of Huayuan’s four zones. One source mentions basketball machines, ring toss and balloon shooting.','<rect x="-90" y="-50" width="180" height="100" fill="'+SKY+'"/>'+[[-50,-14,AWN],[-20,-24,'#E8A33A'],[14,-12,'#2E7AB0'],[46,-22,'#3F6B2E']].map(function(b){return '<path d="M'+b[0]+' '+(b[1]+14)+'V'+(b[1]+40)+'" stroke="#fff" stroke-width="1"/><ellipse cx="'+b[0]+'" cy="'+b[1]+'" rx="12" ry="15" fill="'+b[2]+'"/>'}).join(''),W_NIGHT],
+  'luwei':['Snacks simmered in seasoned broth. At hot luwei stalls, you pick the food and the cook reheats it in broth.','<rect x="-90" y="-50" width="180" height="100" fill="#F4E4C8"/>'+basin(0,20,2)+food('egg',-24,-4,1.4)+food('tofu',4,-4,1.4)+food('meat',30,-2,1.3),W_WARM],
+  'back in the pot':['Cooking food in the pot again. The cook warms your luwei in broth before you eat it.','<rect x="-90" y="-50" width="180" height="100" fill="#F4E4C8"/><path d="M-50 0H50L42 40H-42Z" fill="#5A4E48"/><ellipse cx="0" cy="0" rx="50" ry="10" fill="'+SAUCE+'"/>'+food('egg',-12,-2,1.2)+food('tofu',14,-2,1.2)+'<path d="M-20 -20q6 -10 0 -20M0 -22q6 -10 0 -20M20 -20q6 -10 0 -20" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>',W_WARM],
+  'tongs':['A tool for picking up food. Reports say customers use the stall’s metal tongs to put the food they want in a bowl.','<rect x="-90" y="-50" width="180" height="100" fill="#F4E4C8"/>'+tongs(0,34,1)+food('tofu',0,40,1.3),W_WARM],
+  'charcoal-grilled chicken':['Reports say the cook slowly grills the chicken over charcoal until golden, then brushes it with sweet and salty sauce.','<rect x="-90" y="-50" width="180" height="100" fill="#3A3434"/><rect x="-80" y="20" width="160" height="20" fill="'+CHAR+'"/><path d="M-76 20H76" stroke="'+EMBER+'" stroke-width="4"/>'+cutlet(0,-4,1.2),W_WARM],
+  'sea of flags':['High flags advertising lots of stalls look like waves on the sea from a distance.','<rect x="-90" y="-50" width="180" height="100" fill="'+SKY+'"/>'+[[-70,-30,AWN],[-40,-40,'#2E7AB0'],[-10,-28,'#E8A33A'],[20,-42,AWN],[50,-30,'#3F6B2E']].map(function(f){return flag(f[0],f[1],26,18,f[2],'',50)}).join(''),W_NIGHT]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Huayuan Night Market","Huayuan Night Market, Tainan"]],"1":[["Huayuan Night Market","Huayuan Night Market, Tainan"],["Dadong Night Market","Dadong Night Market, Tainan"],["Wusheng Night Market","Wusheng Night Market, Tainan"]],"2":[["Huayuan Night Market","Huayuan Night Market, Tainan"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-huayuan';
+var NOTE='For grown-ups — Huayuan Night Market is at 533 Haian Road, Section 3, North District, Tainan. Hours and days may change. Call or check the market’s social media before visiting. Stay close to children in crowds and keep clear of hot coals and pots.<br>Sources include TVBS News (August 2018) on the old chant, with Dadong on Monday, Tuesday and Friday, Wusheng on Wednesday and Saturday and Huayuan on Thursday and Sunday. SET News (July 2020) described rotating markets and a traveling vendor who saw more locals and students at Dadong and more tourists at Huayuan. NOWnews (November 4, 2025) reported that in October Huayuan added Friday to Thursday, Saturday and Sunday, from 5 pm to midnight. United Daily News (December 24, 2025) listed Thursday through Sunday for Huayuan and Monday, Tuesday and Friday for Dadong and Dadongdong. Super Taste’s Tainan market guide and Huayuan feature cover about 400 stalls, four zones, high flags, charcoal chicken with sweet and salty sauce and luwei. Travel Tainan’s English site lists nearly 400 stalls, four zones and high flags to catch the eye. English Wikipedia’s Tainan Flower Night Market entry was our only source for the three games. Wikipedia’s luwei entry explains cooling and reheating. FoodNEXT (September 2018) covers metal bowls and tongs, killing germs by simmering and keeping ingredients cold. The game uses the old chant. Huayuan now opens Thursday through Sunday according to these reports. We do not give current days for Wusheng or Dadong. Accounts of the opening year and daytime use of the site differed or were unavailable. Zone locations, stalls, flag designs, orders and sauce brushing are illustrative. The map is not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'" role="img" aria-label="Huayuan at night (illustration)"><rect x="-400" y="150" width="1200" height="80" fill="'+LOT+'"/>'+
+      bulbs(20,40,160,36,10)+bulbs(160,36,300,40,10)+
+      flag(60,46,34,22,AWN,'',120)+flag(136,34,34,22,'#2E7AB0','',120)+flag(214,50,34,22,'#E8A33A','',120)+
+      stall(62,150,70,AWN,1)+stall(140,150,70,'#E8A33A',1)+stall(218,150,70,'#2E7AB0',1)+cart(278,168,1.1,1)+
+      '<text x="160" y="182" font-size="15" font-weight="700" fill="#FFE6A8" text-anchor="middle">Huayuan at night (illustration)</text></svg>';
+    setScene(s);
+    var b=el('<button class="big" type="button">Go</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：照老memory chant，從星期一到星期Sun，每天按住攤車沿著路拖到那天開的夜市（7 天） */
+  week:function(area,i,l){
+    var DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],CH='DDWHDWH',KEY_=['da','da','wu','hua','da','wu','hua'];
+    var M={hua:{x:60,y:76,n:'Huayuan',c:'H',col:AWN},wu:{x:160,y:58,n:'Wusheng',c:'W',col:'#2E7AB0'},da:{x:260,y:76,n:'Dadong',c:'D',col:'#E8A33A'}},ORD=['hua','wu','da'];
+    var S={x:160,y:128},C={x:S.x,y:S.y},day=0,hold=false,done=false,busy=false,lit=null,tries=0;
+    var roads='';ORD.forEach(function(k){var m=M[k];roads+='<path d="M'+S.x+' '+S.y+'L'+m.x+' '+m.y+'" stroke="'+ROAD2+'" stroke-width="18" stroke-linecap="round"/>'});
+    ORD.forEach(function(k){var m=M[k];roads+='<path d="M'+S.x+' '+S.y+'L'+m.x+' '+m.y+'" stroke="#B8B4BE" stroke-width="1.6" stroke-dasharray="6 6"/>'});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="156" width="1200" height="80" fill="'+SKY2+'"/>'+roads+
+      '<circle cx="'+S.x+'" cy="'+S.y+'" r="14" fill="'+SKY2+'" stroke="#8A8690" stroke-width="1.4"/><g id="mk"></g><g id="cg"></g><g id="kg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),mk=svg.querySelector('#mk'),cg=svg.querySelector('#cg'),kg=svg.querySelector('#kg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function proj(p){var best=null;ORD.forEach(function(k){var m=M[k],vx=m.x-S.x,vy=m.y-S.y,L=vx*vx+vy*vy,t=clamp(((p.x-S.x)*vx+(p.y-S.y)*vy)/L,0,1),q={x:S.x+vx*t,y:S.y+vy*t},d=dist(p,q);if(!best||d<best.d)best={k:k,t:t,x:q.x,y:q.y,d:d}});return best}
+    function draw(){var h='';
+      ORD.forEach(function(k){var m=M[k],on=lit===k;
+        h+='<g transform="translate('+m.x+' '+m.y+')">'+stall(0,6,46,m.col,on)+'</g><text x="'+m.x+'" y="'+(m.y-38)+'" font-size="15" font-weight="700" fill="'+(on?'#FFE6A8':'#fff')+'" text-anchor="middle" stroke="'+SKY+'" stroke-width="3" paint-order="stroke">'+m.n+'</text>';
+        if(on)h+='<circle cx="'+m.x+'" cy="'+(m.y-10)+'" r="30" fill="'+LAMP+'" opacity=".18"/>'});
+      mk.innerHTML=h;
+      cg.innerHTML=cart(C.x,C.y+12,1,1)+(!hold&&!busy&&!done?'<circle cx="'+f1(C.x)+'" cy="'+f1(C.y-4)+'" r="24" fill="none" stroke="#FFE6A8" stroke-width="2" stroke-dasharray="4 3"/>':'');
+      // 下面的老memory chant：一個字是一天
+      h='<rect x="52" y="152" width="216" height="36" rx="8" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.4"/>';
+      for(var k=0;k<7;k++){var x=67+k*30;if(k===day&&!done)h+='<rect x="'+(x-13)+'" y="153" width="26" height="34" rx="6" fill="#F3E8D6" stroke="#DB2E27" stroke-width="2"/>';
+        h+='<text x="'+x+'" y="167" font-size="13" fill="#8A7A70" text-anchor="middle">'+DAYS[k]+'</text><text x="'+x+'" y="186" font-size="15" font-weight="900" fill="'+(k<day||done?'#3F6B2E':'#6C2024')+'" text-anchor="middle">'+CH[k]+'</text>'}
+      kg.innerHTML=h;
+      bar.style.width=(done?100:day/7*90)+'%'}
+    function intro(){say(msg,'Today is <b>'+DAYS[day]+'</b>. Find the letter for '+DAYS[day]+' in the chant below. Drag the cart to that market.')}
+    draw();intro();
+    function back(){var from={x:C.x,y:C.y},t=0;busy=true;anim(function(dt){t=Math.min(1,t+dt*3);C.x=from.x+(S.x-from.x)*t;C.y=from.y+(S.y-from.y)*t;draw();if(t>=1){busy=false;draw();return false}})}
+    function arrive(k){hold=false;var want=KEY_[day];
+      if(k===want){lit=k;C.x=M[k].x;C.y=M[k].y+18;draw();
+        say(msg,'Right! '+DAYS[day]+' is <b>'+CH[day]+'</b>. '+M[k].n+' is open. Lights on, time to sell!');busy=true;
+        wait(function(){day++;lit=null;C.x=S.x;C.y=S.y;busy=false;
+          if(day>=7){done=true;draw();lvDone(area,i,l,msg,'Seven days, seven stops! Reports say Huayuan opens on Fridays too now. Check before you go since the chant is out of date.');return}
+          draw();intro()},1300);return}
+      tries++;say(msg,'In the old chant, '+M[k].n+' is closed today. Look below. '+DAYS[day]+' goes with <b>'+CH[day]+'</b>. '+CH[day]+' means '+M[want].n+'.',1);back()}
+    drag(svg,function(t,p){if(done||busy)return;
+      if(t==='down'){if(dist(p,{x:C.x,y:C.y-4})<30){hold=true;draw();return}say(msg,'<b>Hold the cart</b> inside the yellow dotted circle and drag it along the road.',1);return}
+      if(t==='move'&&hold){var q=proj({x:p.x,y:p.y+8});C.x=q.x;C.y=q.y;if(q.t>.8){arrive(q.k);return}draw();return}
+      if(t==='up'&&hold){hold=false;if(dist(C,S)>4){say(msg,'Keep going. Let go only when you reach the stalls.',1);back()}else draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Cart and three markets. Press Enter to send the cart to today’s market.');
+    svg.addEventListener('keydown',function(e){if(done||busy)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();arrive(KEY_[day])}});
+  },
+
+  /* 第 2 關：Gate有Wed個路口，每個路口有一個箭頭.點箭頭換方向排好路，再讓一家人一個一個走到他該去的那一區（4 個人） */
+  zones:function(area,i,l){
+    var E={x:160,y:166},J={a:{x:160,y:128},b:{x:104,y:104},c:{x:216,y:104}};
+    // 4 zones：圖示的Middle心 x,y, 走到的地方 ex,ey, 走哪兩個路口（a 往左 0／往右 1；b, c 往上 0／往下 1）
+    var Z={xiu:{n:'Games',x:66,y:40,lx:56,ex:92,ey:50,r:[0,0]},bai:{n:'Goods',x:254,y:40,lx:264,ex:228,ey:50,r:[1,0]},mei:{n:'Food',x:40,y:128,lx:40,ex:68,ey:116,r:[0,1]},fu:{n:'Clothes',x:280,y:128,lx:280,ex:252,ey:116,r:[1,1]}};
+    var IS={xiu:' is where you play',bai:' has everyday items',mei:' has snacks',fu:' has outfits'},TO={xiu:'the Games zone',bai:'the Goods zone',mei:'the Food zone',fu:'the Clothes zone'};
+    var P=[['Bro','Hungry!',' is hungry','mei','#4A7AB0'],['Mom','New clothes',' wants new clothes','fu','#C86A8A'],['Sis','Games!',' wants to play','xiu','#D88A3A'],['Grandpa','Daily goods',' needs a toothbrush and a towel','bai','#7A6A5A']];
+    var sw={a:1,b:0,c:0},k=0,done=false,busy=false,walk=null,taps=0,goes=0;
+    function zoneOf(){var a=sw.a,s=a?sw.c:sw.b,f=null;Object.keys(Z).forEach(function(z){if(Z[z].r[0]===a&&Z[z].r[1]===s)f=z});return f}
+    function route(z){var q=Z[z],j=q.r[0]?J.c:J.b;return [E,J.a,j,{x:q.ex,y:q.ey}]}
+    // 路口的分岔：往哪兩個點
+    function ends(n){if(n==='a')return [J.b,J.c];var L=n==='b'?[Z.xiu,Z.mei]:[Z.bai,Z.fu];return [{x:L[0].ex,y:L[0].ey},{x:L[1].ex,y:L[1].ey}]}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="178" width="1200" height="60" fill="'+LOT+'"/>'+
+      '<path d="M128 186V146M192 186V146" stroke="'+AWN+'" stroke-width="5"/><rect x="122" y="140" width="76" height="10" rx="3" fill="'+AWN+'"/><g id="rd"></g><g id="zn"></g><g id="pp"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rd=svg.querySelector('#rd'),zn=svg.querySelector('#zn'),pp=svg.querySelector('#pp');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var go=bigBtn(area,'Walk');
+    function person(x,y,c,s){s=s||1;return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')"><circle cy="-18" r="6" fill="#F2D2B0" stroke="#5A4E48" stroke-width="1"/><path d="M-7 0Q-7 -12 0 -12Q7 -12 7 0Z" fill="'+c+'"/></g>'}
+    function zicon(z,q){var x=q.x,y=q.y,h='<circle cx="'+x+'" cy="'+y+'" r="20" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.6"/>';
+      if(z==='xiu')h+=[[-7,-4,AWN],[0,-9,'#E8A33A'],[7,-4,'#2E7AB0']].map(function(b){return '<path d="M'+(x+b[0])+' '+(y+b[1]+6)+'L'+x+' '+(y+12)+'" stroke="#8A7A70" stroke-width="1"/><ellipse cx="'+(x+b[0])+'" cy="'+(y+b[1])+'" rx="5" ry="6" fill="'+b[2]+'"/>'}).join('');
+      else if(z==='bai')h+='<rect x="'+(x-11)+'" y="'+(y-9)+'" width="13" height="18" rx="2" fill="#7FB0D8"/><path d="M'+(x-11)+' '+(y+4)+'h13" stroke="#fff" stroke-width="2"/><path d="M'+(x+6)+' '+(y+10)+'L'+(x+10)+' '+(y-8)+'" stroke="#DB2E27" stroke-width="3" stroke-linecap="round"/><path d="M'+(x+9)+' '+(y-8)+'h3" stroke="#fff" stroke-width="3"/>';
+      else if(z==='mei')h+='<path d="M'+(x-12)+' '+(y-1)+'H'+(x+12)+'Q'+(x+11)+' '+(y+11)+' '+x+' '+(y+11)+'Q'+(x-11)+' '+(y+11)+' '+(x-12)+' '+(y-1)+'Z" fill="#DB2E27"/><path d="M'+(x-5)+' '+(y-4)+'q3 -5 0 -10M'+(x+5)+' '+(y-4)+'q3 -5 0 -10" stroke="#8A7A70" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+      else h+='<path d="M'+(x-6)+' '+(y-10)+'L'+(x-14)+' '+(y-5)+'L'+(x-10)+' '+(y+1)+'L'+(x-7)+' '+(y-1)+'V'+(y+11)+'H'+(x+7)+'V'+(y-1)+'L'+(x+10)+' '+(y+1)+'L'+(x+14)+' '+(y-5)+'L'+(x+6)+' '+(y-10)+'Q'+x+' '+(y-5)+' '+(x-6)+' '+(y-10)+'Z" fill="#C86A8A"/>';
+      var ly=z==='mei'||z==='fu'?y+38:y+36;
+      return h+'<text x="'+q.lx+'" y="'+ly+'" font-size="15" font-weight="900" fill="#FFE6A8" text-anchor="middle" stroke="'+SKY+'" stroke-width="3" paint-order="stroke">'+q.n+'</text>'}
+    function arrow(n){var j=J[n],t=ends(n)[sw[n]],dx=t.x-j.x,dy=t.y-j.y,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,ax=j.x+ux*8,ay=j.y+uy*8;
+      return '<circle cx="'+j.x+'" cy="'+j.y+'" r="13" fill="#FFF8EC" stroke="'+(busy||done?'#BD9558':'#DB2E27')+'" stroke-width="2.2"/>'+
+        '<path d="M'+f1(j.x-ux*7)+' '+f1(j.y-uy*7)+'L'+f1(ax)+' '+f1(ay)+'" stroke="#6C2024" stroke-width="3" stroke-linecap="round"/>'+
+        '<path d="M'+f1(ax+ux*2)+' '+f1(ay+uy*2)+'L'+f1(ax-ux*5-uy*5)+' '+f1(ay-uy*5+ux*5)+'L'+f1(ax-ux*5+uy*5)+' '+f1(ay-uy*5-ux*5)+'Z" fill="#6C2024"/>'}
+    function draw(){var h='',seg=function(a,b,w,c,d){return '<path d="M'+a.x+' '+a.y+'L'+b.x+' '+b.y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"'+(d?' stroke-dasharray="5 5"':'')+'/>'};
+      // 路：全部畫成灰色，現在箭頭排好的那條是金色虛線
+      var all=[[E,J.a],[J.a,J.b],[J.a,J.c]];Object.keys(Z).forEach(function(z){var q=Z[z];all.push([q.r[0]?J.c:J.b,{x:q.ex,y:q.ey}])});
+      all.forEach(function(p){h+=seg(p[0],p[1],14,ROAD2)});
+      var r=route(zoneOf());for(var n=0;n<3;n++)h+=seg(r[n],r[n+1],2.4,'#FFE6A8',1);
+      h+=arrow('a')+arrow('b')+arrow('c');rd.innerHTML=h;h='';
+      Object.keys(Z).forEach(function(z){h+=zicon(z,Z[z])});zn.innerHTML=h;h='';
+      // 已經走到的人站在那一區旁邊
+      for(var m=0;m<k;m++){var q=Z[P[m][3]];h+=person(q.ex,q.ey+10,P[m][4],.8)}
+      if(walk)h+=person(walk.x,walk.y,P[k][4]);
+      else if(!done){var p=P[k];h+=person(E.x,E.y+8,p[4],1.2)+(!busy?'<circle cx="'+E.x+'" cy="'+(E.y-4)+'" r="18" fill="none" stroke="#FFE6A8" stroke-width="2" stroke-dasharray="4 3"/>':'');
+        h+='<text x="160" y="52" font-size="15" font-weight="900" fill="#fff" text-anchor="middle" stroke="'+SKY+'" stroke-width="3" paint-order="stroke">'+p[0]+'</text><text x="160" y="72" font-size="14" font-weight="700" fill="#FFE6A8" text-anchor="middle" stroke="'+SKY+'" stroke-width="3" paint-order="stroke">'+p[1]+'</text>'}
+      pp.innerHTML=h;bar.style.width=(done?100:k/4*90)+'%';go.disabled=busy||done;go.style.display=done?'none':''}
+    function ask(){say(msg,'Now <b>'+P[k][0]+'</b>'+P[k][2]+'. <b>Tap the arrows</b> to point the gold trail to '+P[k][0]+'’s zone, then tap <b>Walk</b>.')}
+    draw();ask();
+    function walkTo(z,fn){var r=route(z),seg=1,t=0;walk={x:E.x,y:E.y+8};busy=true;draw();
+      anim(function(dt){var a=seg===1?{x:E.x,y:E.y+8}:r[seg-1],b=r[seg],L=dist(a,b);t+=dt*110/Math.max(L,1);
+        if(t>=1){t=0;seg++;if(seg>=r.length){walk.x=b.x;walk.y=b.y+10;draw();fn();return false}}
+        else{walk.x=a.x+(b.x-a.x)*t;walk.y=a.y+(b.y-a.y)*t+(seg===r.length-1?10*t:0)}draw()})}
+    function start(){if(done||busy)return;goes++;var z=zoneOf(),want=P[k][3];
+      walkTo(z,function(){
+        if(z===want){walk=null;k++;
+          if(k>=4){done=true;busy=false;draw();lvDone(area,i,l,msg,'All four reached the right zone!');return}
+          say(msg,'Right! <b>'+Z[z].n+'</b>'+IS[z]+'. '+P[k-1][0]+' made it!');
+          wait(function(){busy=false;draw();ask()},1400);draw();return}
+        say(msg,'You reached <b>'+Z[z].n+'</b>, which'+IS[z]+'. '+P[k][0]+P[k][2]+' and needs '+TO[want]+'. Tap the arrows and try again.',1);
+        wait(function(){walk=null;busy=false;draw()},1300)})}
+    go.addEventListener('click',start);
+    drag(svg,function(t,p){if(done||busy||t!=='down')return;
+      var b=null,bd=26;Object.keys(J).forEach(function(n){var d=dist(p,J[n]);if(d<bd){bd=d;b=n}});
+      if(b){sw[b]=1-sw[b];taps++;draw();var z=zoneOf();say(msg,'The arrow turned. The gold trail now leads to <b>'+Z[z].n+'</b>, which'+IS[z]+'. '+(z===P[k][3]?'Ready! Tap <b>Walk</b>.':P[k][0]+' needs '+TO[P[k][3]]+'. Try another arrow.'),z===P[k][3]?0:1);return}
+      if(dist(p,{x:E.x,y:E.y-4})<26){start();return}
+      say(msg,'<b>Tap the arrows in the red circles</b> to turn them. Then tap <b>Walk</b>.',1)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Three forks and four zones. Press Enter to set the route and guide this person.');
+    svg.addEventListener('keydown',function(e){if(done||busy)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var r=Z[P[k][3]].r;sw.a=r[0];if(r[0])sw.c=r[1];else sw.b=r[1];draw();start()}});
+    later(function(){if(!taps&&!goes&&!done)say(msg,'Follow the gold trail. <b>Tap the red circles</b> to turn the arrows. Point the trail to '+P[k][0]+'’s zone, then tap <b>Walk</b>.')},9000);
+  },
+
+  /* 第 3 關：Luwei.按住食材，tongs夾起來，拖到Bowl放開；照單子夾好（Egg 1, Tofu 2），再把Bowl拖給Cookback in the pot */
+  lu:function(area,i,l){
+    var IT=[['egg',44],['tofu',78],['meat',112],['egg',146],['tofu',180]].map(function(q){return {k:q[0],x:q[1],y:146,hx:q[1],hy:146}});
+    var NEED={egg:1,tofu:2},NAME={egg:'Egg',tofu:'Tofu',meat:'Meat'},got={egg:0,tofu:0},BAS={x:262,y:150,hx:262,hy:150},POT={x:200,y:80};
+    var hold=null,phase=1,done=false,steam=0,tip=null;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#3A3448"><rect x="-400" y="120" width="1200" height="120" fill="'+WOOD+'"/><path d="M-400 120H800" stroke="'+WOOD2+'" stroke-width="2"/>'+
+      '<rect x="20" y="126" width="184" height="40" rx="6" fill="'+STEEL+'" stroke="'+STEEL2+'" stroke-width="1.4"/>'+
+      '<path d="M170 70H230L224 104H176Z" fill="#5A4E48" stroke="#2A2020" stroke-width="1.4"/><ellipse cx="200" cy="70" rx="30" ry="7" fill="'+SAUCE+'"/>'+
+      '<g transform="translate(268 60)"><circle cy="-30" r="10" fill="#F2D2B0" stroke="#5A4E48" stroke-width="1"/><path d="M-16 20Q-16 -14 0 -16Q16 -14 16 20Z" fill="#F4EDE0" stroke="#8A7A70" stroke-width="1.2"/></g>'+
+      '<text x="268" y="108" font-size="13" font-weight="700" fill="#FFE6A8" text-anchor="middle">Cook</text><text x="200" y="118" font-size="13" font-weight="700" fill="#FFE6A8" text-anchor="middle">broth</text>'+
+      '<g id="od"></g><g id="it"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),od=svg.querySelector('#od'),itg=svg.querySelector('#it'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){
+      // Order
+      var h='<rect x="34" y="20" width="118" height="52" rx="6" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.6"/><text x="93" y="38" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">Order</text>';
+      [['egg',0],['tofu',0],['tofu',1]].forEach(function(q,n){var x=62+n*30,ok=got[q[0]]>q[1];h+=food(q[0],x,56,.8)+(ok?'<path d="M'+(x-8)+' 56l5 5l10 -11" stroke="#3F6B2E" stroke-width="3" fill="none" stroke-linecap="round"/>':'')});
+      od.innerHTML=h;h='';
+      IT.forEach(function(c){if(!c.used&&!c.gone&&c!==hold)h+=food(c.k,c.x,c.y,1.3)});
+      // Bowl和裡面夾好的
+      var inb=[];IT.forEach(function(c){if(c.used)inb.push(c)});
+      h+=basin(BAS.x,BAS.y,1);inb.forEach(function(c,n){h+=food(c.k,BAS.x-14+n*14,BAS.y-10,.7)});
+      if(phase===2&&!hold&&!done)h+='<circle cx="'+f1(BAS.x)+'" cy="'+f1(BAS.y)+'" r="30" fill="none" stroke="#FFE6A8" stroke-width="2" stroke-dasharray="4 3"/><circle cx="'+POT.x+'" cy="'+POT.y+'" r="30" fill="none" stroke="#BD9558" stroke-width="2" stroke-dasharray="4 3"/>';
+      if(phase===1)h+='<text x="'+BAS.x+'" y="'+(BAS.y+28)+'" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">Bowl</text>';
+      itg.innerHTML=h;h='';
+      if(hold&&hold!==BAS)h+=food(hold.k,hold.x,hold.y,1.3)+tongs(hold.x,hold.y-6,1);
+      else if(tip&&phase===1)h+=tongs(tip.x,tip.y,0);
+      if(steam>0)for(var n=0;n<3;n++)h+='<path d="M'+(POT.x-14+n*14)+' '+(POT.y-10)+'q6 -10 0 -20" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="'+f1(Math.min(1,steam))+'"/>';
+      hd.innerHTML=h;
+      var n2=got.egg+got.tofu;bar.style.width=(done?100:(n2+(phase===2&&steam>0?1:0))/4*90)+'%'}
+    draw();
+    function drop(c){var need=NEED[c.k]||0;
+      if(!need){c.x=c.hx;c.y=c.hy;say(msg,'The order doesn’t include this item — '+NAME[c.k]+'. Check the pictures at the top left.',1);return}
+      if(got[c.k]>=need){c.x=c.hx;c.y=c.hy;say(msg,NAME[c.k]+' is all set. What’s missing?',1);return}
+      c.used=true;got[c.k]++;
+      if(got.egg>=NEED.egg&&got.tofu>=NEED.tofu){phase=2;say(msg,'All packed! <b>Hold the bowl</b> and drag it to the cook’s pot in the gold dotted circle. The food goes <b>back in the pot</b> to heat up.')}
+      else say(msg,'In the bowl ('+NAME[c.k]+'). Still needed — '+(got.egg<1?'Egg':'')+(got.egg<1&&got.tofu<2?', ':'')+(got.tofu<2?'Tofu':'')+'.')}
+    function heat(){phase=3;hold=null;BAS.x=BAS.hx;BAS.y=BAS.hy;IT.forEach(function(c){c.used=false;c.gone=true});
+      say(msg,'Back in the broth. Bubble, bubble…');
+      anim(function(dt){steam=Math.min(1.6,steam+dt);draw();if(steam>=1.6){done=true;draw();wait(function(){lvDone(area,i,l,msg,'Hot and ready to pack!')},300);return false}})}
+    drag(svg,function(t,p){if(done||phase===3)return;
+      if(t==='down'){
+        if(phase===1){var b=null,bd=24;IT.forEach(function(c){if(c.used||c.gone)return;var d=dist(p,c);if(d<bd){bd=d;b=c}});
+          if(!b){tip={x:p.x,y:p.y};draw();say(msg,'<b>Hold</b> one item on a plate below to grab it with the tongs.',1);return}
+          hold=b;b.x=p.x;b.y=p.y-20;draw();return}
+        if(dist(p,BAS)<32){hold=BAS;draw();return}
+        say(msg,'<b>Hold the bowl</b> in the yellow dotted circle and drag it to the pot.',1);return}
+      if(t==='move'&&hold){hold.x=clamp(p.x,14,306);hold.y=clamp(p.y-20,14,176);draw();return}
+      if(t==='hover'&&phase===1){tip={x:p.x,y:p.y-14};draw();return}
+      if(t==='up'&&hold){var c=hold;hold=null;
+        if(c===BAS){if(dist(BAS,POT)<34){heat();return}BAS.x=BAS.hx;BAS.y=BAS.hy;draw();say(msg,'Drag it to the <b>broth</b> by the cook, inside the gold dotted circle.',1);return}
+        if(dist(c,BAS)<36)drop(c);else{c.x=c.hx;c.y=c.hy;say(msg,'Let go over the <b>bowl</b> on the right.',1)}
+        draw()}
+      if(t==='up')tip=null});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Luwei stall. Press Enter for each item on the order, then again to reheat it.');
+    svg.addEventListener('keydown',function(e){if(done||phase===3)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      if(phase===1){var c=IT.filter(function(q){return !q.used&&NEED[q.k]&&got[q.k]<NEED[q.k]})[0];if(c)drop(c);draw()}else heat()}});
+    later(function(){if(!got.egg&&!got.tofu&&!hold)say(msg,'The order at the top left shows 1 egg and 2 pieces of dried tofu. <b>Hold</b> an item and drag it to the bowl on the right.')},9000);
+  },
+
+  /* 第 4 關：charcoal-grilled chicken.按住Sauce裡的刷子沾醬（條滿），再滑過Chicken刷上去；醬用完回去沾，把整片刷滿 */
+  grill:function(area,i,l){
+    var CX=140,CY=96,RX=58,RY=36,POT={x:272,y:118},G=[],SEG=[],load=0,dip=false,brush=null,done=false,last=null,warned=false,short=false,strokes=0;
+    for(var x=CX-RX+6;x<=CX+RX-6;x+=10)for(var y=CY-RY+6;y<=CY+RY-6;y+=10){var u=(x-CX)/RX,v=(y-CY)/RY;if(u*u+v*v<.8)G.push({x:x,y:y,on:false})}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#3A3434"><defs><clipPath id="cut"><path transform="translate('+CX+' '+CY+') scale(1.26)" d="M-46 -18Q-20 -34 18 -28Q48 -22 46 4Q44 26 6 28Q-34 30 -46 10Q-54 -4 -46 -18Z"/></clipPath></defs>'+
+      '<rect x="-400" y="150" width="1200" height="80" fill="'+WOOD+'"/><rect x="40" y="128" width="200" height="30" rx="4" fill="'+CHAR+'" stroke="#1A1414" stroke-width="1.4"/>'+
+      [56,80,104,128,152,176,200,224].map(function(x,n){return '<circle cx="'+x+'" cy="'+(140+(n%2)*6)+'" r="6" fill="'+EMBER+'" opacity=".85"/>'}).join('')+
+      '<path d="M40 128H240" stroke="'+STEEL2+'" stroke-width="2"/>'+[60,80,100,120,140,160,180,200,220].map(function(x){return '<path d="M'+x+' 60V128" stroke="'+STEEL2+'" stroke-width="1.2" opacity=".6"/>'}).join('')+
+      cutlet(CX,CY,1.26)+'<g clip-path="url(#cut)" id="sc"></g><text x="'+CX+'" y="'+(CY+7)+'" font-size="18" font-weight="900" fill="#fff" text-anchor="middle" stroke="#6A3A14" stroke-width="4" paint-order="stroke" pointer-events="none">Chicken</text>'+
+      '<path d="M252 112H292L288 150H256Z" fill="#E8E0D0" stroke="'+WOOD2+'" stroke-width="1.4"/><ellipse cx="272" cy="112" rx="20" ry="5" fill="'+SAUCE+'"/>'+
+      '<text x="272" y="168" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">Sauce</text><text x="140" y="174" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">Hot coals (illustration)</text>'+
+      '<g id="gg"></g><g id="bg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),scg=svg.querySelector('#sc'),gg=svg.querySelector('#gg'),bgE=svg.querySelector('#bg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function cover(){var n=0;G.forEach(function(g){if(g.on)n++});return n/G.length}
+    function draw(){var h='';if(SEG.length)h='<path d="'+SEG.join('')+'" stroke="'+SAUCE+'" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".72"/>';scg.innerHTML=h;
+      // 罐子上面的醬量條
+      gg.innerHTML='<rect x="250" y="78" width="44" height="10" rx="5" fill="#fff" stroke="#8A7A70"/><rect x="250" y="78" width="'+f1(44*load)+'" height="10" rx="5" fill="'+(load>=1?'#3F6B2E':SAUCE)+'"/>'+
+        (!brush&&!done?'<circle cx="'+POT.x+'" cy="'+(POT.y-14)+'" r="24" fill="none" stroke="#FFE6A8" stroke-width="2" stroke-dasharray="4 3"/>':'');
+      var b=brush||{x:POT.x+2,y:POT.y-26};
+      bgE.innerHTML='<g transform="translate('+f1(b.x)+' '+f1(b.y)+') rotate(-30)"><rect x="-3" y="-34" width="6" height="30" rx="2" fill="'+WOOD+'" stroke="'+WOOD2+'"/><rect x="-6" y="-6" width="12" height="12" rx="2" fill="'+(load>0?SAUCE:'#E8D8B8')+'" stroke="'+WOOD2+'"/></g>';
+      bar.style.width=(done?100:Math.min(1,cover()/.9)*90)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;if(dip&&load<1){load=Math.min(1,load+dt*1.5);if(load>=1)say(msg,'Full! <b>Swipe</b> across the chicken to spread the sauce.');draw()}});
+    function paint(p){if(load<=0)return;var tip={x:p.x,y:p.y-16};
+      if(last){load=Math.max(0,load-dist(tip,last)/150);SEG.push('M'+f1(last.x)+' '+f1(last.y)+'L'+f1(tip.x)+' '+f1(tip.y))}else SEG.push('M'+f1(tip.x)+' '+f1(tip.y)+'l.1 0');last=tip;
+      G.forEach(function(g){if(!g.on&&dist(g,tip)<15)g.on=true});
+      if(load<=0)say(msg,'Out of sauce. Hold the brush in the <b>jar</b> again.',1);
+      if(cover()>=.9){done=true;brush=null;dip=false;draw();lvDone(area,i,l,msg,'It’s shiny all over. All done!');return}
+      draw()}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){short=false;if(dist(p,{x:POT.x,y:POT.y-14})<30){dip=true;brush={x:POT.x,y:POT.y-10};last=null;draw();if(load<1)say(msg,'Dipping… wait for the bar to fill.');return}
+        if(load>0){brush={x:p.x,y:p.y-16};last=null;paint(p);return}
+        say(msg,'First, <b>hold</b> the brush in the jar on the right.',1);return}
+      if(t==='move'&&brush){if(dip&&dist(p,{x:POT.x,y:POT.y-14})<30)return;
+        if(dip){dip=false;if(load<.5){short=true;say(msg,'The bar isn’t full yet. Hold the brush a little longer.',1);brush=null;last=null;draw();return}strokes++}
+        brush={x:p.x,y:p.y-16};paint(p);return}
+      if(t==='up'){dip=false;brush=null;last=null;draw();
+        if(!done&&!short&&load<1&&load>0&&cover()<.9&&!warned){warned=true;say(msg,'Missed a spot! Swipe again with the sauce you have left. Dip again if you run out.')}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Chicken over charcoal and a sauce jar. Press Enter to dip and brush once.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var n=0;G.forEach(function(g){if(!g.on&&n<20){g.on=true;n++;SEG.push('M'+(g.x-1)+' '+g.y+'l2 0')}});
+      if(cover()>=.9){done=true;draw();lvDone(area,i,l,msg,'The chicken is all covered!');return}draw();say(msg,'One stroke done. Press Enter for the next one.')}});
+    later(function(){if(!strokes&&!dip)say(msg,'<b>Hold</b> the brush in the jar on the right until the bar fills. Then slide it across the chicken.')},8000);
+  },
+
+  /* 第 5 關：sea of flags.Front, Middle, BackWed排攤子的旗子疊在一起，上下拖每支旗子，讓Wed支都不被Front面擋住 */
+  flags:function(area,i,l){
+    var H=32,W=70,F=[{n:'Back',t:'Tofu',cx:214,top:44,min:6,max:50,c:'#3F6B2E',roof:84},{n:'Middle',t:'Grill',cx:160,top:66,min:24,max:72,c:'#2E7AB0',roof:110},{n:'Front',t:'Luwei',cx:106,top:64,min:64,max:100,c:AWN,roof:138}];
+    var hold=null,off=0,done=false,moved=0,pole=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="160" width="1200" height="80" fill="'+LOT+'"/>'+
+      bulbs(0,20,320,20,16)+'<g id="fg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fg=svg.querySelector('#fg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    // Back面的旗子有沒有被Front面那支擋住（左右疊到的地方，上下也疊到）
+    function hid(k){if(k>=2)return false;var a=F[k],b=F[k+1];return a.top+H>b.top+3}
+    function nOk(){var n=0;for(var k=0;k<3;k++)if(!hid(k))n++;return n}
+    function draw(){var h='';
+      // Back面的先畫，Front面的蓋在上面
+      F.forEach(function(f,k){var sc2=[.72,.86,1][k],gy=[118,140,172][k];
+        h+=flag(f.cx-W/2,f.top,W,H,f.c,f.t,f.roof);
+        h+='<g transform="translate('+f.cx+' '+gy+') scale('+sc2+')">'+stall(0,0,96,[ '#E8A33A','#2E7AB0',AWN][k],1)+'</g>';
+        if(hid(k)&&!done)h+='<text x="'+(f.cx+W/2+4)+'" y="'+(f.top+12)+'" font-size="13" font-weight="700" fill="#FFB0A8" stroke="'+SKY+'" stroke-width="3" paint-order="stroke">Hidden</text>';
+        if(hold===f)h+='<rect x="'+(f.cx-W/2-3)+'" y="'+(f.top-3)+'" width="'+(W+6)+'" height="'+(H+6)+'" rx="5" fill="none" stroke="#FFE6A8" stroke-width="2.4"/>'});
+      fg.innerHTML=h;bar.style.width=(done?100:(nOk()-1)/2*90)+'%'}
+    draw();
+    function check(){if(nOk()===3){done=true;hold=null;draw();lvDone(area,i,l,msg,'You can see all three flags!');return true}return false}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var b=null,bd=44;F.forEach(function(f){var d=dist(p,{x:f.cx,y:f.top+H/2});if(d<bd){bd=d;b=f}});
+        if(!b){say(msg,'Hold a <b>flag</b> and drag it up or down.',1);return}hold=b;off=p.y-b.top;pole=false;draw();return}
+      if(t==='move'&&hold){hold.top=clamp(p.y-off,hold.min,hold.max);moved++;draw();
+        if(hold.top===hold.min&&hold.n==='Front'){pole=true;say(msg,'The pole in <b>front</b> is only so tall. Raise that flag too far and you leave no room behind it. Try lowering it a little.',1)}return}
+      if(t==='up'&&hold){var f=hold;hold=null;draw();if(check())return;
+        say(msg,nOk()+' of 3 in view. '+(hid(0)?'Blue hides green. ':'')+(hid(1)?'Red hides blue. ':'')+'Raise the flags farther back above the ones in front.'+(pole?'<br>The pole in <b>front</b> is only so tall. Raise that flag too far and you leave no room behind it. Try lowering it a little.':''),pole?1:0)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Three flags. Press Enter to arrange them.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();F[2].top=100;F[1].top=56;F[0].top=12;draw();check()}});
+    later(function(){if(!moved)say(msg,'<b>Hold</b> the red flag in front and pull it down a bit. Then raise the flags in back.')},8000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wangye Mission · Nankunshen Daitian Temple, Beimen</title>
+<meta name="description" content="Join Grandpa on a pilgrimage to Nankunshen Daitian Temple. Pass under the arch, mend a rooftop mosaic and line up to meet the Five Royal Lords. Complete a painted pattern, fold a paper boat and bring visiting gods back to share incense.">
+<link rel="canonical" href="https://tainanyo.tw/en/nankunshen.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/nankunshen.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/nankunshen.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/nankunshen.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/nankunshen.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/nankunshen.html">
+<meta property="og:title" content="Wangye Mission · Nankunshen Daitian Temple, Beimen">
+<meta property="og:description" content="Join Grandpa on a pilgrimage to Nankunshen Daitian Temple. Pass under the arch, mend a rooftop mosaic and line up to meet the Five Royal Lords. Complete a painted pattern, fold a paper boat and bring visiting gods back to share incense.">
+<meta property="og:image" content="https://tainanyo.tw/img/nankunshen.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wangye Mission · Nankunshen Daitian Temple, Beimen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Wangye Mission","url":"https://tainanyo.tw/en/nankunshen.html","description":"Join Grandpa on a pilgrimage to Nankunshen Daitian Temple. Pass under the arch, mend a rooftop mosaic and line up to meet the Five Royal Lords. Complete a painted pattern, fold a paper boat and bring visiting gods back to share incense.","inLanguage":"en","image":"https://tainanyo.tw/img/nankunshen.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/nankunshen.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"南鯤鯓（臺南市北門區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"北門區"},"geo":{"@type":"GeoCoordinates","latitude":23.2868,"longitude":120.133}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Wangye Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map of Nankunshen Daitian Temple, Beimen"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Daily and Pilgrims"><button type="button" data-era="now" aria-pressed="true">Daily</button><button type="button" data-era="past" aria-pressed="false">Pilgrims</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#E8E0CC',PLAZA='#EFE6D2',RED='#C8402E',RED2='#8A2A1E',ROOF='#7A5A4A',GOLD='#D8A040',WOOD='#8A5A3A',WOOD2='#5E3A22',LEAF='#5E9A48',WATER='#8EC5E0';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 五門式木archway（從前的樣子）：x,y 是地面中間
+function paifang(x,y,s){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">',P=[[-100,78],[-62,96],[-22,116],[22,116],[62,96],[100,78]];
+  P.forEach(function(p){h+='<rect x="'+(p[0]-4.5)+'" y="'+(-p[1])+'" width="9" height="'+p[1]+'" rx="2" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="1.2"/><rect x="'+(p[0]-7)+'" y="-6" width="14" height="6" rx="1.5" fill="#B8A88A"/>'});
+  function roof(a,b,t){return '<rect x="'+a+'" y="'+(t+4)+'" width="'+(b-a)+'" height="7" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="1"/><path d="M'+(a-12)+' '+(t-4)+'Q'+((a+b)/2)+' '+(t+6)+' '+(b+12)+' '+(t-4)+'L'+(b+4)+' '+(t+4)+'H'+(a-4)+'Z" fill="'+ROOF+'" stroke="#4A3A30" stroke-width="1"/><path d="M'+(a-4)+' '+(t-3)+'H'+(b+4)+'" stroke="#4A3A30" stroke-width="2"/>'}
+  h+=roof(-100,-62,-86)+roof(62,100,-86)+roof(-62,-22,-104)+roof(22,62,-104)+roof(-22,22,-126);
+  h+='<rect x="-14" y="-118" width="28" height="12" fill="#2A3A6A" stroke="'+GOLD+'" stroke-width="1.2"/>';
+  return h+'</g>'}
+// 廟的正面（Sanchuan Hall／Main hall）：x,y 是台基中間；o.fig：Mosaic小人物
+function hall(x,y,s,o){o=o||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<rect x="-74" y="-8" width="148" height="8" fill="#B8A88A"/><rect x="-62" y="-52" width="124" height="44" fill="#F2E2C8"/>';
+  [-58,-30,30,58].forEach(function(px){h+='<rect x="'+(px-4)+'" y="-52" width="8" height="44" fill="'+RED+'"/>'});
+  h+='<rect x="-16" y="-44" width="32" height="36" fill="'+RED2+'"/><path d="M0 -44V-8" stroke="'+GOLD+'" stroke-width="1.2"/><circle cx="-5" cy="-26" r="1.6" fill="'+GOLD+'"/><circle cx="5" cy="-26" r="1.6" fill="'+GOLD+'"/>';
+  h+='<path d="M-84 -50Q0 -40 84 -50L70 -70Q0 -62 -70 -70Z" fill="'+ROOF+'" stroke="#4A3A30" stroke-width="1.2"/>';
+  h+='<path d="M-66 -72Q0 -66 66 -72" stroke="'+RED2+'" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-66 -72Q-76 -76 -80 -88M66 -72Q76 -76 80 -88" stroke="'+RED2+'" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  if(o.fig)h+='<circle cx="-30" cy="-78" r="4" fill="#3E8A5A"/><circle cx="-30" cy="-84" r="2.6" fill="#F0C030"/><circle cx="0" cy="-80" r="4.6" fill="#2E6AA8"/><circle cx="0" cy="-87" r="3" fill="#E8B890"/><circle cx="30" cy="-78" r="4" fill="#C8402E"/><circle cx="30" cy="-84" r="2.6" fill="#F0C030"/>';
+  return h+'</g>'}
+// Incense（有三隻腳，冒著煙）
+function burner(x,y,s,lit){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<path d="M-14 0L-10 -8M14 0L10 -8M0 0V-8" stroke="#8A6A2A" stroke-width="3" stroke-linecap="round"/><path d="M-20 -26H20Q22 -8 0 -6Q-22 -8 -20 -26Z" fill="'+GOLD+'" stroke="#8A6A2A" stroke-width="1.6"/><rect x="-23" y="-30" width="46" height="5" rx="2" fill="#B8862E"/><path d="M-20 -30Q-26 -38 -18 -40M20 -30Q26 -38 18 -40" stroke="#B8862E" stroke-width="3" fill="none"/>';
+  if(lit!==false)h+='<path d="M-4 -32Q-10 -44 -2 -52Q6 -60 0 -70M6 -32Q2 -42 8 -48" stroke="#C8C0B8" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>';
+  return h+'</g>'}
+// 從旁邊看的人
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hat?'<path d="M-9 -43Q0 -52 9 -43Z" fill="'+opt.hat+'"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  if(opt.flag)h+='<path d="M10 -22V-62" stroke="#6A4A2A" stroke-width="2"/><path d="M10 -62L28 -56L10 -48Z" fill="'+opt.flag+'"/>';
+  return h+'</g>'}
+// royal boat：red色船身、船眼、帆
+function boat(x,y,s,o){o=o||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<path d="M-46 -18H46L38 0H-34Z" fill="'+RED+'" stroke="'+RED2+'" stroke-width="1.6"/><path d="M-46 -18L-54 -28L-40 -22Z" fill="'+RED+'"/><path d="M-38 -12H34" stroke="'+GOLD+'" stroke-width="2"/>';
+  h+='<circle cx="-30" cy="-9" r="4" fill="#fff"/><circle cx="-29" cy="-9" r="2" fill="'+K+'"/>';
+  h+='<path d="M0 -18V-62" stroke="'+WOOD2+'" stroke-width="2.4"/><path d="M2 -60Q22 -40 2 -22Z" fill="#F4E4B0" stroke="#B8A070" stroke-width="1"/><path d="M-2 -56Q-20 -40 -2 -24Z" fill="#F0D890" stroke="#B8A070" stroke-width="1"/><path d="M0 -62L14 -66L0 -70Z" fill="'+GOLD+'"/>';
+  return h+'</g>'}
+// 小神轎
+function sedan(x,y,s,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-22 -4H22" stroke="'+WOOD2+'" stroke-width="3" stroke-linecap="round"/><rect x="-10" y="-22" width="20" height="18" rx="2" fill="'+(c||RED)+'" stroke="'+RED2+'" stroke-width="1.2"/><path d="M-14 -22L0 -32L14 -22Z" fill="'+GOLD+'" stroke="#8A6A2A" stroke-width="1"/><rect x="-5" y="-18" width="10" height="10" fill="#F4E4B0"/></g>'}
+// 小廟（分出去的廟）
+function minitemple(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-16" y="-18" width="32" height="18" fill="#F2E2C8" stroke="#B8A88A" stroke-width="1"/><rect x="-5" y="-14" width="10" height="14" fill="'+RED2+'"/><path d="M-22 -16Q0 -12 22 -16L16 -26Q0 -23 -16 -26Z" fill="'+ROOF+'"/><path d="M-16 -27Q-20 -29 -22 -33M16 -27Q20 -29 22 -33" stroke="'+RED2+'" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>'}
+// coral stone砌的牆（灰白、有洞洞）
+function stonewall(x,y,w,h,seed){var r=rnd(seed||5),s='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#B8B0A0"/>';
+  for(var j=0;j<h;j+=16)for(var i=(j/16)%2?-10:0;i<w;i+=22){var a=Math.max(x,x+i)+1,c=Math.min(x+i+22,x+w)-a-1;if(c<4)continue;
+    s+='<rect x="'+f1(a)+'" y="'+f1(y+j+1)+'" width="'+f1(c)+'" height="'+Math.min(14,h-j-1)+'" rx="3" fill="'+(r()<.5?'#E4DED0':'#D6CEBC')+'"/>';
+    for(var k=0;k<3;k++)s+='<circle cx="'+f1(a+2+r()*(c-4))+'" cy="'+f1(y+j+3+r()*10)+'" r="'+f1(.8+r()*1.2)+'" fill="#9A9284"/>'}
+  return s}
+// porcelain mosaic的Broken porcelain（不規則的小片）
+function shard(cx,cy,r,c,seed){var g=rnd(seed||7),d='';for(var k=0;k<6;k++){var a=k/6*Math.PI*2+g()*.5,rr=r*(.8+g()*.3);d+=(k?'L':'M')+f1(cx+Math.cos(a)*rr)+' '+f1(cy+Math.sin(a)*rr)}
+  return '<path d="'+d+'Z" fill="'+c+'" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M'+f1(cx-r*.4)+' '+f1(cy-r*.3)+'l'+f1(r*.35)+' '+f1(-r*.2)+'" stroke="#fff" stroke-width="1.4" opacity=".7" stroke-linecap="round"/>'}
+// decorative painting的Flower紋：Flower、Cloud、Leaf
+function motif(k,x,y,s){var t='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  if(k==='Flower')return t+'<circle cx="0" cy="-6" r="5" fill="#E26A5A"/><circle cx="6" cy="0" r="5" fill="#E26A5A"/><circle cx="0" cy="6" r="5" fill="#E26A5A"/><circle cx="-6" cy="0" r="5" fill="#E26A5A"/><circle r="4" fill="#F5C842"/></g>';
+  if(k==='Cloud')return t+'<path d="M-10 4Q-14 -4 -6 -6Q-4 -12 4 -9Q12 -10 11 -2Q14 6 4 5Z" fill="#6A9AC8" stroke="#fff" stroke-width="1.2"/><path d="M-4 0Q0 -4 4 0" stroke="#fff" stroke-width="1.4" fill="none"/></g>';
+  return t+'<path d="M-10 6Q-8 -10 10 -8Q8 8 -10 6Z" fill="#4E9A5A"/><path d="M-8 4L8 -6" stroke="#E4F0D8" stroke-width="1.4"/></g>'}
+var ICON={
+  gate:'<path d="M-10 10V-3M-4 10V-6M4 10V-6M10 10V-3" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-13 -3H-2M2 -3H13M-6 -7Q0 -12 6 -7" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>',
+  shard:'<path d="M-10 -4L-2 -10L4 -3L-3 4Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 2L10 -1L11 7L4 10Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M-10 6L-4 8L-7 12Z" fill="#fff"/>',
+  hall:'<path d="M-12 -2Q0 1 12 -2L9 -8Q0 -6 -9 -8Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M-8 -1V10H8V-1M-3 10V3H3V10" fill="none" stroke="#fff" stroke-width="1.8"/>',
+  wall:'<rect x="-11" y="-9" width="10" height="7" rx="1.5" fill="none" stroke="#fff" stroke-width="1.7"/><rect x="1" y="-9" width="10" height="7" rx="1.5" fill="none" stroke="#fff" stroke-width="1.7"/><rect x="-5" y="1" width="10" height="7" rx="1.5" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="-6" cy="-5.5" r="1" fill="#fff"/><circle cx="6" cy="-5.5" r="1" fill="#fff"/><circle cx="0" cy="4.5" r="1" fill="#fff"/>',
+  boat:'<path d="M-11 3H11L8 9H-8Z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path d="M0 3V-11M1 -10Q9 -4 1 1" stroke="#fff" stroke-width="1.8" fill="none"/>',
+  flame:'<path d="M0 -11Q8 -3 5 4Q3 9 0 9Q-3 9 -5 4Q-8 -3 0 -11Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-9 11H9" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6EEE0" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="168" width="1200" height="60" fill="'+PLAZA+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F6EEE0" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="22" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#F6EEE0" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#5A4A3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：北門Nankunshen Daitian Temple。南邊是從前的木archway，往北走過廟埕、Sanchuan Hall、Main hall，Main hall後方是coin wall；東邊是Dakun Garden。
+// 「Daily」（地圖一開始的樣子）；「Pilgrims」廟埕擠滿pilgrimage的隊伍、神轎和旗子
+var STOPS=[{lv:1,n:'Arch',x:400,y:530,k:'gate'},{lv:2,n:'Sanchuan',x:400,y:390,k:'roof'},{lv:3,n:'Main hall',x:400,y:255,k:'hall'},{lv:4,n:'Coin wall',x:400,y:120,k:'wall'},{lv:5,n:'Dakun',x:650,y:300,k:'garden'},{lv:6,n:'Incense',x:295,y:450,k:'burner'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='gate')return t+paifang(0,16,.42)+'</g>';
+  if(s.k==='roof')return t+hall(0,20,.55,{fig:1})+'</g>';
+  if(s.k==='hall')return t+hall(0,20,.62)+'</g>';
+  if(s.k==='wall')return t+'<g transform="translate(-34 -14)">'+stonewall(0,0,68,28,3)+'</g></g>';
+  if(s.k==='garden')return t+'<ellipse cx="-6" cy="6" rx="38" ry="16" fill="'+WATER+'"/><path d="M14 -6H34M18 -6V8M30 -6V8" stroke="'+RED2+'" stroke-width="3"/><path d="M10 -6Q24 -18 38 -6Z" fill="'+ROOF+'"/>'+boat(-10,6,.28)+'</g>';
+  return t+burner(0,16,.9)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 魚塭和田（廟的四周）
+  [[-200,-100],[-200,180],[-200,460],[880,-100],[880,180],[880,460]].forEach(function(p){h+='<rect x="'+p[0]+'" y="'+p[1]+'" width="260" height="240" rx="6" fill="#A8CCD8" stroke="#D8CCA8" stroke-width="10"/>'});
+  // 廟區的圍牆和廟埕
+  h+='<rect x="250" y="60" width="300" height="520" rx="8" fill="'+PLAZA+'" stroke="#D0BC98" stroke-width="5"/>';
+  h+='<path d="M400 580V60" stroke="#E2D4B8" stroke-width="26"/>';
+  h+='<rect x="280" y="150" width="240" height="40" fill="#E2D4B8"/>';
+  // Dakun Garden
+  h+='<rect x="560" y="200" width="200" height="200" rx="14" fill="#CFE0B0" stroke="#A8C088" stroke-width="4"/>';
+  h+='<g id="deco"></g>';
+  // 路線
+  h+='<path d="M400 530L400 390L400 255L400 120Q560 140 650 300Q500 470 295 450" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Nankunshen Daitian Temple',630,440,24,'#6C2024');
+  h+=T('Beimen · Kanglang Hill',630,462,14,'#8A7A70');
+  h+='<g transform="translate(720 90)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',650,640,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+38)+'" cy="'+(s.y-38)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+38)+'" y="'+(s.y-33.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var r=rnd(29),p='',q='',C=['#C8402E','#3E7EA8','#E0A030','#5E9A48','#8A4AA0'];
+  // Daily：廟埕上幾個人
+  [[350,505],[470,450],[330,330],[480,320]].forEach(function(a,k){q+=person(a[0],a[1],.6,C[k%5],{dir:k%2?-1:1})});
+  // Pilgrims：一隊一隊的人、旗子、神轎
+  for(var k=0;k<16;k++){var x=290+r()*220,y=300+r()*230;if(Math.abs(x-400)<30)x+=60;if(Math.abs(x-295)<40&&Math.abs(y-450)<50)continue;p+=person(x,y,.55,C[k%5],{dir:r()<.5?-1:1,flag:k%4===0?C[(k+2)%5]:0})}
+  p+=sedan(340,520,.9)+sedan(470,500,.9,'#3E7EA8');
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'<text x="650" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Temples bring their gods back</text></g><g id="now">'+q+'<text x="650" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Visitors come to pray</text></g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[90,-10,660,660],kick:'Wangye Mission',h:'Nankunshen Daitian Temple',
+   html:'<p>At <b>Nankunshen Daitian Temple</b> in <b>Beimen</b>, people honor five guardian gods called Wangye. Their names are Li, Chi, Wu, Zhu and Fan. Together they’re the <b>Five Royal Lords</b>.</p><p>The temple stands on <b>Kanglang Hill</b> in Beimen. People from many other temples bring statues of their gods here on a <b>pilgrimage</b>.</p><p class="task">Join Grandpa on his pilgrimage. Walk from the entrance to the main hall, then explore Dakun Garden. Earn a stamp for every level you finish!</p>',
+   after:'<p class="note">Switch between <b>Daily</b> and <b>Pilgrims</b> at the top right of the map.<br>Keep your voice low so people can pray. Please don’t touch anything in the temple.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Archway',h:'Follow the crowd under the arch',
+   html:'<p>A huge <b>archway</b> with five openings once stood in front of the temple. Builders used 12 big <b>cypress</b> logs in <b>1983</b>. News reports called it the largest wooden archway in Asia.</p><p>In July 2025, <b>Typhoon Danas</b> blew it down. Let’s see how it used to look. Follow the pilgrims under the arch!</p><p class="note">For grown-ups: NOWnews (2025) describes the 1983 five-opening archway, its 12 red cypress logs and the typhoon damage. It may have been removed or be under repair. Check with the temple before visiting. The walk is a game activity.</p>',
+   task:'The line starts and stops. Hold <b>your character</b> in the red dashed circle at the back. Follow Grandpa under the arch. <b>Don’t bump into him</b> or <b>fall behind</b>!',game:'follow',stamp:['gate','Through the arch'],
+   win:'You made it under the arch and into the temple courtyard!',
+   why:['Has the temple always been here?','No! Legend says people first built it on <b>Nankunshen Sandbar</b> in <b>1662</b>. The sea damaged it. In <b>1817</b>, people chose to move it here to <b>Kanglang Hill</b>. The new temple was finished in <b>1822</b> and named <b>Daitian Temple</b>.'],
+   q:{t:'What was the old archway made of?',o:['cypress','Iron','Cement'],a:0,hint:'Check the card. The builders used 12 big logs of what kind of wood?',
+      e:'That’s right! They used 12 big <b>cypress</b> logs.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Sanchuan Hall',h:'Mend the rooftop mosaic',
+   html:'<p>Cross the courtyard to <b>Sanchuan Hall</b>. It’s the first hall you see as you enter the temple.</p><p>Look up at the highest line on the roof. It’s the <b>roof ridge</b>. Spot heroes from the Three Kingdoms, a wise old man riding a crane and the Monkey King! Artists put tiny pieces of porcelain together to make each figure. This art is called <b>porcelain mosaic</b>.</p><p class="note">Speak softly so people can pray.<br>For grown-ups: NOWnews (2025) identifies the rooftop figures. CNA (Oct. 29, 2025) reported damage to the ridge, mosaics and clay figures from Typhoon Danas and July 28 rains. The culture minister visited Sanchuan Hall and the main hall. Repairs may hide the art. Figures and repairs here are examples.</p>',
+   task:'The figure on the roof is missing 3 pieces. Check the <b>color</b> and <b>size</b> of each gap. Drag an <b>exact match</b> up from below!',game:'mosaic',stamp:['shard','Mosaic fixed'],
+   win:'All 3 pieces fit! The little figure is whole again.',
+   why:['What happened to the roof mosaics?','In summer 2025, a <b>typhoon</b> and <b>heavy rain</b> knocked down part of the <b>roof ridge</b> and damaged the <b>porcelain mosaic</b>. The culture minister visited and hoped the repairs would make it <b>even better</b> than before.'],
+   q:{t:'What do artists stick together to make porcelain mosaics?',o:['Broken porcelain','Paper','Plastic'],a:0,hint:'What did you just put in the gaps?',
+      e:'That’s right! They use <b>pieces of porcelain</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Main hall',h:'Enter the hall one by one',
+   html:'<p>The main hall honors the <b>Five Royal Lords</b>. In order, they are Li, Chi, Wu, Zhu and Fan. Legend says these friends <b>promised to be brothers</b>.</p><p>Lots of people come to pray. Line up and enter slowly, one at a time.</p><p class="note">Stay quiet and leave room for people to pray. Ask the temple before taking photos.<br>For grown-ups: NOWnews (2025) names Li Daliang, Chi Mengbiao, Wu Xiaokuan, Zhu Shuyu and Fan Chengye. Their vow near the end of the Sui dynasty and Lord Chi’s dark face are legends. The line is for the game.</p>',
+   task:'Only one person fits in the doorway. Wait for the light to turn <b>green</b>, then tap the <b>first person in line</b>. Tap too soon and the door gets crowded! Get all 5 people inside.',game:'queue',stamp:['hall','In line'],
+   win:'All 5 went in slowly. No pushing or crowding!',
+   why:['Why does Lord Chi have a black face?','A <b>plague god</b> planned to spread <b>powder that made people sick</b>. While the god wasn’t looking, <b>Lord Chi</b> swallowed it all. His face turned black. That’s why his statues have black faces, or so the <b>legend</b> goes.'],
+   q:{t:'What are the family names of the Five Royal Lords?',o:['Zhang, Wang, Chen, Lin, Huang','Li, Chi, Wu, Zhu, Fan','Zhao, Qian, Sun, Li, Zhou'],a:1,hint:'Read the five names on the card in order.',
+      e:'That’s right! <b>Li, Chi, Wu, Zhu and Fan</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Coin wall',h:'Complete the painted pattern',
+   html:'<p>Walk around the main hall to find the <b>coin wall</b>. It’s made of <b>coral stone</b> from <b>Penghu</b>. News reports say it stands for <b>good fortune</b> and <b>long life</b>.</p><p>Look up at the wooden beams. The famous artist <b>Pan Lishui</b> did the beautiful <b>decorative painting</b>. See how the patterns repeat?</p><p class="note">Please look without touching the wall or paintings. Speak softly.<br>For grown-ups: NOWnews (2025) describes the coral stone from Penghu, the wall’s meaning and Pan Lishui’s beam paintings. These patterns are made up for the game. Look up to see the real ones when you visit.</p>',
+   task:'Parts of the pattern are missing. Check <b>what order</b> the shapes come in. Tap a <b>flower, cloud or leaf</b> below to fill each space!',game:'pattern',stamp:['wall','Paint restored'],
+   win:'All filled in! You kept the pattern going.',
+   why:['Why call it a coin wall?','Reports say the wall behind the main hall stands for <b>good fortune</b> and <b>long life</b>. That’s why it’s called the <b>coin wall</b>. Look for tiny holes in the <b>coral stone</b> when you visit. Please don’t touch!'],
+   q:{t:'What kind of stone is the coin wall made of?',o:['Marble','coral stone','Red bricks'],a:1,hint:'What kind of stone came from Penghu? Check the card.',
+      e:'That’s right! It’s made of <b>coral stone</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Dakun Garden',h:'Fold a royal boat',
+   html:'<p>Next door is <b>Dakun Garden</b>, about 6 hectares in size. Architect <b>Han Baode</b> designed it in the style of gardens in <b>Jiangnan</b>. A museum inside shows the temple’s history and treasures.</p><p>Grandpa tells a <b>legend</b>. Long ago, a <b>royal boat</b> drifted ashore at Nankunshen with the <b>Five Royal Lords</b> aboard. Fishers welcomed them and built a grass hut to honor them. That was the start of the temple.</p><p class="note">For grown-ups: NOWnews (2025) describes the garden, museum and late Ming boat legend. It lists hours of 8 a.m. to 5 p.m., closed Mondays and Tuesdays. The Taipei Times (2019) tells of a boat running aground off Beimen. Versions vary. Check on site for boat displays. The paper boat is for the game.</p>',
+   task:'Fold a piece of paper into a little <b>royal boat</b>! At each step, <b>tap the correct dashed line</b> out of two to make a fold.',game:'fold',stamp:['boat','Boat folded'],
+   win:'Your little royal boat is ready! Let it float on the pond in Dakun Garden.',
+   why:['How did the temple start with a boat?','A <b>legend</b> says the Five Royal Lords arrived by boat and fishers built a hut to honor them. In one version the boat drifted ashore. In another it <b>ran aground</b>, getting stuck in shallow water.'],
+   q:{t:'In the legend, how did the Five Royal Lords reach Nankunshen?',o:['By train','On a drifting boat','On foot from the mountains'],a:1,hint:'What did you just fold?',
+      e:'That’s right! Legend says they drifted here on a <b>boat</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Incense burner',h:'Why do pilgrims come back?',era:'past',
+   html:'<p>Back in the courtyard, what a crowd! Many temples trace their start to Nankunshen through <b>sharing incense</b>. People pass a new statue over the big <b>incense burner</b> and take home a little ash to start a new temple.</p><p>On a god’s birthday, people bring the statue back here on a <b>pilgrimage</b>. It’s like recharging the god’s batteries! A <b>parade troupe</b> performs to celebrate, and hundreds more join in.</p><p class="note">Crowded today? Hold an adult’s hand and make way for palanquins and people at prayer.<br>For grown-ups: The Taipei Times (2019) describes sharing incense and ashes, birthday pilgrimages to “recharge” and hundreds of troupes. The flames and charging effect are for the game. Dates vary each year. Ask the temple before visiting.</p>',
+   task:'First, <b>tap the big incense burner</b> to share incense with four new temples. A year passes. It’s birthday time! Drag each temple’s <b>palanquin</b> back to the burner to recharge.',game:'incense',stamp:['flame','Pilgrims return'],
+   win:'All four temples came back on pilgrimage. Every flame is glowing!',
+   why:['Why do the new temples come back?','Reports say people bring their god back to the original temple on the god’s <b>birthday</b>. It’s like a <b>recharge</b>! That’s why Nankunshen fills with pilgrims and performers on birthdays.'],
+   q:{t:'When do the new temples bring their gods back?',o:['Every night','Rainy days','On the god’s birthday'],a:2,hint:'Let’s take a look at “why”.',
+      e:'That’s right! On the <b>god’s birthday</b>.'}},
+  {cam:[90,-10,660,660],kick:'Mission complete',h:'Nankunshen Daitian Temple',
+   html:'<p>You followed the crowd under the old arch, fixed a rooftop mosaic, lined up at the main hall and finished a painted pattern. You folded a royal boat and helped the pilgrims recharge. Come see the temple of the Five Royal Lords in Beimen!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F0F2',W_LAND='#F4EADA';
+var WORDS={
+  'Five Royal Lords':['The five gods honored at Nankunshen are Li, Chi, Wu, Zhu and Fan. Legend says they swore to be brothers.',person(-36,24,1,RED,{hat:'#2A2020'})+person(-18,24,1,'#2A2A2A',{hat:'#2A2020'})+person(0,24,1,'#3E7EA8',{hat:'#2A2020'})+person(18,24,1,'#5E9A48',{hat:'#2A2020'})+person(36,24,1,'#E0A030',{hat:'#2A2020'}),W_LAND],
+  'Kanglang Hill':['The temple’s home today. In 1817 people decided to move it here from a sandbar by the sea.',hall(0,24,.5),W_LAND],
+  'pilgrimage':['A visit in which people bring their gods back to the original temple to pay their respects.',sedan(0,10,1.8),W_LAND],
+  'archway':['A tall gateway in front of a temple. Nankunshen’s wooden one had five openings. A typhoon knocked it down in 2025.',paifang(0,50,.42),W_SKY],
+  'cypress':['Wood from a tall tree. Builders used 12 big logs for the old archway.','<rect x="-12" y="-36" width="24" height="72" rx="4" fill="'+WOOD+'"/><ellipse cx="0" cy="-36" rx="12" ry="5" fill="#D8B888"/><ellipse cx="0" cy="-36" rx="6" ry="2.4" fill="none" stroke="'+WOOD+'"/>',W_LAND],
+  'Sanchuan Hall':['The first hall you see when you enter through the temple’s main gate.',hall(0,30,.6,{fig:1}),W_SKY],
+  'roof ridge':['The line along the very top of a roof.',hall(0,40,.6,{fig:1})+'<path d="M-44 -6Q0 -2 44 -6" stroke="#DB2E27" stroke-width="2.4" fill="none" stroke-dasharray="4 3"/>',W_SKY],
+  'porcelain mosaic':['Artists stick tiny pieces of porcelain together to make figures of people and animals for rooftops.',shard(-16,-8,12,'#3E8A5A',3)+shard(10,-14,9,'#F0C030',5)+shard(14,10,13,RED,7)+shard(-12,16,9,'#2E6AA8',9),W_SKY],
+  'coin wall':['A coral stone wall behind the main hall. It’s said to stand for good fortune and long life.',stonewall(-44,-24,88,48,4),W_LAND],
+  'coral stone':['A grayish white stone with lots of tiny holes. The stone in the coin wall came from Penghu.',stonewall(-26,-18,52,32,8),W_LAND],
+  'decorative painting':['Art painted on wooden beams. Pan Lishui painted the beams at Nankunshen.','<rect x="-48" y="-14" width="96" height="28" fill="#6A3A2A"/>'+motif('Flower',-32,0,.9)+motif('Cloud',-10,0,.9)+motif('Leaf',12,0,.9)+motif('Flower',34,0,.9),W_LAND],
+  'Dakun Garden':['A large garden beside the temple in the Jiangnan style. There’s a museum inside.','<ellipse cx="-6" cy="14" rx="44" ry="16" fill="'+WATER+'"/><path d="M14 -6H40M18 -6V14M36 -6V14" stroke="'+RED2+'" stroke-width="3"/><path d="M8 -6Q27 -22 46 -6Z" fill="'+ROOF+'"/>',W_SKY],
+  'royal boat':['The boat said to have brought the Five Royal Lords to the shores of Nankunshen long ago.',boat(0,20,.9),W_SKY],
+  'sharing incense':['People starting a temple pass a new statue over an older temple’s incense burner and take a little ash home.',burner(-20,22,1.1)+minitemple(30,22,1.1),W_LAND],
+  'parade troupe':['A group that performs at temple festivals. Hundreds come to Nankunshen to celebrate the gods’ birthdays.',person(-24,24,1,RED,{flag:'#E0A030'})+person(4,24,1,'#3E7EA8',{flag:RED})+person(30,24,1,'#5E9A48'),W_LAND]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Nankunshen Daitian Temple","Nankunshen Daitian Temple"]],"5":[["Dakun Garden","Dakun Garden, Nankunshen"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-nankunshen';
+var NOTE='For grown-ups: Nankunshen Daitian Temple is a national historic site in Beimen. Keep voices low and leave temple objects untouched. Typhoon Danas toppled the wooden archway and damaged roof mosaics in July 2025. Repairs may still be underway. A 2025 report listed Dakun Garden hours as 8 a.m. to 5 p.m., closed Mondays and Tuesdays. Check before visiting.<br>Sources: NOWnews (2025) on the Five Royal Lords, temple history, art and garden. CNA (October 29, 2025) on storm damage. Taipei Times (May 4, 2019) on the boat story, sharing incense and visiting troupes. There are several versions of the 1662 founding and royal boat legends. The procession, repairs, patterns, folding and incense scenes are simplified for play. The map is not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var art=hall(160,150,1.1,{fig:1})+burner(52,166,1)+person(268,166,.9,'#3E7EA8',{hat:'#E8D8A8',dir:-1})+person(292,166,.75,'#C8402E',{dir:-1});
+    setScene(idCard('Nankunshen','Beimen · Home of the Five Royal Lords',art,[['Mosaic',258,58,193,62],['Sanchuan',66,72,96,100],['Incense',40,124,50,136]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：隊伍走走停停，按住最後面的「你」跟著GrandpaThrough the arch；太近會擋住、太遠會跟丟 */
+  follow:function(area,i,l){
+    var G=152,Lx=96,Y=40,END=296,grab=false,walk=true,tm=0,done=false,go0=false,warnFar=0,warnNear=0,lost=0;
+    var s='<svg class="mini" viewBox="20 20 290 172" style="background:#EEF2F2"><rect x="-400" y="'+G+'" width="1200" height="60" fill="'+PLAZA+'"/><path d="M-400 '+(G+14)+'H720" stroke="#E2D4B8" stroke-width="8"/>'+
+      paifang(170,G,.9)+'<g id="pp"></g><g id="ui"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pp=svg.querySelector('#pp'),ui=svg.querySelector('#ui');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var gap=Lx-Y,ok=gap<=78;
+      pp.innerHTML=person(Lx+56,G,.9,'#5E9A48',{flag:'#E0A030'})+person(Lx+28,G,.9,'#3E7EA8')+person(Lx,G,.95,'#8A6A4A',{hat:'#E8D8A8'})+person(Y,G,.85,'#DB2E27');
+      ui.innerHTML='<text x="'+f1(Math.min(Lx,274))+'" y="'+(G-67)+'" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle" stroke="#EEF2F2" stroke-width="3" paint-order="stroke">Grandpa</text>'+
+        '<text x="'+f1(Y)+'" y="'+(G-42)+'" font-size="14" font-weight="900" fill="#DB2E27" text-anchor="middle" stroke="#EEF2F2" stroke-width="3" paint-order="stroke">You</text>'+
+        (!grab&&!done?'<circle cx="'+f1(Y)+'" cy="'+(G-20)+'" r="24" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/>':'')+
+        (go0&&!done?'<path d="M'+f1(Y+8)+' '+(G+6)+'H'+f1(Lx-8)+'" stroke="'+(ok?'#3F6B2E':'#DB2E27')+'" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 5"/>':'');
+      bar.style.width=(done?100:clamp((Y-40)/(250-40),0,1)*90)+'%'}
+    draw();
+    function reset(){Lx=96;Y=40;grab=false;walk=true;tm=0;go0=false;warnFar=0;draw()}
+    function check(){if(!done&&Y>=250&&Lx>=END-1){done=true;grab=false;draw();lvDone(area,i,l,msg,'You passed the arch together, no bumps or gaps!')}}
+    anim(function(dt){if(done)return false;if(!go0)return;
+      tm+=dt;if(walk&&tm>1.7){walk=false;tm=0}else if(!walk&&tm>1.1){walk=true;tm=0}
+      if(walk&&Lx<END)Lx=Math.min(END,Lx+30*dt);
+      var gap=Lx-Y;
+      if(gap>104){lost++;say(msg,'You lost Grandpa! Go back to the start. Walk when he walks.',1);reset();return}
+      if(gap>78&&!warnFar){warnFar=1;say(msg,'Grandpa’s getting away! <b>Catch up</b>!',1)}
+      if(gap<70&&warnFar){warnFar=0;say(msg,'Good! Stop when Grandpa stops.')}
+      check();draw()});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(Math.abs(p.x-Y)<30&&p.y>G-60&&p.y<G+20){grab=true;if(!go0){go0=true;say(msg,'Off goes Grandpa! Follow him, leaving a little space.')}draw()}else say(msg,'Hold <b>your figure</b> in the red circle at the back.',1);return}
+      if(t==='move'&&grab){var nx=clamp(p.x,10,Lx-24);
+        if(p.x>Lx-24){if(!warnNear){warnNear=1;say(msg,'Too close! Give Grandpa room to move.',1)}}else warnNear=0;
+        Y=nx;check();draw();return}
+      if(t==='up'){grab=false;draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to follow the procession.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();go0=true;Lx=END;Y=262;check()}});
+    later(function(){if(!done&&!go0)say(msg,'Drag <b>your figure</b> in the red circle to the right to follow Grandpa.')},6000);
+  },
+
+  /* 第 2 關：Mosaic人物缺了 3 片，看顏色和大小，拖一模一樣的瓷片補上 */
+  mosaic:function(area,i,l){
+    var YEL='#F0C030',GRN='#3E8A5A',BLU='#2E6AA8';
+    var GP=[{x:160,y:38,c:YEL,n:'yellow',r:9},{x:148,y:84,c:GRN,n:'green',r:15},{x:216,y:58,c:RED,n:'red',r:12}];
+    var SH=[{c:GRN,r:9},{c:YEL,r:15},{c:RED,r:12},{c:YEL,r:9},{c:BLU,r:12},{c:GRN,r:15}];
+    SH.forEach(function(h,k){h.hx=50+k*44;h.hy=162;h.x=h.hx;h.y=h.hy;h.used=false;h.seed=k*3+2});
+    var hold=null,done=false,n=0;
+    var s='<svg class="mini" viewBox="20 10 280 166" style="background:#E6F0F2">'+
+      '<rect x="-400" y="118" width="1200" height="30" fill="'+ROOF+'"/><path d="M-400 128H720M-400 138H720" stroke="#5E4638" stroke-width="1.2"/><rect x="-400" y="110" width="1200" height="10" rx="3" fill="'+RED2+'"/>'+
+      '<rect x="-400" y="146" width="1200" height="60" fill="#E8D8BC"/><path d="M-400 146H720" stroke="#B89A70" stroke-width="2"/>'+
+      // 武將（示意）：腳、袍子、頭、頭盔、旗子
+      '<path d="M152 110V96M168 110V96" stroke="#5A3A2A" stroke-width="6" stroke-linecap="round"/>'+
+      '<path d="M128 100L136 64Q160 56 184 64L192 100Z" fill="'+GRN+'"/>'+shard(140,92,7,'#2E7048',11)+shard(176,90,8,'#4E9A68',12)+shard(170,72,7,'#2E7048',13)+shard(136,72,6,'#4E9A68',14)+
+      '<circle cx="160" cy="52" r="10" fill="#F2C8A0"/><circle cx="156" cy="51" r="1.4" fill="'+K+'"/><circle cx="164" cy="51" r="1.4" fill="'+K+'"/><path d="M155 57Q160 60 165 57" stroke="#8A3A28" stroke-width="1.6" fill="none"/>'+
+      '<path d="M148 44Q160 26 172 44Z" fill="'+YEL+'"/>'+
+      '<path d="M198 106V36" stroke="'+WOOD2+'" stroke-width="3"/><path d="M200 38L236 54L200 76Z" fill="'+RED+'"/>'+shard(208,48,5,'#E8705A',15)+
+      '<text x="160" y="18" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle">Roof warrior</text>'+
+      '<g id="gp"></g><g id="sh"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),gp=svg.querySelector('#gp'),sh=svg.querySelector('#sh');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){gp.innerHTML=GP.map(function(g){return g.fill?shard(g.x,g.y,g.r,g.c,g.seed):'<circle cx="'+g.x+'" cy="'+g.y+'" r="'+g.r+'" fill="#4A3A30"/><circle cx="'+g.x+'" cy="'+g.y+'" r="'+(g.r+3)+'" fill="none" stroke="'+g.c+'" stroke-width="2.6" stroke-dasharray="3 2.4"/>'}).join('');
+      sh.innerHTML=SH.map(function(h){return h.used?'':shard(h.x,h.y,h.r,h.c,h.seed)}).join('');
+      bar.style.width=(done?100:n/3*90)+'%'}
+    draw();
+    function back(h){h.x=h.hx;h.y=h.hy}
+    function drop(h){var g=null,best=30;GP.forEach(function(q){var d=dist(h,q);if(!q.fill&&d<best){best=d;g=q}});
+      if(!g){back(h);if(h.y<140)say(msg,'Drag the piece to a dark <b>gap</b>.',1);return}
+      if(h.c!==g.c){back(h);say(msg,'Wrong color. Try '+g.n+'.',1);return}
+      if(h.r>g.r){back(h);say(msg,'Too big! Look for a <b>smaller</b> '+g.n+' piece.',1);return}
+      if(h.r<g.r){back(h);say(msg,'Too small! Look for a <b>bigger</b> '+g.n+' piece.',1);return}
+      h.used=true;g.fill=true;g.seed=h.seed;n++;
+      if(n>=3){done=true;draw();lvDone(area,i,l,msg,'Fixed! Just the right color and size.');return}
+      say(msg,'Right size and color! Gaps left: '+(3-n)+'.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var b=null,bd=26;SH.forEach(function(h){var d=dist(p,{x:h.hx,y:h.hy});if(!h.used&&d<bd){bd=d;b=h}});
+        if(!b){say(msg,'Drag a <b>porcelain piece</b> from below into a gap.',1);return}hold=b;hold.x=p.x;hold.y=p.y-16;draw();return}
+      if(t==='move'&&hold){hold.x=p.x;hold.y=p.y-16;draw();return}
+      if(t==='up'&&hold){var h=hold;hold=null;drop(h);draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to fit a piece of porcelain.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var g=GP.filter(function(q){return !q.fill})[0],h=SH.filter(function(x){return !x.used&&x.c===g.c&&x.r===g.r})[0];h.x=g.x;h.y=g.y;drop(h);draw()}});
+    later(function(){if(!done&&!n)say(msg,'The little gap on the helmet is yellow. Find the matching piece below and drag it up.')},7000);
+  },
+
+  /* 第 3 關：Main hall門口一次只能站一個人，燈變green才點排最前面的人進去（點太快會擠在門口） */
+  queue:function(area,i,l){
+    var G=152,DOOR=236,Q=[],busy=false,done=false,inN=0,crowd=0;
+    for(var k=0;k<5;k++)Q.push({x:150-k*28,tx:150-k*28,c:['#3E7EA8','#E0A030','#5E9A48','#8A4AA0','#C8402E'][k],o:1,walk:false});
+    var s='<svg class="mini" viewBox="28 44 274 162" style="background:#F2EADA"><rect x="-400" y="'+G+'" width="1200" height="60" fill="'+PLAZA+'"/>'+
+      hall(236,G,.95)+'<path d="M206 82V96" stroke="#5A3A2A" stroke-width="1.4"/><g id="lp"></g><g id="pp"></g><g id="ui"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),lp=svg.querySelector('#lp'),pp=svg.querySelector('#pp'),ui=svg.querySelector('#ui');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){lp.innerHTML='<circle cx="206" cy="104" r="9" fill="'+(busy?'#DB2E27':'#4CAF50')+'" stroke="#5A3A2A" stroke-width="1.4"/><text x="206" y="126" font-size="13" font-weight="700" fill="'+(busy?'#DB2E27':'#3F6B2E')+'" text-anchor="middle" stroke="#F2EADA" stroke-width="3" paint-order="stroke">'+(busy?'Wait':'Go')+'</text>';
+      pp.innerHTML=Q.map(function(q){return q.o>0?'<g opacity="'+f1(q.o)+'">'+person(q.x,G,.9,q.c,{dir:1})+'</g>':''}).join('');
+      var f=Q.filter(function(q){return !q.walk&&q.o>0})[0];
+      ui.innerHTML=f&&!done&&!busy?'<circle cx="'+f1(f.x)+'" cy="'+(G-22)+'" r="22" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/>':'';
+      bar.style.width=(done?100:inN/5*90)+'%'}
+    draw();
+    anim(function(dt){var ch=false;
+      Q.forEach(function(q){
+        if(q.walk){if(q.x<DOOR){q.x=Math.min(DOOR,q.x+60*dt)}else{q.o=Math.max(0,q.o-dt*1.6);if(q.o===0){q.walk=false;inN++;busy=false;
+            if(inN>=5&&!done){done=true;draw();lvDone(area,i,l,msg,crowd?'All 5 are inside!':'All 5 walked into the main hall without pushing!')}}}ch=true}
+        else if(q.o>0&&q.x<q.tx){q.x=Math.min(q.tx,q.x+50*dt);ch=true}});
+      if(ch)draw();if(done)return false});
+    function send(){var f=Q.filter(function(q){return !q.walk&&q.o>0})[0];if(!f)return;
+      if(busy){crowd++;say(msg,'Someone’s still at the door. Wait until they’re inside and the light is green.',1);return}
+      busy=true;f.walk=true;Q.forEach(function(q){if(!q.walk&&q.o>0)q.tx+=28});
+      say(msg,inN===0?'In they go! The light turns red while they walk through.':'Good, take your time.');draw()}
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      var b=null,bd=26;Q.forEach(function(q){var d=dist(p,{x:q.x,y:G-22});if(q.o>0&&!q.walk&&d<bd){bd=d;b=q}});
+      var f=Q.filter(function(q){return !q.walk&&q.o>0})[0];
+      if(!b){say(msg,'Tap the <b>first person</b> in the red circle.',1);return}
+      if(b!==f){say(msg,'In order, please! Tap the <b>first person</b>.',1);return}
+      send()});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','At the green light, press Enter to let the next person in.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();send()}});
+    later(function(){if(!done&&!inN&&!busy)say(msg,'Green light! Tap the <b>first person</b>.')},6000);
+  },
+
+  /* 第 4 關：橫樑上的decorative paintingFlower紋缺了幾格，看規律點下面的Flower、Cloud、Leaf補上 */
+  pattern:function(area,i,l){
+    var ROWS=[{y:57,seq:['Flower','Cloud','Leaf','Flower','Cloud','Leaf','Flower','Cloud','Leaf'],bl:[2,4,7]},{y:103,seq:['Cloud','Flower','Flower','Cloud','Flower','Flower','Cloud','Flower','Flower'],bl:[3,7]}];
+    var TODO=[];ROWS.forEach(function(r,ri){r.got={};r.bl.forEach(function(b){TODO.push({r:ri,k:b})})});
+    var CH=[{k:'Flower',x:100},{k:'Cloud',x:160},{k:'Leaf',x:220}],at=0,done=false,miss=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2E8D8"><rect x="-400" y="132" width="1200" height="70" fill="#E8D8BC"/>'+
+      ROWS.map(function(r){return '<rect x="26" y="'+(r.y-19)+'" width="268" height="38" rx="4" fill="#6A3A2A" stroke="'+GOLD+'" stroke-width="2"/>'}).join('')+
+      '<text x="160" y="20" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle">Temple beam</text><g id="cl"></g><g id="ch"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cl=svg.querySelector('#cl'),chg=svg.querySelector('#ch');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function cx(k){return 48+k*28}
+    function draw(){var h='';ROWS.forEach(function(r,ri){r.seq.forEach(function(m,k){var blank=r.bl.indexOf(k)>=0&&!r.got[k],cur=!done&&TODO[at]&&TODO[at].r===ri&&TODO[at].k===k;
+        if(blank)h+='<rect x="'+(cx(k)-12)+'" y="'+(r.y-13)+'" width="24" height="26" rx="4" fill="#8A5A42" stroke="'+(cur?'#FFF8EC':'#C8A888')+'" stroke-width="'+(cur?2.6:1.4)+'" stroke-dasharray="3 2.4"/>'+(cur?'<text x="'+cx(k)+'" y="'+(r.y+5)+'" font-size="14" font-weight="900" fill="#FFF8EC" text-anchor="middle">?</text>':'');
+        else h+=motif(m,cx(k),r.y,1)})});
+      cl.innerHTML=h;
+      chg.innerHTML=done?'':CH.map(function(c){return '<circle cx="'+c.x+'" cy="155" r="22" fill="#FFF8EC" stroke="#BD9558" stroke-width="2"/>'+motif(c.k,c.x,152,1.3)+'<text x="'+c.x+'" y="187" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle">'+c.k+'</text>'}).join('');
+      bar.style.width=(done?100:at/TODO.length*90)+'%'}
+    draw();
+    function pick(k){var t=TODO[at],r=ROWS[t.r],need=r.seq[t.k];
+      if(k!==need){miss++;say(msg,'This spot doesn’t take a '+k+'. Look back. '+(t.r===0?'The top row repeats <b>flower, cloud, leaf</b>.':'The bottom row repeats <b>cloud, flower, flower</b>.'),1);return}
+      r.got[t.k]=1;at++;
+      if(at>=TODO.length){done=true;draw();lvDone(area,i,l,msg,'All done! The pattern repeats in groups.');return}
+      say(msg,TODO[at].r!==t.r?'Top row done! The bottom row has a different pattern.':'Right! Fill the next gap.');draw()}
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      var b=null,bd=28;CH.forEach(function(c){var d=dist(p,{x:c.x,y:155});if(d<bd){bd=d;b=c}});
+      if(!b){say(msg,'Tap a flower, cloud or leaf below to fill the question mark.',1);return}
+      pick(b.k)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to fill a gap in the pattern.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var t=TODO[at];pick(ROWS[t.r].seq[t.k])}});
+    later(function(){if(!done&&!at)say(msg,'What’s missing? Flower, cloud… what comes next?')},7000);
+  },
+
+  /* 第 5 關：照虛線摺Paper船：每一步點對的那一條虛線（點錯的會說為什麼） */
+  fold:function(area,i,l){
+    var S=[
+      {p:'M100 30H220V150H100Z',L:[{a:[92,90],b:[228,90],ok:1},{a:[160,22],b:[160,66],no:'Too narrow! Fold the top down in half first.'}],ok:'Folded! Now fold the <b>top corners</b>.'},
+      {p:'M100 60H220V150H100Z',L:[{a:[160,60],b:[100,110],ok:1,c:1},{a:[160,60],b:[220,110],ok:1,c:2},{a:[92,130],b:[228,130],no:'The bottom can wait. Fold the <b>top corners</b> first.'}],ok:'Both corners down! Fold the <b>bottom edge</b> up.'},
+      {p:'M100 110L160 60L220 110V150H100Z',L:[{a:[92,130],b:[228,130],ok:1},{a:[160,64],b:[160,104],no:'That would flatten it. Fold the <b>bottom edge</b>.'}],ok:'A paper hat! Tap the middle to pull the sides apart.'},
+      {p:'M100 110L160 60L220 110V130H100Z',pull:1}
+    ];
+    var st=0,c1=0,c2=0,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0E4"><rect x="-400" y="156" width="1200" height="60" fill="'+WATER+'"/><path d="M-400 160H720" stroke="#fff" stroke-width="1.4" opacity=".6"/>'+
+      '<path d="M268 120H304M274 120V156M298 120V156" stroke="'+RED2+'" stroke-width="3"/><path d="M262 120Q286 102 310 120Z" fill="'+ROOF+'"/><g id="pa"></g><g id="ln"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pa=svg.querySelector('#pa'),ln=svg.querySelector('#ln');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var PAPER='#E8705A',PAPER2='#C8503E';
+    function draw(){var cs=S[st],h='';
+      if(done){h=boat(160,158,1.5)}
+      else{var pth=cs.p;if(st===1&&(c1||c2))pth='M100 '+(c1?110:60)+'L160 60L220 '+(c2?110:60)+'V150H100Z';
+        h='<path d="'+pth+'" fill="'+PAPER+'" stroke="'+PAPER2+'" stroke-width="2" stroke-linejoin="round"/>';
+        if(st>=2||c1)h+='<path d="M100 110L160 60L160 110Z" fill="'+PAPER2+'" opacity=".35"/>';
+        if(st>=2||c2)h+='<path d="M220 110L160 60L160 110Z" fill="'+PAPER2+'" opacity=".35"/>';
+        if(st===3)h+='<rect x="100" y="110" width="120" height="20" fill="'+PAPER2+'" opacity=".45"/><circle cx="160" cy="100" r="24" fill="none" stroke="#2A2020" stroke-width="2.2" stroke-dasharray="4 3"/><text x="160" y="105" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">Tap</text>'}
+      pa.innerHTML=h;
+      ln.innerHTML=done||cs.pull?'':cs.L.map(function(L){if(L.c&&(L.c===1?c1:c2))return '';return '<path d="M'+L.a[0]+' '+L.a[1]+'L'+L.b[0]+' '+L.b[1]+'" stroke="#2A2020" stroke-width="2.4" stroke-dasharray="6 4"/>'}).join('');
+      bar.style.width=(done?100:st/4*90)+'%'}
+    draw();
+    function segD(p,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((p.x-a[0])*dx+(p.y-a[1])*dy)/(dx*dx+dy*dy),0,1);return Math.hypot(p.x-a[0]-t*dx,p.y-a[1]-t*dy)}
+    function fold(L){var cs=S[st];
+      if(!L.ok){say(msg,L.no,1);return}
+      if(L.c){if(L.c===1)c1=1;else c2=1;if(!(c1&&c2)){say(msg,'One corner folded! Try the <b>other one</b>.');draw();return}}
+      say(msg,cs.ok);st++;draw()}
+    function pull(){done=true;draw();lvDone(area,i,l,msg,'Pull it open and there’s a boat!')}
+    drag(svg,function(t,p){if(done||t!=='down')return;var cs=S[st];
+      if(cs.pull){if(dist(p,{x:160,y:100})<32)pull();else say(msg,'Tap the <b>middle</b> circle to pull it open.',1);return}
+      var b=null,bd=22;cs.L.forEach(function(L){if(L.c&&(L.c===1?c1:c2))return;var d=segD(p,L.a,L.b);if(d<bd){bd=d;b=L}});
+      if(!b){say(msg,'Tap a <b>dotted line</b> on the paper.',1);return}
+      fold(b)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to make the next fold in the paper boat.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var cs=S[st];if(cs.pull){pull();return}var L=cs.L.filter(function(x){return x.ok&&!(x.c&&(x.c===1?c1:c2))})[0];fold(L)}});
+    later(function(){if(!done&&!st)say(msg,'One line goes across, one goes down. Which makes a long boat?')},7000);
+  },
+
+  /* 第 6 關：點大Incensesharing incense火給四間新廟；神明生日到了，把每間廟的神轎拖回大Incense充電 */
+  incense:function(area,i,l){
+    var B={x:160,y:96},T=[{x:46,y:130},{x:274,y:130},{x:104,y:182},{x:216,y:182}],given=0,phase=0,done=false,hold=null,fly=null,charge=null;
+    T.forEach(function(t){t.lit=0;t.ok=0});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6EEE0"><rect x="-400" y="140" width="1200" height="70" fill="'+PLAZA+'"/>'+
+      burner(160,130,1.6)+'<g id="tp"></g><g id="fx"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tp=svg.querySelector('#tp'),fx=svg.querySelector('#fx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function flame(x,y,on,s){return '<path transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')" d="M0 -12Q8 -3 5 4Q3 8 0 8Q-3 8 -5 4Q-8 -3 0 -12Z" fill="'+(on?'#F5A030':'#B8B0A8')+'" stroke="'+(on?'#DB2E27':'#8A8078')+'" stroke-width="1.4"/>'}
+    function draw(){var h='';
+      T.forEach(function(t){h+=minitemple(t.x,t.y,1.3);
+        if(t.lit)h+=flame(t.x,t.y-50,phase===0||t.ok);
+        if(phase===1&&!t.ok&&hold!==t&&charge!==t)h+=sedan(t.x+(t.x<160?24:-24),t.y-2,.7);
+        if(!done&&phase===1&&!t.ok&&hold!==t&&charge!==t)h+='<circle cx="'+t.x+'" cy="'+(t.y-22)+'" r="24" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>'});
+      if(phase===0&&!done&&!fly)h+='<circle cx="'+B.x+'" cy="'+B.y+'" r="34" fill="none" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="5 4"/>';
+      tp.innerHTML=h;
+      var f='';if(fly)f+=flame(fly.x,fly.y,true,1.2);
+      if(hold)f+=sedan(hold.hx,hold.hy,1.1);
+      if(charge)f+=sedan(B.x+30,B.y+30,1.1)+'<circle cx="'+B.x+'" cy="'+B.y+'" r="'+f1(20+charge.t*24)+'" fill="#F5C842" opacity="'+f1(.5-charge.t*.4)+'"/>';
+      fx.innerHTML=f;
+      bar.style.width=(done?100:(given+T.filter(function(t){return t.ok}).length)/8*90)+'%'}
+    draw();
+    anim(function(dt){var ch=false;
+      if(fly){fly.t+=dt*1.8;var t=T[fly.k],u=Math.min(1,fly.t);fly.x=B.x+(t.x-B.x)*u;fly.y=(B.y-30)+(t.y-50-(B.y-30))*u-Math.sin(u*Math.PI)*30;
+        if(fly.t>=1){t.lit=1;fly=null;
+          if(given>=4){say(msg,'All four temples got incense! A year later, on the god’s birthday, the glow has faded.');wait(function(){phase=1;draw();say(msg,'Drag a temple’s <b>palanquin</b> back to the burner to renew its power!')},1400)}}ch=true}
+      if(charge){charge.t+=dt*1.4;if(charge.t>=1){charge.ok=1;charge=null;var n=T.filter(function(t){return t.ok}).length;
+          if(n>=4){done=true;draw();lvDone(area,i,l,msg,'All charged! All four temples are glowing.');return false}
+          say(msg,'All charged up! The palanquin went home. '+(4-n)+' to go.')}ch=true}
+      if(ch)draw()});
+    function give(){if(fly||given>=4)return;fly={k:given,t:0,x:B.x,y:B.y-30};given++;if(given===1)say(msg,'You shared the incense! Tap again for each new temple.');draw()}
+    function back(t){if(charge){say(msg,'Wait for the last palanquin to recharge.',1);return false}charge=t;charge.t=0;draw();return true}
+    drag(svg,function(t,p){if(done)return;
+      if(phase===0){if(t!=='down')return;if(dist(p,B)<40)give();else if(!fly)say(msg,'Tap the big <b>incense burner</b> in the middle first.',1);return}
+      if(t==='down'){var b=null,bd=30;T.forEach(function(q){var d=dist(p,{x:q.x,y:q.y-22});if(!q.ok&&q!==charge&&d<bd){bd=d;b=q}});
+        if(!b){say(msg,'Hold a temple in a red circle. Drag its palanquin to the big burner.',1);return}hold=b;b.hx=p.x;b.hy=p.y-18;draw();return}
+      if(t==='move'&&hold){hold.hx=p.x;hold.hy=p.y-18;draw();return}
+      if(t==='up'&&hold){var h=hold;hold=null;if(dist({x:h.hx,y:h.hy},B)<46)back(h);else say(msg,'Drag it right up to the <b>burner</b> in the middle.',1);draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to share incense and bring the palanquins back.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();if(phase===0)give();else{var q=T.filter(function(x){return !x.ok&&x!==charge})[0];if(q)back(q)}}});
+    later(function(){if(!done&&!given)say(msg,'Tap the smoking incense burner in the red circle.')},6000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>レンコンミッション · 白河</title>
+<meta name="description" content="白河のおばあちゃんと田の水をぬき、泥の中のレンコンをさがそう。布でこして粉を沈め、薄くけずって干したら、お湯でといてふうふう冷まそう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/oufen.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/oufen.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/oufen.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/oufen.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/oufen.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/oufen.html">
+<meta property="og:title" content="レンコンミッション · 白河">
+<meta property="og:description" content="白河のおばあちゃんと田の水をぬき、泥の中のレンコンをさがそう。布でこして粉を沈め、薄くけずって干したら、お湯でといてふうふう冷まそう。">
+<meta property="og:image" content="https://tainanyo.tw/img/oufen.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="レンコンミッション · 白河">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"レンコンミッション","url":"https://tainanyo.tw/ja/oufen.html","description":"白河のおばあちゃんと田の水をぬき、泥の中のレンコンをさがそう。布でこして粉を沈め、薄くけずって干したら、お湯でといてふうふう冷まそう。","inLanguage":"ja","image":"https://tainanyo.tw/img/oufen.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/oufen.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"白河（臺南市白河區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"白河區"},"geo":{"@type":"GeoCoordinates","latitude":23.37,"longitude":120.41}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+<style>
+/* 這個遊戲自己的樣式（共用的在 共用/遊戲核心.css） */
+.link-btn{background:none;border:0;padding:8px 0;color:#8A7A70;font-size:15px;text-decoration:underline;cursor:pointer;min-height:44px}
+.big.on{transform:scale(.93)}
+h1,h2,h3,.kick,.big,.opt,.rh{word-break:auto-phrase}
+rt{font-size:.5em;font-weight:400;letter-spacing:0}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>レンコンミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="白河のイラスト地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="収穫期と開花期を切り替える"><button type="button" data-era="now" aria-pressed="true">収穫期</button><button type="button" data-era="past" aria-pressed="false">開花期</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var WATER='#8EC5E0',MUD='#8A6A4E',MUDL='#B89A78',ROOT='#EBCFC0',ROOTD='#B8846C',LEAFG='#6A9A4A',PINK='#F2A8C0',PINKD='#D0708E',POW='#F4E6E0';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 一條レンコン（從旁邊看，節がある）：n 節，每節長 L；淡紅色的皮
+function lotusRoot(x,y,s,rot,n,op){var h='<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+(rot||0)+') scale('+f1(s)+')"'+(op!=null?' opacity="'+op+'"':'')+'>',L=30;
+  for(var k=0;k<(n||3);k++){var cx=k*(L+3);
+    h+='<path d="M'+(cx-2)+' 0Q'+(cx-1)+' -9 '+(cx+L/2)+' -10Q'+(cx+L+1)+' -9 '+(cx+L+2)+' 0Q'+(cx+L+1)+' 9 '+(cx+L/2)+' 10Q'+(cx-1)+' 9 '+(cx-2)+' 0Z" fill="'+ROOT+'" stroke="'+ROOTD+'" stroke-width="1.3"/>'+
+       '<ellipse cx="'+(cx+L/2-2)+'" cy="-4" rx="8" ry="2" fill="#fff" opacity=".4"/>'+
+       '<circle cx="'+(cx+L/2-6)+'" cy="3" r=".9" fill="'+ROOTD+'"/><circle cx="'+(cx+L/2+5)+'" cy="5" r=".9" fill="'+ROOTD+'"/>';
+    if(k)h+='<path d="M'+(cx-2.5)+' -5V5" stroke="'+ROOTD+'" stroke-width="2.2" stroke-linecap="round"/>'}
+  return h+'</g>'}
+// レンコン切開的樣子（很多洞）
+function slice(x,y,r){var h='<g transform="translate('+f1(x)+' '+f1(y)+')"><circle r="'+r+'" fill="#FBF0EA" stroke="'+ROOTD+'" stroke-width="1.6"/><circle r="'+f1(r*.18)+'" fill="#D8B8A8"/>';
+  for(var k=0;k<7;k++){var a=k/7*Math.PI*2;h+='<circle cx="'+f1(Math.cos(a)*r*.58)+'" cy="'+f1(Math.sin(a)*r*.58)+'" r="'+f1(r*.17)+'" fill="#D8B8A8"/>'}
+  return h+'</g>'}
+// 荷葉（從旁邊看）、ハスの花、枯掉的荷梗
+function leaf(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><path d="M0 0V-26" stroke="'+LEAFG+'" stroke-width="2"/><path d="M-18 -26Q0 -38 18 -26Q0 -20 -18 -26Z" fill="#7FB060" stroke="'+LEAFG+'" stroke-width="1"/></g>'}
+function flower(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><path d="M0 0V-34" stroke="'+LEAFG+'" stroke-width="2"/><path d="M0 -34Q-10 -40 -9 -50Q-2 -46 0 -38Q2 -46 9 -50Q10 -40 0 -34Z" fill="'+PINK+'" stroke="'+PINKD+'" stroke-width="1"/><path d="M0 -36Q-4 -46 0 -54Q4 -46 0 -36Z" fill="#F8C8D8" stroke="'+PINKD+'" stroke-width="1"/></g>'}
+function stalk(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><path d="M0 0Q-2 -14 4 -22L10 -16" stroke="#7A5A3A" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>'}
+// 桶子（從旁邊看）
+function bucket(x,y,w,h){return '<path d="M'+f1(x-w/2)+' '+f1(y-h)+'L'+f1(x-w/2+6)+' '+f1(y)+'H'+f1(x+w/2-6)+'L'+f1(x+w/2)+' '+f1(y-h)+'Z" fill="#A8C0C8" stroke="#5E7A86" stroke-width="2" stroke-linejoin="round"/><path d="M'+f1(x-w/2-2)+' '+f1(y-h)+'H'+f1(x+w/2+2)+'" stroke="#5E7A86" stroke-width="3.4" stroke-linecap="round"/>'}
+// 從旁邊看的人：c 衣服顏色；hat 斗笠
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  if(opt.arm)h+='<path d="M6 -26L16 -34" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/><circle cx="17" cy="-35" r="2.6" fill="#E8B890"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  if(opt.hat)h+='<path d="M-14 -42L0 -54L14 -42Z" fill="#E6CC88" stroke="#A88A48" stroke-width="1"/>';
+  else h+='<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  return h+'</g>'}
+var ICON={
+  gate:'<path d="M-10 10V-8M10 10V-8M-12 -8H12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-6 2q3 -3 6 0t6 0M-6 7q3 -3 6 0t6 0" stroke="#fff" stroke-width="1.8" fill="none"/>',
+  root:'<path d="M-11 0Q-11 -5 -5 -5Q0 -5 0 0Q0 -5 5 -5Q11 -5 11 0Q11 5 5 5Q0 5 0 0Q0 5 -5 5Q-11 5 -11 0Z" fill="none" stroke="#fff" stroke-width="2.2"/>',
+  cloth:'<path d="M-10 -8L0 -2L10 -8L6 6Q0 10 -6 6Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 9V12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  layer:'<path d="M-9 -9L-7 10H7L9 -9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-8 2H8" stroke="#fff" stroke-width="2" stroke-dasharray="3 2"/><path d="M-7 6H7" stroke="#fff" stroke-width="2.6"/>',
+  flake:'<path d="M-9 -2L-3 -7L1 -2L-4 3Z M2 3L8 0L10 6L4 8Z M-6 5L-2 9L-7 10Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  cup:'<path d="M-8 -2H8L6 10H-6Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-3 -6Q-5 -9 -3 -12M3 -6Q1 -9 3 -12" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4ECE4" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="170" width="1200" height="60" fill="'+MUD+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F4ECE4" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#F4ECE4" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：白河的ハス田、農會。「収穫期」ハス田放乾了，只剩枯荷梗；「開花期」ハス田有水、荷葉和ハスの花
+var STOPS=[{lv:1,n:'水をぬく',x:150,y:200,k:'gate'},{lv:2,n:'掘る',x:340,y:170,k:'dig'},{lv:3,n:'洗う',x:560,y:190,k:'wash'},{lv:4,n:'沈める',x:640,y:370,k:'settle'},{lv:5,n:'干す',x:450,y:440,k:'dry'},{lv:6,n:'一杯作る',x:235,y:440,k:'cup'}];
+var PONDS=[[60,110,190,150],[270,95,175,135],[465,105,185,140],[690,100,100,160],[560,290,170,140],[60,300,180,90],[270,280,170,90],[750,300,90,130]];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='gate')return t+'<rect x="-34" y="-4" width="40" height="22" fill="'+WATER+'"/><path d="M6 -14V20M22 -14V20M2 -14H26" stroke="#7A5A3A" stroke-width="4" stroke-linecap="round"/><rect x="8" y="-20" width="12" height="16" fill="#C8A070" stroke="#8A6A4A" stroke-width="1"/><path d="M26 10q6 -4 12 0" stroke="#5E9EC0" stroke-width="3" fill="none"/></g>';
+  if(s.k==='dig')return t+lotusRoot(-30,10,.65,-6,3)+stalk(-4,0,.8)+stalk(14,4,.8)+'</g>';
+  if(s.k==='wash')return t+bucket(0,22,44,26)+'<path d="M-24 -20L0 -6L24 -20L14 2Q0 8 -14 2Z" fill="#FFF8EC" stroke="#B8A888" stroke-width="1.2"/><path d="M0 6V14" stroke="#F4E6E0" stroke-width="2" stroke-dasharray="2 3"/></g>';
+  if(s.k==='settle')return t+bucket(0,22,52,42)+'<rect x="-21" y="-12" width="42" height="18" fill="#C8DCE4" opacity=".8"/><rect x="-21" y="6" width="42" height="14" fill="'+POW+'"/></g>';
+  if(s.k==='dry')return t+'<ellipse cy="10" rx="34" ry="10" fill="#E2C890" stroke="#A88A48" stroke-width="1.6"/><path d="M-18 8l6 -4l4 4l-6 3ZM0 6l7 -3l3 5l-7 2ZM14 10l6 -2l2 4l-6 2Z" fill="'+POW+'" stroke="#C8A8A0" stroke-width=".8"/><circle cx="24" cy="-26" r="9" fill="#F5C040"/></g>';
+  return t+'<path d="M-14 -8H14L11 18H-11Z" fill="#FFF8EC" stroke="#8A6A4A" stroke-width="1.6"/><rect x="-12" y="-4" width="24" height="10" fill="#9A4A3A"/><path d="M-5 -14Q-8 -20 -5 -26M5 -14Q2 -20 5 -26" stroke="#B8A898" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="-46" y="-26" width="26" height="40" fill="#F4ECDC" stroke="#B8A888" stroke-width="1"/><path d="M-50 -26H-16L-22 -36H-44Z" fill="#C88A6A"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#D8C8A0"/>';
+  // ハス田：一塊一塊（底色是泥，有水的樣子放在「開花期」）
+  PONDS.forEach(function(p){h+='<rect x="'+p[0]+'" y="'+p[1]+'" width="'+p[2]+'" height="'+p[3]+'" rx="4" fill="'+MUDL+'" stroke="#C8B488" stroke-width="5"/>'});
+  // 路、溝
+  h+='<path d="M-400 272H1200M258 -300V900M455 -300V900" stroke="#F8F2E4" stroke-width="14" fill="none" stroke-linecap="round"/>';
+  h+='<path d="M-400 92H1200" stroke="#7EB0CC" stroke-width="6"/>';
+  // 聚落：房子
+  var r=rnd(19);[[120,470],[170,520],[330,505],[380,550],[530,540],[600,560],[110,560],[690,480]].forEach(function(p){var w=26+r()*12;h+='<rect x="'+f1(p[0]-w/2)+'" y="'+(p[1]-14)+'" width="'+f1(w)+'" height="22" fill="#F4ECDC" stroke="#B8A888" stroke-width="1"/><path d="M'+f1(p[0]-w/2-3)+' '+(p[1]-14)+'L'+p[0]+' '+(p[1]-24)+'L'+f1(p[0]+w/2+3)+' '+(p[1]-14)+'Z" fill="#C88A6A"/>'});
+  // 走過的路
+  h+='<path d="M150 200Q250 150 340 170Q450 190 560 190Q650 260 640 370Q560 450 450 440Q340 430 235 440" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  h+='<g id="past"><g id="frPast"></g><text x="420" y="610" font-size="15" fill="#6C2024" text-anchor="middle" stroke="#D8C8A0" stroke-width="4" paint-order="stroke">開花期・水面にハスの花</text></g>';
+  h+='<g id="now"><g id="frNow"></g><text x="420" y="610" font-size="15" fill="#6C2024" text-anchor="middle" stroke="#D8C8A0" stroke-width="4" paint-order="stroke">収穫期・水がぬけて枯れた茎だけ</text></g>';
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="#D8C8A0" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('白河',560,500,30,'#6C2024');
+  h+=T('白河区',560,522,14,'#8A7A70');
+  h+=T('ハス田',350,262,14,'#6A4A2A');
+  h+=T('白河区農会',235,500,14,'#6A4A2A');
+  h+='<g transform="translate(720 50)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+=T('イメージ図です（実際の縮尺ではありません）',420,632,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+40)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){
+  var r=rnd(43),p='',q='';
+  function free(x,y){return STOPS.every(function(s){return Math.abs(s.x-x)>60||Math.abs(s.y-y)>60})}
+  PONDS.forEach(function(pl){
+    // 開花期：水、荷葉、ハスの花
+    p+='<rect x="'+(pl[0]+3)+'" y="'+(pl[1]+3)+'" width="'+(pl[2]-6)+'" height="'+(pl[3]-6)+'" rx="3" fill="'+WATER+'" opacity=".85"/>';
+    for(var y=pl[1]+34;y<pl[1]+pl[3]+4;y+=30)for(var x=pl[0]+16;x<pl[0]+pl[2]-8;x+=26)if(free(x,y))p+=(r()<.3?flower(x,y,.5):leaf(x,y,.6));
+    // 収穫期：乾掉的泥、裂縫、枯荷梗
+    for(var y2=pl[1]+26;y2<pl[1]+pl[3]-4;y2+=26)for(var x2=pl[0]+14;x2<pl[0]+pl[2]-10;x2+=24)if(free(x2,y2))q+=(r()<.5?stalk(x2,y2,.7):'<path d="M'+x2+' '+y2+'l6 4l-3 6" stroke="#9A7A58" stroke-width="1.2" fill="none"/>')});
+  map.querySelector('#frPast').innerHTML=p;
+  map.querySelector('#frNow').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[45,-25,660,660],kick:'レンコンミッション',h:'白河のレンコン',
+   html:'<p><b>白河</b>は<b>レンコン</b>の生産量が台湾一。<b><ruby>夏<rt>なつ</rt></ruby></b>には<b>ハスの花</b>がいっぱい。冬になるとレンコンを掘ります。</p><p>白河のレンコンの多くは<b>レンコン粉</b>になります。約10斤（6kg）のレンコンから作れる粉は、たった1斤（600g）です。</p><p class="task">白河の<b>おばあちゃん</b>と田んぼの水を抜き、レンコンを掘って温かいレンコン粉の飲み物を作ろう。ステージをクリアするたびにスタンプがもらえるよ！</p>',
+   after:'<p class="note">地図の右上で<b>収穫期</b>と<b>開花期</b>を切り替えよう。<br>農家のハス田は泥が深いので、勝手に入らないでね。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・水をぬく',h:'水をぬいて2か月待とう',
+   html:'<p>夏になると、ハス田には水が溜まり、<b>ハスの花</b>が満開になります。蓮の実を収穫した後、秋になると、田んぼの水を<b>抜く</b>必要があります。</p><p>ハス田では約<b>2ヶ月</b>間水を張っておき、水が引いた後でなければ<b>レンコン</b>を掘ることはできません。</p><p class="note">おうちの方へ：微笑台湾の情報によると（ハス田では2ヶ月間水を張っておき、水が引いた後でなければレンコンを掘ることはできない。10月から12月にかけては白河の地域でレンコン粉を作る季節である）、中央社やTVBS 2017の報道にもよると（南部ではレンコンの収穫時期は11月から翌年1月にかけてである）、携帯電話を傾けて水を流すというのはゲーム用のイメージに過ぎず、実際には水路を開けて水をゆっくりと排出し、乾燥させるためのものである。</p>',
+   task:'<b>水門を開ける</b>を押し、スマホを右に傾けよう。水がぬけたら日光で乾くよ。傾けられないときは水を押して<b>右にドラッグ</b>。',game:'drain',stamp:['gate','田の水ぬき'],
+   win:'2ヶ月が経ち、畑の泥も乾いてきたので、レンコンを掘り始めることができるようになりました！',
+   why:['なぜ田んぼが乾いてから掘るのでしょうか？','レンコンは田んぼの底にある深い泥の中で育ちます。白河のレンコン栽培者によると、ハス田では約<b>2ヶ月</b>間、水をそのままにしておかなければならず、水が引いてからでなければレンコンを掘り取ることはできないとのことです。'],
+   q:{t:'田んぼの水を抜いてからレンコンを掘るまで、どのくらい待つかな？',o:['2日間','2ヶ月','2年'],a:1,hint:'カードを読み返そう。',
+      e:'正解！約<b>2ヶ月</b>です。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・掘る',h:'泥の中を手さぐり',
+   html:'<p>田んぼが乾いてしまい、おばあちゃんは腰をかがめて田んぼに入り、<b>レンコン</b>を掘り始めた。レンコンは泥の中に隠れていて、見えないので、ゆっくりと手で探りながら掘らなければならない。</p><p>掘り出したレンコンは、小さな鎌で<b>先端と根元</b>を切り取ります。レンコンは白くて柔らかく、<b>西施の腕</b>とも呼ばれています。</p><p class="note">おうちの方へ：微笑台湾の映像（農婦が腰をかがめてレンコンを掘り、先端と根元を小さな鎌で切り落としている）やTVBS 2017の映像（レンコンの外観は白くて柔らかく、西施の腕とも呼ばれる。皮と肉の色が淡い赤みを帯びた部分にはでんぷんが多く含まれており、通常はレンコン粉として利用される。皮が黄色で肉が白い部分は料理に適している）を参考にしました。レンコンを掘る際に手を使うのか、足を使うのか、それとも道具を使うのかについては、今回調べることができませんでした。触ると泡が出るのはゲーム用のイメージです。</p>',
+   task:'泥をゆっくりなぞろう。泡が出たらそこに<b>レンコン</b>があるよ。スマホがふるえることもあるよ。2本ともさがそう！',game:'feel',stamp:['root','レンコン発見'],
+   win:'二本ともレンコンを掘り出しました！淡い赤色の皮を持つこのレンコンは、レンコン粉を作るのに最適です。',
+   why:['どのようなレンコンを使ってレンコン粉を作るのでしょうか？','<b>皮と肉が淡い赤色</b>のレンコンは、<b>でんぷん</b>の含有量が多いため、よくレンコン粉に加工されます。皮が黄色で肉が白く、シャキシャキとしていて水分を多く含んでいるため、料理に使われます。'],
+   q:{t:'白くてやわらかいレンコンにはどんな別名があるかな？',o:['西施の腕','スイカの皮','白いニンジン'],a:0,hint:'腕のように。',
+      e:'正解！レンコンは、<b>西施の腕</b>とも呼ばれます。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・洗う',h:'布の四すみを持ち上げよう',
+   html:'<p>レンコンをよく洗って、一節ずつに切り分けた後、つぶしてください。つぶしたレンコンのペーストに水を加えて洗う/bと、白いでんぷんが水の中に浮き上がってきます。</p><p>レンコン粉とは、実際にはレンコンに含まれている<b>でんぷん</b>のことです。布を使って<b>濾す</b>と、残渣は布の上に残り、粉状の部分だけが下に流れ落ちます。</p><p class="note">おうちの方へ：参考：TVBS 2017（レンコン粉を作るには3〜4日かかる：掘り出し、切り分け、洗浄、すりつぶし、粉を洗い、濾過、沈殿、砂を濾し、粉を削り、乾燥させる）。布を使って4つの角を持ち上げるのがゲーム用のイメージであり、各家庭の作り方や使用する道具については、実際にその場で確認する必要がある。</p>',
+   task:'布の<b>四すみ</b>を一つずつ中央に動かそう。布が持ち上がると、でんぷんの入った水がバケツに落ちるよ。',game:'cloth',stamp:['cloth','粉を洗う'],
+   win:'四隅がすべて持ち上げられ、白い粉がバケツの中に流れ込んでいった！',
+   why:['レンコン粉はレンコンのどの部分から作られるのでしょうか？','それはレンコンの中に含まれている<b>でんぷん</b>です。すりつぶして水で洗うと、でんぷんが水の中に溶け出します。残渣が大きすぎると布を通過できず、布の上に残ってしまいます。'],
+   q:{t:'レンコン粉を作るとき、最初にすることは？',o:['パウダーを塗る','レンコンを掘る','沈殿'],a:1,hint:'まず、レンコンを畑から取り出さなければなりません。',
+      e:'正解！第一歩は<b>掘り出す</b>ことで、レンコンを掘り上げます。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・沈める',h:'上は水、下は粉',
+   html:'<p>粉を入れた水を<b>そのまま放置</b>すると、重い粉が徐々に<b>下に沈んで</b>いき、上層は透明な水になります。これを<b><ruby>沈殿<rt>ちんでん</rt></ruby></b>といいます。</p><p>上の水を捨て去り、さらに<b>砂を濾し取って</b>、白い粉だけを残します。</p><p class="note">おうちの方へ：参考：TVBS 2017（粉洗い、濾過、沈殿、砂の濾過などの手順；平均して10斤のレンコンから1斤のレンコン粉が作れる）。層に分かれる様子や沈殿にかかる時間は、ゲーム用のイメージとして示されている。</p>',
+   task:'2層に分かれるまで待とう。水と粉の境を<b>左から右</b>へまっすぐなぞると、上の水を捨てられるよ。',game:'settle',stamp:['layer','沈殿完了'],
+   win:'上の水を捨てたら、バケツの底に白い粉が残ってしまいました！',
+   why:['なぜ粉が下に沈んでいくのでしょうか？','粉は水よりも<b>重い</b>。粉と水をそのまま放置しておくと、粉は徐々に底に沈んでいき、上には水だけが残る。'],
+   q:{t:'レンコン10斤から、レンコン粉はどのくらいできるかな？',o:['10斤','1斤','100斤'],a:1,hint:'レンコン粉を作るには、たくさんのレンコンが必要です。',
+      e:'正解！たったの<b>1斤</b>ほどです。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・干す',h:'小さなかけらにしよう',
+   html:'<p>底に沈んだ粉が乾くと大きなかたまりに。おばあちゃんはこれを薄く<b>けずる</b>と、日に当てて干します。</p><p>純粋に手作業で作られたレンコン粉は、小さな薄片状であり、細かい粉末ではありません。色は米色で、少しピンクがかっていることもあります。</p><p class="note">おうちの方へ：参考：TVBS 2017（レンコン粉の挽き方や乾燥方法；農糧署によると、純手工業で作られたレンコン粉は粉状ではなく小片状で、色は米白色または淡いピンク色だとのこと）。ある商品の紹介では「日干し後に竹の棒でこそぎ取る」と記載されている（別の説もある）。指で小片にして成形するのは、ゲーム用のイメージとして使われている。</p>',
+   task:'竹のざるのかたまりを一つずつ<b>2回</b>タップしてね。押しすぎると細かい粉になっちゃうよ！',game:'flake',stamp:['flake','薄いかけら'],
+   win:'一枚一枚が小さな片になっていて、まるで本物の手作りレンコン粉のようです！',
+   why:['どのようにして純粋に手作業で作られたレンコン粉を見分けるのでしょうか？','3つの特徴をご覧ください。まず、小さな薄片状であること。次に、色は米色か、わずかにピンクがかっていること。そして、熱湯で溶かすとすぐに溶けて深紅褐色/�に変わるのです。'],
+   q:{t:'手作りの純粋なレンコン粉はどんな形かな？',o:['細かい白い粉','小さくて薄いかけら','一つ一つの丸い球体'],a:1,hint:'つまり、さっきあなたが作り出したその姿のことです。',
+      e:'正解！<b>小さな薄片のような形</b>です。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・一杯作る',h:'熱いレンコンの飲み物を冷まそう',
+   html:'<p>レンコン粉の乾燥が完了したら、<b>白河区農会</b>まで持って行って、個包装にしてもらえます。</p><p><b>熱いお湯</b>を使って一杯淹れてみてください。純粋に手作業で作られたレンコン粉はすぐに<b>溶け</b>、<b>深紅褐色</b>に変わります。</p><p class="note">熱いお湯は大人に入れてもらってください。熱くて火傷しないように注意してください。</p><p class="note">おうちの方へ：参考：TVBS 2017（白河産のレンコンはほとんどがレンコン粉に加工されており、食べやすくて保存期間も長くなります。熱湯で溶かすとすぐに濃い赤褐色になります。白河区農会では蓮の実やレンコンを買い取り、レンコン粉やレンコン入りの麺を製造しています）。このゲームではマイクを使って息を吹く音を聞く必要がありますが、音量の調整はスマートフォン内でのみ行われ、録音されたり外部に送信されたりすることはありません。マイクを使えない場合は、ボタンを長押ししても同じように操作できます。</p>',
+   task:'熱いよ！<b>カップを持つ</b>を押し、スマホの下のマイクに息を吹きかけよう。マイクが使えなければ<b>ふうふう</b>を長押ししてね。',game:'blow',stamp:['cup','一杯完成'],
+   win:'冷ましておきました！深紅褐色のレンコン粉で、とても香り高く、もう飲める状態になりました。',
+   why:['白河のレンコンは、なぜほとんどがレンコン粉に加工されるのでしょうか？','新鮮なレンコンは長期間保存することができません。レンコン粉に加工すると、<b>食べやすく</b>なるだけでなく、<b>長期間保存することも可能</b>です。'],
+   q:{t:'手作りのレンコン粉に熱湯を注ぐと何色になるかな？',o:['深紅褐色','緑色','青色'],a:0,hint:'カップの中の色を見てみてください。',
+      e:'正解！<b>深紅褐色</b>に変わります。'}},
+  {cam:[45,-25,660,660],kick:'ミッションクリア',h:'白河のレンコン',
+   html:'<p>ハス田に水を抜き、泥の中からレンコンを探し出し、布を使って水を拭い取ってレンコン粉を取り出します。線を引いて上の水を捨て、レンコン粉を小さな塊にしてから、冷まして熱いレンコン粉を一杯作り上げます。冬になったら白河に行って、ハス田の中の枯れた蓮の茎を見て、レンコン粉も味わってみてください！</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中央 ---------- */
+var W_SKY='#E6F2E0',W_LAND='#F1E6CC',W_MUD='#D8CCB0';
+var WORDS={
+  'レンコン':['ハスの花は泥の中で育つ茎で、節に分かれており、切ると多くの穴が見えます。白河は台湾で最も多くのレンコンが栽培されている場所です。',lotusRoot(-8,0,1)+slice(26,4,9),W_MUD],
+  'レンコン粉':['レンコンの中に含まれているでんぷんを使って作られています。約10斤のレンコンを使ってようやく1斤のレンコン粉ができ上がります。熱いお湯で洗ってすぐに食べることができます。','<path d="M-30 -4H30Q28 22 0 24Q-28 22 -30 -4Z" fill="#fff" stroke="#BD9558" stroke-width="1.6"/><ellipse cx="0" cy="-4" rx="30" ry="7" fill="#C89A9A"/>',W_LAND],
+  'ハスの花':['水田で育つ花は夏に咲きます。花が散ると蓮の実ができ、泥の中にある茎がレンコンになります。',flower(0,0,1)+leaf(18,10,.7),W_SKY],
+  '西施の腕':['レンコンは白くて柔らかく、古代の美女西施の腕に似ているため、西施の腕とも呼ばれています。',lotusRoot(0,0,1),W_MUD],
+  'でんぷん':['植物が蓄えておく栄養分で、触ると粉っぽい感触がします。レンコン粉とは、レンコンの中に含まれているでんぷんのことです。','<path d="M-24 14Q0 -22 24 14Z" fill="#F4F0E8" stroke="#C8C0B0" stroke-width="1.4"/>',W_LAND],
+  '沈殿':['水をそのまま静置しておくと、重い粉が徐々に底に沈んでいき、上の部分は澄んだ水になります。',bucket(0,0,40,46)+'<rect x="-14" y="-14" width="28" height="12" fill="#F0E8E0"/><rect x="-16" y="-40" width="32" height="26" fill="#D8E8F0" opacity=".8"/>',W_LAND],
+  'けずる':['ナイフを使って一枚一枚剥がしていきました。おばあちゃんは乾いてしまった大きな粉塊を小さな片に切り分け、それからまた乾燥させました。','<rect x="-30" y="0" width="34" height="20" rx="3" fill="#F4F0E8" stroke="#C8C0B0" stroke-width="1.4"/><path d="M4 0L24 -18L30 -12L10 6Z" fill="#C8CDD2" stroke="#7A7268"/><path d="M14 10L22 14M18 18L28 16M8 18L12 26" stroke="#F0E8E0" stroke-width="4" stroke-linecap="round"/>',W_LAND]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["白河蓮花公園（ハス田）","白河蓮花公園"],["白河区農会","台南市白河区農会"]],"6":[["白河区農会","台南市白河区農会"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0，等感應器、等沈殿不能這樣）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-oufen';
+var NOTE='おうちの方へ：白河は、台湾で最も多くの蓮の実やレンコンが栽培されている場所です。ハス田は農民が耕作している土地で、泥が深いので自分で中に入ることは避けてください。冬には水を抜いたハス田や枯れた蓮の茎を見ることができ、夏にはハスの花を観賞できます。熱いお湯は、必ず大人に頼んで注いでもらってください。<br>出典：中央社、TVBSによると、2017年時点で全国で約870ヘクタールのレンコンが栽培されており、そのうち白河では約300ヘクタールで最も多く栽培されている。南部のレンコンの収穫時期は、11月から翌年の1月頃です。西施の腕；淡い赤みを帯びたでんぷんは、主にレンコン粉として利用される。白河のレンコンは、ほとんどがレンコン粉に加工されています。レンコン粉を作るには、3日から4日間を要します。掘り出し、節を切り、洗浄し、砕き、粉にし、濾過し、沈殿させ、砂を取り除き、粉にし、乾燥させるという工程が必要です。10斤のレンコンを使って1斤のレンコン粉を作る。純手工のレンコン粉は小片状で、米色またはピンクがかっており、熱湯で溶かすとすぐに深紅褐色になります。微笑台湾（10月から12月にかけて、白河の人々はレンコン粉を作っています；ハス田では、水が引いてから2ヶ月待ってから掘り起こさなければならない。先端と根元を小さな鎌で切り取る。TVBS健康2024（白河は台湾で最大の蓮の実およびレンコンの産地です）。斜めに置いて水を流す、触ると泡が出る、布の四隅を持ち上げる、線を引いて水を注ぐ、小さな片に切る——これらすべてがゲーム用のイメージです。レンコンを掘ったりレンコン粉を作るための道具については、現場で確認する必要があります。地図は概念図であり、実際の比率を表しているわけではありません。';
+
+
+var GAMES={
+  start:function(area){
+    var art=lotusRoot(60,110,1.6,0,3)+slice(266,112,28);
+    setScene(idCard('レンコン','白河名物のレンコン粉',art,[['節がある',96,66,108.8,102],['薄紅の皮',150,158,168,124],['穴',266,66,266,86]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：打開水門，把手機往右斜（感應器）讓水流出去；不能用的改手指往右拖。水流光後快轉2ヶ月，田曬乾 */
+  drain:function(area,i,l){
+    var W=1,tl=0,open=false,mode='',done=false,dry=0,hold=null,x0=0,warned=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEFF6"><rect x="-400" y="150" width="1200" height="80" fill="#C8B488"/>'+
+      '<rect x="20" y="86" width="244" height="90" rx="4" fill="#8A6A4E" stroke="#C8B488" stroke-width="6"/><g id="mud"></g><g id="wa"></g>'+
+      '<rect x="270" y="132" width="60" height="44" fill="#7EB0CC"/><g id="gt"></g><g id="wk"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wa=svg.querySelector('#wa'),gt=svg.querySelector('#gt'),mud=svg.querySelector('#mud'),wk=svg.querySelector('#wk');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var b=bigBtn(area,'水門を<br>開ける');
+    var alt=el('<p><button type="button" class="link-btn">傾けられない？指でドラッグ</button></p>').firstChild;area.appendChild(alt);
+    alt.querySelector('button').addEventListener('click',function(){useFinger()});
+    var r=rnd(5),ST=[];for(var k=0;k<9;k++)ST.push({x:40+k*25+r()*8,y:120+r()*40});
+    function draw(){var lv=172-W*62,dy=tl*18,c=dry;
+      // 泥巴：越乾越淡，乾了有裂縫
+      var mc=c<.5?'#8A6A4E':'#A88A68';var h='<rect x="23" y="89" width="238" height="84" fill="'+mc+'" opacity="'+f1(.4+c*.6)+'"/>';
+      if(c>.4)for(var k=0;k<9;k++){var p=ST[k];h+='<path d="M'+f1(p.x)+' '+f1(p.y)+'l7 5l-3 7m3 -7l8 -2" stroke="#7A5A3A" stroke-width="1.2" fill="none" opacity="'+f1((c-.4)/.6)+'"/>'}
+      ST.forEach(function(p,k){if(k%2===0)h+=stalk(p.x,p.y-4,.8)});
+      mud.innerHTML=h;
+      wa.innerHTML=W>0?'<path d="M23 '+f1(Math.min(173,lv-dy))+'L261 '+f1(Math.min(173,lv+dy))+'V173H23Z" fill="'+WATER+'" opacity=".85"/>':'';
+      var flow=open&&W>0&&tl>.25;
+      gt.innerHTML='<path d="M262 80V176M282 80V176M258 80H286" stroke="#7A5A3A" stroke-width="5" stroke-linecap="round"/><rect x="264" y="'+(open?86:120)+'" width="16" height="'+(open?30:52)+'" fill="#C8A070" stroke="#8A6A4A" stroke-width="1.2"/>'+
+        (flow?'<path d="M262 '+f1(lv+dy-2)+'Q280 '+f1(lv+dy+8)+' 300 150" stroke="#5E9EC0" stroke-width="'+f1(3+tl*5)+'" fill="none" stroke-linecap="round"/>':'')+
+        '<text x="272" y="72" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#DCEFF6" stroke-width="3" paint-order="stroke">水門</text>';
+      wk.innerHTML=dry>0?'<g transform="translate(70 34)"><rect x="-44" y="-16" width="88" height="30" rx="15" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.4"/><text y="5" font-size="15" font-weight="700" fill="#2A2020" text-anchor="middle">'+Math.min(8,Math.round(dry*8))+'週目</text></g>':
+        (open&&W>0?'<g transform="translate(150 40) rotate('+f1(tl*14)+')"><rect x="-60" y="-12" width="120" height="24" rx="12" fill="#FFF8EC" opacity=".9"/><text y="5" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">右に傾ける →</text></g>':'');
+      bar.style.width=(done?100:(1-W)*60+dry*35)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;
+      if(open&&W>0&&tl>.25){W=Math.max(0,W-dt*.22*tl);if(W<=0){window.removeEventListener('deviceorientation',onOri);say(msg,'水がもうすべて流れ去ってしまいました！次は、田んぼをゆっくりと乾かしていきましょう……')}}
+      if(W<=0){dry=Math.min(1,dry+dt/2.6);if(dry>=1){done=true;draw();lvDone(area,i,l,msg,'畑の土が乾いてしまった！');return false}}
+      draw()});
+    function onOri(e){if(done||e.gamma==null)return;if(!mode){mode='tilt';say(msg,'はい！携帯電話を<b>右に斜めに</b>傾けて、水が水門から流れ出るようにしてください。')}
+      if(mode==='tilt')tl=clamp((e.gamma-6)/24,0,1)}
+    loops.push(function(){window.removeEventListener('deviceorientation',onOri)});
+    function start(){if(open)return;open=true;if(b.parentNode)b.remove();draw();
+      var go2=function(){window.addEventListener('deviceorientation',onOri);wait(function(){if(!mode&&!done)useFinger(1)},1800)};
+      if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){
+        DeviceOrientationEvent.requestPermission().then(function(r2){if(r2==='granted')go2();else useFinger(1)}).catch(function(){useFinger(1)})}
+      else if(window.DeviceOrientationEvent)go2();else useFinger(1)}
+    b.addEventListener('click',start);
+    function useFinger(auto){if(done||mode==='finger')return;mode='finger';tl=0;if(!open){open=true;if(b.parentNode)b.remove()}alt.hidden=true;draw();
+      say(msg,(auto?'この端末では傾きを使えないよ。':'')+'指で田んぼの水を<b>右</b>の水門へ動かそう。');into(msg)}
+    drag(svg,function(t,p){if(done||W<=0)return;
+      if(t==='down'){if(!open){if(!warned){warned=1;say(msg,'まず、以下の「<b>水門を開ける</b>」をタップしてください。',1)}return}if(mode!=='finger')useFinger();hold=true;x0=p.x;return}
+      if(t==='move'&&hold&&mode==='finger'){tl=clamp((p.x-x0)/70,0,1);return}
+      if(t==='up'){hold=false;if(mode==='finger')tl=0}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで田の水を少しぬく。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();open=true;if(b.parentNode)b.remove();W=Math.max(0,W-.34);draw()}});
+  },
+
+  /* 第 2 關：在泥巴上慢慢摸，摸到レンコン會冒泡（手機輕震），兩條都摸出來就拔起來 */
+  feel:function(area,i,l){
+    var R=[{x:46,y:108,rot:6},{x:182,y:150,rot:-6}],done=false,last=0,hold=false;
+    R.forEach(function(q){var a=q.rot*Math.PI/180,len=97;q.pts=[];for(var k=0;k<7;k++){var t=k/6*len;q.pts.push({x:q.x+Math.cos(a)*t,y:q.y+Math.sin(a)*t,on:false})}q.got=false;q.up=0});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEFF6"><rect x="-400" y="62" width="1200" height="170" fill="'+MUD+'"/><path d="M-400 64H800" stroke="#6A4E36" stroke-width="3"/>'+
+      person(290,64,1,'#C8507A',{hat:true,dir:-1})+'<g id="sk"></g><g id="rt"></g><g id="bb"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rt=svg.querySelector('#rt'),bb=svg.querySelector('#bb'),sk=svg.querySelector('#sk');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var h0='';[[60,64],[130,64],[210,64],[250,64],[30,64]].forEach(function(p){h0+=stalk(p[0],p[1],1)});sk.innerHTML=h0;
+    function draw(){var h='',g='',n=0;
+      R.forEach(function(q){var c=q.pts.filter(function(p){return p.on}).length;n+=q.got?7:c;
+        if(q.got)h+=lotusRoot(q.x,q.y-q.up*(q.y-50),1,q.rot*(1-q.up),3);
+        else q.pts.forEach(function(p){if(p.on)g+='<circle cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" r="9" fill="'+ROOT+'" opacity=".55"/><circle cx="'+f1(p.x-3)+'" cy="'+f1(p.y-12)+'" r="3.5" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="'+f1(p.x+4)+'" cy="'+f1(p.y-18)+'" r="2.2" fill="none" stroke="#fff" stroke-width="1.3"/>'})});
+      rt.innerHTML=h;bb.innerHTML=g;bar.style.width=(done?100:n/14*90)+'%'}
+    draw();
+    function pull(q){q.got=true;var t=0;anim(function(dt){t=Math.min(1,t+dt*2);q.up=t;draw();if(t>=1)return false});
+      if(R.every(function(x){return x.got})){done=true;later(function(){draw();lvDone(area,i,l,msg,'見つかりました！')},700)}
+      else say(msg,'一本まとめて取り出して、抜いてみた！まだ<b>一本</b>残っているから、もう一度探してみよう。')}
+    function feel(p){var hit=false;
+      R.forEach(function(q){if(q.got)return;q.pts.forEach(function(pt){if(!pt.on&&dist(pt,p)<20){pt.on=true;hit=true}});
+        if(q.pts.filter(function(pt){return pt.on}).length>=6)pull(q)});
+      if(hit){draw();var now=performance.now();if(now-last>120&&navigator.vibrate){try{navigator.vibrate(12)}catch(_){}}last=now;
+        if(!done&&R.every(function(q){return !q.got}))say(msg,'泡が出てきました！ここには<b>レンコン</b>があります。泡に沿って横に手を伸ばして、それを全部取り出してください。')}}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(p.y<66){say(msg,'<b>泥だらけ</b>の上を触る。',1);return}hold=true;feel(p);return}
+      if(t==='move'&&hold){feel(p);return}
+      if(t==='up')hold=false});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーでレンコンを1本掘る。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<2;k++)if(!R[k].got){R[k].pts.forEach(function(pt){pt.on=true});pull(R[k]);break}}});
+    later(function(){if(!done&&R.every(function(q){return q.pts.every(function(p){return !p.on})}))say(msg,'指で泥を<b>離さずに</b>触りながら、ゆっくりと全体を探っていきます。')},8000);
+  },
+
+  /* 第 3 關：把過濾布的四個角，一個一個拖到中央提起來，粉水流到桶子裡 */
+  cloth:function(area,i,l){
+    var M={x:160,y:58},C=[{x:66,y:44},{x:254,y:44},{x:254,y:122},{x:66,y:122}],cur=null,off=null,n=0,done=false,drip=0;
+    C.forEach(function(c){c.x0=c.x;c.y0=c.y;c.ok=false});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2EAE0"><rect x="-400" y="178" width="1200" height="60" fill="#B8A888"/>'+
+      '<g id="bk"></g><g id="cl"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bk=svg.querySelector('#bk'),cl=svg.querySelector('#cl'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var lvl=n/4;
+      bk.innerHTML=bucket(160,178,150,48)+(lvl>0?'<path d="M'+f1(92+(1-lvl)*2)+' '+f1(176-lvl*36)+'H'+f1(228-(1-lvl)*2)+'L222 176H98Z" fill="#E8D4C8" stroke="#D0B8A8" stroke-width="1"/>':'');
+      var cx=(C[0].x+C[1].x+C[2].x+C[3].x)/4,cy=(C[0].y+C[1].y+C[2].y+C[3].y)/4,sag=n>=4?54:20+n*8;
+      var h='<path d="M'+f1(C[0].x)+' '+f1(C[0].y)+'Q'+f1(cx)+' '+f1(cy+sag*.4)+' '+f1(C[1].x)+' '+f1(C[1].y)+'Q'+f1(cx+18)+' '+f1(cy+sag)+' '+f1(C[2].x)+' '+f1(C[2].y)+'Q'+f1(cx)+' '+f1(cy+sag*1.2)+' '+f1(C[3].x)+' '+f1(C[3].y)+'Q'+f1(cx-18)+' '+f1(cy+sag)+' '+f1(C[0].x)+' '+f1(C[0].y)+'Z" fill="#FFFBF2" stroke="#B8A888" stroke-width="1.6"/>';
+      if(n>=4)h='<path d="M'+(M.x-4)+' '+(M.y+2)+'Q'+(M.x-34)+' '+(M.y+30)+' '+(M.x-22)+' '+(M.y+56)+'Q'+M.x+' '+(M.y+70)+' '+(M.x+22)+' '+(M.y+56)+'Q'+(M.x+34)+' '+(M.y+30)+' '+(M.x+4)+' '+(M.y+2)+'Z" fill="#FFFBF2" stroke="#B8A888" stroke-width="1.6"/><path d="M'+(M.x-8)+' '+(M.y+2)+'H'+(M.x+8)+'" stroke="#A88A48" stroke-width="4" stroke-linecap="round"/><path d="M'+M.x+' '+(M.y-2)+'V'+(M.y-30)+'" stroke="#8A7A70" stroke-width="2"/>';
+      else h+='<ellipse cx="'+f1(cx)+'" cy="'+f1(cy+sag*.6)+'" rx="'+f1(Math.max(14,40-n*6))+'" ry="'+f1(Math.max(8,14-n))+'" fill="#C8A090"/>';
+      for(var k=0;k<(n>0?2+n:0);k++){var dx=cx-12+k*6,dy=(n>=4?M.y+66:cy+sag*.9)+((drip*60+k*13)%40);h+='<ellipse cx="'+f1(dx)+'" cy="'+f1(dy)+'" rx="1.8" ry="3" fill="'+POW+'" stroke="#D8C0B8" stroke-width=".6"/>'}
+      cl.innerHTML=h;
+      var g='';if(!done)g+='<circle cx="'+M.x+'" cy="'+M.y+'" r="14" fill="#F3E8D6" stroke="#BD9558" stroke-width="1.5" stroke-dasharray="3 3"/><text x="'+M.x+'" y="'+(M.y-20)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">中央</text>';
+      C.forEach(function(c){if(!c.ok)g+='<circle cx="'+f1(c.x)+'" cy="'+f1(c.y)+'" r="11" fill="#DB2E27" stroke="#fff" stroke-width="2.4"/>'});
+      hd.innerHTML=g;bar.style.width=(done?100:n/4*90)+'%'}
+    draw();
+    anim(function(dt){if(n>0){drip+=dt;draw()}});
+    function snap(c){c.ok=true;c.x=M.x+(C.indexOf(c)%3?6:-6);c.y=M.y+(C.indexOf(c)>1?4:-2);n++;draw();
+      if(n>=4){done=true;later(function(){draw();lvDone(area,i,l,msg,'持ち上げたぞ！')},900)}
+      else say(msg,['一方の角を持ち上げます。次に、<b>もう一方の角</b>を中央に引っ張っていきます。','二つの角ができた！ペイントが滴り落ち始めた。','3つの角が残っています！<b>最後の1つ</b>だけです。'][n-1])}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var best=null,bd=30;C.forEach(function(c){if(c.ok)return;var dd=dist(p,c);if(dd<bd){bd=dd;best=c}});
+        if(!best){say(msg,'布地の<b>赤い角</b>を長押しして、中央にドラッグして移動させてください。',1);return}cur=best;off={x:best.x-p.x,y:best.y-p.y};return}
+      if(t==='move'&&cur){cur.x=clamp(p.x+off.x,20,300);cur.y=clamp(p.y+off.y,20,170);draw();return}
+      if(t==='up'&&cur){var c=cur;cur=null;if(dist(c,M)<28)snap(c);else{c.x=c.x0;c.y=c.y0;draw();say(msg,'<b>中央</b>の円内にドラッグして移動させないと、持ち上げることができません。',1)}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで布の角を一つ持ち上げる。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<4;k++)if(!C[k].ok){snap(C[k]);break}}});
+    later(function(){if(!done&&n===0)say(msg,'指で布地の角にある<b>赤い点</b>を長押しし、中央の円までドラッグして移動させてください。')},8000);
+  },
+
+  /* 第 4 關：粉水慢慢分成兩層，從左到右畫一條線在水和粉的中央，倒掉上面的水 */
+  settle:function(area,i,l){
+    var B=126,T=40,st=0,ready=false,done=false,pts=[],hold=false,pour=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2EAE0"><rect x="-400" y="178" width="1200" height="60" fill="#B8A888"/>'+
+      '<defs><clipPath id="bkc"><path d="M66 '+T+'L80 172H240L254 '+T+'Z"/></clipPath></defs><g clip-path="url(#bkc)"><g id="lq"></g></g>'+
+      '<path d="M66 '+T+'L80 172H240L254 '+T+'" fill="none" stroke="#5E7A86" stroke-width="3" stroke-linejoin="round"/><path d="M60 '+T+'H260" stroke="#5E7A86" stroke-width="4" stroke-linecap="round"/>'+
+      '<g id="lb"></g><g id="ln"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),lq=svg.querySelector('#lq'),ln=svg.querySelector('#ln'),lb=svg.querySelector('#lb');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function mix(a,b,t){var A=parseInt(a.slice(1),16),Bc=parseInt(b.slice(1),16),r=Math.round((A>>16)+(((Bc>>16)-(A>>16))*t)),g=Math.round(((A>>8)&255)+((((Bc>>8)&255)-((A>>8)&255))*t)),bl=Math.round((A&255)+(((Bc&255)-(A&255))*t));return 'rgb('+r+','+g+','+bl+')'}
+    function draw(){var top=T+8+pour*(B-T-8),pb=172-(172-B)*st;
+      lq.innerHTML='<rect x="60" y="'+f1(top)+'" width="200" height="'+f1(Math.max(0,172-top))+'" fill="'+mix('#E6D8D2','#C8DCE4',st)+'"/>'+
+        '<rect x="60" y="'+f1(Math.max(top,pb))+'" width="200" height="'+f1(172-Math.max(top,pb))+'" fill="'+POW+'"/>'+
+        '<rect x="60" y="166" width="200" height="8" fill="#B8A898" opacity="'+f1(st*.8)+'"/>';
+      lb.innerHTML=ready&&!done?'<text x="282" y="'+f1((T+B)/2+5)+'" font-size="15" font-weight="700" fill="#3E6E88" text-anchor="middle">水</text><text x="282" y="'+f1((B+166)/2+5)+'" font-size="15" font-weight="700" fill="#8A6A5A" text-anchor="middle">粉</text>':
+        (!ready?'<text x="160" y="28" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">粉が沈むのを待とう</text>':'');
+      ln.innerHTML=pts.length>1?'<path d="M'+pts.map(function(p){return f1(p.x)+' '+f1(p.y)}).join('L')+'" stroke="#DB2E27" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-dasharray="6 4"/>':'';
+      bar.style.width=(done?100:st*50+(pour*40))+'%'}
+    draw();
+    anim(function(dt){if(st<1){st=Math.min(1,st+dt/4);if(st>=1){ready=true;say(msg,'二層に分かれています！上層は<b><ruby>水<rt>みず</rt></ruby></b>、下層は白い<b>粉</b>です。左側から右側に向かって線を引き、その線を二層の中央に引くようにしてください。')}draw()}});
+    function ok(){done=true;var t=0;anim(function(dt){t=Math.min(1,t+dt*1.2);pour=t;draw();if(t>=1){pts=[];draw();lvDone(area,i,l,msg,'よし、できた！');return false}})}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(!ready){say(msg,'まだ分けていないので、<b>もう少し待って</b>ください。',1);return}hold=true;pts=[p];draw();return}
+      if(t==='move'&&hold){if(dist(p,pts[pts.length-1])>3){pts.push(p);draw()}return}
+      if(t==='up'&&hold){hold=false;var xs=pts.map(function(q){return q.x}),mn=Math.min.apply(null,xs),mx=Math.max.apply(null,xs),avg=pts.reduce(function(a,q){return a+q.y},0)/pts.length;
+        if(mn>100||mx<220){say(msg,'バケツの<b>左側</b>から<b>右側</b>まで、一直線に線を引く必要があります。',1);pts=[];draw();return}
+        if(Math.abs(avg-B)<=14){ok();return}
+        say(msg,avg<B?'高すぎます！このままだと上の部分にたくさんの<b>水</b>が残ってしまいます。もう少し低くして、二層の間に描いてください。':'低すぎます！このままだと<b>ピンク</b>も一緒に流れ落ちてしまいます。もう少し高く描いて、2層の間に位置させてください。',1);
+        later(function(){pts=[];draw()},900)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで上の水を捨てる。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&ready){e.preventDefault();ok()}});
+  },
+
+  /* 第 5 關：點粉塊小さなかけらにしよう，每塊兩下ちょうどいい，點太多會碎成粉末（再換一塊） */
+  flake:function(area,i,l){
+    var P=[[95,88],[160,82],[225,88],[95,134],[160,140],[225,134]].map(function(q){return {x:q[0],y:q[1],n:0}}),done=false,good=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEFF6"><rect x="-400" y="168" width="1200" height="60" fill="#C8B488"/><circle cx="280" cy="26" r="13" fill="#F7C948"/>'+
+      '<ellipse cx="160" cy="112" rx="146" ry="62" fill="#E2C890" stroke="#A88A48" stroke-width="3"/><ellipse cx="160" cy="112" rx="134" ry="54" fill="none" stroke="#C8A868" stroke-width="1.2" stroke-dasharray="4 3"/><g id="pc"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pc=svg.querySelector('#pc');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function piece(q){var x=q.x,y=q.y;
+      if(q.n===0)return '<rect x="'+(x-20)+'" y="'+(y-13)+'" width="40" height="26" rx="6" fill="'+POW+'" stroke="#C8A8A0" stroke-width="1.4"/><path d="M'+(x-12)+' '+(y-6)+'h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>';
+      if(q.n===1)return '<rect x="'+(x-20)+'" y="'+(y-13)+'" width="40" height="26" rx="6" fill="'+POW+'" stroke="#C8A8A0" stroke-width="1.4"/><path d="M'+(x-14)+' '+(y-10)+'l10 9l-4 12M'+(x-4)+' '+(y-1)+'l14 -4l6 10" stroke="#B89088" stroke-width="1.4" fill="none"/>';
+      if(q.n===2)return [[-14,-6,10,-2,4,6,-10,4],[2,-10,16,-6,14,4,4,2],[-6,4,6,6,2,13,-10,11],[8,6,18,8,14,14,6,12]].map(function(a){return '<path d="M'+(x+a[0])+' '+(y+a[1])+'L'+(x+a[2])+' '+(y+a[3])+'L'+(x+a[4])+' '+(y+a[5])+'L'+(x+a[6])+' '+(y+a[7])+'Z" fill="'+POW+'" stroke="#C8A8A0" stroke-width="1"/>'}).join('');
+      return '<path d="M'+(x-20)+' '+(y+10)+'Q'+x+' '+(y-12)+' '+(x+20)+' '+(y+10)+'Z" fill="#FBF6F2" stroke="#E0D0C8" stroke-width="1"/><circle cx="'+(x-6)+'" cy="'+(y+4)+'" r="1" fill="#D8C8C0"/><circle cx="'+(x+5)+'" cy="'+(y+2)+'" r="1" fill="#D8C8C0"/>'}
+    function draw(){pc.innerHTML=P.map(piece).join('');good=P.filter(function(q){return q.n===2}).length;bar.style.width=(done?100:good/6*90)+'%'}
+    draw();
+    function press(q){q.n++;draw();
+      if(q.n===1)say(msg,'裂けてしまった！この部分にもう一度<b>タップ</b>してみてください。');
+      else if(q.n===2){if(good>=6){done=true;later(function(){draw();lvDone(area,i,l,msg,'全部を小さな片に切り分けたよ！')},500)}else say(msg,'<b>小さな片</b>になりました、ちょうどいいですね！次の一枚に取り替えましょう。')}
+      else{say(msg,'あら、ちょっと多く入れすぎたわ。<b>細かい粉</b>になってしまったね！手作りのレンコン粉は小さな片になっているはずよ。おばあちゃんがもう一枚あげるわ。',1);later(function(){q.n=0;draw()},1100)}}
+    drag(svg,function(t,p){if(done||t!=='down')return;var best=null,bd=28;P.forEach(function(q){var dd=dist(p,q);if(dd<bd){bd=dd;best=q}});
+      if(!best){say(msg,'点竹篩の上にある<b>粉塊</b>を取り出してください。',1);return}
+      if(best.n>2)return;press(best)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで粉のかたまりを薄く割る。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<6;k++)if(P[k].n<2){P[k].n=1;press(P[k]);break}}});
+    later(function(){if(!done&&good===0)say(msg,'指で<b>つつ</b>ると、粉が小片に分かれてしまいます。二回つつくだけでいいのです。')},8000);
+  },
+
+  /* 第 6 關：對著麥克風吹氣，把熱レンコン粉吹涼（不能用麥克風的，按住「呼呼吹」） */
+  blow:function(area,i,l){
+    var H=1,done=false,mode='',hold=false,an=null,buf=null,stream=null,ctx=null,lvl=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2EAE0"><rect x="-400" y="160" width="1200" height="70" fill="#C8A878"/>'+
+      '<g id="stm"></g><path d="M118 70H202L192 158H128Z" fill="#FFFDF7" stroke="#8A6A4A" stroke-width="2.4" stroke-linejoin="round"/><path d="M202 88Q226 92 222 112Q218 130 196 128" fill="none" stroke="#8A6A4A" stroke-width="5"/>'+
+      '<path d="M122 82H198L192.4 155H127.6Z" fill="#9A4A3A"/><ellipse cx="160" cy="82" rx="38" ry="5" fill="#B05A48"/>'+
+      '<g id="th"></g><g id="wd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),stm=svg.querySelector('#stm'),th=svg.querySelector('#th'),wd=svg.querySelector('#wd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var b=bigBtn(area,'カップを<br>持つ');
+    var alt=el('<p><button type="button" class="link-btn">マイクが使えない？ボタンを使おう</button></p>').firstChild;area.appendChild(alt);
+    alt.querySelector('button').addEventListener('click',function(){useBtn()});
+    var ph=0;
+    function draw(){var h='';for(var k=0;k<3;k++){var x=138+k*22;h+='<path d="M'+x+' 64Q'+f1(x-8+Math.sin(ph+k)*4)+' 50 '+x+' 38Q'+f1(x+8+Math.sin(ph+k)*4)+' 26 '+x+' 12" stroke="#B8A898" stroke-width="3" fill="none" stroke-linecap="round" opacity="'+f1(Math.max(0,H-.12)*.9)+'"/>'}
+      stm.innerHTML=h;
+      th.innerHTML='<g transform="translate(272 0)"><rect x="-7" y="30" width="14" height="104" rx="7" fill="#FFF8EC" stroke="#8A7A70" stroke-width="1.4"/><circle cy="140" r="11" fill="'+(H>.5?'#DB2E27':'#E8A040')+'"/><rect x="-3.5" y="'+f1(134-H*96)+'" width="7" height="'+f1(H*96+6)+'" fill="'+(H>.5?'#DB2E27':'#E8A040')+'"/>'+
+        '<text y="22" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">'+(H>.6?'熱い':H>.25?'温かい':'ちょうどいい')+'</text></g>';
+      wd.innerHTML=lvl>.05?'<path d="M40 50q12 -6 24 0t24 0M34 70q12 -6 24 0t24 0M40 90q12 -6 24 0t24 0" stroke="#8EC5E0" stroke-width="3" fill="none" stroke-linecap="round" opacity="'+f1(Math.min(1,lvl*2))+'"/>':'';
+      bar.style.width=(done?100:(1-H)*95)+'%'}
+    draw();
+    function stopMic(){try{if(stream)stream.getTracks().forEach(function(t){t.stop()});if(ctx)ctx.close()}catch(_){}stream=null;ctx=null;an=null}
+    loops.push(stopMic);
+    anim(function(dt){if(done)return false;ph+=dt*3;
+      var v=0;if(an){an.getFloatTimeDomainData(buf);var sum=0;for(var k=0;k<buf.length;k++)sum+=buf[k]*buf[k];var rms=Math.sqrt(sum/buf.length);v=rms>.06?Math.min(2,rms/.12):0}
+      if(hold)v=1;lvl=v;
+      if(v>0)H=Math.max(0,H-dt*.3*v);
+      if(H<=.12){done=true;stopMic();lvl=0;draw();lvDone(area,i,l,msg,'冷えちゃった！');return false}
+      draw()});
+    function start(){if(b.parentNode)b.remove();
+      if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){useBtn(1);return}
+      navigator.mediaDevices.getUserMedia({audio:true}).then(function(st2){if(done){st2.getTracks().forEach(function(t){t.stop()});return}
+        stream=st2;var AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();var src=ctx.createMediaStreamSource(stream);an=ctx.createAnalyser();an.fftSize=1024;buf=new Float32Array(an.fftSize);src.connect(an);
+        mode='mic';say(msg,'スマートフォンの下にある<b>マイク</b>に向かって、<b>フーーー、フーーー</b>と力を入れて息を吹き込んでください！')}).catch(function(){useBtn(1)})}
+    b.addEventListener('click',start);
+    function useBtn(auto){if(done||mode==='btn')return;mode='btn';stopMic();if(b.parentNode)b.remove();alt.hidden=true;
+      var hb=bigBtn(area,'ふう<br>ふう');hb.style.touchAction='none';hb.style.userSelect='none';hb.style.webkitUserSelect='none';
+      hb.addEventListener('pointerdown',function(e){e.preventDefault();hold=true;hb.classList.add('on')});
+      ['pointerup','pointercancel','pointerleave'].forEach(function(t){hb.addEventListener(t,function(){hold=false;hb.classList.remove('on')})});
+      hb.addEventListener('contextmenu',function(e){e.preventDefault()});
+      hb.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();hold=true}});
+      hb.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();hold=false}});
+      say(msg,(auto?'この端末ではマイクが使えないよ。':'')+'吹くボタンを<b>長押し</b>して冷まそう。');into(hb)}
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで一度息を吹く。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();if(b.parentNode)b.remove();H=Math.max(0,H-.3);draw()}});
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

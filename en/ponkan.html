@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ponkan Mission · Tainan Fruits</title>
+<meta name="description" content="Join an uncle who grows ponkan mandarins in Dongshan. Prop up branches with bamboo poles before a typhoon, move the sun to see that green ponkans are ripe even while their skin is green, sort them by size on a tilting board, turn them over to find bad ones, weigh one catty (600 grams) at a fruit stand, and share the segments with everyone.">
+<link rel="canonical" href="https://tainanyo.tw/en/ponkan.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/ponkan.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/ponkan.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/ponkan.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/ponkan.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/ponkan.html">
+<meta property="og:title" content="Ponkan Mission · Tainan Fruits">
+<meta property="og:description" content="Join an uncle who grows ponkan mandarins in Dongshan. Prop up branches with bamboo poles before a typhoon, move the sun to see that green ponkans are ripe even while their skin is green, sort them by size on a tilting board, turn them over to find bad ones, weigh one catty (600 grams) at a fruit stand, and share the segments with everyone.">
+<meta property="og:image" content="https://tainanyo.tw/img/ponkan.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ponkan Mission · Tainan Fruits">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Ponkan Mission","url":"https://tainanyo.tw/en/ponkan.html","description":"Join an uncle who grows ponkan mandarins in Dongshan. Prop up branches with bamboo poles before a typhoon, move the sun to see that green ponkans are ripe even while their skin is green, sort them by size on a tilting board, turn them over to find bad ones, weigh one catty (600 grams) at a fruit stand, and share the segments with everyone.","inLanguage":"en","image":"https://tainanyo.tw/img/ponkan.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/ponkan.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"東山（臺南市東山區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"東山區"},"geo":{"@type":"GeoCoordinates","latitude":23.3262,"longitude":120.4036}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Ponkan Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of a Dongshan ponkan orchard"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between green and yellow peel"><button type="button" data-era="now" aria-pressed="true">Green</button><button type="button" data-era="past" aria-pressed="false">Yellow</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var BARK='#6E4A3A',LEAFC='#4E8A3A',LEAFD='#3C6E2C';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// ponkan的顏色：c 0（青綠）到 1（橘黃）
+function pcol(c){var a=[122,164,70],b=[240,150,46];return 'rgb('+a.map(function(v,k){return Math.round(v+(b[k]-v)*(c||0))}).join(',')+')'}
+// 一顆ponkan：扁扁圓圓、上面有一點點凸起和蒂頭、表面有SS的油胞
+function ponkan(x,y,s,c,bad){var col=pcol(c);
+  var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><path d="M-9 1C-9 -6 -5 -8 -2 -8.5Q0 -10 2 -8.5C5 -8 9 -6 9 1C9 7 5 9 0 9C-5 9 -9 7 -9 1Z" fill="'+col+'" stroke="rgba(60,50,20,.45)" stroke-width=".7"/>';
+  h+='<g fill="rgba(255,255,255,.35)"><circle cx="-4" cy="-2" r=".6"/><circle cx="3" cy="-4" r=".6"/><circle cx="5" cy="2" r=".6"/><circle cx="-2" cy="4" r=".6"/><circle cx="1" cy="0" r=".6"/></g>';
+  h+='<path d="M-5 -3Q-6 1 -4 4" stroke="#fff" stroke-opacity=".45" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M0 -9L-2.4 -10.6M0 -9L2.4 -10.6M0 -9L0 -11.6" stroke="#3C6E2C" stroke-width="1.1" stroke-linecap="round"/>';
+  if(bad)h+='<ellipse cx="2" cy="4" rx="4" ry="3" fill="#8A8A6A" opacity=".9"/><circle cx="1" cy="4" r="1" fill="#C8C8B0"/><circle cx="3.4" cy="3.4" r=".8" fill="#C8C8B0"/>';
+  return h+'</g>'}
+// ponkan樹（地圖上的S樹）；c 果子顏色
+function ptree(x,y,s,c){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M0 0V-12" stroke="'+BARK+'" stroke-width="3" stroke-linecap="round"/><ellipse cx="0" cy="-20" rx="15" ry="11" fill="'+LEAFC+'"/><ellipse cx="-5" cy="-23" rx="8" ry="6" fill="#5E9A46"/>';
+  [[-8,-18],[6,-22],[1,-14],[9,-15],[-3,-26]].forEach(function(p){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.4" fill="'+pcol(c)+'"/>'});
+  return h+'</g>'}
+var ICON={
+  pole:'<path d="M-8 10L6 -9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M-10 -7Q0 -12 10 -6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-4" cy="-4" r="2.6" fill="#fff"/>',
+  sun:'<circle r="5" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 -10V-7M0 7V10M-10 0H-7M7 0H10M-7 -7l2 2M5 5l2 2M-7 7l2 -2M5 -5l2 -2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+  sieve:'<rect x="-10" y="-6" width="20" height="12" rx="2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="-5" cy="0" r="2" fill="#fff"/><circle cx="1" cy="0" r="2.6" fill="#fff"/><circle cx="7" cy="0" r="1.4" fill="#fff"/>',
+  box:'<path d="M-10 -3H10V9H-10Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-10 -3L-6 -9H6L10 -3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M-4 3H4" stroke="#fff" stroke-width="1.8"/>',
+  scale:'<path d="M-10 8H10L8 2H-8Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cy="-4" r="5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M0 -4L3 -7" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+  share:'<circle r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 0V-9M0 0L7.8 4.5M0 0L-7.8 4.5" stroke="#fff" stroke-width="1.8"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2F1E4" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="170" width="1200" height="60" fill="#D8DDB8"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F2F1E4" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="34" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#F2F1E4" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="188" font-size="14" font-weight="700" fill="#5E7A30" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：DongshanOrchard，山腳有Home和路邊的水果攤；「Green」果子綠綠的、「Yellow」果子黃黃的
+var STOPS=[{lv:1,n:'Orchard',x:560,y:170,k:'pole'},{lv:2,n:'Ripe',x:360,y:150,k:'tree'},{lv:3,n:'Sizes',x:200,y:270,k:'sieve'},{lv:4,n:'Packing',x:330,y:370,k:'box'},{lv:5,n:'Stall',x:540,y:380,k:'stall'},{lv:6,n:'Home',x:680,y:300,k:'home'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='pole')return t+ptree(0,16,1.5,0)+'<path d="M18 16L6 -14" stroke="#B89A5A" stroke-width="2.6" stroke-linecap="round"/></g>';
+  if(s.k==='tree')return t+ptree(0,16,1.5,0)+'<circle cx="24" cy="-24" r="8" fill="#F7D35A"/></g>';
+  if(s.k==='sieve')return t+'<path d="M-26 -2L26 6" stroke="#8A6A3A" stroke-width="5" stroke-linecap="round"/><circle cx="-8" cy="1" r="2.6" fill="#5A3E2B"/><circle cx="8" cy="3.6" r="3.6" fill="#5A3E2B"/>'+ponkan(-18,-10,.8,.2)+ponkan(14,-6,.9,.1)+'<path d="M-20 4V16M20 8V16" stroke="#8A6A3A" stroke-width="2.4"/></g>';
+  if(s.k==='box')return t+'<path d="M-20 -6H20V14H-20Z" fill="#D8B27A" stroke="#8A6A3A" stroke-width="1.4"/>'+ponkan(-10,-9,.8,.1)+ponkan(0,-10,.8,.2)+ponkan(10,-9,.8,.1)+'<text y="8" font-size="9" font-weight="700" fill="#6C2024" text-anchor="middle">ponkan</text></g>';
+  if(s.k==='stall')return t+'<path d="M-24 -10H24L20 -20H-20Z" fill="#DB2E27"/><path d="M-20 -10V14M20 -10V14" stroke="#8A6A3A" stroke-width="2.4"/><path d="M-22 4H22V10H-22Z" fill="#B88A55"/>'+ponkan(-10,-1,.7,.1)+ponkan(0,-2,.7,.3)+ponkan(10,-1,.7,.1)+'</g>';
+  return t+'<path d="M-20 -2L0 -18L20 -2V16H-20Z" fill="#FFF8EC" stroke="#8A6A3A" stroke-width="1.6"/><path d="M-24 0L0 -21L24 0" stroke="#B8463A" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="-5" y="4" width="10" height="12" fill="#8A6A3A"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#CBD8A6"/><path d="M-400 120Q0 20 260 80Q460 -20 700 60Q900 10 1200 60V-300H-400Z" fill="#9EB880"/><path d="M-400 60Q100 -60 400 10Q620 -80 1200 0V-300H-400Z" fill="#86A46C"/><g id="trees"></g>';
+  // 山腳的S路
+  h+='<path d="M-400 470Q100 420 330 430Q560 440 820 400Q1000 380 1200 400" stroke="#EDE3CC" stroke-width="14" fill="none"/>';
+  h+='<path d="M200 300Q260 340 330 370Q440 400 540 390Q620 350 680 310" stroke="#F3EBD8" stroke-width="8" fill="none" stroke-dasharray="2 0"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||'#CBD8A6')+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Dongshan',440,260,26,'#7A4A2E')+T('Orchard',380,40,15,'#3C5E2A','#86A46C')+T('longan trees',720,140,13,'#4E5E3A','#9EB880');
+  h+='<g transform="translate(90 400)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+='<g id="past"><g id="frPast"></g>'+T('Cooler days turn the peel yellow',420,520,15,'#6C2024')+'</g>';
+  h+='<g id="now"><g id="frNow"></g>'+T('October: green outside, ripe inside',420,520,15,'#6C2024')+'</g>';
+  h+=T('Picture map, not to scale',420,546,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+24)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+24)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+34)+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function near(x,y,w,hh){return STOPS.some(function(s){return Math.abs(s.x-x)<w&&Math.abs(s.y-y)<hh})}
+function decorate(){
+  var r=rnd(23),p='',q='';
+  for(var x=10;x<820;x+=34)for(var y=60;y<430;y+=30){
+    var cx=x+(r()-.5)*12,cy=y+(r()-.5)*10;
+    if(near(cx,cy,64,70))continue;
+    if(Math.abs(cx-380)<80&&Math.abs(cy-36)<22)continue;
+    if(Math.abs(cx-440)<54&&Math.abs(cy-252)<24)continue;
+    if(Math.abs(cx-90)<30&&Math.abs(cy-400)<30)continue;
+    if(cy>300&&r()<.5)continue;
+    if(r()<.42)continue;
+    var lg=cx>660&&cy<200;
+    if(lg){var lt='<g transform="translate('+f1(cx)+' '+f1(cy+12)+')"><path d="M0 0V-10" stroke="'+BARK+'" stroke-width="3"/><ellipse cy="-20" rx="16" ry="12" fill="'+LEAFD+'"/></g>';q+=lt;p+=lt;continue}
+    q+=ptree(cx,cy+12,.9,0);p+=ptree(cx,cy+12,.9,1);
+  }
+  map.querySelector('#frPast').innerHTML=p;
+  map.querySelector('#frNow').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[60,-20,660,660],kick:'Ponkan Mission',h:'Green and ready!',
+   html:'<p>It’s fall in <b>Dongshan</b> in eastern Tainan. A kind of tangerine called a <b>ponkan</b> grows on these hills. It’s big now, but the skin is still <b>green</b>!</p><p>Meet Dongshan’s famous <b>green ponkan</b>, one of the first tangerines on sale each fall.</p><p class="task">Join <b>Uncle</b> as he protects his trees before a typhoon and shares the fruit at home. Earn a stamp at each stop!</p>',
+   after:'<p class="note">Switch between <b>green and yellow</b> at the top right to see how cool weather changes the peel.<br>For grown-ups: Green ponkans usually reach markets in October and November, then turn yellow-green. Dates vary. Ask permission before entering orchards.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Hillside orchard in early October',h:'A typhoon is coming',
+   html:'<p>It’s early October. Almost picking time, and a <b>typhoon</b> is on its way!</p><p>Shake a branch and heavy fruit <b>falls everywhere</b>. A <b>windbreak net</b> won’t work on this slope. Uncle brings <b>bamboo poles</b> at dawn to prop up the branches.</p><p class="note">For grown-ups: In October 2023, PTS Taiwanese News reported that Dongshan farmers used bamboo before Typhoon Koinu. Growers described fruit falling easily and the difficulty of using nets on slopes.</p>',
+   task:'Swing the <b>top of a pole</b> under a <b>bending branch</b>. Support all three!',game:'pole',stamp:['pole','Propped up'],
+   win:'All three steady! Fewer ponkans will fall in the wind.',
+   why:['Why do typhoons knock fruit down?','<b>Big, heavy</b> fruit hangs from thin branches. When wind shakes them, the fruit flies off.'],
+   q:{t:'How do hillside growers protect trees before a typhoon?',o:['Prop branches up with bamboo','Cut down all the trees','Do nothing'],a:0,hint:'What did you just help Uncle do?',
+      e:'Right! <b>Bamboo poles</b> steady the branches so fewer fruits fall.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Green in October',h:'Green. Can we eat it?',
+   html:'<p>The storm has passed. In the sunshine the peel still looks <b>green</b>. Is it ripe?</p><p>“It’s already <b>sweet</b>!” Uncle laughs. October is still hot in southern Taiwan. The fruit ripens before the green fades.</p><p class="note">For grown-ups: Reports describe green and yellow ponkans as the same variety. Heat keeps the peel green in October. It gradually turns yellow-green from November.</p>',
+   task:'Drag the <b>sun</b> along the <b>arc</b> from left to right to pass one day. Try <b>5 days</b>. How sweet is it now?',game:'sun',stamp:['sun','Ripe'],
+   win:'Five days later, sweet inside and still green outside. Time to pick!',
+   why:['When does the peel turn yellow?','As it gets <b>cooler</b>, green fades to <b>yellow-green</b>, then yellow.'],
+   q:{t:'Can you eat a green ponkan?',o:['Yes, it’s ripe inside','No, green always means sour','Wait until it turns black'],a:0,hint:'It got sweeter each day but stayed green.',
+      e:'Yes! A <b>green ponkan</b> is <b>ripe inside</b>, sweet and tangy.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Sorting by size',h:'Large, medium, small',
+   html:'<p>Uncle groups ponkans of <b>similar size</b> to help shoppers choose.</p><p>His sloping <b>sorting board</b> has <b>holes</b> from small to large. Little ponkans fall through first.</p><p class="note">For grown-ups: The board is illustrative. Many packing centers now sort by machine.</p>',
+   task:'<b>Drag right</b> to tilt the board. Roll <b>8 ponkans</b> into the holes. Drag left to roll back.',game:'tilt',stamp:['sieve','Sorted'],
+   win:'All eight sorted into small, medium and large baskets!',
+   why:['Why sell different sizes separately?','A box of <b>similar sizes</b> looks neat and shoppers know what they’re getting.'],
+   q:{t:'Which green ponkans tend to taste less sour?',o:['Large ones','Small ones','The smallest, greenest ones'],a:0,hint:'Farm experts say larger green ponkans tend to be less sour.',
+      e:'Yes! <b>Large ones</b>, about two or three per 600 g, tend to be less sour.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Packing',h:'Flip and check',
+   html:'<p>Pretty on top, but the <b>bottom</b> may be bruised or <b>moldy</b>.</p><p>One bad fruit can spoil its neighbors in the box.</p><p class="note">For grown-ups: The Agriculture and Food Agency advises against stacking citrus under pressure. Remove moldy or damaged fruit.</p>',
+   task:'<b>Tap</b> to <b>flip</b> each ponkan. Good ones go into the box. Leave bad ones on the table. Check all eight!',game:'flip',stamp:['box','Checked'],
+   win:'Eight checked! Good ones packed and two bad ones left out.',
+   why:['Why keep stacks low?','The peel is <b>soft</b>. Too many layers bruise the bottom fruit. <b>Mold</b> grows easily on bruises.']},
+  {cam:[0,0,300,225],kick:'Level 5 · Roadside fruit stall',h:'Exactly one catty',
+   html:'<p>At the <b>fruit stall</b> below the hill, a shopper asks for <b>one catty</b> (600 g) of ponkans.</p><p>In Taiwan <b>one catty</b> is 600 grams. Aim for the <b>green</b> on the scale.</p>',
+   task:'Drag ponkans <b>onto the scale</b> one by one. Aim for <b>green</b>, about 600 g. Too heavy? <b>Drag one back</b> to the basket.',game:'weigh',stamp:['scale','Exactly one catty'],
+   win:'One catty! Just two or three big ones will do.',
+   why:['Why the name ponkan?','<b>One story</b> links it to a Taiwanese word for the <b>puffy</b> peel, as if it’s full of air.'],
+   q:{t:'Where should you store ponkans?',o:['A cool, airy spot','In the fridge','In the sun'],a:0,hint:'The Agriculture and Food Agency says the fridge can dry them out and make them shrivel.',
+      e:'Yes! Store them somewhere <b>cool and airy</b>, out of the fridge. Sour fruit mellows after a few days.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Uncle’s home',h:'Enough for everyone',
+   html:'<p>At home, Uncle peels a ponkan. Look at all the <b>juicy wedges</b>!</p><p>There are <b>four of you</b>. Uncle, Auntie, your cousin and you. Let’s <b>share</b>!</p><p class="note">For grown-ups: The number of wedges varies. This game uses 12.</p>',
+   task:'Drag wedges onto <b>4 plates</b>. Give everyone the <b>same number</b>!',game:'share',stamp:['share','Shared'],
+   win:'Twelve wedges on four plates. Three each! Sweet, tangy and delicious!',
+   why:['What can we do with the peel?','<b>Sun-dry</b> it to make <b>chenpi</b>, dried citrus peel for cooking.'],
+   q:{t:'Twelve wedges for four people. How many each?',o:['3 wedges','4 wedges','2 wedges'],a:0,hint:'Count the wedges on each plate.',
+      e:'Yes! <b>Three wedges</b> each.'}},
+  {cam:[60,-20,660,660],kick:'Mission complete',h:'Dongshan’s green ponkans',
+   html:'<p>You supported the branches, watched fruit sweeten, sorted it, checked underneath, weighed one catty and shared it. Try a green ponkan when you visit Dongshan in fall!</p>',game:'end'}
+];
+
+
+/* ---------- 詞卡：點粗體字跳出S圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的M間 ---------- */
+var W_SKY='#E6F2E0',W_LAND='#F1E6CC';
+var WORDS={
+  'ponkan':['A round, slightly flat tangerine. Its name may come from its <b>puffy</b> skin.',ponkan(-12,0,1,.9)+ponkan(14,2,1,.2),W_SKY],
+  'green ponkan':['Dongshan’s early fall tangerine. The peel is green but the inside is sweet and ripe.',ponkan(0,0,1,0),W_SKY],
+  'windbreak net':['A big net to block wind around an orchard. It won’t work on this hillside.','<path d="M-36 30V-26M0 30V-26M36 30V-26" stroke="#7A5A3A" stroke-width="3"/>'+(function(){var h='';for(var k=-24;k<=26;k+=6)h+='<path d="M-36 '+k+'H36" stroke="#5A8A5A" stroke-width=".8"/>';for(var x=-36;x<=36;x+=6)h+='<path d="M'+x+' -26V30" stroke="#5A8A5A" stroke-width=".8"/>';return h})(),W_SKY],
+  'sorting board':['A sloping board with holes. Little fruit falls through first, big fruit rolls farther.','<g transform="rotate(-12)"><rect x="-44" y="-6" width="88" height="10" rx="2" fill="#C8A878" stroke="#8A6A4A"/><circle cx="-24" cy="-1" r="4" fill="#5A4030"/><circle cx="0" cy="-1" r="6" fill="#5A4030"/><circle cx="26" cy="-1" r="8" fill="#5A4030"/></g>'+ponkan(-20,-18,.5,.3)+ponkan(10,-20,.6,.3),W_LAND],
+  'one catty':['A common unit of weight in Taiwan. It equals <b>600 grams</b>.','<rect x="-30" y="10" width="60" height="14" rx="3" fill="#B8B8B0"/><path d="M-26 -30H26V6H-26Z" fill="#F4F4EC" stroke="#8A8A84" stroke-width="2"/><path d="M-18 -12A18 18 0 0 1 18 -12" stroke="#3F6B2E" stroke-width="3" fill="none"/><path d="M0 2L6 -18" stroke="#DB2E27" stroke-width="2"/><text x="0" y="-20" font-size="8" font-weight="900" fill="#2A2020" text-anchor="middle">600</text>'+ponkan(-14,-34,.4,.3)+ponkan(4,-36,.4,.3),W_LAND],
+  'chenpi':['Ponkan peel dried in the sun.','<path d="M-30 -8Q-20 -20 -6 -14Q-8 0 -24 4Q-34 2 -30 -8Z" fill="#B8762E"/><path d="M4 -4Q14 -18 28 -10Q28 4 12 8Q2 6 4 -4Z" fill="#A86A2A"/><path d="M-14 12Q-4 6 6 14Q0 24 -12 22Z" fill="#C0803A"/>',W_LAND]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0": [["Dongshan District", "Dongshan District, Tainan"]]};
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-ponkan';
+var NOTE='For grown-ups: Green ponkans are usually sold in October and November. They turn yellow later. Dates vary. Ask before entering orchards.<br>Sources: UDN Health (Jan 31, 2024), citing the Agriculture and Food Agency on season, size and storage. PTS Taiwanese News (Oct 4, 2023) on bamboo supports and windbreaks. Smile Taiwan on Dongshan’s early crop. Everyday Health on a possible name origin. Ministry of Agriculture, Agricultural Policy and Affairs, on green ponkans at the coffee festival. Map not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var half='<g transform="translate(232 112)"><circle r="34" fill="'+pcol(.05)+'" stroke="#5E7A30" stroke-width="1.2"/><circle r="29" fill="#FFF3D8"/>';
+    for(var k=0;k<10;k++){var a=k*.628;half+='<path d="M0 0L'+f1(Math.cos(a)*27)+' '+f1(Math.sin(a)*27)+'A27 27 0 0 1 '+f1(Math.cos(a+.628)*27)+' '+f1(Math.sin(a+.628)*27)+'Z" fill="#F4A23A" stroke="#FFF3D8" stroke-width="1.6"/>'}
+    half+='<circle r="3" fill="#FFF3D8"/></g>';
+    var art=ponkan(100,108,5,.05)+half;
+    setScene(idCard('green ponkan','Dongshan · Green in Oct–Nov',art,[['Green peel',66,160,84,140],['Stem on top',100,64,100,58],['Ripe inside',236,66,240,90]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：按住竹竿上面那一頭轉角度，頂住彎下來的樹枝 */
+  pole:function(area,i,l){
+    var D=Math.PI/180,P=[{bx:40,by:172,tx:100,ty:96,a:-8*D},{bx:290,by:172,tx:222,ty:96,a:-172*D},{bx:210,by:172,tx:148,ty:64,a:-160*D}],held=null,done=false,n=0,raf=0,t0=performance.now();
+    P.forEach(function(p){p.L=Math.hypot(p.tx-p.bx,p.ty-p.by);p.ta=Math.atan2(p.ty-p.by,p.tx-p.bx);p.ok=false});
+    var BR=[{s:0,ex:56,ey:114},{s:1,ex:266,ey:114},{s:2,ex:116,ey:72}];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#D6DEE2"><rect x="-400" y="170" width="1200" height="80" fill="#9EB880"/><g id="wd"></g>'+
+      '<path d="M160 172V122" stroke="'+BARK+'" stroke-width="9" stroke-linecap="round"/><g id="br"></g><g id="pl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),brG=svg.querySelector('#br'),plG=svg.querySelector('#pl'),wd=svg.querySelector('#wd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function top(p){return {x:p.bx+Math.cos(p.a)*p.L,y:p.by+Math.sin(p.a)*p.L}}
+    (function loop(now){var T=(now-t0)/1000,h='',g='';
+      BR.forEach(function(b,k){var p=P[b.s],sw=p.ok?Math.sin(T*3+k)*1:Math.sin(T*4+k*2)*5,sy=p.ty+(p.ok?0:12)+sw*.6,ex=b.ex+sw,ey=b.ey+(p.ok?0:14)+sw;
+        h+='<path d="M160 122Q'+f1((160+p.tx)/2)+' '+f1(Math.min(122,sy)-6)+' '+f1(p.tx)+' '+f1(sy)+'T'+f1(ex)+' '+f1(ey)+'" stroke="'+BARK+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
+        h+='<ellipse cx="'+f1(ex)+'" cy="'+f1(ey-8)+'" rx="18" ry="9" fill="'+LEAFC+'"/>';
+        [[.35,0],[.7,0],[1,0]].forEach(function(q,j){var x=p.tx+(ex-p.tx)*q[0],y=sy+(ey-sy)*q[0];h+='<path d="M'+f1(x)+' '+f1(y)+'v6" stroke="#5E7A30" stroke-width="1.2"/>'+ponkan(x,y+14,1.3,.05)});
+      });
+      brG.innerHTML=h;
+      P.forEach(function(p){var e=top(p);g+='<path d="M'+p.bx+' '+p.by+'L'+f1(e.x)+' '+f1(e.y)+'" stroke="#B89A5A" stroke-width="5" stroke-linecap="round"/><path d="M'+p.bx+' '+p.by+'L'+f1(e.x)+' '+f1(e.y)+'" stroke="#D8C08A" stroke-width="1.6" stroke-dasharray="2 10"/>';
+        if(!p.ok)g+='<circle cx="'+f1(p.tx)+'" cy="'+f1(p.ty)+'" r="9" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/><circle cx="'+f1(e.x)+'" cy="'+f1(e.y)+'" r="'+(held===p?11:9)+'" fill="#fff" fill-opacity=".85" stroke="#6C2024" stroke-width="2"/>';
+        else g+='<path d="M'+f1(p.tx-6)+' '+f1(p.ty-2)+'L'+f1(p.tx+6)+' '+f1(p.ty+2)+'" stroke="#8A6A3A" stroke-width="3"/>'});
+      plG.innerHTML=g;
+      wd.innerHTML=done?'':[0,1,2].map(function(k){var x=((T*120+k*130)%440)-60;return '<path d="M'+f1(x)+' '+(30+k*22)+'q20 -8 40 0t40 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>'}).join('');
+      raf=requestAnimationFrame(loop)})(t0);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function lock(p){p.ok=true;p.a=p.ta;n++;bar.style.width=(n/3*100)+'%';
+      if(n>=3){done=true;say(msg,'All steady!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},900)}else say(msg,'Steady! Just '+(3-n)+' more.')}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=null;var bd=30;P.forEach(function(q){if(q.ok)return;var e=top(q),d=Math.hypot(p.x-e.x,p.y-e.y);if(d<bd){bd=d;held=q}});if(!held)say(msg,'Hold the white ring at the <b>top of the pole</b>.',1);return}
+      if(!held)return;
+      if(t==='move'){var a=Math.atan2(p.y-held.by,p.x-held.bx);a=Math.max(-175*D,Math.min(-5*D,a));held.a=a;if(Math.abs(a-held.ta)<7*D){var q=held;held=null;lock(q)}return}
+      if(t==='up'){if(held)say(msg,'Turn until the white ring touches the <b>red dotted circle</b> under the branch.',1);held=null}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to prop up a branch');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var q=P.filter(function(o){return !o.ok})[0];if(q)lock(q)}});
+    later(function(){if(!n&&!done)say(msg,'Hold the <b>white ring</b> and turn it like a clock hand toward the <b>red dotted circle</b>.')},8000);
+  },
+
+  /* 第 2 關：沿著天空的弧線拖太陽，讓一天一天過去，ponkan裡面變甜 */
+  sun:function(area,i,l){
+    var u=.05,held=false,days=0,N=5,done=false,night=0,raf=0,last=performance.now();
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEFF6"><rect id="sk" x="-400" y="-300" width="1200" height="470" fill="#DCEFF6"/><rect x="-400" y="170" width="1200" height="80" fill="#9EB880"/>'+
+      '<path d="M40 165A130 117 0 0 1 280 165" stroke="#BD9558" stroke-width="2" stroke-dasharray="5 6" fill="none"/>'+
+      '<path d="M86 172V128" stroke="'+BARK+'" stroke-width="7" stroke-linecap="round"/><ellipse cx="86" cy="112" rx="40" ry="28" fill="'+LEAFC+'"/><ellipse cx="74" cy="104" rx="20" ry="13" fill="#5E9A46"/>'+
+      '<g id="fr"></g><g id="cut"></g><text id="dt" x="160" y="186" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle"></text><g id="sn"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sk=svg.querySelector('#sk'),fr=svg.querySelector('#fr'),cut=svg.querySelector('#cut'),dt=svg.querySelector('#dt'),sn=svg.querySelector('#sn');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function pos(v){var a=Math.PI*(1-v);return {x:160+Math.cos(a)*130,y:165-Math.sin(a)*117}}
+    (function loop(now){var d=Math.min(50,now-last)/1000;last=now;night=Math.max(0,night-d);
+      var sw=Math.min(1,(days+(held?u:0)*.9)/N),c=.04+sw*.08;
+      sk.setAttribute('fill',night>0?'#2E3A5A':'#DCEFF6');
+      fr.innerHTML=[[64,118],[100,124],[82,98],[110,104]].map(function(q){return ponkan(q[0],q[1],1.5,c)}).join('');
+      var h='<g transform="translate(232 120)"><circle r="30" fill="'+pcol(c)+'" stroke="#5E7A30" stroke-width="1"/><circle r="25" fill="#FFF6E2"/>';
+      var fl='rgb('+[250,244,214].map(function(v,k){return Math.round(v+([244,162,58][k]-v)*sw)}).join(',')+')';
+      for(var k=0;k<10;k++){var a=k*.628;h+='<path d="M0 0L'+f1(Math.cos(a)*23)+' '+f1(Math.sin(a)*23)+'A23 23 0 0 1 '+f1(Math.cos(a+.628)*23)+' '+f1(Math.sin(a+.628)*23)+'Z" fill="'+fl+'" stroke="#FFF6E2" stroke-width="1.4"/>'}
+      h+='<text y="-36" font-size="14" font-weight="700" fill="#5A3E2B" text-anchor="middle">Inside</text><rect x="-30" y="36" width="60" height="8" rx="4" fill="#EFE6D8"/><rect x="-30" y="36" width="'+f1(60*sw)+'" height="8" rx="4" fill="#E8902E"/><text x="-36" y="44" font-size="13" fill="#5A3E2B" text-anchor="end">Sweetness</text></g>';
+      cut.innerHTML=h;
+      dt.textContent=night>0?'Night falls. Day '+days+' is over.':(days<N?'Day '+(days+1)+'':'5 days later');
+      var p=pos(u);sn.innerHTML=night>0||done?'':'<g transform="translate('+f1(p.x)+' '+f1(p.y)+')"><circle r="'+(held?18:15)+'" fill="#F7D35A" stroke="#E8A82E" stroke-width="2"/>'+[0,1,2,3,4,5,6,7].map(function(k){var a=k*.785;return '<path d="M'+f1(Math.cos(a)*19)+' '+f1(Math.sin(a)*19)+'L'+f1(Math.cos(a)*24)+' '+f1(Math.sin(a)*24)+'" stroke="#E8A82E" stroke-width="2" stroke-linecap="round"/>'}).join('')+'</g>';
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function day(){days++;held=false;u=.05;night=reduce?0:.8;bar.style.width=(days/N*100)+'%';
+      if(days>=N){done=true;say(msg,'Five days later, cut it open. So sweet!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1000)}
+      else say(msg,'Sweeter but still green! Drag the sun again. Just '+(N-days)+' more to go.')}
+    drag(svg,function(t,p){
+      if(done||night>0)return;
+      if(t==='down'){var q=pos(u);held=Math.hypot(p.x-q.x,p.y-q.y)<34;if(!held)say(msg,'Hold the <b>sun</b> and follow the dotted line right.',1);return}
+      if(!held)return;
+      if(t==='move'){var a=Math.atan2((165-p.y)/117,(p.x-160)/130);if(a<-Math.PI/2)a+=2*Math.PI;var v=1-a/Math.PI;if(v>u&&v<u+.2)u=Math.min(.95,v);if(u>=.95)day();return}
+      if(t==='up')held=false;
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to pass one day');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();day()}});
+    later(function(){if(!days&&!done)say(msg,'Drag the <b>sun</b> from the lower left up and right along the gold <b>dotted line</b>.')},8000);
+  },
+
+  /* 第 3 關：左右拖讓sorting board斜一邊，ponkan滾過去，掉進LS剛好的洞 */
+  tilt:function(area,i,l){
+    var R=[8,10.5,13],H=[{x:112,w:20,n:'S'},{x:182,w:26,n:'M'},{x:252,w:32,n:'L'}],B=[],tl=0,sx=0,held=false,done=false,n=0,raf=0,last=performance.now(),fall=[];
+    [2,0,1,0,2,1,0,2].forEach(function(z){B.push({z:z,r:R[z],x:0,v:0,in:false,q:true})});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F3EEE4"><rect x="-400" y="174" width="1200" height="80" fill="#C9B29A"/>';
+    H.forEach(function(h){s+='<path d="M'+(h.x-22)+' 150H'+(h.x+22)+'L'+(h.x+18)+' 176H'+(h.x-18)+'Z" fill="#B88A55" stroke="#7A5530" stroke-width="1.2"/><text x="'+h.x+'" y="168" font-size="15" font-weight="900" fill="#fff" text-anchor="middle">'+h.n+'</text>'});
+    s+='<path d="M14 60H76L72 84H18Z" fill="#B88A55" stroke="#7A5530" stroke-width="1.2"/><g id="qu"></g><g id="in"></g><g id="bd"></g><g id="bl"></g><g id="fl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bd=svg.querySelector('#bd'),bl=svg.querySelector('#bl'),flG=svg.querySelector('#fl'),inG=svg.querySelector('#in'),qu=svg.querySelector('#qu');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var cnt=[0,0,0],ANG=7*Math.PI/180;
+    function by(x){return 100+(x-160)*Math.tan(tl*ANG)}
+    (function loop(now){var d=Math.min(40,now-last)/1000;last=now;
+      var Q=B.filter(function(b){return b.q});if(Q.length&&!B.some(function(b){return !b.q&&!b.in&&b.x-b.r<64})){Q[0].q=false;Q[0].x=23+Q[0].r;Q[0].v=0;Q.shift()}
+      qu.innerHTML=Q.map(function(b,k){return ponkan(26+(k%4)*13,58-Math.floor(k/4)*9,b.r/12,.12)}).join('');
+      B.forEach(function(b){if(b.in||b.q)return;b.px=b.x;b.v+=260*Math.sin(tl*ANG)/Math.sin(ANG)*d;b.v*=held?.992:.9;b.v=Math.max(-160,Math.min(160,b.v));b.x+=b.v*d});
+      var live=B.filter(function(b){return !b.in&&!b.q}).sort(function(a,b){return a.x-b.x});
+      for(var k=0;k<live.length;k++){var b=live[k];if(k===0)b.x=Math.max(22+b.r,b.x);else{var a=live[k-1];if(b.x<a.x+a.r+b.r){var m=(a.x+a.r+b.r-b.x);if(b.v<a.v){var vv=(a.v+b.v)/2;a.v=b.v=vv}b.x+=m}}}
+      for(k=live.length-1;k>=0;k--){b=live[k];var lim=k===live.length-1?298-b.r:live[k+1].x-live[k+1].r-b.r;if(b.x>lim){b.x=lim;if(b.v>0)b.v=0}}
+      live.forEach(function(b){H.forEach(function(h,j){if(!b.in&&j===b.z&&h.x>=Math.min(b.px,b.x)-7&&h.x<=Math.max(b.px,b.x)+7){b.in=true;fall.push({b:b,x:b.x,y:by(b.x)-b.r,j:j,t:0})}})});
+      fall=fall.filter(function(f){f.t+=d/.4;if(f.t>=1){cnt[f.j]++;n++;bar.style.width=(n/8*100)+'%';if(n>=8&&!done){done=true;say(msg,'Sorted!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},900)}return false}return true});
+      bd.innerHTML='<g transform="rotate('+f1(tl*7)+' 160 100)"><rect x="20" y="100" width="282" height="8" rx="3" fill="#A8794A" stroke="#7A5530" stroke-width="1.2"/>'+H.map(function(h){return '<rect x="'+(h.x-h.w/2)+'" y="99" width="'+h.w+'" height="10" fill="#4A3020"/>'}).join('')+'<rect x="16" y="78" width="6" height="30" fill="#7A5530"/><rect x="298" y="78" width="6" height="30" fill="#7A5530"/></g>';
+      bl.innerHTML=live.map(function(b){return ponkan(b.x,by(b.x)-b.r+1,b.r/9.2,.12)}).join('');
+      flG.innerHTML=fall.map(function(f){return ponkan(f.x,f.y+(150-f.y)*f.t,f.b.r/9.2,.12)}).join('');
+      inG.innerHTML=H.map(function(h,j){var o='';for(var q=0;q<cnt[j];q++)o+=ponkan(h.x-12+(q%3)*12,146-Math.floor(q/3)*8,R[j]/12,.12);return o}).join('');
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=true;sx=p.x;return}
+      if(!held)return;
+      if(t==='move'){tl=Math.max(-1,Math.min(1,(p.x-sx)/60));return}
+      if(t==='up'){held=false;tl=0}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Hold the arrow keys to tilt or press Enter to sort all');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='ArrowRight'){held=true;tl=1}else if(e.key==='ArrowLeft'){held=true;tl=-1}else if(e.key==='Enter'||e.key===' '){e.preventDefault();B.forEach(function(b){if(!b.in){b.in=true;b.q=false;fall.push({b:b,x:H[b.z].x,y:96,j:b.z,t:0})}})}});
+    svg.addEventListener('keyup',function(){held=false;tl=0});
+    later(function(){if(!n&&!done)say(msg,'Drag a little <b>right</b> to tilt the board. Let go to level it.')},7000);
+  },
+
+  /* 第 4 關：點一下把ponkan翻過來，看底下有沒有壞 */
+  flip:function(area,i,l){
+    var F=[],BAD=[2,5],done=false,n=0,good=0,raf=0,last=performance.now();
+    for(var k=0;k<8;k++)F.push({x:44+(k%4)*52,y:k<4?82:134,bad:BAD.indexOf(k)>=0,st:0,t:0});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE2"><rect x="-400" y="168" width="1200" height="80" fill="#C9B29A"/><rect x="14" y="52" width="210" height="112" rx="6" fill="#E9D8BA" stroke="#BD9558" stroke-width="1.4"/>'+
+      '<path d="M238 104H302V164H238Z" fill="#D8B27A" stroke="#8A6A3A" stroke-width="1.6"/><path d="M238 104L246 90H294L302 104" fill="#E8C690" stroke="#8A6A3A" stroke-width="1.4"/><text x="270" y="150" font-size="15" font-weight="900" fill="#6C2024" text-anchor="middle">ponkan</text><g id="bx"></g><g id="fr"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fr=svg.querySelector('#fr'),bx=svg.querySelector('#bx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function under(x,y,s,bad){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><circle r="9" fill="'+pcol(.15)+'" stroke="rgba(60,50,20,.45)" stroke-width=".7"/><circle r="1.2" fill="#8A9A4A"/>'+(bad?'<ellipse cx="2" cy="1" rx="5.5" ry="4.5" fill="#8A8A6A"/><circle cx="1" cy="0" r="1.4" fill="#D8D8C0"/><circle cx="4" cy="2" r="1.1" fill="#D8D8C0"/><circle cx="-1" cy="3" r=".9" fill="#D8D8C0"/>':'')+'</g>'}
+    (function loop(now){var d=Math.min(50,now-last)/1000;last=now;var h='';
+      F.forEach(function(f){if(f.st===1){f.t+=d/.35;if(f.t>=1){f.st=2;f.t=0;if(!f.bad)f.st=3}}else if(f.st===3){f.t+=d/.5;if(f.t>=1){f.st=4;good++;bx.innerHTML+=ponkan(250+((good-1)%4)*14,100-Math.floor((good-1)/4)*6,.8,.15)}}
+        if(f.st===0)h+=ponkan(f.x,f.y,2,.15);
+        else if(f.st===1){var sy=Math.abs(Math.cos(f.t*Math.PI));h+='<g transform="translate('+f.x+' '+f.y+') scale(1 '+f1(Math.max(.05,sy))+') translate('+(-f.x)+' '+(-f.y)+')">'+(f.t<.5?ponkan(f.x,f.y,2,.15):under(f.x,f.y,2,f.bad))+'</g>'}
+        else if(f.st===2)h+=under(f.x,f.y,2,1)+'<text x="'+f.x+'" y="'+(f.y+34)+'" font-size="14" font-weight="900" fill="#DB2E27" text-anchor="middle">Bad</text>';
+        else if(f.st===3){var q=f.t,x=f.x+(270-f.x)*q,y=f.y+(96-f.y)*q-Math.sin(q*Math.PI)*30;h+=under(x,y,2-q*1.2,0)}});
+      fr.innerHTML=h;raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function flip(f){f.st=1;f.t=0;n++;bar.style.width=(n/8*100)+'%';
+      if(f.bad)say(msg,'<b>Mold</b> underneath! Leave this one on the table.');else say(msg,'Looks good underneath. Into the box!');
+      if(n>=8){done=true;later(function(){say(msg,l.win);finish(i)},1300)}}
+    drag(svg,function(t,p){
+      if(done||t!=='down')return;var hit=null,bd=24;F.forEach(function(f){var d=Math.hypot(p.x-f.x,p.y-f.y);if(f.st===0&&d<bd){bd=d;hit=f}});
+      if(hit)flip(hit);else say(msg,'Tap a ponkan you <b>haven’t flipped</b>.',1);
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to flip one ponkan');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var f=F.filter(function(o){return !o.st})[0];if(f)flip(f)}});
+    later(function(){if(!n&&!done)say(msg,'<b>Tap</b> a ponkan on the table to flip it.')},7000);
+  },
+
+  /* 第 5 關：把ponkan拖到秤上，湊到Exactly one catty */
+  weigh:function(area,i,l){
+    var F=[{g:250,x:46,y:146},{g:180,x:92,y:150},{g:130,x:132,y:152},{g:230,x:64,y:112},{g:170,x:112,y:116}],SL=[[208,92],[236,90],[264,92],[222,74],[250,74]],held=null,off={x:0,y:0},done=false,shown=0,raf=0,last=performance.now();
+    F.forEach(function(f){f.hx=f.x;f.hy=f.y;f.on=false;f.s=Math.sqrt(f.g/150)*1.5});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F1EEE2"><rect x="-400" y="172" width="1200" height="80" fill="#C9B29A"/>'+
+      '<path d="M20 130H156L146 174H30Z" fill="#B88A55" stroke="#7A5530" stroke-width="1.4"/><path d="M26 140H150M28 152H148M30 164H146" stroke="#8A6438" stroke-width="1"/>'+
+      '<path d="M200 108H284V112H200Z" fill="#9AA6AE"/><path d="M242 112V120" stroke="#7A868E" stroke-width="5"/><rect x="198" y="118" width="88" height="56" rx="8" fill="#E2574C" stroke="#9A2A22" stroke-width="1.4"/>'+
+      '<circle cx="242" cy="147" r="25" fill="#fff" stroke="#9A2A22" stroke-width="1.2"/><g id="dl"></g><text x="242" y="186" font-size="13" font-weight="700" fill="#5A3E2B" text-anchor="middle" id="gt"></text><g id="fr"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fr=svg.querySelector('#fr'),dl=svg.querySelector('#dl'),gt=svg.querySelector('#gt');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function tot(){return F.reduce(function(a,f){return a+(f.on?f.g:0)},0)}
+    function arc(a0,a1,c){var p=function(a){return f1(242+Math.cos(a)*20)+' '+f1(147+Math.sin(a)*20)};return '<path d="M'+p(a0)+'A20 20 0 '+(a1-a0>Math.PI?1:0)+' 1 '+p(a1)+'" stroke="'+c+'" stroke-width="7" fill="none"/>'}
+    function ang(g){return -Math.PI*1.25+Math.min(1000,g)/1000*Math.PI*1.5}
+    (function loop(now){var d=Math.min(50,now-last)/1000;last=now;shown+=(tot()-shown)*Math.min(1,d*8);
+      var a=ang(shown);dl.innerHTML=arc(ang(0),ang(1000),'#EFE6D8')+arc(ang(560),ang(640),'#6FAE4A')+'<path d="M242 147L'+f1(242+Math.cos(a)*19)+' '+f1(147+Math.sin(a)*19)+'" stroke="#2A2020" stroke-width="2.4" stroke-linecap="round"/><circle cx="242" cy="147" r="3" fill="#2A2020"/>';
+      gt.textContent=Math.round(shown)+' g';
+      fr.innerHTML=F.filter(function(f){return f!==held}).concat(held?[held]:[]).map(function(f){return ponkan(f.x,f.y,f.s,.12)}).join('');
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function place(){var k=0;F.forEach(function(f){if(f.on){f.x=SL[k][0];f.y=SL[k][1];k++}else{f.x=f.hx;f.y=f.hy}})}
+    function check(){var g=tot();bar.style.width=f1(Math.min(1,g/600)*100)+'%';
+      if(g>=560&&g<=640){done=true;say(msg,'In the green! '+g+' g!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1000)}
+      else if(g>640)say(msg,g+' g. <b>Too heavy</b>! Swap one for a smaller one.',1);
+      else if(g>0)say(msg,g+' g. Still light. Add another.')}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=null;var bd=22;F.forEach(function(f){var d=Math.hypot(p.x-f.x,p.y-f.y);if(d<bd+f.s*3){bd=d;held=f}});if(held)off={x:p.x-held.x,y:p.y-held.y};else say(msg,'Hold a <b>ponkan</b>.',1);return}
+      if(!held)return;
+      if(t==='move'){held.x=p.x-off.x;held.y=p.y-off.y;return}
+      if(t==='up'){var f=held;held=null;var onS=f.x>190&&f.x<296&&f.y<130;f.on=onS;place();check()}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to weigh one catty');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();F.forEach(function(f){f.on=f.g===250||f.g===180||f.g===170});place();check()}});
+    later(function(){if(!tot()&&!done)say(msg,'Drag one from the basket to the <b>scale</b> on the right and let go.')},7000);
+  },
+
+  /* 第 6 關：把一瓣一瓣的ponkan平均分到 4 個盤子 */
+  share:function(area,i,l){
+    var PL=[{x:52,n:'Uncle'},{x:124,n:'Aunt'},{x:196,n:'Cousin'},{x:268,n:'You'}],S=[],held=null,off={x:0,y:0},done=false;
+    for(var k=0;k<12;k++){var a=k/12*Math.PI*2-Math.PI/2;S.push({hx:160+Math.cos(a)*40,hy:70+Math.sin(a)*40,r:a*180/Math.PI+90,p:-1})}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE6"><rect x="-400" y="172" width="1200" height="80" fill="#D6C2A2"/><circle cx="160" cy="70" r="56" fill="#fff" stroke="#D8C8B0" stroke-width="1.6"/>';
+    PL.forEach(function(q){s+='<ellipse cx="'+q.x+'" cy="146" rx="32" ry="14" fill="#fff" stroke="#BD9558" stroke-width="1.6"/><text x="'+q.x+'" y="178" font-size="15" font-weight="700" fill="#5A3E2B" text-anchor="middle">'+q.n+'</text>'});
+    s+='<g id="sg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sg=svg.querySelector('#sg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function seg(x,y,r,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(r)+') scale('+f1(s)+')"><path d="M0 -12C8 -8 8 8 0 12C-4 7 -4 -7 0 -12Z" fill="#F4A23A" stroke="#C8741E" stroke-width="1"/><path d="M1.5 -7Q3 0 1.5 7" stroke="#FFD08A" stroke-width="1.2" fill="none"/></g>'}
+    function layout(){PL.forEach(function(q,j){var m=S.filter(function(o){return o.p===j});m.forEach(function(o,k){o.x=q.x-16+(k%3)*16;o.y=144-Math.floor(k/3)*14;o.rr=90})});S.forEach(function(o){if(o.p<0&&o!==held){o.x=o.hx;o.y=o.hy;o.rr=o.r}})}
+    function draw(){sg.innerHTML=S.filter(function(o){return o!==held}).concat(held?[held]:[]).map(function(o){return seg(o.x,o.y,o.rr,o===held?1.6:(o.p<0?1.4:1.1))}).join('')}
+    layout();draw();
+    function check(){var c=PL.map(function(q,j){return S.filter(function(o){return o.p===j}).length}),m=c.reduce(function(a,b){return a+b},0);bar.style.width=(m/12*100)+'%';
+      if(m<12){say(msg,'Wedges on the plates: '+c.join(', ')+' in that order.');return}
+      if(c.every(function(v){return v===3})){done=true;say(msg,'Three each. All even!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},900)}
+      else say(msg,'Wedges on each plate: '+c.join(', ')+' — <b>Uneven</b>! Move one from a fuller plate to one with fewer.',1)}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=null;var bd=20;S.forEach(function(o){var d=Math.hypot(p.x-o.x,p.y-o.y);if(d<bd){bd=d;held=o}});if(held)off={x:p.x-held.x,y:p.y-held.y};else say(msg,'Hold a <b>wedge</b>.',1);return}
+      if(!held)return;
+      if(t==='move'){held.x=p.x-off.x;held.y=p.y-off.y;held.rr=90;draw();return}
+      if(t==='up'){var o=held;held=null;var to=-1;PL.forEach(function(q,j){if(Math.abs(o.x-q.x)<36&&o.y>118)to=j});o.p=to;layout();draw();check()}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to share equally');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();S.forEach(function(o,k){o.p=k%4});layout();draw();check()}});
+    later(function(){if(!S.some(function(o){return o.p>=0})&&!done)say(msg,'Drag a wedge from above to a <b>plate</b> below and let go.')},7000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

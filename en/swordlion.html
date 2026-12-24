@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sword Lion Mission · Anping Old Street</title>
+<meta name="description" content="Look for Sword Lions above the doors with Grandma. Spot a Wind Lion God on a roof, scare off a thief in a legend and give each lion a sword. Deliver a letter, set up a screen at Haishan Hall and design a house number sign.">
+<link rel="canonical" href="https://tainanyo.tw/en/swordlion.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/swordlion.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/swordlion.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/swordlion.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/swordlion.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/swordlion.html">
+<meta property="og:title" content="Sword Lion Mission · Anping Old Street">
+<meta property="og:description" content="Look for Sword Lions above the doors with Grandma. Spot a Wind Lion God on a roof, scare off a thief in a legend and give each lion a sword. Deliver a letter, set up a screen at Haishan Hall and design a house number sign.">
+<meta property="og:image" content="https://tainanyo.tw/img/swordlion.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sword Lion Mission · Anping Old Street">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Sword Lion Mission","url":"https://tainanyo.tw/en/swordlion.html","description":"Look for Sword Lions above the doors with Grandma. Spot a Wind Lion God on a roof, scare off a thief in a legend and give each lion a sword. Deliver a letter, set up a screen at Haishan Hall and design a house number sign.","inLanguage":"en","image":"https://tainanyo.tw/img/swordlion.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/swordlion.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"安平（臺南市安平區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"安平區"},"geo":{"@type":"GeoCoordinates","latitude":23.0016,"longitude":120.1605}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Sword Lion Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map of Anping Old Street"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Now and Then"><button type="button" data-era="now" aria-pressed="true">Now</button><button type="button" data-era="past" aria-pressed="false">Then</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#E6DCC4',SEA='#7EB8D6',SEA2='#5A9AC0',SAND='#EED9A4',SAND2='#D8BE84',WALL='#E8D8BC',WALL2='#B89A70',ROOF='#B8503A',ROOF2='#8A3A28',WOOD='#7A4A2A',LANE='#D8CCB0';
+var LRED='#C8402E',LBLK='#3E4A50',LYEL='#C89A50',MANE={'#C8402E':'#8A2A1E','#3E4A50':'#22292E','#C89A50':'#8A6A30'};
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 劍（從旁邊看）: dir 1 Handle on the left、劍尖朝right
+function sword(x,y,dir,len,rot){var L=len/2,h='<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+(rot||0)+') scale('+dir+' 1)">';
+  h+='<path d="M'+(-L+15)+' -2.8H'+(L-7)+'L'+L+' 0L'+(L-7)+' 2.8H'+(-L+15)+'Z" fill="#D8DCE0" stroke="#7A8088" stroke-width="1"/><path d="M'+(-L+16)+' 0H'+(L-9)+'" stroke="#9AA0A8" stroke-width=".8"/>';
+  h+='<rect x="'+(-L+13)+'" y="-6.5" width="3.4" height="13" rx="1.2" fill="#BD9558"/><rect x="'+(-L)+'" y="-2.6" width="14" height="5.2" rx="2.2" fill="'+WOOD+'"/>';
+  return h+'</g>'}
+// Sword Lion: o.c 臉的顏色、o.f 額頭（'King'、'Symbol'、''）、o.w 劍（'L' Handle on the left、'R' Handle on the right、'2' 兩把、'' 沒有）
+function lion(x,y,s,o){o=o||{};var c=o.c||LRED,m=MANE[c]||'#8A2A1E',h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')">';
+  for(var k=0;k<12;k++){var a=k*Math.PI/6;h+='<circle cx="'+f1(Math.cos(a)*22)+'" cy="'+f1(Math.sin(a)*22)+'" r="8.5" fill="'+m+'"/>'}
+  h+='<circle r="22" fill="'+c+'" stroke="'+m+'" stroke-width="1.6"/>';
+  if(o.f==='King')h+='<path d="M-6 -18H6M-5 -13.5H5M-6.5 -9H6.5M0 -18V-9" stroke="#FFE6A0" stroke-width="2" stroke-linecap="round"/>';
+  if(o.f==='Symbol')h+='<path d="M0 -20.5L5 -18.4L7 -13.5L5 -8.6L0 -6.5L-5 -8.6L-7 -13.5L-5 -18.4Z" fill="none" stroke="#FFE6A0" stroke-width="1.6"/><path d="M-3.4 -16H3.4M-3.4 -13.5H-.8M.8 -13.5H3.4M-3.4 -11H3.4" stroke="#FFE6A0" stroke-width="1.3"/>';
+  h+='<path d="M-15 -5Q-9 -9 -3 -5M3 -5Q9 -9 15 -5" stroke="'+K+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  h+='<circle cx="-8.5" cy="0" r="5" fill="#fff" stroke="'+K+'" stroke-width="1.2"/><circle cx="8.5" cy="0" r="5" fill="#fff" stroke="'+K+'" stroke-width="1.2"/><circle cx="-8.5" cy=".6" r="2.4" fill="'+K+'"/><circle cx="8.5" cy=".6" r="2.4" fill="'+K+'"/>';
+  h+='<ellipse cy="7" rx="4.6" ry="3.2" fill="'+m+'"/><rect x="-12" y="10.5" width="24" height="8.5" rx="3.5" fill="#5A1A14"/>';
+  if(o.w==='L'||o.w==='R')h+=sword(0,14.6,o.w==='L'?1:-1,64);
+  if(o.w==='2')h+=sword(0,14.6,1,64,-11)+sword(0,14.6,-1,64,-11);
+  h+='<path d="M-11 10.5L-8.5 14L-6 10.5M6 10.5L8.5 14L11 10.5" fill="#fff"/>';
+  return h+'</g>'}
+// Wind Lion God: 站在屋頂上的整隻獅子（腳在 y）
+function windLion(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><rect x="-6.5" y="-19" width="13" height="19" rx="4.5" fill="'+LYEL+'" stroke="#8A6A30" stroke-width="1.2"/><circle cy="-26" r="9.5" fill="#8A6A30"/><circle cy="-26" r="6.8" fill="'+LYEL+'"/><circle cx="-2.6" cy="-27" r="1.3" fill="'+K+'"/><circle cx="2.6" cy="-27" r="1.3" fill="'+K+'"/><path d="M-3 -22.5H3" stroke="'+K+'" stroke-width="1.4"/></g>'}
+// 老房子（從前面看）: left x、地面 y、寬 w、牆高 h；o.lion lintel上的Sword Lion、o.wind 屋頂上的Wind Lion God、o.bagua 門上的eight trigrams
+function house(x,y,w,h,o){o=o||{};var dw=w*.4,dh=Math.min(h*.72,o.dh||999),cx=x+w/2,s='';
+  s+='<rect x="'+x+'" y="'+(y-h)+'" width="'+w+'" height="'+h+'" fill="'+(o.wall||WALL)+'" stroke="'+WALL2+'" stroke-width="1.4"/>';
+  s+='<path d="M'+(x-7)+' '+(y-h)+'Q'+cx+' '+(y-h-10)+' '+(x+w+7)+' '+(y-h)+'L'+(x+w-6)+' '+(y-h-24)+'H'+(x+6)+'Z" fill="'+ROOF+'"/><path d="M'+(x+3)+' '+(y-h-24)+'H'+(x+w-3)+'" stroke="'+ROOF2+'" stroke-width="4" stroke-linecap="round"/>';
+  s+='<rect x="'+f1(cx-dw/2)+'" y="'+f1(y-dh)+'" width="'+f1(dw)+'" height="'+f1(dh)+'" fill="'+WOOD+'"/><path d="M'+f1(cx)+' '+f1(y-dh)+'V'+y+'" stroke="#4A2A14" stroke-width="1.6"/>';
+  if(o.win)s+='<rect x="'+(x+6)+'" y="'+f1(y-dh*.8)+'" width="'+f1(w*.18)+'" height="'+f1(w*.2)+'" fill="'+o.win+'" stroke="'+WOOD+'" stroke-width="2"/><rect x="'+f1(x+w-6-w*.18)+'" y="'+f1(y-dh*.8)+'" width="'+f1(w*.18)+'" height="'+f1(w*.2)+'" fill="'+o.win+'" stroke="'+WOOD+'" stroke-width="2"/>';
+  if(o.lion)s+=lion(cx,y-dh-(o.ls||.6)*30,o.ls||.6,o.lion);
+  if(o.bagua)s+=bagua(cx,y-dh-14,1.4);
+  if(o.wind)s+=windLion(cx,y-h-24,1.2);
+  return s}
+// eight trigrams: 八角形，三條長線、斷線
+function bagua(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><path d="M0 -10L7 -7L10 0L7 7L0 10L-7 7L-10 0L-7 -7Z" fill="#F4E4B0" stroke="#8A6A30" stroke-width="1.6"/><path d="M-5 -3.5H5M-5 0H-1.2M1.2 0H5M-5 3.5H5" stroke="'+K+'" stroke-width="1.4"/></g>'}
+// 人（從旁邊看）: opt.hair 頭髮、opt.hat 帽子、opt.mask 小偷的眼罩、opt.bun 阿嬤的髮髻
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hat?'<path d="M-12 -44Q0 -54 12 -44Z" fill="#3A3434"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  if(opt.bun)h+='<circle cx="-6" cy="-46" r="4" fill="'+(opt.hair||'#B8B0A8')+'"/>';
+  if(opt.mask)h+='<rect x="-7.5" y="-43" width="15" height="4.6" rx="2" fill="#141418"/><circle cx="3" cy="-40.8" r="1.1" fill="#fff"/>';
+  return h+'</g>'}
+// 獅面盾牌＋劍（傳說裡士兵放在門口的）
+function shield(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')">'+sword(0,26,1,60,-28)+'<circle r="27" fill="#8A5A3A" stroke="#BD9558" stroke-width="3"/>'+lion(0,-2,.78,{c:LRED})+'</g>'}
+// 腳印（a: 腳尖的方向，0 是往上）
+function foot(x,y,a){return '<ellipse rx="3.6" ry="5.6" transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(a)+')" fill="#F2E6C8" opacity=".85"/>'}
+// sword screen（從上面看）
+function screenTop(x,y,w){return '<g transform="translate('+f1(x)+' '+f1(y)+')"><rect x="'+f1(-w/2)+'" y="-6" width="'+f1(w)+'" height="12" rx="3" fill="#8A3A28" stroke="#4A1E14" stroke-width="1.6"/>'+sword(0,0,1,w*.6)+'</g>'}
+// House sign: 方形陶板上一隻Sword Lion
+function plate(x,y,s,o,red){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><rect x="-34" y="-34" width="68" height="68" rx="10" fill="#E8CFA8" stroke="'+(red?'#DB2E27':'#A8865A')+'" stroke-width="'+(red?5:2.4)+'"/>'+lion(0,-2,.95,o)+'</g>'}
+
+var ICON={
+  look:'<circle cx="-3" cy="-1" r="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M1.5 3.5L8 10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M-3 -11V-8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  shield:'<circle r="9" fill="none" stroke="#fff" stroke-width="2"/><circle cx="-3" cy="-1.5" r="1.4" fill="#fff"/><circle cx="3" cy="-1.5" r="1.4" fill="#fff"/><path d="M-4 3.5H4" stroke="#fff" stroke-width="1.8"/>',
+  sword:'<path d="M-10 0H8L11 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M-5 -5V5" stroke="#fff" stroke-width="2.2"/>',
+  letter:'<rect x="-10" y="-7" width="20" height="14" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M-10 -6L0 2L10 -6" stroke="#fff" stroke-width="1.8" fill="none"/>',
+  screen:'<path d="M-10 -8V8M10 -8V8" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 2"/><rect x="-7" y="-2.5" width="14" height="5" rx="1.5" fill="#fff"/><path d="M0 -11V-5M0 5V11" stroke="#fff" stroke-width="1.6"/>',
+  plate:'<rect x="-9" y="-9" width="18" height="18" rx="3" fill="none" stroke="#fff" stroke-width="2"/><circle r="4.6" fill="#fff"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF0F2" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="168" width="1200" height="60" fill="'+LANE+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EAF0F2" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#EAF0F2" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完: 說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖: Anping Old Street一帶.left上是Anping Fort，middle橫的是Yanping St.（Anping Old Street），下面是Anping Canal；Haishan Hall在Old street東南邊.
+// 「Now」是Old street和巷子（地圖一開始的樣子）；「Then」安平是三面靠Sea的小沙洲
+var STOPS=[{lv:1,n:'Old street',x:330,y:250,k:'look'},{lv:2,n:'Lion Sq.',x:510,y:230,k:'shield'},{lv:3,n:'Alley',x:250,y:380,k:'sword'},{lv:4,n:'No numbers',x:420,y:410,k:'letter'},{lv:5,n:'Haishan',x:610,y:350,k:'screen'},{lv:6,n:'House sign',x:560,y:470,k:'plate'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='look')return t+lion(0,0,.62,{c:LRED,f:'King',w:'L'})+'</g>';
+  if(s.k==='shield')return t+shield(0,0,.62)+'</g>';
+  if(s.k==='sword')return t+lion(0,0,.62,{c:LBLK,f:'Symbol',w:'2'})+'</g>';
+  if(s.k==='letter')return t+'<rect x="-18" y="-12" width="36" height="24" rx="3" fill="#FFF8EC" stroke="#8A7A70" stroke-width="2"/><path d="M-18 -11L0 3L18 -11" stroke="#8A7A70" stroke-width="2" fill="none"/></g>';
+  if(s.k==='screen')return t+'<rect x="-26" y="-22" width="52" height="44" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="2"/>'+screenTop(0,4,30)+'</g>';
+  return t+plate(0,0,.5,{c:LYEL,f:'King',w:'R'})+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // Now: 運河、巷子、房子
+  h+='<g id="now"><path d="M-400 545Q200 525 400 548T1200 540V900H-400Z" fill="'+SEA+'"/>';
+  var R=[[150,300],[200,320],[420,300],[470,320],[300,180],[360,200],[560,190],[180,430],[330,450],[480,470],[660,430],[720,330],[260,300],[600,300]];
+  R.forEach(function(q,k){h+='<rect x="'+(q[0]-22)+'" y="'+(q[1]-16)+'" width="44" height="32" rx="3" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.4"/><path d="M'+(q[0]-24)+' '+(q[1]-16)+'H'+(q[0]+24)+'" stroke="'+ROOF+'" stroke-width="6"/>'});
+  h+='<text x="400" y="590" font-size="15" fill="#2E5A74" text-anchor="middle" stroke="'+SEA+'" stroke-width="4" paint-order="stroke">Anping Canal</text>';
+  h+='<text x="430" y="622" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Look up for Sword Lions</text></g>';
+  // Then: 三面靠Sea的小沙洲
+  h+='<g id="past"><path d="M-400 -300H1200V70Q700 40 400 80T110 100V520Q400 500 700 520T1200 520V900H-400Z" fill="'+SEA+'"/>'+
+    [[200,240],[260,260],[320,240],[400,250],[460,240],[520,260],[300,330],[380,340],[460,330]].map(function(q){return '<rect x="'+(q[0]-18)+'" y="'+(q[1]-13)+'" width="36" height="26" rx="3" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.4"/><path d="M'+(q[0]-20)+' '+(q[1]-13)+'H'+(q[0]+20)+'" stroke="'+ROOF+'" stroke-width="5"/>'}).join('')+
+    '<text x="0" y="300" font-size="16" fill="#2E5A74" text-anchor="middle" stroke="'+SEA+'" stroke-width="4" paint-order="stroke">Sea</text>'+
+    '<text x="430" y="622" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+SEA+'" stroke-width="4" paint-order="stroke">Then · Homes on a sandbar</text></g>';
+  // Yanping St.（Old street）和巷子
+  h+='<path d="M110 255H760" stroke="'+LANE+'" stroke-width="22" stroke-linecap="round"/><path d="M250 255V500M420 255V500M560 255V500" stroke="'+LANE+'" stroke-width="10" stroke-linecap="round"/>';
+  h+='<text x="640" y="243" font-size="15" fill="#5A4E48" text-anchor="middle" stroke="'+LANE+'" stroke-width="4" paint-order="stroke">Yanping St.</text>';
+  // Anping Fort
+  h+='<g transform="translate(170 150)"><rect x="-30" y="-20" width="60" height="40" fill="#C0603A" stroke="#8A3E24" stroke-width="2"/><rect x="-12" y="-44" width="24" height="24" fill="#FFF8EC" stroke="#8A7A70" stroke-width="2"/><path d="M-16 -44L0 -58L16 -44Z" fill="'+ROOF+'"/></g>';
+  h+='<text x="170" y="196" font-size="14" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Anping Fort</text>';
+  h+='<path d="M330 250Q420 230 510 230Q380 300 250 380Q340 400 420 410Q520 380 610 350Q590 410 560 470" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Anping Old Street',440,110,26,'#6C2024');
+  h+=T('Anping',440,130,14,'#8A7A70');
+  h+='<g transform="translate(680 120)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',430,642,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+30)+'" cy="'+(s.y-30)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+30)+'" y="'+(s.y-25.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+38)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'Sword Lion Mission',h:'Anping Sword Lion',
+   html:'<p>Look above the doors on the old streets of <b>Anping</b>. See a <b>lion’s face</b> with a sword in its mouth? It’s a <b>Sword Lion</b>, a guardian that protects the home.</p><p>Anping Old Street stretches just over 700 meters. There are <b>over a hundred</b> Sword Lions, old and new. <b>No two look alike!</b></p><p class="task">Grandma lives in Anping. Follow her down the lanes to look for Sword Lions. Earn a stamp for every level you finish!</p>',
+   after:'<p class="note">Switch between <b>Now</b> and <b>Then</b> at the top right of the map.<br>Stay close to your grown-up on busy streets. People live behind these doors. Look quietly, without touching or climbing.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Old street',h:'Look up and search',
+   html:'<p>On <b>Yanping Street</b>, everyone’s looking at food stalls and shops. Grandma says, “To find a Sword Lion, <b>look up</b>!”</p><p>Look for old Sword Lions on the <b>lintel</b> across the top of a door, or on a <b>screen wall</b> in front of it. On some old roofs, a <b>Wind Lion God</b> stands guard.</p><p class="note">For grown-ups: TVBS Super Taste describes Sword Lions above doors or on screen walls from the Ming through the Japanese period. Anping tour guides mention rooftop Wind Lion Gods. Business Today (Aug. 16, 2012) counts over 100 old and new lions along a street just over 700 m long. The houses are examples.</p>',
+   task:'<b>Drag down</b> to look higher. Find <b>2 Sword Lions</b> and <b>1 Wind Lion God</b>. Tap each one!',game:'look',stamp:['look','Lion found'],
+   win:'You found them! Two Sword Lions above the doors and one Wind Lion God up on the roof.',
+   why:['How can you tell the two kinds of lion apart?','A <b>Sword Lion</b> is a lion’s face with a sword in its mouth, often above a door. A <b>Wind Lion God</b> is a whole lion standing on a roof. Both help <b>ward off evil</b> and keep families safe.'],
+   q:{t:'Where should you look for Sword Lions in Anping?',o:['Down at the ground','Up above the doors','Up at the clouds'],a:1,hint:'How did you find them just now?',
+      e:'That’s right! <b>Look up</b> above the doors.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Sword Lion Square',h:'The legend of the lion shield',
+   html:'<p>On the old street there’s a place called <b>Sword Lion Square</b>. Here Grandma tells you a <b>legend</b>.</p><p>Long ago, sailors in <b>Koxinga’s</b> <b>navy</b> lived in Anping. After practice they left their <b>lion-face shields</b> and <b>swords</b> by their doors. At night the sight scared thieves away! Neighbors did the same. In time, Sword Lions appeared over the doors.</p><p class="note">For grown-ups: No historical record proves this legend. Smile Taiwan describes the shields and swords in its Anping walk. Business Today (Aug. 16, 2012) links the story to Koxinga’s navy. The thief and footprints are for the game.</p>',
+   task:'A thief is out tonight! Follow the <b>footprints</b> to a house. Drag the <b>lion shield</b> to its door to scare the thief away. Stand guard <b>3 times</b>.',game:'thief',stamp:['shield','Thief scared off'],
+   win:'One look at the lion’s face and the thief ran away! All 3 homes are safe.',
+   why:['Did the story really happen?','No one can prove it. That’s why it’s a <b>legend</b>. We do know that Koxinga’s troops stayed in Anping, and that families here have hung Sword Lions for hundreds of years.'],
+   q:{t:'In the legend, what did Sword Lions come from?',o:['Soldiers’ shields and swords','A temple incense burner','A fishing net'],a:0,hint:'Look at the second paragraph of the card.',
+      e:'That’s right! The soldiers’ <b>shields and swords</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Alley',h:'Which way should the sword point?',
+   html:'<p>Grandma leads you into a narrow alley. Each Sword Lion <b>holds its sword</b> a little differently.</p><p>People in Anping say a <b>handle on the left</b> means you <b>pray for good luck</b>. A <b>handle on the right</b> helps ward off evil. <b>Two swords</b> help <b>guard the home</b>.</p><p class="note">For grown-ups: These popular interpretations vary. Blogs give left for good luck, right to ward off evil and two swords to protect the home. TVBS Super Taste associates a blade pointing from right to left with warding off evil. Left and right are as you face the lion.</p>',
+   task:'Three families have different wishes. Check each wish. Slide a sword into the lion’s mouth from the <b>left</b> or <b>right</b>. For two swords, do it twice.',game:'bite',stamp:['sword','Sword in place'],
+   win:'All three lions have their swords! One brings good luck, one wards off evil and the one with two swords guards the home.',
+   why:['Why does a Sword Lion hold a sword in its mouth?','A lion already looks fierce. Give it a <b>sword</b> and it looks even fiercer! People in Anping believe this keeps bad things away from the door.'],
+   q:{t:'What does it mean when a Sword Lion holds two swords?',o:['They were hungry','It protects the whole home','The door broke'],a:1,hint:'Read the second part of the card again. What do two swords mean?',
+      e:'That’s right! Two swords help <b>guard the home</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · No house numbers',h:'Who gets this letter?',
+   html:'<p>Long ago, homes in Anping had <b>no house numbers</b>. How could you find a friend’s house?</p><p>Check the <b>Sword Lion</b>! Each one is different. On its forehead you might see the <b>sign for king</b> or the <b>eight trigrams</b>. Count one sword or two. Check the color, too. <b>One story says</b> rich families had red lions and others had blue-black ones.</p><p class="note">For grown-ups: Local blogs describe identifying homes by their lions and the forehead markings. TVBS Super Taste was the only source found linking red and blue-black faces to wealth. The letter delivery is for the game.</p>',
+   task:'A letter tells the mail carrier only what the lion looks like. Read each <b>clue</b>. <b>Tap to cross off</b> any lion that doesn’t match. The last house gets the letter!',game:'post',stamp:['letter','Mail delivered'],
+   win:'Letter delivered! You found the house by its Sword Lion without a number.',
+   why:['Does every Sword Lion look different?','Artists carved old lions from <b>wood or stone</b> and shaped them from <b>mud or clay</b>. Their sizes, colors and faces vary. People say <b>no two are alike</b> in Anping.'],
+   q:{t:'Before house numbers, how could people tell whose home it was?',o:['The Sword Lion above the door','Birds on the roof','Cars by the road'],a:0,hint:'How did you just deliver the letter?',
+      e:'That’s right! By the <b>Sword Lion</b> above the door.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Haishan Hall',h:'Put the screen in the middle',
+   html:'<p>Grandma takes you to <b>Haishan Hall</b>. This <b>courtyard house</b> is Anping’s biggest surviving old home. In the Qing dynasty, <b>rotating troops</b> lived here. Groups of soldiers from Fujian took turns guarding the harbor.</p><p>Open the gate and you face the main room. A <b>sword screen</b> between the gate and the room blocks the straight path. People walk around either side.</p><p class="note">For grown-ups: Smile Taiwan describes Haishan Hall’s courtyard house and side building, the troops’ meeting place and lodgings, the screen for privacy and protection, and octagonal windows. Xiamen University describes the rotating garrison from Fujian and the Haitan troops who built the hall. Screen placement is illustrative. Check opening hours before visiting.</p>',
+   task:'A <b>red dashed line</b> runs from the gate to the hall. Drag the <b>sword screen</b> into the courtyard to block it. <b>Leave a path</b> for people on each side!',game:'screen',stamp:['screen','Screen set'],
+   win:'You blocked the view from the gate! People can walk around either side of the screen.',
+   why:['What else at Haishan Hall helps ward off evil?','The windows have <b>eight sides</b> like the <b>eight trigrams</b> symbol. People made them that way to ward off evil. There’s a Sword Lion exhibit, too.'],
+   q:{t:'Who used to live at Haishan Hall?',o:['Qing soldiers who took turns on duty','The king of the Netherlands','A tofu pudding seller'],a:0,hint:'Let’s take a look at the first paragraph of the card.',
+      e:'That’s right! The Qing dynasty’s <b>rotating troops</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Sword Lion house sign',h:'Make your own Sword Lion sign',
+   html:'<p>As roads got wider and houses were rebuilt, <b>fewer old lions remained</b>. Starting in <b>2007</b>, people in Anping found <b>over 20 lions aged 200 to 300 years</b>. They asked experts to repair them and began making new ones, too.</p><p>A pottery teacher helped neighbors make clay <b>Sword Lion house signs</b>. In just over five years they made <b>more than 400</b>. <b>Every one was different!</b></p><p class="note">For grown-ups: Business Today (Aug. 16, 2012) describes restoration efforts since 2007. Global Views reports that potter Song Jiancheng and residents made over 400 different signs in just over five years. Local blogs describe losses from road and house work. The game simplifies sign making.</p>',
+   task:'Tap your lion’s <b>forehead, sword and cheeks</b>. Make it <b>different in at least two ways</b> from each plate above. Red means too similar. Then tap “Fire & Hang”.',game:'plate',stamp:['plate','Sign ready'],
+   win:'Your Sword Lion sign is out of the kiln! It’s one of a kind and just right for your door.',
+   why:['Where else can you see Sword Lions today?','Sword Lions stand for Anping. Some people even call them Taiwan’s 13th zodiac animal! Look for them on shop signs, souvenirs and the district office’s <b>disaster safety scarves</b>.'],
+   q:{t:'What’s special about the Sword Lion signs made in Anping?',o:['They all look the same','Every sign looks different','They’re all plastic'],a:1,hint:'Look at the second paragraph of the card.',
+      e:'That’s right! <b>Every sign looks different</b>.'}},
+  {cam:[40,-40,740,740],kick:'Mission complete',h:'Anping Sword Lion',
+   html:'<p>You looked up to find Sword Lions, heard the story of the shields and gave three lions their swords. A lion helped you deliver a letter! You placed the screen at Haishan Hall and made your own sign. Look up next time you’re on Anping Old Street!</p>',game:'end'}
+];
+
+/* ---------- 詞卡: 點關鍵字看小圖和解釋 ---------- */
+var W_SKY='#E6F0F2',W_LAND='#F1E6CC',W_NIGHT='#DCE2EC';
+var WORDS={
+  'Sword Lion':['A guardian above doors in Anping. It has a lion’s face with a sword in its mouth and protects the family.',lion(0,0,1.6,{c:LRED,f:'King',w:'L'}),W_LAND],
+  'lintel':['The beam across the top of a door. You’ll often find an old Sword Lion here.','<rect x="-26" y="-6" width="52" height="44" fill="'+WOOD+'"/><rect x="-34" y="-12" width="68" height="8" fill="'+WALL2+'"/>'+lion(0,-30,.7,{c:LRED,w:'R'}),W_LAND],
+  'screen wall':['A wall in front of a doorway that blocks the view inside. Sword Lions can sit here, too.','<rect x="-44" y="-26" width="88" height="56" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="2"/><path d="M-50 -26H50" stroke="'+ROOF+'" stroke-width="6"/>'+lion(0,2,.8,{c:LBLK,f:'Symbol',w:'2'}),W_LAND],
+  'Wind Lion God':['A whole lion standing on a roof to protect the house.','<path d="M-40 30L-30 6H30L40 30Z" fill="'+ROOF+'"/>'+windLion(0,8,2.2),W_SKY],
+  'ward off evil':['To drive away bad things and keep people safe.',lion(0,0,1.5,{c:LBLK,f:'Symbol',w:'R'}),W_LAND],
+  'Sword Lion Square':['A spot on Anping Old Street with little shops and lots of Sword Lion art.','<rect x="-46" y="-6" width="92" height="36" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="2"/><path d="M-50 -6H50" stroke="'+ROOF+'" stroke-width="6"/>'+lion(-24,12,.5,{c:LRED,w:'L'})+lion(0,12,.5,{c:LBLK,w:'2'})+lion(24,12,.5,{c:LYEL,w:'R'}),W_LAND],
+  'navy':['A group of people who serve on ships to fight at sea and guard harbors.','<path d="M-40 10H40L30 26H-30Z" fill="'+WOOD+'"/><path d="M0 10V-34" stroke="#5A3A20" stroke-width="3"/><path d="M2 -32Q26 -14 2 6Z" fill="#FFF8EC" stroke="#8A7A70" stroke-width="1.4"/><path d="M-60 30Q-30 22 0 30T60 30" stroke="'+SEA2+'" stroke-width="5" fill="none"/>',W_SKY],
+  'pray for good luck':['To ask for good luck and safety.',lion(0,0,1.5,{c:LYEL,f:'King',w:'L'}),W_LAND],
+  'guard the home':['To keep the house and everyone in it safe.',lion(0,0,1.5,{c:LRED,f:'Symbol',w:'2'}),W_LAND],
+  'eight trigrams':['Patterns made with solid and broken lines. People put them on doors and windows to keep bad things away.',bagua(0,0,3.2),W_LAND],
+  'courtyard house':['An old style of home with buildings around three sides of a courtyard.','<path d="M-40 -30H40V30H20V-12H-20V30H-40Z" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="2"/><rect x="-20" y="-12" width="40" height="42" fill="'+LANE+'"/>',W_LAND],
+  'rotating troops':['Groups of Qing soldiers sent from Fujian to take turns serving in Taiwan.',person(-14,30,1.1,'#3A5A8A',{hat:true})+person(14,30,1.1,'#3A5A8A',{hat:true}),W_SKY],
+  'sword screen':['A screen between the gate and the main room. It hides the inside and helps ward off evil.','<rect x="-40" y="-26" width="80" height="50" rx="4" fill="#8A3A28" stroke="#4A1E14" stroke-width="2"/>'+sword(0,0,1,60,-20)+sword(0,0,-1,60,-20)+'<path d="M-34 24V34M34 24V34" stroke="#4A1E14" stroke-width="4"/>',W_LAND]
+};
+
+/* ---------- 去現場看看: 每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Anping Old Street (Yanping Street)","Yanping Street, Anping Old Street"]],"2":[["Sword Lion Square","Sword Lion Square, Anping"]],"5":[["Haishan Hall","Haishan Hall, Anping"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-swordlion';
+var NOTE='For grown-ups: Most Sword Lions on Anping Old Street and its lanes are on private homes. Look quietly without touching or climbing. Check Haishan Hall’s hours before visiting.<br>Sources: Smile Taiwan on Anping’s lanes, shield legend and Haishan Hall. Business Today (August 16, 2012) and Global Views on restored lions and house signs. TVBS Super Taste and local blogs on materials, colors, swords and markings. Xiamen University on soldiers and the navy. Anping District Office on safety scarves. The origin story is a legend. Colors and sword directions have popular interpretations. The thief, mail delivery, screen position and sign-making process are for the game. The map is not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var art=house(96,168,128,96,{lion:{c:LRED,f:'King',w:'L'},ls:.95,dh:64,win:'#F4E4B0'})+person(250,168,1.1,'#6C8A5A',{hair:'#B8B0A8',bun:true,dir:-1});
+    setScene(idCard('Anping Sword Lion','Watching over Anping’s doors',art,[['Lion face',58,80,132,72],['Sword',262,112,190,90],['Over door',58,142,140,112]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關: 畫面往下拖抬頭看，點lintel上的Sword Lion、屋頂上的Wind Lion God */
+  look:function(area,i,l){
+    var TOP0=250,MAX=128,off=0,got=[],done=false,d0=null,o0=0,mv=0;
+    // 要找的（插圖裡的座標）: 兩隻lintel上的Sword Lion、一隻屋頂上的Wind Lion God；middle那家門上是eight trigrams
+    var T=[{x:62,y:231,n:'Sword Lion'},{x:258,y:231,n:'Sword Lion'},{x:160,y:158,n:'Wind Lion God'}],BG={x:160,y:236};
+    var W='<rect x="-400" y="120" width="1200" height="320" fill="#DCEAF0"/>'+
+      house(14,400,96,196,{lion:{c:LRED,f:'King',w:'L'},ls:.62,dh:150,win:'#F4E4B0'})+house(112,400,96,196,{bagua:true,wind:true,dh:150,win:'#F4E4B0'})+house(210,400,96,196,{lion:{c:LBLK,f:'Symbol',w:'2'},ls:.62,dh:150,win:'#F4E4B0'})+
+      '<rect x="-400" y="400" width="1200" height="40" fill="'+LANE+'"/>'+person(36,404,1.1,'#4A86B8')+person(128,406,1.1,'#E8A040',{dir:-1})+person(196,404,1.1,'#6C8A5A',{hair:'#B8B0A8',bun:true})+person(286,406,1.1,'#DB2E27',{dir:-1})+
+      '<rect x="112" y="350" width="40" height="20" rx="3" fill="#FFF8EC" stroke="#8A7A70" stroke-width="1.2"/><text x="132" y="365" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">Food</text>';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEAF0"><g id="w"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),w=svg.querySelector('#w'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var top=TOP0-off;
+      w.innerHTML='<g transform="translate(0 '+f1(-top)+')">'+W+got.map(function(k){var t=T[k];return '<circle cx="'+t.x+'" cy="'+t.y+'" r="'+(k===2?24:22)+'" fill="none" stroke="#3F6B2E" stroke-width="3.5"/>'}).join('')+'</g>';
+      hd.innerHTML=off<20&&!done?'<g transform="translate(160 22)"><rect x="-74" y="-15" width="148" height="24" rx="12" fill="#FFF8EC" opacity=".92"/><text y="2" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">Drag down to look up ↓</text></g>':'';
+      bar.style.width=(done?100:got.length/3*90)+'%'}
+    draw();
+    function hit(p){var q={x:p.x,y:p.y+TOP0-off},b=-1,bd=99;
+      T.forEach(function(t,k){var d=dist(q,t);if(d<bd){bd=d;b=k}});
+      if(bd<26){if(got.indexOf(b)>=0){say(msg,'Already found! Look elsewhere.',1);return}
+        got.push(b);draw();var n1=got.filter(function(k){return k<2}).length;
+        if(got.length>=3){done=true;draw();lvDone(area,i,l,msg,'Both Sword Lions and the Wind Lion God! That’s all three!');return}
+        say(msg,b===2?'The <b>Wind Lion God</b> on the roof! It’s a whole lion, standing up.':'A <b>Sword Lion</b> above the door! Found '+n1+' so far.');return}
+      if(dist(q,BG)<20){say(msg,'Those are the <b>eight trigrams</b>. They ward off evil too. Keep looking for the lion.',1);return}
+      if(off<30)say(msg,'Sword Lions sit high up. <b>Drag down</b> to look above the door.',1);else say(msg,'Try above a door or on a roof.',1)}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){d0=p;o0=off;mv=0;return}
+      if(t==='move'&&d0){mv=Math.max(mv,dist(p,d0));off=clamp(o0+(p.y-d0.y),0,MAX);draw();return}
+      if(t==='up'&&d0){var a=d0;d0=null;if(mv<8)hit(a)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to find all the lions.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();got=[0,1,2];off=MAX;done=true;draw();lvDone(area,i,l,msg,'Both Sword Lions and the Wind Lion God! That’s all three!')}});
+    say(msg,'Just doors and shops here. <b>Drag down</b> to look up.');
+  },
+
+  /* 第 2 關: 看腳印往哪一家，把獅面盾牌拖到那一家門口 */
+  thief:function(area,i,l){
+    var DX=[70,160,250],R=[2,0,1],k=0,sh={x:288,y:62},HOME={x:288,y:62},at=-1,hold=false,busy=true,done=false,pts=[],shown=0,th=null;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#24324A"><circle cx="40" cy="26" r="11" fill="#F4E8B0"/>'+
+      DX.map(function(x){return house(x-40,150,80,92,{dh:56,win:'#F4D870',wall:'#A89880'})}).join('')+
+      '<rect x="-400" y="150" width="1200" height="50" fill="#5A5248"/><g id="fp"></g><g id="sh"></g><g id="th"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fp=svg.querySelector('#fp'),shg=svg.querySelector('#sh'),thg=svg.querySelector('#th');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function path(d){var a=[],x=30,n=0;while(x<d-22){a.push({x:x,y:174+(n%2?4:-4),a:90});x+=20;n++}a.push({x:d-8,y:172,a:40});a.push({x:d+3,y:164,a:10});a.push({x:d-4,y:156,a:0});return a}
+    function draw(){fp.innerHTML=pts.slice(0,shown).map(function(q){return foot(q.x,q.y,q.a)}).join('');
+      shg.innerHTML=shield(sh.x,sh.y,.62)+(at<0&&!hold&&!busy?'<circle cx="'+sh.x+'" cy="'+sh.y+'" r="24" fill="none" stroke="#F4D870" stroke-width="2" stroke-dasharray="4 3"/>':'');
+      thg.innerHTML=th?person(th.x,th.y,1,'#2A2A3A',{mask:true,hat:true,dir:th.d}):'';
+      bar.style.width=(done?100:k/3*90)+'%'}
+    function round(){pts=path(DX[R[k]]);shown=0;at=-1;sh={x:HOME.x,y:HOME.y};th=null;busy=true;draw();
+      say(msg,k?'More footprints! Which way now?':'Shh… <b>Footprints</b>! Where do they lead?');
+      var t=0;anim(function(dt){if(done)return false;t+=dt;var n=Math.min(pts.length,Math.floor(t/.22)+1);if(n!==shown){shown=n;draw()}if(shown>=pts.length){busy=false;draw();say(msg,'Which door do they lead to? Drag the <b>lion shield</b> there from the top right!');return false}})}
+    function walk(){busy=true;var dst=DX[R[k]],j=0,ok=at===R[k];th={x:20,y:174,d:1};draw();
+      anim(function(dt){if(done&&k>=3&&!th)return false;var q=pts[Math.min(j,pts.length-1)];var dx=q.x-th.x,dy=q.y+4-th.y,d=Math.hypot(dx,dy),sp=90*dt;
+        if(d<=sp){th.x=q.x;th.y=q.y+4;j++;if(j>=pts.length||(ok&&j>=pts.length-1)){
+          if(ok){th.d=-1;draw();say(msg,'The <b>lion face</b> scared the thief away!');
+            anim(function(dt){th.x-=dt*200;draw();if(th.x<-30){th=null;k++;draw();if(k>=3){done=true;draw();lvDone(area,i,l,msg,'You stopped the thief 3 times! He won’t be back.');return false}wait(round,reduce?100:700);return false}});return false}
+          th.y=150;draw();say(msg,'The thief picked this house: '+['left','middle','right'][R[k]]+'! Watch the <b>last two footprints</b> and try again.',1);
+          wait(function(){th=null;at=-1;sh={x:HOME.x,y:HOME.y};busy=false;draw()},reduce?100:1200);return false}}
+        else{th.x+=dx/d*sp;th.y+=dy/d*sp}draw()})}
+    drag(svg,function(t,p){if(done||busy)return;
+      if(t==='down'){if(dist(p,sh)<30){hold=true;at=-1}else say(msg,'Drag the <b>lion shield</b> from the top right to the door.',1);return}
+      if(t==='move'&&hold){sh={x:clamp(p.x,20,300),y:clamp(p.y,30,176)};draw();return}
+      if(t==='up'&&hold){hold=false;var b=-1,bd=99;DX.forEach(function(x,n){var d=Math.hypot(sh.x-x,sh.y-124);if(d<bd){bd=d;b=n}});
+        if(bd<40){at=b;sh={x:DX[b],y:112};draw();walk()}else{sh={x:HOME.x,y:HOME.y};draw();say(msg,'Set it just above the <b>door</b> so the thief can see it.',1)}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to guard all the houses.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();done=true;k=3;th=null;shown=0;sh={x:HOME.x,y:HOME.y};draw();lvDone(area,i,l,msg,'You stopped the thief 3 times! He won’t be back.')}});
+    round();
+  },
+
+  /* 第 3 關: 從left或right把劍橫著推進獅子的嘴巴 */
+  bite:function(area,i,l){
+    var H=[{t:'pray for good luck',need:'L',c:LRED,f:'King'},{t:'ward off evil',need:'R',c:LBLK,f:'Symbol'},{t:'guard the home',need:'2',c:LYEL,f:''}],k=0,inn=[],sw=null,hold=false,busy=false,done=false;
+    var LX=160,LY=84,S=1.55,MY=LY+14.6*S,HOME={x:160,y:170};
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EDE4D2"><rect x="-400" y="-50" width="1200" height="210" fill="'+WALL+'"/><rect x="-400" y="160" width="1200" height="40" fill="'+LANE+'"/><g id="lb"></g><g id="li"></g><g id="sw"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),lb=svg.querySelector('#lb'),li=svg.querySelector('#li'),swg=svg.querySelector('#sw');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function dir(){return sw.x<LX?1:-1}
+    function draw(){var h=H[Math.min(k,2)],w=inn.length===2?'2':(inn[0]||'');
+      lb.innerHTML='<g transform="translate(160 20)"><rect x="-86" y="-15" width="172" height="26" rx="13" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.4"/><text y="4" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle">House '+(Math.min(k,2)+1)+' · '+h.t+'</text></g>';
+      li.innerHTML=lion(LX,LY,S,{c:h.c,f:h.f,w:w})+(sw&&hold?'':'');
+      swg.innerHTML=sw&&!busy?sword(sw.x,sw.y,dir(),70)+(hold?'':'<rect x="'+(sw.x-40)+'" y="'+(sw.y-11)+'" width="80" height="22" rx="11" fill="none" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="4 3"/>'):'';
+      bar.style.width=(done?100:(k+(inn.length&&H[k]&&H[k].need==='2'?.5:0))/3*90)+'%'}
+    function newSword(){sw={x:HOME.x,y:HOME.y}}
+    newSword();draw();
+    function put(side){var h=H[k];hold=false;inn.push(side);sw=null;draw();
+      if(h.need==='2'){if(inn.length<2){say(msg,'One sword in! Push in <b>one more</b>.');wait(function(){newSword();draw()},reduce?50:500);return}}
+      else if(side!==h.need){say(msg,'Handle on the '+(side==='L'?'left':'right')+' means '+(side==='L'?'pray for good luck':'ward off evil')+'! This family’s wish: '+h.t+'. Put the handle on the '+(h.need==='L'?'left':'right')+'.',1);
+        busy=true;wait(function(){busy=false;inn=[];newSword();draw()},reduce?100:1300);return}
+      busy=true;say(msg,'The sword is in! This lion will '+h.t+'.');
+      wait(function(){k++;inn=[];busy=false;if(k>=3){done=true;draw();lvDone(area,i,l,msg,'All three lions have their swords!');return}newSword();draw();say(msg,'Next wish: '+H[k].t+'.')},reduce?150:1100)}
+    drag(svg,function(t,p){if(done||busy||!sw)return;
+      if(t==='down'){if(Math.abs(p.x-sw.x)<44&&Math.abs(p.y-sw.y)<22){hold=true;sw.ox=p.x-sw.x;sw.oy=p.y-sw.y}else say(msg,'Drag the <b>sword</b> below to either side of the lion.',1);return}
+      if(t==='move'&&hold){sw.x=clamp(p.x-sw.ox,20,300);sw.y=clamp(p.y-sw.oy,30,178);        var ox=Math.abs(sw.x-LX);if(Math.abs(sw.y-MY)<16&&ox>=18&&ox<=46){put(dir()>0?'L':'R');return}draw();return}
+      if(t==='up'&&hold){hold=false;if(Math.abs(sw.x-LX)<50&&Math.abs(sw.y-MY)>=16)say(msg,'Line it up with the <b>mouth</b> and <b>push sideways</b>.',1);else if(Math.abs(sw.x-LX)>=60)say(msg,'Push it farther into the mouth!',1);draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to set one lion’s sword to match the wish.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!busy){e.preventDefault();var h=H[k];inn=h.need==='2'?['L']:[];put(h.need==='2'?'R':h.need)}});
+    say(msg,'Start on the <b>left</b> for a handle on the left, or <b>right</b> for the right. Push the sword into the mouth!');
+  },
+
+  /* 第 4 關: 照Clue一條一條點掉不對的Sword Lion，找到收信的那一家 */
+  post:function(area,i,l){
+    var G={c:LBLK,f:'Symbol',w:'2'},L=[{c:LBLK,f:'King',w:'2'},{c:LBLK,f:'Symbol',w:'L'},{c:LRED,f:'Symbol',w:'2'},G],X=[52,124,196,268],C=[['Eight trigrams on its brow','f'],['Two swords','w'],['Blue-black face','c']],k=0,out=[],done=false;
+    for(var n=L.length-1;n>0;n--){var j=Math.floor(Math.random()*(n+1)),t=L[n];L[n]=L[j];L[j]=t}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF0F2"><rect x="-400" y="50" width="1200" height="120" fill="'+WALL+'"/><path d="M-400 50H720" stroke="'+ROOF+'" stroke-width="8"/>'+
+      X.map(function(x){return '<rect x="'+(x-21)+'" y="104" width="42" height="66" fill="'+WOOD+'"/><path d="M'+x+' 104V170" stroke="#4A2A14" stroke-width="1.4"/>'}).join('')+
+      '<rect x="-400" y="170" width="1200" height="30" fill="'+LANE+'"/><g id="li"></g><g id="cl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),li=svg.querySelector('#li'),cl=svg.querySelector('#cl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){li.innerHTML=L.map(function(o,n){var g=out.indexOf(n)>=0;return '<g opacity="'+(g?.28:1)+'">'+lion(X[n],78,1.02,o)+'</g>'+(g?'<path d="M'+(X[n]-14)+' 66L'+(X[n]+14)+' 94M'+(X[n]+14)+' 66L'+(X[n]-14)+' 94" stroke="#8A7A70" stroke-width="3" stroke-linecap="round"/>':'')+(done&&o===G?'<g transform="translate('+X[n]+' 140)"><rect x="-16" y="-11" width="32" height="22" rx="3" fill="#FFF8EC" stroke="#8A7A70" stroke-width="1.6"/><path d="M-16 -10L0 2L16 -10" stroke="#8A7A70" stroke-width="1.6" fill="none"/></g>':'')}).join('');
+      cl.innerHTML=done||k>=C.length?'':'<g transform="translate(160 26)"><rect x="-104" y="-16" width="208" height="28" rx="14" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.4"/><text y="4" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle">Clue '+(k+1)+': '+C[k][0]+'</text></g>';
+      bar.style.width=(done?100:out.length/3*90)+'%'}
+    draw();
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      var b=-1,bd=99;X.forEach(function(x,n){var d=Math.abs(p.x-x);if(d<bd&&p.y>46&&p.y<176){bd=d;b=n}});
+      if(b<0||bd>32){say(msg,'Tap a <b>Sword Lion</b> or its door.',1);return}
+      if(out.indexOf(b)>=0){say(msg,'Already crossed off!',1);return}
+      var key=C[k][1];if(L[b][key]===G[key]){say(msg,'This one '+(key==='f'?'has the eight trigrams too':key==='w'?'holds two swords too':'is blue-black too')+'. It matches the clue. Keep it!',1);return}
+      out.push(b);k++;
+      if(k>=3){done=true;draw();lvDone(area,i,l,msg,'One house left! Eight trigrams, two swords and a blue-black face. Letter delivered!');return}
+      draw();say(msg,'Gone! Next clue: '+C[k][0]+'.')});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to deliver the letter.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();out=[0,1,2,3].filter(function(n){return L[n]!==G});k=3;done=true;draw();lvDone(area,i,l,msg,'One house left! Eight trigrams, two swords and a blue-black face. Letter delivered!')}});
+    say(msg,'First clue: '+C[0][0]+'. Tap the one that doesn’t match.');
+  },
+
+  /* 第 5 關: 把sword screen拖到院子middle，擋住Gate直通Hall的線，兩邊留路 */
+  screen:function(area,i,l){
+    var SW=70,HOME={x:270,y:110},sc0={x:HOME.x,y:HOME.y},hold=false,done=false,man=null,off=null;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6EEE2"><rect x="-400" y="176" width="1200" height="30" fill="'+LANE+'"/>'+
+      '<rect x="20" y="18" width="200" height="160" fill="'+LANE+'" stroke="'+WALL2+'" stroke-width="2"/>'+
+      '<rect x="20" y="18" width="40" height="160" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="2"/><rect x="180" y="18" width="40" height="160" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="2"/><rect x="60" y="18" width="120" height="42" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="2"/>'+
+      bagua(40,98,1.3)+bagua(200,98,1.3)+'<rect x="106" y="54" width="28" height="8" fill="'+WOOD+'"/><text x="120" y="44" font-size="15" font-weight="700" fill="#FFF8EC" text-anchor="middle">Hall</text>'+
+      '<path d="M20 176H106M134 176H220" stroke="'+WALL2+'" stroke-width="5"/><text x="120" y="190" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">Gate</text>'+
+      '<path id="ln" d="M120 172V64" stroke="#DB2E27" stroke-width="3" stroke-dasharray="6 5"/><g id="sc"></g><g id="mn"></g></svg>';
+    var sce=setScene(s,1100),svg=sce.querySelector('svg'),g=svg.querySelector('#sc'),mn=svg.querySelector('#mn'),ln=svg.querySelector('#ln');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){g.innerHTML=screenTop(sc0.x,sc0.y,SW)+(sc0.x===HOME.x&&sc0.y===HOME.y?'<text x="'+HOME.x+'" y="'+(HOME.y+28)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">Screen</text>':'')+(hold||done?'':'<rect x="'+(sc0.x-SW/2-6)+'" y="'+(sc0.y-12)+'" width="'+(SW+12)+'" height="24" rx="12" fill="none" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="4 3"/>');
+      ln.setAttribute('d',(sc0.x-SW/2<120&&sc0.x+SW/2>120&&sc0.y>64&&sc0.y<172)?'M120 172V'+(sc0.y+6):'M120 172V64');
+      mn.innerHTML=man?person(man.x,man.y,.62,'#3A5A8A',{hat:true}):'';
+      bar.style.width=(done?100:0)+'%'}
+    draw();
+    function check(){var x=sc0.x,y=sc0.y,inYard=x>56&&x<184&&y>58&&y<176;
+      if(!inYard){sc0={x:HOME.x,y:HOME.y};draw();say(msg,'Place it in the <b>courtyard</b> between the gate and hall.',1);return}
+      if(y>156){say(msg,'It blocks the gate. Move it farther inside.',1);return}
+      if(y<78){say(msg,'It blocks the hall door. Move it toward the gate.',1);return}
+      if(!(x-SW/2<120&&x+SW/2>120)){say(msg,'The red line still goes through. <b>Block it</b> with the screen.',1);return}
+      var gl=(x-SW/2)-60,gr=180-(x+SW/2);
+      if(gl<10||gr<10){say(msg,'Too far to the '+(gl<10?'left':'right')+'! <b>Leave a path</b> beside the wall so people can get around.',1);return}
+      done=true;draw();say(msg,'That works! Look, you can walk around the side.');
+      var P=[{x:120,y:186},{x:120,y:y+22},{x:(gl>=gr?x-SW/2-gl/2:x+SW/2+gr/2),y:y+16},{x:(gl>=gr?x-SW/2-gl/2:x+SW/2+gr/2),y:y-16},{x:120,y:y-22},{x:120,y:76}],j=1;man={x:P[0].x,y:P[0].y};
+      anim(function(dt){var q=P[j],dx=q.x-man.x,dy=q.y-man.y,d=Math.hypot(dx,dy),sp=70*dt;if(d<=sp){man.x=q.x;man.y=q.y;j++;if(j>=P.length){draw();lvDone(area,i,l,msg,'With the screen in the middle you can’t see straight into the hall.');return false}}else{man.x+=dx/d*sp;man.y+=dy/d*sp}draw()})}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(Math.abs(p.x-sc0.x)<SW/2+8&&Math.abs(p.y-sc0.y)<22){hold=true;off={x:p.x-sc0.x,y:p.y-sc0.y}}else say(msg,'Drag the red <b>sword screen</b> into the courtyard.',1);return}
+      if(t==='move'&&hold){sc0={x:clamp(p.x-off.x,40,300),y:clamp(p.y-off.y,20,180)};draw();return}
+      if(t==='up'&&hold){hold=false;draw();check()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to put the screen in place.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();sc0={x:120,y:118};draw();check()}});
+    say(msg,'The red panel on the right is a <b>sword screen</b>. Drag it into the courtyard.');
+  },
+
+  /* 第 6 關: 點額頭、劍、臉頰換樣子，做出和每一片都有兩個地方不一樣的House sign */
+  plate:function(area,i,l){
+    var FS=['King','Symbol',''],WS=['L','R','2'],CS=[LRED,LBLK,LYEL],N=[{f:'King',w:'L',c:LRED},{f:'Symbol',w:'R',c:LBLK},{f:'',w:'2',c:LYEL},{f:'King',w:'2',c:LBLK}],me={f:'King',w:'L',c:LRED},done=false,PX=[52,124,196,268];
+    var CX=160,CY=128,S=1.14,FY=CY-2.4-13.5*S,SY=CY-2.4+14.6*S;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EDE4D2"><rect x="-400" y="-50" width="1200" height="110" fill="'+WALL+'"/><path d="M-400 60H720" stroke="'+WALL2+'" stroke-width="2"/><rect x="-400" y="176" width="1200" height="30" fill="'+LANE+'"/><g id="nb"></g><g id="me"></g>'+
+      '<text x="62" y="'+(FY+5)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">Brow →</text><text x="258" y="'+(CY-8)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">← Cheek</text><text x="240" y="'+(SY+6)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">← Sword</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),nb=svg.querySelector('#nb'),mg=svg.querySelector('#me');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var bk=el('<button class="big" type="button">Fire &<br>Hang</button>').firstChild;fastClick(bk);area.insertBefore(bk,msg);
+    function diff(a){return (a.f!==me.f)+(a.w!==me.w)+(a.c!==me.c)}
+    function draw(){var bad=N.filter(function(a){return diff(a)<2}).length;
+      nb.innerHTML=N.map(function(a,n){return plate(PX[n],32,.64,a,!done&&diff(a)<2)}).join('');
+      mg.innerHTML=plate(CX,CY,1.2,me,false);
+      bar.style.width=(done?100:(4-bad)/4*90)+'%'}
+    draw();
+    function cyc(A,v){return A[(A.indexOf(v)+1)%A.length]}
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      var df=Math.hypot(p.x-CX,p.y-FY),inS=Math.abs(p.y-SY)<12&&Math.abs(p.x-CX)>=20&&Math.abs(p.x-CX)<48,inF=Math.hypot(p.x-CX,p.y-CY)<40;
+      if(df<14){me.f=cyc(FS,me.f);say(msg,'Forehead: '+(me.f==='King'?'\u738b, the sign for king':me.f==='Symbol'?'<b>eight trigrams</b>':'blank')+'.')}
+      else if(inS){me.w=cyc(WS,me.w);say(msg,me.w==='2'?'Two swords to <b>guard the home</b>.':'Handle on the '+(me.w==='L'?'left for <b>good luck</b>':'right to <b>ward off evil</b>')+'.')}
+      else if(inF){me.c=cyc(CS,me.c);say(msg,'Face: '+(me.c===LRED?'red':me.c===LBLK?'blue-black':'ochre')+'.')}
+      else{say(msg,'Tap <b>your lion</b> on the forehead, sword or cheeks to change its look.',1);return}
+      draw()});
+    function fire(){if(done)return;var bad=N.filter(function(a){return diff(a)<2}).length;
+      if(bad){say(msg,'Too similar! Plates in red: <b>'+bad+'</b>. Change one more detail.',1);return}
+      done=true;bk.remove();draw();lvDone(area,i,l,msg,'Fresh from the kiln! Your Sword Lion plate is one of a kind.')}
+    bk.addEventListener('click',fire);
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to finish your Sword Lion house number.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();me={f:'Symbol',w:'L',c:LYEL};fire()}});
+    say(msg,'Your lion matches <b>plate 1</b> in red. Tap its forehead, sword or cheeks to change it.');
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

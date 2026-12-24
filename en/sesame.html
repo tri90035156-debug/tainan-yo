@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sesame Mission · Xigang sesame</title>
+<meta name="description" content="Join farmers in Xigang. Sow near White Dew, an early September marker. Hold sesame with one hand and cut with the other. Lean three bundles into a drying stand, tap out the seeds, sift and visit an oil mill to make sesame oil.">
+<link rel="canonical" href="https://tainanyo.tw/en/sesame.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/sesame.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/sesame.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/sesame.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/sesame.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/sesame.html">
+<meta property="og:title" content="Sesame Mission · Xigang sesame">
+<meta property="og:description" content="Join farmers in Xigang. Sow near White Dew, an early September marker. Hold sesame with one hand and cut with the other. Lean three bundles into a drying stand, tap out the seeds, sift and visit an oil mill to make sesame oil.">
+<meta property="og:image" content="https://tainanyo.tw/img/sesame.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sesame Mission · Xigang sesame">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Sesame Mission","url":"https://tainanyo.tw/en/sesame.html","description":"Join farmers in Xigang. Sow near White Dew, an early September marker. Hold sesame with one hand and cut with the other. Lean three bundles into a drying stand, tap out the seeds, sift and visit an oil mill to make sesame oil.","inLanguage":"en","image":"https://tainanyo.tw/img/sesame.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/sesame.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"西港（臺南市西港區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"西港區"},"geo":{"@type":"GeoCoordinates","latitude":23.1236,"longitude":120.2026}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+<style>
+/* 這個遊戲自己的樣式（共用的在 共用/遊戲核心.css） */
+.link-btn{background:none;border:0;padding:8px 0;color:#8A7A70;font-size:15px;text-decoration:underline;cursor:pointer;min-height:44px}
+.big.on{transform:scale(.93)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Sesame Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of Xigang sesame fields and farmers’ association"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between harvest and flowering"><button type="button" data-era="now" aria-pressed="true">Harvest</button><button type="button" data-era="past" aria-pressed="false">Flowers</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var SOIL='#EBDDBA',SOILD='#D2BE92',STEM='#6A9A4A',LEAF='#8DBA5E',POD='#9CBF68',DRY='#C49A5E',DRYD='#8A6438',SEED='#2A2420';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 一株Sesame（從旁邊看）：st 0 小苗、1 開Flowers、2 結pods（綠）、3 曬乾（黃褐色）
+function plant(x,y,s,st){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')">',H=st===0?20:70,c=st===3?DRYD:STEM;
+  h+='<path d="M0 0V'+(-H)+'" stroke="'+c+'" stroke-width="2.4" stroke-linecap="round"/>';
+  if(st===0)return h+'<path d="M0 -14Q-9 -16 -10 -22Q-2 -22 0 -14ZM0 -14Q9 -16 10 -22Q2 -22 0 -14Z" fill="'+LEAF+'"/></g>';
+  if(st<3)[-14,-30].forEach(function(ly,j){h+='<path d="M0 '+ly+'Q-14 '+(ly-2)+' -17 '+(ly-9)+'Q-5 '+(ly-10)+' 0 '+ly+'ZM0 '+(ly-4)+'Q14 '+(ly-6)+' 17 '+(ly-13)+'Q5 '+(ly-14)+' 0 '+(ly-4)+'Z" fill="'+LEAF+'"/>'});
+  else h+='<path d="M0 -16L-8 -20M0 -30L8 -35" stroke="'+DRYD+'" stroke-width="1.4" stroke-linecap="round"/>';
+  var n=st===1?3:5;
+  for(var k=0;k<n;k++){var py=-26-k*9,sd=k%2?1:-1;
+    h+='<g transform="translate('+(sd*4)+' '+py+') rotate('+(sd*14)+')"><rect x="-2.6" y="-6" width="5.2" height="12" rx="2.6" fill="'+(st===3?DRY:POD)+'" stroke="'+(st===3?DRYD:'#6A8A40')+'" stroke-width=".8"/>'+(st===3?'<path d="M0 -5V5" stroke="'+DRYD+'" stroke-width=".8"/>':'')+'</g>'}
+  if(st===1)[[-5,-58],[5,-64],[-3,-70]].forEach(function(f){h+='<path d="M'+f[0]+' '+f[1]+'q-4 0 -5 6h10q-1 -6 -5 -6Z" fill="#FBF3F6" stroke="#D8A0B8" stroke-width="1"/><path d="M'+(f[0]-5)+' '+(f[1]+6)+'q5 2 10 0" stroke="#E8B0C8" stroke-width="1.4" fill="none"/>'});
+  return h+'</g>'}
+// 一把綁好的Sesame：從腳（x1,y1）到頂端（x2,y2）；dry 曬乾了
+function bundle(x1,y1,x2,y2,dry,op){var dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),a=Math.atan2(dy,dx)*180/Math.PI,c=dry?DRYD:STEM;
+  var h='<g transform="translate('+f1(x1)+' '+f1(y1)+') rotate('+f1(a)+')"'+(op!=null?' opacity="'+op+'"':'')+'>';
+  [-4,-1.5,1.5,4].forEach(function(o){h+='<path d="M0 '+(o*.5)+'L'+f1(L)+' '+o*1.6+'" stroke="'+c+'" stroke-width="2.2" stroke-linecap="round"/>'});
+  for(var k=0;k<7;k++){var px=L*(.42+k*.08),sd=k%2?1:-1;h+='<ellipse cx="'+f1(px)+'" cy="'+(sd*5.5)+'" rx="5.5" ry="2.6" fill="'+(dry?DRY:POD)+'" stroke="'+(dry?DRYD:'#6A8A40')+'" stroke-width=".7"/>'}
+  h+='<rect x="'+f1(L*.28)+'" y="-6" width="5" height="12" rx="1.5" fill="#D8B878" stroke="#A88A48" stroke-width=".8"/>';
+  return h+'</g>'}
+// Drying stand：三把Sesame斜斜靠在一起，綁成pyramid
+function cone(x,y,s,dry){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')">'+bundle(8,-6,0,-58,dry,.8)+bundle(-24,0,0,-58,dry)+bundle(24,0,0,-58,dry)+
+  '<path d="M-5 -50H5" stroke="#A88A48" stroke-width="3" stroke-linecap="round"/></g>'}
+// 篩子（從旁邊看）
+function sieve(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><ellipse rx="26" ry="8" fill="#E8D2A0" stroke="#A88A48" stroke-width="2"/><path d="M-20 -3L20 3M-14 -6L22 -1M-22 1L12 7M-8 -7L-16 6M2 -8L-4 8M12 -7L8 7" stroke="#A88A48" stroke-width=".8"/>'+
+  '<circle cx="-6" cy="-1" r="1.6" fill="'+SEED+'"/><circle cx="3" cy="1" r="1.6" fill="'+SEED+'"/><circle cx="9" cy="-2" r="1.6" fill="'+SEED+'"/></g>'}
+// 一瓶sesame oil（fill 0～1 裝了多少）
+function bottle(x,y,s,fill){fill=fill==null?1:fill;var top=-38+48*(1-fill);return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><defs><clipPath id="bt'+Math.round(x)+'"><path d="M-6 -48H6V-40L14 -30V10H-14V-30L-6 -40Z"/></clipPath></defs>'+
+  '<g clip-path="url(#bt'+Math.round(x)+')"><rect x="-16" y="-50" width="32" height="62" fill="#FFF8EC" opacity=".6"/><rect x="-16" y="'+f1(top)+'" width="32" height="60" fill="#B8741C"/></g>'+
+  '<path d="M-6 -48H6V-40L14 -30V10H-14V-30L-6 -40Z" fill="none" stroke="#8A5A20" stroke-width="2" stroke-linejoin="round"/><rect x="-7" y="-54" width="14" height="7" rx="2" fill="#DB2E27"/>'+
+  '<rect x="-10" y="-16" width="20" height="14" fill="#FFF8EC" stroke="#BD9558" stroke-width="1"/><text y="-5.5" font-size="8" font-weight="700" fill="#6C2024" text-anchor="middle">sesame oil</text></g>'}
+// 從旁邊看的人：c 衣服顏色；hat 斗笠
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  if(opt.arm)h+='<path d="M6 -26L16 -34" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/><circle cx="17" cy="-35" r="2.6" fill="#E8B890"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  if(opt.hat)h+='<path d="M-14 -42L0 -54L14 -42Z" fill="#E6CC88" stroke="#A88A48" stroke-width="1"/>';
+  else h+='<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  return h+'</g>'}
+var ICON={
+  seed:'<path d="M0 10V0M0 2Q-9 1 -9 -7Q-1 -7 0 1M0 -1Q8 -2 9 -9Q1 -9 0 -1" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  cut:'<path d="M-7 10L-1 1" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M-1 1Q-9 -7 0 -10Q10 -11 10 -3Q4 -7 -1 1Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>',
+  cone:'<path d="M0 -10L-9 10M0 -10L9 10M0 -10L2 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-3 -5H3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',
+  stick:'<path d="M-10 10L7 -7" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="-4" cy="-7" r="1.8" fill="#fff"/><circle cx="2" cy="-1" r="1.8" fill="#fff"/><circle cx="-8" cy="-1" r="1.8" fill="#fff"/>',
+  sieve:'<ellipse cy="-3" rx="10" ry="4" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="-4" cy="5" r="1.6" fill="#fff"/><circle cx="2" cy="8" r="1.6" fill="#fff"/><circle cx="5" cy="3" r="1.6" fill="#fff"/>',
+  oil:'<path d="M-3 -10H3V-6L6 -2V10H-6V-2L-3 -6Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-6 3H6" stroke="#fff" stroke-width="2"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF4E4" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="170" width="1200" height="60" fill="'+SOILD+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EEF4E4" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#EEF4E4" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Xigang District的Sesame field和農會。「Harvest」田裡立著一個一個Drying stand；「Flowers」田裡是綠綠的Sesame和White flowers
+var STOPS=[{lv:1,n:'Sowing',x:150,y:200,k:'sow'},{lv:2,n:'Cut sesame',x:340,y:170,k:'cut'},{lv:3,n:'Drying stand',x:540,y:195,k:'cone'},{lv:4,n:'Tap seeds out',x:640,y:360,k:'knock'},{lv:5,n:'Sift seeds',x:450,y:430,k:'sieve'},{lv:6,n:'Oil mill',x:240,y:440,k:'oil'}];
+var PLOTS=[[60,120,190,140],[265,95,175,130],[465,110,185,140],[560,290,180,130],[60,300,175,95],[265,280,175,90],[670,110,110,150],[760,290,80,130]];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='sow')return t+plant(-16,14,.45,0)+plant(0,14,.45,0)+plant(16,14,.45,0)+'<path d="M-4 -26H14L16 4H-6Z" fill="#F4ECDC" stroke="#A88A48" stroke-width="1.2"/><text x="5" y="-6" font-size="9" fill="#6C2024" text-anchor="middle">Seeds</text></g>';
+  if(s.k==='cut')return t+plant(-12,16,.5,3)+plant(0,16,.5,3)+plant(12,16,.5,3)+'<path d="M18 6Q30 -6 22 -18Q34 -10 26 4Z" fill="#C8CCD0" stroke="#5A6A7A" stroke-width="1"/><path d="M18 6L12 16" stroke="#8A6A4A" stroke-width="3" stroke-linecap="round"/></g>';
+  if(s.k==='cone')return t+cone(0,18,.62,true)+'</g>';
+  if(s.k==='knock')return t+'<rect x="-34" y="4" width="68" height="14" rx="2" fill="#F4ECDC" stroke="#B8A888" stroke-width="1"/>'+bundle(-30,-4,26,-10,true)+'<path d="M20 -36L4 -12" stroke="#8A6A4A" stroke-width="3.4" stroke-linecap="round"/><circle cx="-8" cy="10" r="1.6" fill="'+SEED+'"/><circle cx="2" cy="12" r="1.6" fill="'+SEED+'"/><circle cx="10" cy="9" r="1.6" fill="'+SEED+'"/></g>';
+  if(s.k==='sieve')return t+sieve(0,0,1.1)+'<path d="M-24 22Q0 34 24 22" fill="#C8A070" stroke="#8A6A4A" stroke-width="1.2"/></g>';
+  return t+'<rect x="-34" y="-24" width="48" height="36" fill="#F4ECDC" stroke="#B8A888" stroke-width="1.2"/><path d="M-38 -24H18L10 -36H-30Z" fill="#C88A6A"/><rect x="-24" y="-12" width="14" height="24" fill="#8A6A4A"/>'+bottle(28,12,.55,1)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+SOIL+'"/>';
+  // 田：一塊一塊，裡面一條一條的畦
+  PLOTS.forEach(function(p){h+='<rect x="'+p[0]+'" y="'+p[1]+'" width="'+p[2]+'" height="'+p[3]+'" rx="4" fill="#E2CFA2" stroke="#CDB888" stroke-width="2"/>';
+    for(var y=p[1]+12;y<p[1]+p[3]-4;y+=14)h+='<path d="M'+(p[0]+6)+' '+y+'H'+(p[0]+p[2]-6)+'" stroke="'+SOILD+'" stroke-width="2"/>'});
+  // 路
+  h+='<path d="M-400 270H1200M255 -300V900M455 -300V900M455 500Q560 480 700 520" stroke="#F8F2E4" stroke-width="14" fill="none" stroke-linecap="round"/>';
+  // 聚落：房子
+  var r=rnd(17);[[120,470],[170,520],[330,500],[380,550],[530,540],[600,560],[110,560],[690,470]].forEach(function(p){var w=26+r()*12;h+='<rect x="'+f1(p[0]-w/2)+'" y="'+(p[1]-14)+'" width="'+f1(w)+'" height="22" fill="#F4ECDC" stroke="#B8A888" stroke-width="1"/><path d="M'+f1(p[0]-w/2-3)+' '+(p[1]-14)+'L'+p[0]+' '+(p[1]-24)+'L'+f1(p[0]+w/2+3)+' '+(p[1]-14)+'Z" fill="#C88A6A"/>'});
+  // 走過的路
+  h+='<path d="M150 200Q250 150 340 170Q450 190 540 195Q640 260 640 360Q560 440 450 430Q340 420 240 440" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  h+='<g id="past"><g id="frPast"></g><text x="420" y="610" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+SOIL+'" stroke-width="4" paint-order="stroke">Bloom · Little white flowers fill the fields</text></g>';
+  h+='<g id="now"><g id="frNow"></g><text x="420" y="610" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+SOIL+'" stroke-width="4" paint-order="stroke">Harvest · Drying stands dot the fields</text></g>';
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+SOIL+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Xigang',560,500,30,'#6C2024');
+  h+=T('Xigang District',560,522,14,'#8A7A70');
+  h+=T('Sesame field',350,262,14,'#8A6438');
+  h+=T('Xigang Farmers’ Association',240,500,14,'#8A6438');
+  h+='<g transform="translate(720 60)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',420,632,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+40)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var r=rnd(41),p='',q='';
+  // 不要畫在關卡的點上
+  function free(x,y){return STOPS.every(function(s){return Math.abs(s.x-x)>58||Math.abs(s.y-y)>58})}
+  PLOTS.forEach(function(pl){
+    // Harvest：田裡一個一個Drying stand
+    for(var x=pl[0]+26;x<pl[0]+pl[2]-14;x+=40)for(var y=pl[1]+52;y<pl[1]+pl[3]+6;y+=50)if(free(x,y))q+=cone(x+r()*6,y,.42,true);
+    // Flowers：一排一排綠綠的Sesame
+    for(var y2=pl[1]+30;y2<pl[1]+pl[3]+4;y2+=28)for(var x2=pl[0]+14;x2<pl[0]+pl[2]-8;x2+=18)if(free(x2,y2))p+=plant(x2,y2,.34,1)});
+  map.querySelector('#frPast').innerHTML=p;
+  map.querySelector('#frNow').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[45,-25,660,660],kick:'Sesame Mission',h:'Xigang sesame',
+   html:'<p><b>Sesame</b> has two Chinese names, huma and <b>zhima</b>. <b>Tainan</b> grows about <b>70%</b> of Taiwan’s sesame. <b>Xigang</b> is a top grower.</p><p>Tiny seeds give us fragrant <b>sesame oil</b>. It goes into a winter favorite, <b>sesame oil chicken</b>.</p><p class="task">Join <b>Uncle</b> and <b>Grandma</b> to sow, cut, dry and press sesame into oil. Collect a stamp at each stop!</p>',
+   after:'<p class="note">Try <b>Harvest and Flowers</b> at the top right to see the fields change.<br>These are farmers’ fields. Stay outside and leave the sesame where it grows.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Sesame field',h:'Sow around White Dew',
+   html:'<p>Summer is nearly over. Uncle sows around <b>White Dew</b>, one of the <b>24 seasonal markers</b>. It falls around <b>September 7</b>.</p><p>Harvest comes about <b>90 days</b> later. Plant too late and it gets too <b>cold</b>. Plants <b>stop flowering</b> and no seeds form.</p><p class="note">For grown-ups: Jiali Farmers’ Association via Yam 2025 (August to early September near White Dew and 90 days to harvest). Tainan research station 2018 (cold affects flowers and pollination, drought tolerance and sandy well-drained soil). Calendar sped up for play. Taiwan has spring sesame too.</p>',
+   task:'Hold <b>Fast forward</b> to move the calendar. <b>Let go</b> at <b>White Dew</b> so Uncle can sow!',game:'sow',stamp:['seed','Seeds sown'],
+   win:'Planted! In about 3 months flowers give way to rows of <b>pods</b> full of sesame seeds.',
+   why:['Why sow around White Dew?','Sesame dislikes cold. Sowing now gives it time to <b>flower</b> and set pods before the cold, with harvest about 90 days later. Late plants stop flowering in the cold.'],
+   q:{t:'How long from sowing to harvest?',o:['9 days','90 days','900 days'],a:1,hint:'About 3 months.',
+      e:'Right! About <b>90 days</b>, or 3 months.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Cutting sesame',h:'Hold with one hand, cut with the other',
+   html:'<p>In <b>November</b>, the <b>pods</b> turn yellow and ripen.</p><p>The old <b>Tainan No. 1</b> variety can <b>split open</b> and drop seeds. Farmers cut it <b>carefully</b> by hand and tie it in bundles.</p><p class="note">Sickles are sharp. Don’t pick one up by yourself.</p><p class="note">For grown-ups: Tainan research station (No. 1 pods split and need hand harvest. No. 2 can be machine-cut. An improved binder covers 1.2–1.6 hectares per day versus 0.05–0.06 by hand per person). TVBS (about 24 workers). Two fingers are for play.</p>',
+   task:'<b>Hold one finger</b> on the <b>top</b> of a bundle. Swipe <b>another finger</b> across the <b>red line</b>. Cut all three! On a computer, click to hold, then drag across.',game:'cut',stamp:['cut','Sesame cut'],
+   win:'All three cut and tied!',
+   why:['Why cut by hand?','Ripe <b>Tainan No. 1</b> pods split at a touch. Gentle hands keep the seeds in. The newer <b>Tainan No. 2</b> holds its seeds so a machine can harvest it.'],
+   q:{t:'How many people can one improved harvester match in a day?',o:['2 people','24 people','240 people'],a:1,hint:'A little over 20.',
+      e:'Yes! About <b>24 people</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Drying stands',h:'Lean three bundles together',
+   html:'<p>Sesame needs to <b>dry in the sun</b>. Grandma <b>leans bundles together</b> and ties them into a <b>pyramid</b> in the field.</p><p>Pyramids fill the fields. After <b>two weeks</b>, dry pods <b>split open</b> by themselves.</p><p class="note">For grown-ups: Smile Taiwan (bundles dry in Xigang fields for about two weeks before threshing). Tying methods vary. Three bundles are used in the game.</p>',
+   task:'Grab the <b>top</b> of each bundle where the pods are. Drag it to the <b>star</b> so all three tips <b>meet</b>!',game:'cone',stamp:['cone','Stand ready'],
+   win:'Tied together, all three stand firm!',
+   why:['Why dry for two weeks?','Fresh pods are damp and shut tight. Once dry they <b>split</b>, so seeds can be tapped out.'],
+   q:{t:'How long do the bundles dry?',o:['Two days','Two weeks','Two months'],a:1,hint:'Read the card again.',
+      e:'Yes, about <b>two weeks</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Tapping out seeds',h:'Tap and watch them fall',
+   html:'<p>After two weeks the pods <b>open</b>. Uncle <b>taps</b> a bundle with a stick and black <b>sesame seeds</b> fall out.</p><p>A cloth below catches the tiny seeds.</p><p class="note">For grown-ups: Smile Taiwan and Xigang Farmers’ Association (dry, tap and sift repeatedly). Tainan research station (mostly black sesame). Tools and cloth are illustrative and need local confirmation.</p>',
+   task:'<b>Tap</b> the plump <b>pods</b> with the stick. Hit each one <b>twice</b> to get all the seeds out!',game:'knock',stamp:['stick','Seeds out'],
+   win:'Done! Black seeds cover the cloth.',
+   why:['Black or white?','Both! Most sesame grown in Taiwan is <b>black sesame</b>.'],
+   q:{t:'Where do sesame seeds fall from?',o:['Flowers','pods','Roots'],a:1,hint:'Think of the little cases along the stem.',
+      e:'Yes! They hide in the <b>pods</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Sifting',h:'Shake the sieve',
+   html:'<p>Seeds are mixed with <b>broken shells</b> and <b>bits of leaf</b>.</p><p>Shake a <b>sieve</b>, a screen with holes. Seeds fall through and shells stay on top. Repeat until clean.</p><p class="note">Hold your phone firmly. Leave space around you.</p><p class="note">For grown-ups: Smile Taiwan (repeated sifting). This level uses motion sensors. An iPhone may ask for Motion and Orientation access. Swipe up and down if unavailable or on a computer.</p>',
+   task:'Tap <b>Lift sieve</b> and <b>shake the phone up and down</b> until the seeds fall through. Or <b>swipe up and down quickly</b>.',game:'shake',stamp:['sieve','Seeds sifted'],
+   win:'The bowl is full of clean seeds!',
+   why:['Why do the seeds fall through?','Seeds are <b>smaller</b> than leaves and shells. They fall through the <b>holes</b>. The bigger bits stay on top.'],
+   q:{t:'What stays in the sieve?',o:['Sesame seeds','Shells and leaves','sesame oil'],a:1,hint:'Tiny seeds went through the holes.',
+      e:'Yes! <b>Shells and leaves</b> stay on top.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Oil mill',h:'From seeds to oil',
+   html:'<p>The seeds go to the <b>Xigang Farmers’ Association</b>. Locals call its factory the <b>Oil mill</b>.</p><p>There are <b>6 steps</b>. <b>Roast</b>, <b>cool</b>, <b>crush</b>, <b>steam</b>, <b>shape</b> and <b>press</b> to get fragrant <b>sesame oil</b>.</p><p class="note">Xigang holds a <b>Sesame Festival</b> around November and December. Check dates each year and ask the association about visits.</p><p class="note">For grown-ups: Smile Taiwan (the association handles growing through packaging, six steps for light and black sesame oils, about 450,000 seeds per 500 ml). Tainan City newsletter and CNA 2017 (festival in Houying). Machines and pressed cakes are illustrative.</p>',
+   task:'Follow the tray down the belt. Read each job and <b>tap the right</b> <b>switch</b> to keep moving!',game:'press',stamp:['oil','Oil pressed'],
+   win:'All 6 stops! Smell that sesame oil!',
+   why:['Why so many seeds?','A little oil hides in each seed. It takes about <b>450,000 seeds</b> to fill one <b>500 ml</b> bottle.'],
+   q:{t:'How much of Taiwan’s sesame grows in Tainan?',o:['10%','70%','All of it'],a:1,hint:'More than half.',
+      e:'Yes, about <b>70%</b>!'}},
+  {cam:[45,-25,660,660],kick:'Mission complete',h:'Xigang sesame',
+   html:'<p>You sowed at White Dew, cut and stacked three bundles, tapped out seeds, sifted and pressed oil. Visit Xigang in November to see a <b>Drying stand</b> out in the fields!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F2E0',W_LAND='#F1E6CC';
+var WORDS={
+  'Sesame':['Also called <b>zhima</b>. Tainan grows about 70% of Taiwan’s sesame. Xigang is a top grower.',plant(0,0,1,1),W_SKY],
+  'sesame oil':['Fragrant oil pressed from sesame seeds. Try it in winter <b>sesame oil chicken</b>.',bottle(0,0,1,.8),W_LAND],
+  'sesame oil chicken':['Chicken soup with sesame oil, a winter favorite in Taiwan.','<path d="M-34 -4H34Q32 24 0 26Q-32 24 -34 -4Z" fill="#F4F0E8" stroke="#8A8A84" stroke-width="1.6"/><ellipse cx="0" cy="-4" rx="34" ry="8" fill="#C8902E"/><path d="M-14 -6Q-6 -12 2 -6M8 -4Q14 -10 20 -4" stroke="#F4E0C0" stroke-width="5" stroke-linecap="round"/>',W_LAND],
+  'White Dew':['One of <b>24 seasonal markers</b>, around September 7. A time to sow in Xigang.','<rect x="-24" y="-28" width="48" height="56" rx="4" fill="#fff" stroke="#BD9558" stroke-width="2"/><rect x="-24" y="-28" width="48" height="14" rx="4" fill="#DB2E27"/><text y="12" font-size="20" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,serif">White Dew</text>',W_LAND],
+  'pods':['Long cases that grow along the stem and hold the seeds.',plant(0,0,1,2),W_SKY],
+  'pyramid':['Wide at the bottom and pointed on top. Grandma leans bundles together this way to dry.',cone(0,0,1,true),W_LAND],
+  'sieve':['A mesh with little holes. Seeds fall through as you shake. Larger bits stay behind.',sieve(0,0,1),W_LAND],
+  'Oil mill':['Xigang’s sesame factory. Six steps turn seeds into oil.','<path d="M-34 24V-8L-14 -20V-8L6 -20V-8L26 -20V24Z" fill="#C8A878" stroke="#8A6A4A" stroke-width="1.4"/><rect x="-6" y="6" width="12" height="18" fill="#6A4A30"/>'+bottle(18,20,.4,.8),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Xigang Farmers’ Association","Xigang Farmers’ Association Tainan"]],"6":[["Xigang Farmers’ Association","Xigang Farmers’ Association Tainan"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0，等感應器不能這樣）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+// 每一Roots手指分開記（drag() 一次只管一Roots）：fn(種類, 這Roots手指, All of it手指)
+function touches(svg,fn){var P={};svg.style.touchAction='none';
+  svg.addEventListener('pointerdown',function(e){try{svg.setPointerCapture(e.pointerId)}catch(_){}var p=toSvg(svg,e);p.id=e.pointerId;p.mouse=e.pointerType==='mouse';p.x0=p.x;p.y0=p.y;p.mnx=p.mxx=p.x;P[e.pointerId]=p;fn('down',p,P)});
+  svg.addEventListener('pointermove',function(e){var o=P[e.pointerId];if(!o)return;var p=toSvg(svg,e);p.id=o.id;p.mouse=o.mouse;p.x0=o.x0;p.y0=o.y0;p.mnx=Math.min(o.mnx,p.x);p.mxx=Math.max(o.mxx,p.x);P[e.pointerId]=p;fn('move',p,P)});
+  ['pointerup','pointercancel'].forEach(function(t){svg.addEventListener(t,function(e){var o=P[e.pointerId];if(!o)return;delete P[e.pointerId];fn('up',o,P)})})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-sesame';
+var NOTE='For grown-ups: Xigang in northern Tainan is a major sesame area. Stay out of fields. Ask the association about mill visits. Festival dates vary in November and December.<br>Sources: Commercial Times 2026 (70%). Tainan City newsletter (Xigang and Houying festival). Jiali association via Yam 2025 (Aug–Sept sowing and 90 days). Tainan research station 2018 (cold and black sesame) and variety notes (No. 1 hand harvest, No. 2 machine harvest, improved binder). TVBS (24 workers). Smile Taiwan (two weeks drying, tapping, sifting, six mill steps, 450,000 seeds per 500 ml). CNA 2017 (festival). Finger cutting, bundles, tapping tools and machines are game examples. Local details need checking. Map not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var art=plant(160,168,1.7,1)+'<g transform="translate(262 154)"><path d="M-13 0Q-11 -8 0 -8Q11 -8 13 0Q11 8 0 8Q-11 8 -13 0Z" fill="'+POD+'" stroke="#6A8A40" stroke-width="1.2"/><path d="M-10 0H10" stroke="#FFF8EC" stroke-width="3"/>'+
+      '<ellipse cx="-4" cy="0" rx="2.2" ry="1.4" fill="'+SEED+'"/><ellipse cx="2" cy="0" rx="2.2" ry="1.4" fill="'+SEED+'"/><ellipse cx="20" cy="4" rx="2.2" ry="1.4" fill="'+SEED+'"/><ellipse cx="26" cy="-1" rx="2.2" ry="1.4" fill="'+SEED+'"/></g>';
+    setScene(idCard('Sesame','Huma means sesame',art,[['White flowers',250,62,172,60],['Pods',72,112,154,94],['Seeds inside',262,128,262,146]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：按住「快轉」讓日子往前走，走到White Dew放開就Sowing（太早、太晚都不行） */
+  sow:function(area,i,l){
+    var D0=new Date(2026,6,20),d=0,hold=false,done=false,grow=-1,SP=9,W0=36,W1=60,LATE=68;
+    var TERM=[[18,'Fall starts'],[34,'Heat ends'],[49,'White Dew'],[65,'Equinox'],[80,'Cold Dew']];
+    function md(k){var t=new Date(D0.getTime()+Math.floor(k)*864e5);return [t.getMonth()+1,t.getDate()]}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEFF6"><rect id="sky" x="-400" y="-100" width="1200" height="260" fill="#DCEFF6"/><g id="sun"></g>'+
+      '<rect x="-400" y="152" width="1200" height="80" fill="#D8C49A"/><path d="M134 160H330M134 170H330M134 180H330" stroke="#C4AE80" stroke-width="2"/>'+
+      '<g id="pl"></g>'+person(296,154,1,'#5E86B8',{hat:true,dir:-1,arm:true})+'<g id="cal"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cal=svg.querySelector('#cal'),pl=svg.querySelector('#pl'),sky=svg.querySelector('#sky'),sun=svg.querySelector('#sun');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var b=bigBtn(area,'Fast<br>forward');b.style.touchAction='none';b.style.webkitUserSelect='none';b.style.userSelect='none';
+    function term(){for(var k=0;k<TERM.length;k++)if(Math.abs(d-TERM[k][0])<=3)return TERM[k][1];return ''}
+    function draw(){var m=md(d),tm=term(),hot=d<W0?2:d<=W1?1:0;
+      sky.setAttribute('fill',['#C8D8E4','#DCEFF6','#F4EBD2'][hot]);
+      sun.innerHTML='<circle cx="226" cy="36" r="'+[10,13,16][hot]+'" fill="'+['#F7D878','#F7C948','#F5A020'][hot]+'"/>';
+      var h='<rect x="16" y="22" width="104" height="122" rx="4" fill="#FFFDF7" stroke="#B8A888" stroke-width="1.2"/><rect x="16" y="22" width="104" height="24" rx="4" fill="#DB2E27"/><text x="68" y="39" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Calendar</text>';
+      if(grow<0){h+='<text x="68" y="84" font-size="26" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">'+m[0]+'/'+m[1]+'</text>'+
+          (tm?'<text x="68" y="114" font-size="15" font-weight="900" fill="'+(tm==='White Dew'?'#DB2E27':'#6C2024')+'" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">'+tm+'</text>':'')+
+          '<text x="68" y="136" font-size="13" fill="#5A4E48" text-anchor="middle">Sky: '+['Cold','Cooler','Hot'][hot]+'</text>'}
+      else h+='<text x="68" y="76" font-size="14" fill="#5A4E48" text-anchor="middle">Since sowing</text><text x="68" y="108" font-size="21" font-weight="900" fill="#3F6B2E" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">Day '+Math.round(grow*90)+'</text>';
+      cal.innerHTML=h;
+      var p='';if(grow>=0){var st=grow<.25?0:grow<.6?1:grow<.9?2:3;for(var k=0;k<6;k++)p+=plant(150+k*24,156,grow<.25?1:.9+grow*.25,st)}
+      pl.innerHTML=p;
+      bar.style.width=(done?Math.min(100,60+grow*40):Math.min(55,d/49*55))+'%'}
+    draw();
+    function plantIt(){done=true;hold=false;b.remove();grow=0;say(msg,'Today’s the day! Uncle planted the seeds. Watch them grow…');
+      anim(function(dt){grow=Math.min(1,grow+dt/3.2);draw();if(grow>=1){lvDone(area,i,l,msg,'90 days later, it’s ripe!');return false}})}
+    function lateFail(){hold=false;d=12;draw();say(msg,'Too late! Cold makes sesame <b>stop flowering</b>. Back to August to try again.',1)}
+    function release(){if(!hold||done)return;hold=false;b.classList.remove('on');
+      if(d<W0)say(msg,'Too early and hot! Wait for <b>White Dew</b>. Hold again.',1);
+      else if(d<=W1)plantIt();else lateFail()}
+    anim(function(dt){if(done)return false;if(hold){d+=SP*dt;if(d>=LATE)lateFail();draw()}});
+    b.addEventListener('pointerdown',function(e){if(done)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}hold=true;b.classList.add('on')});
+    ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){b.addEventListener(t,release)});
+    b.addEventListener('contextmenu',function(e){e.preventDefault()});
+    b.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat&&!done){e.preventDefault();hold=true}});
+    b.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();release()}});
+    later(function(){if(!done&&d<1)say(msg,'Hold <b>Fast forward</b>. Release when you see <b>White Dew</b>.')},8000);
+  },
+
+  /* 第 2 關：一Roots手指按住Sesame上面（抓住），另一Roots手指橫著劃過紅線割下來；沒抓住就劃，pods會裂、Sesame seeds會掉 */
+  cut:function(area,i,l){
+    var B=[{x:80,cut:0,w:0},{x:160,cut:0,w:0},{x:240,cut:0,w:0}],held={},hp={},mh=-1,wn={},t0={},done=false,CY=146,SPL=[],n=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E4EEF2"><rect x="-400" y="160" width="1200" height="80" fill="#D8C49A"/><path d="M-400 168H800" stroke="#C4AE80" stroke-width="2"/><g id="g"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),g=svg.querySelector('#g');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function heldK(k){if(mh===k)return true;for(var id in held)if(held[id]===k)return true;return false}
+    function draw(){var h='';
+      B.forEach(function(c,k){var x=c.x;
+        if(!c.cut){h+='<g transform="rotate('+f1(Math.sin(c.w*30)*c.w*7)+' '+x+' 166)">'+plant(x-12,166,1.4,3)+plant(x+12,166,1.42,3)+plant(x,166,1.5,3)+'</g>';
+          h+='<path d="M'+(x-28)+' '+CY+'H'+(x+28)+'" stroke="#DB2E27" stroke-width="2.6" stroke-dasharray="5 4"/>';
+          if(heldK(k)){var q=hp[k]||{x:x,y:96};h+='<circle cx="'+f1(q.x)+'" cy="'+f1(q.y)+'" r="13" fill="#fff" opacity=".6" stroke="#DB2E27" stroke-width="2"/><text x="'+x+'" y="40" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#E4EEF2" stroke-width="3" paint-order="stroke">Held</text>'}}
+        else h+='<path d="M'+(x-12)+' 166V150M'+x+' 166V148M'+(x+12)+' 166V150" stroke="'+DRYD+'" stroke-width="3.2" stroke-linecap="round"/>'+bundle(x-36,181,x+36,177,true)});
+      SPL.forEach(function(p){h+='<ellipse cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" rx="1.8" ry="1.2" fill="'+SEED+'"/>'});
+      g.innerHTML=h;bar.style.width=(done?100:n/3*90)+'%'}
+    draw();
+    anim(function(dt){var ch=false;B.forEach(function(c){if(c.w>0){c.w=Math.max(0,c.w-dt*1.4);ch=true}});
+      SPL.forEach(function(p){if(p.y<p.ty){p.vy+=300*dt;p.y=Math.min(p.ty,p.y+p.vy*dt);p.x+=p.vx*dt;ch=true}});if(ch)draw()});
+    function cut(k){var c=B[k];c.cut=1;n++;if(mh===k)mh=-1;for(var id in held)if(held[id]===k)delete held[id];draw();
+      if(n>=3){done=true;draw();lvDone(area,i,l,msg,'All cut!')}
+      else say(msg,'Cut and tied! Next bundle.')}
+    function wobble(k){var c=B[k];c.w=1;for(var j=0;j<6;j++)SPL.push({x:c.x-14+j*5,y:90+j*6,vy:0,vx:(j-3)*6,ty:164+(j%3)*3});
+      say(msg,'<b>Hold</b> the top first! The pods shook open and seeds fell.',1)}
+    function nearTop(p){var best=-1,bd=99;B.forEach(function(c,k){var dd=Math.abs(p.x-c.x);if(!c.cut&&p.y<126&&p.y>40&&dd<34&&dd<bd){bd=dd;best=k}});return best}
+    touches(svg,function(t,p,P){if(done)return;
+      if(t==='down'){var k=nearTop(p);
+        if(k>=0){held[p.id]=k;hp[k]={x:p.x,y:p.y};t0[p.id]=performance.now();draw();
+          say(msg,p.mouse?'Got it! <b>Swipe across</b> the red line.':'Don’t let go! Use <b>another finger</b> to swipe across the line.');return}
+        if(p.y<126)say(msg,'Hold the <b>top</b> where the pods are.',1);
+        return}
+      if(t==='move'){if(held[p.id]!=null)return;
+        if(Math.abs(p.y-CY)<26&&Math.abs(p.y0-CY)<40)B.forEach(function(c,k){if(c.cut||p.mnx>c.x-14||p.mxx<c.x+14)return;
+          if(heldK(k))cut(k);else if(!wn[p.id+'_'+k]){wn[p.id+'_'+k]=1;wobble(k)}});
+        return}
+      if(t==='up'){var hk=held[p.id];
+        if(hk!=null){delete held[p.id];
+          // 很快點一下：當作一直抓著（滑鼠、一隻手玩也可以）
+          if(performance.now()-t0[p.id]<400&&Math.hypot(p.x-p.x0,p.y-p.y0)<10){mh=hk;say(msg,'Got it! Swipe across the <b>red line</b>.')}
+          draw()}}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Three bundles. Enter cuts one.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<3;k++)if(!B[k].cut){cut(k);break}}});
+    later(function(){if(!done&&n===0)say(msg,'Hold the <b>top</b> with your left hand. With your right, swipe <b>left to right</b> across the line.')},9000);
+  },
+
+  /* 第 3 關：三把Sesame躺在地上，按住上面那一頭拖起來，三把的頂端碰在星星上，靠成pyramid */
+  cone:function(area,i,l){
+    var A={x:160,y:58},BD=[{sd:-1,gy:172,L:140,t0:{x:140,y:172}},{sd:1,gy:172,L:140,t0:{x:180,y:172}},{sd:1,gy:150,L:100,t0:{x:160,y:150}}];
+    BD.forEach(function(b){b.t={x:b.t0.x,y:b.t0.y};b.ok=false});
+    var cur=null,off=null,n=0,done=false,falling=[];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEFF6"><rect x="-400" y="138" width="1200" height="100" fill="#E2CFA2"/><path d="M-400 152H800" stroke="#CDB888" stroke-width="2"/>'+
+      '<rect x="-400" y="168" width="1200" height="70" fill="#D8C49A"/><g id="st"></g><g id="bd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bd=svg.querySelector('#bd'),st=svg.querySelector('#st');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function foot(b){var dy=clamp(b.gy-b.t.y,0,b.L);return {x:b.t.x+b.sd*Math.sqrt(b.L*b.L-dy*dy),y:b.gy}}
+    function star(hi){var h='',k;for(k=0;k<10;k++){var r=k%2?6:14,a=-Math.PI/2+k*Math.PI/5;h+=(k?'L':'M')+f1(A.x+Math.cos(a)*r)+' '+f1(A.y+Math.sin(a)*r)}
+      return '<circle cx="'+A.x+'" cy="'+A.y+'" r="24" fill="#F3E8D6" opacity="'+(hi?.95:.6)+'" stroke="#BD9558" stroke-width="1.5" stroke-dasharray="3 4"/><path d="'+h+'Z" fill="'+(hi?'#F5B820':'#E8C868')+'" stroke="#BD9558" stroke-width="1"/>'}
+    function draw(){var hi=cur&&dist(cur.t,A)<26;
+      st.innerHTML=done?'':star(hi);
+      var h='';[2,0,1].forEach(function(k){var b=BD[k],f=foot(b);h+=bundle(f.x,f.y,b.t.x,b.t.y,true,k===2?.85:null)});
+      if(done)h+='<path d="M'+(A.x-7)+' '+(A.y+8)+'H'+(A.x+7)+'" stroke="#A88A48" stroke-width="4" stroke-linecap="round"/>';
+      bd.innerHTML=h;bar.style.width=(done?100:n/3*90)+'%'}
+    draw();
+    function segD(p,a,b){var vx=b.x-a.x,vy=b.y-a.y,t=clamp(((p.x-a.x)*vx+(p.y-a.y)*vy)/(vx*vx+vy*vy),0,1);return Math.hypot(p.x-a.x-vx*t,p.y-a.y-vy*t)}
+    function pick(p){var best=null,bdd=34;BD.forEach(function(b){if(b.ok)return;var dd=dist(p,b.t);if(dd<bdd){bdd=dd;best=b}});
+      if(best)return best;bdd=22;BD.forEach(function(b){if(b.ok)return;var dd=segD(p,foot(b),b.t);if(dd<bdd){bdd=dd;best=b}});return best}
+    function snap(b){b.t={x:A.x,y:A.y};b.ok=true;n++;draw();
+      if(n===1)say(msg,'Grandma’s holding the first one. Add <b>another bundle</b>.');
+      else if(n===2)say(msg,'Two together! One more to stand firm.');
+      else{done=true;later(function(){draw();lvDone(area,i,l,msg,'Tied!')},400)}}
+    anim(function(dt){if(!falling.length)return;falling=falling.filter(function(fb){var b=fb.b;fb.t=Math.min(1,fb.t+dt*2.6);b.t={x:fb.x+(b.t0.x-fb.x)*fb.t,y:fb.y+(b.t0.y-fb.y)*fb.t*fb.t};return fb.t<1});draw()});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var b=pick(p);if(!b){say(msg,'Drag the <b>pod end</b> to the star.',1);return}
+        falling=falling.filter(function(fb){return fb.b!==b});cur=b;off={x:b.t.x-p.x,y:b.t.y-p.y};return}
+      if(t==='move'&&cur){cur.t={x:clamp(p.x+off.x,10,310),y:clamp(p.y+off.y,cur.gy-cur.L,cur.gy)};draw();return}
+      if(t==='up'&&cur){var b2=cur;cur=null;
+        if(dist(b2.t,A)<26)snap(b2);
+        else{falling.push({b:b2,x:b2.t.x,y:b2.t.y,t:0});if(b2.t.y<b2.gy-30)say(msg,'Missed the <b>star</b>. Try again!',1)}}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Three bundles. Enter moves one to the star.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<3;k++)if(!BD[k].ok){snap(BD[k]);break}}});
+    later(function(){if(!done&&n===0)say(msg,'Drag the <b>pod end</b> near the center up to the <b>star</b>.')},9000);
+  },
+
+  /* 第 4 關：點Sesame上的pods，棍子敲下去，Sesame seeds掉到布上；每個pods敲兩下 */
+  knock:function(area,i,l){
+    var PD=[],k,SD=[],hit=null,done=false,left=12;for(k=0;k<6;k++)PD.push({x:100+k*30,y:k%2?106:78,n:2});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEE6D4"><rect x="-400" y="168" width="1200" height="70" fill="#C8B48A"/>'+
+      '<path d="M26 140H294L308 170H12Z" fill="#F8F2E4" stroke="#C8B898" stroke-width="1.4"/>'+
+      '<path d="M-20 160L42 96" stroke="#5E86B8" stroke-width="10" stroke-linecap="round"/><circle cx="44" cy="93" r="8" fill="#E8B890"/>'+
+      '<g id="sd"></g><g id="bu"></g><g id="sk"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bu=svg.querySelector('#bu'),sd=svg.querySelector('#sd'),sk=svg.querySelector('#sk');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function pod(q){var up=q.y<92,h='<path d="M'+q.x+' 92L'+q.x+' '+(up?q.y+7:q.y-7)+'" stroke="'+DRYD+'" stroke-width="1.6"/>';
+      if(q.n===2)return h+'<ellipse cx="'+q.x+'" cy="'+q.y+'" rx="8.5" ry="13" fill="'+DRY+'" stroke="'+DRYD+'" stroke-width="1.2"/><path d="M'+q.x+' '+(q.y-11)+'V'+(q.y+11)+'" stroke="'+DRYD+'" stroke-width="1"/>';
+      var o=q.n===1?3:6;
+      h+='<path d="M'+(q.x-o)+' '+(q.y-11)+'Q'+(q.x-o-8)+' '+q.y+' '+(q.x-o)+' '+(q.y+11)+'" fill="'+DRY+'" stroke="'+DRYD+'" stroke-width="1.2"/><path d="M'+(q.x+o)+' '+(q.y-11)+'Q'+(q.x+o+8)+' '+q.y+' '+(q.x+o)+' '+(q.y+11)+'" fill="'+DRY+'" stroke="'+DRYD+'" stroke-width="1.2"/>';
+      if(q.n===1)h+='<ellipse cx="'+q.x+'" cy="'+(q.y-4)+'" rx="1.8" ry="1.2" fill="'+SEED+'"/><ellipse cx="'+q.x+'" cy="'+(q.y+3)+'" rx="1.8" ry="1.2" fill="'+SEED+'"/>';
+      return h}
+    function draw(){var h='';[-3,-1,1,3].forEach(function(o){h+='<path d="M40 '+(92+o*.6)+'L296 '+(92+o*1.4)+'" stroke="'+DRYD+'" stroke-width="2" stroke-linecap="round"/>'});
+      h+='<rect x="52" y="86" width="6" height="12" rx="1.5" fill="#D8B878" stroke="#A88A48" stroke-width=".8"/>';
+      PD.forEach(function(q){h+=pod(q)});bu.innerHTML=h;
+      var g='';SD.forEach(function(p){g+='<ellipse cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" rx="2" ry="1.3" fill="'+SEED+'"/>'});sd.innerHTML=g;
+      sk.innerHTML=hit&&hit.t<.28?'<path d="M'+(hit.x+44)+' '+(hit.y-62)+'L'+(hit.x+6)+' '+(hit.y-8)+'" stroke="#8A6A4A" stroke-width="6" stroke-linecap="round"/><path d="M'+(hit.x-12)+' '+(hit.y-14)+'l-6 -6M'+(hit.x+14)+' '+(hit.y+2)+'l7 2M'+(hit.x-10)+' '+(hit.y+10)+'l-6 5" stroke="#DB2E27" stroke-width="2" stroke-linecap="round"/>':'';
+      bar.style.width=(done?100:(12-left)/12*90)+'%'}
+    draw();
+    anim(function(dt){var ch=false;if(hit&&hit.t<.3){hit.t+=dt;ch=true}
+      SD.forEach(function(p){if(p.y<p.ty){p.vy+=320*dt;p.y=Math.min(p.ty,p.y+p.vy*dt);p.x+=p.vx*dt;ch=true}});if(ch)draw()});
+    function knock(q){q.n--;left--;hit={x:q.x,y:q.y,t:0};
+      for(var j=0;j<7;j++)SD.push({x:q.x-6+j*2,y:q.y,vy:-20+j*4,vx:(j-3)*8,ty:146+((j*7+q.x)%20)});draw();
+      if(left<=0){done=true;later(function(){draw();lvDone(area,i,l,msg,'All seeds out!')},700)}
+      else if(q.n===0)say(msg,'Empty! Tap <b>another pod</b>.');
+      else say(msg,'Thump! Seeds fell. Tap <b>once more</b>.')}
+    drag(svg,function(t,p){if(done||t!=='down')return;var best=null,bd=26;PD.forEach(function(q){var dd=dist(p,q);if(dd<bd){bd=dd;best=q}});
+      if(!best){say(msg,'Tap a plump <b>pod</b>.',1);return}
+      if(best.n===0){say(msg,'Empty! Try a <b>plump one</b>.',1);return}
+      knock(best)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Dry bundle. Enter taps once.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<6;k++)if(PD[k].n>0){knock(PD[k]);break}}});
+    later(function(){if(!done&&left===12)say(msg,'<b>Tap</b> a plump <b>pod</b> to hit it with the stick.')},8000);
+  },
+
+  /* 第 5 關：搖手機（感應器）Sift seeds；不能搖的改用手指快快上下滑 */
+  shake:function(area,i,l){
+    var E=0,TG=60,done=false,mode='',amp=0,ph=0,prev=null,lastY=null,N=36,fell=0,r=rnd(7),SE=[],CH=[],FL=[],PILE=[],k;
+    for(k=0;k<N;k++){var a=r()*Math.PI*2,rr=Math.sqrt(r());SE.push({x:160+Math.cos(a)*rr*70,y:74+Math.sin(a)*rr*13})}
+    for(k=0;k<8;k++)CH.push({x:100+k*16+r()*8,y:68+r()*12,a:r()*180});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEE6D4"><rect x="-400" y="176" width="1200" height="60" fill="#C8B48A"/>'+
+      '<path d="M82 152Q160 196 238 152Z" fill="#C8A070" stroke="#8A6A4A" stroke-width="1.6"/><ellipse cx="160" cy="152" rx="78" ry="12" fill="#A88050" stroke="#8A6A4A" stroke-width="1.6"/>'+
+      '<g id="pile"></g><g id="fl"></g><g id="sv"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sv=svg.querySelector('#sv'),fl=svg.querySelector('#fl'),pile=svg.querySelector('#pile');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var b=bigBtn(area,'Lift<br>sieve');
+    var alt=el('<p><button type="button" class="link-btn">Can’t shake? Swipe instead</button></p>').firstChild;area.appendChild(alt);
+    alt.querySelector('button').addEventListener('click',function(){useFinger()});
+    function draw(){var oy=Math.sin(ph)*amp*7,h='<defs><clipPath id="sva"><ellipse cx="160" cy="76" rx="90" ry="22"/></clipPath></defs><g transform="translate(0 '+f1(oy)+')">';
+      h+='<ellipse cx="160" cy="76" rx="92" ry="24" fill="#E8D2A0" stroke="#A88A48" stroke-width="3"/><g clip-path="url(#sva)">';
+      for(var x=80;x<=240;x+=12)h+='<path d="M'+x+' 56V96" stroke="#A88A48" stroke-width=".8" opacity=".7"/>';
+      for(var y=60;y<=92;y+=8)h+='<path d="M70 '+y+'H250" stroke="#A88A48" stroke-width=".8" opacity=".7"/>';
+      h+='</g><ellipse cx="160" cy="76" rx="92" ry="24" fill="none" stroke="#8A6A4A" stroke-width="4"/>';
+      CH.forEach(function(c){h+='<path d="M'+f1(c.x-6)+' '+f1(c.y)+'q6 -5 12 0q-6 4 -12 0Z" fill="#B88A50" transform="rotate('+f1(c.a)+' '+f1(c.x)+' '+f1(c.y)+')"/>'});
+      SE.forEach(function(p,j){if(j>=fell)h+='<ellipse cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" rx="2" ry="1.3" fill="'+SEED+'"/>'});
+      sv.innerHTML=h+'</g>';
+      var g='';FL.forEach(function(p){g+='<ellipse cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" rx="2" ry="1.3" fill="'+SEED+'"/>'});fl.innerHTML=g;
+      var q='';PILE.forEach(function(p){q+='<ellipse cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" rx="2" ry="1.3" fill="'+SEED+'"/>'});pile.innerHTML=q;
+      bar.style.width=(done?100:Math.min(1,E/TG)*90)+'%'}
+    draw();
+    function add(e){if(done)return;E+=e;amp=Math.min(1,amp+e/6)}
+    anim(function(dt){ph+=dt*34;amp=Math.max(0,amp-dt*1.6);
+      var want=Math.min(N,Math.floor(N*Math.min(1,E/TG)));
+      while(fell<want){var p=SE[fell];FL.push({x:p.x,y:p.y+4,vy:20,ty:148+(fell%5)*1.5});fell++}
+      FL=FL.filter(function(p){p.vy+=300*dt;p.y+=p.vy*dt;if(p.y>=p.ty){PILE.push({x:clamp(p.x,100,220),y:p.ty});return false}return true});
+      draw();
+      if(!done&&fell>=N&&!FL.length){done=true;window.removeEventListener('devicemotion',onMo);amp=0;draw();lvDone(area,i,l,msg,'All sifted!')}});
+    function onMo(ev){var a=ev.accelerationIncludingGravity;if(done||!a||a.x==null)return;
+      if(!mode){mode='shake';say(msg,'<b>Shake up and down</b> like a sieve.')}
+      if(prev){var d=Math.abs(a.x-prev.x)+Math.abs(a.y-prev.y)+Math.abs((a.z||0)-prev.z);if(d>4)add(Math.min(d,25)*.03)}
+      prev={x:a.x,y:a.y,z:a.z||0}}
+    loops.push(function(){window.removeEventListener('devicemotion',onMo)});
+    function start(){b.remove();bar.style.width='5%';
+      var go2=function(){window.addEventListener('devicemotion',onMo);wait(function(){if(!mode&&!done)useFinger(1)},1800)};
+      if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function'){
+        DeviceMotionEvent.requestPermission().then(function(r2){if(r2==='granted')go2();else useFinger(1)}).catch(function(){useFinger(1)})}
+      else if(window.DeviceMotionEvent)go2();else useFinger(1)}
+    b.addEventListener('click',start);
+    function useFinger(auto){if(done||mode==='finger')return;mode='finger';if(b.parentNode)b.remove();alt.hidden=true;
+      say(msg,(auto?'This device can’t detect shakes. ':'')+'<b>Swipe up and down quickly</b> to sift.');into(msg)}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){lastY=p.y;if(!mode)useFinger();return}
+      if(t==='move'&&lastY!=null){add(Math.min(Math.abs(p.y-lastY),20)*.12);lastY=p.y;return}
+      if(t==='up')lastY=null});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Sieve. Enter shakes once.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();if(b.parentNode)b.remove();add(15)}});
+  },
+
+  /* 第 6 關：Oil mill六站，每一站點對開關（開關的位置每站不一樣），Sesame seeds才往下一站走 */
+  press:function(area,i,l){
+    var ST=[['Roast','Bring out the aroma','fire'],['Cool','Let it cool','fan'],['Crush','Grind the seeds','mill'],['Steam','Heat with steam','steam'],['Shape','Form flat cakes','cake'],['Press','Squeeze out oil','press']];
+    var SL=[{x:80,y:154},{x:160,y:154},{x:240,y:154}],k=0,busy=false,done=false,tray=35,opts=[],fill=-1,wrong=0,lastPos=-1;
+    function nameOf(key){for(var j=0;j<6;j++)if(ST[j][2]===key)return ST[j][0]}
+    function gl(key){var c='#5A4E48';
+      if(key==='fire')return '<path d="M-12 -4H12Q11 4 0 4Q-11 4 -12 -4Z" fill="'+c+'"/><path d="M-12 -4H-17" stroke="'+c+'" stroke-width="2.4" stroke-linecap="round"/><path d="M-7 14Q-10 9 -6 6Q-5 10 -3 10Q-3 13 -7 14ZM2 15Q-2 10 2 6Q4 11 6 11Q6 14 2 15Z" fill="#E2574C"/>';
+      if(key==='fan')return '<circle r="3" fill="'+c+'"/><path d="M0 -3Q4 -14 9 -9Q6 -4 0 -3ZM3 1Q14 4 9 10Q4 7 3 1ZM-3 2Q-8 13 -13 7Q-9 3 -3 2Z" fill="'+c+'"/><circle r="14" fill="none" stroke="'+c+'" stroke-width="1.6"/>';
+      if(key==='mill')return '<circle cx="-7" cy="2" r="7" fill="none" stroke="'+c+'" stroke-width="2.4"/><circle cx="7" cy="2" r="7" fill="none" stroke="'+c+'" stroke-width="2.4"/><circle cx="-2" cy="-11" r="1.6" fill="'+SEED+'"/><circle cx="2" cy="-14" r="1.6" fill="'+SEED+'"/><circle cx="0" cy="13" r="1.2" fill="'+SEED+'"/>';
+      if(key==='steam')return '<path d="M-12 2H12V12H-12Z" fill="'+c+'"/><path d="M-14 2H14" stroke="'+c+'" stroke-width="2.4" stroke-linecap="round"/><path d="M-6 -2Q-9 -6 -6 -9Q-3 -12 -6 -16M0 -2Q-3 -6 0 -9Q3 -12 0 -16M6 -2Q3 -6 6 -9Q9 -12 6 -16" stroke="#8EC5E0" stroke-width="2" fill="none" stroke-linecap="round"/>';
+      if(key==='cake')return '<ellipse cy="6" rx="13" ry="4" fill="#B8741C" stroke="'+c+'" stroke-width="1.2"/><ellipse cy="0" rx="13" ry="4" fill="#C8863A" stroke="'+c+'" stroke-width="1.2"/><ellipse cy="-6" rx="13" ry="4" fill="#D89A4A" stroke="'+c+'" stroke-width="1.2"/>';
+      return '<rect x="-12" y="-15" width="24" height="7" fill="'+c+'"/><path d="M0 -20V-15" stroke="'+c+'" stroke-width="3"/><rect x="-10" y="-6" width="20" height="8" fill="#C8863A"/><path d="M-13 3H13" stroke="'+c+'" stroke-width="2.4"/><path d="M0 6Q-4 11 0 14Q4 11 0 6Z" fill="#B8741C"/>'}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2E8D8"><rect x="-400" y="178" width="1200" height="60" fill="#B8A888"/><g id="cv"></g><g id="mid"></g><g id="sw"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cv=svg.querySelector('#cv'),mid=svg.querySelector('#mid'),sw=svg.querySelector('#sw');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function newOpts(){var rest=ST.map(function(x){return x[2]}).filter(function(x){return x!==ST[k][2]});rest.sort(function(){return Math.random()-.5});
+      opts=[ST[k][2],rest[0],rest[1]];do{opts.sort(function(){return Math.random()-.5})}while(opts.indexOf(ST[k][2])===lastPos);lastPos=opts.indexOf(ST[k][2])}
+    function draw(){var h='<path d="M14 70H306" stroke="#8A7A70" stroke-width="4" stroke-linecap="round"/>';
+      ST.forEach(function(x,j){var cx=35+j*50,on=j===k&&!done;
+        h+='<rect x="'+(cx-21)+'" y="44" width="42" height="24" rx="4" fill="'+(j<k||done?'#E8F0DC':'#FFFDF7')+'" stroke="'+(on?'#DB2E27':'#B8A888')+'" stroke-width="'+(on?2.4:1.2)+'"/><text x="'+cx+'" y="61" font-size="13" font-weight="700" fill="'+(on?'#DB2E27':'#5A4E48')+'" text-anchor="middle">'+x[0]+'</text>'});
+      h+='<g transform="translate('+f1(tray)+' 34)"><ellipse rx="14" ry="5" fill="#E8D2A0" stroke="#A88A48" stroke-width="1.2"/><circle cx="-5" cy="-2" r="1.6" fill="'+SEED+'"/><circle cx="1" cy="-3" r="1.6" fill="'+SEED+'"/><circle cx="6" cy="-1" r="1.6" fill="'+SEED+'"/></g>';
+      cv.innerHTML=h;
+      if(fill>=0){mid.innerHTML=bottle(160,148,1.3,fill);sw.innerHTML='';return}
+      mid.innerHTML='<text x="160" y="100" font-size="17" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">Step '+(k+1)+' · '+ST[k][0]+'</text><text x="160" y="120" font-size="14" fill="#5A4E48" text-anchor="middle">'+ST[k][1]+'</text>';
+      var g='';opts.forEach(function(key,j){var q=SL[j];g+='<g transform="translate('+q.x+' '+q.y+')"><circle r="23" fill="#FFF8EC" stroke="#BD9558" stroke-width="2"/>'+gl(key)+'</g>'});sw.innerHTML=g;
+      bar.style.width=(k/6*90)+'%'}
+    newOpts();draw();
+    function right(){busy=true;var x0=tray,x1=35+(k+1)*50,t=0;
+      say(msg,'Right! '+ST[k][0]+' done.');
+      anim(function(dt){t=Math.min(1,t+dt*2.2);tray=k<5?x0+(x1-x0)*t:x0;draw();if(t>=1){k++;
+        if(k>=6){fill=0;done=true;draw();say(msg,'All 6 done! Here comes the oil…');
+          anim(function(dt2){fill=Math.min(1,fill+dt2/1.4);draw();if(fill>=1){bar.style.width='100%';lvDone(area,i,l,msg,'Oil pressed!');return false}})}
+        else{busy=false;newOpts();draw();say(msg,'At <b>step '+(k+1)+'  · '+ST[k][0]+'</b>. Now <b>'+ST[k][1]+'</b>. Tap the right switch.')}
+        return false}})}
+    drag(svg,function(t,p){if(done||busy||t!=='down')return;var best=-1,bd=30;SL.forEach(function(q,j){var dd=dist(p,q);if(dd<bd){bd=dd;best=j}});
+      if(best<0){say(msg,'Tap one of the three round <b>switches</b>.',1);return}
+      if(opts[best]===ST[k][2])right();
+      else{wrong++;say(msg,'That switch is for <b>'+nameOf(opts[best])+'</b>. You need to <b>'+ST[k][1]+'</b>. Which switch does that?',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Mill belt. Enter taps the right switch.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!busy){e.preventDefault();right()}});
+    say(msg,'<b>Step 1 · Roast</b>. <b>Bring out the aroma</b>. Tap the matching switch.');
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

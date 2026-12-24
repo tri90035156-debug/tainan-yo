@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>化石ミッション · 左鎮・菜寮</title>
+<meta name="description" content="解説員と菜寮渓で化石を発見。そのでき方を調べ、歯をみがき、サイの頭骨をスキャン。頭骨の復元と標本さがしにも挑戦。">
+<link rel="canonical" href="https://tainanyo.tw/ja/fossil.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/fossil.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/fossil.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/fossil.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/fossil.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/fossil.html">
+<meta property="og:title" content="化石ミッション · 左鎮・菜寮">
+<meta property="og:description" content="解説員と菜寮渓で化石を発見。そのでき方を調べ、歯をみがき、サイの頭骨をスキャン。頭骨の復元と標本さがしにも挑戦。">
+<meta property="og:image" content="https://tainanyo.tw/img/fossil.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="化石ミッション · 左鎮・菜寮">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"化石ミッション","url":"https://tainanyo.tw/ja/fossil.html","description":"解説員と菜寮渓で化石を発見。そのでき方を調べ、歯をみがき、サイの頭骨をスキャン。頭骨の復元と標本さがしにも挑戦。","inLanguage":"ja","image":"https://tainanyo.tw/img/fossil.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/fossil.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"左鎮（臺南市左鎮區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"左鎮區"},"geo":{"@type":"GeoCoordinates","latitude":23.0641,"longitude":120.3894}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>化石ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="左鎮・菜寮のイラスト地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="いまと大昔を切り替える"><button type="button" data-era="now" aria-pressed="true">いま</button><button type="button" data-era="past" aria-pressed="false">大昔</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var ROCK='#B8B0A0',ROCK2='#8A8274',LAND='#D8DCB0',WATER='#7EB8D6',BONE='#E8DCC0',FOS='#8A6A48',FOS2='#5A4430',LEAF='#5E9A48';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 犀牛（從旁邊看）：bone 畫成骨架
+function rhino(x,y,s,dir,bone){var c=bone?BONE:'#8A8A84',st=bone?'#A8987A':'#5A5A54',h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((dir||1)*s)+' '+f1(s)+')">';
+  if(bone){h+='<g stroke="'+st+'" stroke-width="3" stroke-linecap="round" fill="none"><path d="M-28 -26Q0 -34 26 -26"/>';for(var k=-22;k<=18;k+=8)h+='<path d="M'+k+' -28Q'+(k+2)+' -18 '+(k+1)+' -12"/>';h+='<path d="M-20 -14V0M-12 -14V0M14 -14V0M20 -14V0"/></g>';
+    return h+'<path d="M24 -32L44 -30Q50 -24 46 -18L28 -18Z" fill="'+c+'" stroke="'+st+'" stroke-width="1.4"/><circle cx="34" cy="-26" r="2.4" fill="'+st+'"/></g>'}
+  h+='<g stroke="'+st+'" stroke-width="6" stroke-linecap="round"><path d="M-18 -10V0M-10 -10V0M12 -10V0M19 -10V0"/></g><ellipse cx="0" cy="-22" rx="28" ry="15" fill="'+c+'" stroke="'+st+'" stroke-width="1.4"/>';
+  return h+'<path d="M22 -30L42 -28Q48 -22 44 -14L26 -14Z" fill="'+c+'" stroke="'+st+'" stroke-width="1.4"/><path d="M42 -26L48 -36L46 -24Z" fill="#D8D0C0"/><circle cx="32" cy="-24" r="1.8" fill="#2A2020"/><path d="M26 -32l-2 -5" stroke="'+st+'" stroke-width="2.4" stroke-linecap="round"/></g>'}
+// ゾウ（剪影）
+function elephant(x,y,s,dir){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((dir||1)*s)+' '+f1(s)+')"><g stroke="#6A6A64" stroke-width="7" stroke-linecap="round"><path d="M-16 -12V0M-6 -12V0M10 -12V0M18 -12V0"/></g><ellipse cx="0" cy="-26" rx="26" ry="18" fill="#7A7A74"/><circle cx="26" cy="-30" r="12" fill="#7A7A74"/><path d="M34 -24Q40 -8 34 0" stroke="#7A7A74" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M32 -20Q42 -16 44 -24" stroke="#F0E8D8" stroke-width="3" fill="none" stroke-linecap="round"/></g>'}
+// 博物館的房子（清水模）
+function hall(x,y,s,w){w=w||40;return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="'+(-w/2)+'" y="-26" width="'+w+'" height="26" fill="#C8C4BC" stroke="#8A8680" stroke-width="1.4"/><path d="M'+(-w/2-4)+' -26H'+(w/2+4)+'" stroke="#8A6A4A" stroke-width="4"/><path d="M'+(-w/2+6)+' -18H'+(w/2-6)+'M'+(-w/2+6)+' -10H'+(w/2-6)+'" stroke="#A8A49C" stroke-width="1.2"/></g>'}
+// 牙齒化石
+function tooth(x,y,s,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-22 -12Q-24 -20 -14 -20H14Q24 -20 22 -12L18 6Q16 16 8 16L6 8H-6L-8 16Q-16 16 -18 6Z" fill="'+(c||FOS)+'" stroke="'+FOS2+'" stroke-width="1.6"/><path d="M-14 -14Q-8 -8 -14 -2M-4 -16Q2 -8 -4 0M6 -16Q12 -8 6 0M14 -14Q18 -8 14 -2" stroke="'+FOS2+'" stroke-width="1.4" fill="none"/></g>'}
+var ICON={
+  lens:'<circle cx="-2" cy="-2" r="7" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M3 3L10 10" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="-4" cy="-3" r="1.2" fill="#fff"/><circle cx="0" cy="-1" r="1.2" fill="#fff"/>',
+  layer:'<path d="M-11 -6H11M-11 0H11M-11 6H11" stroke="#fff" stroke-width="2"/><path d="M-5 3q3 -3 6 0" stroke="#fff" stroke-width="1.8" fill="none"/>',
+  brush:'<path d="M-9 9L3 -3" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M2 -6L8 -12L12 -8L6 -2Z" fill="#fff"/>',
+  scan:'<path d="M-11 -5V-11H-5M5 -11H11V-5M11 5V11H5M-5 11H-11V5" stroke="#fff" stroke-width="2" fill="none"/><path d="M-8 0H8" stroke="#fff" stroke-width="2"/>',
+  skull:'<path d="M-8 4Q-11 -8 0 -10Q11 -8 8 4V8H-8Z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="-3" cy="-1" r="2" fill="#fff"/><circle cx="4" cy="-1" r="2" fill="#fff"/>',
+  drawer:'<rect x="-11" y="-9" width="22" height="18" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M-11 0H11M-3 -5h6M-3 4h6" stroke="#fff" stroke-width="1.8"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EFE8DA" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="168" width="1200" height="60" fill="'+ROCK2+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EFE8DA" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#EFE8DA" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：左鎮区菜寮一帶。菜寮渓從北往南流，溪的東邊是左鎮化石園区（5 個展館和光栄小学校）。
+// 「いま」溪邊是化石園區（地圖一開始的樣子）；「大昔」這裡是叢林，有犀牛、ゾウ在溪邊
+var STOPS=[{lv:1,n:'菜寮渓',x:200,y:430,k:'stone'},{lv:2,n:'自然史館',x:340,y:300,k:'layer'},{lv:3,n:'探検館',x:480,y:240,k:'brush'},{lv:4,n:'化石館',x:600,y:330,k:'rhino'},{lv:5,n:'物語館',x:470,y:420,k:'skull'},{lv:6,n:'研究室',x:630,y:480,k:'drawer'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='stone')return t+'<ellipse cx="-12" cy="6" rx="14" ry="9" fill="'+ROCK+'" stroke="'+ROCK2+'" stroke-width="1.6"/><ellipse cx="12" cy="8" rx="12" ry="8" fill="'+FOS+'" stroke="'+FOS2+'" stroke-width="1.6"/><circle cx="9" cy="6" r="1.4" fill="'+FOS2+'"/><circle cx="14" cy="9" r="1.4" fill="'+FOS2+'"/></g>';
+  if(s.k==='layer')return t+'<rect x="-24" y="-14" width="48" height="9" fill="#D8C49C"/><rect x="-24" y="-5" width="48" height="9" fill="#C0A87C"/><rect x="-24" y="4" width="48" height="10" fill="#A88E64"/><path d="M-8 8q8 -6 16 0" stroke="'+BONE+'" stroke-width="3" fill="none"/></g>';
+  if(s.k==='brush')return t+tooth(0,4,.8)+'<path d="M14 -16L28 -30" stroke="#8A6A4A" stroke-width="4" stroke-linecap="round"/></g>';
+  if(s.k==='rhino')return t+rhino(-6,16,.7,1,true)+'</g>';
+  if(s.k==='skull')return t+'<path d="M-16 8Q-20 -14 0 -16Q20 -14 16 8V14H-16Z" fill="'+BONE+'" stroke="#A8987A" stroke-width="1.6"/><circle cx="-6" cy="0" r="4" fill="#5A4430"/><circle cx="6" cy="0" r="4" fill="#5A4430"/></g>';
+  return t+'<rect x="-22" y="-16" width="44" height="32" rx="3" fill="#C8A878" stroke="#8A6A4A" stroke-width="1.6"/><path d="M-22 0H22M-6 -9h12M-6 8h12" stroke="#8A6A4A" stroke-width="1.6"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 山（東邊、西邊）
+  [[-60,200],[60,140],[760,160],[820,420],[740,640]].forEach(function(q){h+='<path d="M'+(q[0]-90)+' '+(q[1]+60)+'L'+q[0]+' '+(q[1]-60)+'L'+(q[0]+90)+' '+(q[1]+60)+'Z" fill="#B8C890" stroke="#8AA068" stroke-width="2"/>'});
+  // 菜寮渓
+  h+='<path d="M180 -300Q230 100 200 300Q170 480 240 620Q290 720 260 900" stroke="'+WATER+'" stroke-width="22" fill="none"/>';
+  // いま：化石園區
+  h+='<g id="now"><rect x="300" y="200" width="380" height="320" rx="20" fill="#E8E2D4" stroke="#BDB4A0" stroke-width="2"/>'+hall(340,320,1.4)+hall(480,260,1.3)+hall(600,350,1.5,48)+hall(470,440,1.3)+hall(630,500,1.2)+
+    '<rect x="350" y="380" width="70" height="40" fill="#E8C8A0" stroke="#B8986A" stroke-width="1.6"/><text x="385" y="405" font-size="14" fill="#6A4A2E" text-anchor="middle">光栄小学校</text>'+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">いま・川のそばに化石園区</text></g>';
+  // 大昔：叢林和動物
+  h+='<g id="past">'+[[360,260],[440,380],[560,300],[640,440],[380,480],[520,520]].map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="36" fill="'+LEAF+'" opacity=".75"/>'}).join('')+rhino(470,330,1.2,-1)+elephant(600,420,1.1,1)+rhino(280,500,1,1)+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">大昔・川辺の森にサイとゾウ</text></g>';
+  h+='<path d="M200 430Q270 330 340 300Q420 250 480 240Q560 270 600 330Q540 400 470 420Q560 470 630 480" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('菜寮',120,560,28,'#6C2024');
+  h+=T('左鎮区',120,580,14,'#8A7A70');
+  h+=T('菜寮渓',150,200,15,'#2E5A74');
+  h+=T('左鎮化石園区',490,180,16,'#5A4A3A');
+  h+='<g transform="translate(760 80)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+=T('イメージ図です（実際の縮尺ではありません）',420,640,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'化石ミッション',h:'左鎮の菜寮',
+   html:'<p>台南の東側にある<b>左鎮</b>には、<b>菜寮渓</b>という川が流れています。数十年にわたり、この川のほとりに住む人々は、川岸で<b>1,000点以上</b>の化石を発見してきました。それには古代のサイ、ゾウ、ワニ、鹿などが含まれています……</p><p>昔の生き物が地中にうまり、長い時間をかけて石のようになって残ったものが<b><ruby>化石<rt>かせき</rt></ruby></b>です。</p><p class="task">化石園のガイドさんと川辺から研究室まで見て回ろう。ステージをクリアするたびにスタンプがもらえるよ！</p>',
+   after:'<p class="note">地図の右上角では、<b>今日／遠い昔</b>を切り替えて、菜寮渓の二つの様子を見ることができます。<br>左鎮化石園区は火曜日に休館します。小川のほとりでは雨後に水が急に流れるため、自分で川に入ることは避けてください。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・菜寮渓',h:'川べりで化石さがし',
+   html:'<p>以前、左鎮の<b>光栄小学校</b>の校長や生徒たちは、休み時間によく<b>菜寮渓</b>に行って化石を拾っていました。<b>1978年</b>までにに<b>1,000点以上</b>の化石を集めることができ、その後<b>菜寮化石館</b>が建設されました。</p><p>化石は普通の石と見た目がとても似ています。骨が化石になると、よく見ると一つ一つの<b>小さな穴</b>があるのがわかります。</p><p class="note">おうちの方へ：NOWnews 2021-08-31の記事を参考にすると、光栄小学校の校長をはじめとする教職員や生徒たちが課外時間を利用して菜寮渓で化石の採集活動を行ったとのことです。1978年には1,000点以上の化石を収集し、郷土文物室を設立しました。その後、菜寮化石館が設立されました。『遠見雑誌』2019年8月8日号によると、「過去半世紀にわたり、菜寮渓畔の住民たちが1,000点以上の化石を発見してきた」とのことです。骨の化石に見られる小さな穴や模様は、ゲーム用のイメージなのである。現在、菜寮渓で化石を拾うことができるかどうかは、まず化石園区に確認する必要があります。</p>',
+   task:'画面を押したまま指を動かすと、虫めがねがついてくるよ。小さな穴の模様がある石をタップして、<b>化石を三つ</b>探そう！',game:'lens',stamp:['lens','化石発見'],
+   win:'3つの化石を見つけたよ！それらを化石館に持ち帰ろう。',
+   why:['化石館にある化石は、みんな誰が見つけたのでしょうか？','その多くは左鎮に住む人々が川辺で見つけたものです。「<b>化石のおじいちゃん</b>」と呼ばれる<b>陳春木</b>は、一生をかけて化石を集めてきました。化石公園の展示館には、彼の手稿も展示されています。'],
+   q:{t:'菜寮渓のほとりで人々が拾った化石は何点くらい？',o:['10点','100点','1,000点以上'],a:2,hint:'カードの最初の段落を見てみてください。',
+      e:'正解！約<b>1,000点以上</b>です。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・自然史館',h:'化石はどうできる？',
+   html:'<p>園区内の<b>自然史教育館</b>では、化石がどのようにしてできたのかを教えてくれます。</p><p>動物が死んだ後、<b>泥砂</b>によって層になって覆われていきます。長い時間が経つと、その泥砂は<b>岩石</b>に変わり、骨も徐々に石になっていきます。その後、地面が<b>隆起</b>すると、小川の水がその上の岩石を流し去り、化石が<b>露出</b>するのです。</p><p class="note">おうちの方へ：参考：NOWnews 2021（自然史教育館ではB1ホールで化石の形成過程について紹介されており、菜寮渓の地層断面や菜寮渓流域の環境が再現されている）、遠見雑誌2019（園区の建築物に使用されている木目模様の清水コンクリート製の壁面が地層のイメージを表現している）。化石が形成される過程は一般的な地球科学の知識に基づいている。層の数や形成にかかる時間はゲーム用のイメージとして示されている。</p>',
+   task:'水面を<b>4回</b>タップしよう。湖の底にあるサイの骨に泥や砂が一層ずつ積もるよ。長押しで時間を早送りして、化石が現れるのを見よう！',game:'layers',stamp:['layer','化石の誕生'],
+   win:'化石が現れました！それは地下で数十万年もの間眠っていたのです。',
+   why:['なぜ下に行くほど地層が古くなるのでしょうか？','泥砂は層になって<b>上に向かって</b>積み重なっていきます。先に積もったものが下にあり、後に積もったものが上になります。そのため、下にある地層ほど古く、そこに含まれる化石もより古いものになります。'],
+   q:{t:'骨はどうやって化石になるかな？',o:['泥や砂に埋もれて長い時間がたつ','太陽の下で乾かしてください。','一日中海水の中に浸かっている'],a:0,hint:'さっき何層もの泥砂が積もって、どれくらいの時間が経ったのか考えてみてください。',
+      e:'正解！<b>泥砂に覆われて</b>、その後でなければ、<b>とても長い時間が</b>経過しないといけない。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・探検館',h:'そっとブラシをかけよう',
+   html:'<p>川辺から持ち帰った化石には、外側に<b><ruby>石<rt>いし</rt></ruby></b>が付着しています。<b>探索館</b>内の<b>化石クリーニング室</b>では、専門家がその石を一つ一つ取り除き、化石を露出させた後、修復や復元作業を行います。</p><p>化石の清掃には忍耐が必要です。速すぎたり、力を入れすぎると、化石が<b>傷ついて</b>しまいます。</p><p class="note">おうちの方へ：NOWnews 2021を参考にすると、（探索館の化石クリーニング室は土曜日の午後1時から3時まで開放されており、専門家による化石の発掘、クリーニング、復元についての説明も聞くことができる）とあります。ブラシを使って掃除する際には、速すぎると傷がついてしまうため、これはゲーム用のイメージに過ぎません（実際のクリーニング作業では様々な道具が使用されます）。開放時間については、行く前に必ず確認しておきましょう。</p>',
+   task:'指をブラシにして、歯の化石を包む灰色の石を少しずつ落とそう。指をゆっくり往復させてね。速すぎると化石に傷がつくよ！',game:'clean',stamp:['brush','歯が出た'],
+   win:'化石の歯が現れてきました！その上にある一本一本の線がはっきりと見えます。',
+   why:['歯を見ることで何がわかるのでしょうか？','<b>歯</b>の形を見ることで、その動物が何を食べるのかを推測することができる。草を食べる動物の歯は比較的平らで、草を砕くのに使われる。一方、肉を食べる動物の歯はより尖っている。'],
+   q:{t:'化石をきれいにするとき、何に気をつけるかな？',o:['早ければ早いほど良い。','ゆっくりとやって、化石を傷つけないようにしてください。','水で洗えばいいのです。'],a:1,hint:'さっきあまりにも速くスクロールしていたときに、何が起こったのか考えてみてください。',
+      e:'正解！<b>ゆっくりと</b>行ってください。化石を傷つけないようにしてください。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・化石館',h:'サイの頭骨を一周スキャン',
+   html:'<p>この園区で最も有名なのは、<b>ハヤサカサイ</b>です。この動物は約<b>90万年前から45万年前</b>に生息しており、園区にはその完全な骨格が展示されています。1984年には「ハヤサカチャイナサイ」と呼ばれていましたが、現在の研究により、これは<b>台湾にのみ生息していた</b>サイであり、「<b>ハヤサカシマサイ</b>」と呼ばれることがわかっています。</p><p>研究者たちは、その化石を<b>3Dスキャン</b>するのです。あらゆる方向から画像を撮影することで、コンピューターが立体的なモデルを作り出すことができるのです。</p><p class="note">おうちの方へ：参考：『遠見』雑誌2019年号（ハヤサカシマサイは約90万年前から45万年前にかけて生息しており、園区では完全な骨格が展示されている）、自由時報2024年4月16日号（ハヤサカシマサイは1984年にオオツカ・ユウジとリン・チャオピによって発表され、現在では台湾特有種として分類されている。園区は台湾大学と協力してこの化石の3Dスキャンを行った）。4つの方向に動くのはゲーム用のイメージである。</p>',
+   task:'左右に指を動かして<b>ハヤサカシマサイ</b>の頭の骨を回そう。正面、右、後ろ、左から1回ずつスキャンしてね！',game:'scan',stamp:['scan','頭骨スキャン'],
+   win:'4つの面すべてをスキャンしたら、コンピューターが立体的な頭蓋骨を作り上げました！',
+   why:['3Dスキャンにはどのような用途があるのでしょうか？','化石は非常に貴重なので、頻繁に触ってはいけません。スキャンした後でなら、研究者たちはコンピューター上でそれを<b>自由に動かしたり</b>、大きさを測ったり、他の場所で見つかった化石と比較したりすることができるのです。'],
+   q:{t:'ハヤサカシマサイはどんな動物だったかな？',o:['恐竜','ゾウ','台湾にのみ生息していた古代のサイ'],a:2,hint:'カードの最初の段落を見てみてください。',
+      e:'正解！それは<b>台湾にのみ生息していた古代のサイ</b>です。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・物語館',h:'左鎮人の頭骨',
+   html:'<p>菜寮渓一帯では、「<b>左鎮人</b>」と呼ばれる人間の頭蓋骨の破片も発見されている。</p><p>以前は、左鎮人は<b>2万から3万年前</b>に生きていたと考えられていました。しかし後に、研究者たちが<b>コンピューター</b>を使ってこれらの遺物を頭骨の位置に戻して再研究した結果、左鎮人はおそらく<b>3千年前</b>の人々だったと考えられるようになりました。新たな研究によって、答えも変わっていくのです。</p><p class="note">おうちの方へ：參考：公視、2015年12月24日放送の「台湾で最初に暮らした人類は誰か？学界で大きな議論がある」（左鎮人はかつて、2万～3万年前の旧石器時代の人々だと考えられていた）。台湾博物館と研究チームは、3Dコンピューターグラフィックスを用いて頭骨の位置を再現し、その結果、約3千年前の新石器時代のものであることが判明した。NOWnews 2021によると、1970年代に化石愛好家たちが菜寮渓一帯で左鎮人の骨化石を発見したという。その破片の形はゲーム用のイメージだ。</p>',
+   task:'頭の骨のかけらは<b>三つ</b>。タップして向きを合わせたら、骨の点線の所まで動かそう！',game:'skull',stamp:['skull','頭骨の復元'],
+   win:'3つの破片をすべて元通りに組み立てることができた！',
+   why:['その左鎮人はどこで見つかったのですか？','<b>菜寮渓</b>周辺でです。1970年代、化石を集める人々がここで化石を探していると、左鎮人の頭蓋骨の破片が発見されました。'],
+   q:{t:'新しい研究によると、左鎮人が暮らしていたのはいつごろ？',o:['約3千年前','2億～3億年前','昨年'],a:0,hint:'カードの2番目の段落を見てください。',
+      e:'正解！およそ<b>3千年前</b>の人々です。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・研究室',h:'なくなった標本をさがそう',
+   html:'<p>この園区には、<b>4,600点以上</b>の化石を専門的に保管・研究している<b>収蔵研究センター</b>があります。</p><p>ハヤサカシマサイの原始標本は合計で<b>22点</b>ありましたが、そのうち<b>4点</b>は約<b>50年</b>にわたって行方不明でした。研究者たちは古い論文に掲載されていた写真をもとに、一つ一つ照合を重ねた結果、ついに館内のコレクションの中からそれらを<b>見つけ出す</b>ことに成功しました！</p><p class="note">おうちの方へ：参考：自由時報 2024-04-16（園区では2023年に収蔵研究センターが設立された；ハヤサカシマサイには合計22点の原本標本が存在するが、比較調査の結果、園区内の収蔵品の中から約半世紀も行方不明だった4点の原始標本が見つかった。研究チームは、館蔵品の管理番号を再度確認し、異なる角度から特徴的な記録を撮影しました。また、公開番組2019では、4,600点以上の館蔵品が使用されました。写真を比較する方法として、ゲーム用のイメージが使用されます。</p>',
+   task:'上は昔の論文の写真だよ。下の引き出しで同じ形の化石を探してタップしよう。向きが違うかも。<b>4点</b>とも見つけてね！',game:'match',stamp:['drawer','標本発見'],
+   win:'行方不明だった4つの標本がすべて見つかりました！',
+   why:['なぜ化石には番号が振られるのでしょうか？','化石は数千点もあり、それぞれに<b>番号</b>を付けて、どこで発見されたのか、どの動物のものかを記録しておく必要があります。このようにして数十年が経っても、他の人々がそれらを見つけ出し、研究を続けることができるのです。'],
+   q:{t:'行方不明だったハヤサカシマサイの標本をどうやって見つけたかな？',o:['金属探知器を使用する','古い写真を一枚一枚比較していく','犬さんに嗅いでもらってください。'],a:1,hint:'カードの2番目の段落を見てください。',
+      e:'正解！<b>古い写真を一枚一枚比較していく</b>。'}},
+  {cam:[40,-40,740,740],kick:'ミッションクリア',h:'左鎮の菜寮',
+   html:'<p>拡大鏡を使って菜寮渓で3つの化石を見つけ出し、泥砂が層になって化石を覆っているのを観察し、ゆっくりと歯の化石を洗い出しました。そしてハヤサカシマサイの頭骨を一周スキャンし、左鎮人の頭骨の破片をつなぎ合わせ、さらに失われていた4つの標本も見つけ出しました。左鎮化石園区に行って、これら本物の化石を見てみましょう！</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字看小圖（共用核心會讀） ---------- */
+var W_SAND='#EFE8DA',W_SKY='#E6F0E0',W_LAB='#E8EEF2';
+function wSkull(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-16 8Q-20 -14 0 -16Q20 -14 16 8V14H-16Z" fill="'+BONE+'" stroke="#A8987A" stroke-width="1.6"/><circle cx="-6" cy="0" r="4" fill="#5A4430"/><circle cx="6" cy="0" r="4" fill="#5A4430"/><path d="M-8 14V9M-3 14V9M2 14V9M7 14V9" stroke="#A8987A" stroke-width="1.2"/></g>'}
+function wLayers(w,h){return '<rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+(h/3)+'" fill="#D8C49C"/><rect x="'+(-w/2)+'" y="'+(-h/6)+'" width="'+w+'" height="'+(h/3)+'" fill="#C0A87C"/><rect x="'+(-w/2)+'" y="'+(h/6)+'" width="'+w+'" height="'+(h/3)+'" fill="#A88E64"/>'}
+var WORDS={
+  '化石':['ずっとずっと昔の生物が地面下に埋もれ、徐々に石に変わって残されたものです。',wLayers(130,96)+'<g transform="translate(-12 30) scale(1.6)">'+rhino(0,0,1,1,true)+'</g>',W_SAND],
+  '菜寮渓':['左鎮にある小川。数十年にわたり、その小川のほとりに住む人々は、1,000点以上の化石を川岸で発見してきた。','<path d="M-70 -30Q-20 -40 10 -14T70 0" stroke="'+WATER+'" stroke-width="30" fill="none" stroke-linecap="round"/>'+'<ellipse cx="-40" cy="34" rx="16" ry="10" fill="'+ROCK+'" stroke="'+ROCK2+'" stroke-width="1.6"/><ellipse cx="0" cy="40" rx="14" ry="9" fill="'+FOS+'" stroke="'+FOS2+'" stroke-width="1.6"/><circle cx="-4" cy="38" r="1.6" fill="'+FOS2+'"/><circle cx="4" cy="42" r="1.6" fill="'+FOS2+'"/><ellipse cx="40" cy="34" rx="16" ry="10" fill="'+ROCK+'" stroke="'+ROCK2+'" stroke-width="1.6"/>',W_SKY],
+  '光栄小学校':['左鎮にある小学校です。以前は校長も生徒たちも放課後によく菜寮渓に行って化石を探していました。今ではその学校も化石園区の一部となっています。','<rect x="-70" y="-20" width="140" height="60" fill="#E8C8A0" stroke="#B8986A" stroke-width="2"/><path d="M-78 -20H78" stroke="#B8986A" stroke-width="5"/>'+[-50,-25,0,25,50].map(function(x){return '<rect x="'+(x-8)+'" y="-6" width="16" height="16" fill="#F8F2E4" stroke="#B8986A" stroke-width="1.4"/>'}).join('')+'<path d="M0 -20V-56" stroke="#8A7A70" stroke-width="2.4"/><path d="M0 -56H24V-42H0Z" fill="#DB2E27"/>',W_SKY],
+  '菜寮化石館':['左鎮にあった以前の化石館は、1981年に開館しました。その後、現在の左鎮化石園区として改築されましたが、旧館もそのまま残されています。',hall(0,20,2.6,44)+tooth(0,-30,.8),W_SAND],
+  '化石のおじいちゃん':['皆がチェン・チュンムーを呼ぶ呼び方。彼は一生をかけて化石を収集してきた。化石公園の物語館には、彼の手稿が展示されている。','<rect x="-56" y="-46" width="74" height="92" rx="4" fill="#FFF8EC" stroke="#A8987A" stroke-width="2"/>'+[-30,-16,-2,12,26].map(function(y){return '<path d="M-46 '+y+'H8" stroke="#8A7A70" stroke-width="2" stroke-dasharray="7 4"/>'}).join('')+tooth(38,20,1.1),W_SAND],
+  '化石クリーニング室':['探求館の中にある部屋です。専門家たちはここで、化石の外を覆っている石を少しずつ取り除き、その後修復や復元作業を行っています。','<ellipse cx="-6" cy="10" rx="56" ry="36" fill="'+ROCK+'" stroke="'+ROCK2+'" stroke-width="2"/>'+tooth(-6,10,1.3)+'<path d="M40 -10L72 -42" stroke="#8A6A4A" stroke-width="6" stroke-linecap="round"/><path d="M36 -6L44 -14L32 -2Z" fill="#E8C060" stroke="#8A6A4A" stroke-width="2"/>',W_LAB],
+  'ハヤサカサイ':['約90万年前から45万年前にかけて、台湾に生息していた古代のサイです。化石園区にはその完全な骨格が展示されています。',rhino(-6,30,2,1),W_SKY],
+  'ハヤサカシマサイ':['現在のハヤサカサイの正式名称です。1984年に発表された当初は「ハヤサカチャイナサイ」と呼ばれていましたが、その後の研究により、これは台湾にのみ生息するサイであることが明らかになりました。',rhino(-6,30,2,1,true),W_SAND],
+  '3Dスキャン':['あらゆる方向から物を撮影することで、コンピューターは回転させることができる立体モデルを作り出すことができるのです。',wSkull(0,0,3.2)+'<path d="M-62 -40V-62H-40M40 -62H62V-40M62 40V62H40M-40 62H-62V40" stroke="#DB2E27" stroke-width="4" fill="none"/><path d="M-60 8H60" stroke="#5AA0D0" stroke-width="3"/>',W_LAB],
+  '左鎮人':['菜寮渓一帯で発見された頭蓋骨の破片です。以前は2万〜3万年前のものだと考えられていましたが、再研究の結果、約3千年前のものであると判断されました。',wSkull(0,0,3),W_SAND],
+  '収蔵研究センター':['化石園区とは、化石の保管と研究を行う場所で、2023年に設立されました。ここには4,600点以上の化石が収蔵されており、それぞれに番号が付けられています。','<rect x="-66" y="-50" width="132" height="100" rx="5" fill="#C8A878" stroke="#8A6A4A" stroke-width="2.4"/><path d="M-66 -17H66M-66 17H66" stroke="#8A6A4A" stroke-width="2.4"/>'+[-34,0,34].map(function(y){return '<rect x="-12" y="'+(y-4)+'" width="24" height="8" rx="3" fill="#8A6A4A"/>'}).join('')+tooth(40,-60,.7),W_SAND]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["左鎮化石園区","台南左鎮化石園区"]],"1":[["菜寮渓","菜寮渓 左鎮"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-fossil';
+var NOTE='おうちの方へ：左鎮化石園区は左鎮区の榮和里にあります。火曜日は休館ですので、入場料金や開館時間については出発前に必ず確認してください。化石クリーニング室は週末の午後に開放されています（2021年の情報による）。菜寮渓では雨が降ると水の流れが急になるため、子供たちだけで川に入ることは禁止されています。化石を拾うことができるかどうかについては、事前に園区に確認してください。<br>出典：公視 2019-05-08（園区は2019年5月12日に開園し、前身は菜寮化石館で、4,600点以上の化石を収蔵）、遠見雑誌 2019-08-08（館校が一体となり、菜寮渓畔の住民たちが1,000点以上の化石を収集し、ハヤサカシマサイは約90万年前から45万年前に生息していた、地層の特徴）、NOWnews 2021-08-31（光栄小学校の教師と生徒たちによる化石の採集、1978年に設立された郷土文物室、5つの展示室、化石の形成過程、化石クリーニング室、化石のおじいちゃんである陳春木）、自由時報 2024-04-16（ハヤサカシマサイ、22点の原標本、失われていた4点の標本が発見された、3Dスキャン、収蔵研究センター、台湾のマンモス）、公視 2015-12-24（左鎮人が約3,000年前の化石について再研究を行った）。石に刻まれた模様、泥砂の層数、石を磨く方法、4つの方向からのスキャン、頭蓋骨の破片、そして引き出しの中にある化石の形状——これらすべてがゲーム用のイメージなのだ。地図は概念図であり、実際の比率を表しているわけではありません。';
+
+
+var GAMES={
+  start:function(area){
+    var art='<rect x="-400" y="70" width="1200" height="34" fill="#D8C49C"/><rect x="-400" y="104" width="1200" height="34" fill="#C0A87C"/><rect x="-400" y="138" width="1200" height="32" fill="#A88E64"/>'+
+      '<g transform="translate(150 140)">'+rhino(0,14,1.25,1,true).replace(/#E8DCC0/g,FOS).replace(/#A8987A/g,FOS2)+'</g>'+
+      '<path d="M266 92q8 -8 16 0q-8 8 -16 0Z" fill="'+FOS+'" stroke="'+FOS2+'" stroke-width="1.2"/><path d="M268 92h12M274 86v12" stroke="'+FOS2+'" stroke-width="1"/>';
+    setScene(idCard('化石','石に残った昔の生き物',art,[['地層',78,62,40,80],['サイの骨',186,62,170,108],['貝',272,62,274,88]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：放大鏡跟著手指，看到小孔紋路就點那顆石頭；找出 3 個化石 */
+  lens:function(area,i,l){
+    var C=['#B8B0A0','#9A8E7E','#A8987A','#C2B49A','#8E8678'],R=rnd(21);
+    var S=[[48,96],[106,84],[166,98],[226,86],[276,104],[78,142],[140,136],[200,148],[256,144]].map(function(q,k){return {x:q[0],y:q[1],f:[2,5,8].indexOf(k)>=0,c:C[k%5],r:(k*29)%40-20,got:false}});
+    var F=null,down=null,done=false,n=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#D8D0BC"><rect x="-400" y="-100" width="1200" height="156" fill="'+WATER+'"/><path d="M-400 56H720" stroke="#E8E0CC" stroke-width="5"/><rect x="-400" y="168" width="1200" height="60" fill="#C8BEA6"/>'+
+      '<g id="st"></g><defs><clipPath id="lcp"><circle id="lcc" cx="-999" cy="-999" r="30"/></clipPath></defs><g id="ln"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),stE=svg.querySelector('#st'),ln=svg.querySelector('#ln'),lcc=svg.querySelector('#lcc');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function stone(q,zoom){var g='<g transform="translate('+q.x+' '+q.y+') rotate('+q.r+')"><ellipse rx="19" ry="12" fill="'+q.c+'" stroke="#6A6458" stroke-width="1.2"/>';
+      if(zoom){if(q.f){var r2=rnd(q.x);for(var k=0;k<16;k++)g+='<circle cx="'+f1((r2()-.5)*28)+'" cy="'+f1((r2()-.5)*16)+'" r="'+f1(.8+r2()*1.1)+'" fill="#4A3A2A"/>'}
+        else g+='<path d="M-12 -4L10 -6M-10 3L12 1M-6 8L6 7" stroke="#7A7468" stroke-width=".8"/>'}
+      return g+'</g>'+(q.got?'<circle cx="'+q.x+'" cy="'+q.y+'" r="23" fill="none" stroke="#3F6B2E" stroke-width="2.6"/>':'')}
+    function draw(){stE.innerHTML=S.map(function(q){return stone(q,false)}).join('');
+      if(F){var L={x:clamp(F.x,30,290),y:clamp(F.y-40,30,160)};lcc.setAttribute('cx',f1(L.x));lcc.setAttribute('cy',f1(L.y));
+        ln.innerHTML='<circle cx="'+f1(L.x)+'" cy="'+f1(L.y)+'" r="30" fill="#E8E0CC"/><g clip-path="url(#lcp)"><g transform="translate('+f1(L.x)+' '+f1(L.y)+') scale(1.8) translate('+f1(-F.x)+' '+f1(-F.y)+')"><rect x="-400" y="-100" width="1200" height="156" fill="'+WATER+'"/>'+S.map(function(q){return stone(q,true)}).join('')+'</g></g><circle cx="'+f1(L.x)+'" cy="'+f1(L.y)+'" r="30" fill="none" stroke="#5A4A3A" stroke-width="4"/><path d="M'+f1(L.x+20)+' '+f1(L.y+22)+'L'+f1(L.x+30)+' '+f1(L.y+34)+'" stroke="#5A4A3A" stroke-width="6" stroke-linecap="round"/>'}
+      else{lcc.setAttribute('cx','-999');ln.innerHTML=''}
+      bar.style.width=(done?100:n/3*90)+'%'}
+    draw();
+    function pick(p){var best=24,q=null;S.forEach(function(o){var d=dist(p,o);if(d<best){best=d;q=o}});
+      if(!q){say(msg,'<b>石</b>の上をタップしてください。',1);return}
+      if(q.got)return;
+      if(!q.f){say(msg,'拡大鏡で見てみると、この石には<b>小さな穴がない</b>。普通の石に過ぎない。',1);return}
+      q.got=true;n++;draw();if(n>=3){done=true;F=null;draw();lvDone(area,i,l,msg,'3つの化石すべてが見つかりました！');return}
+      say(msg,'化石だ！ 小さな穴があるね。あと '+(3-n)+' 個。')}
+    drag(svg,function(t,p,e){if(done)return;
+      if(t==='down'){F={x:p.x,y:p.y};down={x:p.x,y:p.y,t:Date.now()};draw();return}
+      if(t==='move'&&F){F={x:p.x,y:p.y};draw();return}
+      if(t==='up'){var d=down;F=null;down=null;draw();if(d&&dist(d,p)<10&&Date.now()-d.t<450)pick(d)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで化石を一つ見つける。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();pick(S.filter(function(q){return q.f&&!q.got})[0])}});
+    later(function(){if(!n)say(msg,'指を<b>長押し</b>して石の横に沿ってゆっくりと移動させると、上にある拡大鏡が石を拡大して表示します。小さな穴が見えたら、<b>指を離し</b>、その石を<b>1回タップ</b>してください。')},7000);
+  },
+
+  /* 第 2 關：點水麺蓋 4 層泥沙，再長押しで早送りする：變成石頭、地麺抬高、溪水沖出化石 */
+  layers:function(area,i,l){
+    var LC=['#D8C49C','#C8B088','#B89C74','#A88A64'],BOT=150,TH=12,n=0,falling=0,hold=false,pg=0,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8EEF0"><g id="bk"></g><rect x="-400" y="168" width="1200" height="60" fill="#8A7A64"/><g id="fx"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bk=svg.querySelector('#bk'),fx=svg.querySelector('#fx'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function mix(a,b,t){var A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),f=function(sh){return Math.round(((A>>sh)&255)*(1-t)+((B>>sh)&255)*t)};return 'rgb('+f(16)+','+f(8)+','+f(0)+')'}
+    function draw(){var p1=clamp(pg/.4,0,1),p2=clamp((pg-.4)/.3,0,1),p3=clamp((pg-.7)/.3,0,1),up=40*p2;
+      var h='<g transform="translate(0 '+f1(-up)+')">';
+      h+='<rect x="-400" y="'+BOT+'" width="1200" height="'+(80+up)+'" fill="#9A8A70"/>';
+      var bones='<g transform="translate(160 '+(BOT-2)+')">'+rhino(0,2,1,1,true).replace(/#E8DCC0/g,mix(BONE,FOS,p1)).replace(/#A8987A/g,mix('#A8987A',FOS2,p1))+'</g>';
+      h+=bones;
+      // 泥沙層（最上麺的會被溪水沖掉）
+      for(var k=0;k<n;k++){var y=BOT-TH*(k+1);
+        h+='<rect x="-400" y="'+y+'" width="1200" height="'+TH+'" fill="'+mix(LC[k],'#8E806C',p1*.6)+'"/>';}
+      // 溪水沖出的凹槽
+      if(p3>0)h+='<path d="M'+f1(160-70*p3)+' '+f1(BOT-TH*n-1)+'Q160 '+f1(BOT-TH*n+(TH*n-4)*p3*1.25)+' '+f1(160+70*p3)+' '+f1(BOT-TH*n-1)+'Z" fill="#E8EEF0"/>'+(p3>.3?'<path d="M'+f1(160-40*p3)+' '+f1(BOT-6+4)+'Q160 '+f1(BOT-2)+' '+f1(160+40*p3)+' '+f1(BOT-2)+'" stroke="'+WATER+'" stroke-width="3" fill="none" opacity="'+f1(p3)+'"/>':'');
+      // 溪水沖到骨頭的地方，化石露出來
+      if(p3>.5)h+='<g opacity="'+f1((p3-.5)*2)+'">'+bones+'</g>';
+      h+='</g>';
+      // 水（湖）
+      if(p1<1)h+='<rect x="-400" y="-100" width="1200" height="'+(BOT-TH*n+100)+'" fill="'+WATER+'" opacity="'+f1(.85*(1-p1))+'"/>';
+      bk.innerHTML=h;
+      fx.innerHTML=falling>0?[0,1,2,3,4,5,6,7,8,9].map(function(k){var x=30+k*28,y=20+(1-falling)*(BOT-TH*n-30)+((k*13)%20);return '<circle cx="'+x+'" cy="'+f1(y)+'" r="2.4" fill="'+LC[Math.min(n,3)]+'"/>'}).join(''):'';
+      ct.innerHTML='<rect x="96" y="6" width="128" height="24" rx="12" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="160" y="23" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">'+(n<4?'泥砂：'+n+'／4層':pg<1?(hold?'早送り中です……':'長押しで早送りする'):'化石が露出してきた')+'</text>';
+      bar.style.width=(done?100:n/4*45+pg*45)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;
+      if(falling>0){falling=Math.max(0,falling-dt*1.6);if(falling===0){n++;draw();if(n<4)say(msg,'一層積もった！ あと '+(4-n)+' 層だよ。');else say(msg,'骨は4層の泥砂に覆われていました。今、<b>画面を長押し</b>して、時間を早送りしましょう！')}}
+      if(n>=4&&hold){pg=Math.min(1,pg+dt*.33);if(pg>=1){done=true;draw();lvDone(area,i,l,msg,'小川の水が上にある岩を流し去り、化石が現れたのです！');return false}}
+      draw()});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(n<4){if(falling>0)return;if(p.y<BOT-TH*n-4)falling=1;else say(msg,'<b>上に浮かんでいる水</b>をかけると、泥や砂が沈んでいきます。',1);return}hold=true;return}
+      if(t==='up')hold=false});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで泥や砂を重ねて早送りする。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();if(n<4){n++;draw();if(n>=4)say(msg,'骨は4層の泥と砂に覆われていた。')}else{pg=1;done=true;draw();lvDone(area,i,l,msg,'小川の水が上にある岩を流し去り、化石が現れたのです！')}}});
+    later(function(){if(!n&&!falling)say(msg,'<b>上の水を</b>点けると、泥や砂が沈んでいくのが見えます。')},6000);
+  },
+
+  /* 第 3 關：手指當刷子慢慢刷，把石頭刷掉露出牙齒化石；刷太快會刮傷 */
+  clean:function(area,i,l){
+    var X0=70,Y0=40,CS=12,NC=15,NR=10,G=[],TB={x0:112,x1:208,y0:60,y1:140},last=null,scr=[],lastS=0,done=false,FAST=450;
+    for(var r=0;r<NR;r++)for(var c=0;c<NC;c++){var x=X0+c*CS+CS/2,y=Y0+r*CS+CS/2;G.push({x:x,y:y,a:1,t:x>TB.x0-4&&x<TB.x1+4&&y>TB.y0-4&&y<TB.y1+4})}
+    var NT=G.filter(function(g){return g.t}).length;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6DED0"><rect x="-400" y="160" width="1200" height="60" fill="#C8BCA8"/><rect x="60" y="34" width="200" height="132" rx="10" fill="#F0E8D8" stroke="#BDB09A" stroke-width="2"/>'+
+      tooth(160,100,2.2)+'<g id="sc"></g><g id="rk"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),scE=svg.querySelector('#sc'),rk=svg.querySelector('#rk'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function cleared(){var k=0;G.forEach(function(g){if(g.t&&g.a<.15)k++});return k/NT}
+    function draw(){rk.innerHTML=G.map(function(g){return g.a>.02?'<rect x="'+f1(g.x-CS/2-.5)+'" y="'+f1(g.y-CS/2-.5)+'" width="'+(CS+1)+'" height="'+(CS+1)+'" fill="'+ROCK+'" opacity="'+f1(g.a)+'"/>':''}).join('');
+      scE.innerHTML=scr.map(function(q){return '<path d="M'+f1(q.x-8)+' '+f1(q.y-3)+'L'+f1(q.x+8)+' '+f1(q.y+3)+'" stroke="#F4EEE0" stroke-width="2" stroke-linecap="round"/>'}).join('');
+      ct.innerHTML='<text x="160" y="24" font-size="13" font-weight="700" fill="'+(scr.length?'#DB2E27':'#5A4E48')+'" text-anchor="middle">きず '+scr.length+' 本</text>';
+      bar.style.width=(done?100:Math.min(1,cleared()/.9)*90)+'%'}
+    draw();
+    function brush(p,v){
+      if(v>FAST){var onT=p.x>TB.x0&&p.x<TB.x1&&p.y>TB.y0&&p.y<TB.y1,exposed=G.some(function(g){return g.t&&g.a<.6&&dist(g,p)<14});
+        if(onT&&exposed&&Date.now()-lastS>350){lastS=Date.now();scr.push({x:p.x,y:p.y});say(msg,'速すぎます！化石が<b>傷ついて</b>しまいました。<b>ゆっくり</b>磨いてください。',1)}
+        else if(Date.now()-lastS>900)say(msg,'磨きすぎると、石が取れなくなってしまいます。<b>ゆっくりと</b>、行き来しながら磨いてください。',1);return}
+      G.forEach(function(g){var d=dist(g,p);if(d<16)g.a=Math.max(0,g.a-.22*(1-d/20))});
+      if(!done&&cleared()>=.9){done=true;G.forEach(function(g){g.a=0});draw();lvDone(area,i,l,msg,scr.length?'できた！ 小さな傷は '+scr.length+' 本。次はもう少しゆっくりね。':'きれいに磨き上げられました！傷一つなく、本当にすごいですね！');return}
+      draw()}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){last={x:p.x,y:p.y,t:performance.now()};brush(p,0);return}
+      if(t==='move'&&last){var now=performance.now(),dt=Math.max(1,now-last.t)/1000,v=dist(p,last)/dt;last={x:p.x,y:p.y,t:now};brush(p,v);return}
+      if(t==='up')last=null});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーでブラシできれいにする。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();G.forEach(function(g){g.a=0});done=true;draw();lvDone(area,i,l,msg,'塗り終わりました！')}});
+    later(function(){if(cleared()<.05)say(msg,'指を灰色の石の上に置き、<b>ゆっくりと</b>前後に動かして擦ります。')},6000);
+  },
+
+  /* 第 4 關：左側右側拖轉動頭骨，轉到前部、右側、後ろ、左側各按一次「スキャン」 */
+  scan:function(area,i,l){
+    var V=[{a:0,n:'前部'},{a:90,n:'右側'},{a:180,n:'後ろ'},{a:270,n:'左側'}],a=30,hold=null,done=false,sw=-1,BT={x:160,y:170};
+    V.forEach(function(v){v.ok=false});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#20283A"><rect x="-400" y="150" width="1200" height="60" fill="#2E3850"/><ellipse cx="160" cy="146" rx="80" ry="10" fill="#3A4660"/><g id="sk"></g><g id="sw"></g><g id="ui"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sk=svg.querySelector('#sk'),swE=svg.querySelector('#sw'),ui=svg.querySelector('#ui');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function nrm(x){return ((x%360)+360)%360}
+    function diff(x,y){var d=Math.abs(nrm(x)-nrm(y));return Math.min(d,360-d)}
+    function view(){var best=99,v=null;V.forEach(function(q){var d=diff(a,q.a);if(d<best){best=d;v=q}});return {v:v,d:best}}
+    function skull(k){var c=FOS,st=FOS2,g='<g transform="translate(160 96)">';
+      if(k==='右側'||k==='左側')g+='<g transform="scale('+(k==='右側'?1:-1)+' 1)"><path d="M-62 -6Q-60 -30 -30 -34Q10 -38 40 -26Q60 -18 66 -4Q60 10 40 14L-40 18Q-62 14 -62 -6Z" fill="'+c+'" stroke="'+st+'" stroke-width="2"/><path d="M30 -30Q36 -42 46 -36M8 -36Q12 -46 22 -42" stroke="'+st+'" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-10" cy="-10" r="8" fill="#3A2A1C"/><path d="M-40 18V26M-28 18V26M-16 18V26M-4 18V24M8 18V24" stroke="#F0E4C8" stroke-width="4"/></g>';
+      else if(k==='前部')g+='<path d="M-30 -30Q0 -46 30 -30Q36 0 22 30Q0 40 -22 30Q-36 0 -30 -30Z" fill="'+c+'" stroke="'+st+'" stroke-width="2"/><circle cx="-14" cy="-8" r="8" fill="#3A2A1C"/><circle cx="14" cy="-8" r="8" fill="#3A2A1C"/><ellipse cx="0" cy="18" rx="8" ry="5" fill="#3A2A1C"/><path d="M-10 -34Q0 -44 10 -34" stroke="'+st+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
+      else g+='<path d="M-36 -20Q0 -44 36 -20Q40 12 20 26Q0 32 -20 26Q-40 12 -36 -20Z" fill="'+c+'" stroke="'+st+'" stroke-width="2"/><circle cx="0" cy="10" r="7" fill="#3A2A1C"/><path d="M-24 -16Q0 -28 24 -16" stroke="'+st+'" stroke-width="2" fill="none"/>';
+      return g+'</g>'}
+    function draw(){var o=view(),sq=Math.max(.35,Math.cos(Math.min(45,o.d)*Math.PI/180*2));
+      sk.innerHTML='<g transform="translate(160 96) scale('+f1(sq)+' 1) translate(-160 -96)">'+skull(o.v.n)+'</g>';
+      ui.innerHTML=V.map(function(v,k){var x=106+k*36;return '<rect x="'+(x-15)+'" y="6" width="30" height="24" rx="12" fill="'+(v.ok?'#3F6B2E':'#3A4660')+'"/><text x="'+x+'" y="23" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">'+v.n+'</text>'}).join('')+
+        '<text x="160" y="140" font-size="13" font-weight="700" fill="#C8D4E0" text-anchor="middle">'+(o.d<=18?'現在は：'+o.v.n+'麺':'回してみて……')+'</text>'+
+        '<rect x="'+(BT.x-36)+'" y="'+(BT.y-14)+'" width="72" height="28" rx="14" fill="'+(o.d<=18&&!o.v.ok?'#DB2E27':'#5A6478')+'"/><text x="'+BT.x+'" y="'+(BT.y+5)+'" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">スキャン</text>';
+      swE.innerHTML=sw>=0?'<rect x="80" y="'+f1(40+sw*100)+'" width="160" height="4" fill="#7AE0F0" opacity=".9"/><rect x="80" y="40" width="160" height="'+f1(sw*100)+'" fill="#7AE0F0" opacity=".12"/>':'';
+      bar.style.width=(done?100:V.filter(function(v){return v.ok}).length/4*90)+'%'}
+    draw();
+    function doScan(){var o=view();if(sw>=0)return;
+      if(o.d>18){say(msg,'まだ正式に採用されていません。<b>正面、右側、後方、左側</b>のいずれか一方に向けてスキャンを行ってください。',1);return}
+      if(o.v.ok){say(msg,'<b>'+o.v.n+'面はスキャン済み。別の面に回そう。',1);return}
+      a=o.v.a;sw=0;anim(function(dt){sw+=dt*1.2;draw();if(sw>=1){sw=-1;o.v.ok=true;draw();var left=V.filter(function(v){return !v.ok}).length;
+        if(!left){done=true;draw();lvDone(area,i,l,msg,'前も右も後も左も、すべて片付けました！');}else say(msg,'<b>'+o.v.n+'をスキャンしたよ！ あと '+left+' 面だよ。');return false}})}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(Math.abs(p.x-BT.x)<40&&Math.abs(p.y-BT.y)<22){doScan();hold=null}else hold={x:p.x,a:a};return}
+      if(t==='move'&&hold&&sw<0){a=hold.a-(p.x-hold.x)*1.2;draw();return}
+      if(t==='up')hold=null});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで次の面に回してスキャンする。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&sw<0){e.preventDefault();var v=V.filter(function(v){return !v.ok})[0];a=v.a;draw();doScan()}});
+    later(function(){if(!V.some(function(v){return v.ok}))say(msg,'頭骨を長押しして<b>左右にスワイプ</b>して、動くかどうか確認してください。下に「現在は：○面」と表示されたら、<b>スキャン</b>を押してください。')},6000);
+  },
+
+  /* 第 5 關：3 塊頭骨碎片，點一下轉方向，轉對了再拖到虛線位置 */
+  skull:function(area,i,l){
+    var SX=106,SY=96,KS=1.4,done=false,hold=null,off=null,down=null;
+    var P=[{pts:[[-34,4],[-34,-14],[-24,-30],[-6,-36],[-2,-14],[-8,4]],eye:[-17,-10],hx:214,hy:42,rot:90},
+           {pts:[[-6,-36],[10,-36],[26,-28],[34,-10],[32,4],[-8,4],[-2,-14]],eye:[15,-10],hx:282,hy:76,rot:180},
+           {pts:[[-34,4],[-8,4],[32,4],[28,22],[14,32],[-12,32],[-28,22]],nose:1,hx:234,hy:140,rot:270}];
+    P.forEach(function(p){var cx=0,cy=0;p.pts.forEach(function(q){cx+=q[0];cy+=q[1]});p.cx=cx/p.pts.length;p.cy=cy/p.pts.length;p.x=p.hx;p.y=p.hy;p.on=false});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EFE8DA"><rect x="-400" y="172" width="1200" height="60" fill="#C8BCA8"/>'+
+      '<g transform="translate('+SX+' '+SY+') scale('+KS+')">'+P.map(function(p){return '<path d="M'+p.pts.map(function(q){return q[0]+' '+q[1]}).join('L')+'Z" fill="#F8F2E4" stroke="#BD9558" stroke-width="2" stroke-dasharray="4 3"/>'}).join('')+'</g>'+
+      '<text x="'+SX+'" y="168" font-size="13" font-weight="700" fill="#8A6A3A" text-anchor="middle">左鎮人の頭骨</text><g id="pc"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pc=svg.querySelector('#pc');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function piece(p){var tx=p.on?SX+p.cx*KS:p.x,ty=p.on?SY+p.cy*KS:p.y,r=p.on?0:p.rot;
+      return '<g transform="translate('+f1(tx)+' '+f1(ty)+') rotate('+r+') scale('+KS+') translate('+f1(-p.cx)+' '+f1(-p.cy)+')"><path d="M'+p.pts.map(function(q){return q[0]+' '+q[1]}).join('L')+'Z" fill="'+BONE+'" stroke="#A8987A" stroke-width="1.6"/>'+
+        (p.eye?'<circle cx="'+p.eye[0]+'" cy="'+p.eye[1]+'" r="7" fill="#7A6A54"/>':'')+(p.nose?'<path d="M-4 8L0 2L4 8Z" fill="#7A6A54"/><path d="M-18 18H18" stroke="#A8987A" stroke-width="1.4" stroke-dasharray="3 2"/>':'')+'</g>'}
+    function draw(){pc.innerHTML=P.map(piece).join('');bar.style.width=(done?100:P.filter(function(p){return p.on}).length/3*90)+'%'}
+    draw();
+    function put(p){var d=Math.hypot(p.x-(SX+p.cx*KS),p.y-(SY+p.cy*KS));
+      if(d>30){p.x=p.hx;p.y=p.hy;draw();say(msg,'破片を左側の頭蓋骨上にある<b>同じ形状の</b>破線の位置までドラッグして移動させてください。',1);return}
+      if(p.rot%360!==0){p.x=p.hx;p.y=p.hy;draw();say(msg,'位置は合っているのに、<b>方向</b>がまだ正しくない。まずその破片を<b>1回タップ</b>して、正しい向きに合わせてください。',1);return}
+      p.on=true;draw();var left=P.filter(function(q){return !q.on}).length;
+      if(!left){done=true;draw();lvDone(area,i,l,msg,'頭蓋骨を組み立て終わった！');return}
+      say(msg,'一つはまった！ あと '+left+' 個だよ。')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){hold=null;var best=30;P.forEach(function(q){if(q.on)return;var d=Math.hypot(p.x-q.x,p.y-q.y);if(d<best){best=d;hold=q}});
+        if(hold){off={x:p.x-hold.x,y:p.y-hold.y};down={x:p.x,y:p.y,t:Date.now()}}else say(msg,'右側の<b>破片</b>を長押しすると、1回タップすると回転し、ドラッグすると移動できます。',1);return}
+      if(t==='move'&&hold){if(dist(p,down)>8){hold.x=p.x-off.x;hold.y=p.y-off.y;draw()}return}
+      if(t==='up'&&hold){var q=hold;hold=null;if(dist(p,down)<8&&Date.now()-down.t<500){q.rot=(q.rot+90)%360;draw();say(msg,q.rot===0?'正式採用されたぞ！今、それを頭蓋骨の上にドラッグして移動させてみよう。':'90度回転しました。');return}put(q)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーでかけらを一つ合わせる。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var q=P.filter(function(q){return !q.on})[0];q.rot=0;q.x=SX+q.cx*KS;q.y=SY+q.cy*KS;put(q)}});
+    later(function(){if(!P.some(function(q){return q.on||q.rot===0}))say(msg,'まず、右側にある破片を<b>1回タップ</b>して、方向が変わるのを見てください。')},6000);
+  },
+
+  /* 第 6 關：看老照片的形狀，在抽屜裡找出一樣的化石（方向可能轉了）；找回 4 件 */
+  match:function(area,i,l){
+    var SH={
+      bone:'<path d="M-20 -6Q-26 -12 -20 -14Q-14 -16 -14 -8H14Q14 -16 20 -14Q26 -12 20 -6Q26 0 20 6Q14 8 14 0H-14Q-14 8 -20 6Q-26 0 -20 -6Z"/>',
+      tooth:'<path d="M-14 -10Q-16 -14 -10 -14H10Q16 -14 14 -10L12 4Q10 12 4 12L3 6H-3L-4 12Q-10 12 -12 4Z"/>',
+      jaw:'<path d="M-22 -4L12 -4Q20 -4 20 -12L20 -16L26 -16V2Q26 8 18 8H-22Z"/>',
+      vert:'<path d="M-6 -14H6V-6H16V6H6V14H-6V6H-16V-6H-6Z"/>',
+      horn:'<path d="M-18 10Q-14 -6 4 -14Q10 -16 8 -8Q2 0 4 10Z"/>',
+      rib:'<path d="M-22 6Q0 -22 22 6L18 8Q0 -14 -18 8Z"/>'};
+    var KEYS=Object.keys(SH),TG=['horn','jaw','tooth','bone'],round=0,done=false,busy=false,R=rnd(17),D=[];
+    var CX=[55,125,195,265],CY=[114,160];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EDE4D2"><rect x="-400" y="184" width="1200" height="60" fill="#B8A278"/>'+
+      '<rect x="118" y="2" width="84" height="62" fill="#F4ECD8" stroke="#8A7A64" stroke-width="2"/><text x="160" y="80" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">昔の写真</text><g id="ph"></g>'+
+      CY.map(function(y){return CX.map(function(x){return '<rect x="'+(x-31)+'" y="'+(y-22)+'" width="62" height="44" rx="4" fill="#C8A878" stroke="#8A6A4A" stroke-width="1.6"/>'}).join('')}).join('')+
+      '<g id="dw"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ph=svg.querySelector('#ph'),dw=svg.querySelector('#dw'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function deal(){var t=TG[round],others=KEYS.filter(function(k){return k!==t}),ans=Math.floor(R()*8);D=[];
+      for(var k=0;k<8;k++){var key=k===ans?t:others[Math.floor(R()*others.length)];D.push({k:key,rot:[0,90,180,270][Math.floor(R()*4)],x:CX[k%4],y:CY[k>3?1:0],ok:false,no:false})}
+      if(D[ans].rot===0)D[ans].rot=90}
+    function draw(){ph.innerHTML=done?'':'<g transform="translate(160 33) scale(1.3)" fill="#6A5A46">'+SH[TG[round]]+'</g>';
+      dw.innerHTML=D.map(function(d){return '<g transform="translate('+d.x+' '+d.y+') rotate('+d.rot+')" fill="'+(d.ok?'#3F6B2E':d.no?'#B8A890':FOS)+'" stroke="'+FOS2+'" stroke-width="1">'+SH[d.k]+'</g>'+(d.ok?'<circle cx="'+d.x+'" cy="'+d.y+'" r="24" fill="none" stroke="#3F6B2E" stroke-width="2.6"/>':'')}).join('');
+      ct.innerHTML='<text x="276" y="40" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">'+round+'／4件</text>';
+      bar.style.width=(done?100:round/4*90)+'%'}
+    deal();draw();
+    function pick(d){if(busy||d.ok)return;
+      if(d.k!==TG[round]){d.no=true;draw();say(msg,'形がそれぞれ異なります。心の中でそれを<b>回して</b>みて、写真と比べてみてください。',1);return}
+      d.ok=true;busy=true;round++;draw();
+      if(round>=4){done=true;draw();lvDone(area,i,l,msg,'行方不明だった4つの標本がすべて見つかりました！');return}
+      say(msg,'向きは違っても同じ形だね！ あと '+(4-round)+' 点だよ。');wait(function(){busy=false;deal();draw()},reduce?200:1200)}
+    drag(svg,function(t,p){if(done||t!=='down')return;var best=28,q=null;D.forEach(function(d){var dd=dist(p,d);if(dd<best){best=dd;q=d}});
+      if(q)pick(q);else say(msg,'下の引き出しから<b>化石</b>を取り出してください。',1)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで標本を一つさがす。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!busy){e.preventDefault();pick(D.filter(function(d){return d.k===TG[round]})[0])}});
+    later(function(){if(!round)say(msg,'上の写真にある<b>形</b>を見て、下の中から同じものを探してください。それは<b>向きが変わって</b>いるかもしれませんよ。')},6000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

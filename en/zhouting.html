@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Office Mission · Tainan Prefectural Hall (National Museum of Taiwan Literature)</title>
+<meta name="description" content="How did the old prefectural offices become the National Museum of Taiwan Literature? Match the architect’s plans, cover the roof with copper tiles and see what survived an air raid. Build a sloped roof, then restore the mansard roof.">
+<link rel="canonical" href="https://tainanyo.tw/en/zhouting.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/zhouting.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/zhouting.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/zhouting.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/zhouting.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/zhouting.html">
+<meta property="og:title" content="Office Mission · Tainan Prefectural Hall (National Museum of Taiwan Literature)">
+<meta property="og:description" content="How did the old prefectural offices become the National Museum of Taiwan Literature? Match the architect’s plans, cover the roof with copper tiles and see what survived an air raid. Build a sloped roof, then restore the mansard roof.">
+<meta property="og:image" content="https://tainanyo.tw/img/zhouting.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Office Mission · Tainan Prefectural Hall (National Museum of Taiwan Literature)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Office Mission","url":"https://tainanyo.tw/en/zhouting.html","description":"How did the old prefectural offices become the National Museum of Taiwan Literature? Match the architect’s plans, cover the roof with copper tiles and see what survived an air raid. Build a sloped roof, then restore the mansard roof.","inLanguage":"en","image":"https://tainanyo.tw/img/zhouting.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/zhouting.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"孔廟・林百貨（臺南市中西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"中西區"},"geo":{"@type":"GeoCoordinates","latitude":22.9905,"longitude":120.2043}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Office Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map of Tainan Prefectural Hall (National Museum of Taiwan Literature)"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between 1895–1945 and Now"><button type="button" data-era="past" aria-pressed="false">1895–1945</button><button type="button" data-era="now" aria-pressed="true">Now</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var SKY='#DCEAF0',SKY2='#C9D3D8',COP='#C47A44',COP2='#8E5228',COPL='#E3A066',WALL='#F1E8D8',WALL2='#B8A88E',WIN='#7FA6B8',WIN2='#5A7E90',
+    PLAZA='#DDD2BE',PARK='#A9C985',PARK2='#86A866',ROAD='#E6DDD0',WOOD='#A0703E',WOOD2='#6E4A26',GRAY='#9A928A',PLAN='#2E6AA8';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// prefectural offices的正面（示意）：寬 52～268、地面 y=170。o.roof：'mansard'（copper tiles馬薩式）、'simple'（戰後的簡單斜屋頂）、'none'；
+// o.dome：[左,右] guard tower有沒有圓頂；o.wood：露出木頭屋架；o.sign：大門口的牌子
+function walls(o){o=o||{};var g='';
+  g+='<rect x="56" y="96" width="208" height="74" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.6"/><path d="M56 133H264" stroke="'+WALL2+'" stroke-width="1.2"/>';
+  [66,84,100,212,230,248].forEach(function(x){[104,141].forEach(function(y){g+='<rect x="'+(x-5)+'" y="'+y+'" width="11" height="20" rx="5" fill="'+(o.dark?'#6A6A6A':WIN)+'" stroke="'+WIN2+'" stroke-width="1"/>'})});
+  [146,174].forEach(function(x){g+='<rect x="'+(x-5)+'" y="104" width="11" height="20" rx="5" fill="'+(o.dark?'#6A6A6A':WIN)+'" stroke="'+WIN2+'" stroke-width="1"/>'});
+  // 大門和前面突出的屋簷
+  g+='<rect x="136" y="134" width="48" height="5" fill="'+WALL2+'"/><path d="M140 139V170M180 139V170" stroke="'+WALL2+'" stroke-width="4"/><rect x="151" y="146" width="18" height="24" rx="2" fill="#5A4034"/>';
+  return g}
+// 大門口的牌子：要在塔畫完以後才畫，才不會被塔蓋住
+function signArt(t){return t?'<rect x="'+(160-t.length*7.5-6)+'" y="114" width="'+(t.length*15+12)+'" height="20" rx="3" fill="#FFF8EC" stroke="#6C2024" stroke-width="1.4"/><text x="160" y="129" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">'+t+'</text>':''}
+function oneTower(x,hasDome){return '<rect x="'+(x-9)+'" y="56" width="18" height="114" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.6"/><path d="M'+(x-4)+' 60V168" stroke="#fff" stroke-width="2" opacity=".7"/><rect x="'+(x-3)+'" y="74" width="6" height="12" rx="3" fill="'+WIN+'"/>'+(hasDome?dome(x):'')}
+function towers(o){o=o||{};var d=o.dome||[1,1];return oneTower(121,d[0])+oneTower(199,d[1])}
+function dome(x,fill){return '<path d="M'+(x-10)+' 57A10 10 0 0 1 '+(x+10)+' 57Z" fill="'+(fill||COP)+'" stroke="'+COP2+'" stroke-width="1.4"/><path d="M'+x+' 47V41" stroke="'+COP2+'" stroke-width="2"/><circle cx="'+x+'" cy="40" r="2" fill="'+COP2+'"/>'}
+var MANSARD='M50 97L62 66L84 52H236L258 66L270 97Z';
+function mansard(fill,stroke){return '<path d="'+MANSARD+'" fill="'+(fill||COP)+'" stroke="'+(stroke||COP2)+'" stroke-width="1.6"/><path d="M62 66H258" stroke="'+(stroke||COP2)+'" stroke-width="1.2"/>'+
+  (fill?'':[74,98,122,146,170,194,218,242].map(function(x){return '<path d="M'+x+' 69V95" stroke="'+COPL+'" stroke-width="1" opacity=".8"/>'}).join(''))}
+function simpleRoof(){return '<path d="M48 97L160 50L272 97Z" fill="'+GRAY+'" stroke="#6A625A" stroke-width="1.6"/><path d="M80 84L160 50L240 84" stroke="#7A726A" stroke-width="1" fill="none"/>'}
+function woodFrame(){return '<path d="M56 96L160 56L264 96M84 96V85M112 96V74M160 96V56M208 96V74M236 96V85M84 85L112 96M112 74L160 96M208 74L160 96M236 85L208 96" stroke="'+WOOD+'" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M56 96H264" stroke="'+WOOD2+'" stroke-width="3"/>'}
+function facade(o){o=o||{};var g='';
+  if(o.roof==='mansard')g+=mansard();else if(o.roof==='simple')g+=simpleRoof();
+  if(o.wood)g+=woodFrame();
+  return g+walls(o)+towers(o)+signArt(o.sign)}
+function ground(c){return '<rect x="-400" y="170" width="1200" height="60" fill="'+(c||PLAZA)+'"/>'}
+// 設計圖（線條畫）：k=0 對的（mansard roof＋兩座guard tower），1 平屋頂沒有塔，2 翹翹的屋頂沒有塔
+function plan(k,c){c=c||PLAN;var s='stroke="'+c+'" stroke-width="2.4" fill="none" stroke-linejoin="round"',g='<rect x="56" y="96" width="208" height="74" '+s+'/><path d="M136 134H184M140 139V170M180 139V170" '+s+'/>';
+  if(k===0)g+='<path d="'+MANSARD+'" '+s+'/><path d="M112 170V56H130V170M190 170V56H208V170M111 57A10 10 0 0 1 131 57M189 57A10 10 0 0 1 209 57" '+s+'/>';
+  if(k===1)g+='<path d="M50 96H270V86H50Z" '+s+'/>';
+  if(k===2)g+='<path d="M40 82Q60 94 76 96H244Q260 94 280 82Q250 88 230 70H90Q70 88 40 82Z" '+s+'/>';
+  return g}
+var ICON={
+  plan:'<rect x="-10" y="-8" width="20" height="16" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M-6 4V-2L0 -6L6 -2V4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>',
+  tile:'<path d="M-11 6L-6 -6H6L11 6Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-3 -6V6M3 -6V6" stroke="#fff" stroke-width="1.4"/><path d="M-4 -6A4 4 0 0 1 4 -6" fill="none" stroke="#fff" stroke-width="1.6"/>',
+  wall:'<path d="M-10 9V-3H10V9" fill="none" stroke="#fff" stroke-width="2"/><path d="M-10 3H10M-3 -3V3M4 3V9" stroke="#fff" stroke-width="1.4"/><path d="M-8 -7L-4 -10M2 -9L7 -6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+  roof:'<path d="M-11 4L0 -8L11 4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-7 4V10H7V4" fill="none" stroke="#fff" stroke-width="1.8"/>',
+  book:'<path d="M0 -6Q-6 -9 -11 -7V8Q-6 6 0 9Q6 6 11 8V-7Q6 -9 0 -6Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M0 -6V9" stroke="#fff" stroke-width="1.6"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：從上面看。北邊（上面）是Tang Te-chang Memorial Park（1895–1945叫Taisho Park），prefectural offices的正門面向公園；
+// 「Now」：Literature Museum（後面有新蓋的部分，示意）；「1895–1945」（data-era=past）：1895–1945的Tainan Prefecture廳（示意）
+var STOPS=[{lv:1,n:'Entrance',x:400,y:186,k:'plan'},{lv:2,n:'Copper',x:300,y:282,k:'tile'},{lv:3,n:'Walls',x:530,y:372,k:'wall'},{lv:4,n:'New roof',x:470,y:282,k:'roof'},{lv:5,n:'Museum',x:400,y:440,k:'book'}];
+function marker(s){return '<g transform="translate('+s.x+' '+s.y+')"><circle r="19" fill="#DB2E27" stroke="#fff" stroke-width="3"/><g transform="scale(1.2)">'+ICON[s.k]+'</g></g>'}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+ROAD+'"/>';
+  // 公園旁邊的街廓（示意）
+  [[-200,-200,330,220],[600,-200,400,220],[-200,250,330,500],[640,250,400,500],[100,560,600,300]].forEach(function(q){h+='<rect x="'+q[0]+'" y="'+q[1]+'" width="'+q[2]+'" height="'+q[3]+'" rx="10" fill="#EFE8DC" stroke="#D6CBBA" stroke-width="2"/>'});
+  // 公園（圓環，示意）和幾條往外的路
+  [[-60,-80],[860,-80],[-60,140],[860,140],[400,-260]].forEach(function(q){h+='<path d="M400 60L'+q[0]+' '+q[1]+'" stroke="'+ROAD+'" stroke-width="40"/>'});
+  h+='<circle cx="400" cy="60" r="104" fill="'+PARK+'" stroke="'+PARK2+'" stroke-width="3"/>';
+  [[350,30],[450,40],[380,100],[430,90],[400,10]].forEach(function(q){h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="16" fill="'+PARK2+'"/>'});
+  // prefectural offices（從上面看）：前面一排、兩邊往後延伸；Copper；正門兩邊兩座圓圓的guard tower
+  h+='<path d="M250 232H550V420H508V330H292V420H250Z" fill="'+COP+'" stroke="'+COP2+'" stroke-width="3"/><path d="M262 248H538M266 250V410M534 250V410" stroke="'+COPL+'" stroke-width="2" opacity=".7"/>';
+  h+='<rect x="382" y="214" width="36" height="20" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="2"/>';
+  [362,438].forEach(function(x){h+='<circle cx="'+x+'" cy="234" r="15" fill="'+COP+'" stroke="'+COP2+'" stroke-width="2.5"/><circle cx="'+x+'" cy="234" r="4" fill="'+COP2+'"/>'});
+  h+='<g id="deco"></g>';
+  var T=function(t,x,y,sz,c,st){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="'+(st||'#FFF8EC')+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+='<text x="400" y="528" font-size="14" fill="#6A5A48" text-anchor="middle">Picture map, not to scale</text>';
+  h+='<g transform="translate(560 500)"><circle r="12" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -8L4 3L0 1L-4 3Z" fill="#DB2E27"/></g><text x="580" y="505" font-size="13" fill="#5A4E48">N</text>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+26)+'" cy="'+(s.y-22)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+26)+'" y="'+(s.y-17.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text>'+T(s.n,s.x,s.y+40,16,'#6C2024')+'</g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  // Now：後面新蓋的部分（示意）、館名
+  var q='<rect x="300" y="338" width="200" height="130" rx="6" fill="#E9E4DA" stroke="#B8AE9E" stroke-width="2"/>'+T('Tang Park',400,66,18,'#3E5A2A')+T('Literature Museum',400,376,17,'#6C2024');
+  // 以前：1895–1945的Tainan Prefecture廳
+  var p=T('Taisho Park',400,66,18,'#3E5A2A')+T('Prefectural Offices',400,376,17,'#6C2024');
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'</g><g id="now">'+q+'</g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[100,20,600,600],kick:'Office Mission',h:'A building over 100 years old',
+   html:'<p>Beside <b>Tang Te-chang Memorial Park</b> in central Tainan stands a building over 100 years old. Once the <b>prefectural offices</b>, it’s now the <b>National Museum of Taiwan Literature</b>.</p><p>It survived a bombing, took on new jobs and was finally restored as a museum.</p><p class="task">Join a museum volunteer. Explore the entrance, roof and outer walls, then step inside to see what the building has been through. Earn a stamp for every level you finish!</p>',
+   after:'<p class="note">Tap <b>Where is this?</b> below the circle for the map. Switch between <b>1895–1945</b> and <b>Now</b> at the top right of the map. Compare the old offices with the museum.<br>Check opening days, hours and exhibitions on the museum website first.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Main entrance',h:'Find the architect’s plans',
+   html:'<p>This building opened in <b>1916</b>. During the Japanese period it became the <b>prefectural offices</b> for <b>Tainan Prefecture</b>.</p><p>Its architect was <b>Matsunosuke Moriyama</b> from Japan. Before anyone starts building, an architect draws plans to show what it will look like.</p><p class="note">For grown-ups: See the Ministry of Culture’s Taiwan Cultural Memory Bank, Tainan Travel and Chinese and English Wikipedia. Sources give 1915 or 1916 for completion. Use began in 1916, when the Tainan administrative office moved in. Tainan Prefecture followed in 1920. The three plans are illustrations.</p>',
+   task:'Hold one of the 3 clear plans on the right and drag it over the building. Find Moriyama’s plan by matching every line.',game:'plan',stamp:['plan','Plans matched'],
+   win:'A perfect match! The sloping roof and both round towers line up.',
+   why:['What were the prefectural offices?','The local government worked here. During the Japanese period, <b>Tainan Prefecture</b> was a large area under one government. The Ministry of Culture says it included today’s Tainan, Chiayi and Yunlin.'],
+   q:{t:'What was this building used for?',o:['A department store','Offices for the prefectural government','A school'],a:1,hint:'Think of who worked here in the first part of the story.',
+      e:'Right! Officials of <b>Tainan Prefecture</b> worked here during the Japanese period.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Copper roof tiles',h:'Cover the roof with copper tiles',
+   html:'<p>The Ministry of Culture describes a <b>mansard roof</b> covered with <b>copper tiles</b>.</p><p>On each side of the main entrance stands a little round <b>guard tower</b>.</p><p class="note">For grown-ups: The Taiwan Cultural Memory Bank describes copper tiles and two towers. Wikipedia repeats that description but also mentions slate and copper. Tainan Travel confirms the roof shape. Look up during a visit to check today’s materials. Window details from a single source are omitted. Tile sizes, numbers and placement are for the game.</p>',
+   task:'Tap empty spaces to lay <b>copper tiles</b>. Start next to a shiny tile and work along the roof. Then tap each <b>guard tower</b> to add a round top.',game:'tile',stamp:['tile','Copper tiles'],
+   win:'The tiles are in place and both towers have round tops!',
+   why:['How many guard towers are there? Where are they?','Look up from the entrance. There’s one round <b>guard tower</b> on each side. That makes two.'],
+   q:{t:'What covered the roof?',o:['Rice straw','Red bricks','copper tiles'],a:2,hint:'What kind of tiles did you just lay?',
+      e:'Right! The Ministry of Culture says the <b>mansard roof</b> had <b>copper tiles</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Outer walls',h:'After the air raid',
+   html:'<p>Near the end of World War II, American planes dropped bombs in an <b>air raid</b>. A bomb hit the offices.</p><p>The main roof, tower tops and wooden parts were almost completely destroyed. One account says only the outer walls remained standing.</p><p class="note">For grown-ups: See the Wikipedia entries for the museum and the former offices. Only the latter mentions that just the outer walls stood. English Wikipedia and Tainan Travel also mention bombing damage. The date and years of disuse have only one source and are omitted. The damage shown is illustrative, without people or fire.</p>',
+   task:'Drag away the broken roof, the two tower tops and the wood underneath, one piece at a time. Try dragging an outer wall too.',game:'ruin',stamp:['wall','Walls left'],
+   win:'All clear. The roofs and wood are gone. Only the outer walls are standing.',
+   why:['What are the outer walls made of?','The Ministry of Culture says brick walls support the building. Much of the surface has a finish called <b>exposed aggregate</b>. The tiny stones make it look like stonework.'],
+   q:{t:'What was left standing after the raid?',o:['The outer walls','The main roof','The roofs of the towers'],a:0,hint:'Which part stayed put when you dragged it?',
+      e:'Right! Almost all the roofing and wood were lost. Only the <b>outer walls</b> stood.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Postwar roof',h:'New offices after the war',
+   html:'<p>After the war, the <b>Air Force Supply Command</b> moved in first. The building got a simple sloping roof in place of the original.</p><p>In <b>1969</b> the Tainan City Government moved in. It stayed for over 20 years.</p><p class="note">For grown-ups: See Chinese and English Wikipedia and Spectral Codex for postwar use. The articles on the museum and former offices describe a pitched roof. The city moved in during 1969. Move-out dates differ (1996 or 1997), so the story omits them. The roof and signs are illustrative.</p>',
+   task:'Draw a pointed roof in one stroke from the top of one wall to the top of the other. Compare it with the big roof outlined in gold.',game:'simple',stamp:['roof','Sloping roof'],
+   win:'You put up the sloping roof and changed the sign! First the Air Force worked here, then the city government.',
+   why:['Where did the city government go?','It moved to a new building in <b>Anping</b>. Two sources give different years, so the game leaves the date open.'],
+   q:{t:'Who began working here in 1969?',o:['Schoolteachers','Tainan City Government','department store'],a:1,hint:'Check the second part of the story.',
+      e:'Right! The Tainan City Government moved in during <b>1969</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Literature museum',h:'From offices to a museum',
+   html:'<p>Repairs took years. When the work was done, the building looked much as it had during the Japanese period.</p><p>The museum opened here in <b>2003</b>. That same year the building became a <b>national historic site</b>.</p><p>On level B1 you’ll find <b>Literature Wonderland</b>, a place for kids to read, share stories and play board games.</p><p class="note">For grown-ups: Wikipedia and Tainan Travel describe the restoration. Dates vary. Chinese and English Wikipedia give 2003 for opening and designation. See the museum website for Literature Wonderland’s rules and hours. The former children’s reading room moved from the first floor to B1. Books stay inside. The crane, scaffolding and roof installation are illustrative.</p>',
+   task:'A crane holds the restored <b>mansard roof</b>. Drag left or right until it lines up with the red dashes. Let go to lower it.',game:'crane',stamp:['book','Museum ready'],
+   win:'The roof is back! The old building has become a museum.',
+   why:['How can an old office become a museum?','The museum calls this Taiwan’s first big example of <b>reusing historic sites</b>. People kept the building and gave it a new job. You can still find traces of each period inside.'],
+   q:{t:'Where can you read and play board games in Literature Wonderland?',o:['Basement level 1 (B1)','On the roof','Inside the guard tower'],a:0,hint:'Read the last part of the story.',
+      e:'Yes! <b>Literature Wonderland</b> is on B1.'}},
+  {cam:[100,20,600,600],kick:'Mission complete',h:'A century at the prefectural hall',
+   html:'<p>You matched Moriyama’s plan and added copper tiles and round tower roofs. You saw the walls left after the raid, drew the postwar roof and put the restored one back. Now it’s a museum! Near Tang Te-chang Memorial Park, look up for the two round towers.</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6EFF2',W_PAPER='#F4ECD8';
+function wFac(o){return '<g transform="translate(-112 -78) scale(.7)">'+'<rect x="0" y="170" width="320" height="20" fill="'+PLAZA+'"/>'+facade(o)+'</g>'}
+var WORDS={
+  'Tang Te-chang Memorial Park':['The park in front of the old offices was called Taisho Park during the Japanese period.','<circle r="46" fill="'+PARK+'" stroke="'+PARK2+'" stroke-width="3"/><circle cx="-16" cy="-12" r="10" fill="'+PARK2+'"/><circle cx="18" cy="-4" r="10" fill="'+PARK2+'"/><circle cx="0" cy="20" r="10" fill="'+PARK2+'"/>',W_SKY],
+  'prefectural offices':['The building where officials of Tainan Prefecture worked during the Japanese period.',wFac({roof:'mansard'}),W_SKY],
+  'Tainan Prefecture':['A region that included today’s Tainan, Chiayi and Yunlin, according to the Ministry of Culture.','<path d="M-30 -50L10 -48L30 -20L26 10L40 46L-10 50L-34 20L-40 -20Z" fill="#E8D9B8" stroke="#6C2024" stroke-width="2.5"/><circle cx="0" cy="26" r="5" fill="#DB2E27"/>',W_PAPER],
+  'Matsunosuke Moriyama':['The Japanese architect who designed the prefectural offices.','<rect x="-70" y="-46" width="140" height="92" rx="4" fill="#fff" stroke="#BD9558" stroke-width="2"/><g transform="translate(-56 -38) scale(.35)">'+plan(0)+'</g><path d="M40 30L64 6" stroke="#6C2024" stroke-width="4" stroke-linecap="round"/>',W_PAPER],
+  'mansard roof':['A roof with a steep lower slope. The Ministry of Culture describes this roof as a mansard covered in copper tiles.',wFac({roof:'mansard',dome:[1,1]}),W_SKY],
+  'copper tiles':['Roofing tiles made of copper. The Ministry of Culture says they covered this roof.','<rect x="-80" y="-40" width="160" height="80" fill="'+COP2+'"/>'+[-60,-30,0,30,60].map(function(x){return '<rect x="'+(x-13)+'" y="-34" width="26" height="30" rx="3" fill="'+COP+'" stroke="'+COP2+'"/><rect x="'+(x-13)+'" y="2" width="26" height="30" rx="3" fill="'+COP+'" stroke="'+COP2+'"/><path d="M'+(x-8)+' -28V-10" stroke="'+COPL+'" stroke-width="2"/>'}).join(''),W_SKY],
+  'guard tower':['A small round tower on either side of the entrance.','<rect x="-60" y="60" width="120" height="10" fill="'+PLAZA+'"/><g transform="translate(-121 -110)">'+oneTower(121,true)+'</g>',W_SKY],
+  'air raid':['An attack by planes. Bombs struck the offices near the end of World War II.','<rect x="-80" y="-50" width="160" height="100" fill="#C9D3D8"/><path d="M-56 -24L-6 -30L18 -38L26 -36L14 -26L44 -24L50 -16L14 -18L-2 -8L-10 -10L-6 -20L-50 -16Z" fill="#6A6A6A" stroke="#4A4A4A" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="-4" cy="14" rx="5" ry="9" fill="#4A4A4A"/><ellipse cx="20" cy="30" rx="5" ry="9" fill="#4A4A4A"/>',W_SKY],
+  'exposed aggregate':['A finish with small stones showing through. It gives much of the building a stone-like surface, according to the Ministry of Culture.','<rect x="-80" y="-44" width="160" height="88" fill="#E6DCCA"/>'+[[-60,-30],[-20,-34],[30,-26],[60,-36],[-50,6],[0,0],[44,10],[-30,30],[20,34],[66,30]].map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3" fill="#B8A88E"/><circle cx="'+(q[0]+10)+'" cy="'+(q[1]+8)+'" r="2" fill="#9A8A70"/>'}).join(''),W_PAPER],
+  'Air Force Supply Command':['The first Air Force unit to work here after the war.',wFac({roof:'simple',dome:[0,0],sign:'Air Force Supply Command'}),W_SKY],
+  'national historic site':['A site the country protects for its history. These offices were listed in 2003.',wFac({roof:'mansard'}),W_SKY],
+  'reusing historic sites':['Giving an old building a new use. The museum calls this Taiwan’s first large example.',wFac({roof:'mansard',sign:'Museum'}),W_SKY],
+  'Literature Wonderland':['The children’s reading space on B1. It used to be a reading room on the first floor.','<rect x="-60" y="-30" width="34" height="60" fill="#DB2E27"/><rect x="-22" y="-40" width="30" height="70" fill="'+PLAN+'"/><rect x="12" y="-24" width="30" height="54" fill="#BD9558"/><rect x="-74" y="30" width="148" height="8" fill="'+WOOD+'"/>',W_PAPER]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["National Museum of Taiwan Literature","National Museum of Taiwan Literature"]],"1":[["Tang Te-chang Memorial Park","Tang Te-chang Memorial Park"]],"5":[["National Museum of Taiwan Literature","National Museum of Taiwan Literature"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+// 點：找離手指最近、而且在 r 裡面的
+function nearest(list,p,r){var b=null,bd=r;list.forEach(function(o){var d=dist(o,p);if(d<=bd){bd=d;b=o}});return b}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-zhouting';
+var NOTE='For grown-ups: The National Museum of Taiwan Literature, formerly the prefectural offices, faces Tang Te-chang Memorial Park in West Central District, Tainan. Check the museum website for visiting rules, exhibitions and hours, including Literature Wonderland on B1. The museum’s 1916 heritage guide app is for use on site.<br>Sources: The Ministry of Culture’s national memory archive covers the architect Matsunosuke Moriyama, towers, copper roof and Tainan Prefecture. Wikipedia, Tainan Travel and Spectral Codex cover the air raid, postwar offices and the 2003 museum opening. See also the museum’s Literature Wonderland page and the Ministry of Culture’s guide to the site. Sources differ on completion (1915 or 1916), the city government’s move (1996 or 1997), repairs and roofing materials. The game follows the ministry on copper tiles. Check the roof on site. The plans, tiles, damage and crane are illustrations. The map is not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'" role="img" aria-label="Front view of the National Museum of Taiwan Literature (illustration)">'+ground()+facade({roof:'mansard',sign:'Museum'})+
+      '<text x="160" y="26" font-size="17" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="'+SKY+'" stroke-width="4" paint-order="stroke">Former Prefectural Offices</text>'+
+      '<text x="160" y="186" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">Now a literature museum</text></svg>';
+    setScene(s);
+    var b=el('<button class="big" type="button">Go</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：三張透明的設計圖，按住一張拖到房子上面疊疊看，線條全部對上的才是Matsunosuke Moriyama畫的 */
+  plan:function(area,i,l){
+    var SC=.68,OX=10,OY=50,B={x:OX+160*SC,y:OY+107*SC},ORDER=[1,0,2],TH=[{x:268,y:50},{x:268,y:98},{x:268,y:146}],hold=null,try_=null,done=false,tried={};
+    TH.forEach(function(t,n){t.k=ORDER[n]});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="166" width="1200" height="60" fill="'+PLAZA+'"/>'+
+      '<g transform="translate('+OX+' '+OY+') scale('+SC+')">'+facade({roof:'mansard'})+'</g><text x="118" y="30" font-size="14" font-weight="700" fill="#5A4E48" text-anchor="middle">When it opened</text><g id="tg"></g><g id="og"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tg=svg.querySelector('#tg'),og=svg.querySelector('#og');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function big(k,cx,cy,c,op){return '<g opacity="'+(op||.85)+'" transform="translate('+f1(cx-160*SC)+' '+f1(cy-107*SC)+') scale('+SC+')">'+plan(k,c)+'</g>'}
+    function draw(){var h='';
+      TH.forEach(function(t){var gone=(hold&&hold.t===t)||(try_&&try_.t===t)||(done&&t.k===0);
+        h+='<rect x="'+(t.x-28)+'" y="'+(t.y-20)+'" width="56" height="40" rx="4" fill="#fff" opacity="'+(gone?.35:.92)+'" stroke="'+(tried[t.k]?'#C8BBA8':PLAN)+'" stroke-width="1.6"/>';
+        if(!gone)h+='<g transform="translate('+f1(t.x-160*.2)+' '+f1(t.y-107*.2)+') scale(.2)">'+plan(t.k,tried[t.k]?'#B8AE9E':PLAN)+'</g>'});
+      tg.innerHTML=h;h='';
+      if(hold)h+=big(hold.t.k,hold.x,hold.y-20,PLAN,.8);
+      if(try_)h+=big(try_.t.k,B.x,B.y,try_.ok?'#3F6B2E':'#DB2E27',.95);
+      og.innerHTML=h;bar.style.width=(done?100:Object.keys(tried).length*30)+'%'}
+    draw();
+    function drop(t){try_={t:t,ok:t.k===0};hold=null;draw();
+      if(t.k===0){done=true;draw();lvDone(area,i,l,msg,'Every line fits! This is Matsunosuke Moriyama’s plan.');return}
+      tried[t.k]=1;say(msg,t.k===1?'A flat roof and no towers. Try a different plan.':'An upturned roof and no towers. Try another plan.',1);
+      wait(function(){try_=null;draw()},1300)}
+    drag(svg,function(t,p){if(done||try_)return;
+      if(t==='down'){var th=nearest(TH,p,30);if(th){hold={t:th,x:p.x,y:p.y};draw()}else say(msg,'Drag a plan from the right over the building.',1);return}
+      if(t==='move'&&hold){hold.x=clamp(p.x,10,310);hold.y=clamp(p.y,20,200);draw();return}
+      if(t==='up'&&hold){if(dist({x:hold.x,y:hold.y-20},B)<48){drop(hold.t);return}
+        hold=null;draw();say(msg,'Let go when it covers the building on the left.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to lay the matching plan over the building.');
+    svg.addEventListener('keydown',function(e){if(done||try_)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();drop(TH[1])}});
+  },
+
+  /* 第 2 關：點屋頂的空格鋪copper tiles（要從鋪好的旁邊一片接一片），鋪滿再點兩座guard tower的頂蓋上圓頂 */
+  tile:function(area,i,l){
+    var S=[64,90,147,173,230,256].map(function(x,n){return {x:x,y:84,r:0,n:n}}).concat([96,147,173,224].map(function(x,n){return {x:x,y:58,r:1,n:n}}));
+    S[2].on=true;var D=[{x:121,y:47},{x:199,y:47}],phase='tile',done=false;
+    function adj(a){return S.some(function(b){if(!b.on||b===a)return false;if(b.r===a.r)return Math.abs(b.n-a.n)===1;return Math.abs(b.x-a.x)<=30})}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'">'+ground()+'<path d="'+MANSARD+'" fill="#D9C2A0" stroke="'+WOOD+'" stroke-width="1.6"/><path d="M62 66H258" stroke="'+WOOD+'" stroke-width="1"/>'+
+      '<g id="sg"></g>'+walls()+'<g id="tw"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sg=svg.querySelector('#sg'),tw=svg.querySelector('#tw');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='',n=0;
+      S.forEach(function(t){if(t.on){n++;h+='<rect x="'+(t.x-12)+'" y="'+(t.y-11)+'" width="24" height="22" rx="3" fill="'+COP+'" stroke="'+COP2+'" stroke-width="1.4"/><path d="M'+(t.x-6)+' '+(t.y-7)+'V'+(t.y+7)+'" stroke="'+COPL+'" stroke-width="2"/>'}
+        else h+='<rect x="'+(t.x-11)+'" y="'+(t.y-10)+'" width="22" height="20" rx="3" fill="#fff" fill-opacity=".35" stroke="#8A6A3A" stroke-width="1.4" stroke-dasharray="3 3"/>'});
+      sg.innerHTML=S.every(function(x){return x.on})?mansard():h;
+      h=oneTower(121,D[0].on)+oneTower(199,D[1].on);
+      if(phase==='dome')D.forEach(function(d){if(!d.on)h+='<circle cx="'+d.x+'" cy="'+(d.y+2)+'" r="15" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>'});
+      tw.innerHTML=h;var all=S.length-1+2,got=n-1+(D[0].on?1:0)+(D[1].on?1:0);bar.style.width=(done?100:got/all*90)+'%'}
+    draw();
+    function put(t){t.on=true;draw();var left=S.filter(function(x){return !x.on}).length;
+      if(left>0){say(msg,left>4?'A copper tile! Add the next one beside it.':'Tiles left: '+left+' more.');return}
+      phase='dome';draw();say(msg,'Roof covered! Tap the red circles to put round roofs on both towers.')}
+    function hit(p){if(done)return;
+      if(phase==='tile'){var t=nearest(S.filter(function(x){return !x.on}),p,22);
+        if(!t){say(msg,'Tap an empty outline on the roof.',1);return}
+        if(!adj(t)){say(msg,'No tile next to this spot yet. Work outward from the shining tile.',1);return}
+        put(t);return}
+      var d=nearest(D.filter(function(x){return !x.on}),p,24);
+      if(!d){say(msg,'Tap the red circle atop a tower.',1);return}
+      d.on=true;draw();
+      if(D[0].on&&D[1].on){done=true;draw();lvDone(area,i,l,msg,'Both towers have round roofs!')}else say(msg,'One down. One tower left.')}
+    drag(svg,function(t,p){if(t==='down')hit(p)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to add a copper roof tile.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      if(phase==='tile'){var t=S.filter(function(x){return !x.on&&adj(x)})[0];if(t)put(t)}else{var d=D.filter(function(x){return !x.on})[0];hit({x:d.x,y:d.y})}}});
+    later(function(){if(S.filter(function(x){return x.on}).length===1)say(msg,'The shiny tile is low in the center. Tap right, left or just above it.')},8000);
+  },
+
+  /* 第 3 關：air raid以後，把壞掉的屋頂、兩個塔頂、木頭屋架一塊一塊拖走；Walls拖不動 */
+  ruin:function(area,i,l){
+    var P={roof:{x:160,y:74},domeL:{x:121,y:46},domeR:{x:199,y:46},wood:{x:160,y:80}},hold=null,wallTried=false,done=false,shake=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY2+'">'+ground('#CFC6B6')+'<g id="bg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bg=svg.querySelector('#bg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function off(k){return hold&&hold.k===k?'translate('+f1(hold.dx)+' '+f1(hold.dy)+')':''}
+    function roofArt(){return '<path d="'+MANSARD+'" fill="#8E6A4E" stroke="#5A4434" stroke-width="1.6"/><path d="M90 56L104 74L96 90M196 54L184 70L198 94M150 60L160 78" stroke="#4A3828" stroke-width="2" fill="none"/>'}
+    function woodArt(){return '<g opacity=".95">'+woodFrame()+'</g><path d="M120 70L128 76M196 66L204 74" stroke="'+WOOD2+'" stroke-width="2"/>'}
+    function domeArt(x){return dome(x,'#8E6A4E')}
+    function draw(){var h='',top='';
+      if(P.roof.gone)h+='<path d="'+MANSARD+'" fill="none" stroke="#6A625A" stroke-width="1.2" stroke-dasharray="4 4" opacity=".6"/>';
+      if(!P.wood.gone&&P.roof.gone){var w='<g transform="'+off('wood')+'">'+woodArt()+'</g>';if(hold&&hold.k==='wood')top+=w;else h+=w}
+      if(!P.roof.gone){var r='<g transform="'+off('roof')+'">'+roofArt()+'</g>';if(hold&&hold.k==='roof')top+=r;else h+=r}
+      h+='<g transform="translate('+shake+' 0)">'+walls({dark:true})+oneTower(121,false)+oneTower(199,false)+'</g>';
+      [['domeL',121],['domeR',199]].forEach(function(q){if(!P[q[0]].gone){var d='<g transform="'+off(q[0])+'">'+domeArt(q[1])+'</g>';if(hold&&hold.k===q[0])top+=d;else h+=d}});
+      bg.innerHTML=h+top;var n=['roof','domeL','domeR','wood'].filter(function(k){return P[k].gone}).length;bar.style.width=(done?100:(n+(wallTried?1:0))/5*90)+'%'}
+    draw();
+    function check(){var all=['roof','domeL','domeR','wood'].every(function(k){return P[k].gone});
+      if(all&&wallTried){done=true;draw();lvDone(area,i,l,msg,'All cleared! The outer walls still stand.');return true}
+      if(all){say(msg,'All cleared. Try pulling the outer wall.');return true}return false}
+    function wallTry(){wallTried=true;var n=0;(function sh(){shake=n%2?-2:2;draw();n++;if(n<6)wait(sh,60);else{shake=0;draw()}})();
+      say(msg,'The outer wall won’t move!');check()}
+    function pick(p){
+      var d=nearest(['domeL','domeR'].filter(function(k){return !P[k].gone}).map(function(k){return {k:k,x:P[k].x,y:P[k].y}}),p,20);if(d)return d.k;
+      if(p.x>48&&p.x<272&&p.y>40&&p.y<97){if(!P.roof.gone)return 'roof';if(!P.wood.gone)return 'wood'}
+      if(p.x>52&&p.x<268&&p.y>=97&&p.y<172)return 'wall';return null}
+    function remove(k){P[k].gone=true;hold=null;draw();
+      if(!check())say(msg,{roof:'Roof removed! Drag the damaged wooden frame away too.',wood:'Wooden frame removed.',domeL:'One tower roof removed.',domeR:'One tower roof removed.'}[k])}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var k=pick(p);if(!k){say(msg,'Drag damaged roofs or wood away from the building.',1);return}
+        if(k==='wall'){wallTry();return}hold={k:k,x0:p.x,y0:p.y,dx:0,dy:0};draw();return}
+      if(t==='move'&&hold){hold.dx=p.x-hold.x0;hold.dy=p.y-hold.y0;draw();return}
+      if(t==='up'&&hold){if(Math.hypot(hold.dx,hold.dy)>60){remove(hold.k);return}
+        hold=null;draw();say(msg,'Drag farther. Let go outside the building.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to remove the next damaged part.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      var k=['domeL','domeR','roof','wood'].filter(function(k){return !P[k].gone&&(k!=='wood'||P.roof.gone)})[0];if(k)remove(k);else wallTry()}});
+    later(function(){if(!P.roof.gone&&!P.domeL.gone&&!P.domeR.gone)say(msg,'Drag the large brown roof up or sideways off the building.')},9000);
+  },
+
+  /* 第 4 關：戰後只簡單修屋頂：手指從一邊牆頂一筆畫一個尖尖的人字到另一邊牆頂，變成斜屋頂，和金色虛線的The main roof比一比；1969點門口換牌子 */
+  simple:function(area,i,l){
+    var E=[{x:54,y:97},{x:266,y:97}],line=null,phase='draw',done=false,sign='',year='After the war',newSign=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'">'+ground()+'<path d="'+MANSARD+'" fill="none" stroke="#BD9558" stroke-width="1.6" stroke-dasharray="5 4"/>'+
+      '<text x="160" y="186" font-size="13" font-weight="700" fill="#8A6A3A" text-anchor="middle">Gold · Original roof</text><g id="rg"></g>'+'<g id="wg"></g><g id="pg"></g><text id="yr" x="160" y="24" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="'+SKY+'" stroke-width="4" paint-order="stroke"></text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rg=svg.querySelector('#rg'),wg=svg.querySelector('#wg'),pg=svg.querySelector('#pg'),yr=svg.querySelector('#yr');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';
+      if(phase!=='draw')h+=simpleRoof()+'<path d="'+MANSARD+'" fill="none" stroke="#BD9558" stroke-width="2.4" stroke-dasharray="5 4"/>';
+      rg.innerHTML=h;wg.innerHTML=walls()+oneTower(121,false)+oneTower(199,false)+signArt(sign);h='';
+      if(phase==='draw'){E.forEach(function(e){h+='<circle cx="'+e.x+'" cy="'+e.y+'" r="7" fill="'+GRAY+'" stroke="#fff" stroke-width="2"/>'});
+        if(line&&line.length>1)h+='<polyline points="'+line.map(function(q){return f1(q.x)+','+f1(q.y)}).join(' ')+'" fill="none" stroke="#6A625A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'}
+      if(phase==='sign'&&newSign)h+='<rect x="94" y="108" width="132" height="32" rx="6" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>';
+      pg.innerHTML=h;yr.textContent=year;bar.style.width=(done?100:phase==='draw'?0:phase==='look'?55:75)+'%'}
+    draw();
+    function judge(){var a=line[0],b=line[line.length-1],top=line.reduce(function(m,q){return q.y<m.y?q:m},line[0]);line=null;
+      var ea=nearest(E,a,30),eb=nearest(E,b,30);
+      if(!ea){draw();say(msg,'Start at a gray dot on top of either wall.',1);return}
+      if(!eb||eb===ea){draw();say(msg,'Draw to the opposite dot without lifting your finger.',1);return}
+      if(top.y>80){draw();say(msg,'Too flat. Draw a higher peak in the middle.',1);return}
+      if(top.x<110||top.x>210){draw();say(msg,'The peak is too far to one side. Center it and try again.',1);return}
+      build()}
+    function build(){phase='look';sign='Air Force Supply Command';draw();
+      say(msg,'Done! The sloping gray roof is simpler than the old gold outline. The <b>Air Force Supply Command</b> worked here.');
+      wait(function(){phase='sign';year='1969';newSign=true;draw();say(msg,'In <b>1969</b> the city government moved in. Tap the sign to change it.')},2400)}
+    function swap(){newSign=false;sign='Tainan City Government';done=true;draw();lvDone(area,i,l,msg,'Sign changed! The city government moved in.')}
+    drag(svg,function(t,p){if(done)return;
+      if(phase==='sign'){if(t!=='down')return;if(Math.abs(p.x-160)<=70&&Math.abs(p.y-124)<=24)swap();else say(msg,'Tap the sign above the main door.',1);return}
+      if(phase!=='draw')return;
+      if(t==='down'){line=[{x:p.x,y:p.y}];draw();return}
+      if(t==='move'&&line){var q=line[line.length-1];if(dist(q,p)>=3){line.push({x:p.x,y:p.y});draw()}return}
+      if(t==='up'&&line){if(line.length<3||dist(line[0],line[line.length-1])<40){line=null;draw();say(msg,'Start on a gray dot. Draw a peaked roof in one stroke to the other side.',1);return}judge()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to build the sloping roof and change the sign.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();if(phase==='draw')build();else if(phase==='sign')swap()}});
+    later(function(){if(phase==='draw')say(msg,'Draw from the left dot up to the middle peak, then down to the right dot.')},9000);
+  },
+
+  /* 第 5 關：吊車吊著修好的mansard roof，左右拖對準虛線放開，屋頂放下去；老房子Museum ready */
+  crane:function(area,i,l){
+    var dx=-44,dy=-34,hold=null,done=false,low=false,sign='';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'">'+ground()+
+      '<path d="M44 170V60M276 170V60M44 80H52M44 110H56M44 140H56M276 80H268M276 110H264M276 140H264M40 60H50M270 60H280" stroke="#8A8A86" stroke-width="2.4"/>'+
+      '<g id="gh"></g><g id="rp"></g><g id="wg"></g><g id="dp"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),gh=svg.querySelector('#gh'),rp=svg.querySelector('#rp'),wg=svg.querySelector('#wg'),dp=svg.querySelector('#dp');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var near=Math.abs(dx)<=8,c=near?'#3F6B2E':'#DB2E27';
+      gh.innerHTML=low?'':'<path d="'+MANSARD+'" fill="none" stroke="'+c+'" stroke-width="2" stroke-dasharray="5 4"/>';
+      var t='translate('+f1(dx)+' '+f1(dy)+')';
+      rp.innerHTML=(done?'':'<path d="M'+f1(160+dx)+' -20V'+f1(52+dy)+'" stroke="#5A5A56" stroke-width="2"/><path d="M'+f1(150+dx)+' '+f1(52+dy)+'L'+f1(160+dx)+' '+f1(40+dy)+'L'+f1(170+dx)+' '+f1(52+dy)+'" stroke="#5A5A56" stroke-width="2" fill="none"/>')+'<g transform="'+t+'">'+mansard()+'</g>';
+      wg.innerHTML=walls()+oneTower(121,false)+oneTower(199,false);
+      dp.innerHTML='<g transform="'+t+'">'+dome(121)+dome(199)+'</g>'+signArt(sign)+(hold||low||done?'':'<circle cx="'+f1(160+dx)+'" cy="'+f1(74+dy)+'" r="20" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>');
+      bar.style.width=(done?100:low?80:Math.max(0,60-Math.abs(dx)*.6))+'%'}
+    draw();
+    function release(){if(Math.abs(dx)>8){say(msg,dx>0?'Too far right. Move a bit left.':'Too far left. Move a bit right.',1);return}
+      dx=0;low=true;draw();say(msg,'Lined up! The crane lowers the roof gently.');
+      anim(function(t){dy=Math.min(0,dy+t*40);draw();if(dy>=0){sign='Taiwan Literature Museum';done=true;draw();
+        wait(function(){lvDone(area,i,l,msg,'The main roof and both round tops are back!')},300);return false}})}
+    drag(svg,function(t,p){if(low||done)return;
+      if(t==='down'){hold={x0:p.x,d0:dx};draw();return}
+      if(t==='move'&&hold){dx=clamp(hold.d0+(p.x-hold.x0),-100,100);draw();return}
+      if(t==='up'&&hold){hold=null;draw();release()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Use Left and Right to move the roof. Press Enter to lower it.');
+    svg.addEventListener('keydown',function(e){if(low||done)return;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();dx=clamp(dx+(e.key==='ArrowLeft'?-6:6),-100,100);draw()}
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();release()}});
+    later(function(){if(!low&&Math.abs(dx)>30)say(msg,dx>0?'Drag left to move the roof left.':'Drag right to move the roof right.')},8000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

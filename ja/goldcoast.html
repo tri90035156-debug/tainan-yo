@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>砂浜ミッション · 湾裡・黄金海岸</title>
+<meta name="description" content="おばあちゃんと黄金海岸へ。砂の島を陸につなぎ、紅亀粿に葉を敷こう。川をきれいにし、浜の長さを比べ、大波を防いで砂を戻そう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/goldcoast.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/goldcoast.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/goldcoast.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/goldcoast.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/goldcoast.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/goldcoast.html">
+<meta property="og:title" content="砂浜ミッション · 湾裡・黄金海岸">
+<meta property="og:description" content="おばあちゃんと黄金海岸へ。砂の島を陸につなぎ、紅亀粿に葉を敷こう。川をきれいにし、浜の長さを比べ、大波を防いで砂を戻そう。">
+<meta property="og:image" content="https://tainanyo.tw/img/goldcoast.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="砂浜ミッション · 湾裡・黄金海岸">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"砂浜ミッション","url":"https://tainanyo.tw/ja/goldcoast.html","description":"おばあちゃんと黄金海岸へ。砂の島を陸につなぎ、紅亀粿に葉を敷こう。川をきれいにし、浜の長さを比べ、大波を防いで砂を戻そう。","inLanguage":"ja","image":"https://tainanyo.tw/img/goldcoast.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/goldcoast.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"黃金海岸（臺南市南區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"南區"},"geo":{"@type":"GeoCoordinates","latitude":22.9318,"longitude":120.1763}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>砂浜ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="湾裡・黄金海岸のイラスト地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="いまとむかしを切り替える"><button type="button" data-era="now" aria-pressed="true">いま</button><button type="button" data-era="past" aria-pressed="false">むかし</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var SEA='#7EB8D6',SEA2='#9CCCE2',SAND='#EED9A4',SAND2='#D8BE84',LAND='#D8DCB0',LEAF='#5E9A48';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 浪（一小段白色的線）
+function wave(x,y,s){return '<path d="M'+f1(x-10*s)+' '+f1(y)+'q'+f1(5*s)+' '+f1(-5*s)+' '+f1(10*s)+' 0t'+f1(10*s)+' 0" stroke="#fff" stroke-width="'+f1(2*s)+'" fill="none" stroke-linecap="round"/>'}
+// 紅亀粿（從上面看）
+function kue(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><ellipse rx="16" ry="13" fill="#E2574C" stroke="#B83A30" stroke-width="1.4"/><path d="M-7 -5Q0 -10 7 -5Q9 1 0 4Q-9 1 -7 -5Z" fill="none" stroke="#B83A30" stroke-width="1.4"/><path d="M-10 6Q0 10 10 6" stroke="#B83A30" stroke-width="1.2" fill="none"/></g>'}
+// オオハマボウ的葉子（心形）
+function leaf(x,y,s,rot){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+(rot||0)+') scale('+f1(s||1)+')"><path d="M0 18Q-22 4 -18 -10Q-12 -22 0 -12Q12 -22 18 -10Q22 4 0 18Z" fill="#6EAA4A" stroke="#4A7E2E" stroke-width="1.4"/><path d="M0 16V-10M0 4L-9 -4M0 4L9 -4" stroke="#4A7E2E" stroke-width="1"/></g>'}
+// 卡車（從旁邊看）：load 0..1
+function truck(x,y,load,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-26" y="-22" width="34" height="16" rx="2" fill="#E8B830" stroke="#A8801E" stroke-width="1.2"/>'+(load>0?'<path d="M-24 -22Q-9 '+f1(-22-14*load)+' 6 -22Z" fill="'+SAND2+'"/>':'')+
+  '<rect x="10" y="-20" width="16" height="14" rx="3" fill="#DB2E27"/><rect x="14" y="-17" width="8" height="6" fill="#BFE0EE"/><circle cx="-16" cy="-4" r="5" fill="#3A3434"/><circle cx="16" cy="-4" r="5" fill="#3A3434"/></g>'}
+// 從旁邊看的人
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hat?'<path d="M-15 -42L0 -52L15 -42Z" fill="#E8D8A8" stroke="#B8A070" stroke-width="1"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  return h+'</g>'}
+var ICON={
+  island:'<ellipse cx="-6" cy="-4" rx="5" ry="3" fill="none" stroke="#fff" stroke-width="1.8"/><ellipse cx="3" cy="2" rx="5" ry="3" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M8 8Q10 10 12 8" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M-10 -10Q-8 -12 -6 -10" stroke="#fff" stroke-width="1.6" fill="none"/>',
+  leaf:'<path d="M0 10Q-12 2 -10 -5Q-7 -12 0 -6Q7 -12 10 -5Q12 2 0 10Z" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 8V-5" stroke="#fff" stroke-width="1.4"/>',
+  river:'<path d="M-11 -6Q-4 -10 2 -4T12 -2M-11 4Q-4 0 2 6T12 8" stroke="#fff" stroke-width="2" fill="none"/><path d="M-2 -1l2 -2l2 2" stroke="#fff" stroke-width="1.4" fill="none"/>',
+  steps:'<path d="M-9 8l3 -4M-3 4l3 -4M3 0l3 -4M9 -4l2 -3" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-12 11H12" stroke="#fff" stroke-width="1.6"/>',
+  wall:'<rect x="-11" y="-3" width="9" height="6" rx="1.5" fill="none" stroke="#fff" stroke-width="1.8"/><rect x="2" y="-3" width="9" height="6" rx="1.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M-11 -8q3 -3 6 0t6 0t6 0t6 0" stroke="#fff" stroke-width="1.6" fill="none"/>',
+  truck:'<rect x="-11" y="-5" width="13" height="9" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 -3H9L11 1V4H3Z" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="-6" cy="7" r="2.4" fill="#fff"/><circle cx="7" cy="7" r="2.4" fill="#fff"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6E8D0" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="168" width="1200" height="60" fill="'+SAND+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F6E8D0" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#F6E8D0" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="185" font-size="14" font-weight="700" fill="#5A4A3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：南区湾裡、喜樹一帶。西邊是台湾海峡和黄金海岸的砂浜，北邊是喜樹，南邊是湾裡和二仁渓出海口。
+// 「いま」海有砂浜、離岸堤（地圖一開始的樣子）；「むかし」這裡還是台江内海外面的沙洲小島（鯤鯓）
+var STOPS=[{lv:1,n:'七鯤鯓',x:420,y:330,k:'island'},{lv:2,n:'喜樹',x:440,y:150,k:'leaf'},{lv:3,n:'二仁渓',x:470,y:510,k:'river'},{lv:4,n:'砂浜',x:250,y:230,k:'beach'},{lv:5,n:'離岸堤',x:110,y:360,k:'wall'},{lv:6,n:'養浜',x:250,y:440,k:'truck'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='island')return t+'<ellipse cx="-10" cy="-6" rx="16" ry="8" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="2"/><ellipse cx="12" cy="8" rx="16" ry="8" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="2"/></g>';
+  if(s.k==='leaf')return t+leaf(-8,0,.9,-20)+kue(12,4,.8)+'</g>';
+  if(s.k==='river')return t+'<path d="M-30 0Q-10 -10 10 0T40 0" stroke="#5A9AC0" stroke-width="10" fill="none"/>'+wave(0,0,.8)+'</g>';
+  if(s.k==='beach')return t+person(0,16,.8,'#DB2E27')+'</g>';
+  if(s.k==='wall')return t+'<rect x="-24" y="-6" width="20" height="12" rx="3" fill="#B8B8B0" stroke="#7A7A74" stroke-width="1.6"/><rect x="4" y="-6" width="20" height="12" rx="3" fill="#B8B8B0" stroke="#7A7A74" stroke-width="1.6"/></g>';
+  return t+truck(0,14,1,1)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 海和砂浜（いま）
+  h+='<g id="now"><path d="M-400 -300H170Q150 100 180 300Q200 500 170 900H-400Z" fill="'+SEA+'"/><path d="M170 -300Q150 100 180 300Q200 500 170 900" stroke="'+SAND+'" stroke-width="44" fill="none"/>'+
+    '<g fill="#B8B8B0" stroke="#7A7A74" stroke-width="2"><rect x="80" y="250" width="40" height="14" rx="4"/><rect x="86" y="310" width="40" height="14" rx="4"/><rect x="88" y="370" width="40" height="14" rx="4"/><rect x="86" y="430" width="40" height="14" rx="4"/><rect x="80" y="490" width="40" height="14" rx="4"/></g>'+wave(40,200,1.4)+wave(30,420,1.4)+'<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">いま・砂の島がつながって海岸に</text></g>';
+  // むかし：海一直到這裡，海上有一串沙洲小島
+  h+='<g id="past"><rect x="-400" y="-300" width="760" height="1200" fill="'+SEA+'"/><path d="M360 -300V900" stroke="'+SEA2+'" stroke-width="8"/>';
+  [[-60,-120],[0,-40],[60,40],[120,120],[180,200],[240,280],[300,360]].forEach(function(q,k){h+='<ellipse cx="'+q[0]+'" cy="'+q[1]+'" rx="46" ry="22" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="2"/><text x="'+q[0]+'" y="'+(q[1]+5)+'" font-size="14" font-weight="700" fill="#6A4A2E" text-anchor="middle">'+'一二三四五六七'.charAt(k)+'鯤鯓</text>'});
+  h+='<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">むかし・砂の島が並ぶ海</text></g>';
+  // 二仁渓
+  h+='<path d="M900 540Q700 520 560 530Q420 540 300 520Q220 510 170 520" stroke="#5A9AC0" stroke-width="22" fill="none"/>';
+  // 路、聚落
+  h+='<path d="M300 -300V900" stroke="#F8F2E4" stroke-width="16"/><path d="M300 330H900" stroke="#F8F2E4" stroke-width="12"/>';
+  h+='<g fill="#E0CBAA" stroke="#B8A27E" stroke-width="2"><rect x="380" y="380" width="30" height="26"/><rect x="420" y="384" width="34" height="24"/><rect x="470" y="378" width="28" height="28"/><rect x="380" y="200" width="30" height="26"/><rect x="520" y="196" width="34" height="26"/></g>';
+  h+='<path d="M420 330Q440 240 440 150Q340 170 250 230Q140 300 110 360Q170 420 250 440Q380 500 470 510" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('湾裡',560,440,28,'#6C2024');
+  h+=T('南区',560,460,14,'#8A7A70');
+  h+=T('喜樹',580,250,24,'#6C2024');
+  h+=T('黄金海岸',200,140,16,'#8A6A10',SAND);
+  h+=T('台湾海峡',-60,300,15,'#2E5A74',SEA);
+  h+='<g transform="translate(760 80)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+=T('イメージ図です（実際の縮尺ではありません）',420,640,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'砂浜ミッション',h:'黄金海岸',
+   html:'<p>臺南市の<b>南區</b>の最も南には、300年以上の歴史を持つ2つの古い集落があります：<b>喜樹</b>と<b>灣裡</b>です。これらの集落の西側にあるのが<b>黄金海岸</b>で、<b>夕日</b>を眺めるのに最適な場所です。</p><p>しかし、黄金海岸の<b>ビーチ</b>は、ここ数十年にわたって<b>狭く</b>なってしまっています。</p><p class="task">湾裡のおばあちゃんと昔の小島を訪ね、今の砂浜をどう取り戻すのか見てみよう。ステージをクリアするたびにスタンプがもらえるよ！</p>',
+   after:'<p class="note">地図の右上角では、<b>今日／ずっと昔</b>を切り替えて、ここの2つの様子を見ることができます。<br>海辺では波が高いので、子供たちは大人の同伴が必要です。絶対に一人で海に入らないでください。2026年からはビーチに海岸防護工事が施される予定なので、現場に掲示されている注意事項に従って行動してください。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],era:'past',kick:'ステージ1・七鯤鯓',h:'島が陸とつながる',
+   html:'<p>遠い遠い昔、<b>台江内海</b>の外側には、<b><ruby>鯤鯓<rt>こんしん</rt></ruby></b>と呼ばれる一連の砂州の小島があり、北から南にかけて<b>7つ</b>ありました。<b>喜樹</b>はその5番目の島であり、<b>灣裡</b>は最も南に位置する7番目の島、つまり<b>七鯤鯓</b>の一つです。</p><p>その後、<b>二仁渓</b>が大量の<b>泥砂</b>を運んできて、七鯤鯓と陸地をつなげてしまいました。</p><p class="note">おうちの方へ：参考：台南市政府水利局「南區灣裡及び喜樹の治水改善工事について…」台南市政府電子報 2017年。喜樹とは五鯤鯓のことであり、灣裡の古名は七鯤鯓である。これは台江内海に浮かぶ7つの鯤鯓諸島の中で最も南に位置する島である。二仁渓から運ばれてきた大量の土砂によって陸地が形成された。鄭成功が台湾に入植した後、葉、林、杜、蘇、黄といった姓の先祖たちがここに定住した。土砂の流れ方はゲーム用のイメージで示されている。</p>',
+   task:'画面を長押しすると右下の<b>二仁渓</b>から指に向かって砂が流れるよ。七鯤鯓と陸の間の赤い輪を埋めよう！',game:'silt',stamp:['island','島がつながる'],
+   win:'泥沙が満たしてしまいました。七鯤鯓と陸地がつながり、今日の灣裡ができたのです。',
+   why:['その後、誰がここに住んでいたのでしょうか？','鄭成功が台湾に到着して以降、<b>葉、林、杜、蘇、黃</b>という姓を持つ先祖たちが灣裡に移り住んできました。今日に至るまで、すでに<b>300年以上</b>が経過しており、これは古い集落と言えるでしょう。'],
+   q:{t:'湾裡は昔、何と呼ばれていたかな？',o:['七鯤鯓','一尾の鯤鯓','ルーアーメン'],a:0,hint:'灣裡は最も南に位置する数番目の小島ですか？',
+      e:'正解！湾裡は昔、<b>七鯤鯓</b>と呼ばれていました。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・喜樹',h:'紅亀粿の下に葉を敷こう',
+   html:'<p><b>喜樹</b>という名前はどのようにしてできたのでしょうか？<b>伝えられている</b>ところによると、昔この場所で祝賀会や喜びの行事が行われる際に、<b>紅亀粿</b>を作るときには、<b>粿葉樹</b>の葉を下に敷いていたそうです。</p><p>グオイエシュウは、<b>オオハマボウ</b>とも呼ばれます。この地域にはオオハマボウがたくさん育っているため、シシューの木も「グオイエシュウの故郷」と呼ばれています。</p><p class="note">おうちの方へ：臺南市政府水利局、臺南市政府電子報2017によると、地元では祝祭や喜事の際に、よく紅亀粿の敷き材としてオオハマボウの葉を使用すると言われています。ここには多くのオオハマボウが生育しており、この木は「粿葉樹」とも呼ばれているため、その故郷とされています。名称の由来についてはこの一説のみが見つかっているため、「伝えられている」と記載しています。</p>',
+   task:'5個の紅亀粿の下に、横の山から<b>オオハマボウ</b>の葉を1枚ずつ運んで敷こう。',game:'leafpad',stamp:['leaf','葉を敷いた'],
+   win:'5個の紅亀粿にはすべてオオハマボウの葉を敷いてあるので、テーブルにくっつかないよ！',
+   why:['なぜ葉を敷くのでしょうか？','紅亀粿は粘り気があるので、テーブルの上や蒸し器の中に置くと<b>くっついて</b>しまいます。葉を一枚敷いてから取り上げれば、割れることはありません。オオハマボウの葉は大きくて丸いので、紅亀粿を乗せるのにちょうど良いのです。'],
+   q:{t:'一説では、喜樹の地名は何に由来するのかな？',o:['ココナッツの木','お餅を包むオオハマボウの葉','バンヤナの「ひげ」'],a:1,hint:'さっき粿の下に敷いてあった葉を見てください。',
+      e:'正解！伝えられているところによると、<b>オオハマボウの葉</b>と何らかの関係があるそうです。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・二仁渓',h:'川をきれいにしよう',
+   html:'<p><b>二仁渓</b>は灣裡の南側から海へと流れ込んでいる。かつて、灣裡には<b>金属くず</b>（古い電線や古い機械などの金属廃棄物）が山のように積まれていた。人々は酸洗いをしたり火をつけたりして処理し、その結果、さまざまな色の煙が立ち上り、空は<b>太陽がほとんど見えないほど</b>暗くなり、渓流も汚染されてしまった。</p><p>その後、政府と<b>環境保護団体</b>が力を合わせて二仁渓を守り始めた結果、金属くずはなくなり、渓流の水も徐々に清らかになっていった。</p><p class="note">おうちの方へ：臺南市政府水利局および臺南市政府の電子新聞2017年号によると、灣裡が最も繁栄していた時期には金属くずが灣裡中に積み上がり、酸洗いや燃焼によって様々な色の霧が発生し、空は太陽がほとんど見えないほどでした。しかし、政府と環境保護団体が協力して二仁渓を守ることで、川の水は徐々に清らかになり、ボラの稚魚やシラスウナギが再び海に出回るようになりました。金属くずをリサイクル車までドラッグして移動させるというのは、ゲーム用のイメージです。</p>',
+   task:'川辺の<b>金属くず</b>を一山ずつ右の回収車に運ぼう。4か所片づけると空と川はどうなるかな？',game:'cleanup',stamp:['river','きれいな川'],
+   win:'金属くずが片付いた！空が青くなり、小川の水もきれいになり、河口ではまた小魚の稚魚が見られるようになった。',
+   why:['小川がきれいになった、誰が戻ってきたのだろうか？','二仁渓がきれいになると、河口に再び<b>ボラの稚魚</b>と<b>シラスウナギ</b>が現れました。小魚たちが戻ってくるということは、その川の水質が本当に良くなった証拠です。'],
+   q:{t:'二仁渓がきれいになると河口に何が戻ってきたかな？',o:['金属くず','ゴミの山','ボラの稚魚とシラスウナギ'],a:2,hint:'「なぜか」を考えてみてください。',
+      e:'正解！<b>ボラの稚魚</b>と<b>シラスウナギ</b>が現れました。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・砂浜',h:'砂浜が短くなった',
+   html:'<p>おばあちゃんは言いました：「私が子供の頃は、堤防を歩いて海辺まで行って水遊びをしていたの。そのときは<b>数分間歩かなければならなかった</b>のよ。今では数歩歩くだけで着いてしまうわ。」</p><p>2019年の報道によると、黄金海岸の海岸線は、<b>20年</b>の間に約<b>30メートル</b>後退してしまい、ビーチはますます狭くなってきているとのことです。</p><p class="note">おうちの方へ：参考：公視2019（黄金海岸では20年間で海岸線が30メートル後退し、かつて海辺で水遊びをするには数分歩かなければならなかった。喜南里の長老によると、北東の季節風が曾文渓から運んでくる砂は防波堤によって阻まれ、その結果砂が絶えず流出しているとのことだ。政府は多くの消波ブロックを設置した）。数歩歩くだけでゲーム用のイメージが変わる。</p>',
+   task:'昔の砂浜と今の砂浜を歩き比べよう。人の前の砂をタップするたびに一歩進むよ。海までそれぞれ何歩かな？',game:'steps',stamp:['steps','浜を2回歩く'],
+   win:'以前は12歩歩かなければならなかったのに、今日はたった4歩で済む。ビーチが本当に短くなったんだ！',
+   why:['ビーチの砂はどこに行ってしまったのでしょうか？','里長は、以前は砂が<b>北東の季節風</b>に乗って、北側の曾文渓から運ばれてきたと言っています。その後、北側に<b><ruby>防波堤<rt>ぼうはてい</rt></ruby></b>が建設されたため、砂は遮られてこちらには来なくなりました。しかし、波は依然として砂を運んでいき、その結果、ビーチはどんどん狭くなっていっています。'],
+   q:{t:'20年間で黄金海岸の海岸線はどれくらい後退したかな？',o:['約30メートル','3センチメートル','300キロメートル'],a:0,hint:'カードの2番目の段落を見てください。',
+      e:'正解！約〈b30メートルです。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・離岸堤',h:'大波を防ごう',
+   html:'<p>ビーチを救うために、<b>2026年7月</b>に始まり、黄金海岸の外海に<b>5基の離岸堤</b>を建設する予定です。</p><p><b><ruby>離岸堤<rt>りがんてい</rt></ruby></b>とは、海岸線からある程度離れた海の中に築かれた長い堤防のことです。大波が押し寄せても、まず離岸堤に衝突することでその力が弱まり、砂浜が流されにくくなるのです。</p><p class="note">おうちの方へ。聯合報（2026年6月17日）は水利署第六河川分署の湾裡海岸保護工事の第1期が2026年7月に始まると報道。黄金海岸ビジターセンター付近の南北約800メートルに離岸堤5基を設け、波の力と浸食を抑え、養浜の効果を高める計画です。総予算は3億1千万台湾ドル超。波の形と堤の位置は説明用です。</p>',
+   task:'大波が砂をさらっていくよ。左の五つの<b>離岸堤</b>を海に動かし、波の列の前に一つずつ置こう！',game:'breakwater',stamp:['wall','波を防いだ'],
+   win:'5基の離岸堤がすべて設置されました！大波が小波に変わり、ビーチが守られました。',
+   why:['なぜ離岸堤は浜辺に建設されないのでしょうか？','<b>海の中</b>にあるため、波が岸辺に到達する前にすでにその力が弱まってしまう。波の力が弱まると、砂浜の砂が流されにくくなり、補充された砂もよりしっかりとその場に留まるのだ。'],
+   q:{t:'離岸堤にはどんな働きがあるかな？',o:['船を停めさせる','波の力を弱めて、ビーチを守る','人を釣るためのもの'],a:1,hint:'さっき大波が離岸堤に衝突した後、何が起こったのか考えてみてください。',
+      e:'正解！離岸堤は<b>波の力を弱める</b>ことができ、ビーチを保護するのに役立ちます。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・養浜',h:'砂を戻そう',
+   html:'<p>波を防ぐだけでは不十分で、砂を<b>元に戻す</b>必要があります。これを<b>養浜</b>と呼びます。</p><p>北側のビーチには<b>砂が多すぎる</b>ため、南側のビーチでは波によって<b>砂が少なくなってしまった</b>。そのため、作業員たちは<b>トラック</b>を使って北側の砂を南側に運んだ。2026年7月までに、<b>15万立方メートル</b>の砂が補充された。</p><p class="note">おうちの方へ：参考：聯合報 2026-07-31（台南市水利局長邱忠川の議会報告によると、黄金海岸では15万立方メートルの人工養浜が完了し、トラックを使用して北側の土砂の堆積地域から清潔な砂土を南側の侵食地域に運搬したとのこと）、聯合報 2026-06-17（第一期工事では、約4キロメートル離れた安平港南側の海域から約18万立方メートルの砂土を採取したとのこと）。砂を埋め戻した後、波や海流によって徐々に潮下帯に運ばれ、比較的安定したビーチが形成されるのだ。トラックが数回走るのはゲーム用のイメージです。</p>',
+   task:'左の北側にトラックを動かし、長押しで砂を積もう。右の南側のくぼみに運び、長押しで砂を下ろしてね。<b>3往復</b>だよ。',game:'nourish',stamp:['truck','砂が戻った'],
+   win:'3回走り回したおかげで、南側のビーチが元通りになりました！夕暮れ時の太陽の光が砂の上に当たり、真っ黄色に輝いていました。',
+   why:['補充した砂は、また流されてしまうのでしょうか？','ゆっくりと動いていきます。補充された砂は、<b>波や海流</b>によって徐々に海底に運ばれていき、より安定したビーチになっていきます。そのため、<b>波を防ぎながら砂を補充する</b>必要があり、常に観察し、維持管理を続けなければなりません。'],
+   q:{t:'養浜って何をすることかな？',o:['小さなカニを飼う','ビーチに木を植える','砂を再びビーチに戻してください。'],a:2,hint:'カードの最初の文を見てみてください。',
+      e:'正解！養浜とは、<b>砂を浜辺に戻すこと</b>を指します。'}},
+  {cam:[40,-40,740,740],kick:'ミッションクリア',h:'黄金海岸',
+   html:'<p>二仁渓の泥砂を使って7匹の鯤鯓を陸地に変え、紅亀粿の下にオオハマボウの葉を敷き、清光金属くずのおかげで川の水をきれいにし、2回もビーチを歩いてみるとビーチが短くなっているのがわかり、5基の離岸堤をしっかりと設置し、さらにダンプトラックを使って砂を戻してあげた。夕方には黄金海岸に行って、金色に輝く夕日を眺めてみましょう！</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字看小圖（共用核心會讀） ---------- */
+var W_SKY='#E6F0F2',W_LAND='#F4EEE0',W_WARM='#F6E2DA';
+// 小魚（從旁邊看）
+function wFish(x,y,s,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><path d="M-14 0Q-4 -9 10 0Q-4 9 -14 0Z" fill="'+c+'"/><path d="M-12 0L-20 -6V6Z" fill="'+c+'"/><circle cx="5" cy="-1.5" r="1.6" fill="#2A2020"/></g>'}
+// 海上一串鯤鯓小島（從上面看）
+function wIslands(land){var s=(land?'<path d="M100 -100V100H40Q60 0 40 -100Z" fill="'+LAND+'"/>':'');for(var k=0;k<7;k++)s+='<ellipse cx="'+(-60+k*14)+'" cy="'+(-78+k*26)+'" rx="22" ry="10" fill="'+SAND+'" stroke="'+(k===4||k===6?'#DB2E27':SAND2)+'" stroke-width="'+(k===4||k===6?4:2)+'"/>';return s}
+var WORDS={
+  '鯤鯓':['遠い昔、台江内海の外側には7つの砂州からなる小島が北から南にかけて並んでいました。ヒシの島はその5番目に位置し、灣裡の島は7番目でした。',wIslands(0),SEA],
+  '台江内海':['遠い昔、臺南の西側に広大な海がありました。その海の外側には、鯤鯓諸島が連なっていました。','<rect x="-50" y="-50" width="100" height="100" fill="'+SEA+'"/><path d="M50 -50V50H24Q32 0 24 -50Z" fill="'+LAND+'"/><g transform="scale(.42) translate(-8 6)">'+wIslands(0)+'</g>'],
+  '二仁渓':['灣裡の南側から海へ流れ込むこの小川は、臺南と高雄の茄萣を隔てる境界線となっています。この小川は大量の泥砂を運び込み、七鯤鯓と陸地を結びつけているのです。','<rect x="-50" y="-50" width="100" height="100" fill="'+LAND+'"/><path d="M-50 -4Q-25 -16 0 -2T50 -6" stroke="#5A9AC0" stroke-width="18" fill="none"/>'+wave(-24,-8,.9)+wave(16,-3,.9)],
+  '紅亀粿':['赤くて、表面に亀の模様がついたこのお菓子は、祝い事や喜びの行事の際に作られます。',leaf(0,6,3.4)+kue(0,0,3),W_WARM],
+  'オオハマボウ':['葉が大きくて丸いこの木は、粿葉樹とも呼ばれています。伝説によると、昔、喜樹の人々が紅亀粿を作る際には、この木の葉を下に敷いていたそうです。',leaf(-30,0,2.4,-20)+leaf(30,-8,2.4,20)+'<g transform="translate(0 40)"><circle r="16" fill="#F0D040" stroke="#C8A020" stroke-width="2"/><circle r="6" fill="#8A3A2A"/></g>',W_LAND],
+  '金属くず':['古い電線や古い機械といった金属くずです。以前、湾裡は金属くずでいっぱいでした。中には酸で処理したり火で焼いたりする人もいて、空は真っ暗になり、太陽が見えなくなるほどでした。','<path d="M-90 50Q-60 -20 0 -30Q60 -20 90 50Z" fill="#8A8A84" stroke="#5A5A54" stroke-width="2"/><path d="M-60 20q10 -20 30 -10t20 -16M10 0q20 -10 30 6t20 -4" stroke="#C86A2A" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="20" cy="30" r="14" fill="none" stroke="#5A5A54" stroke-width="6"/><rect x="-40" y="24" width="30" height="18" fill="#6A6A64"/><path d="M-30 -30q-10 -20 6 -36q16 -16 6 -36" stroke="#6A6A64" stroke-width="10" fill="none" stroke-linecap="round" opacity=".6"/>',W_LAND],
+  'ボラの稚魚':['ボラの稚魚たち。二仁渓がきれいになってから、再び河口でボラの稚魚を見ることができるようになった。',''+[[-50,-20],[0,-30],[40,10],[-20,24],[60,-24]].map(function(q){return wFish(q[0],q[1],1.8,'#5A6470')}).join(''),SEA],
+  'シラスウナギ':['シラスウナギの赤ちゃんたちで、とても細長い形をしています。二仁渓がきれいになってから、再び河口でシラスウナギの幼魚を見ることができるようになりました。',''+[[-60,-24],[-20,12],[20,-30],[30,30]].map(function(q){return '<path d="M'+q[0]+' '+q[1]+'q10 -8 20 0t20 0t20 0" stroke="#4A4038" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="'+(q[0]+60)+'" cy="'+(q[1]-1)+'" r="1.6" fill="#fff"/>'}).join(''),SEA],
+  '北東の季節風':['冬に北東の季節風に乗って北から吹いてくる風です。里長によると、昔は砂も北東の季節風に乗って、北の方の曾文渓から運ばれてきたそうです。',''+[-30,0,30].map(function(d){return '<path d="M'+(60+d)+' '+(-50+d)+'Q'+(10+d)+' '+(-10+d)+' '+(-40+d)+' '+(30+d)+'" stroke="#5A9AC0" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M'+(-52+d)+' '+(16+d)+'L'+(-42+d)+' '+(32+d)+'L'+(-26+d)+' '+(26+d)+'" stroke="#5A9AC0" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}).join('')+'<g transform="translate(78 -48)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>',W_SKY],
+  '防波堤':['岸辺から海の中に伸びている、波を防ぐ長い堤防です。里長は、北側に防波堤が建設されたために砂が流れてこなくなったと言っていました。','<rect x="-50" y="-50" width="100" height="100" fill="'+SEA+'"/><rect x="22" y="-50" width="28" height="100" fill="'+SAND+'"/><rect x="-38" y="-12" width="62" height="11" rx="3" fill="#B8B8B0" stroke="#7A7A74" stroke-width="1.6"/>'+wave(-20,16,1.2)+wave(4,30,1.2)+wave(-26,-30,1)],
+  '離岸堤':['海岸線からある程度離れた海の中に築かれた、長い堤防です。大波がまずこの堤防に衝突することで、その力が弱まり、砂浜が流されにくくなるのです。','<rect x="-50" y="-50" width="100" height="100" fill="'+SEA+'"/><path d="M-50 28Q0 22 50 28V50H-50Z" fill="'+SAND+'"/>'+[0,1,2,3,4].map(function(k){return '<rect x="'+(-45+k*19)+'" y="2" width="14" height="7" rx="2" fill="#B8B8B0" stroke="#7A7A74" stroke-width="1.2"/>'}).join('')+wave(-22,-24,1.2)+wave(18,-30,1.2)+wave(0,-12,1)],
+  '養浜':['砂を再びビーチに戻すのだ。黄金海岸では、トラックを使って北部に余っている砂を南部で砂が不足している場所に運んでいる。','<path d="M-110 60Q-40 30 0 40T110 50V70H-110Z" fill="'+SAND+'"/><path d="M40 50Q70 10 100 50Z" fill="'+SAND2+'"/>'+truck(-30,50,1,2.6),W_WARM]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["黄金海岸","台南黄金海岸"]],"3":[["二仁渓","二仁渓"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-goldcoast';
+var NOTE='おうちの方へ：黄金海岸は南区の灣裡やヒシの木が生い茂る地域にあり、夕方には夕日を眺める人が多いです。海辺では波が高いので、子供たちは大人の同伴が必要であり、決して一人で海に入ってはいけません。2026年7月からは海岸防護工事が行われる予定なので、現場に掲示されている案内に従ってください。<br>出典：臺南市政府水利局「南區灣裡及び喜樹の治水改善工事について…」臺南市政府電子報 2017年（喜樹とは五鯤鯓のことであり、灣裡の古名は七鯤鯓である）二仁渓の泥砂が堆積して陸地が形成された；葉林杜蘇の祖先たちがここに定住した。黄金海岸で夕日を眺める；伝えられているところによると、喜樹という名前は、紅亀粿の下に敷かれるオオハマボウの葉と関連があるそうです。金属くずによる汚染、二仁渓の保護によりボラの稚魚とシラスウナギが再び現れる）、公視2019（20年間で30メートル後退し、以前は数分かかっていた道のりが短くなった。北東の季節風が運んでくる砂は防波堤によって阻止されている）、聯合報2026-06-17（第六河川分署による海岸防護工事、5基の離岸堤、約18万立方メートルの養浜施設の建設、安平港の南側で砂を採取し、離岸堤と養浜施設が果たす役割）、聯合報2026-07-31（15万立方メートル分の人工養浜施設の建設が完了し、トラックを使って北側に堆積した砂を南側に運んでいる）。土砂流の方向、葉の大きさ、金属くずやリサイクル車、何歩歩くか、波の様子、トラックが何回走るか、これらすべてがゲーム用のイメージなのだ。地図は概念図であり、実際の比率を表しているわけではありません。';
+
+
+var GAMES={
+  start:function(area){
+    var art='<rect x="-400" y="40" width="560" height="130" fill="'+SEA+'"/><circle cx="90" cy="76" r="22" fill="#F5A040"/><rect x="-400" y="90" width="560" height="10" fill="#F5B860" opacity=".6"/>'+wave(60,120,1.3)+wave(120,140,1.3)+
+      '<rect x="96" y="104" width="34" height="10" rx="3" fill="#B8B8B0" stroke="#7A7A74" stroke-width="1.4"/><path d="M160 40Q150 110 172 168H400V40Z" fill="'+SAND+'"/>'+leaf(250,92,1.3,-15)+kue(282,128,1)+person(210,150,.7,'#DB2E27');
+    setScene(idCard('黄金海岸','湾裡と喜樹の海辺',art,[['夕日',90,58,90,58],['離岸堤',112,96,112,104],['葉',250,60,250,72],['紅亀粿',290,104,284,116]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：按住，二仁渓口的泥沙流向手指；送到七鯤鯓和陸地中間，把海填起來 */
+  silt:function(area,i,l){
+    var IS=[[52,22],[68,42],[84,62],[100,82],[116,102],[132,122],[150,142]],M={x:226,y:152},GP={x:190,y:146},tgt=null,fill=0,P=[],done=false,miss=0,warned=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:linear-gradient(90deg,'+SEA+' 68.8%,'+LAND+' 68.8%)"><rect x="-400" y="-100" width="626" height="400" fill="'+SEA+'"/>'+
+      '<path d="M226 -10H720V230H222Q214 190 226 152Q214 110 230 60Q218 20 226 -10Z" fill="'+LAND+'"/><path d="M226 -10Q218 20 230 60Q214 110 226 152Q214 190 222 230" stroke="'+SAND+'" stroke-width="6" fill="none"/>'+
+      '<path d="M720 152H226" stroke="#5A9AC0" stroke-width="14"/><text x="276" y="140" font-size="13" font-weight="700" fill="#2E5A74" text-anchor="middle">二仁渓</text><text x="276" y="40" font-size="14" font-weight="700" fill="#5A4A3A" text-anchor="middle">陸地</text>'+
+      IS.map(function(q,k){return '<ellipse cx="'+q[0]+'" cy="'+q[1]+'" rx="'+(k===6?22:15)+'" ry="'+(k===6?11:8)+'" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="1.6"/>'+(k===4||k===6?'<text x="'+(q[0]-(k===6?6:22))+'" y="'+(q[1]+(k===6?26:4))+'" font-size="12" font-weight="700" fill="#5A3A20" text-anchor="end" stroke="'+SEA+'" stroke-width="3" paint-order="stroke">'+(k===4?'五鯤鯓（喜樹）':'七鯤鯓（湾裡）')+'</text>':'')}).join('')+
+      '<g id="fl"></g><g id="pt"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fl=svg.querySelector('#fl'),pt=svg.querySelector('#pt');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){fl.innerHTML=(fill>0?'<path d="M166 '+f1(146-8*fill)+'Q190 '+f1(140-10*fill)+' 226 '+f1(140-6*fill)+'L226 '+f1(160+4*fill)+'Q190 '+f1(156+10*fill)+' 166 '+f1(150+6*fill)+'Z" fill="'+SAND+'" opacity="'+f1(.25+.75*fill)+'"/>':'')+
+        (done?'':'<circle cx="'+GP.x+'" cy="'+GP.y+'" r="24" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/>');
+      pt.innerHTML=P.map(function(q){return '<circle cx="'+f1(q.x)+'" cy="'+f1(q.y)+'" r="2.2" fill="#8A6A3E" opacity="'+f1(1-q.t)+'"/>'}).join('');
+      bar.style.width=(done?100:fill*90)+'%'}
+    draw();
+    anim(function(dt){if(tgt&&!done){for(var k=0;k<2;k++){var dx=tgt.x-M.x,dy=tgt.y-M.y,d=Math.hypot(dx,dy)||1;P.push({x:M.x,y:M.y+(Math.random()-.5)*8,vx:dx/d*80+(Math.random()-.5)*14,vy:dy/d*80+(Math.random()-.5)*14,t:0})}
+        if(dist(tgt,GP)<34){fill=Math.min(1,fill+dt*.32);if(fill>=1){done=true;tgt=null;draw();lvDone(area,i,l,msg,'七鯤鯓が陸地とつながったんだ！');}}
+        else{miss+=dt;if(miss>1.2&&!warned){warned=1;say(msg,'泥砂は海に流れ込んで<b>散らばって</b>しまいました。指は<b>赤い点線で囲まれた</b>場所に当てなければなりません。',1)}}}
+      P.forEach(function(q){q.t+=dt*1.4;q.x+=q.vx*dt;q.y+=q.vy*dt});P=P.filter(function(q){return q.t<1});draw();if(done&&!P.length)return false});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'||t==='move'){tgt={x:p.x,y:p.y};if(t==='down'&&fill===0&&dist(p,GP)<34)say(msg,'泥砂が流れ続け、徐々に<b>積もって</b>いきました！長押ししたまま離さないでください。');return}
+      if(t==='up'){tgt=null;if(!done&&fill>0)say(msg,'いま'+Math.round(fill*100)+'%。もう少し押そう。')}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーですき間を埋める。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();fill=1;done=true;draw();lvDone(area,i,l,msg,'七鯤鯓が陸地とつながったんだ！')}});
+    later(function(){if(!done&&fill===0)say(msg,'指を<b>赤い点線で囲まれた部分</b>に当てたまま動かさずに、泥砂が右側の二仁渓から流れてくるのを観察してください。')},6000);
+  },
+
+  /* 第 2 關：從葉子堆拖葉，墊到每個紅亀粿下面 */
+  leafpad:function(area,i,l){
+    var KU=[[70,66],[160,56],[250,66],[110,124],[210,124]].map(function(q,k){return {x:q[0],y:q[1],lf:false,r:(k*37)%60-30}}),PILE={x:160,y:170},hold=null,done=false,n=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2E4CC"><rect x="-400" y="20" width="1200" height="140" fill="#D8B888"/><path d="M-400 20H720M-400 160H720" stroke="#B89464" stroke-width="3"/><rect x="-400" y="160" width="1200" height="60" fill="#C8A478"/>'+
+      '<g id="kk"></g><g id="pl"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),kk=svg.querySelector('#kk'),pl=svg.querySelector('#pl'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){kk.innerHTML=KU.map(function(k){return (k.lf?leaf(k.x,k.y+2,1.25,k.r):'<ellipse cx="'+k.x+'" cy="'+(k.y+3)+'" rx="17" ry="12" fill="#000" opacity=".12"/>')+kue(k.x,k.y,1.05)+(k.lf?'':'<circle cx="'+k.x+'" cy="'+k.y+'" r="22" fill="none" stroke="#DB2E27" stroke-width="1.8" stroke-dasharray="4 3"/>')}).join('');
+      pl.innerHTML=done?'':leaf(PILE.x-10,PILE.y,1,-25)+leaf(PILE.x+10,PILE.y+2,1,20)+leaf(PILE.x,PILE.y-4,1,0)+'<text x="'+(PILE.x+44)+'" y="'+(PILE.y+4)+'" font-size="12" font-weight="700" fill="#FFF8EC">葉</text>';
+      hd.innerHTML=hold?leaf(hold.x,hold.y,1.2,0):'';
+      bar.style.width=(done?100:n/5*90)+'%'}
+    draw();
+    function drop(x,y){var k=null,best=24;KU.forEach(function(q){if(q.lf)return;var d=dist({x:x,y:y},q);if(d<best){best=d;k=q}});
+      if(!k){say(msg,'葉子を<b>紅亀粿</b>の上にドラッグして移動させた後、手を離すと、それが粿の下に敷かれるようになります。',1);return}
+      k.lf=true;n++;draw();if(n>=5){done=true;draw();lvDone(area,i,l,msg,'5つともすべて準備できました！');return}
+      say(msg,'敷けたよ！ あと '+(5-n)+' 個。')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,PILE)<34){hold={x:p.x,y:p.y};draw()}else say(msg,'まず、下にある<b>オオハマボウの葉</b>を長押ししてください。',1);return}
+      if(t==='move'&&hold){hold.x=p.x;hold.y=p.y;draw();return}
+      if(t==='up'&&hold){var h=hold;hold=null;draw();drop(h.x,h.y)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで葉を1枚敷く。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var k=KU.filter(function(q){return !q.lf})[0];drop(k.x,k.y)}});
+    later(function(){if(!n)say(msg,'下にある<b>オオハマボウの葉</b>を長押しし、それを紅亀粿の上にドラッグして移動させた後、手を離してください。')},6000);
+  },
+
+  /* 第 3 關：河邊 4 堆金属くず拖到回収車，天空和溪水跟著變乾淨，魚苗回來 */
+  cleanup:function(area,i,l){
+    var J=[{x:46,y:104},{x:104,y:98},{x:164,y:106},{x:220,y:98}].map(function(q){q.hx=q.x;q.hy=q.y;q.gone=false;return q}),TR={x:286,y:96},hold=null,done=false,n=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#BFE0EE"><rect id="sky" x="-400" y="-100" width="1200" height="220" fill="#9A9088"/>'+
+      '<rect x="-400" y="108" width="1200" height="24" fill="#B8A878"/><rect id="rv" x="-400" y="128" width="1200" height="40" fill="#6A6A58"/><rect x="-400" y="168" width="1200" height="60" fill="#B8A878"/>'+
+      '<text x="20" y="152" font-size="13" font-weight="700" fill="#FFF8EC">二仁渓</text><g id="sm"></g><g id="fs"></g><g id="jk"></g><g id="tr"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sky=svg.querySelector('#sky'),rv=svg.querySelector('#rv'),sm=svg.querySelector('#sm'),fs=svg.querySelector('#fs'),jk=svg.querySelector('#jk'),tr=svg.querySelector('#tr');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function mix(a,b,t){var A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),r=function(sh){return Math.round(((A>>sh)&255)*(1-t)+((B>>sh)&255)*t)};return 'rgb('+r(16)+','+r(8)+','+r(0)+')'}
+    function junk(x,y){return '<g transform="translate('+f1(x)+' '+f1(y)+')"><path d="M-20 8Q-16 -12 0 -14Q16 -12 20 8Z" fill="#7A7A74" stroke="#4A4A44" stroke-width="1.2"/><path d="M-12 -2l8 -6M2 -6l10 4M-6 4h12" stroke="#B85A3A" stroke-width="2"/><circle cx="8" cy="0" r="3" fill="none" stroke="#3A3A34" stroke-width="1.6"/></g>'}
+    function draw(){var c=n/4;sky.setAttribute('fill',mix('#8A8078','#BFE0EE',c));rv.setAttribute('fill',mix('#5A5A48','#5A9AC0',c));
+      var sh='';J.forEach(function(q,k){if(!q.gone)sh+='<path d="M'+f1(q.hx)+' '+(q.hy-16)+'q-8 -14 4 -26t-2 -30" stroke="'+['#A87AC8','#7AA888','#C8A048','#888'][k]+'" stroke-width="6" fill="none" opacity=".55" stroke-linecap="round"/>'});sm.innerHTML=sh;
+      fs.innerHTML=done?[[60,146],[120,152],[190,144],[240,154]].map(function(q,k){return '<path d="M'+q[0]+' '+q[1]+'q6 -4 12 0q-6 4 -12 0Z" fill="'+(k%2?'#E8E0C8':'#C8D0D8')+'"/><path d="M'+(q[0]+12)+' '+q[1]+'l4 -3v6Z" fill="'+(k%2?'#E8E0C8':'#C8D0D8')+'"/>'}).join(''):'';
+      jk.innerHTML=J.map(function(q){return q.gone?'':junk(q.x,q.y)}).join('');
+      tr.innerHTML=truck(TR.x,TR.y+16,n/4,1.1)+'<text x="'+TR.x+'" y="'+(TR.y-12)+'" font-size="12" font-weight="700" fill="#2A2020" text-anchor="middle">回収車</text>';
+      bar.style.width=(done?100:n/4*90)+'%'}
+    draw();
+    function put(q){if(dist(q,TR)>40){q.x=q.hx;q.y=q.hy;say(msg,'右側の<b>リサイクルボックス</b>にドラッグして移動させたら、手を離してください。',1);return}
+      q.gone=true;n++;draw();if(n>=4){done=true;draw();lvDone(area,i,l,msg,'金属くずはすべて片付けられましたよ！見てください、小川の中に小さな魚の苗がいるんです！');return}
+      say(msg,'一山片づいたね。空も川もきれいになったよ。あと '+(4-n)+' 山だよ。')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var k=null,best=28;J.forEach(function(q){if(q.gone)return;var d=dist(p,q);if(d<best){best=d;k=q}});if(k)hold=k;else say(msg,'河辺に散らばる灰色の<b>金属くず</b>を長押ししてください。',1);return}
+      if(t==='move'&&hold){hold.x=p.x;hold.y=p.y;draw();return}
+      if(t==='up'&&hold){var q=hold;hold=null;put(q);draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで金属くずを一山片づける。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var q=J.filter(function(q){return !q.gone})[0];q.x=TR.x;q.y=TR.y;put(q)}});
+    later(function(){if(!n)say(msg,'一山の<b>金属くず</b>を長押しして、右側の<b>リサイクルボックス</b>にドラッグして移動させてください。')},6000);
+  },
+
+  /* 第 4 關：以前和いま的砂浜各走一次，點人前面的砂浜走一歩，比歩數 */
+  steps:function(area,i,l){
+    var SH=[284,124],ph=0,x=44,st=0,res=[],done=false,busy=false,STEP=20;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF2F6"><rect x="-400" y="160" width="1200" height="60" fill="'+SAND2+'"/>'+
+      '<rect x="-400" y="96" width="436" height="80" fill="#B8B8B0"/><path d="M-400 96H36V176" stroke="#8A8A84" stroke-width="2" fill="none"/><text x="18" y="90" font-size="12" font-weight="700" fill="#5A4E48" text-anchor="middle">堤防</text>'+
+      '<g id="bc"></g><g id="pp"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bc=svg.querySelector('#bc'),pp=svg.querySelector('#pp'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var sh=SH[ph];
+      bc.innerHTML='<rect x="36" y="150" width="'+(sh-36)+'" height="30" fill="'+SAND+'"/><rect x="'+sh+'" y="146" width="'+(400-sh)+'" height="40" fill="'+SEA+'"/>'+wave(sh+20,150,1)+wave(sh+60,156,1)+
+        '<path d="M'+sh+' 140V186" stroke="#3E7EA8" stroke-width="2" stroke-dasharray="4 3"/><text x="'+(sh+30)+'" y="136" font-size="12" font-weight="700" fill="#2E5A74" text-anchor="middle">海</text>';
+      pp.innerHTML=person(x,154,.7,ph?'#DB2E27':'#4A86B8')+(!done&&!busy?'<circle cx="'+(x+STEP)+'" cy="150" r="12" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>':'');
+      ct.innerHTML='<rect x="96" y="6" width="128" height="26" rx="13" fill="'+(ph?'#DB2E27':'#4A86B8')+'"/><text x="160" y="24" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">'+(ph?'いま':'20年以上前')+'</text>'+
+        '<text x="160" y="56" font-size="15" font-weight="700" fill="#2A2020" text-anchor="middle">歩いた '+st+' 歩</text>'+(res.length?'<text x="160" y="76" font-size="13" fill="#5A4E48" text-anchor="middle">昔：'+res[0]+' 歩'+(res[1]!==undefined?'　今：'+res[1]+' 歩':'')+'</text>':'');
+      bar.style.width=(done?100:(ph*50+(x-44)/(SH[ph]-44)*45))+'%'}
+    draw();
+    function step(){x=Math.min(SH[ph],x+STEP);st++;draw();
+      if(x>=SH[ph]-2){res.push(st);
+        if(ph===0){busy=true;draw();say(msg,'海まで'+st+' 歩！今の砂浜も歩こう。');wait(function(){ph=1;x=44;st=0;busy=false;draw()},reduce?200:1500)}
+        else{done=true;draw();lvDone(area,i,l,msg,'いまはたった'+st+' 歩！昔は'+res[0]+' 歩だったよ。')}}}
+    drag(svg,function(t,p){if(done||busy||t!=='down')return;
+      if(p.x<=x+4){say(msg,'どのようにして人々を<b>前方</b>（右側）のビーチに連れて行くのでしょうか。',1);return}
+      if(p.x>x+STEP+26){say(msg,'一歩一歩進んでいきましょう！<b>少し先</b>の場所（赤い点線で囲まれた部分）を目指してください。',1);return}
+      step()});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで一歩進む。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!busy){e.preventDefault();step()}});
+    later(function(){if(!st&&!res.length)say(msg,'マイナーキャラクターの右側にある<b>赤い点線で囲まれた場所</b>のビーチに向かって、一歩進んでください。')},6000);
+  },
+
+  /* 第 5 關：大浪一排一排打來，把 5 座離岸堤拖到每一排浪的前面 */
+  breakwater:function(area,i,l){
+    var LN=[30,62,94,126,158],BE=232,W=LN.map(function(y,k){return {y:y,x:-30-k*46,wall:null,beach:1}}),
+      BW=[0,1,2,3,4].map(function(k){return {x:298,y:36+k*28,hx:298,hy:36+k*28,lane:-1}}),hold=null,done=false,n=0,warned=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:linear-gradient(90deg,'+SEA+' 70.5%,'+SAND+' 70.5%,'+SAND+' 81.9%,'+LAND+' 81.9%)"><rect x="-400" y="-100" width="672" height="400" fill="'+SEA+'"/><rect x="'+(BE+40)+'" y="-100" width="400" height="400" fill="'+LAND+'"/>'+
+      '<text x="296" y="186" font-size="11" font-weight="700" fill="#5A4E48" text-anchor="middle"></text><g id="bc"></g><g id="wv"></g><g id="bw"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bc=svg.querySelector('#bc'),wv=svg.querySelector('#wv'),bwE=svg.querySelector('#bw'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function wall(x,y,on){return '<rect x="'+f1(x-14)+'" y="'+f1(y-5)+'" width="28" height="10" rx="3" fill="#B8B8B0" stroke="'+(on?'#3F6B2E':'#7A7A74')+'" stroke-width="1.6"/>'}
+    function draw(){bc.innerHTML='<rect x="'+BE+'" y="-100" width="40" height="114" fill="'+SAND+'"/><rect x="'+BE+'" y="174" width="40" height="130" fill="'+SAND+'"/>'+W.map(function(w){var bw=8+32*w.beach;return '<rect x="'+f1(BE+40-bw)+'" y="'+(w.y-16)+'" width="'+f1(bw)+'" height="32" fill="'+SAND+'"/>'}).join('');
+      wv.innerHTML=W.map(function(w){if(w.x<-10)return '';var small=w.wall&&w.x>w.wall.x;return wave(w.x,w.y,small?.6:1.8)}).join('');
+      bwE.innerHTML=BW.map(function(b){return wall(b.x,b.y,b.lane>=0)}).join('')+(hold?'':'')+LN.map(function(y,k){return W[k].wall?'':'<path d="M110 '+y+'H214" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 5" opacity=".7"/>'}).join('');
+      ct.innerHTML='<rect x="232" y="4" width="0" height="0"/>';
+      bar.style.width=(done?100:n/5*90)+'%'}
+    draw();
+    anim(function(dt){W.forEach(function(w){w.x+=dt*(w.wall?70:85);if(w.x>=BE+40-8-32*w.beach){if(!(w.wall&&true)&&!done){w.beach=Math.max(0,w.beach-.12);if(!warned){warned=1;say(msg,'大波が浜辺に打ち寄せ、<b>砂が流されてしまった</b>！早く離岸堤を設置してください。',1)}}w.x=-30-Math.random()*60}});draw();if(done&&false)return false});
+    function place(b,p){var k=-1,best=16;LN.forEach(function(y,j){var d=Math.abs(p.y-y);if(d<best){best=d;k=j}});
+      if(k<0||p.x<100||p.x>220){b.x=b.hx;b.y=b.hy;if(b.lane>=0){W[b.lane].wall=null;b.lane=-1;n--}say(msg,'<b>海の中</b>、波が立つ道の上に置いてください（白い点線のあたりです）。',1);return}
+      if(W[k].wall&&W[k].wall!==b){b.x=b.hx;b.y=b.hy;say(msg,'この列にはすでに離岸堤があるので、<b>別の列に</b>移してください。',1);return}
+      if(b.lane>=0&&b.lane!==k){W[b.lane].wall=null;n--}
+      if(b.lane!==k){n++}b.lane=k;W[k].wall=b;b.x=clamp(p.x,110,214);b.y=LN[k];
+      if(n>=5){done=true;draw();lvDone(area,i,l,msg,'5つの波すべてが遮られてしまった！');return}
+      say(msg,'この列の波が小さくなった！ あと '+(5-n)+' 列だよ。')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var k=null,best=20;BW.forEach(function(b){var d=dist(p,b);if(d<best){best=d;k=b}});if(k)hold=k;else say(msg,'右側の陸地上にある灰色の<b>離岸堤</b>を長押ししてください。',1);return}
+      if(t==='move'&&hold){hold.x=p.x;hold.y=p.y;draw();return}
+      if(t==='up'&&hold){var b=hold;hold=null;place(b,p);draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで離岸堤を一つ置く。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var b=BW.filter(function(b){return b.lane<0})[0],k=W.findIndex(function(w){return !w.wall});place(b,{x:170,y:LN[k]});draw()}});
+    later(function(){if(!n)say(msg,'右側にある灰色の<b>離岸堤</b>を長押しし、波が打つ海の方へドラッグして移動させてください。')},6000);
+  },
+
+  /* 第 6 關：卡車拖到北邊沙堆、按住裝沙；拖到南邊缺口、按住倒沙；跑 3 趟 */
+  nourish:function(area,i,l){
+    var PI={x:196,y:44},NO={x:196,y:146},T={x:262,y:96},load=0,fillN=0,mode=null,t0=0,start=null,done=false,trips=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:linear-gradient(90deg,'+SEA+' 47.2%,'+SAND+' 47.2%,'+SAND+' 68.8%,'+LAND+' 68.8%)"><rect x="-400" y="-100" width="600" height="400" fill="'+SEA+'"/>'+
+      '<path d="M150 -10H720V230H150Q170 190 154 150Q140 120 160 96Q172 60 150 -10Z" fill="'+SAND+'"/><rect x="226" y="-10" width="500" height="250" fill="'+LAND+'"/><path d="M244 -10V230" stroke="#F8F2E4" stroke-width="14"/>'+
+      '<text x="196" y="14" font-size="12" font-weight="700" fill="#5A4A3A" text-anchor="middle">北は砂が多い</text><text x="196" y="180" font-size="12" font-weight="700" fill="#5A4A3A" text-anchor="middle">南は砂が少ない</text>'+
+      '<g id="pl"></g><g id="no"></g><g id="tk"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pl=svg.querySelector('#pl'),no=svg.querySelector('#no'),tk=svg.querySelector('#tk'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function at(q){return dist(T,q)<40}
+    function draw(){pl.innerHTML='<path d="M'+(PI.x-36)+' '+(PI.y+14)+'Q'+PI.x+' '+(PI.y-22+trips*4)+' '+(PI.x+36)+' '+(PI.y+14)+'Z" fill="'+SAND2+'" stroke="#B89A5E" stroke-width="1.4"/>';
+      var f=(fillN+(mode==='dump'?0:0))/3;
+      no.innerHTML='<path d="M154 128Q120 146 154 168Q180 160 204 150Q184 136 154 128Z" fill="'+SEA+'"/><path d="M154 128Q120 146 154 168Q180 160 204 150Q184 136 154 128Z" fill="'+SAND+'" opacity="'+f1(Math.min(1,f))+'"/>'+(done?'':'<circle cx="'+NO.x+'" cy="'+NO.y+'" r="26" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>');
+      tk.innerHTML=truck(T.x,T.y+12,load,1.2)+'<rect x="'+(T.x-24)+'" y="'+(T.y+16)+'" width="48" height="5" rx="2" fill="#fff" opacity=".8"/><rect x="'+(T.x-24)+'" y="'+(T.y+16)+'" width="'+f1(48*load)+'" height="5" rx="2" fill="#B89A5E"/>';
+      ct.innerHTML='<rect x="252" y="4" width="62" height="22" rx="11" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="283" y="20" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">'+trips+'／3</text>';
+      bar.style.width=(done?100:(trips+(load>0?.4:0))/3*90)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;
+      if(mode==='?'){t0+=dt;if(t0>.18)mode='hold'}
+      if(mode==='hold'){
+        if(at(PI)){if(load<1){load=Math.min(1,load+dt*.8);if(load>=1)say(msg,'いっぱいです！トラックを<b>南側</b>の隙間にドラッグして移動させてください。')}}
+        else if(at(NO)){if(load>0){load=Math.max(0,load-dt*.8);if(load<=0){trips++;fillN=trips;mode='none';if(trips>=3){done=true;draw();lvDone(area,i,l,msg,'3回走り回した結果、南側の隙間が完全に埋まりました！');return false}say(msg,'砂を下ろしたよ！ '+trips+' 回目が終わったよ。北に戻って砂を積もう。')}}else say(msg,'車の中に砂がなくなってしまったので、まずは<b>北側</b>に戻って砂を補充しに行こう。',1)}
+        else{say(msg,'<b>砂丘</b>や<b>隙間</b>のそばに停めてから、砂を積んだり流したりする必要があります。',1);mode='none'}}
+      draw()});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,T)<34){mode='?';t0=0;start={x:p.x,y:p.y,tx:T.x,ty:T.y}}else{say(msg,'<b>トラック</b>を長押しして引っ張っていき、停めた後はトラックを動かさないようにしておくと、砂が積まれたり、砂が卸されたりします。',1);mode=null}return}
+      if(t==='move'&&mode&&start){if(mode==='?'&&dist(p,start)>8)mode='drag';if(mode==='drag'){T.x=clamp(start.tx+p.x-start.x,170,300);T.y=clamp(start.ty+p.y-start.y,30,160);draw()}return}
+      if(t==='up'){var was=mode;mode=null;start=null;if(was==='drag'){if(at(PI)&&load<1)say(msg,'砂の山に着きました！今は<b>トラックを長押しして動かさないで</b>、砂を積み込んでください。');else if(at(NO)&&load>0)say(msg,'隙間に到着しました！<b>トラックを長押しして動かさないで</b>、砂をそこに流し込んでください。')}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで砂を1回運ぶ。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();trips++;fillN=trips;load=0;if(trips>=3){done=true;draw();lvDone(area,i,l,msg,'3回走り回した結果、南側の隙間が完全に埋まりました！')}else draw()}});
+    later(function(){if(!trips&&!load)say(msg,'右側にある<b>トラック</b>を長押しし、上の方にある北側の<b>砂丘</b>の横にドラッグして移動させてください。')},6000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

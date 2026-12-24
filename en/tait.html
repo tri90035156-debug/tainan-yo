@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trade Mission · Tait & Co. and Anping Tree House</title>
+<meta name="description" content="Load a boat with sugar, camphor and tea at Tait &amp; Co. Build an arch and fix the bottle railing. Behind the house, watch banyan seeds lodge in the wall and take the walkway up into the treetops.">
+<link rel="canonical" href="https://tainanyo.tw/en/tait.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/tait.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/tait.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/tait.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/tait.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/tait.html">
+<meta property="og:title" content="Trade Mission · Tait &amp; Co. and Anping Tree House">
+<meta property="og:description" content="Load a boat with sugar, camphor and tea at Tait &amp; Co. Build an arch and fix the bottle railing. Behind the house, watch banyan seeds lodge in the wall and take the walkway up into the treetops.">
+<meta property="og:image" content="https://tainanyo.tw/img/tait.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Trade Mission · Tait &amp; Co. and Anping Tree House">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Trade Mission","url":"https://tainanyo.tw/en/tait.html","description":"Load a boat with sugar, camphor and tea at Tait & Co. Build an arch and fix the bottle railing. Behind the house, watch banyan seeds lodge in the wall and take the walkway up into the treetops.","inLanguage":"en","image":"https://tainanyo.tw/img/tait.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/tait.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"安平（臺南市安平區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"安平區"},"geo":{"@type":"GeoCoordinates","latitude":23.0016,"longitude":120.1605}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Trade Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map of Tait & Co. and Anping Tree House"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Then and Now"><button type="button" data-era="past" aria-pressed="false">Then</button><button type="button" data-era="now" aria-pressed="true">Now</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var SKY='#DCEAF0',WALL='#FBF9F4',WALL2='#C9C0B0',SHADE='#D8D0C2',ROOF='#8E8A84',ROOF2='#6A665F',
+    BOT='#5FA58A',BOT2='#3E7A64',BRICK='#B8664A',BRICK2='#8A4A34',WOOD='#A0703E',WOOD2='#6E4A26',
+    SEA='#8DC3DE',SEA2='#5F9EC2',SAND='#EEDDB5',SAND2='#D8C08E',LEAF='#5E8C4A',LEAF2='#7BA85E',LEAF3='#4A7238',ROOT='#8A6A4A',GROUND='#DCCFB4';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 一個blue-green bottles欄杆（x 是Middle，底在 y）
+function bottle(x,y,c){c=c||BOT;return '<path d="M'+f1(x-3)+' '+y+'H'+f1(x+3)+'L'+f1(x+1.5)+' '+(y-4)+'Q'+f1(x+4.5)+' '+(y-9)+' '+f1(x+1.5)+' '+(y-13)+'H'+f1(x-1.5)+'Q'+f1(x-4.5)+' '+(y-9)+' '+f1(x-1.5)+' '+(y-4)+'Z" fill="'+c+'" stroke="'+BOT2+'" stroke-width=".8"/>'}
+// 欄杆的一段（cx 是Middle）：'bottle' 青綠色瓶子、'brick' a red brick grid、'wood' wooden slats、'empty' 空的
+function rail(cx,s){var g='';
+  if(s==='bottle')[-9,-3,3,9].forEach(function(d){g+=bottle(cx+d,110)});
+  else if(s==='brick')g+='<rect x="'+(cx-13)+'" y="96" width="26" height="14" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width=".8"/><path d="M'+(cx-13)+' 103H'+(cx+13)+'M'+(cx-4)+' 96V103M'+(cx+6)+' 103V110" stroke="'+BRICK2+'" stroke-width=".8"/>';
+  else if(s==='wood')[-9,-3,3,9].forEach(function(d){g+='<rect x="'+(cx+d-1.5)+'" y="96" width="3" height="14" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width=".6"/>'});
+  return g}
+// Tait & Co.的正面（示意）：寬 44～276、地面 y=170。White外牆、一樓五個round arches、二樓走廊和欄杆。
+// o.rails：五段欄杆的樣子. o.tree：後面露出banyan
+var ARCX=[80,120,160,200,240];
+function house(o){o=o||{};var g='',rs=o.rails||['bottle','bottle','bottle','bottle','bottle'];
+  g+='<path d="M36 58L60 30H260L284 58Z" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="1.6" stroke-linejoin="round"/>';
+  g+='<rect x="44" y="58" width="232" height="112" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.6"/><path d="M44 114H276" stroke="'+WALL2+'" stroke-width="1.4"/>';
+  ARCX.forEach(function(x,n){g+='<rect x="'+(x-14)+'" y="64" width="28" height="46" fill="'+SHADE+'"/>'+rail(x,rs[n])});
+  g+='<path d="M46 95H274M46 110H274" stroke="'+WALL2+'" stroke-width="2"/>';
+  ARCX.forEach(function(x){g+='<path d="M'+(x-15)+' 170V140A15 15 0 0 1 '+(x+15)+' 140V170Z" fill="#B9AF9E" stroke="'+WALL2+'" stroke-width="1.2"/>'});
+  return g}
+// 被banyan包住的倉庫（示意）：x 是Middle，地面 y
+function treehouse(x,y,s){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-44" y="-56" width="88" height="56" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="1.4"/><rect x="-10" y="-30" width="20" height="30" fill="#5A4034"/>'+
+  '<path d="M-36 -54Q-30 -30 -34 0M-20 -56Q-16 -36 -22 -4M20 -56Q26 -30 18 0M34 -54Q30 -28 38 0" stroke="'+ROOT+'" stroke-width="3" fill="none" stroke-linecap="round"/>'+
+  '<ellipse cx="0" cy="-66" rx="62" ry="22" fill="'+LEAF+'"/><ellipse cx="-30" cy="-74" rx="28" ry="16" fill="'+LEAF2+'"/><ellipse cx="26" cy="-76" rx="30" ry="16" fill="'+LEAF2+'"/></g>'}
+// 三樣export的貨
+function goods(k,x,y){
+  if(k==='sugar')return '<g transform="translate('+x+' '+y+')"><path d="M-13 12Q-15 -4 -9 -12H9Q15 -4 13 12Z" fill="#F2EBDD" stroke="#A8987C" stroke-width="1.4"/><path d="M-7 -12L0 -16L7 -12" fill="none" stroke="#A8987C" stroke-width="1.4"/><text y="6" font-size="11" font-weight="700" fill="#6C2024" text-anchor="middle">S</text></g>';
+  if(k==='camphor')return '<g transform="translate('+x+' '+y+')"><rect x="-13" y="-11" width="26" height="23" rx="2" fill="#C9A06A" stroke="'+WOOD2+'" stroke-width="1.4"/><path d="M-13 -3H13" stroke="'+WOOD2+'"/><text y="9" font-size="10" font-weight="700" fill="#3A2A1A" text-anchor="middle">C</text></g>';
+  return '<g transform="translate('+x+' '+y+')"><rect x="-12" y="-12" width="24" height="24" rx="2" fill="#B88A56" stroke="'+WOOD2+'" stroke-width="1.4"/><path d="M-12 -12L12 12M12 -12L-12 12" stroke="'+WOOD2+'" stroke-width=".8" opacity=".5"/><circle r="7" fill="#F4ECD8" stroke="'+WOOD2+'"/><text y="4" font-size="10" font-weight="700" fill="#3E5A2A" text-anchor="middle">T</text></g>'}
+function boat(x,y){return '<g transform="translate('+f1(x)+' '+f1(y)+')"><path d="M-34 -4H34L26 10H-26Z" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="1.6" stroke-linejoin="round"/><path d="M-30 -4H30" stroke="'+WOOD2+'" stroke-width="2"/><circle cx="-24" cy="3" r="2.2" fill="#fff"/><circle cx="-24" cy="3" r="1" fill="'+K+'"/></g>'}
+function sprout(x,y,k){k=k==null?1:k;return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(k)+')"><path d="M0 0V-8" stroke="'+LEAF3+'" stroke-width="1.6"/><path d="M0 -6Q-7 -10 -8 -4Q-4 -3 0 -6ZM0 -8Q6 -14 9 -8Q4 -6 0 -8Z" fill="'+LEAF2+'" stroke="'+LEAF3+'" stroke-width=".8"/></g>'}
+function person(x,y){return '<g transform="translate('+f1(x)+' '+f1(y)+')"><circle cy="-22" r="6" fill="#F2C9A0" stroke="#8A5A3A" stroke-width="1.2"/><path d="M-6 -15H6L7 -2H-7Z" fill="#DB2E27" stroke="#8A2A20" stroke-width="1.2"/><path d="M-4 -2V6M4 -2V6" stroke="#5A4034" stroke-width="2.6" stroke-linecap="round"/></g>'}
+var ICON={
+  ship:'<path d="M-11 2H11L7 9H-7Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><rect x="-6" y="-7" width="7" height="7" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M4 -4V2" stroke="#fff" stroke-width="1.8"/>',
+  arch:'<path d="M-10 10V-1A10 10 0 0 1 10 -1V10" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M-5 10V-1A5 5 0 0 1 5 -1V10" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M0 -11V-6" stroke="#fff" stroke-width="2.4"/>',
+  rail:'<path d="M-11 -6H11M-11 8H11" stroke="#fff" stroke-width="2"/><path d="M-6 8Q-9 3 -6 -1V-6M0 8Q-3 3 0 -1V-6M6 8Q3 3 6 -1V-6" fill="none" stroke="#fff" stroke-width="1.6"/>',
+  seed:'<path d="M0 10V-2" stroke="#fff" stroke-width="2"/><path d="M0 0Q-9 -4 -9 -10Q-2 -9 0 0ZM0 -2Q8 -7 9 -12Q2 -12 0 -2Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M-10 10H10" stroke="#fff" stroke-width="1.6"/>',
+  walk:'<path d="M-11 8L-3 2L4 -2L11 -8" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-7 5V10M1 0V8M8 -5V4" stroke="#fff" stroke-width="1.6"/><circle cx="4" cy="-9" r="2.6" fill="#fff"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：從上面看。Middle是Tait & Co.（White洋樓），後面是Anping Tree House（原本是Tait & Co.的倉庫）。
+// 「Then」：1867 年Sea邊的Tait & Co.（示意，Sea岸的位置不是真的）. 「Now」：The trading house and the tree house
+var STOPS=[{lv:1,n:'Seaside',x:258,y:258,k:'ship'},{lv:2,n:'Front',x:400,y:322,k:'arch'},{lv:3,n:'Arcade',x:400,y:222,k:'rail'},{lv:4,n:'Wall',x:336,y:104,k:'seed'},{lv:5,n:'Walkway',x:440,y:84,k:'walk'}];
+function marker(s){return '<g transform="translate('+s.x+' '+s.y+')"><circle r="19" fill="#DB2E27" stroke="#fff" stroke-width="3"/><g transform="scale(1.2)">'+ICON[s.k]+'</g></g>'}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#E9E1D0"/>';
+  h+='<g id="deco"></g>';
+  // 洋樓（從上面看）
+  h+='<rect x="332" y="196" width="136" height="100" rx="4" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="3"/><path d="M400 200V292M340 246H460" stroke="'+ROOF2+'" stroke-width="2" opacity=".6"/><rect x="326" y="290" width="148" height="14" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="2"/>';
+  var T=function(t,x,y,sz,c,st){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="'+(st||'#FFF8EC')+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+='<text x="400" y="410" font-size="13" fill="#6A5A48" text-anchor="middle">Picture map, not to scale</text>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+26)+'" cy="'+(s.y-22)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+26)+'" y="'+(s.y-17.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text>'+T(s.n,s.x,s.y+40,16,'#6C2024')+'</g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  // Now：Tree House（被banyan包住的倉庫）、wooden walkway
+  var q='<rect x="330" y="50" width="140" height="110" rx="4" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="3"/>'+
+    [[358,72,34],[420,66,40],[390,120,38],[450,132,28],[340,142,24]].map(function(c){return '<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="'+LEAF+'" stroke="'+LEAF3+'" stroke-width="2"/>'}).join('')+
+    '<path d="M310 180Q350 150 370 110T450 70" stroke="'+WOOD+'" stroke-width="9" fill="none" stroke-linecap="round" opacity=".9"/>'+
+    T('Tait & Co.',400,180,17,'#6C2024')+T('Anping Tree House',384,18,17,'#3E5A2A');
+  // Then：Sea邊的Tait & Co.（示意）
+  var p='<path d="M-400 -300H230Q260 100 220 220Q200 330 230 900H-400Z" fill="'+SEA+'"/><path d="M230 -300Q262 100 222 220Q202 330 232 900" stroke="'+SAND2+'" stroke-width="30" fill="none" opacity=".7"/>'+
+    '<path d="M222 258H292" stroke="'+WOOD+'" stroke-width="12"/>'+boat(186,250)+
+    T('Tait & Co. · 1867',400,180,17,'#6C2024')+T('Sea',178,340,18,SEA2)+T('Coastline for illustration',204,226,13,SEA2);
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'</g><g id="now">'+q+'</g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[170,-10,440,440],kick:'Trade Mission',h:'A white house and an old warehouse',
+   html:'<p>In Anping, look for a white building called <b>Tait & Co.</b> Behind it, a huge banyan wraps around an old warehouse. People call it the <b>Tree House</b>.</p><p>Merchants from overseas once traded here.</p><p class="task">Follow your guide from the shore to the trading house, then step into the Tree House to uncover its story. Earn a stamp for every level you finish!</p>',
+   after:'<p class="note">Tap <b>Where is this?</b> below the circle for the map. Switch between <b>Then</b> and <b>Now</b> at the top right of the map. Compare the shore in 1867 with the trading house and Tree House today.<br>Call ahead about opening hours and tickets for both sites.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],era:'past',kick:'Level 1 · Seaside trading house',h:'Load the boat',
+   html:'<p>In <b>1867</b>, British merchants opened a <b>foreign trading firm</b> in Anping. They called it <b>Tait & Co.</b> Tainan’s <b>Cultural Heritage Office</b> says they built it on a sandy beach.</p><p>Our guide says, “The merchants used ships to <b>export</b> sugar, <b>camphor</b> and tea. That means they sold them overseas.”</p><p class="note">For grown-ups: The Cultural Heritage Office newsletter (issue 15), Yam and Spectral Codex date the trading house to 1867. Tainan Travel, Yam and the newsletter list sugar, camphor and tea. Only the newsletter places it on the beach north of the British consulate. The boat, pier and waves are illustrations.</p>',
+   task:'Waves have pushed the boat away. Tap the <b>wooden post</b> on the pier where the rope is tied. That pulls the boat back. Then drag all three goods from shore into the boat.',game:'ship',stamp:['ship','Cargo loaded'],
+   win:'Sugar, camphor and tea are on board. Off goes the little boat!',
+   why:['Why did traders set up in Anping?','When Anping Harbor opened to foreign ships, merchants came from overseas to trade. Tainan Travel says only five foreign firms could use the port then. Tait & Co. was one of them.'],
+   q:{t:'What did Tait & Co. export?',o:['Rice, fish and vegetables','Sugar, camphor and tea','Roof tiles, wood and cloth'],a:1,hint:'Which three goods did you put on the boat?',
+      e:'That’s right! Tait & Co. exported sugar, <b>camphor</b> and tea.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Front of the building',h:'Build a round arch',
+   html:'<p>The trading house is a two-story building with white walls.</p><p>Look at the ground-floor doorways. The tops form <b>round arches</b>. One account says this row of arches shelters people from the sun and rain.</p><p class="note">For grown-ups: The heritage newsletter, Tainan Travel and Yam describe brick arches and white walls. Only Yam mentions shelter from sun and rain. PTS (June 13, 2025) identifies the whitewash. The frame, brick count, order and final coat of white show a general method. No building record is implied.</p>',
+   task:'A wooden frame usually supports the arch as it goes up. Drag bricks into the dashed spaces. Switch sides as you build up. Put the <b>red brick</b> in last, then pull the frame down and out.',game:'arch',stamp:['arch','Arch built'],
+   win:'The frame is out and the arch is still standing! That’s one way to build an arch.',
+   why:['Why keep ink stamps off the walls?','PTS reported that someone stamped the display tables, walls and window frames here. Ink is hard to clean off <b>whitewashed walls</b>. Experts have to repair them. Enjoy the pretty white walls with your eyes only.'],
+   q:{t:'What color are the outside walls of Tait & Co.?',o:['Red','Yellow','White'],a:2,hint:'What color did the wall turn at the end?',
+      e:'That’s right! The outside walls are white.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Upstairs arcade',h:'Fix the upstairs railing',
+   html:'<p>The Cultural Heritage Office says a covered passage called an <b>arcade</b> runs around the outside of the second floor.</p><p>It says rows of <b>blue-green bottles</b> form the railing. The upstairs parlor even has a <b>fireplace</b> like the ones in European homes.</p><p>During the Japanese period, the <b>Dai Nippon Salt Company</b> used this building.</p><p class="note">For grown-ups: Only the heritage newsletter mentions the arcade, glazed bottle railing, fireplace and mix of Eastern and Western design. Check these details on site. The newsletter names the salt company’s office. Spectral Codex also mentions the salt company. The red brick lattice, wood strips and white bottles are game choices.</p>',
+   task:'Three sections of railing are wrong. Tap each until all three show <b>blue-green bottles</b>, as in the heritage records. Tap “Done”, then find the <b>fireplace</b> in the parlor.',game:'rail',stamp:['rail','Railing fixed'],
+   win:'You put in the blue-green bottles and found the parlor fireplace, just as the heritage records describe!',
+   why:['What is this old building today?','Today Tait & Co. is a <b>city historic site</b> with exhibits inside. PTS says the exhibitions reopened in April 2025.'],
+   q:{t:'Who used Tait & Co.’s building during the Japanese period?',o:['Dai Nippon Salt Company','department store','A train station'],a:0,hint:'Read the last part of the story again.',
+      e:'That’s right! The <b>Dai Nippon Salt Company</b> used the building.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Warehouse wall',h:'A seed in the wall',
+   html:'<p>The <b>Tree House</b> behind the white building was once Tait & Co.’s warehouse. Tainan Travel says the <b>aerial roots</b> of a <b>banyan</b> cover its walls.</p><p>How can a banyan grow on a wall? Here’s one common way. A seed lands in a crack with bird droppings. It sprouts, and tiny roots grow into the crack to take in water.</p><p class="note">For grown-ups: Tainan Travel and Yam identify the warehouse. Tainan Travel describes the aerial roots. Greenpeace Hong Kong describes seeds in bird droppings on Hong Kong stone walls. A 2008 forestry study by Zhang Jinyu, 30(2), describes roots entering cracks. The origin of this particular tree is unknown. The bird’s path and cracks are for the game.</p>',
+   task:'Seeds can catch in cracks but slide off flat bricks. Look for little crooked cracks. The straight lines are just the edges of bricks. Tap a crack to have the bird drop a seed there. Get 3 to stay!',game:'seed',stamp:['seed','Seed sprouted'],
+   win:'All 3 seeds took root in the cracks! That’s one way banyans can grow on walls.',
+   why:['How do banyan roots get into a wall?','A forestry study says banyan roots can work their way into tiny gaps. Greenpeace Hong Kong says they take in water inside the wall and grow around the stones.'],
+   q:{t:'According to one account, how can a banyan seed reach a wall?',o:['Someone climbs a ladder to plant it','It falls with bird droppings','It pushes up from underground'],a:1,hint:'Check the second part of the story.',
+      e:'That’s right! One account says seeds often fall with bird droppings.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Wooden walkway',h:'Take the treetop walkway',
+   html:'<p>Today a raised <b>wooden walkway</b> leads through the Tree House. You can get close to the <b>canopy</b>, the leafy branches at the top. Tainan Travel says it looks like a roof over the warehouse.</p><p>One account says the walkway sits high to give the banyan room to grow.</p><p class="note">For grown-ups: Tainan Travel and Yam describe the walkway to the canopy. Only Yam mentions leaving room for growth. Check signs on site. Tainan Travel mentions birds and squirrels. The path, posts and roots are illustrations, with no claim to show how the walkway was built.</p>',
+   task:'The walkway needs 3 more posts. Drag them left or right to spots clear of <b>banyan</b> roots. The red dashed lines mark the roots. Once all 3 posts are in place, the child can reach the lookout.',game:'walk',stamp:['walk','In the treetops'],
+   win:'You made it to the canopy! Branches and leaves stretch over your head like a roof.',
+   why:['Who might you spot in the canopy?','Tainan Travel says squirrels and birds often play among the branches. Be quiet on the walkway and take your time looking.'],
+   q:{t:'What does Tainan Travel say the canopy looks like?',o:['A warehouse roof','A river','A mountain'],a:0,hint:'Read the first part of the story again.',
+      e:'That’s right! The leafy canopy looks like a roof over the warehouse.'}},
+  {cam:[170,-10,440,440],kick:'Mission complete',h:'The trading house and the tree house',
+   html:'<p>You loaded sugar, camphor and tea, built a round arch and fixed the upstairs bottle railing. You saw how banyan seeds can catch in cracks and walked up to the canopy. Next time you’re in Anping, look for the white house and the Tree House behind it!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的Middle ---------- */
+var W_SKY='#E6EFF2',W_PAPER='#F4ECD8',W_LEAF='#E6F0DC';
+function wHouse(o){return '<g transform="translate(-112 -80) scale(.7)"><rect x="0" y="170" width="320" height="16" fill="'+GROUND+'"/>'+house(o)+'</g>'}
+var WORDS={
+  'foreign trading firm':['A business set up by merchants from another country.','<g transform="translate(-60 -10)">'+goods('sugar',0,0)+goods('camphor',40,0)+goods('tea',80,0)+'</g>',W_PAPER],
+  'Tait & Co.':['British merchants opened this firm in Anping in 1867. Tainan Travel says it was one of just five foreign firms allowed to use Anping Harbor then.',wHouse(),W_SKY],
+  'Tree House':['A banyan wraps around the old warehouse behind Tait & Co. People call it Anping Tree House.',treehouse(0,40,1),W_LEAF],
+  'camphor':['A substance made from camphor trees. Tait & Co. shipped it overseas.',goods('camphor',0,0).replace('translate(0 0)','translate(0 0) scale(3)'),W_PAPER],
+  'export':['To sell goods to another country. Here the goods went by ship.','<g transform="scale(1.6)">'+boat(0,6)+goods('tea',0,-10)+'</g><path d="M-70 40Q-40 30 -10 40T50 40" stroke="'+SEA2+'" stroke-width="3" fill="none"/>',W_SKY],
+  'round arches':['Doorways with bricks in a half circle at the top. A row of these lines the ground floor of Tait & Co.','<path d="M-50 50V0A50 50 0 0 1 50 0V50H30V0A30 30 0 0 0 -30 0V50Z" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="3"/>',W_SKY],
+  'whitewashed walls':['The pale walls of Tait & Co. PTS says they’re hard to clean once they get dirty.','<rect x="-70" y="-46" width="140" height="92" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="3"/><path d="M-50 -20H50M-50 10H50" stroke="#EDE7DC" stroke-width="6"/>',W_SKY],
+  'arcade':['A covered passage around the outside of a building. The heritage office says Tait & Co. has one upstairs.',wHouse(),W_SKY],
+  'blue-green bottles':['The heritage office says a row of these bottles forms the upstairs railing at Tait & Co.','<g transform="scale(2.4) translate(0 8)"><path d="M-20 -14H20M-20 0H20" stroke="'+WALL2+'" stroke-width="1.5"/>'+[-14,-7,0,7,14].map(function(x){return bottle(x,0)}).join('')+'</g>',W_SKY],
+  'fireplace':['A place by a wall for a fire to warm the room. The heritage office says the upstairs parlor has one, as many European homes do.','<rect x="-46" y="-40" width="92" height="80" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="3"/><rect x="-56" y="-46" width="112" height="10" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="2"/><path d="M-26 40V0A26 22 0 0 1 26 0V40Z" fill="#3A2A20"/><path d="M-10 36Q-14 22 -4 16Q-2 26 4 18Q14 28 8 36Z" fill="#F0A040"/>',W_PAPER],
+  'Dai Nippon Salt Company':['A salt company that used this building during the Japanese period. Tainan Travel says it also used the warehouse behind it.',wHouse(),W_SKY],
+  'city historic site':['A place the city of Tainan has chosen to protect for its history. Tait & Co. is one.',wHouse(),W_SKY],
+  'banyan':['A big tree common in Taiwan. Roots hang down from its branches.','<ellipse cx="0" cy="-20" rx="62" ry="32" fill="'+LEAF+'"/><rect x="-8" y="0" width="16" height="50" fill="'+ROOT+'"/><path d="M-40 -6V40M-26 0V44M30 -4V42" stroke="'+ROOT+'" stroke-width="3"/>',W_LEAF],
+  'aerial roots':['Roots that grow from a banyan’s branches and hang in the air.','<path d="M-60 -40H60" stroke="'+ROOT+'" stroke-width="10" stroke-linecap="round"/><path d="M-40 -40Q-44 0 -38 40M-10 -40Q-6 0 -12 46M20 -40Q16 -4 22 34M46 -40Q50 -10 44 24" stroke="'+ROOT+'" stroke-width="3" fill="none"/>',W_LEAF],
+  'wooden walkway':['A raised path made of wood. At the Tree House it takes you up beside the canopy.','<path d="M-70 40L-20 10L30 -10L70 -30" stroke="'+WOOD+'" stroke-width="12" stroke-linecap="round"/><path d="M-50 28V60M0 0V60M50 -20V60" stroke="'+WOOD2+'" stroke-width="4"/>',W_LEAF]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Tait & Co., Anping","Tait & Co., Anping"],["Anping Tree House","Anping Tree House"]],"2":[["Tait & Co., Anping","Tait & Co., Anping"]],"4":[["Anping Tree House","Anping Tree House"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+// 點：找離手指最近、而且在 r 裡面的
+function nearest(list,p,r){var b=null,bd=r;list.forEach(function(o){var d=dist(o,p);if(d<=bd){bd=d;b=o}});return b}
+// 點 p 投影到線段 a-b：回傳 {x,y,t,d}
+function proj(p,a,b){var dx=b.x-a.x,dy=b.y-a.y,L=dx*dx+dy*dy,t=L?clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/L,0,1):0,x=a.x+dx*t,y=a.y+dy*t;return {x:x,y:y,t:t,d:Math.hypot(p.x-x,p.y-y)}}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-tait';
+var NOTE='For grown-ups: The former British trading house of Tait & Co. is a city historic site in Anping District. Anping Tree House is behind it. Call ahead about opening hours, admission and whether the two share an entrance. Please keep ink stamps off walls, exhibit tables and window frames.<br>Sources: Tainan’s Cultural Heritage Office newsletter, issue 15 (2017), covers the 1867 trading house, trade and architecture. Tainan Travel, Yam and Spectral Codex describe the house and warehouse. PTS (June 13, 2025) and city heritage committee minutes cover conservation. See also the Ministry of Education’s Hakka resource on camphor, Greenpeace Hong Kong and a 2008 study of root damage published in a forestry journal, 30(2). The upstairs arcade, bottle railing and fireplace are from one source and need checking. The banyan story illustrates a general growth pattern. Accounts differ on the warehouse date. The boat, pier, arch support, cracks, posts and roots are game illustrations. The map is not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'" role="img" aria-label="Tait & Co. with Anping Tree House behind it (illustration)"><rect x="-400" y="168" width="1200" height="60" fill="'+GROUND+'"/>'+
+      '<g transform="translate(4 64.6) scale(.62)">'+house()+'</g>'+treehouse(242,168,.9)+
+      '<text x="160" y="22" font-size="17" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="'+SKY+'" stroke-width="4" paint-order="stroke">Tait & Co. and the Tree House</text>'+
+      '<text x="160" y="186" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">The old warehouse is behind the house</text></svg>';
+    setScene(s);
+    var b=el('<button class="big" type="button">Go</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：小船被浪推走，點纜繩樁拉回來. 再把岸上的三樣貨拖上船（每搬一樣，浪又把船推開） */
+  ship:function(area,i,l){
+    var IT=[{k:'sugar',x:204,y:160},{k:'camphor',x:244,y:160},{k:'tea',x:284,y:160}],off=56,docked=false,busy=false,hold=null,n=0,done=false,BOL={x:166,y:134},SLOT=[-18,0,18];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="134" width="1200" height="80" fill="'+SEA+'"/>'+
+      '<path d="M150 146Q170 140 200 141H720V230H150Z" fill="'+SAND+'"/><g transform="translate(196 81) scale(.38)">'+house()+'</g>'+
+      '<path d="M-20 152Q0 148 20 152T60 152T100 152" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>'+
+      '<rect x="112" y="138" width="66" height="7" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="1.2"/><path d="M120 145V160M146 145V160M172 145V160" stroke="'+WOOD2+'" stroke-width="3"/>'+
+      '<rect x="161" y="124" width="10" height="15" rx="3" fill="'+WOOD2+'"/><g id="dg"></g><text x="196" y="40" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="'+SKY+'" stroke-width="3" paint-order="stroke">Sugar, camphor, tea</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),dg=svg.querySelector('#dg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function bx(){return 80-off}
+    function draw(){var h='',x=bx();
+      h+=docked?'<path d="M166 128L'+f1(x+30)+' 132" stroke="#8A7050" stroke-width="2"/>':'<path d="M166 128Q'+f1((166+x+30)/2)+' 150 '+f1(x+30)+' 132" stroke="#8A7050" stroke-width="2" fill="none"/>';
+      h+=boat(x,138);
+      IT.forEach(function(t){if(t.on)h+=goods(t.k,x+SLOT[t.slot],122)});
+      if(!docked&&!done)h+='<circle cx="'+BOL.x+'" cy="'+BOL.y+'" r="16" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>';
+      IT.forEach(function(t){if(!t.on&&!(hold&&hold.t===t))h+=goods(t.k,t.x,t.y)});
+      if(hold)h+=goods(hold.t.k,hold.x,hold.y-20);
+      dg.innerHTML=h;bar.style.width=(done?100:n/3*90)+'%'}
+    draw();
+    function moveTo(to,cb){busy=true;anim(function(dt){var d=to-off,st=dt*120;if(Math.abs(d)<=st){off=to;draw();busy=false;if(cb)cb();return false}off+=d>0?st:-st;draw()})}
+    function tie(){if(done)return;if(docked){say(msg,'The boat is tied up. Drag cargo aboard.');return}if(busy)return;
+      moveTo(0,function(){docked=true;draw();say(msg,'The boat is back! Quickly load the cargo.')})}
+    function load(t){t.on=true;t.slot=n;n++;hold=null;draw();
+      if(n===3){done=true;docked=false;draw();say(msg,'All three aboard! Off it goes.');
+        wait(function(){moveTo(220,function(){lvDone(area,i,l,msg,'The boat carried off sugar, camphor and tea.')})},500);return}
+      say(msg,'One loaded! '+(3-n)+' left.');
+      wait(function(){if(done)return;docked=false;draw();moveTo(56,function(){say(msg,'A wave pushed the boat away. Tap the post to pull it back.')})},700)}
+    drag(svg,function(tp,p){if(done)return;
+      if(tp==='down'){if(dist(p,BOL)<=24){tie();return}
+        var t=nearest(IT.filter(function(x){return !x.on}),p,24);
+        if(t){hold={t:t,x:p.x,y:p.y};draw()}else say(msg,docked?'Drag cargo from shore to the boat.':'Tap the post in the red circle to bring the boat back.',1);return}
+      if(tp==='move'&&hold){hold.x=clamp(p.x,10,310);hold.y=clamp(p.y,20,200);draw();return}
+      if(tp==='up'&&hold){var q={x:hold.x,y:hold.y-20},onBoat=Math.abs(q.x-bx())<42&&q.y>96&&q.y<150,inSea=q.x<150;
+        if((onBoat||inSea)&&(!docked||busy)){hold=null;draw();say(msg,'The boat is too far away! Tap the post first so cargo won’t fall in.',1);return}
+        if(onBoat){load(hold.t);return}
+        hold=null;draw();say(msg,'Let go above the boat on the left.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to pull in the boat or load the next item.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      if(!docked)tie();else if(!busy){var t=IT.filter(function(x){return !x.on})[0];if(t)load(t)}}});
+    later(function(){if(!docked&&n===0)say(msg,'Tap the wooden post on the pier to pull the boat back.')},8000);
+  },
+
+  /* 第 2 關：砌round arches：把磚拖到木頭架子上的格子，左右輪流往上，最後放Red brick. 再把架子往下拉出來，牆刷白 */
+  arch:function(area,i,l){
+    var C={x:160,y:122},R0=48,R1=72,W=180/7,S=[],pile={x:160,y:156},hold=null,frame=0,phase='build',white=0,done=false;
+    for(var k=0;k<7;k++){var a=(180-W/2-W*k)*Math.PI/180;S.push({k:k,side:k<3?'L':(k>3?'R':'K'),lev:k<3?k:6-k,x:C.x+60*Math.cos(a),y:C.y-60*Math.sin(a),a0:180-W*k,a1:180-W*(k+1)})}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="168" width="1200" height="60" fill="'+GROUND+'"/><g id="ag"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ag=svg.querySelector('#ag');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function pt(deg,r){var a=deg*Math.PI/180;return f1(C.x+r*Math.cos(a))+' '+f1(C.y-r*Math.sin(a))}
+    function sector(t){return 'M'+pt(t.a0,R1)+'A'+R1+' '+R1+' 0 0 1 '+pt(t.a1,R1)+'L'+pt(t.a1,R0)+'A'+R0+' '+R0+' 0 0 0 '+pt(t.a0,R0)+'Z'}
+    function brickAt(x,y,key){return '<rect x="'+f1(x-11)+'" y="'+f1(y-8)+'" width="22" height="16" rx="2" fill="'+(key?'#DB2E27':BRICK)+'" stroke="'+BRICK2+'" stroke-width="1.2"/>'}
+    function cnt(sd){return S.filter(function(t){return t.side===sd&&t.on}).length}
+    function draw(){var h='';
+      // 柱子
+      h+='<rect x="88" y="122" width="24" height="48" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="1.2"/><rect x="208" y="122" width="24" height="48" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="1.2"/>';
+      // 木頭架子
+      if(frame<60)h+='<g transform="translate(0 '+f1(frame)+')" opacity="'+f1(1-frame/60)+'"><path d="M112 122A48 48 0 0 1 208 122Z" fill="#D9B98A" stroke="'+WOOD2+'" stroke-width="2"/><path d="M160 122V76M160 122L126 88M160 122L194 88M112 122H208" stroke="'+WOOD2+'" stroke-width="2"/><path d="M118 122V170M202 122V170" stroke="'+WOOD+'" stroke-width="4"/></g>';
+      S.forEach(function(t){h+=t.on?'<path d="'+sector(t)+'" fill="'+(t.side==='K'?'#DB2E27':BRICK)+'" stroke="'+BRICK2+'" stroke-width="1.2"/>':'<path d="'+sector(t)+'" fill="#fff" fill-opacity=".35" stroke="#8A6A3A" stroke-width="1.4" stroke-dasharray="3 3"/>'});
+      // 刷白的牆（最後才有）
+      if(white>0)h+='<path fill-rule="evenodd" d="M40 30H280V170H40Z M112 170V122A48 48 0 0 1 208 122V170Z" fill="'+WALL+'" opacity="'+f1(white)+'" stroke="'+WALL2+'" stroke-width="1.4"/><path d="M112 122A48 48 0 0 1 208 122" fill="none" stroke="'+WALL2+'" stroke-width="2" opacity="'+f1(white)+'"/>';
+      // 磚堆
+      if(phase==='build'){var left=6-S.filter(function(t){return t.on&&t.side!=='K'}).length,key=left===0;
+        if(!hold||hold.fr||left>1||key){if(key)h+=brickAt(pile.x,pile.y,true);else{h+=brickAt(pile.x-8,pile.y+4)+brickAt(pile.x+8,pile.y+4)+(left>2?brickAt(pile.x,pile.y-8):'')}}
+        if((!hold||hold.fr)&&!done)h+='<text x="'+pile.x+'" y="186" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">'+(key?'Red brick':'Bricks: '+left+' left')+'</text>'}
+      if(hold&&!hold.fr)h+=brickAt(hold.x,hold.y-20,hold.key);
+      if(phase==='frame')h+='<path d="M160 96V112M154 106L160 112L166 106" stroke="#DB2E27" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+      ag.innerHTML=h;var m=S.filter(function(t){return t.on}).length;bar.style.width=(done?100:m/7*75+(phase!=='build'?10:0))+'%'}
+    draw();
+    function place(t,key){
+      if(t.side==='K'&&!key){say(msg,'Build both sides first. The red brick goes at the top center last.',1);return false}
+      if(key&&t.side!=='K'){say(msg,'Put the red brick at the top center.',1);return false}
+      if(t.side!=='K'){if(t.lev!==cnt(t.side)){say(msg,'Start at the bottom. Fill the lowest space on this side first.',1);return false}
+        if(cnt(t.side)>cnt(t.side==='L'?'R':'L')){say(msg,'This side is higher. Switch sides for balance.',1);return false}}
+      t.on=true;hold=null;draw();
+      if(t.side==='K'){phase='frame';draw();say(msg,'Top brick in! The sides push against each other to hold the arch. Pull the wooden frame down.');return true}
+      var left=6-S.filter(function(x){return x.on&&x.side!=='K'}).length;
+      say(msg,left?'One brick down! '+left+' left.':'Both sides are ready. Drag the <b>red brick</b> to the top center.');return true}
+    function pull(){phase='after';
+      anim(function(dt){frame=Math.min(60,frame+dt*80);draw();if(frame>=60){
+        say(msg,'The arch stands on its own! Paint the wall white like Tait & Co.');
+        anim(function(dt){white=Math.min(1,white+dt*.9);draw();if(white>=1){done=true;draw();lvDone(area,i,l,msg,'Arch complete and walls painted white!');return false}});return false}})}
+    drag(svg,function(tp,p,e){if(done||phase==='after')return;
+      if(tp==='down'){
+        if(phase==='frame'){if(Math.abs(p.x-160)<52&&p.y>70&&p.y<172){hold={fr:1,y0:p.y}}else say(msg,'Pull the wooden frame down from under the arch.',1);return}
+        if(dist(p,pile)<=28){var key=S.filter(function(t){return t.on&&t.side!=='K'}).length===6;hold={x:p.x,y:p.y,key:key};draw();return}
+        if(Math.abs(p.x-160)<48&&p.y>74&&p.y<122){say(msg,'The frame supports the arch until the last brick goes in.',1);return}
+        say(msg,'Drag a brick up to an outline.',1);return}
+      if(tp==='move'&&hold){if(hold.fr){frame=clamp(p.y-hold.y0,0,40);draw()}else{hold.x=clamp(p.x,10,310);hold.y=clamp(p.y,20,200);draw()}return}
+      if(tp==='up'&&hold){if(hold.fr){var f=frame;hold=null;if(f>=26){pull()}else{frame=0;draw();say(msg,'A bit farther down.',1)}return}
+        var q={x:hold.x,y:hold.y-20},t=nearest(S.filter(function(x){return !x.on}),q,30),key2=hold.key;
+        if(!t){hold=null;draw();say(msg,'Let go in an outline on the frame.',1);return}
+        if(!place(t,key2)){hold=null;draw()}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to lay another brick in the arch.');
+    svg.addEventListener('keydown',function(e){if(done||phase==='after')return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      if(phase==='frame'){pull();return}
+      var order=[0,6,1,5,2,4,3],t=null;order.forEach(function(k){if(!t&&!S[k].on)t=S[k]});if(t)place(t,t.side==='K')}});
+    later(function(){if(!S.some(function(t){return t.on}))say(msg,'Drag a brick to the lowest outline on either side.')},8000);
+  },
+
+  /* 第 3 關：Arcade的欄杆有三段裝錯了。點一段就換下一種樣子（wooden slats、a red brick grid、white bottles、青綠色瓶子輪流，不會停住），三段都換好按「Done」檢查. 再走進Parlor點fireplace */
+  rail:function(area,i,l){
+    var X=[88,160,232],ST=['brick','wood','white'],CYC={wood:'brick',brick:'white',white:'bottle',bottle:'wood'},bad=[0,0,0],tapped=0,phase='rail',done=false;
+    var T=X.map(function(x,n){return {x:x,y:136,n:n}}),SIDE=['Left','Middle','Right'];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+WALL+'"><rect id="fl" x="-400" y="150" width="1200" height="60" fill="#EDE6DA"/><g id="rg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rg=svg.querySelector('#rg'),fl=svg.querySelector('#fl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var btn=el('<button class="big" type="button">Done</button>').firstChild;fastClick(btn);area.appendChild(btn);
+    var OBJ=[{k:'win',x:78,y:92},{k:'fire',x:170,y:118},{k:'door',x:252,y:112}];
+    function wb(){return bottle(0,0,'#F7F4EC').replace('stroke="'+BOT2+'"','stroke="#9A9080"')}
+    function seg(cx,st){var g='';
+      if(st==='bottle'||st==='white')[-20,-7,7,20].forEach(function(d){g+='<g transform="translate('+(cx+d)+' 150) scale(1.9)">'+(st==='white'?wb():bottle(0,0))+'</g>'});
+      else if(st==='brick'){g+='<rect x="'+(cx-28)+'" y="122" width="56" height="28" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="1.2"/>';[129,136,143].forEach(function(y){g+='<path d="M'+(cx-28)+' '+y+'H'+(cx+28)+'" stroke="'+BRICK2+'" stroke-width="1"/>'});g+='<path d="M'+(cx-10)+' 122V129M'+(cx+12)+' 129V136M'+(cx-10)+' 136V143M'+(cx+12)+' 143V150" stroke="'+BRICK2+'" stroke-width="1"/>'}
+      else if(st==='wood')[-24,-16,-8,0,8,16,24].forEach(function(d){g+='<rect x="'+(cx+d-2.5)+'" y="122" width="5" height="28" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width=".8"/>'});
+      return g}
+    function draw(){var h='';
+      if(phase==='rail'){
+        h+='<rect x="-400" y="-60" width="1200" height="94" fill="'+ROOF+'"/>';
+        h+='<rect x="96" y="46" width="32" height="62" rx="2" fill="'+SHADE+'" stroke="'+WALL2+'"/><rect x="192" y="46" width="32" height="62" rx="2" fill="'+SHADE+'" stroke="'+WALL2+'"/><text x="160" y="72" font-size="13" font-weight="700" fill="#8A7A70" text-anchor="middle">Parlor</text><path d="M152 80H168" stroke="'+WALL2+'" stroke-width="1.4"/>';
+        [16,52,124,196,268,304].forEach(function(x){h+='<rect x="'+(x-4)+'" y="34" width="8" height="122" fill="#fff" stroke="'+WALL2+'"/>'});
+        X.forEach(function(x,n){h+=seg(x,ST[n]);h+='<circle cx="'+x+'" cy="136" r="30" fill="none" stroke="'+(bad[n]?'#DB2E27':'#BD9558')+'" stroke-width="'+(bad[n]?3:2)+'"'+(bad[n]?'':' stroke-dasharray="4 3"')+'/>'});
+        h+='<path d="M-10 120H330M-10 151H330" stroke="'+WALL2+'" stroke-width="3"/>';
+        h+='<text x="160" y="176" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">Upstairs balcony</text>';
+      }else{
+        h+='<path d="M-400 150H720" stroke="'+WOOD2+'" stroke-width="2"/>';
+        h+='<rect x="56" y="62" width="44" height="58" fill="'+SKY+'" stroke="'+WOOD2+'" stroke-width="2.4"/><path d="M78 62V120M56 91H100" stroke="'+WOOD2+'" stroke-width="2"/>';
+        h+='<rect x="138" y="84" width="64" height="66" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="1.6"/><rect x="130" y="78" width="80" height="8" fill="#fff" stroke="'+WALL2+'"/><path d="M152 150V124A18 16 0 0 1 188 124V150Z" fill="#3A2A20"/><path d="M162 148Q160 138 168 134Q170 142 174 136Q180 144 176 148Z" fill="#F0A040"/>';
+        h+='<rect x="234" y="68" width="38" height="82" rx="2" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="2"/><circle cx="264" cy="112" r="2.4" fill="'+WOOD2+'"/>';
+        h+='<text x="160" y="176" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">Upstairs parlor</text>';
+      }
+      rg.innerHTML=h}
+    var ok=0;function setBar(){bar.style.width=(done?100:ok/3*70+(phase==='room'?15:0))+'%'}
+    draw();setBar();
+    var NAME={wood:'wooden slats',brick:'a red brick grid',white:'white bottles'},WHY={wood:'wrong shape',brick:'wrong shape and color',white:'wrong color'};
+    function check(){if(phase!=='rail'||done)return;
+      var w=[];ST.forEach(function(st,n){bad[n]=st!=='bottle'?1:0;if(bad[n])w.push(SIDE[n]+' has '+NAME[st]+', '+WHY[st])});
+      ok=3-w.length;draw();setBar();
+      if(w.length){say(msg,w.join('. ')+'. Try changing the parts in red again.',1);into(msg);return}
+      btn.remove();say(msg,'All three railings have <b>blue-green bottles</b>! Let’s see the parlor.');phase='wait';
+      wait(function(){phase='room';svg.style.background='#F2EBDD';fl.setAttribute('fill','#C9A87A');draw();setBar();if(typeof fitStage==='function')fitStage();say(msg,'In the upstairs parlor, find the <b>fireplace</b> often found in European homes.')},1200)}
+    btn.addEventListener('click',check);
+    function hit(p){if(done)return;
+      if(phase==='rail'){var t=nearest(T,p,30);if(!t){say(msg,'Tap a railing in a gold circle to change it.',1);return}
+        tapped++;ST[t.n]=CYC[ST[t.n]];bad[t.n]=0;draw();
+        msg.hidden=true;return}
+      if(phase!=='room')return;
+      var o=nearest(OBJ,p,34);if(!o){say(msg,'Tap something in the parlor.',1);return}
+      if(o.k==='win'){say(msg,'A window! Look for a dark opening near the floor where a fire goes.',1);return}
+      if(o.k==='door'){say(msg,'A door! Look for a dark opening near the floor where a fire goes.',1);return}
+      done=true;setBar();lvDone(area,i,l,msg,'You found the fireplace!')}
+    drag(svg,function(t,p){if(t==='down')hit(p)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to change one section of railing.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      if(phase==='rail'){var n=ST.findIndex(function(x){return x!=='bottle'});if(n>=0)hit(T[n]);else check()}else if(phase==='room')hit(OBJ[1])}});
+    later(function(){if(phase==='rail'&&!tapped)say(msg,'Tap the railing in a gold circle to try different designs.')},8000);
+  },
+
+  /* 第 4 關：Wall：點牆上一個地方，鳥把種子掉下去. 平平的磚面會滑走，掉進裂縫才留住、發芽（要 3 顆） */
+  seed:function(area,i,l){
+    var CR=[{x:96,y:80},{x:152,y:126},{x:206,y:68},{x:238,y:134},{x:116,y:148}],FK=[{x:70,y:101,f:1},{x:182,y:101,f:1},{x:262,y:88,f:1},{x:140,y:49,f:1}],ALL=CR.concat(FK),bird=60,fall=null,got=0,done=false,roots=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="166" width="1200" height="60" fill="'+GROUND+'"/>'+
+      '<rect x="40" y="36" width="240" height="130" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="1.6"/><g id="bk"></g><g id="cg"></g><g id="fg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cg=svg.querySelector('#cg'),fg=svg.querySelector('#fg'),bk=svg.querySelector('#bk');
+    var b='';for(var r=0;r<10;r++){var y=36+r*13;b+='<path d="M40 '+y+'H280" stroke="'+BRICK2+'" stroke-width=".8" opacity=".6"/>';for(var x=40+(r%2?13:0);x<280;x+=26)b+='<path d="M'+x+' '+y+'V'+(y+13)+'" stroke="'+BRICK2+'" stroke-width=".8" opacity=".6"/>'}
+    bk.innerHTML=b;
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function sm(t,a){say(msg,t,a);into(msg)}
+    // 真的裂縫：小小的、彎彎曲曲穿過磚. 假的：直直的，只是磚和磚Middle的線（顏色比較深）
+    function crack(c){return '<path d="M'+(c.x-7)+' '+(c.y-4)+'L'+(c.x-3)+' '+(c.y-1)+'L'+(c.x+1)+' '+(c.y-4)+'L'+(c.x+3)+' '+(c.y+1)+'L'+(c.x+7)+' '+(c.y+4)+'" stroke="#3A2218" stroke-width="2.4" fill="none" stroke-linejoin="round"/>'}
+    function joint(c){return '<path d="M'+(c.x-9)+' '+c.y+'H'+(c.x+9)+'" stroke="#3A2218" stroke-width="2.2" stroke-linecap="round"/>'}
+    function birdArt(x){return '<g transform="translate('+f1(x)+' 20)"><ellipse rx="9" ry="6" fill="#6A6A7A"/><circle cx="8" cy="-3" r="4" fill="#6A6A7A"/><path d="M11 -3L15 -2L11 -1Z" fill="#E0A030"/><path d="M-4 -3Q0 -12 6 -5" fill="#8A8A9A"/><circle cx="9" cy="-4" r="1" fill="#fff"/></g>'}
+    function draw(){var h='';
+      FK.forEach(function(c){h+=joint(c)});CR.forEach(function(c){h+=crack(c);if(c.on){h+=sprout(c.x,c.y-2,c.k||0);if(c.k>=1)h+='<path d="M'+(c.x-4)+' '+(c.y-1)+'L'+(c.x-12)+' '+(c.y+4)+'M'+(c.x+5)+' '+(c.y+2)+'L'+(c.x+13)+' '+(c.y+8)+'" stroke="#E8D8B0" stroke-width="1.6"/>'}});
+      if(roots>0)[66,128,186,252].forEach(function(x,n){var L=roots*(70+n%2*40);h+='<path d="M'+x+' 36Q'+(x+(n%2?6:-6))+' '+f1(36+L/2)+' '+x+' '+f1(36+L)+'" stroke="'+ROOT+'" stroke-width="3" fill="none" stroke-linecap="round"/>'});
+      if(roots>0)h+='<ellipse cx="160" cy="26" rx="'+f1(150*roots)+'" ry="'+f1(18*roots)+'" fill="'+LEAF+'"/>';
+      cg.innerHTML=h;h=birdArt(bird);
+      if(fall)h+='<ellipse cx="'+f1(fall.x)+'" cy="'+f1(fall.y)+'" rx="3" ry="2.4" fill="#5A3A1A"/>';
+      fg.innerHTML=h;bar.style.width=(done?100:got/3*85)+'%'}
+    draw();
+    function grow(c){c.k=0;anim(function(dt){c.k=Math.min(1,c.k+dt*1.5);draw();if(c.k>=1)return false})}
+    function finishAll(){anim(function(dt){roots=Math.min(1,roots+dt*.7);draw();if(roots>=1){done=true;draw();lvDone(area,i,l,msg,'All three seeds sprouted! Aerial roots hang down from the banyan.');return false}})}
+    function drop(p){if(fall||done||got>=3)return;
+      if(p.x<44||p.x>276||p.y<40||p.y>164){sm('Tap a spot on the wall.',1);return}
+      bird=p.x-6;fall={x:p.x,y:26,to:p.y};draw();
+      anim(function(dt){fall.y=Math.min(fall.to,fall.y+dt*380);draw();if(fall.y<fall.to)return;
+        var c=nearest(ALL,p,22);
+        if(c&&c.f){fall.to=168;anim(function(dt){fall.y+=dt*260;draw();if(fall.y>=168){fall=null;draw();return false}});
+          sm('That’s a joint between bricks. Try a crooked little crack.',1);return false}
+        if(c&&!c.on){c.on=true;got++;fall=null;grow(c);
+          if(got<3)sm('It landed in the crack! Tiny roots can grow into cracks as seeds sprout. Seeds left: '+(3-got)+' more.');
+          else{sm('All three seeds stayed put!');wait(finishAll,700)}return false}
+        if(c&&c.on){fall=null;draw();sm('This crack has a seed. Try another dark crack.',1);return false}
+        // 平平的磚面：滑下去
+        fall.to=168;anim(function(dt){fall.y+=dt*260;draw();if(fall.y>=168){fall=null;draw();return false}});
+        sm('The seed slid off the flat brick. Try a crooked little crack.',1);return false})}
+    drag(svg,function(t,p){if(t==='down')drop(p)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to drop a seed into the next crack.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var c=CR.filter(function(x){return !x.on})[0];if(c)drop({x:c.x,y:c.y})}});
+    later(function(){if(got===0)say(msg,'Crooked dark lines are cracks. Straight lines are joints.')},8000);
+  },
+
+  /* 第 5 關：架高的wooden walkway還少三根柱子。按住柱子左右拖，插在沒有banyan根的地上（壓到Red虛線的樹根會變紅）. 三根都撐好，小朋友自己走上Deck */
+  walk:function(area,i,l){
+    var R=[{x:36,y:160},{x:92,y:136},{x:146,y:114},{x:196,y:96},{x:236,y:74},{x:264,y:60}],GY=166,
+        // 每根柱子：可以拖的範圍、一開始的位置、地上的樹根（不能插的地方）
+        PO=[{lo:70,hi:124,x:80,roots:[[60,92],[108,132]]},{lo:150,hi:198,x:190,roots:[[140,160],[176,206]]},{lo:224,hi:258,x:228,roots:[[214,237],[250,266]]}],
+        hold=null,done=false,walking=false,wt=0,fauna=0,moved=0;
+    var LEN=[],TOT=0;for(var k=0;k<R.length-1;k++){LEN.push(dist(R[k],R[k+1]));TOT+=LEN[k]}
+    function yAt(x){var k=0;while(k<R.length-2&&R[k+1].x<x)k++;var a=R[k],b=R[k+1];return a.y+(b.y-a.y)*(x-a.x)/(b.x-a.x)}
+    function onRoot(po,x){return po.roots.some(function(r){return x+3>r[0]&&x-3<r[1]})}
+    function posAt(d){var k=0;while(k<LEN.length-1&&d>LEN[k]){d-=LEN[k];k++}var t=Math.min(1,d/LEN[k]),a=R[k],b=R[k+1];return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t}}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="166" width="1200" height="60" fill="'+GROUND+'"/>'+
+      '<rect x="104" y="70" width="168" height="96" fill="#C98A6E" stroke="'+BRICK2+'" stroke-width="1.4"/><rect x="170" y="110" width="26" height="56" fill="#6A4A3A"/>'+
+      '<path d="M120 72Q116 120 124 166M160 72Q166 120 156 166M250 72Q244 110 256 166" stroke="'+ROOT+'" stroke-width="4" fill="none"/>'+
+      '<ellipse cx="190" cy="40" rx="140" ry="34" fill="'+LEAF+'"/><ellipse cx="140" cy="30" rx="60" ry="22" fill="'+LEAF2+'"/><ellipse cx="250" cy="34" rx="56" ry="20" fill="'+LEAF2+'"/>'+
+      '<g id="wg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wg=svg.querySelector('#wg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function sm(t,a){say(msg,t,a);into(msg)}
+    function draw(){var h='';
+      // 地上的banyan根（Red虛線）
+      PO.forEach(function(po){po.roots.forEach(function(r){var a=Math.max(r[0],po.lo-14),b=Math.min(r[1],po.hi+14),c=(a+b)/2,w=(b-a)/2;
+        h+='<path d="M'+f1(a)+' '+(GY+4)+'Q'+f1(c-w/2)+' '+(GY-3)+' '+f1(c)+' '+(GY+2)+'T'+f1(b)+' '+(GY+1)+'M'+f1(a+4)+' '+(GY+10)+'Q'+f1(c)+' '+(GY+4)+' '+f1(b-4)+' '+(GY+9)+'" stroke="'+ROOT+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>'+
+          '<rect x="'+f1(a)+'" y="'+(GY-6)+'" width="'+f1(b-a)+'" height="20" rx="8" fill="#DB2E27" fill-opacity=".08" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="4 3"/>'})});
+      // 入口和最後一段的柱子（本來就有）
+      [44,278].forEach(function(x){h+='<path d="M'+x+' '+f1(yAt(x))+'V'+GY+'" stroke="'+WOOD2+'" stroke-width="5"/>'});
+      // 要放的柱子
+      PO.forEach(function(po,n){var bad=onRoot(po,po.x),c=po.ok?'#3F6B2E':(bad?'#DB2E27':WOOD2);
+        h+='<rect x="'+f1(po.x-3)+'" y="'+f1(yAt(po.x))+'" width="6" height="'+f1(GY+6-yAt(po.x))+'" fill="'+(po.ok?WOOD2:'#C9A06A')+'" stroke="'+c+'" stroke-width="2"/>';
+        if(!po.ok&&!done)h+='<path d="M'+f1(po.x-8)+' '+f1(GY-24)+'L'+f1(po.x-12)+' '+f1(GY-20)+'L'+f1(po.x-8)+' '+f1(GY-16)+'M'+f1(po.x+8)+' '+f1(GY-24)+'L'+f1(po.x+12)+' '+f1(GY-20)+'L'+f1(po.x+8)+' '+f1(GY-16)+'" stroke="#6C2024" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'});
+      // wooden walkway：還沒撐好的那段畫虛線
+      for(var k=0;k<R.length-1;k++){var a=R[k],b=R[k+1],po=PO.filter(function(p){return p.lo-20<=b.x&&p.hi+20>=a.x})[0],ok=!po||PO.every(function(p){return p.ok})||po.ok;
+        h+='<path d="M'+a.x+' '+a.y+'L'+b.x+' '+b.y+'" stroke="'+WOOD+'" stroke-width="9" stroke-linecap="round"'+(ok?'':' stroke-opacity=".45"')+'/>'}
+      h+='<path d="M'+R.map(function(p){return p.x+' '+(p.y-10)}).join('L')+'" stroke="'+WOOD2+'" stroke-width="1.6" fill="none"/>';
+      h+='<rect x="250" y="56" width="34" height="6" fill="'+WOOD+'" stroke="'+WOOD2+'"/><text x="266" y="88" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="'+SKY+'" stroke-width="3" paint-order="stroke">Deck</text>';
+      if(fauna>0){h+='<g opacity="'+f1(fauna)+'"><g transform="translate(214 44)"><ellipse rx="7" ry="5" fill="#9A6A40"/><circle cx="-6" cy="-4" r="4" fill="#9A6A40"/><path d="M6 0Q16 -10 8 -14" stroke="#9A6A40" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-7" cy="-5" r="1" fill="#fff"/></g>'+
+        '<g transform="translate(150 30)"><ellipse rx="6" ry="4" fill="#6A6A7A"/><circle cx="5" cy="-2" r="3" fill="#6A6A7A"/><path d="M8 -2L11 -1L8 0Z" fill="#E0A030"/></g></g>'}
+      var p=posAt(wt*TOT);h+=person(p.x,p.y-4);
+      wg.innerHTML=h;var n=PO.filter(function(p){return p.ok}).length;bar.style.width=(done?100:n/3*70+wt*25)+'%'}
+    draw();
+    function arrive(){done=true;draw();sm('You reached the deck!');anim(function(dt){fauna=Math.min(1,fauna+dt);draw();if(fauna>=1){lvDone(area,i,l,msg,'By the treetop! Tainan Travel says you can often see squirrels and birds here.');return false}})}
+    function walkUp(){walking=true;sm('All 3 posts hold the walkway above the roots. Up go the children!');
+      wait(function(){anim(function(dt){wt=Math.min(1,wt+dt*.45);draw();if(wt>=1){arrive();return false}})},reduce?0:600)}
+    function release(po){hold=null;
+      if(onRoot(po,po.x)){draw();sm('That’s on a root! Slide to a spot without a red line.',1);return}
+      po.ok=true;draw();var left=PO.filter(function(p){return !p.ok}).length;
+      if(left)sm('That post misses the roots! '+left+' left.');else walkUp()}
+    drag(svg,function(tp,p){if(done||walking)return;
+      if(tp==='down'){var best=null,bd=23;PO.forEach(function(po){if(po.ok)return;var d=Math.abs(p.x-po.x);if(d<bd&&p.y>yAt(po.x)-14&&p.y<GY+16){bd=d;best=po}});
+        if(best){hold={po:best,dx:best.x-p.x};moved++;msg.hidden=true}else sm('Slide the light post with two arrows sideways.',1);return}
+      if(tp==='move'&&hold){hold.po.x=clamp(p.x+hold.dx,hold.po.lo,hold.po.hi);draw();return}
+      if(tp==='up'&&hold){release(hold.po)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to place the next post clear of the roots.');
+    svg.addEventListener('keydown',function(e){if(done||walking)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var po=PO.filter(function(p){return !p.ok})[0];if(!po)return;
+      for(var x=po.lo;x<=po.hi;x++)if(!onRoot(po,x)){po.x=x+4<=po.hi&&!onRoot(po,x+4)?x+4:x;break}release(po)}});
+    later(function(){if(!moved)say(msg,'The red lines mark banyan roots. Slide the post sideways to a clear patch.')},8000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

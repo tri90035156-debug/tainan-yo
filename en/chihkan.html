@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tower Mission · Chihkan Tower</title>
+<meta name="description" content="Explore Chihkan Tower with a guide. Trade 15 lengths of cloth for land, see the sunset over Taijiang, build pavilions, match nine steles to stone turtles and mend the cracks.">
+<link rel="canonical" href="https://tainanyo.tw/en/chihkan.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/chihkan.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/chihkan.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/chihkan.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/chihkan.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/chihkan.html">
+<meta property="og:title" content="Tower Mission · Chihkan Tower">
+<meta property="og:description" content="Explore Chihkan Tower with a guide. Trade 15 lengths of cloth for land, see the sunset over Taijiang, build pavilions, match nine steles to stone turtles and mend the cracks.">
+<meta property="og:image" content="https://tainanyo.tw/img/chihkan.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tower Mission · Chihkan Tower">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Tower Mission","url":"https://tainanyo.tw/en/chihkan.html","description":"Explore Chihkan Tower with a guide. Trade 15 lengths of cloth for land, see the sunset over Taijiang, build pavilions, match nine steles to stone turtles and mend the cracks.","inLanguage":"en","image":"https://tainanyo.tw/img/chihkan.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/chihkan.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"赤崁樓・武廟（臺南市中西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"中西區"},"geo":{"@type":"GeoCoordinates","latitude":22.9973,"longitude":120.2027}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Tower Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Chihkan Tower illustrated map"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Now and Dutch era"><button type="button" data-era="now" aria-pressed="true">Now</button><button type="button" data-era="past" aria-pressed="false">Dutch era</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#E0D8C0',SEA='#7EB8D6',SEA2='#5A9AC0',BRICK='#C0603A',BRICK2='#8A3E24',STONE='#B8B0A0',STONE2='#8A8274',ROOF='#B8402E',LEAF='#5E9A48',WOOD='#8A5A3A';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 中式樓閣（從正面看）：s 大小，parts 0..3 蓋到第幾步（台基、pillar、斗拱欄杆、roof）
+function pavilion(x,y,s,parts){parts=parts===undefined?4:parts;var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  if(parts>0)h+='<rect x="-40" y="-14" width="80" height="14" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="1.4"/><path d="M-12 0V-8Q0 -16 12 -8V0" fill="#5A3020"/>';
+  if(parts>1)h+='<g stroke="#9A2A1E" stroke-width="5"><path d="M-30 -14V-52M-10 -14V-52M10 -14V-52M30 -14V-52"/></g>';
+  if(parts>2)h+='<rect x="-36" y="-60" width="72" height="8" fill="#D8A040" stroke="#8A6020" stroke-width="1.2"/><path d="M-34 -34H34" stroke="#D8A040" stroke-width="3"/>';
+  if(parts>3)h+='<path d="M-52 -58Q-40 -60 -30 -72H30Q40 -60 52 -58L56 -64Q40 -66 30 -84H-30Q-40 -66 -56 -64Z" fill="'+ROOF+'" stroke="#7A2418" stroke-width="1.4"/><path d="M-6 -84V-90H6V-84" fill="#D8A040"/>';
+  return h+'</g>'}
+// 贔屭（從旁邊看的石龜）和石碑
+function bixi(x,y,s,c,stele){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><ellipse cx="0" cy="-8" rx="22" ry="11" fill="'+(c||STONE)+'" stroke="'+STONE2+'" stroke-width="1.4"/><path d="M-14 -14Q0 -24 14 -14" stroke="'+STONE2+'" stroke-width="1.2" fill="none"/><ellipse cx="24" cy="-10" rx="7" ry="6" fill="'+(c||STONE)+'" stroke="'+STONE2+'" stroke-width="1.4"/><circle cx="26" cy="-12" r="1.2" fill="#3A3434"/><path d="M-16 0V3M-6 0V3M8 0V3M16 0V3" stroke="'+STONE2+'" stroke-width="3"/>';
+  if(stele)h+='<rect x="-9" y="-58" width="18" height="40" rx="2" fill="#C8C0B0" stroke="'+STONE2+'" stroke-width="1.4"/><path d="M-9 -54Q0 -64 9 -54" fill="#C8C0B0" stroke="'+STONE2+'" stroke-width="1.4"/><path d="M-4 -48V-24M0 -48V-24M4 -48V-24" stroke="#9A9284" stroke-width="1"/>';
+  return h+'</g>'}
+// 人（從旁邊看）
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hat?'<path d="M-12 -44H12L8 -50H-8Z" fill="#3A3434"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  return h+'</g>'}
+var ICON={
+  cloth:'<rect x="-10" y="-7" width="20" height="14" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M-10 -1H10M-10 3H10" stroke="#fff" stroke-width="1.2"/>',
+  board:'<rect x="-11" y="-6" width="22" height="12" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M-6 -6L0 -11L6 -6" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M-6 0H6" stroke="#fff" stroke-width="1.6"/>',
+  sunset:'<path d="M-8 2A8 8 0 0 1 8 2Z" fill="#fff"/><path d="M-12 5H12M-9 9H9" stroke="#fff" stroke-width="1.8"/><path d="M0 -10V-7M-8 -6l2 2M8 -6l-2 2" stroke="#fff" stroke-width="1.6"/>',
+  tower:'<path d="M-11 -2L-6 -8H6L11 -2Z" fill="#fff"/><path d="M-6 -2V8M6 -2V8M-9 8H9" stroke="#fff" stroke-width="2"/>',
+  turtle:'<ellipse cx="-2" cy="4" rx="9" ry="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="9" cy="3" r="2.6" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="-5" y="-11" width="6" height="12" fill="none" stroke="#fff" stroke-width="1.8"/>',
+  fix:'<path d="M-9 9L5 -5" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M3 -9L9 -3L5 1L-1 -5Z" fill="#fff"/><path d="M-11 -2l3 2l-2 3l3 2" stroke="#fff" stroke-width="1.4" fill="none"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2EADA" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="168" width="1200" height="60" fill="#C8B898"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F2EADA" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#F2EADA" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#5A3A20" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Chihkan Tower園區（Central and Western DistrictMinzu Rd）。中間是兩more樓閣（Wenchang Pavilion、Sea God Temple）蓋在荷蘭城堡的紅磚台基上，南側一排Ninebixi steles，西側是Penghu Academy門廳。
+// 「Now」是Chihkan Tower園區（地圖一開始的樣子）；「Dutch era」Fort Provintia旁邊就是Taijiang Inland Sea
+var STOPS=[{lv:1,n:'Provintia',x:150,y:200,k:'cloth'},{lv:2,n:'Prefecture',x:330,y:150,k:'board'},{lv:3,n:'Sunset',x:140,y:390,k:'sunset'},{lv:4,n:'Pavilion',x:470,y:250,k:'tower'},{lv:5,n:'Steles',x:430,y:450,k:'turtle'},{lv:6,n:'Repairs',x:630,y:420,k:'fix'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='cloth')return t+'<rect x="-22" y="-8" width="28" height="16" rx="4" fill="#D8C8E8" stroke="#8A7AA8" stroke-width="1.4"/><rect x="0" y="0" width="26" height="14" rx="4" fill="#E8C8B0" stroke="#A87A5A" stroke-width="1.4"/></g>';
+  if(s.k==='board')return t+'<rect x="-26" y="-10" width="52" height="20" rx="3" fill="#3A2A20" stroke="#D8A040" stroke-width="2"/><text y="5" font-size="12" fill="#D8A040" text-anchor="middle">Chengtian Prefecture</text></g>';
+  if(s.k==='sunset')return t+'<path d="M-30 6H30" stroke="'+SEA2+'" stroke-width="10"/><path d="M-12 2A12 12 0 0 1 12 2Z" fill="#F08A40"/></g>';
+  if(s.k==='tower')return t+pavilion(0,16,.4)+'</g>';
+  if(s.k==='turtle')return t+bixi(0,16,.7,STONE,true)+'</g>';
+  return t+'<rect x="-10" y="-22" width="20" height="36" fill="#C8C0B0" stroke="'+STONE2+'" stroke-width="1.4"/><path d="M-6 -10l6 6l-4 6l5 6" stroke="#8A3E24" stroke-width="2" fill="none"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // Now：園區、Minzu Rd、樓閣
+  h+='<g id="now"><path d="M-400 120H1200" stroke="#F8F2E4" stroke-width="20"/><text x="700" y="112" font-size="14" fill="#8A7A70" text-anchor="middle">Minzu Rd</text>'+
+    '<rect x="230" y="170" width="460" height="330" rx="10" fill="#D8E4C0" stroke="#A8B890" stroke-width="2"/><rect x="330" y="230" width="230" height="110" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="2"/>'+
+    pavilion(390,232,.8)+pavilion(500,232,.8)+[0,1,2,3,4,5,6,7,8].map(function(k){return bixi(300+k*36,470,.6,STONE,true)}).join('')+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Now: Qing halls on Dutch brickwork</text></g>';
+  // Dutch era：城堡和Taijiang Inland Sea
+  h+='<g id="past"><rect x="-400" y="-300" width="620" height="1200" fill="'+SEA+'"/><path d="M220 -300V900" stroke="'+SEA2+'" stroke-width="6"/>'+
+    '<g fill="#E8D8C0" stroke="'+BRICK2+'" stroke-width="3"><rect x="340" y="220" width="90" height="80"/><rect x="430" y="240" width="80" height="70"/><rect x="380" y="300" width="90" height="70"/></g>'+
+    '<g fill="'+ROOF+'"><path d="M340 220L385 190L430 220Z"/><path d="M430 240L470 214L510 240Z"/><path d="M380 300L425 272L470 300Z"/></g>'+
+    '<text x="0" y="300" font-size="20" fill="#2E5A74" text-anchor="middle">Taijiang Inland Sea</text>'+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Then: the sea beside Fort Provintia</text></g>';
+  h+='<path d="M150 200Q240 160 330 150Q240 300 140 390Q300 300 470 250Q460 360 430 450Q540 450 630 420" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Chihkan Tower',720,230,28,'#6C2024');
+  h+=T('Central and Western District',720,250,14,'#8A7A70');
+  h+='<g transform="translate(760 80)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',420,640,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'Tower Mission',h:'Chihkan Tower',
+   html:'<p>The <b>Chihkan Tower</b> in the West Central District of Tainan is renowned for its red walls and red tiles, and it is one of the most famous historic sites in Tainan.</p><p>Below it are castles built by the <b>Dutch</b>, while above are pavilions constructed during the <b>Qing dynasty</b>; one place thus encompasses several different historical periods.</p><p class="task">Travel through 400 years of history with a volunteer guide. Earn a stamp for each level!</p>',
+   after:'<p class="note">In the upper right corner of the map, you can switch between <b>Today/Dutch period</b> to view the two different appearances of the Chihkan Tower.<br>Residents of Tainan can enter the park for free upon presenting their identity cards; the bixi steles are currently under restoration, and some areas are not accessible for the time being.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],era:'past',kick:'Level 1 · Provintia (1625)',h:'Trade cloth for land',
+   html:'<p>In <b>1625</b>, the Dutch traded <b>15 bolts of cloth</b> with Indigenous residents for land around Chihkan. They built a trading post, a market street, warehouses and a hospital. They named the street <b>Provintia</b>.</p><p class="note">For grown-ups: See the information provided by the Historic Site Management Section of the Culture Bureau of the Tainan City Government: “The Chikan Building was established in 1625 when the Dutch exchanged 15 bolts of cloth for land in the Chikan area from the indigenous people, and used this land to set up shops, streets, warehouses, and a hospital; the street was named Provintia.” Exchanging 5 bolts of cloth for a row of land is an example of how this game illustration was implemented in practice.</p>',
+   task:'Each bundle on the Dutch ship holds 5 bolts of cloth. Drag bundles to the Indigenous people on the right. Trade 5 bolts for each strip of land, <b>15 bolts</b> in all.',game:'trade',stamp:['cloth','Land traded'],
+   win:'You traded all 15 bolts! The Dutch built a trading post and a market street on this land.',
+   why:['Why is it called ”Provintia”?','“Provintia” was the name given by the Dutch to this street. The castle built later in this area was thus named “<b>Fort Provintia</b>”; the Chinese called it “<b>Red Hair Tower</b>”, because at that time the Chinese referred to the Dutch as “Red Hair”.'],
+   q:{t:'What did the Dutch trade for land at Chihkan in 1625?',o:['gold','15 bolts of cloth','A ship'],a:1,hint:'Look at the first sentence on the card.',
+      e:'Right! They traded <b>15 bolts of cloth</b>.'}},
+  {cam:[0,0,300,225],era:'past',kick:'Level 2 · Prefecture (1661)',h:'Hang a new sign',
+   html:'<p>In <b>1653</b>, the Dutch built a fortress here, which they named “<b>Fort Provintia</b>“. The walls were constructed using red bricks, and <b>oyster shell lime</b> was mixed with <b>sugar water and glutinous rice juice</b> for bonding purposes.</p><p>In <b>1661</b>, <b>Koxinga</b> arrived in Taiwan, drove out the Dutch, and settled in Fort Provintia, renaming it “<b>Chengtian Prefecture</b>“.</p><p class="note">For grown-ups: See the information provided by the Historic Site Management Section of the Culture Bureau of Tainan City Government: “Chihkan Tower” (was originally built in 1653 as Fort Provintia; the walls were constructed using a mixture of oyster shell lime and glutinous rice juice as the bonding material, with red bricks and stones as the main building materials); and also the information from the same bureau: “Chihkan Tower” (when Koxinga took control and drove out the Dutch, he established Chengtian Prefecture here). Changing the sign is simply a simplified game model.</p>',
+   task:'Pull the old Dutch sign down off the gate. Push the new <b>Chengtian Prefecture</b> sign up onto the hooks!',game:'sign',stamp:['board','New sign'],
+   win:'The new sign has been hung up! Starting from today, this place is called Chengtian Prefecture.',
+   why:['What is Chengtian Prefecture for?','“A ‘prefecture’ refers to a <b>government office</b> responsible for administering a large area. Koxinga regarded this place as the administrative center for Taiwan, hence the name Chengtian Prefecture.”'],
+   q:{t:'What new name did Koxinga give Fort Provintia?',o:['Chengtian Prefecture','Taipei Prefecture','Anping Town'],a:0,hint:'Let’s see what’s written on the new sign.',
+      e:'That’s right! It was renamed <b>Chengtian Prefecture</b>.'}},
+  {cam:[0,0,300,225],era:'past',kick:'Level 3 · Sunset',h:'Sunset over Taijiang',
+   html:'<p>In the early years of the Qing dynasty, the <b>Taijiang Inland Sea</b> had not yet been filled in with silt and mud, and waves could reach all the way to the base of the Chihkan Tower.</p><p>In the evening, standing on the upper floor and watching the sunset sink into the Taijiang River, the water surface turning a golden and red hue — this is what is known as the ”<b>Chihkan Sunset</b>”, and it was once one of the famous <b>Taiwan’s Eight Scenic Spots</b>. Later on, as the Taijiang River gradually turned into land, this breathtaking view became unavailable to see anymore.</p><p class="note">For grown-ups: Referencing the information provided by the Culture Bureau of the Tainan City Government in “Chihkan Tower” (in the early Qing Dynasty, before the sediment buildup in Taijiang caused the waves to stop reaching the base of the tower; Chihkan Sunset was one of the famous “Eight Scenic Spots of Taiwan” at that time), and the article “A Glimpse of Greater Tainan within a Small Frame” by Xiao Wen published in Yuanjian on September 30, 2017 (in the early 17th century, the coastline was about located in the area around present-day Ximen Road; due to the sediment buildup that later caused Taijiang to become landlocked, this scenic view no longer existed). The position of the sun in the illustration serves to simplify for the game.</p>',
+   task:'Hold the screen to lower the sun. Let go just as it touches the sea at the gold dashed line. That’s the <b>Chihkan Sunset</b>!',game:'sunset',stamp:['sunset','Sunset'],
+   win:'It was at this very moment! When the setting sun touched the surface of the Taijiang River, the entire expanse of water turned a golden red hue.',
+   why:['Where has the Taijiang Inland Sea gone?','The rivers brought a large amount of silt, which gradually filled up the Taijiang area, turning it into land. The area around the current <b>Ximen Road</b> was almost at the sea level four hundred years ago.'],
+   q:{t:'What does Chihkan Sunset show?',o:['The moon rose.','The setting sun sank into the Taijiang Inland Sea','Fireworks'],a:1,hint:'Look at the second paragraph of the card.',
+      e:'That’s right! Watch the <b>sunset sink into the Taijiang Inland Sea</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Pavilion (1886)',h:'Build on the old fort',
+   html:'<p>In <b>1862,</b> a major earthquake caused all the Dutch-style buildings on the upper floors to collapse, leaving only the red brick foundations behind.</p><p>In <b>1886</b>, <b>Shen Shouqian</b>, the magistrate of Taiwan, built the <b>Penghu Academy</b> to encourage people to study. He also constructed the <b>Wenchang Pavilion</b> and the <b>Sea God Temple</b> on the foundation of the Dutch Fort. As a result, the Chihkan Tower we see today has Dutch elements at the bottom and Qing dynasty structures on the top.</p><p class="note">For grown-ups: According to the information provided by the Historic Site Management Section of the Culture Bureau of the Tainan City Government: “The Chikan Building was completely destroyed in the 1862 earthquake; in 1875, Shen Baoping proposed to build the Sea God Temple, but the project was never completed; in 1886, Shen Shouxian constructed the Penghu Academy, the Wuzi Shrine, and the Wenchang Pavilion, and also rebuilt the Sea God Temple; in 1965, the wooden framework was replaced by reinforced concrete while retaining the wooden appearance.” The order in which these structures were built is as indicated in the game illustration.</p>',
+   task:'Build a pavilion on the Dutch brick base. Tap the parts below in order — <b>pillars, beams, roof</b>.',game:'build',stamp:['tower','Towers built'],
+   win:'The Wenchang Pavilion is completed! On the red-brick Dutch-style base, stands the Qing dynasty pavilion with its upturned eaves.',
+   why:['Why are the eaves bent upwards?','This is called “<b>upswept eaves</b>“, and it is a common feature of Minnan-style and Chinese-style architecture. The corners of the eaves are curved upwards, giving the entire building a light and airy appearance, as if it is about to take off into the air.'],
+   q:{t:'When was the brick base under today’s Chihkan Tower built?',o:['Japanese period','Qing dynasty','Dutch era'],a:2,hint:'Look at the second paragraph of the card.',
+      e:'That’s right! The red brick base below dates back to the <b>Dutch period</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Steles',h:'Nine stone turtles and steles',
+   html:'<p>South of Chihkan Tower, <b>nine</b> stone creatures carry tablets on their backs. These are the <b>bixi steles</b>. In legends, a bixi can carry very heavy things.</p><p>These steles were presented by Emperor Qianlong in memory of the suppression of the <b>Lin Shuangwen Incident</b>. <b>According to legend,</b> a total of ten steles were made, one of which was sent to Chiayi. When they were being transported, a stone turtle <b>fell into the sea,</b> so another one had to be made in Taiwan. <b>In 1960,</b> they were moved from Danan Gate to Chihkan Tower.</p><p class="note">For grown-ups: According to the Information Section of the Historic Site Management Division of the Culture Bureau of the Tainan City Government, “The Chikan Building”: In 1960, the original base of the bixi steles located within the Dananmen Gate was relocated to the south side of the Chikan Building’s foundation. At present, the imperial bixi steles are in the process of restoration. The Culture Bureau of the Tainan City Government also manages the “Chihkan Tower” (in front of which stand nine Qing-era stone turtle-carried steles). According to a special feature in Far-Sighted Urban Studies on October 11, 2023, Emperor Qianlong awarded ten stone steles to commend Fu Kang for his role in suppressing the Lin Shuangwen rebellion. These steles were manufactured in Xiamen; one was sent to Chiayi, while the base of another bixi stele fell into the sea. Later, local materials were used in Taiwan to replace the lost base. There is only one source for the story of falling into the sea; it is described as “according to legend”.</p>',
+   task:'The nine bixi are in a row. Drag a stone tablet onto each back. Aim for the middle of the dashed box!',game:'stele',stamp:['turtle','Nine steles'],
+   win:'All nine steles have been placed in place! The one with a slightly different color is said to be a stone turtle that was made elsewhere in Taiwan.',
+   why:['Is a bixi the same as a turtle?','They look alike, but a <b>bixi</b> is a creature from legends. It loves carrying heavy things. That’s why it often carries a stone tablet.'],
+   q:{t:'How many bixi steles are at Chihkan Tower?',o:['Three','A hundred','Nine'],a:2,hint:'Let’s count how many were just placed.',
+      e:'That’s right, <b>nine</b>!'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Repairs',h:'Care for a historic site',
+   html:'<p>In <b>1983</b>, Chihkan Tower was designated as a <b>first-class historic site</b>. During the Japanese period, it served as an <b>army hospital</b>; after the war, it was converted into a museum and has since undergone numerous renovations.</p><p>The <b>bixi steles</b> are being <b>restored</b>. The old stone has cracks. Experts carefully fill each one along its path.</p><p class="note">For grown-ups: According to the information provided by the Historic Site Management Section of the Culture Bureau of the Tainan City Government, “Chikan Building” was converted into an Army Garrison Hospital in 1895 and was designated as a first-class historic site in 1983. The restoration work currently underway on the imperial bixi steles within the park area involves filling cracks using a game illustration techniques, rather than actual restoration methods.</p>',
+   task:'There are <b>3 cracks</b> in the stone. Hold one end of each crack and slowly trace it to the other end to mend it.',game:'crack',stamp:['fix','Cracks fixed'],
+   win:'All 3 cracks have been repaired! Historic sites can stand for hundreds of years only if we all work together to protect them.',
+   why:['What should be considered when visiting a historic site?','<b>Do not touch, do not climb, and do not carve on them.</b> Old stones and old wood are very fragile; even the smallest damages take a long time to repair.'],
+   q:{t:'What was Chihkan Tower used for during Japanese rule?',o:['school','army hospital','Train station'],a:1,hint:'Let’s take a look at the first paragraph of the card.',
+      e:'That’s right! He once worked at an <b>army hospital</b>.'}},
+  {cam:[40,-40,740,740],kick:'Mission complete',h:'Chihkan Tower',
+   html:'<p>You used 15 bolts of cloth to exchange for land in Provintia, hung up the signboard of Chengtian Prefecture, witnessed the Chihkan Sunset, completed the construction of the Wenchang Pavilion on the Dutch foundation, and reinstalled the nine stone steles back on the back of the sacrificial animal, repairing all the cracks in them. Go to the Chihkan Tower and look for the Dutch red bricks and the buildings from the Qing dynasty!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字看小圖（共用核心會讀） ---------- */
+var W_SKY='#E6F0F2',W_LAND='#F4EEE0',W_WARM='#F6E2DA';
+// 紅磚牆：w 寬、n 排
+function wBricks(w,n){var s='';for(var r=0;r<n;r++)for(var c=0;c*30<w;c++){var x=-w/2+c*30-(r%2?15:0),x0=Math.max(x,-w/2),x1=Math.min(x+28,w/2);if(x1>x0)s+='<rect x="'+x0+'" y="'+(r*14)+'" width="'+(x1-x0)+'" height="12" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="1"/>'}return s}
+// 荷蘭城堡（三個台more，從旁邊看）
+var W_FORT='<g transform="translate(-425 -300)"><g fill="#E8D8C0" stroke="'+BRICK2+'" stroke-width="3"><rect x="340" y="220" width="90" height="80"/><rect x="430" y="240" width="80" height="70"/><rect x="380" y="300" width="90" height="70"/></g><g fill="'+ROOF+'"><path d="M340 220L385 190L430 220Z"/><path d="M430 240L470 214L510 240Z"/><path d="M380 300L425 272L470 300Z"/></g></g>';
+// 招牌
+function wBoard(t){return '<rect x="-62" y="-22" width="124" height="44" rx="4" fill="#3A2A20" stroke="#D8A040" stroke-width="4"/><text y="10" font-size="28" font-weight="900" fill="#D8A040" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">'+t+'</text>'}
+var WORDS={
+  'Provintia':['The street names were chosen by the Dutch. In 1625, the Dutch exchanged 15 bolts of cloth with the local indigenous people in order to obtain land in the area around Keelung. There, they built trading posts, streets, warehouses, and hospitals.','<rect x="-70" y="10" width="44" height="24" rx="7" fill="#D8C8E8" stroke="#8A7AA8" stroke-width="2"/><rect x="-62" y="30" width="44" height="24" rx="7" fill="#E8C8B0" stroke="#A87A5A" stroke-width="2"/><rect x="-74" y="50" width="44" height="24" rx="7" fill="#C8D8B0" stroke="#7A9A5A" stroke-width="2"/>'+person(40,74,2,'#C8803A'),W_LAND],
+  'Fort Provintia':['In 1653, the Dutch built a fortress in Keelung, which consisted of three tiers, with Western-style buildings on top of them.',W_FORT,W_SKY],
+  'Red Hair Tower':['Fort Provintia was also known by another name, Fanza Tower, which was later changed to Chihkan Tower.',W_FORT,W_SKY],
+  'oyster shell lime':['Lime made from oyster shells. When the Dutch built city walls, they mixed oyster shell lime with sugar water and glutinous rice juice to stick the red bricks together.','<g transform="translate(0 -40)">'+wBricks(150,5)+'</g><g fill="#F2EEE6" stroke="#8A8274" stroke-width="2"><path d="M-50 54Q-62 34 -40 30Q-20 32 -30 54Z"/><path d="M30 56Q18 36 40 32Q60 34 50 56Z"/></g><ellipse cx="0" cy="56" rx="16" ry="6" fill="#E8E4DA" stroke="#8A8274" stroke-width="1.6"/>',W_LAND],
+  'Koxinga':['When he arrived in Taiwan, he drove out the Dutch and settled in Fort Provintia, renaming it Chengtian Prefecture.',person(0,60,2.6,'#6C2024',{hat:1}),W_WARM],
+  'Chengtian Prefecture':['Koxinga renamed Fort Provintia as Chengtian Prefecture and used it to govern Taiwan.',wBoard('Chengtian Prefecture'),W_WARM],
+  'Taijiang Inland Sea':['In the past, the area to the west of Chihkan Tower extended for about 5 kilometers from east to west and about 30 kilometers from north to south. Over time, this area was filled in by silt and turned into land, and the coastline roughly corresponded to the area around today’s Ximen Road.','<rect x="-50" y="-50" width="100" height="100" fill="'+SEA+'"/><rect x="14" y="-50" width="36" height="100" fill="'+LAND+'"/><path d="M14 -50V50" stroke="'+SEA2+'" stroke-width="2"/><path d="M-40 -20q6 -6 12 0t12 0M-24 4q6 -6 12 0t12 0M-42 26q6 -6 12 0t12 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><g transform="translate(32 12) scale(.17)">'+W_FORT+'</g>'],
+  'Chihkan Sunset':['In the early years of the Qing dynasty, standing on the Chihkan Tower in the evening and watching the sunset sink into the Taijiang Inland Sea was considered one of the famous eight scenic spots of Taiwan at that time.','<path d="M-46 0A46 46 0 0 1 46 0Z" fill="#F08A40"/><rect x="-110" y="0" width="220" height="56" fill="'+SEA2+'"/><path d="M-40 14H40M-26 28H26M-14 42H14" stroke="#F8C080" stroke-width="5" stroke-linecap="round"/>',W_WARM],
+  'Wenchang Pavilion':['The pavilion built in 1886 on the red brick foundation of the Dutch fortress. Today, the Chihkan Tower has Dutch elements at the bottom and Qing dynasty elements at the top.','<g transform="translate(0 -6)">'+wBricks(160,4)+'</g>'+pavilion(0,-6,1.3),W_SKY],
+  'Sea God Temple':['In 1875, Shen Baoping intended to build a Sea God Temple here for the safety of ships, but the construction was never completed; it was only resumed in 1886.',pavilion(0,20,1.3)+'<rect x="-100" y="20" width="200" height="36" fill="'+SEA+'"/><path d="M-80 36q10 -8 20 0t20 0M20 36q10 -8 20 0t20 0" stroke="#fff" stroke-width="3" fill="none"/>',W_SKY],
+  'Penghu Academy':['In 1886, Shen Shouqian, the magistrate of Taiwan, built a academy next to Chihkan Tower in order to encourage people to study. This academy was originally used for educational purposes.','<rect x="-60" y="-30" width="120" height="70" fill="#F0E2C8" stroke="'+BRICK2+'" stroke-width="2"/><path d="M-80 -28Q-60 -32 -50 -52H50Q60 -32 80 -28L84 -36Q62 -40 54 -62H-54Q-62 -40 -84 -36Z" fill="'+ROOF+'" stroke="#7A2418" stroke-width="1.6"/><path d="M-18 40V0Q0 -14 18 0V40" fill="#5A3020"/><g transform="translate(0 62)"><path d="M0 -4Q-22 -12 -40 -6V10Q-22 4 0 12Q22 4 40 10V-6Q22 -12 0 -4Z" fill="#fff" stroke="'+WOOD+'" stroke-width="2"/><path d="M0 -4V12" stroke="'+WOOD+'" stroke-width="1.6"/></g>',W_LAND],
+  'bixi steles':['A bixi is a creature from legends that loves to carry heavy things. South of Chihkan Tower, nine stone bixi carry tablets sent by the Qianlong Emperor to mark the defeat of the Lin Shuangwen uprising.',bixi(0,40,2.6,STONE,true),W_LAND],
+  'army hospital':['During the Japanese period (starting in 1895), the Chihkan Tower was converted into a military hospital.','<rect x="-70" y="-30" width="140" height="80" fill="#F4F0E8" stroke="#8A8274" stroke-width="2"/><path d="M-80 -30L0 -64L80 -30Z" fill="#8A8274"/><rect x="-14" y="-18" width="28" height="28" fill="#fff"/><path d="M0 -14V6M-10 -4H10" stroke="#DB2E27" stroke-width="7"/>'+[-50,-30,30,50].map(function(x){return '<rect x="'+(x-6)+'" y="16" width="12" height="18" fill="#BFE0EE" stroke="#8A8274" stroke-width="1.2"/>'}).join('')+'<rect x="-10" y="24" width="20" height="26" fill="'+WOOD+'"/>',W_SKY],
+  'upswept eaves':['The corners of the roof eaves were curled upwards, giving the entire building a very light and airy appearance, as if it were about to take off into the air. The pavilions of Chihkan Tower were indeed equipped with upswept eaves.','<path d="M-110 -10Q-80 -14 -60 -40H60Q80 -14 110 -10L118 -22Q84 -26 64 -60H-64Q-84 -26 -118 -22Z" fill="'+ROOF+'" stroke="#7A2418" stroke-width="2"/><rect x="-60" y="-10" width="120" height="14" fill="#D8A040"/><path d="M-44 4V40M-14 4V40M14 4V40M44 4V40" stroke="#9A2A1E" stroke-width="8"/><path d="M-122 -34l-6 -10M122 -34l6 -10" stroke="#DB2E27" stroke-width="3" stroke-linecap="round"/>',W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Chihkan Tower","Chihkan Tower, Tainan"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+// 點到線段的距離
+function segD(p,a,b){var dx=b.x-a.x,dy=b.y-a.y,t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy),0,1);return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-chihkan';
+var NOTE='For grown-ups: The Chihkan Tower is located at Section 2, Minzu Road, West Central District. The full admission fee is NT$70, but Tainan residents can enter for free upon presenting their ID cards. The Imperial bixi steles and the Sea God Temple are currently under restoration, so some areas are temporarily closed to visitors. Please do not touch or climb on these historic sites.<br>Sources: “Chihkan Tower” by the Historic Site Management Section of the Tainan City Government Culture Bureau: (In 1625, fifteen bolts of cloth were exchanged for the land; in 1653, Fort Provintia was established; oyster shell lime was used in the syrup for glutinous rice; an earthquake struck in 1862; in 1886, Shen Shoumian built the Penghu Academy and Wenchang Pavilion and restored the Sea God Temple; in 1895, it became an army garrison hospital; in 1960, the imperial bixi steles were relocated here; it was designated as a first-class historic site in 1983, and its information is now available to the public.) “Chihkan Tower” by the Tainan City Government Culture Bureau: (Koxinga renamed it Chengtian Prefecture; in the early Qing Dynasty, waves reached right up to the base of the tower; Chihkan Sunset was listed as one of Taiwan’s Eight Scenic Spots; there are also nine stone turtle-shaped steles.) Far Vision, September 30, 2017: (The Taijiang Inland Sea and the Ximen Road area form part of the coastline.) Far Vision Urban Studies, October 11, 2023: (Emperor Qianlong bestowed ten steles; one was given to Chiayi, and it is said that another bixi stele fell into the sea and was used for another purpose.) The amount of land to be exchanged, the replacement of signboards, the position of the sun, the order in which buildings are constructed, and the methods used to fill cracks—all these are aspects of the game illustration. Maps are schematic representations and do not reflect actual proportions.';
+
+
+var GAMES={
+  start:function(area){
+    var art='<rect x="40" y="128" width="240" height="40" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="1.6"/><path d="M110 168V152Q124 138 138 152V168M182 168V152Q196 138 210 152V168" fill="#5A3020"/>'+pavilion(110,128,.9)+pavilion(212,128,.9);
+    setScene(idCard('Chihkan Tower','Qing halls on a Dutch fort',art,[['Hall',54,53,98,62],['Bricks',236,108,250,140],['Arch',160,158,124,152]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：把一捆一捆的布拖給原住民，每 5 bolts換一排地，換滿 15 bolts */
+  trade:function(area,i,l){
+    var PIL={x:56,y:132},PE={x:262,y:150},n=0,hold=null,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8EEE4"><rect x="-400" y="-100" width="410" height="400" fill="'+SEA+'"/><rect x="-400" y="168" width="1200" height="60" fill="#C8B888"/>'+
+      '<path d="M-20 150H100L88 168H-8Z" fill="'+WOOD+'"/><path d="M40 150V80" stroke="'+WOOD+'" stroke-width="4"/><path d="M42 84L82 120H42Z" fill="#F4ECD8"/>'+
+      person(262,168,1.1,'#C85A3A',{dir:-1,hair:'#2A2020'})+'<g id="ld"></g><g id="pl"></g><g id="hd"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ld=svg.querySelector('#ld'),pl=svg.querySelector('#pl'),hd=svg.querySelector('#hd'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function bolt(x,y,c){return '<g transform="translate('+f1(x)+' '+f1(y)+')"><rect x="-16" y="-10" width="32" height="20" rx="6" fill="'+c+'" stroke="#8A6A5A" stroke-width="1.4"/><path d="M-16 -3H16M-16 3H16" stroke="#fff" stroke-width="1" opacity=".6"/><text y="4" font-size="11" font-weight="700" fill="#5A3A2A" text-anchor="middle">5 bolts</text></g>'}
+    var CL=['#D8C8E8','#E8C8B0','#C8E0D0'];
+    function draw(){var h='';for(var r=0;r<3;r++)for(var c=0;c<5;c++){var on=r<n;h+='<rect x="'+(126+c*26)+'" y="'+(30+r*24)+'" width="22" height="20" rx="3" fill="'+(on?'#9CC870':'#E4DCC4')+'" stroke="'+(on?'#5E9A48':'#C8BCA0')+'" stroke-width="1.4"/>'}
+      ld.innerHTML='<text x="190" y="22" font-size="13" font-weight="700" fill="#3F5A2A" text-anchor="middle">Land</text>'+h;
+      pl.innerHTML=[0,1,2].map(function(k){return k<3-n?bolt(PIL.x,PIL.y-k*14,CL[k]):''}).join('');
+      hd.innerHTML=hold?bolt(hold.x,hold.y,CL[2-n]):'';
+      ct.innerHTML='<rect x="214" y="96" width="70" height="22" rx="11" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="249" y="112" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">'+(n*5)+'/15</text>';
+      bar.style.width=(done?100:n/3*90)+'%'}
+    draw();
+    function give(){n++;draw();if(n>=3){done=true;draw();lvDone(area,i,l,msg,'All 15 bolts traded!');return}say(msg,'One strip of land! Cloth traded —  '+(n*5)+' bolts.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,{x:PIL.x,y:PIL.y-(2-n)*14})<34||dist(p,PIL)<34){hold={x:p.x,y:p.y};draw()}else say(msg,'Hold down the <b>cloth</b> on the left-side ship and drag it towards the person on the right-side.',1);return}
+      if(t==='move'&&hold){hold.x=p.x;hold.y=p.y;draw();return}
+      if(t==='up'&&hold){var h=hold;hold=null;draw();if(Math.abs(h.x-PE.x)<44&&h.y>80)give();else say(msg,'Drag to the <b>aborigines</b> on the right and then release.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to trade one bundle of cloth.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();give()}});
+    later(function(){if(!n)say(msg,'Hold down the <b>bundle of cloth</b> on the left-side ship and drag it towards the person on the right-side.')},6000);
+  },
+
+  /* 第 2 關：舊招牌往下拉拿下來，再把新招牌往上推到掛鉤 */
+  sign:function(area,i,l){
+    var HK={x:160,y:56},O={x:160,y:56,on:true,gone:false},N={x:160,y:164,on:false},hold=null,off=null,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8EEE4"><rect x="-400" y="172" width="1200" height="60" fill="#C8B888"/>'+
+      '<rect x="60" y="30" width="200" height="142" fill="#E8D8C0" stroke="'+BRICK2+'" stroke-width="3"/><path d="M120 172V118Q160 86 200 118V172" fill="#5A3020"/><path d="M60 30L160 6L260 30Z" fill="'+ROOF+'"/>'+
+      '<circle cx="'+(HK.x-30)+'" cy="40" r="3" fill="#5A5A54"/><circle cx="'+(HK.x+30)+'" cy="40" r="3" fill="#5A5A54"/><g id="sg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sg=svg.querySelector('#sg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function board(x,y,txt,c,f){return '<g transform="translate('+f1(x)+' '+f1(y)+')"><path d="M-30 -16L0 -28M30 -16L0 -28" stroke="#5A5A54" stroke-width="1.4"/><rect x="-56" y="-16" width="112" height="32" rx="3" fill="'+c+'" stroke="#D8A040" stroke-width="2.4"/><text y="7" font-size="'+f+'" font-weight="900" fill="#D8A040" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">'+txt+'</text></g>'}
+    function draw(){var h='';if(!O.gone)h+=board(O.x,O.y,'Fort Provintia','#3A3A54',18);if(O.gone||N.on)h+=board(N.x,N.y,'Chengtian Prefecture','#3A2A20',22);
+      if(O.gone&&!done)h+='<rect x="'+(HK.x-58)+'" y="'+(HK.y-18)+'" width="116" height="36" rx="4" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="5 4"/>';
+      sg.innerHTML=h;bar.style.width=(done?100:O.gone?45:0)+'%'}
+    draw();
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(!O.gone&&Math.abs(p.x-O.x)<60&&Math.abs(p.y-O.y)<24){hold=O;off={y:O.y-p.y}}else if(O.gone&&Math.abs(p.x-N.x)<60&&Math.abs(p.y-N.y)<24){hold=N;off={y:N.y-p.y}}
+        else say(msg,O.gone?'Hold down the new <b>Chengtian Prefecture</b> logo below and push it upwards.':'Hold down the <b>old signboard</b> on the city gate and pull it down.',1);return}
+      if(t==='move'&&hold){hold.y=clamp(p.y+off.y,40,172);draw();return}
+      if(t==='up'&&hold){var h=hold;hold=null;
+        if(h===O){if(O.y>110){O.gone=true;N.on=true;draw();say(msg,'The old sign has been removed! Now, let’s move the new sign for <b>Chengtian Prefecture</b> up and hang it in place.')}else{O.y=HK.y;draw();say(msg,'<b>Pull it down</b> a little further to remove the old sign.',1)}}
+        else{if(Math.abs(N.y-HK.y)<14){N.y=HK.y;done=true;draw();lvDone(area,i,l,msg,'The signboard of Chengtian Prefecture has been hung up!')}else if(N.y<HK.y){N.y=HK.y+20;draw();say(msg,'Push it up too high; align it with the <b>red dotted line</b>.',1)}else say(msg,'Then <b>push it up</b> until it reaches the red dotted line.',1)}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to change the sign.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();if(!O.gone){O.gone=true;N.on=true;draw()}else{N.y=HK.y;done=true;draw();lvDone(area,i,l,msg,'The signboard of Chengtian Prefecture has been hung up!')}}});
+    later(function(){if(!O.gone)say(msg,'Hold down the old signboard and <b>pull it down</b> until it reaches below the city gate.')},6000);
+  },
+
+  /* 第 3 關：按住讓太陽往下落，剛好碰到海面時放開 */
+  sunset:function(area,i,l){
+    var HZ=118,R=15,sy=24,hold=false,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4D8A8"><rect id="sk" x="-400" y="-100" width="1200" height="'+(HZ+100)+'" fill="#F4D8A8"/><g id="sn"></g>'+
+      '<rect x="-400" y="'+HZ+'" width="1200" height="120" fill="'+SEA+'" id="se"/><path d="M-400 '+HZ+'H720" stroke="#E8B040" stroke-width="2" stroke-dasharray="6 4"/><g id="rf"></g>'+
+      '<g transform="translate(250 '+(HZ+6)+')"><rect x="-40" y="-10" width="90" height="70" fill="'+BRICK2+'"/>'+pavilion(4,-10,.7).replace(/#B8402E/g,'#5A2A1E')+'</g><rect x="-400" y="176" width="1200" height="60" fill="'+SEA2+'"/></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sn=svg.querySelector('#sn'),rf=svg.querySelector('#rf'),sk=svg.querySelector('#sk');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var lastT=-1;
+    function draw(){var t=clamp((sy-24)/(HZ-R-24),0,1),col='rgb('+Math.round(244-20*t)+','+Math.round(216-100*t)+','+Math.round(168-90*t)+')';
+      sk.setAttribute('fill',col);
+      // 圓裡、遊戲圖上面的天空也跟著變色
+      if(Math.abs(t-lastT)>.04){lastT=t;svg.style.background=col;fitStage()}
+      sn.innerHTML='<circle cx="120" cy="'+f1(sy)+'" r="'+R+'" fill="#F08A40"/><circle cx="120" cy="'+f1(sy)+'" r="'+(R+8)+'" fill="#F5B060" opacity=".35"/>';
+      rf.innerHTML=t>.5?'<path d="M100 '+(HZ+10)+'H140M106 '+(HZ+22)+'H134M112 '+(HZ+34)+'H128" stroke="#F5B060" stroke-width="3" opacity="'+f1(t)+'"/>':'';
+      bar.style.width=(done?100:t*80)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;if(hold){sy+=dt*26;if(sy+R>HZ+R){hold=false;sy=24;say(msg,'It’s too late! The sun has <b>set</b> already. Hold down the button once more, and then <b>let go</b> when it touches the water surface.',1)}}draw()});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){hold=true;return}
+      if(t==='up'&&hold){hold=false;var gap=HZ-(sy+R);
+        if(Math.abs(gap)<=6){sy=HZ-R;done=true;draw();lvDone(area,i,l,msg,'The sun just happened to touch the surface of the sea!');}
+        else if(gap>6)say(msg,'The sun is still in the sky. Hold down the button again to make it continue falling.');
+        else{sy=24;draw();say(msg,'It’s too late! The sun has set already; let’s try again later.',1)}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to bring the sun down to the sea.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();sy=HZ-R;done=true;draw();lvDone(area,i,l,msg,'The sun just happened to touch the surface of the sea!')}});
+    later(function(){if(sy<=24)say(msg,'<b>Hold down</b> the screen and watch the sun slowly set.')},5000);
+  },
+
+  /* 第 4 關：在紅磚台基上照順序蓋兩more樓閣：pillar、Crossbeam、roof */
+  build:function(area,i,l){
+    var B=[{x:104,parts:1},{x:216,parts:1}],cur=0,done=false;
+    var BT=[{k:2,n:'pillar',x:220},{k:4,n:'roof',x:100},{k:3,n:'Crossbeam',x:160}];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8EEE4"><rect x="-400" y="150" width="1200" height="60" fill="#C8B888"/><rect x="40" y="128" width="240" height="22" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="1.6"/><g id="pv"></g><g id="bt"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pv=svg.querySelector('#pv'),bt=svg.querySelector('#bt');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){pv.innerHTML=B.map(function(b,k){return pavilion(b.x,142,.9,b.parts)+(k===cur&&!done?'<path d="M'+(b.x-50)+' 66H'+(b.x+50)+'" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 4"/><text x="'+b.x+'" y="58" font-size="13" font-weight="700" fill="#DB2E27" text-anchor="middle">'+(k?'Sea God Temple':'Wenchang Pavilion')+'</text>':'')}).join('');
+      bt.innerHTML=done?'':BT.map(function(t){return '<g transform="translate('+t.x+' 172)"><rect x="-28" y="-13" width="56" height="26" rx="13" fill="#FFF8EC" stroke="'+BRICK2+'" stroke-width="1.6"/><text y="5" font-size="14" font-weight="700" fill="#5A3020" text-anchor="middle">'+t.n+'</text></g>'}).join('');
+      bar.style.width=(done?100:((B[0].parts-1)+(B[1].parts-1))/6*90)+'%'}
+    draw();
+    function put(k){var b=B[cur];if(k!==b.parts+1){say(msg,b.parts===1?'First, you need to erect <b>columns</b> so that the roof and crossbeams can be placed in their proper positions.':b.parts===2?'After the columns are in place, the <b>crossbeams</b> are installed next.':'Finally, cover it with a <b>roof</b>.',1);return}
+      b.parts=k;draw();
+      if(b.parts>=4){if(cur===0){cur=1;draw();say(msg,'The <b>Wenchang Pavilion</b> has been completed! Next, we will build a <b>Sea God Temple</b> beside it.')}else{done=true;draw();lvDone(area,i,l,msg,'Both buildings have been completed!')}}}
+    drag(svg,function(t,p){if(done||t!=='down')return;var best=32,q=null;BT.forEach(function(o){var d=Math.hypot(p.x-o.x,p.y-172);if(d<best){best=d;q=o}});
+      if(!q){say(msg,'Tap the <b>Parts</b> button below.',1);return}put(q.k)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to build the next part.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();put(B[cur].parts+1)}});
+    later(function(){if(B[0].parts===1)say(msg,'To build a house, one must first erect <b>columns</b>. Tap “Columns” below.')},6000);
+  },
+
+  /* 第 5 關：把Nine石碑一more一more拖到贔屭背上 */
+  stele:function(area,i,l){
+    var X=[0,1,2,3,4,5,6,7,8].map(function(k){return 56+k*27}),Y=170,S=X.map(function(x,k){return {x:x,y:Y-26,on:false,odd:k===6}}),hold=null,ST={x:150,y:70},done=false,n=0;
+    var s='<svg class="mini" viewBox="34 40 252 150" style="background:#E8EEE4"><rect x="-400" y="170" width="1200" height="60" fill="#C8B888"/><g id="bx"></g><g id="pl"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bx=svg.querySelector('#bx'),pl=svg.querySelector('#pl'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function stele(x,y){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale(.6)"><rect x="-9" y="-20" width="18" height="40" rx="2" fill="#C8C0B0" stroke="'+STONE2+'" stroke-width="2"/><path d="M-9 -16Q0 -26 9 -16" fill="#C8C0B0" stroke="'+STONE2+'" stroke-width="2"/><path d="M-4 -10V14M0 -10V14M4 -10V14" stroke="#9A9284" stroke-width="1.4"/></g>'}
+    function draw(){bx.innerHTML=S.map(function(q){return bixi(q.x-6,Y,.55,q.odd?'#C8B898':STONE,false)+(q.on?stele(q.x-6,q.y-6):(done?'':'<rect x="'+(q.x-13)+'" y="'+(q.y-22)+'" width="14" height="28" fill="none" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="3 3"/>'))}).join('');
+      pl.innerHTML=n<9?[0,1,2].slice(0,Math.min(3,9-n)).map(function(k){return stele(ST.x+k*4,ST.y-k*3)}).join('')+'<text x="'+(ST.x+40)+'" y="'+(ST.y+5)+'" font-size="13" font-weight="700" fill="#5A4E48">Left — '+(9-n)+' more</text>':'';
+      hd.innerHTML=hold?stele(hold.x,hold.y):'';bar.style.width=(done?100:n/9*90)+'%'}
+    draw();
+    function drop(p){var best=18,q=null;S.forEach(function(o){if(o.on)return;var d=Math.hypot(p.x-(o.x-6),p.y-(o.y-6));if(d<best){best=d;q=o}});
+      if(!q){say(msg,'Place the stone tablet within the red dotted line frame on the <b>back</b> of the beast.',1);return}
+      q.on=true;n++;draw();if(n>=9){done=true;draw();lvDone(area,i,l,msg,'All nine stone steles have been placed in their proper positions!');return}
+      if(q.odd)say(msg,'The color of this tortoise is a bit different! <b>According to legend,</b> it was made somewhere else in Taiwan.');else say(msg,'One in place!  '+(9-n)+' to go.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(n<9&&dist(p,ST)<30){hold={x:p.x,y:p.y};draw()}else say(msg,'Hold down the <b>stone tablet</b> above.',1);return}
+      if(t==='move'&&hold){hold.x=p.x;hold.y=p.y;draw();return}
+      if(t==='up'&&hold){var h=hold;hold=null;draw();drop(h)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to place a stone tablet.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var q=S.filter(function(o){return !o.on})[0];drop({x:q.x-6,y:q.y-6})}});
+    later(function(){if(!n)say(msg,'Drag the <b>stone tablet</b> onto the back of a bixi.')},6000);
+  },
+
+  /* 第 6 關：順著石碑上的 3 條裂縫畫過去，把它補起來 */
+  crack:function(area,i,l){
+    var C=[[[120,40],[132,58],[126,74],[140,92]],[[200,70],[188,90],[196,110],[184,130]],[[130,130],[150,140],[168,136],[186,150]]].map(function(pts){return {p:pts.map(function(q){return {x:q[0],y:q[1]}}),prog:0,ok:false}}),act=null,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8EEE4"><rect x="-400" y="172" width="1200" height="60" fill="#C8B888"/>'+
+      '<rect x="100" y="24" width="120" height="150" rx="4" fill="#C8C0B0" stroke="'+STONE2+'" stroke-width="2.4"/><path d="M100 30Q160 0 220 30" fill="#C8C0B0" stroke="'+STONE2+'" stroke-width="2.4"/>'+
+      [116,132,148,164,180,196].map(function(x){return '<path d="M'+x+' 44V160" stroke="#B0A898" stroke-width="2" stroke-dasharray="6 5"/>'}).join('')+'<g id="ck"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ck=svg.querySelector('#ck');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function plen(c){var L=0;for(var k=1;k<c.p.length;k++)L+=dist(c.p[k-1],c.p[k]);return L}
+    function at(c,d){for(var k=1;k<c.p.length;k++){var L=dist(c.p[k-1],c.p[k]);if(d<=L){var t=d/L;return {x:c.p[k-1].x+(c.p[k].x-c.p[k-1].x)*t,y:c.p[k-1].y+(c.p[k].y-c.p[k-1].y)*t}}d-=L}return c.p[c.p.length-1]}
+    function proj(c,p){var best=1e9,bd=0,acc=0;for(var k=1;k<c.p.length;k++){var a=c.p[k-1],b=c.p[k],L=dist(a,b),t=clamp(((p.x-a.x)*(b.x-a.x)+(p.y-a.y)*(b.y-a.y))/(L*L),0,1),q={x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t},d=dist(p,q);if(d<best){best=d;bd=acc+t*L}acc+=L}return {d:best,along:bd}}
+    function draw(){ck.innerHTML=C.map(function(c){var pts=c.p.map(function(q){return q.x+','+q.y}).join(' '),done2=c.ok,tip=at(c,c.prog);
+        return '<polyline points="'+pts+'" fill="none" stroke="#5A4A3A" stroke-width="3"/>'+(c.prog>0?'<polyline points="'+[c.p[0]].concat(c.p.slice(1).filter(function(q,k){var L=0;for(var j=0;j<=k;j++)L+=dist(c.p[j],c.p[j+1]);return L<=c.prog})).concat([tip]).map(function(q){return f1(q.x)+','+f1(q.y)}).join(' ')+'" fill="none" stroke="#E8DCC0" stroke-width="5" stroke-linecap="round"/>':'')+
+          (done2?'':'<circle cx="'+c.p[0].x+'" cy="'+c.p[0].y+'" r="6" fill="#DB2E27" opacity=".8"/>')}).join('');
+      bar.style.width=(done?100:C.filter(function(c){return c.ok}).length/3*90)+'%'}
+    draw();
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){act=null;C.forEach(function(c){if(!c.ok&&dist(p,c.p[0])<22)act=c});if(!act){var near=C.filter(function(c){return !c.ok&&proj(c,p).d<14})[0];if(near){say(msg,'Start drawing from the end of the <b>red dot</b> located at the crack.',1)}else say(msg,'Hold down the <b>red dot</b> at the start of the crack and draw along it.',1)}return}
+      if(t==='move'&&act){var r=proj(act,p);if(r.d>20){act.prog=0;act=null;draw();say(msg,'It’s drawn crookedly! You need to <b>follow the cracks</b> when drawing – start over from the red dot.',1);return}
+        if(r.along>act.prog&&r.along-act.prog<30)act.prog=r.along;draw();
+        if(act.prog>=plen(act)-6){act.ok=true;act.prog=plen(act);act=null;draw();var n=C.filter(function(c){return c.ok}).length;if(n>=3){done=true;draw();lvDone(area,i,l,msg,'All 3 cracks have been repaired!');}else say(msg,'One crack fixed!  '+(3-n)+' to go.')}return}
+      if(t==='up'&&act){if(!act.ok){act.prog=0;draw();say(msg,'I let go before finishing the drawing; I’ll start over from the red dot.',1)}act=null}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to mend a crack.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var c=C.filter(function(c){return !c.ok})[0];c.ok=true;c.prog=plen(c);draw();if(C.every(function(c){return c.ok})){done=true;draw();lvDone(area,i,l,msg,'All 3 cracks have been repaired!')}}});
+    later(function(){if(!C.some(function(c){return c.ok}))say(msg,'Hold down the <b>red dot</b> on one end of the crack and slowly draw along it to the other end.')},6000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

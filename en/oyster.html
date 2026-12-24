@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Oyster Mission · Oyster racks in Qigu Lagoon</title>
+<meta name="description" content="Sail into Qigu Lagoon with the captain. Mark shallow water with poles and play a hungry black porgy looking for holes in the net. Watch oysters filter seawater, then string shells together and hang them on the racks.">
+<link rel="canonical" href="https://tainanyo.tw/en/oyster.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/oyster.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/oyster.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/oyster.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/oyster.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/oyster.html">
+<meta property="og:title" content="Oyster Mission · Oyster racks in Qigu Lagoon">
+<meta property="og:description" content="Sail into Qigu Lagoon with the captain. Mark shallow water with poles and play a hungry black porgy looking for holes in the net. Watch oysters filter seawater, then string shells together and hang them on the racks.">
+<meta property="og:image" content="https://tainanyo.tw/img/oyster.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oyster Mission · Oyster racks in Qigu Lagoon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Oyster Mission","url":"https://tainanyo.tw/en/oyster.html","description":"Sail into Qigu Lagoon with the captain. Mark shallow water with poles and play a hungry black porgy looking for holes in the net. Watch oysters filter seawater, then string shells together and hang them on the racks.","inLanguage":"en","image":"https://tainanyo.tw/img/oyster.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/oyster.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"七股潟湖（臺南市七股區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"七股區"},"geo":{"@type":"GeoCoordinates","latitude":23.13,"longitude":120.085}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Oyster Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map of Oyster racks in Qigu Lagoon"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between High tide and Low tide"><button type="button" data-era="now" aria-pressed="true">High tide</button><button type="button" data-era="past" aria-pressed="false">Low tide</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var SEA='#7FB8D4',SEA2='#5E9CBC',LAG='#A8D4E4',LAG2='#8CC2D8',SAND='#EAD9AE',SAND2='#CDB57E',LAND='#DCE4C4',MUD='#9A7A58',MUD2='#7A5C40',BAMBOO='#C8A868',BAMBOO2='#8A6A3A',NET='#3A3634',SHELL='#D8D0C2',SHELL2='#8A8070',ROAD='#D4CCC0',WATER='#BFE0EC';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 一顆蚵（從旁邊看）：x,y 是中間，s 大小，open 打開多少（0～1）
+function oyster(x,y,s,open){var o=open||0,g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  g+='<path d="M-9 1Q-10 9 0 10Q10 9 9 1Z" fill="'+SHELL+'" stroke="'+SHELL2+'" stroke-width="1.2"/>';
+  if(o>0)g+='<ellipse cx="0" cy="1" rx="7" ry="'+f1(1+o*3)+'" fill="#F2E4C8" stroke="#C8B490" stroke-width=".8"/>';
+  g+='<path transform="translate(0 '+f1(-o*5)+')" d="M-9 1Q-9 -7 0 -8Q9 -7 9 1Z" fill="#E6DED0" stroke="'+SHELL2+'" stroke-width="1.2"/>';
+  g+='<path transform="translate(0 '+f1(-o*5)+')" d="M-5 -2Q0 -5 5 -2" stroke="'+SHELL2+'" stroke-width=".8" fill="none"/>';
+  return g+'</g>'}
+// 一串蚵（吊著）：x 是繩子，y0 上面、n 顆
+function oysterString(x,y0,n,open,gap){gap=gap||16;var g='<path d="M'+x+' '+y0+'V'+(y0+n*gap+4)+'" stroke="#6A5A48" stroke-width="1.6"/>';
+  for(var k=0;k<n;k++)g+=oyster(x+(k%2?3:-3),y0+12+k*gap,.72,open);return g}
+// black porgy（從旁邊看）：x,y 是中間，dir 1 面向右
+function blackfish(x,y,s,dir){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((dir||1)*(s||1))+' '+f1(s||1)+')"><path d="M-20 0L-30 -9L-27 0L-30 9Z" fill="#4A4C50"/><path d="M-22 0Q-6 -15 14 -8Q22 -4 24 0Q22 5 14 8Q-6 14 -22 0Z" fill="#5A5E64" stroke="#2E3034" stroke-width="1.2"/><path d="M-8 -11L0 -18L8 -10Z" fill="#4A4C50"/><circle cx="14" cy="-3" r="2.6" fill="#fff"/><circle cx="14.6" cy="-3" r="1.4" fill="#111"/><path d="M19 3L21 5L23 3" stroke="#fff" stroke-width="1" fill="none"/></g>'}
+// 小Boats（從上面看，Boats頭朝 rot 方向，0＝朝左）
+function boatTop(x,y,s,rot){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(rot||0)+') scale('+f1(s||1)+')"><path d="M-22 0Q-14 -9 10 -9H20V9H10Q-14 9 -22 0Z" fill="#F4F0E6" stroke="#6C2024" stroke-width="1.8"/><rect x="0" y="-6" width="12" height="12" rx="2" fill="#DB2E27"/><path d="M-12 0H-2" stroke="#BD9558" stroke-width="1.6"/></g>'}
+// marker poles：x,y 是插進水裡的地方
+function pole(x,y,h){h=h||40;return '<path d="M'+f1(x)+' '+f1(y+4)+'V'+f1(y-h)+'" stroke="#F2F2EE" stroke-width="4" stroke-linecap="round"/><path d="M'+f1(x)+' '+f1(y+4)+'V'+f1(y-h)+'" stroke="#8A8A86" stroke-width="1" stroke-dasharray="3 5"/><path d="M'+f1(x)+' '+f1(y-h)+'l8 4l-8 4Z" fill="#DB2E27"/>'}
+// 浪
+function wave(x,y,w,c){return '<path d="M'+f1(x)+' '+f1(y)+'q'+f1(w/4)+' -6 '+f1(w/2)+' 0t'+f1(w/2)+' 0" stroke="'+(c||'#fff')+'" stroke-width="2" fill="none" stroke-linecap="round"/>'}
+// 三種Racks（從旁邊看，示意）：x 是中間，wy 水面，by 海底
+function rackFloat(x,wy,by,open){var g='';for(var k=-1;k<=1;k++)g+=oysterString(x+k*20,wy+4,4,open,15);
+  g+='<rect x="'+(x-34)+'" y="'+(wy-5)+'" width="68" height="9" rx="4" fill="'+BAMBOO+'" stroke="'+BAMBOO2+'" stroke-width="1.4"/><path d="M'+(x-34)+' '+(wy-1)+'H'+(x+34)+'" stroke="'+BAMBOO2+'" stroke-width=".8"/>';return g}
+function rackStand(x,wy,by,open){var g='<path d="M'+(x-30)+' '+by+'V'+(wy-14)+'M'+(x+30)+' '+by+'V'+(wy-14)+'" stroke="'+BAMBOO2+'" stroke-width="4"/><path d="M'+(x-34)+' '+(wy-12)+'H'+(x+34)+'" stroke="'+BAMBOO+'" stroke-width="5" stroke-linecap="round"/>';
+  for(var k=-1;k<=1;k++)g+=oysterString(x+k*18,wy-10,4,open,15);return g}
+function rackFlat(x,wy,by,open){var g='<path d="M'+(x-32)+' '+by+'V'+(by-62)+'M'+(x+32)+' '+by+'V'+(by-62)+'M'+(x)+' '+by+'V'+(by-62)+'" stroke="'+BAMBOO2+'" stroke-width="4"/><path d="M'+(x-36)+' '+(by-60)+'H'+(x+36)+'" stroke="'+BAMBOO+'" stroke-width="4" stroke-linecap="round"/>';
+  for(var k=-1;k<=1;k++)g+=oysterString(x+k*22,by-58,3,open,14);return g}
+var ICON={
+  pole:'<path d="M-2 11V-10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M-2 -10L8 -6L-2 -2Z" fill="#fff"/><path d="M-11 8Q-6 5 -1 8T9 8" stroke="#fff" stroke-width="1.6" fill="none"/>',
+  net:'<circle r="10" fill="none" stroke="#fff" stroke-width="2"/><path d="M-7 -7L7 7M7 -7L-7 7M-10 0H10M0 -10V10" stroke="#fff" stroke-width="1.1"/>',
+  oyster:'<path d="M-10 2Q-11 9 0 10Q11 9 10 2Z" fill="none" stroke="#fff" stroke-width="2"/><path d="M-10 -1Q-10 -9 0 -10Q10 -9 10 -1Z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="-4" cy="-3" r="1.4" fill="#fff"/><circle cx="4" cy="-4" r="1.4" fill="#fff"/>',
+  shells:'<path d="M0 -12V12" stroke="#fff" stroke-width="1.6"/><path d="M-6 -8Q0 -12 6 -8Q0 -3 -6 -8Z" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M-6 0Q0 -4 6 0Q0 5 -6 0Z" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M-6 8Q0 4 6 8Q0 13 -6 8Z" fill="none" stroke="#fff" stroke-width="1.8"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+WATER+'" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="168" width="1200" height="60" fill="'+MUD+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#5A4E48" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="'+WATER+'" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="22" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="'+WATER+'" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="184" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Qigu Lagoon。西邊是Sea，中間一排sandbar（三座，南邊的是Dingtoue、中間的是Wangziliao），sandbar中間的開口是tidal inlet；
+// 東邊是陸地和碼頭，Qigu River從東邊流進lagoon。「High tide」（地圖一開始的樣子）：海水從tidal inlet流進來；「Low tide」：海水從tidal inlet流出去（示意）
+var STOPS=[{lv:1,n:'Qigu River',x:620,y:300,k:'pole'},{lv:2,n:'Net',x:430,y:170,k:'net'},{lv:3,n:'Racks',x:420,y:430,k:'rack'},{lv:4,n:'Pier',x:650,y:440,k:'dock'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='pole')return t+pole(-14,8,30)+pole(14,-4,30)+boatTop(0,14,1,0)+'</g>';
+  if(s.k==='net')return t+'<circle r="30" fill="none" stroke="'+NET+'" stroke-width="3" stroke-dasharray="5 2"/>'+[[-10,-8],[10,-8],[-10,8],[10,8]].map(function(q){return '<rect x="'+(q[0]-7)+'" y="'+(q[1]-5)+'" width="14" height="10" fill="'+BAMBOO+'" stroke="'+BAMBOO2+'"/>'}).join('')+'</g>';
+  if(s.k==='rack')return t+[[-24,-10],[0,-10],[24,-10],[-24,10],[0,10],[24,10]].map(function(q){return '<rect x="'+(q[0]-9)+'" y="'+(q[1]-6)+'" width="18" height="12" fill="'+BAMBOO+'" stroke="'+BAMBOO2+'"/>'}).join('')+'</g>';
+  return t+'<rect x="-30" y="-14" width="60" height="28" rx="3" fill="#C8B898" stroke="#8A7A62" stroke-width="1.6"/>'+oyster(-14,0,1)+oyster(2,-2,1)+oyster(16,2,1)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+SEA+'"/>';
+  // Sea的浪
+  [[30,80],[60,200],[20,330],[70,460],[40,560],[110,130],[100,390]].forEach(function(q){h+=wave(q[0],q[1],40)});
+  // 東邊的陸地
+  h+='<path d="M660 -300H1200V900H660Q640 600 668 470Q690 380 660 300Q630 200 670 80Z" fill="'+LAND+'"/>';
+  // lagoon
+  h+='<path d="M200 -40Q420 -60 670 80Q630 200 660 300Q690 380 668 470Q640 600 640 640Q420 660 200 640Z" fill="'+LAG+'"/>';
+  // Qigu River：從東邊流進lagoon
+  h+='<path d="M1200 290Q900 320 780 300Q700 290 650 300" stroke="'+LAG+'" stroke-width="44" fill="none"/>';
+  h+='<g id="deco"></g>';
+  // 三座sandbar（中間的開口就是tidal inlet）
+  h+='<path d="M170 -60Q205 40 196 150Q192 175 178 178Q160 120 170 -60Z" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="2"/>';
+  h+='<path d="M178 228Q206 300 200 390Q196 410 182 410Q162 320 178 228Z" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="2"/>';
+  h+='<path d="M186 462Q214 540 204 660Q196 680 184 676Q168 560 186 462Z" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="2"/>';
+  // lagoon裡的oyster racks（一格一格）
+  [[300,120],[340,120],[300,240],[340,250],[520,120],[560,140],[300,470],[340,500],[520,520],[560,500],[300,580],[480,580]].forEach(function(q){h+='<rect x="'+(q[0]-12)+'" y="'+(q[1]-8)+'" width="24" height="16" fill="'+BAMBOO+'" stroke="'+BAMBOO2+'" stroke-width="1.2" opacity=".85"/>'});
+  // 碼頭
+  h+='<path d="M668 470H630" stroke="#A89878" stroke-width="10"/>';
+  var T=function(t,x,y,sz,c,st){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(st||LAG)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Sea',80,260,18,'#fff',SEA2);
+  h+='<text x="232" y="330" font-size="15" fill="#6A5430" text-anchor="middle" transform="rotate(-82 232 330)">Wangziliao</text>';
+  h+='<text x="236" y="570" font-size="15" fill="#6A5430" text-anchor="middle" transform="rotate(-82 236 570)">Dingtoue</text>';
+  h+=T('Inlet',150,205,15,'#2A4E62',SEA);h+=T('Inlet',150,440,15,'#2A4E62',SEA);
+  h+=T('Qigu Lagoon',440,40,20,'#2A4E62');
+  h+=T('Qigu River',760,270,16,'#2A4E62');
+  // 指北針和比例的提醒：放在靠圓心的地方
+  h+='<g transform="translate(320 330)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',470,330,13,'#5A6A74');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+40)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+40)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+46)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var lab=function(t){return '<text x="440" y="290" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="'+LAG+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  // 箭頭：dir 1 往東（流進lagoon），-1 往西（流出去）
+  var arr=function(x,y,dir){var a=dir>0?'M'+(x-40)+' '+y+'H'+(x+30)+'M'+(x+18)+' '+(y-10)+'L'+(x+32)+' '+y+'L'+(x+18)+' '+(y+10):'M'+(x+40)+' '+y+'H'+(x-30)+'M'+(x-18)+' '+(y-10)+'L'+(x-32)+' '+y+'L'+(x-18)+' '+(y+10);
+    return '<path d="'+a+'" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="'+a+'" stroke="#2E7AB0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'};
+  // High tide · Seawater flows in
+  var q=arr(200,204,1)+arr(205,437,1)+lab('High tide · Seawater flows in');
+  // Low tide：海水從tidal inlet流出去，岸邊的泥灘露出一點點（示意）
+  var p='<path d="M664 90Q630 200 656 300" stroke="'+MUD+'" stroke-width="14" fill="none" opacity=".55" stroke-linecap="round"/><path d="M664 340Q690 400 662 460" stroke="'+MUD+'" stroke-width="14" fill="none" opacity=".55" stroke-linecap="round"/>'+
+    arr(200,204,-1)+arr(205,437,-1)+lab('Low tide · Seawater flows out');
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'</g><g id="now">'+q+'</g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[110,0,620,620],kick:'Oyster Mission',h:'Oysters in Qigu Lagoon',
+   html:'<p>A wide stretch of seawater lies between the coast of <b>Qigu</b> and a long <b>sandbar</b>. This is a <b>lagoon</b>, the largest in Taiwan according to Taijiang National Park. Long ago it was part of the <b>Taijiang Inland Sea</b>.</p><p>Row after row of <b>oyster racks</b> stand in the water.</p><p class="task">Sail into the lagoon with the captain to see how oysters grow. Earn a stamp for every level you finish!</p>',
+   after:'<p class="note">Switch between <b>High tide</b> and <b>Low tide</b> at the top right of the map. Which way does the seawater flow through the inlet?<br>Call ahead to check if the lagoon boats are running and how to get on board.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Qigu River',h:'Mark the shallows with poles',
+   html:'<p>A guide says the muddy bottom of the <b>Qigu River</b> is uneven. Hidden <b>shoals</b> are places where the water is so shallow that a boat can <b>run aground</b> and get stuck in mud. Fishing families put up long plastic <b>marker poles</b> to show where the shoals are.</p><p class="note">For grown-ups: In a February 2026 Yam News report on a Longhai boat tour to see cormorants in Qigu Lagoon, the guide describes how long plastic poles mark shoals in the Qigu River to keep boats from running aground. This was our only source. The number and location of shoals are game examples.</p>',
+   task:'The captain steers slowly out of port. When the boat <b>gets stuck</b>, drag a <b>pole</b> from the shore below onto the brown shoal to mark it.',game:'pole',stamp:['pole','Poles set'],
+   win:'All 3 poles are in place! The boat goes around the shoals and into the lagoon.',
+   why:['Why are the waves smaller inside the lagoon?','Taijiang National Park says a long <b>sandbar</b> shields the <b>lagoon</b> from big waves out at sea. A gap between sandbars is called a <b>tidal inlet</b>. Seawater flows through it as the tide comes in and goes out.'],
+   q:{t:'What do the poles in the water tell boat captains?',o:['Shallow water here. Go around!','Lots of fish here!','You can stop your boat here.'],a:0,hint:'Where did the boat get stuck? That’s where you put the pole.',
+      e:'Right! Poles mark the <b>shoals</b> so boats can steer clear and avoid getting stuck.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Outside the oyster racks',h:'A hungry black porgy',
+   html:'<p>The guide says a <b>black net</b> surrounds the <b>oyster racks</b>. It keeps out a sharp-toothed fish called the <b>black porgy</b>. This fish loves oysters!</p><p>What if there’s a hole in the net? Be a black porgy and swim around to find out.</p><p class="note">For grown-ups: In the February 2026 Yam News report, a tour guide explains that nets around the racks keep out black porgy. These sharp-toothed fish prey on oysters and oyster drills, a kind of sea snail. This was our only source. The holes and repairs are part of the game.</p>',
+   task:'Hold the <b>black porgy</b> and swim around the outside of the net. The net will stop you. Slip through a <b>hole</b> when you find one. Find 3 holes for the captain to patch.',game:'net',stamp:['net','Net mended'],
+   win:'All 3 holes are patched. The net is snug and the black porgy can’t get in!',
+   why:['Why put a net around the oyster racks?','The guide says <b>black porgy</b>, also called black sea bream, have sharp teeth and love oysters. Stretching a black net around the racks keeps these fish out and the oysters safe.'],
+   q:{t:'What does the net keep away from the racks?',o:['Visitors','Boats','Oyster-loving black porgy'],a:2,hint:'What did the fish you just played love to eat?',
+      e:'Right! The net keeps out oyster-loving <b>black porgy</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Racks in the lagoon',h:'Oysters feed themselves',
+   html:'<p>The guide says farmers in Qigu choose from three types of <b>oyster racks</b> based on water depth. There’s a <b>floating rack</b>, an <b>upright rack</b> and a <b>low rack</b>. All three hold strings of oysters in the water.</p><p>Farmers <b>don’t have to feed them</b>. Oysters catch tiny algae in seawater and eat them. That’s called <b>filter feeding</b>.</p><p class="note">For grown-ups: Yam News (Feb. 2026) names bamboo raft, hanging and horizontal racks. TVBS Super Taste also describes three kinds for different depths. Neither gives exact depths, so the game only illustrates the names. FoodNEXT describes oysters filtering algae and organic matter from seawater without added feed. The change in water clarity is illustrative.</p>',
+   task:'The little green dots are food. <b>Hold</b> the screen to open the shell and take in water. When it’s full, <b>let go</b>. Filter the water one sip at a time until it’s clear.',game:'filter',stamp:['oyster','Filter feeding'],
+   win:'The green water is clear! Oysters filter out algae for themselves. The farmer doesn’t need to feed them.',
+   why:['Why don’t oyster farmers need to buy feed?','An <b>oyster</b> grows by <b>filter feeding</b>, catching algae and other tiny bits from the sea. The farmer can save the cost of buying feed.'],
+   q:{t:'Why don’t farmers have to feed their oysters?',o:['Oysters never eat.','They filter algae from seawater to eat.','Black porgy feed them.'],a:1,hint:'Where did those little green dots go?',
+      e:'Right! Oysters use <b>filter feeding</b> to catch tiny algae in the water.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · By the pier',h:'String the shells together',
+   html:'<p>One report says farmers thread <b>oyster shells</b> onto strings and hang them from racks. Baby oysters, called <b>spat</b>, stick to the shells and slowly grow.</p><p>Half-grown oysters sometimes <b>move</b> to a new place to keep growing. After harvest, workers wash and <b>shuck</b> them. That means opening the shells to take out the oysters. It’s hard work, bent over on a low stool for hours.</p><p class="note">For grown-ups: A FoodNEXT report from Dongshi, Chiayi, describes hanging shells to collect spat, moving young oysters to grow elsewhere, then washing and shucking the harvest. Workers bend over low stools for long periods. We couldn’t confirm Qigu’s methods or collection season. The game shows a general example. Shell counts and spat attachment are illustrative.</p>',
+   task:'Drag the <b>oyster shells</b> below onto the string one at a time. Thread 6 shells. Then hold the loop at the top and drag the whole string to the hook on the <b>rack</b>.',game:'string',stamp:['shells','Shells strung'],
+   win:'The shells are hanging! A little later, baby oysters cling to them. That’s how it looks in our game.',
+   why:['Why string oyster shells together?','A report says baby oysters (<b>spat</b>) settle on shells hanging in the sea. Each string becomes a row of tiny homes where young oysters grow.'],
+   q:{t:'Why is shucking oysters such hard work?',o:['Workers run all the time.','They climb very high.','They sit bent over on low stools for hours.'],a:2,hint:'In the last sentence of the story, where are the workers sitting?',
+      e:'Right! Workers spend hours bent over on low stools to shuck oysters.'}},
+  {cam:[110,0,620,620],kick:'Mission complete',h:'Oyster racks in Qigu Lagoon',
+   html:'<p>You marked shoals so the boat could go around, swam like a black porgy to find holes in the net and watched oysters clear the water. Then you strung shells and hung them on a rack. Next time you’re in Qigu, take a boat into the lagoon to see the rows of racks!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SEA='#DDEEF4',W_SAND='#F4ECD8';
+var WORDS={
+  'lagoon':['A sheltered area of seawater between sandbars and land. Taijiang National Park says Qigu Lagoon is Taiwan’s largest.','<rect x="-90" y="-50" width="40" height="100" fill="'+SEA+'"/><path d="M-50 -50Q-40 0 -50 50H90V-50Z" fill="'+LAG+'"/><path d="M-56 -50Q-40 0 -56 50" stroke="'+SAND+'" stroke-width="10" fill="none"/>'+wave(-86,-10,30)+wave(-86,20,30),W_SEA],
+  'sandbar':['A long strip of sand in the sea. Three sandbars protect Qigu Lagoon from large waves.','<rect x="-90" y="-40" width="180" height="80" fill="'+SEA+'"/><path d="M-80 6Q0 -18 80 6Q0 18 -80 6Z" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="2"/>'+wave(-60,-24,40)+wave(10,-28,40),W_SEA],
+  'tidal inlet':['A gap between sandbars where seawater flows in and out.','<rect x="-90" y="-50" width="180" height="100" fill="'+LAG+'"/><path d="M-20 -50Q-10 -30 -20 -12Z" fill="'+SAND+'"/><path d="M-30 -50Q-6 -30 -22 -10L-30 -10Z" fill="'+SAND+'" stroke="'+SAND2+'"/><path d="M-30 50Q-6 30 -22 12L-30 12Z" fill="'+SAND+'" stroke="'+SAND2+'"/><rect x="-90" y="-50" width="60" height="100" fill="'+SEA+'"/><path d="M-70 0H20M8 -10L22 0L8 10" stroke="#2E7AB0" stroke-width="5" fill="none" stroke-linecap="round"/>',W_SEA],
+  'Taijiang Inland Sea':['A broad sea along Tainan’s coast long ago. Qigu Lagoon is part of what remains.','<rect x="-90" y="-50" width="180" height="100" fill="'+LAG+'"/><path d="M40 -50Q20 0 40 50H90V-50Z" fill="'+LAND+'"/>'+boatTop(-20,-6,1.2,0)+wave(-70,24,40,'#5E9CBC'),W_SEA],
+  'oyster racks':['Frames for growing oysters on strings hanging in the water.','<rect x="-90" y="-20" width="180" height="70" fill="'+WATER+'"/>'+rackFloat(0,-16,50,0),W_SEA],
+  'marker poles':['A guide says fishing families set long plastic poles in shallow parts of the river to keep boats from getting stuck.','<rect x="-90" y="-50" width="180" height="100" fill="'+LAG+'"/><ellipse cx="0" cy="20" rx="40" ry="12" fill="'+MUD+'" opacity=".7"/>'+pole(0,20,60)+boatTop(-50,-20,1,0),W_SEA],
+  'black net':['A guide says this net circles the racks out at sea.','<circle r="46" fill="'+LAG+'" stroke="'+NET+'" stroke-width="4" stroke-dasharray="6 2"/>'+[[-14,-10],[14,-10],[-14,10],[14,10]].map(function(q){return '<rect x="'+(q[0]-10)+'" y="'+(q[1]-7)+'" width="20" height="14" fill="'+BAMBOO+'" stroke="'+BAMBOO2+'"/>'}).join(''),W_SEA],
+  'black porgy':['Also called black sea bream. The guide says this fish has sharp teeth and loves oysters.',blackfish(0,0,2.2,1),W_SEA],
+  'floating rack':['A bamboo raft that floats on the water, as described by the guide. The picture is an example.','<rect x="-90" y="-30" width="180" height="80" fill="'+WATER+'"/>'+rackFloat(0,-26,50,0),W_SEA],
+  'upright rack':['A rack with strings hanging straight down, as described by the guide. The picture is an example.','<rect x="-90" y="-20" width="180" height="80" fill="'+WATER+'"/><rect x="-90" y="50" width="180" height="10" fill="'+MUD+'"/>'+rackStand(0,-16,50,0),W_SEA],
+  'low rack':['A rack with strings hung across it, as described by the guide. The picture is an example.','<rect x="-90" y="-40" width="180" height="90" fill="'+WATER+'"/><rect x="-90" y="50" width="180" height="10" fill="'+MUD+'"/>'+rackFlat(0,-40,50,0),W_SEA],
+  'filter feeding':['Filtering tiny algae from seawater and eating them. Oysters get their own food this way.','<rect x="-90" y="-50" width="180" height="100" fill="#CFE6C8"/>'+oyster(0,0,4,.8)+[[-60,-30],[-70,10],[-50,30],[50,-30],[66,20],[40,34]].map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="4" fill="#5E9A3A"/>'}).join('')+'<path d="M-40 0H-26M40 0H26" stroke="#2E7AB0" stroke-width="3"/>',W_SEA]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Qigu Lagoon","Qigu Lagoon"]],"1":[["Qigu Lagoon","Qigu Lagoon"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-oyster';
+var NOTE='For grown-ups: Qigu Lagoon is at the mouth of the Qigu River in Tainan’s Qigu District. Call before visiting to check whether boat tours are running, how to board and what they cost.<br>Sources: Taiwan News, citing Taijiang National Park, on the lagoon, sandbars, tides, fishing and oyster farming. Yam News (February 2026) on a Longhai boat tour. TVBS Super Taste on types of racks. FoodNext on filter feeding, collecting young oysters and handling the harvest in Dongshi, Chiayi. CNA (March 2018) on floating racks off Tainan. The poles, black net and Taiwanese names of the three racks come from one tour report. Sources do not give a specific depth for each type. The farming cycle is a general example, as local dates and growing times were unconfirmed. The shallows, holes, clearing water, young oysters and racks are illustrations. The map is not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var art=wave(30,62,40,'#8CC2D8')+wave(250,62,40,'#8CC2D8')+'<g transform="translate(160 64) scale(1.5)">'+rackFloat(0,0,70,0)+'</g>';
+    setScene(idCard('Oyster Racks','Raising oysters in Qigu Lagoon',art,[['Rack',64,52,112,62],['Strings',252,118,192,112]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：Boats自己慢慢開，卡在淺灘就停；把岸邊的Pole拖到咖啡色的淺灘上插好，Boats才繞過去（3 次） */
+  pole:function(area,i,l){
+    var S=[{x:236},{x:152},{x:68}],k=0,bx=320,mode='run',hold=null,done=false,planted=0;
+    function cy(x){return 90+10*Math.sin(x/35)}
+    S.forEach(function(s){s.y=cy(s.x)});
+    function by(x){var y=cy(x);S.forEach(function(s){if(s.pl&&Math.abs(x-s.x)<44)y+=28*Math.cos((x-s.x)/44*Math.PI/2)});return y}
+    var PILE={x:160,y:170};
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+LAND+'"><rect x="-400" y="30" width="1200" height="122" fill="'+LAG+'"/><rect x="-400" y="152" width="1200" height="100" fill="'+LAND+'"/>'+
+      '<path d="M-400 30H800M-400 152H800" stroke="'+SAND2+'" stroke-width="2"/>'+wave(20,110,30,'#fff')+wave(270,60,30,'#fff')+
+      '<text x="160" y="20" font-size="14" font-weight="700" fill="#5A4E48" text-anchor="middle">Qigu River</text><text x="18" y="126" font-size="13" font-weight="700" fill="#2A4E62" stroke="'+LAG+'" stroke-width="3" paint-order="stroke">Lagoon ←</text>'+
+      '<g id="sg"></g><g id="bg"></g><g id="hg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sg=svg.querySelector('#sg'),bgE=svg.querySelector('#bg'),hg=svg.querySelector('#hg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';
+      S.forEach(function(s){if(s.seen)h+='<ellipse cx="'+s.x+'" cy="'+f1(s.y)+'" rx="20" ry="11" fill="'+MUD+'" opacity=".8"/><ellipse cx="'+(s.x-4)+'" cy="'+f1(s.y-2)+'" rx="8" ry="4" fill="'+MUD2+'" opacity=".6"/>';
+        if(s.seen&&!s.pl&&mode==='stuck')h+='<ellipse cx="'+s.x+'" cy="'+f1(s.y)+'" rx="26" ry="17" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>';
+        if(s.pl)h+=pole(s.x,s.y,40)});
+      sg.innerHTML=h;h='';
+      var y=by(bx),y2=by(bx-4),rot=Math.atan2(y-y2,4)*180/Math.PI;
+      h+=boatTop(bx,y,1.1,-rot);
+      if(mode==='stuck')h+='<text x="'+f1(bx+10)+'" y="'+f1(y-18)+'" font-size="14" font-weight="700" fill="#DB2E27" text-anchor="middle" stroke="'+LAG+'" stroke-width="3" paint-order="stroke">Stuck</text>';
+      bgE.innerHTML=h;h='';
+      // 岸邊的Pole
+      var left=3-planted-(hold?1:0);
+      for(var n=0;n<left;n++)h+='<path d="M'+(PILE.x-26)+' '+(PILE.y-4+n*6)+'H'+(PILE.x+26)+'" stroke="#F2F2EE" stroke-width="4" stroke-linecap="round"/><path d="M'+(PILE.x+26)+' '+(PILE.y-4+n*6)+'l-6 -4v8Z" fill="#DB2E27"/>';
+      if(left>0&&mode==='stuck'&&!hold)h+='<circle cx="'+PILE.x+'" cy="'+PILE.y+'" r="24" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>';
+      if(left>0)h+='<text x="'+(PILE.x+56)+'" y="'+(PILE.y+5)+'" font-size="14" font-weight="700" fill="#5A4E48" text-anchor="middle">Pole</text>';
+      if(hold)h+=pole(hold.x,hold.y,40)+'<circle cx="'+f1(hold.x)+'" cy="'+f1(hold.y)+'" r="4" fill="#DB2E27"/>';
+      hg.innerHTML=h;
+      bar.style.width=(done?100:planted/3*90)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;
+      if(mode==='run'){bx-=dt*42;
+        var s=S[k];
+        if(s&&!s.pl&&bx-20<=s.x+12){mode='stuck';s.seen=true;bx=s.x+40;
+          say(msg,'Glug! Stuck in shallow mud! Drag a pole onto the brown <b>shoal</b> to mark it.')}
+        if(bx<-30){done=true;draw();wait(function(){lvDone(area,i,l,msg,'The boat steered clear of every pole. No more stops!')},300);return false}}
+      draw()});
+    function plant(){var s=S[k];s.pl=true;planted++;k++;mode='run';hold=null;
+      say(msg,planted<3?'The captain sees the pole and goes around the shallows.':'Third pole in! The boat heads for the lagoon.');draw()}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,PILE)<30&&planted<3){if(mode!=='stuck'){say(msg,'Still moving. Watch and wait until it’s <b>stuck</b>.',1);return}
+          hold={x:p.x,y:p.y-20};draw();return}
+        if(mode==='stuck')say(msg,'Drag a <b>pole</b> in the red circle to the brown shallows.',1);return}
+      if(t==='move'&&hold){hold.x=clamp(p.x,10,310);hold.y=clamp(p.y-20,10,180);draw();return}
+      if(t==='up'&&hold){var s=S[k];
+        if(s&&dist(hold,s)<28){plant();return}
+        hold=null;draw();say(msg,'Mark the brown <b>shoal</b> where the boat got stuck, in the red circle.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','When the boat gets stuck, press Enter to plant a pole.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();if(mode==='stuck')plant();else say(msg,'Wait until the boat stops.',1)}});
+    later(function(){if(!planted&&mode==='stuck')say(msg,'Drag the pole to the brown patch ahead of the boat and release.')},9000);
+  },
+
+  /* 第 2 關：當一條black porgy，按住沿著black net外面游，碰到網會被擋住；找到破洞鑽進去，Boats長就Fixed（3 個） */
+  net:function(area,i,l){
+    var C={x:160,y:96},R=58,G=[{a:128},{a:212},{a:328}],F={x:278,y:96},hold=false,done=false,found=0,bump=false,busy=false,moved=0;
+    function ang(p){var a=Math.atan2(C.y-p.y,p.x-C.x)*180/Math.PI;return (a+360)%360}
+    function dA(a,b){var d=Math.abs(a-b)%360;return d>180?360-d:d}
+    function gapAt(a){for(var n=0;n<G.length;n++)if(!G[n].fix&&dA(a,G[n].a)<=11)return G[n];return null}
+    function pt(a,r){var t=a*Math.PI/180;return {x:C.x+r*Math.cos(t),y:C.y-r*Math.sin(t)}}
+    var inner='';[[-28,-16],[0,-16],[28,-16],[-28,8],[0,8],[28,8],[-14,30],[14,30],[-14,-36],[14,-36]].forEach(function(q){inner+='<rect x="'+(C.x+q[0]-10)+'" y="'+(C.y+q[1]-7)+'" width="20" height="14" fill="'+BAMBOO+'" stroke="'+BAMBOO2+'" stroke-width="1.2"/>'});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+LAG+'"><rect x="-400" y="176" width="1200" height="60" fill="'+LAG+'"/>'+
+      wave(20,30,30)+wave(270,170,30)+wave(24,160,30)+inner+'<g id="ng"></g><g id="fg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ng=svg.querySelector('#ng'),fg=svg.querySelector('#fg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';
+      // black net：一小段一小段畫，破洞的地方空著；Fixed的地方是新的網
+      for(var a=0;a<360;a+=4){var g=null,fx=null;G.forEach(function(q){if(dA(a+2,q.a)<9){if(q.fix)fx=q;else g=q}});
+        if(g)continue;var p1=pt(a,R),p2=pt(a+4,R);
+        h+='<path d="M'+f1(p1.x)+' '+f1(p1.y)+'L'+f1(p2.x)+' '+f1(p2.y)+'" stroke="'+(fx?'#6C2024':NET)+'" stroke-width="'+(fx?4:3)+'" stroke-linecap="round"/>';
+        if(a%8===0){var p3=pt(a,R-4),p4=pt(a,R+4);h+='<path d="M'+f1(p3.x)+' '+f1(p3.y)+'L'+f1(p4.x)+' '+f1(p4.y)+'" stroke="'+NET+'" stroke-width="1.4"/>'}}
+      G.forEach(function(q){if(q.fix){var p=pt(q.a,R+16);h+='<text x="'+f1(p.x)+'" y="'+f1(p.y+5)+'" font-size="13" font-weight="700" fill="#3F6B2E" text-anchor="middle" stroke="'+LAG+'" stroke-width="3" paint-order="stroke">Fixed</text>'}});
+      ng.innerHTML=h;
+      var dir=F.x<C.x?1:-1;
+      fg.innerHTML=blackfish(F.x,F.y,.9,dir)+(!hold&&!done&&!busy?'<circle cx="'+f1(F.x)+'" cy="'+f1(F.y)+'" r="26" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>':'');
+      bar.style.width=(done?100:found/3*90)+'%'}
+    draw();
+    function enter(g){busy=true;hold=false;found++;var p=pt(g.a,R-26);F.x=p.x;F.y=p.y;draw();
+      say(msg,found<3?'A hole! The porgy slipped in to eat the oysters. Quick, patch the net!':'Third hole found! The captain patches it.');
+      wait(function(){g.fix=true;var q=pt(g.a,R+36);F.x=clamp(q.x,20,300);F.y=clamp(q.y,20,170);busy=false;draw();
+        if(found>=3){done=true;draw();lvDone(area,i,l,msg,'No holes left! The fish swam all the way around and couldn’t get in.');return}
+        say(msg,'Fixed! Holes left: '+(3-found)+' more. Keep looking around the net.')},1100)}
+    function moveTo(p){var x=clamp(p.x,16,304),y=clamp(p.y,16,174),q={x:x,y:y},r=dist(q,C),a=ang(q),g=gapAt(a);
+      if(g&&r<R-16){enter(g);return}
+      if(!g&&r<R+12){var c=pt(a,R+12);x=c.x;y=c.y;if(!bump){bump=true;say(msg,'The <b>black net</b> blocks the way. Follow it to find a hole.',1)}}
+      else if(r>R+20)bump=false;
+      F.x=x;F.y=y;moved++;draw()}
+    drag(svg,function(t,p){if(done||busy)return;
+      if(t==='down'){if(dist(p,F)<30){hold=true;draw();return}say(msg,'Drag the <b>black porgy</b> inside the red circle to make it swim.',1);return}
+      if(t==='move'&&hold){moveTo(p);return}
+      if(t==='up'&&hold){hold=false;draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to guide the fish to the next hole.');
+    svg.addEventListener('keydown',function(e){if(done||busy)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var g=G.filter(function(q){return !q.fix})[0];if(g)enter(g)}});
+    later(function(){if(!moved)say(msg,'Guide the <b>black porgy</b> on the right slowly around the outside of the net.')},8000);
+  },
+
+  /* 第 3 關：三種Racks，按住讓蚵張開殼Filter（綠色小點被吸過去），裝滿了放開；一口一口把海水濾乾淨 */
+  filter:function(area,i,l){
+    var O=[],D=[],open=0,hold=false,full=false,eat=0,eaten=0,gulps=0,done=false,puff=0,N=30,CAP=6,WIN=26;
+    [35,55,75].forEach(function(x,j){for(var k=0;k<4;k++)O.push({x:x+(k%2?3:-3)+(j-1)*0,y:44+12+k*15})});
+    [142,160,178].forEach(function(x){for(var k=0;k<4;k++)O.push({x:x+(k%2?3:-3),y:30+12+k*15})});
+    [243,265,287].forEach(function(x){for(var k=0;k<3;k++)O.push({x:x+(k%2?3:-3),y:112+12+k*14})});
+    var seed=7;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+    for(var n=0;n<N;n++)D.push({x:10+rnd()*300,y:48+rnd()*118,ph:rnd()*6,on:true});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#B8D8A0"><rect id="wt" x="-400" y="40" width="1200" height="140" fill="#B8D8A0"/><rect x="-400" y="170" width="1200" height="80" fill="'+MUD+'"/>'+
+      '<path d="M-400 40H800" stroke="#fff" stroke-width="2"/><path d="M107 12V170M213 12V170" stroke="#8A7A70" stroke-width="1.2" stroke-dasharray="4 4"/>'+
+      '<g id="rk"></g><g id="dg"></g>'+
+      [['floating rack',55],['upright rack',160],['low rack',265]].map(function(q){return '<text x="'+q[1]+'" y="186" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" stroke="'+MUD2+'" stroke-width="3" paint-order="stroke">'+q[0]+'</text>'}).join('')+
+      '<text x="160" y="14" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">Three oyster racks</text><g id="mg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rk=svg.querySelector('#rk'),dg=svg.querySelector('#dg'),mg=svg.querySelector('#mg'),wt=svg.querySelector('#wt');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function mix(a,b,t){var A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),r=0;return '#'+[16,8,0].map(function(sh){var x=Math.round(((A>>sh)&255)*(1-t)+((B>>sh)&255)*t);return ('0'+x.toString(16)).slice(-2)}).join('')}
+    function draw(){
+      rk.innerHTML=rackFloat(55,40,170,open)+rackStand(160,40,170,open)+rackFlat(265,40,170,open);
+      var h='';D.forEach(function(d){if(d.on)h+='<circle cx="'+f1(d.x)+'" cy="'+f1(d.y)+'" r="3.4" fill="#4E8A2E" stroke="#3A6A20" stroke-width=".8"/>'});
+      if(puff>0)O.forEach(function(o,j){if(j%3===0)h+='<path d="M'+f1(o.x+8)+' '+f1(o.y)+'h'+f1(10*puff)+'" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="'+f1(puff)+'"/>'});
+      dg.innerHTML=h;
+      // 這一口裝了多少
+      h='<rect x="252" y="'+(46)+'" width="56" height="12" rx="6" fill="#fff" stroke="#8A7A70"/><rect x="252" y="46" width="'+f1(56*eat/CAP)+'" height="12" rx="6" fill="'+(full?'#DB2E27':'#4E8A2E')+'"/><text x="280" y="74" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">'+(full?'Let go':hold?'Filter':'Hold')+'</text>';
+      mg.innerHTML=h;
+      var wc=mix('#B8D8A0','#BFE0EC',Math.min(1,eaten/WIN));wt.setAttribute('fill',wc);svg.style.background=wc;
+      bar.style.width=(done?100:Math.min(1,eaten/WIN)*90)+'%'}
+    draw();
+    anim(function(dt){var t=performance.now()/1000;
+      open+=((hold&&!done?1:0)-open)*Math.min(1,dt*10);puff=Math.max(0,puff-dt*1.5);
+      D.forEach(function(d){if(!d.on)return;var best=null,bd=42;
+        if(hold&&!full&&open>.5)O.forEach(function(o){var q=dist(d,o);if(q<bd){bd=q;best=o}});
+        if(best){var v=70*dt/Math.max(bd,1);d.x+=(best.x-d.x)*Math.min(1,v);d.y+=(best.y-d.y)*Math.min(1,v);
+          if(dist(d,best)<6){d.on=false;eat++;eaten++;if(eat>=CAP&&!full){full=true;say(msg,'Full! <b>Let go</b> so the shell closes and clear water comes out.')}}}
+        else{d.x+=dt*22;d.y+=Math.sin(t*1.3+d.ph)*dt*6;if(d.x>314)d.x=6;d.y=clamp(d.y,48,166)}});
+      if(!done&&eaten>=WIN&&!hold){done=true;D.forEach(function(d){d.on=false});draw();lvDone(area,i,l,msg,'The seawater is clean!');return false}
+      draw()});
+    function release(){if(!hold)return;hold=false;if(eat>0){gulps++;puff=1;
+        if(eaten>=WIN)say(msg,'Last sip out! The water is clear.');
+        else say(msg,'Clean water out! Sip number '+gulps+'. Green dots left: '+D.filter(function(d){return d.on}).length+' more. <b>Hold</b> for another sip.')}
+      else say(msg,'Too quick! Hold longer and wait for the green dots to move in.',1);
+      eat=0;full=false}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){hold=true;if(!full)say(msg,'Shell open! In come the green dots…');return}
+      if(t==='up')release()});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to open the shell. Press again to close it.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();if(hold)release();else hold=true}});
+    later(function(){if(!gulps&&!hold)say(msg,'<b>Hold</b> the screen to open the shell.')},8000);
+  },
+
+  /* 第 4 關：把蚵殼一個一個拖到繩子上串起來（6 個），再按住繩子上面的圈圈，把整串拖到Racks的掛鉤吊好 */
+  string:function(area,i,l){
+    var RX=60,TOP=22,HOOK={x:246,y:50},SH=[[110,136],[142,132],[166,150],[110,166],[140,160],[162,178]].map(function(q){return {x:q[0],y:q[1],hx:q[0],hy:q[1]}});
+    var on=0,hold=null,phase=1,H={x:RX,y:TOP},hung=false,done=false,spat=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF6F8"><rect x="-400" y="80" width="1200" height="200" fill="'+WATER+'"/>'+wave(200,96,30,'#fff')+wave(256,130,30,'#fff')+
+      '<rect x="-400" y="118" width="576" height="200" fill="#C8B898"/><path d="M-400 118H176V300" stroke="#8A7A62" stroke-width="2" fill="none"/>'+[136,156,176].map(function(y){return '<path d="M-400 '+y+'H176" stroke="#A89878" stroke-width="1"/>'}).join('')+
+      '<path d="M196 190V44M296 190V44" stroke="'+BAMBOO2+'" stroke-width="5"/><path d="M188 46H304" stroke="'+BAMBOO+'" stroke-width="7" stroke-linecap="round"/>'+
+      '<path d="M'+HOOK.x+' 46v8q0 6 -6 6" stroke="#5A4E48" stroke-width="2.4" fill="none"/>'+
+      '<text x="246" y="30" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">Rack</text><text x="70" y="186" font-size="14" font-weight="700" fill="#5A4A3A" text-anchor="middle">Pier</text>'+
+      '<path d="M30 18H76M36 18V118" stroke="#8A6A4A" stroke-width="4"/>'+
+      '<g id="rg"></g><g id="cg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rg=svg.querySelector('#rg'),cg=svg.querySelector('#cg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function shell(x,y,lit){return '<g transform="translate('+f1(x)+' '+f1(y)+')"><ellipse rx="12" ry="8" fill="'+SHELL+'" stroke="'+(lit?'#DB2E27':SHELL2)+'" stroke-width="'+(lit?2.2:1.4)+'"/><path d="M-7 -2Q0 -6 7 -2M-8 2Q0 -2 8 2" stroke="'+SHELL2+'" stroke-width=".8" fill="none"/><circle r="1.6" fill="#5A4E48"/></g>'}
+    function draw(){var h='',ox=H.x-RX,oy=H.y-TOP;
+      // 繩子和串好的殼
+      h+='<path d="M'+f1(H.x)+' '+f1(H.y+6)+'V'+f1(H.y+140)+'" stroke="#6A5A48" stroke-width="2"/><circle cx="'+f1(H.x)+'" cy="'+f1(H.y)+'" r="6" fill="none" stroke="#6A5A48" stroke-width="2.4"/><circle cx="'+f1(H.x)+'" cy="'+f1(H.y+142)+'" r="3" fill="#6A5A48"/>';
+      for(var n=0;n<on;n++){var y=H.y+128-n*20;h+=shell(H.x,y);
+        if(spat)for(var m=0;m<3;m++)h+='<circle cx="'+f1(H.x-6+m*6)+'" cy="'+f1(y-1+(m%2)*2)+'" r="'+f1(2.4*spat)+'" fill="#5A4A38" stroke="#fff" stroke-width=".8"/>'}
+      if(phase===1&&!hold)h+='<rect x="'+(RX-26)+'" y="'+(TOP+10)+'" width="52" height="'+(128-on*20)+'" rx="10" fill="none" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="4 3" opacity=".7"/>';
+      if(phase===2&&!hung&&!hold)h+='<circle cx="'+f1(H.x)+'" cy="'+f1(H.y)+'" r="18" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>';
+      if(phase===2&&!hung)h+='<circle cx="'+HOOK.x+'" cy="'+(HOOK.y+6)+'" r="16" fill="none" stroke="#BD9558" stroke-width="2" stroke-dasharray="4 3"/>';
+      rg.innerHTML=h;h='';
+      SH.forEach(function(c){if(!c.used&&c!==hold)h+=shell(c.x,c.y)});if(phase===1&&hold&&hold.hx!==undefined)h+=shell(hold.x,hold.y,1);
+      cg.innerHTML=h;bar.style.width=(done?100:(on+(hung?2:0))/8*90)+'%'}
+    draw();
+    function thread(c){c.used=true;on++;
+      if(on<6)say(msg,'A shell slid down the string! ('+on+' in all.)');
+      else{phase=2;say(msg,'All 6 shells threaded! Drag the <b>loop</b> to the hook on the rack on the right.')}}
+    function hang(){hung=true;H.x=HOOK.x;H.y=HOOK.y;hold=null;draw();say(msg,'The shells hang in seawater. After a while…');
+      anim(function(dt){spat=Math.min(1,spat+dt*.8);draw();if(spat>=1){done=true;draw();wait(function(){lvDone(area,i,l,msg,'Baby oysters are clinging to the shells!')},500);return false}})}
+    drag(svg,function(t,p){if(done||hung)return;
+      if(t==='down'){
+        if(phase===1){var b=null,bd=24;SH.forEach(function(c){if(c.used)return;var d=dist(p,c);if(d<bd){bd=d;b=c}});
+          if(!b){say(msg,'Drag a <b>shell</b> from the pier to the string on the left.',1);return}hold=b;b.x=p.x;b.y=p.y-20;draw();return}
+        if(dist(p,H)<28){hold=H;draw();return}
+        say(msg,'Drag the <b>loop</b> in the red outline to the hook.',1);return}
+      if(t==='move'&&hold){if(phase===1){hold.x=clamp(p.x,10,310);hold.y=clamp(p.y-20,10,180)}else{H.x=clamp(p.x,20,300);H.y=clamp(p.y-20,10,60)}draw();return}
+      if(t==='up'&&hold){var c=hold;hold=null;
+        if(phase===1){if(Math.abs(c.x-RX)<30&&c.y>TOP&&c.y<TOP+150){thread(c);draw();return}
+          c.x=c.hx;c.y=c.hy;draw();say(msg,'Line it up with the <b>string</b> in the red outline on the left.',1);return}
+        if(dist(H,HOOK)<30){hang();return}
+        H.x=RX;H.y=TOP;draw();say(msg,'Hang it on the hook in the gold circle on the <b>rack</b> to the right.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to thread a shell. After six, press Enter again to hang the string.');
+    svg.addEventListener('keydown',function(e){if(done||hung)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      if(phase===1){var c=SH.filter(function(q){return !q.used})[0];if(c)thread(c);draw()}else hang()}});
+    later(function(){if(!on)say(msg,'Drag a <b>shell</b> to the string on the left and let go.')},8000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

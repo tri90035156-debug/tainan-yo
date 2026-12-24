@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>釈迦頭ミッション・台南のくだもの</title>
+<meta name="description" content="帰仁のおじさんと水を注いで崙頂里の砂地を見つけよう。太い枝を切り、細い筆で受粉。実を減らす日、袋をかける日、収穫日を決め、うろこの間の色を見て収穫。温度を選び2日でやわらかくしよう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/sugarapple.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/sugarapple.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/sugarapple.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/sugarapple.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/sugarapple.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/sugarapple.html">
+<meta property="og:title" content="釈迦頭ミッション・台南のくだもの">
+<meta property="og:description" content="帰仁のおじさんと水を注いで崙頂里の砂地を見つけよう。太い枝を切り、細い筆で受粉。実を減らす日、袋をかける日、収穫日を決め、うろこの間の色を見て収穫。温度を選び2日でやわらかくしよう。">
+<meta property="og:image" content="https://tainanyo.tw/img/sugarapple.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="釈迦頭ミッション・台南のくだもの">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"釈迦頭ミッション","url":"https://tainanyo.tw/ja/sugarapple.html","description":"帰仁のおじさんと水を注いで崙頂里の砂地を見つけよう。太い枝を切り、細い筆で受粉。実を減らす日、袋をかける日、収穫日を決め、うろこの間の色を見て収穫。温度を選び2日でやわらかくしよう。","inLanguage":"ja","image":"https://tainanyo.tw/img/sugarapple.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/sugarapple.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"歸仁（臺南市歸仁區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"歸仁區"},"geo":{"@type":"GeoCoordinates","latitude":22.9514,"longitude":120.2941}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>釈迦頭ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="帰仁の釈迦頭畑の絵地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="実るころと剪定後を切りかえる"><button type="button" data-era="now" aria-pressed="true">実るころ</button><button type="button" data-era="past" aria-pressed="false">枝切り後</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#EDE6CF',SAND='#E6D2A2',SAND2='#C4A870',CLAY='#A8724A',CLAY2='#7A4E30',MIX='#C89A68',GRN='#6FA84A',GRN2='#4E8A34',LEAF='#5E9A44',LEAF2='#3E7030',BARK='#8A6446',BARK2='#5E4230';
+var SA='#8DBF6A',SA2='#4E7A3A',RIPE='#C8D88A',CREAM='#F2E0A6',WATER='#8EC5E0',WATER2='#5EA0C8',WALL='#F2EADA',ROOF='#B84A3A',PAPER='#F6F2E6',PAPER2='#C8BC9E';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 一顆釋迦：x,y 中心、r 半徑；o.ripe 熟了（うろこ淺綠黃、みぞ奶黃）、o.open みぞ裂開的程度 0~1、o.bag 套著紙袋
+function sa(x,y,r,o){o=o||{};var op=o.open||0,g='<g transform="translate('+f1(x)+' '+f1(y)+')">';
+  if(o.bag)return g+'<path d="M'+f1(-r*1.05)+' '+f1(-r*1.2)+'H'+f1(r*1.05)+'L'+f1(r*1.15)+' '+f1(r*1.1)+'H'+f1(-r*1.15)+'Z" fill="'+PAPER+'" stroke="'+PAPER2+'" stroke-width="1.4" stroke-linejoin="round"/><path d="M'+f1(-r*.9)+' '+f1(-r*.9)+'H'+f1(r*.9)+'" stroke="'+PAPER2+'" stroke-width="1.2"/><path d="M0 '+f1(-r*1.2)+'V'+f1(-r*1.6)+'" stroke="'+BARK+'" stroke-width="2.4"/></g>';
+  var gr=o.ripe?CREAM:SA2,sc=o.ripe?RIPE:SA,sc2=o.ripe?'#9AAE5E':'#5E8E44';
+  g+='<path d="M0 '+f1(-r*1.12)+'V'+f1(-r*1.5)+'" stroke="'+BARK+'" stroke-width="'+f1(Math.max(1.6,r*.12))+'" stroke-linecap="round"/>';
+  // 外形：上面圓、下面稍微尖（像愛心倒過來）
+  g+='<path d="M0 '+f1(-r*1.05)+'C'+f1(r*.9)+' '+f1(-r*1.1)+' '+f1(r*1.15)+' '+f1(-r*.1)+' '+f1(r*.7)+' '+f1(r*.6)+'C'+f1(r*.4)+' '+f1(r)+' '+f1(r*.1)+' '+f1(r*1.08)+' 0 '+f1(r*1.1)+'C'+f1(-r*.1)+' '+f1(r*1.08)+' '+f1(-r*.4)+' '+f1(r)+' '+f1(-r*.7)+' '+f1(r*.6)+'C'+f1(-r*1.15)+' '+f1(-r*.1)+' '+f1(-r*.9)+' '+f1(-r*1.1)+' 0 '+f1(-r*1.05)+'Z" fill="'+gr+'" stroke="'+sc2+'" stroke-width="'+f1(Math.max(1,r*.06))+'"/>';
+  var d=r*.36,sr=d*(.58-op*.14);
+  for(var j=-3;j<=3;j++)for(var k=-3;k<=3;k++){var px=k*d+(j%2?d/2:0),py=j*d*.86;
+    var ex=px/(r*.92),ey=py<0?py/(r*.95):py/(r*1.0);if(ex*ex+ey*ey>.82)continue;
+    g+='<circle cx="'+f1(px)+'" cy="'+f1(py)+'" r="'+f1(sr)+'" fill="'+sc+'" stroke="'+sc2+'" stroke-width="'+f1(Math.max(.6,r*.03))+'"/>'}
+  g+='<ellipse cx="'+f1(-r*.38)+'" cy="'+f1(-r*.45)+'" rx="'+f1(r*.18)+'" ry="'+f1(r*.1)+'" fill="#fff" opacity=".35"/>';
+  return g+'</g>'}
+// 一片釋迦葉子（長橢圓）
+function lf(x,y,a,s,c){s=s||1;return '<ellipse cx="'+f1(x)+'" cy="'+f1(y)+'" rx="'+f1(9*s)+'" ry="'+f1(4.2*s)+'" transform="rotate('+f1(a)+' '+f1(x)+' '+f1(y)+')" fill="'+(c||LEAF)+'" stroke="'+LEAF2+'" stroke-width=".9"/>'}
+// 一棵釋迦樹：x,y 是樹根的位置；o.bare 剪過、葉子掉光；o.fruit 掛幾顆果子；o.bag 果子袋かけ
+function tree(x,y,s,o){o=o||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<path d="M0 0V-26M0 -26L-22 -48M0 -26L20 -50M0 -26L2 -56M-22 -48L-34 -58M20 -50L34 -58" stroke="'+BARK+'" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  if(!o.bare){h+='<ellipse cx="0" cy="-58" rx="44" ry="26" fill="'+LEAF+'" stroke="'+LEAF2+'" stroke-width="1.4"/><ellipse cx="-14" cy="-64" rx="18" ry="10" fill="#7AB456" opacity=".7"/>';
+    if(o.fruit)[[-24,-38],[18,-40],[0,-34],[30,-52]].slice(0,o.fruit).forEach(function(p){h+=sa(p[0],p[1],6,{bag:o.bag})})}
+  else h+='<path d="M-34 -58l-4 -6M34 -58l4 -6M2 -56l-2 -8M-22 -48l-8 -2M20 -50l8 -2" stroke="'+BARK+'" stroke-width="2.4" stroke-linecap="round"/>';
+  return h+'</g>'}
+// 一朵釋迦的花（往下垂）：st='m' 花粉出來了（花瓣張開、黃黃的花粉）、'f' めしべ正在等花粉（花瓣微微張開、看得到柱頭）、'ok' 塗好了
+function flw(x,y,s,st){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<path d="M0 -20V-4" stroke="'+GRN2+'" stroke-width="2.6" stroke-linecap="round"/>';
+  var sp=st==='m'?34:12,P='#D8E09A',P2='#9AA858';
+  [-1,0,1].forEach(function(k){var a=k*sp;h+='<path d="M0 -2C-6 6 -6 20 0 30C6 20 6 6 0 -2Z" transform="rotate('+a+')" fill="'+P+'" stroke="'+P2+'" stroke-width="1.2"/>'});
+  if(st==='m'){h+='<circle cx="0" cy="4" r="6" fill="#F2C440" stroke="#C8962A" stroke-width="1"/>';for(var j=0;j<7;j++)h+='<circle cx="'+f1(Math.cos(j)*8)+'" cy="'+f1(10+Math.sin(j*1.7)*4+j)+'" r="1.6" fill="#F2C440"/>'}
+  else h+='<circle cx="0" cy="6" r="4.6" fill="'+(st==='ok'?'#F2C440':'#F4F0E0')+'" stroke="#A8A070" stroke-width="1.2"/><circle cx="-1.6" cy="5" r="1" fill="#C8C090"/><circle cx="1.6" cy="7" r="1" fill="#C8C090"/>';
+  return h+'</g>'}
+// 細い筆（筆尖朝上；x,y 是筆尖）；pol 筆尖沾了花粉
+function brush(x,y,pol){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate(18)"><path d="M-2.4 0Q0 -4 2.4 0L3 10H-3Z" fill="'+(pol?'#F2C440':'#E8E0D0')+'" stroke="#8A7A60" stroke-width="1"/><rect x="-3.4" y="10" width="6.8" height="6" fill="#B8B8B8" stroke="#7A7A7A" stroke-width=".8"/><rect x="-2.6" y="16" width="5.2" height="34" rx="2" fill="#B8542E" stroke="#7A3418" stroke-width=".8"/></g>'}
+// 從旁邊看的人
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hat?'<path d="M-13 -42Q0 -56 13 -42Z" fill="#E8D49A" stroke="#B8A06A"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="#3A2E28"/>';
+  return h+'</g>'}
+// 文化中心的房子（示意）
+function hall(x,y,s){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<rect x="-46" y="-40" width="92" height="40" fill="'+WALL+'" stroke="#B8A888" stroke-width="1.4"/><path d="M-52 -40L0 -60L52 -40Z" fill="'+ROOF+'" stroke="#8A3428" stroke-width="1.2" stroke-linejoin="round"/>';
+  for(var k=0;k<4;k++)h+='<rect x="'+(-38+k*21)+'" y="-32" width="12" height="12" fill="#CFE6EE" stroke="#9AB0B8"/>';
+  h+='<rect x="-10" y="-18" width="20" height="18" fill="#9AB0B8"/>';
+  h+='<path d="M-60 0V-24M60 0V-24" stroke="#8A7A70" stroke-width="2"/><path d="M-60 -24l10 4l-10 4M60 -24l10 4l-10 4" fill="#DB2E27"/>';
+  return h+'</g>'}
+// 小坑的剖面：x 中間、y 地面；c 土的顏色；lv 水的高度 0~1
+function pit(x,y,c,c2,lv){var w=34,d=40,h='<path d="M'+(x-w)+' '+y+'L'+(x-w+8)+' '+(y+d)+'H'+(x+w-8)+'L'+(x+w)+' '+y+'Z" fill="'+c2+'" opacity=".55"/>';
+  if(lv>0){var t=y+d-d*lv,k=(t-y)/d*8;h+='<path d="M'+f1(x-w+k)+' '+f1(t)+'L'+(x-w+8)+' '+(y+d)+'H'+(x+w-8)+'L'+f1(x+w-k)+' '+f1(t)+'Z" fill="'+WATER+'" stroke="'+WATER2+'" stroke-width="1"/>'}
+  return h}
+var ICON={
+  pit:'<path d="M-11 -2H11M-8 -2L-5 9H5L8 -2" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 -11Q4 -6 4 -4A4 4 0 0 1 -4 -4Q-4 -6 0 -11Z" fill="#fff"/>',
+  cut:'<circle cx="-6" cy="7" r="3.4" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="6" cy="7" r="3.4" fill="none" stroke="#fff" stroke-width="1.9"/><path d="M-4 4L7 -11M4 4L-7 -11" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>',
+  brush:'<path d="M-8 9L6 -5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M6 -5Q11 -12 11 -11Q12 -6 8 -3Z" fill="#fff"/>',
+  bag:'<path d="M-8 -6H8L9 10H-9Z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path d="M0 -6V-11" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><path d="M-6 -2H6" stroke="#fff" stroke-width="1.4"/>',
+  fruit:'<path d="M0 -9C8 -9 10 0 6 5C3 9 1 10 0 10C-1 10 -3 9 -6 5C-10 0 -8 -9 0 -9Z" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="-3" cy="-3" r="1.6" fill="#fff"/><circle cx="3" cy="-3" r="1.6" fill="#fff"/><circle cx="0" cy="3" r="1.6" fill="#fff"/><path d="M0 -9V-12" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>',
+  temp:'<path d="M-2.4 4V-9A2.4 2.4 0 0 1 2.4 -9V4" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="0" cy="7" r="4.4" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="0" cy="7" r="2" fill="#fff"/><path d="M6 -6H9M6 -1H9" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF4EE" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="170" width="1200" height="60" fill="'+SAND+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EAF4EE" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="22" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#EAF4EE" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="188" font-size="14" font-weight="700" fill="#5A4A3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：歸仁南邊崙頂里一帶的釋迦果園（果園的位置是示意，不是哪一家），右上是帰仁文化センター（釋迦節的會場）。
+// 「実るころ」（地圖一開始的樣子）樹上掛著袋かけ的釋迦；「枝切り後」樹剪過、葉子掉光
+var STOPS=[{lv:1,n:'砂の土',x:220,y:330,k:'soil'},{lv:2,n:'枝切り',x:390,y:320,k:'prune'},{lv:3,n:'受粉',x:230,y:450,k:'flower'},{lv:4,n:'摘果と袋',x:410,y:440,k:'bag'},{lv:5,n:'収穫',x:320,y:530,k:'pick'},{lv:6,n:'帰仁文化センター',x:600,y:180,k:'hall'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='soil')return t+'<rect x="-40" y="0" width="80" height="18" fill="'+SAND+'"/>'+pit(0,0,SAND,SAND2,.5)+'</g>';
+  if(s.k==='prune')return t+tree(0,18,.6,{bare:1})+'</g>';
+  if(s.k==='flower')return t+'<path d="M-30 -14H30" stroke="'+BARK+'" stroke-width="3"/>'+flw(-14,-4,.7,'m')+flw(14,-4,.7,'f')+'</g>';
+  if(s.k==='bag')return t+tree(0,18,.6,{fruit:4,bag:1})+'</g>';
+  if(s.k==='pick')return t+tree(-14,18,.5,{fruit:3})+'<path d="M10 4H38L34 18H14Z" fill="#C8A060" stroke="#8A6A3A" stroke-width="1.2"/>'+sa(20,0,5,{ripe:1})+sa(30,1,5,{ripe:1})+'</g>';
+  return t+hall(0,18,.7)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 沙沙的果園地
+  h+='<path d="M130 270Q300 250 500 280Q520 420 480 590Q300 610 150 580Q120 420 130 270Z" fill="'+SAND+'" stroke="#D8C08A" stroke-width="4"/>';
+  // 路
+  h+='<path d="M-400 236H1200M530 -300V900" stroke="#D8D0C0" stroke-width="26"/><path d="M-400 236H1200M530 -300V900" stroke="#fff" stroke-width="2" stroke-dasharray="14 12"/>';
+  h+='<g id="deco"></g>';
+  h+='<text x="545" y="300" font-size="13" fill="#8A7A70">町へ</text>';
+  // 路線
+  h+='<path d="M220 330Q300 300 390 320Q320 400 230 450Q320 420 410 440Q380 500 320 530Q560 420 600 180" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('帰仁の釈迦頭畑',300,120,24,'#6C2024');
+  h+=T('台南市帰仁区崙頂里の近く',300,140,14,'#8A7A70');
+  h+='<g transform="translate(600 440)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+=T('イメージ図です（実際の縮尺ではありません）',330,188,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+38)+'" cy="'+(s.y-38)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+38)+'" y="'+(s.y-33.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){
+  var p='',q='',R=rnd(11);
+  for(var y=300;y<580;y+=44)for(var x=160;x<490;x+=46){var dx=(R()-.5)*8,yy=y+(R()-.5)*6;
+    if(Math.hypot((x-130)*.5,0)<0||STOPS.some(function(t){return Math.hypot(t.x-x,t.y-yy)<62}))continue;
+    if(x<150||y>560&&(x<180||x>470))continue;
+    q+=tree(x+dx,yy,.36,{fruit:3,bag:1});p+=tree(x+dx,yy,.36,{bare:1})}
+  q+=person(180,400,.7,'#3E7EA8',{hat:1});p+=person(180,400,.7,'#3E7EA8',{hat:1});
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'<text x="330" y="168" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">枝を切って葉を落とすと数日で芽が出るよ</text></g><g id="now">'+q+'<text x="330" y="168" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">実るころは紙袋をかけるよ</text></g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[110,24,620,620],kick:'釈迦頭ミッション',h:'帰仁の釈迦頭畑',
+   html:'<p><b>帰仁（グイレン）</b>は台湾西部でいちばんの<b>大目釈迦頭</b>の産地。南の<b>崙頂里</b>の実は大きくて香りがよく、<b>7月</b>ごろからお店に並ぶよ。</p><p>花から食べられる実になるまで、やることがいっぱい。<b>農業部の試験場</b>の教材で、<b>大目<ruby>釈迦頭<rt>しゃかとう</rt></ruby></b>の育て方を見よう。</p><p class="task">帰仁で釈迦頭を育てるおじさんと、畑から文化センターへ。クリアするたびにスタンプがもらえるよ！</p>',
+   after:'<p class="note">右上の<b>枝切り後と実るころ</b>で同じ畑を見くらべよう。<br>おうちの方へ：畑は私有地です。見学や収穫は必ず許可を得てください。台東区農業改良場の教材に基づく一般的な方法で、特定の農家の手順ではありません。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・崙頂里',h:'砂の土',
+   html:'<p>おじさんの手から土がさらさら落ちるよ。<b>農業部の食農サイト</b>によると崙頂里は水はけのよい<b>砂地</b>。日当たりがよく、山から熱く乾いた風が来る<b>フェーン現象</b>もないよ。</p><p class="note">おうちの方へ：農業部食農教育サイト「帰仁四宝」2024年（砂地、排水、日照、風）。3つの穴と秒数はゲーム用で、実際の作業とは異なります。</p>',
+   task:'3つの穴にちがう土を入れたよ。<b>穴をタップ</b>すると水を注ぐよ。全部試して、いちばん早く水が引く穴を探そう。',game:'drain',stamp:['pit','砂地を発見'],
+   win:'砂地はすぐに水が引くね。崙頂里も水がたまりにくいよ。',
+   why:['なぜよく育つの？','崙頂里は<b>砂地</b>で水はけと<b>日当たり</b>がよく、熱い山風もないよ。1989年から農会が栽培を広めたよ。大きな実は<b>台湾の1斤半</b>、約900グラムにもなるよ。'],
+   q:{t:'砂地のよいところは？',o:['雨水がすぐ引く','ねばって焼き物ができる','水がずっとたまる'],a:0,hint:'水がいちばん早く引いたのは？',
+      e:'正解！砂地は<b>水はけ</b>がいいよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・枝切り',h:'太い枝を短くしよう',
+   html:'<p>年2回とれるよ。<b>冬</b>にしっかり切ると新しい枝に花がさいて<b>夏</b>に収穫。<b>夏</b>にまた切ると<b>冬</b>にとれるよ。</p><p>夏は内側の下の方で<b>太く元気な枝</b>を短くして葉を取るよ。これが<b>切り返し</b>。切り口の横に<b>7～10日</b>で芽が出るよ。</p><p class="note">おうちの方へ：台東区農業改良場2024年教材と農業部生産予測。2月～3月上旬に強く切り全葉を落とすと7～10月に収穫。6～9月に内側や下の充実した側枝や春枝を短くして葉を取ると7～10日で発芽し冬に収穫。帰仁での個別の方法は未確認。枝は例です。</p>',
+   task:'<b>内側の下の方</b>の<b>太い枝</b>を3本タップ。細い枝や外側の高い枝は残そう。',game:'prune',stamp:['cut','枝切り完了'],
+   win:'3本切って葉も取ったね！7～10日で芽が出るよ。',
+   why:['切るとどうして花がさくの？','花は<b>新しい枝</b>にさくよ。夏に切ると<b>7～10日</b>で芽が出て、花がさき実がなるよ。切る時期で収穫のころが決まるんだ。'],
+   q:{t:'夏に切ると芽が出るまでどれくらい？',o:['1年','約7～10日','1時間'],a:1,hint:'芽が出るまで何日だったかな？',
+      e:'正解！約<b>7～10日</b>だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・花',h:'受粉を手伝おう',
+   html:'<p>新しい枝に花がさいたよ。花粉を受け取る<b>めしべ</b>が先に育ち、<b>1～2日</b>後に花粉が出るよ。</p><p>人が花粉を運んで手伝うのが<b><ruby>人工授粉<rt>じんこうじゅふん</rt></ruby></b>。よく使うのは<b>細い筆</b>だよ。</p><p class="note">おうちの方へ：台東区農業改良場教材（結実と品質を高める人工授粉、圭筆、押す道具や空気式の道具、柱頭に均等に塗る方法）、農業部『農政与農情』2013年3月（雄の時期は1～2日後）。花は模式図。</p>',
+   task:'<b>細い筆</b>で左の花の<b>花粉</b>を取り、右の花の中心にある<b><ruby>柱頭<rt>ちゅうとう</rt></ruby></b>につけよう。1回ずつつけ直して3つともね！',game:'pollen',stamp:['brush','受粉完了'],
+   win:'3つともついたね！数日後に花の下に小さな実ができるよ。',
+   why:['どうして人が手伝うの？','<b>めしべ</b>が1～2日早く育つからだよ。別の花の花粉を<b>柱頭</b>につけるとよい実がたくさんできるよ。花粉は<b>早朝</b>によく出るという説もあるよ。'],
+   q:{t:'筆で花粉をつける場所は？',o:['葉','根のそば','めしべの柱頭'],a:2,hint:'筆の先はどこにふれた？',
+      e:'正解！<b>柱頭</b>だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・摘果と袋かけ',h:'作業の日を決めよう',
+   html:'<p>花が終わると小さな実ができるよ。受粉の日から数えよう。</p><p><b>1か月以内</b>に実を減らす<b><ruby>摘果<rt>てきか</rt></ruby></b>。<b>50～65日目</b>に<b>袋かけ</b>で<b>ミバエ</b>を防ぐよ。夏の実は<b>90～110日目</b>に収穫だよ。</p><p class="note">おうちの方へ：台東区農業改良場教材。1か月以内に変形、病虫害、つきすぎの実を除きます。50～65日目に白い紙、クラフト紙、プラスチックの袋をかけ、2～3日前に病虫害対策。夏は90～110日、冬は100～120日で収穫。成長は模式図。</p>',
+   task:'3枚のカードを<b>下の日数の目盛りへ動かし</b>、合う日に置こう。実の大きさも見てね！',game:'timeline',stamp:['bag','予定が決まった'],
+   win:'摘果、袋かけ、収穫がちょうどいい日になったね！',
+   why:['どうして袋をかけるの？','大きくなると<b>ミバエ</b>がねらうよ。紙袋は虫を防ぐ服みたい。先に形の悪い実、病気の実、多すぎる実を取ると残りが育つよ。'],
+   q:{t:'袋で何を防ぐ？',o:['ミバエ','月の光','鳥の歌'],a:0,hint:'どの虫だったかな？',
+      e:'正解！<b>ミバエ</b>を防ぐよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・収穫',h:'うろこの間を見よう',
+   html:'<p>表面のでこぼこを<b>うろこ</b>、その間のすき間を<b>みぞ</b>と呼ぶよ。</p><p>うろこが<b>黄色か薄緑</b>になり、みぞが開いて<b>クリーム色</b>になったら収穫。とったらすずしい日かげに置こう。</p><p class="note">おうちの方へ：台東区農業改良場教材（表面とみぞの色、割れ方、収穫後は日かげで早く熱を取り保存）。指で開くのはゲームだけです。</p>',
+   task:'実を<b>なぞって</b>みぞを見よう。<b>クリーム色</b>なら<b>かごへ運ぼう</b>。緑なら木に残そう。',game:'pick',stamp:['fruit','収穫成功'],
+   win:'2個とれた！ほかはもう少し木で育てよう。',
+   why:['なぜ日かげに置くの？','日ざしでたまった<b>畑の熱</b>が残っているよ。早く日かげで冷ますと長持ちするよ。'],
+   q:{t:'みぞが何色になったらとれる？',o:['深緑','クリーム色','黒'],a:1,hint:'かごの実のみぞは何色だった？',
+      e:'正解！開いて<b>クリーム色</b>になったらとれるよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・帰仁文化センター',h:'実をやわらかくしよう',
+   html:'<p>夏の<b>釈迦頭祭り</b>。2026年は<b>帰仁文化センター</b>の広場に実やお菓子が並んだよ。</p><p>買った実はかたいね。とれたてを<b>室温</b>でやわらかくすることを<b><ruby>追熟<rt>ついじゅく</rt></ruby></b>というよ。</p><p class="note">おうちの方へ：農業部農業知識サイト（2026年8月8日、帰仁文化センター）と食農サイト（毎年開催）。台東区農業改良場教材では15～30度を推奨。20度で約4日、30度で約2日。40度超では皮が固くなります。追熟中は冷蔵、ビニール袋、ラップの密封を避けます。次回は区役所か農会にご確認ください。温度計、暦、5度と45度はゲーム用です。</p>',
+   task:'<b>2日後</b>におばあちゃんに届けたいよ。<b>温度計の赤い棒を上下させて</b>2日でやわらかくしよう。',game:'ripen',stamp:['temp','温度が決まった'],
+   win:'30度くらいで約2日！<b>実のへた</b>の所までやわらかくなったら食べごろ。',
+   why:['かたい実を冷蔵しないのはなぜ？','<b>寒さが苦手</b>だから冷蔵するとやわらかくなりにくいよ。<b>呼吸</b>するから袋に閉じこめないでね。やわらかくなってから残りを冷蔵しよう。'],
+   q:{t:'かたい実はどうする？',o:['すぐ冷蔵庫','ビニール袋に密封','室温でお皿の上'],a:2,hint:'寒さが苦手で空気がいるよ。',
+      e:'正解！<b>室温</b>でやわらかくしよう。'}},
+  {cam:[110,24,620,620],kick:'ミッションクリア',h:'帰仁の釈迦頭畑',
+   html:'<p>砂地を見つけ、枝を切り、筆で受粉。摘果、袋かけ、収穫の日を決め、みぞを見てとり、2日でやわらかくしたね。夏の帰仁で紙袋の実やお祭りを見よう！</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#EAF4EE',W_LAND='#F4EADA';
+var WORDS={
+  '大目釈迦頭':['台湾でよく作る種類。大きく、熟すとみぞが開くよ。',sa(0,6,36),W_SKY],
+  '砂地':['砂が多く水がすぐ引く土。','<rect x="-60" y="-10" width="120" height="50" fill="'+SAND+'"/>'+pit(0,-10,SAND,SAND2,.2)+'<path d="M-4 -40v14M4 -40v14" stroke="'+WATER2+'" stroke-width="3" stroke-linecap="round"/>',W_LAND],
+  '実のへた':['枝と実をつなぐ所。熟すとここもやわらかいよ。',sa(0,6,36,{ripe:1,open:1})+'<circle cx="0" cy="-42" r="9" fill="none" stroke="#DB2E27" stroke-width="3"/>',W_SKY],
+  '切り返し':['枝を短くして葉を取り、芽を出させるよ。','<path d="M-50 30L30 -20" stroke="'+BARK+'" stroke-width="7" stroke-linecap="round"/><path d="M34 -30l14 14M48 -30l-14 14" stroke="#DB2E27" stroke-width="4" stroke-linecap="round"/>'+lf(-20,0,-30,1.6)+lf(4,-14,20,1.6),W_SKY],
+  'めしべ':['花の中心で花粉を受け取る所。花粉より早く育つよ。',flw(0,-20,2.2,'f'),W_SKY],
+  '人工授粉':['人が筆でめしべに花粉をつけて実をつける手伝い。',flw(-20,-24,1.8,'f')+brush(14,0,1),W_SKY],
+  '細い筆':['圭筆という小さな筆。花粉を柱頭につけるよ。',brush(0,-30,1),W_LAND],
+  '柱頭':['めしべの先の花粉をつける所。',flw(0,-30,2.8,'ok'),W_SKY],
+  '摘果':['形の悪い実、病気の実、多すぎる実を取って残りを育てるよ。','<path d="M-60 -30H60" stroke="'+BARK+'" stroke-width="5"/>'+sa(-30,-6,12)+sa(0,-6,12)+sa(30,-6,8)+'<path d="M22 -14l16 16M38 -14l-16 16" stroke="#DB2E27" stroke-width="3.4" stroke-linecap="round"/>',W_SKY],
+  '袋かけ':['虫よけに実に紙袋をかけること。','<path d="M-40 -46H40" stroke="'+BARK+'" stroke-width="5"/>'+sa(-20,-6,18,{bag:1})+sa(24,-6,18),W_SKY],
+  'ミバエ':['実が大きくなるころに傷つける小さな虫。','<ellipse cx="0" cy="0" rx="22" ry="12" fill="#C8842A" stroke="#7A4E1A" stroke-width="2"/><circle cx="-24" cy="-2" r="9" fill="#B8341E"/><ellipse cx="6" cy="-18" rx="20" ry="9" fill="#DCEEF6" opacity=".9" stroke="#9AB0B8"/><path d="M-10 10l-6 14M2 12v14M14 10l6 14" stroke="#5A3A1A" stroke-width="2.4"/>',W_SKY],
+  'うろこ':['釈迦頭の表面の盛り上がった部分。',sa(0,6,38),W_SKY],
+  'みぞ':['うろこの間。熟すと開いてクリーム色になるよ。',sa(0,6,38,{ripe:1,open:1}),W_SKY],
+  '畑の熱':['畑で日を浴びてたまる熱。とったら日かげで冷ますよ。',sa(-20,10,24,{ripe:1})+'<circle cx="34" cy="-30" r="14" fill="#F5C842"/><path d="M-30 -30q4 -8 0 -16M-18 -30q4 -8 0 -16" stroke="#E0A020" stroke-width="3" fill="none" stroke-linecap="round"/>',W_LAND],
+  '追熟':['とった実を室温でやわらかくしてから食べること。',sa(-30,4,20)+'<path d="M-4 4H10M4 -2l8 6l-8 6" stroke="#8A7A70" stroke-width="3" fill="none" stroke-linecap="round"/>'+sa(38,4,20,{ripe:1,open:1}),W_LAND]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"1":[["帰仁区崙頂里","台南市帰仁区崙頂里"]],"6":[["帰仁文化センター","台南市帰仁文化センター"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+// 點到線段的距離（只算線段外面那一段 t0~1）
+function segD(p,a,t0){var dx=a[2]-a[0],dy=a[3]-a[1],L=dx*dx+dy*dy,t=clamp(((p.x-a[0])*dx+(p.y-a[1])*dy)/L,t0,1);return Math.hypot(p.x-(a[0]+t*dx),p.y-(a[1]+t*dy))}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-sugarapple';
+var NOTE='おうちの方へ：私有地の見学や収穫は許可を得てください。台東区農業改良場の大目釈迦頭の一般的な栽培法を紹介しています。祭りの日程と場所は帰仁区役所か農会にご確認ください。<br>出典：台東区農業改良場2024年釈迦頭教材（剪定、人工授粉、1か月以内の摘果、50～65日の袋かけ、夏の収穫90～110日、色、熱、20度4日・30度2日の追熟、40度超の硬化、冷蔵と袋を避ける）、農政与農情2013年3月（めしべが1～2日早い、早朝の花粉は一説）、農業部生産予測（年2回）、帰仁四宝（1989年普及、砂地、日照、風、7月、1斤半、祭り）、農業知識サイト（西部最大、2026年8月8日の祭り）、台南市農業局2020年、公視2025年5月22日。土、枝、花、目盛り、指で開く動作、温度計と5度・45度はゲーム用。地図と畑の位置は模式図。';
+
+
+var GAMES={
+  start:function(area){
+    var art=sa(92,100,40)+sa(236,104,36,{ripe:1,open:1});
+    setScene(idCard('大目釈迦頭','帰仁・台湾西部一の産地',art,[['うろこ',84,164,80,124],['みぞがクリーム色',236,164,246,122],['へた',174,52,92,46]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：點三個坑各倒一杯水，看哪個退水最快，再點最快的那個 */
+  drain:function(area,i,l){
+    var G=112,P=[{x:60,n:'粘土',c:CLAY,c2:CLAY2,t:6},{x:160,n:'砂地',c:SAND,c2:SAND2,t:1.2},{x:260,n:'混合土',c:MIX,c2:CLAY,t:3.2}];
+    P.forEach(function(p){p.st='idle';p.lv=0;p.sec=0;p.pt=0});
+    var pick=false,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF2F4"><rect x="-400" y="'+G+'" width="1200" height="120" fill="#B89A70"/><g id="pt"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pt=svg.querySelector('#pt');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';
+      P.forEach(function(p){var x=p.x;
+        h+='<rect x="'+(x-48)+'" y="'+G+'" width="96" height="58" fill="'+p.c+'"/>';
+        h+=pit(x,G,p.c,p.c2,p.lv);
+        if(p.c===SAND)for(var j=0;j<14;j++)h+='<circle cx="'+f1(x-42+(j*29)%84)+'" cy="'+f1(G+46+(j*7)%10)+'" r="1.4" fill="'+SAND2+'"/>';
+        if(p.st==='pour'){h+='<g transform="translate('+(x+18)+' '+(G-30)+') rotate(-50)"><path d="M-9 -12H9L7 10H-7Z" fill="#fff" stroke="#8A9AA2" stroke-width="1.4"/></g><path d="M'+(x+8)+' '+(G-26)+'Q'+(x+2)+' '+(G-10)+' '+x+' '+(G+30)+'" stroke="'+WATER2+'" stroke-width="3" fill="none"/>'}
+        var tx=p.st==='idle'?'注ぐ':p.st==='dry'?'乾いた'+p.sec.toFixed(1)+' 秒':p.sec.toFixed(1)+' 秒';
+        h+='<text x="'+x+'" y="'+(G-46)+'" font-size="15" font-weight="700" fill="'+(p.st==='dry'?'#3F6B2E':'#6C2024')+'" text-anchor="middle" stroke="#EAF2F4" stroke-width="4" paint-order="stroke">'+tx+'</text>';
+        h+='<text x="'+x+'" y="'+(G+66)+'" font-size="15" font-weight="900" fill="#fff" text-anchor="middle" stroke="#5A3E28" stroke-width="3.4" paint-order="stroke">'+p.n+'</text>'});
+      pt.innerHTML=h;
+      var n=P.filter(function(p){return p.st==='dry'}).length;bar.style.width=(done?100:n*28)+'%'}
+    draw();
+    anim(function(dt){var ch=false;
+      P.forEach(function(p){
+        if(p.st==='pour'){p.pt+=dt;p.lv=Math.min(1,p.pt/.6);if(p.pt>=.6){p.st='drain'}ch=true}
+        else if(p.st==='drain'){p.sec+=dt;p.lv=Math.max(0,1-p.sec/p.t);if(p.lv<=0){p.st='dry';p.sec=p.t;check()}ch=true}});
+      if(ch)draw()});
+    function check(){if(P.every(function(p){return p.st==='dry'})&&!pick){pick=true;draw();say(msg,'全部乾いた！<b>どの穴</b>が早かった？秒数の少ない穴を押そう。')}
+      else if(!pick)say(msg,'1つ乾いた！ほかにも注ごう。')}
+    function hit(k){var p=P[k];if(done)return;
+      if(pick){if(p.c===SAND){done=true;draw();lvDone(area,i,l,msg,'正解！<b>砂地</b>は '+p.t.toFixed(1)+' 秒で水が引いたよ。')}
+        else say(msg,'ここは '+p.t.toFixed(1)+' 秒。最短はどれ？',1);return}
+      if(p.st==='idle'){p.st='pour';p.pt=0;draw()}
+      else if(p.st!=='dry')say(msg,'まだ流れているよ。ほかに注いで待とう。')}
+    drag(svg,function(t,p){if(t!=='down')return;
+      var b=-1,bd=48;P.forEach(function(q,k){var d=Math.abs(p.x-q.x);if(d<bd&&p.y>G-70&&p.y<G+70){bd=d;b=k}});
+      if(b<0){say(msg,'下の<b>穴</b>を1つ押そう。',1);return}hit(b)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterで水を注ぎ、乾いたらEnterで砂地を選ぶ');
+    svg.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();
+      if(pick){hit(1);return}var k=-1;P.forEach(function(q,j){if(k<0&&q.st==='idle')k=j});if(k>=0)hit(k)});
+    later(function(){if(P.every(function(p){return p.st==='idle'}))say(msg,'<b>穴</b>を押すとおじさんが水を注ぐよ。')},7000);
+  },
+
+  /* 第 2 關：點樹冠裡面、下半部粗壯的枝剪短（細的、最外面高高的不要剪） */
+  prune:function(area,i,l){
+    var B=[[160,132,106,112,8,'ok'],[160,122,214,104,8,'ok'],[160,108,136,74,8,'ok'],[160,116,88,80,2.5,'thin'],[160,100,236,62,2.5,'thin'],[160,92,176,24,3,'top'],[160,134,252,128,2.5,'thin']];
+    B.forEach(function(b){b.cut=false});
+    var fall=[],buds=0,done=false,n=0;
+    var s='<svg class="mini" viewBox="36 22 252 150" style="background:#EAF4EE"><rect x="-400" y="164" width="1200" height="60" fill="'+SAND+'"/>'+
+      '<ellipse cx="166" cy="84" rx="104" ry="66" fill="#CFE6B8" opacity=".55"/><path d="M160 172V96" stroke="'+BARK+'" stroke-width="10" stroke-linecap="round"/><g id="br"></g><g id="fl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),br=svg.querySelector('#br'),fl=svg.querySelector('#fl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function end(b){var k=b.cut?.5:1;return [b[0]+(b[2]-b[0])*k,b[1]+(b[3]-b[1])*k]}
+    function draw(){var h='';
+      B.forEach(function(b){var e=end(b);
+        h+='<path d="M'+b[0]+' '+b[1]+'L'+f1(e[0])+' '+f1(e[1])+'" stroke="'+BARK+'" stroke-width="'+b[4]+'" stroke-linecap="round"/>';
+        var a=Math.atan2(b[3]-b[1],b[2]-b[0])*180/Math.PI;
+        if(!b.cut)[.5,.75,1].forEach(function(t,j){var x=b[0]+(b[2]-b[0])*t,y=b[1]+(b[3]-b[1])*t;h+=lf(x+(j%2?4:-4),y-5,a+(j%2?40:-40),b[4]>5?1.15:.9)});
+        else{h+='<circle cx="'+f1(e[0])+'" cy="'+f1(e[1])+'" r="3" fill="#E8D8B0" stroke="'+BARK2+'"/>';if(b.bud)h+='<circle cx="'+f1(e[0]+3)+'" cy="'+f1(e[1]-5)+'" r="3.2" fill="#9CD06A" stroke="'+GRN2+'"/>'}});
+      br.innerHTML=h;fl.innerHTML=fall.map(function(f){return lf(f.x,f.y,f.a,1)}).join('');
+      bar.style.width=(done?100:n*30)+'%'}
+    draw();
+    anim(function(dt){if(!fall.length)return;fall.forEach(function(f){f.t+=dt;f.y+=dt*90;f.x+=Math.sin(f.t*5)*.8;f.a+=dt*120});fall=fall.filter(function(f){return f.y<168});draw()});
+    function cut(b){b.cut=true;n++;
+      [.5,.75,1].forEach(function(t,j){fall.push({x:b[0]+(b[2]-b[0])*t,y:b[1]+(b[3]-b[1])*t-5,a:0,t:j})});
+      draw();
+      if(n>=3){done=true;wait(function(){B.forEach(function(q){if(q.cut)q.bud=1});draw();lvDone(area,i,l,msg,'切って葉を取ったね！7～10日ほどで芽が出たよ。')},900);return}
+      say(msg,'チョキン！葉も取ったよ。あと '+(3-n)+' 本。')}
+    drag(svg,function(t,p){if(t!=='down'||done)return;
+      var b=null,bd=22;B.forEach(function(q){var d=segD(p,q,.35);if(d<bd){bd=d;b=q}});
+      if(!b){say(msg,'内側の下の方の<b>太い</b>ものを探し、<b>枝</b>を押そう。',1);return}
+      if(b.cut){say(msg,'切ったよ。別の太い枝を探そう。');return}
+      if(b[5]==='thin'){say(msg,'<b>細い</b>よ。太い枝を探そう。',1);return}
+      if(b[5]==='top'){say(msg,'<b>外側の高い所</b>だよ。<b>内側の下</b>を見よう。',1);return}
+      cut(b)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','木。Enterで太い枝を1本切る');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var b=null;B.forEach(function(q){if(!b&&q[5]==='ok'&&!q.cut)b=q});if(b)cut(b)}});
+    later(function(){if(!n)say(msg,'<b>太さ</b>を比べて内側の下の太い枝を押そう。')},8000);
+  },
+
+  /* 第 3 關：拖細い筆，先碰花粉跑出來的花沾花粉，再塗到めしべの柱頭（一次一朵，3 朵） */
+  pollen:function(area,i,l){
+    var M={x:54,y:46},Fs=[{x:136},{x:200},{x:264}],FY=40,pol=false,done=false,n=0,tip={x:56,y:132},hold=false,told=0;
+    Fs.forEach(function(f){f.ok=false;f.sx=f.x;f.sy=FY+6*1.6});
+    var s='<svg class="mini" viewBox="20 6 280 166" style="background:#EEF4E6"><rect x="-400" y="160" width="1200" height="60" fill="'+SAND+'"/>'+
+      '<path d="M-20 22Q100 14 200 22T340 20" stroke="'+BARK+'" stroke-width="6" fill="none" stroke-linecap="round"/>'+lf(96,16,-20,1.2)+lf(170,14,15,1.2)+lf(240,18,-10,1.2)+
+      '<path d="M54 22V30M136 22V30M200 22V30M264 22V30" stroke="'+GRN2+'" stroke-width="2.4"/>'+
+      '<text x="54" y="112" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EEF4E6" stroke-width="4" paint-order="stroke">花粉が出た</text>'+
+      '<text x="200" y="112" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EEF4E6" stroke-width="4" paint-order="stroke">めしべ</text>'+
+      '<g id="fw"></g><g id="bs"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fw=svg.querySelector('#fw'),bs=svg.querySelector('#bs');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h=flw(M.x,FY,1.6,'m');
+      Fs.forEach(function(f){h+=flw(f.x,FY,1.6,f.ok?'ok':'f');if(!f.ok)h+='<circle cx="'+f.sx+'" cy="'+f1(f.sy)+'" r="11" fill="none" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="3 3"/>'});
+      fw.innerHTML=h;bs.innerHTML=brush(tip.x,tip.y,pol)+(hold?'':'<text x="'+f1(tip.x+12)+'" y="'+f1(tip.y+40)+'" font-size="13" font-weight="700" fill="#6C2024" stroke="#EEF4E6" stroke-width="4" paint-order="stroke" text-anchor="middle">筆</text>');
+      bar.style.width=(done?100:n*30+(pol?8:0))+'%'}
+    draw();
+    function touch(){
+      if(!pol&&Math.hypot(tip.x-M.x,tip.y-(FY+6.4))<22){pol=true;draw();say(msg,'黄色い<b>花粉</b>がついた！右の赤い点線の丸の<b>柱頭</b>につけよう。');return}
+      Fs.forEach(function(f){if(f.ok||Math.hypot(tip.x-f.sx,tip.y-f.sy)>=22)return;
+        if(!pol){if(told!==1){told=1;say(msg,'花粉がないよ。<b>左</b>の花にふれよう。',1)}return}
+        f.ok=true;pol=false;n++;told=0;draw();
+        if(n>=3){done=true;hold=false;draw();lvDone(area,i,l,msg,'3つについた！');return}
+        say(msg,'1つできた！<b>左</b>でもう一度。あと '+(3-n)+' つ。')})}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'||t==='move'){hold=true;tip={x:clamp(p.x,10,310),y:clamp(p.y-22,8,180)};draw();touch();return}
+      if(t==='up'){hold=false;draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','筆と花。Enterで花粉を取る、またはつける');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();
+      if(!pol)tip={x:M.x,y:FY+6.4};else{var f=Fs.filter(function(q){return !q.ok})[0];tip={x:f.sx,y:f.sy}}draw();touch()}});
+    later(function(){if(!n&&!pol)say(msg,'<b>指を動かす</b>と筆の先が少し上についてくるよ。まず<b>左</b>の黄色い花へ。')},7000);
+  },
+
+  /* 第 4 關：把摘果、袋かけ、収穫三張卡拖到日子尺上對的日子（拖的時候看那日的果子多大） */
+  timeline:function(area,i,l){
+    var RY=150,X0=30,X1=290,C=[{n:'摘果',s:'1か月以内',lo:0,hi:30,x:70},{n:'袋かけ',s:'50～65日',lo:50,hi:65,x:160},{n:'収穫',s:'90～110日',lo:90,hi:110,x:250}];
+    C.forEach(function(c){c.d=-1;c.cx=c.x;c.cy=31});
+    var cur=-1,pd=-1,done=false,n=0;
+    function X(d){return X0+d*(X1-X0)/120}
+    function D(x){return Math.round(clamp((x-X0)*120/(X1-X0),0,120))}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2F0E6"><rect x="-400" y="176" width="1200" height="60" fill="'+SAND+'"/>'+
+      '<path d="M'+X0+' '+RY+'H'+X1+'" stroke="#6C2024" stroke-width="3" stroke-linecap="round"/>';
+    for(var d=0;d<=120;d+=10)s+='<path d="M'+f1(X(d))+' '+RY+'v'+(d%30?5:9)+'" stroke="#6C2024" stroke-width="'+(d%30?1.2:2)+'"/>';
+    [0,30,60,90,120].forEach(function(d){s+='<text x="'+f1(X(d))+'" y="'+(RY+24)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">'+(d===0?'受粉':d)+(d===120?' 日':'')+'</text>'});
+    s+='<g id="pv"></g><g id="cd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pv=svg.querySelector('#pv'),cd=svg.querySelector('#cd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function card(c,x,y,on){return '<g transform="translate('+f1(x)+' '+f1(y)+')"><rect x="-42" y="-19" width="84" height="38" rx="9" fill="'+(on?'#FFF1C8':'#FFF8EC')+'" stroke="'+(on?'#DB2E27':'#BD9558')+'" stroke-width="'+(on?2.6:1.6)+'"/><text y="-2" font-size="15" font-weight="900" fill="#6C2024" text-anchor="middle">'+c.n+'</text><text y="14" font-size="13" fill="#5A4E48" text-anchor="middle">'+c.s+'</text></g>'}
+    function draw(){var h='';
+      C.forEach(function(c,k){if(c.d>=0){var x=X(c.d);h+='<path d="M'+f1(x)+' '+RY+'V'+(RY-30)+'" stroke="#3F6B2E" stroke-width="2"/><path d="M'+f1(x)+' '+(RY-30)+'h30v14h-30z" fill="#3F6B2E"/><text x="'+f1(x+15)+'" y="'+(RY-19)+'" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">'+c.n+'</text>'}
+        else if(k!==cur)h+=card(c,c.x,31)});
+      if(cur>=0)h+=card(C[cur],C[cur].cx,C[cur].cy,1);
+      cd.innerHTML=h;
+      var v='';if(pd>=0){var r=4+Math.min(1,pd/105)*18;v=sa(150,96,r,{ripe:pd>=95})+'<text x="182" y="100" font-size="15" font-weight="700" fill="#6C2024" stroke="#F2F0E6" stroke-width="4" paint-order="stroke">'+pd+'日目</text>'}
+      pv.innerHTML=v;bar.style.width=(done?100:n*30)+'%'}
+    draw();
+    function place(k,d){var c=C[k];
+      if(d>=c.lo&&d<=c.hi){c.d=d;n++;draw();
+        if(n>=3){done=true;draw();lvDone(area,i,l,msg,''+C[0].d+' 日目に摘果、 '+C[1].d+' 日目に袋かけ、 '+C[2].d+' 日目に収穫！');return}
+        say(msg,'正解！ '+d+' 日目に'+c.n+'。あと '+(3-n)+' 枚。');return}
+      var late=d>c.hi;
+      var t={'摘果':late?'遅いよ。摘果は受粉から<b>1か月以内</b>の30日まで。':'',
+        '袋かけ':late?'遅いよ！袋かけは<b>50～65日目</b>。':''+d+' 日目は小さいよ。袋は<b>50～65日目</b>。',
+        '収穫':late?'遅いよ！夏の収穫は<b>90～110日目</b>。':''+d+' 日目はまだだよ。<b>90～110日目</b>まで待とう。'}[c.n];
+      say(msg,t,1);draw()}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){cur=-1;var bd=46;C.forEach(function(c,k){if(c.d>=0)return;var dd=Math.hypot(p.x-c.x,(p.y-31)*1.6);if(dd<bd&&Math.abs(p.y-31)<30){bd=dd;cur=k}});
+        if(cur<0){say(msg,'上の<b>カード</b>を目盛りへ運ぼう。',1);return}
+        C[cur].cx=p.x;C[cur].cy=p.y;pd=p.y>70?D(p.x):-1;draw();return}
+      if(t==='move'&&cur>=0){C[cur].cx=p.x;C[cur].cy=p.y;pd=p.y>70?D(p.x):-1;draw();return}
+      if(t==='up'&&cur>=0){var k=cur;cur=-1;var d=pd;pd=-1;
+        if(p.y>100)place(k,D(p.x));else{draw();say(msg,'下の<b>目盛り</b>ではなそう。')}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','目盛り。Enterで次のカードを置く');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var k=-1;C.forEach(function(c,j){if(k<0&&c.d<0)k=j});if(k>=0)place(k,Math.round((C[k].lo+C[k].hi)/2))}});
+    later(function(){if(!n)say(msg,'カードの日を見て<b>摘果</b>を<b>0～30</b>の間に置こう。')},8000);
+  },
+
+  /* 第 5 關：在果子上劃一下撥開うろこ看みぞ，クリーム色的拖進籃子 */
+  pick:function(area,i,l){
+    var F=[{x:62,y:78,ripe:0},{x:128,y:92,ripe:1},{x:194,y:78,ripe:0},{x:258,y:92,ripe:1}],BK={x:160,y:154},R=22;
+    F.forEach(function(f){f.ox=f.x;f.oy=f.y;f.open=0;f.rev=false;f.inB=false});
+    var cur=-1,mode='',st=null,done=false,n=0;
+    var s='<svg class="mini" viewBox="20 14 280 166" style="background:#EAF4EE"><rect x="-400" y="172" width="1200" height="60" fill="'+SAND+'"/>'+
+      '<path d="M-20 26Q90 18 170 30T340 26" stroke="'+BARK+'" stroke-width="6" fill="none" stroke-linecap="round"/>'+lf(96,22,-20,1.3)+lf(226,26,20,1.3)+lf(30,24,10,1.3)+
+      '<path d="M62 26V50M128 24V64M194 28V50M258 28V64" stroke="'+BARK+'" stroke-width="2.4"/>'+
+      '<path d="M114 140H206L196 176H124Z" fill="#C8A060" stroke="#8A6A3A" stroke-width="1.6"/><path d="M118 152H202M121 164H199" stroke="#8A6A3A" stroke-width="1" opacity=".6"/><g id="fr"></g><g id="bk"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fr=svg.querySelector('#fr'),bk=svg.querySelector('#bk');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='',b='';
+      F.forEach(function(f,k){if(f.inB)return;var o={ripe:f.ripe,open:f.open};var g=sa(f.x,f.y,R,o);if(k===cur&&mode==='move')b+=g;else h+=g;
+        if(f.rev&&k!==cur)h+='<text x="'+f.x+'" y="'+(f.y+40)+'" font-size="13" font-weight="700" fill="'+(f.ripe?'#3F6B2E':'#6C2024')+'" text-anchor="middle" stroke="#EAF4EE" stroke-width="4" paint-order="stroke">'+(f.ripe?'クリーム色':'まだ緑')+'</text>'});
+      var m=0;F.forEach(function(f){if(f.inB){b=sa(140+m*40,146,16,{ripe:1,open:1})+b;m++}});
+      fr.innerHTML=h;bk.innerHTML=b;bar.style.width=(done?100:n*45)+'%'}
+    draw();
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){cur=-1;var bd=30;F.forEach(function(f,k){if(f.inB)return;var d=Math.hypot(p.x-f.x,p.y-f.y);if(d<bd){bd=d;cur=k}});
+        if(cur<0){say(msg,'<b>釈迦頭</b>にふれよう。',1);return}
+        st={x:p.x,y:p.y};mode=F[cur].rev?'move':'open';draw();return}
+      if(t==='move'&&cur>=0){var f=F[cur];
+        if(mode==='open'){var d=Math.hypot(p.x-st.x,p.y-st.y);f.open=Math.min(1,d/20);
+          if(d>=18){f.open=1;f.rev=true;mode='';
+            say(msg,f.ripe?'<b>クリーム色</b>のみぞと薄い黄緑のうろこだね！<b>かごへ運ぼう</b>。':'まだ<b>緑</b>。木に残そう。');
+            if(!f.ripe)wait(function(){f.open=0;draw()},1400)}
+          draw();return}
+        if(mode==='move'){f.x=p.x;f.y=p.y;draw()}return}
+      if(t==='up'&&cur>=0){var f=F[cur],k=cur;
+        if(mode==='open'&&!f.rev){f.open=0;say(msg,'実を<b>なぞって</b>うろこを開こう。')}
+        if(mode==='move'){
+          if(Math.hypot(p.x-BK.x,p.y-BK.y)<46){
+            if(f.ripe){f.inB=true;n++;cur=-1;mode='';draw();
+              if(n>=2){done=true;draw();lvDone(area,i,l,msg,'クリーム色の2個がとれた！');return}
+              say(msg,'1個とれた！あと1個探そう。');return}
+            say(msg,'まだ<b>緑</b>だよ。木にもどして数日待とう。',1)}
+          f.x=f.ox;f.y=f.oy}
+        cur=-1;mode='';draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','4つの実。Enterで熟した実をとる');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var f=F.filter(function(q){return q.ripe&&!q.inB})[0];f.rev=true;f.open=1;f.inB=true;n++;draw();
+      if(n>=2){done=true;draw();lvDone(area,i,l,msg,'クリーム色の2個がとれた！')}}});
+    later(function(){if(!F.some(function(f){return f.rev}))say(msg,'実にふれて<b>横になぞる</b>と見えるよ。')},7000);
+  },
+
+  /* 第 6 關：上下拖溫度計，看放幾日會變軟（太冷不軟、太熱長硬殼），找出兩日變軟的溫度 */
+  ripen:function(area,i,l){
+    var TX=60,TOP=28,BOT=150,ST=[{v:5,y:140,lab:'5度 冷蔵'},{v:20,y:106,lab:'20度'},{v:30,y:74,lab:'30度'},{v:45,y:40,lab:'45度'}];
+    var ty=106,busy=false,done=false,day=0,soft=0,shell=0,tries=0,hold=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE4"><rect x="-400" y="176" width="1200" height="60" fill="#D8C8A8"/>'+
+      '<rect x="'+(TX-7)+'" y="'+(TOP-4)+'" width="14" height="'+(BOT-TOP+10)+'" rx="7" fill="#fff" stroke="#8A7A70" stroke-width="1.6"/><circle cx="'+TX+'" cy="'+(BOT+14)+'" r="12" fill="#DB2E27" stroke="#8A7A70" stroke-width="1.6"/>';
+    ST.forEach(function(t){s+='<path d="M'+(TX+8)+' '+t.y+'h8" stroke="#8A7A70" stroke-width="1.6"/><text x="'+(TX+20)+'" y="'+(t.y+5)+'" font-size="13" font-weight="700" fill="#5A4E48">'+t.lab+'</text>'});
+    s+='<rect x="'+(TX-4)+'" y="0" width="8" height="0" fill="#DB2E27" id="col"/><circle id="knob" cx="'+TX+'" cy="0" r="9" fill="#fff" stroke="#DB2E27" stroke-width="3"/>'+
+      '<path d="M192 160H290" stroke="#B8A888" stroke-width="3" stroke-linecap="round"/><g id="fx"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),col=svg.querySelector('#col'),knob=svg.querySelector('#knob'),fx=svg.querySelector('#fx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function val(){var b=ST[0],bd=999;ST.forEach(function(t){var d=Math.abs(t.y-ty);if(d<bd){bd=d;b=t}});return b}
+    function draw(){col.setAttribute('y',f1(ty));col.setAttribute('height',f1(BOT+6-ty));knob.setAttribute('cy',f1(ty));
+      var h='<rect x="208" y="16" width="64" height="44" rx="6" fill="#fff" stroke="#BD9558" stroke-width="1.6"/><rect x="208" y="16" width="64" height="12" rx="4" fill="#DB2E27"/><text x="240" y="52" font-size="17" font-weight="900" fill="#2A2020" text-anchor="middle">'+day+'日目</text>';
+      h+=sa(240,124,28,{ripe:soft>.5,open:soft});
+      if(shell)h+='<ellipse cx="240" cy="126" rx="30" ry="32" fill="#6A4A2A" opacity=".55"/><text x="240" y="174" font-size="14" font-weight="900" fill="#6A4A2A" text-anchor="middle">皮がかたい</text>';
+      else if(day>0)h+='<text x="240" y="174" font-size="14" font-weight="900" fill="'+(soft>=1?'#3F6B2E':'#6C2024')+'" text-anchor="middle">'+(soft>=1?'やわらかい':'まだかたい')+'</text>';
+      fx.innerHTML=h;bar.style.width=(done?100:Math.min(80,tries*20))+'%'}
+    draw();
+    function run(){var t=val();busy=true;tries++;ty=t.y;day=0;soft=0;shell=0;draw();
+      var need=t.v===20?4:t.v===30?2:t.v===5?5:1,j=0;
+      say(msg,'温度は <b>'+t.v+' 度</b>…日が進むよ。');
+      (function tick(){j++;day=j;
+        if(t.v===20||t.v===30)soft=Math.min(1,j/need);
+        if(t.v===45)shell=1;
+        draw();
+        if(j<need){wait(tick,600);return}
+        wait(function(){busy=false;
+          if(t.v===30){done=true;draw();lvDone(area,i,l,msg,'約<b>30度</b>で2日目にやわらかくなった！');return}
+          if(t.v===20)say(msg,'<b>20度</b>では約<b>4日</b>。2日では間に合わないよ。もう一度。',1);
+          else if(t.v===5)say(msg,'<b>5度</b>は冷蔵庫みたいに冷たいよ。やわらかくならないね。もう一度。',1);
+          else say(msg,'<b>45度</b>は熱すぎる！40度をこえると<b>かたい皮</b>ができて追熟できないよ。もう一度。',1);
+          day=0;soft=0;shell=0;draw()},700)})()}
+    drag(svg,function(t,p){if(busy||done)return;
+      if(t==='down'){if(p.x>TX+110||p.x<TX-40){say(msg,'左の<b>温度計</b>の赤い棒を上下に動かそう。',1);return}hold=true}
+      if(!hold)return;
+      if(t==='down'||t==='move'){ty=clamp(p.y,ST[3].y,ST[0].y);draw();return}
+      if(t==='up'){hold=false;ty=val().y;draw();run()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','上下キーで温度を選び、Enterで試す');
+    svg.addEventListener('keydown',function(e){if(busy||done)return;var k=ST.indexOf(val());
+      if(e.key==='ArrowUp'){e.preventDefault();ty=ST[Math.min(3,k+1)].y;draw()}else if(e.key==='ArrowDown'){e.preventDefault();ty=ST[Math.max(0,k-1)].y;draw()}
+      else if(e.key==='Enter'||e.key===' '){e.preventDefault();run()}});
+    later(function(){if(!tries)say(msg,'<b>赤い棒</b>を上げると暑く、下げると寒くなるよ。はなして試そう。')},7000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dam Mission · Zengwen Reservoir</title>
+<meta name="description" content="Visit Zengwen Reservoir between Tainan and Chiayi. Track rain, choose a strong dam and make electricity. Leave room for storms, flush mud and guide water through a mountain.">
+<link rel="canonical" href="https://tainanyo.tw/en/zengwen.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/zengwen.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/zengwen.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/zengwen.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/zengwen.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/zengwen.html">
+<meta property="og:title" content="Dam Mission · Zengwen Reservoir">
+<meta property="og:description" content="Visit Zengwen Reservoir between Tainan and Chiayi. Track rain, choose a strong dam and make electricity. Leave room for storms, flush mud and guide water through a mountain.">
+<meta property="og:image" content="https://tainanyo.tw/img/zengwen.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dam Mission · Zengwen Reservoir">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Dam Mission","url":"https://tainanyo.tw/en/zengwen.html","description":"Visit Zengwen Reservoir between Tainan and Chiayi. Track rain, choose a strong dam and make electricity. Leave room for storms, flush mud and guide water through a mountain.","inLanguage":"en","image":"https://tainanyo.tw/img/zengwen.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/zengwen.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"曾文水庫（臺南市楠西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"楠西區"},"geo":{"@type":"GeoCoordinates","latitude":23.2486,"longitude":120.5359}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Dam Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Zengwen Reservoir illustrated map"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Full and Low"><button type="button" data-era="now" aria-pressed="true">Full</button><button type="button" data-era="past" aria-pressed="false">Low</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#DCE6C4',MTN='#B5CC95',MTN2='#93B074',WATER='#8EC6E0',WATER2='#5E9EC0',BANK='#D8C49A',DAMC='#C8B490',DAMS='#8A7A5A',ROCK='#B8A88A',MUD='#A8865A',RIVER='#9ECFE0';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 雲：x,y 是中間
+function cloud(x,y,s,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-30 8Q-34 -6 -20 -8Q-16 -22 0 -18Q12 -26 22 -12Q36 -12 32 8Z" fill="'+(c||'#fff')+'" stroke="#B8C4CC" stroke-width="1.4"/></g>'}
+// 雨滴
+function drop(x,y,s,c){return '<path transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')" d="M0 -9Q6 -1 6 3A6 6 0 0 1 -6 3Q-6 -1 0 -9Z" fill="'+(c||'#4E9ED0')+'" stroke="#fff" stroke-width="1.2"/>'}
+// earth and rock dam的剖面（從旁邊看）：x 是壩底中間，y 是壩底，w 壩底寬，tw 壩頂寬，h 高
+function damSide(x,y,w,tw,h){var s='<path d="M'+f1(x-w/2)+' '+y+'L'+f1(x-tw/2)+' '+(y-h)+'H'+f1(x+tw/2)+'L'+f1(x+w/2)+' '+y+'Z" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.6"/>';
+  // 石頭的點點
+  for(var k=0;k<14;k++){var t=(k*37%100)/100,u=(k*61%100)/100,yy=y-h*u*.9-4,half=(w/2)-(w-tw)/2*((y-yy)/h)-6;if(half<3)continue;s+='<circle cx="'+f1(x+(t*2-1)*half)+'" cy="'+f1(yy)+'" r="'+(k%3?1.8:2.6)+'" fill="#A8946C"/>'}
+  return s}
+// 小山（從旁邊看）
+function hill(x,y,w,h,c){return '<path d="M'+f1(x-w/2)+' '+y+'Q'+f1(x-w/5)+' '+f1(y-h)+' '+x+' '+f1(y-h)+'Q'+f1(x+w/5)+' '+f1(y-h)+' '+f1(x+w/2)+' '+y+'Z" fill="'+(c||MTN)+'"/>'}
+// turbine（從旁邊看）：ang 是轉的角度
+function wheel(x,y,r,ang){var s='<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(ang||0)+')"><circle r="'+r+'" fill="#E8EEF2" stroke="#4A5A6A" stroke-width="2"/>';
+  for(var k=0;k<6;k++)s+='<path d="M0 0L'+f1(r*.95)+' -3Q'+f1(r*.7)+' 4 0 0Z" fill="#6A7A8A" transform="rotate('+(k*60)+')"/>';
+  return s+'<circle r="3" fill="#2A3A4A"/></g>'}
+// 電燈泡
+function lamp(x,y,on){return '<g transform="translate('+x+' '+y+')">'+(on?'<circle r="15" fill="#FFE680" opacity=".55"/>':'')+'<circle cy="-2" r="8" fill="'+(on?'#FFD84A':'#E4E0D8')+'" stroke="#8A7A60" stroke-width="1.4"/><rect x="-4" y="5" width="8" height="6" rx="1" fill="#8A8A90"/></g>'}
+// 隧道口（拱門）
+function portal(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-16 10V-4A16 16 0 0 1 16 -4V10Z" fill="#C8B8A0" stroke="#8A7A5A" stroke-width="1.6"/><path d="M-10 10V-2A10 10 0 0 1 10 -2V10Z" fill="#3A3A40"/></g>'}
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  if(opt.sit)h+='<path d="M-4 -12H8V0M2 -12H12V0" stroke="#5A4E48" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M-9 -11Q-10 -28 0 -30Q10 -28 9 -11Z" fill="'+c+'"/>';
+  else h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/><path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  var hy=opt.sit?-37:-39;
+  h+='<circle cy="'+hy+'" r="7.5" fill="#E8B890"/><circle cx="3" cy="'+(hy-1)+'" r="1.1" fill="#2A2020"/>';
+  if(opt.cap)h+='<path d="M-8 '+(hy-3)+'Q0 '+(hy-13)+' 8 '+(hy-3)+'Z" fill="#2E4A6A"/><path d="M4 '+(hy-3)+'H12" stroke="#2E4A6A" stroke-width="2.4"/>';
+  else if(opt.hair==='gray')h+='<path d="M-7 '+(hy-2)+'Q-6 '+(hy-10)+' 0 '+(hy-9)+'Q6 '+(hy-10)+' 7 '+(hy-2)+'Q2 '+(hy-6)+' -7 '+(hy-2)+'Z" fill="#C8C4C0"/>';
+  else h+='<path d="M-7 '+(hy-2)+'Q-6 '+(hy-9)+' 0 '+(hy-8.5)+'Q6 '+(hy-9)+' 7 '+(hy-2)+'" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  return h+'</g>'}
+// 一段鐵軌（從上面看，橫的）：x1 到 x2，y 是兩條軌的中間，g 是軌距的一半
+var ICON={
+  rain:'<path d="M-9 -2Q-11 -9 -4 -9Q-1 -14 5 -11Q11 -11 10 -4Q11 -2 8 -2Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-5 3L-7 9M1 3L-1 9M7 3L5 9" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  dam:'<path d="M-11 9L-3 -8H3L11 9Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-12 -2H-6M-12 3H-8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+  power:'<path d="M2 -11L-6 1H0L-2 11L7 -2H1Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  spill:'<path d="M-11 -8H11M-11 -8V9H11V-8" fill="none" stroke="#fff" stroke-width="2"/><path d="M-7 -3H7M-7 2H3" stroke="#fff" stroke-width="1.8" stroke-dasharray="2 2"/>',
+  silt:'<path d="M-11 -6Q-5 -10 0 -6Q5 -2 11 -6" stroke="#fff" stroke-width="2" fill="none"/><path d="M-11 9V3Q0 -1 11 3V9Z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="-4" cy="5" r="1.4" fill="#fff"/><circle cx="3" cy="6" r="1.4" fill="#fff"/>',
+  tunnel:'<path d="M-11 10V0A11 11 0 0 1 11 0V10" fill="none" stroke="#fff" stroke-width="2"/><path d="M-5 10V2A5 5 0 0 1 5 2V10" fill="none" stroke="#fff" stroke-width="1.8"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF4F0" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="160" width="1200" height="60" fill="'+MTN+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EEF4F0" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="22" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#EEF4F0" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="184" font-size="14" font-weight="700" fill="#5A4A3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Zengwen Reservoir一帶。reservoir的湖在右上（往上游），dam在中間（Liutengtan），Zengwen River往左下流；
+// dam左岸的山裡有power station和sediment bypass tunnel，下游的New tunnel把水送Heading towards Dongshan and Wushantou Reservoir。
+// 「Full」（地圖一開始的樣子）：湖面很大；「Low」：湖面變小，露出黃土岸
+var STOPS=[{lv:1,n:'Hills',x:620,y:110,k:'rain'},{lv:2,n:'Dam',x:440,y:300,k:'dam'},{lv:3,n:'Power',x:330,y:400,k:'power'},{lv:4,n:'Spillway',x:550,y:380,k:'spill'},{lv:5,n:'Silt',x:300,y:270,k:'silt'},{lv:6,n:'New tunnel',x:210,y:495,k:'tunnel'}];
+var LAKE='M418 302Q404 250 450 228Q490 205 520 180Q560 150 610 140Q660 128 700 150Q690 172 640 178Q590 186 560 205Q520 240 488 262Q462 280 452 308Z';
+var LAKE2='M520 182Q500 150 472 132Q462 120 478 116Q506 128 534 172Z';
+var LOW='M432 300Q428 262 462 244Q500 222 530 200Q570 174 610 166Q640 162 646 172Q630 182 596 190Q560 204 530 230Q500 256 476 272Q458 284 452 306Z';
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='rain')return t+hill(0,16,70,40,MTN2)+cloud(0,-24,.7)+drop(-10,0,.6)+drop(8,-4,.6)+'</g>';
+  if(s.k==='dam')return t+'<g transform="rotate(-35)"><rect x="-34" y="-10" width="68" height="20" rx="4" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.6"/><path d="M-30 0H30" stroke="'+DAMS+'" stroke-width="1.2" stroke-dasharray="3 3"/></g></g>';
+  if(s.k==='power')return t+'<circle r="20" fill="'+ROCK+'" stroke="#8A7A5A" stroke-width="1.4"/>'+wheel(0,0,11,15)+'</g>';
+  if(s.k==='spill')return t+'<rect x="-22" y="-12" width="44" height="24" rx="4" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.4"/><path d="M-14 -12V12M0 -12V12M14 -12V12" stroke="'+DAMS+'" stroke-width="2"/><path d="M-7 12V22M7 12V22" stroke="'+WATER2+'" stroke-width="4" stroke-linecap="round"/></g>';
+  if(s.k==='silt')return t+'<ellipse cx="0" cy="8" rx="24" ry="8" fill="'+MUD+'"/>'+portal(0,0,.9)+'</g>';
+  return t+portal(-14,0,.8)+portal(14,4,.8)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 山（一片一片的，示意）
+  [[80,120,260,110],[260,80,300,120],[560,60,360,120],[760,240,300,140],[640,300,260,100],[120,330,280,110],[300,520,260,90],[520,540,320,110],[760,520,280,120],[40,470,240,90],[220,420,180,70]].forEach(function(m){h+=hill(m[0],m[1],m[2],m[3],MTN)});
+  [[200,200,180,70],[680,420,200,80],[420,160,200,80],[60,260,200,70]].forEach(function(m){h+=hill(m[0],m[1],m[2],m[3],MTN2)});
+  // 湖底（Low露出來的黃土岸）
+  h+='<path d="'+LAKE+'" fill="'+BANK+'"/><path d="'+LAKE2+'" fill="'+BANK+'"/>';
+  // Zengwen River（dam下游）
+  h+='<path d="M436 316Q390 380 332 444Q262 520 160 560Q60 600 -300 650" stroke="'+RIVER+'" stroke-width="16" fill="none" stroke-linecap="round"/>';
+  h+='<g id="deco"></g>';
+  // dam
+  h+='<g transform="translate(440 306) rotate(-35)"><rect x="-40" y="-11" width="80" height="22" rx="5" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.6"/></g>';
+  // 臺南和嘉義的交界（示意）
+  h+='<path d="M-300 230Q120 250 360 330Q520 380 760 360Q900 350 1100 390" stroke="#8A7A70" stroke-width="2" fill="none" stroke-dasharray="8 6"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Zengwen',560,232,24,'#2E6A8E');
+  h+=T('Chiayi County',300,200,16,'#5A4E48');
+  h+=T('Tainan City',640,470,16,'#5A4E48');
+  h+=T('Boundary between counties and cities (illustrative)',210,272,13,'#8A7A70');
+  h+=T('Zengwen River',282,512,16,'#3E7EA8');
+  h+=T('Heading towards Dongshan and Wushantou Reservoir',300,578,15,'#6C2024');
+  h+='<g transform="translate(230 140)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',430,610,13,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+38)+'" cy="'+(s.y-38)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+38)+'" y="'+(s.y-33.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  // Full: a wide lake；Low：湖面縮小，露出黃土岸
+  var q='<path d="'+LAKE+'" fill="'+WATER+'"/><path d="'+LAKE2+'" fill="'+WATER+'"/>';
+  var p='<path d="'+LOW+'" fill="'+WATER+'"/>';
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'<text x="420" y="84" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Low: more of the shore shows</text></g><g id="now">'+q+'<text x="420" y="84" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Full: a wide lake</text></g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[70,-46,700,700],kick:'Dam Mission',h:'Zengwen in the mountains',
+   html:'<p>The <b>Zengwen Reservoir</b> is located in the mountains at the border between Tainan and Chiayi, blocking the upper reaches of the <b>Zengwen River</b>. A <b>reservoir</b> is essentially a large pool used to store rainwater, which is then released when it is needed.</p><p class="task">Follow a reservoir worker to see how rain in the mountains reaches Wushantou. Earn a stamp for each level!</p>',
+   after:'<p class="note">In the upper right corner of the map, you can switch between <b>full water level / low water level</b> to compare the two views.<br>The water near the reservoir is very deep; do not approach the water’s edge or climb the railings. Whether it is possible to enter the dam or the walkways today, please call in advance before setting off.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Hills',h:'Where does rain flow?',
+   html:'<p>The aunt pointed to the vast expanse of mountains behind the reservoir and said, ”Most of the water in the reservoir comes from the rain that falls on these mountains.”</p><p>When it rains on the mountains, the water flows down the slopes. After the rain, the water seeps into the entire mountain range that feeds into the reservoir, and this area is called the <b>catchment area</b>. The catchment area of the Zengwen Reservoir is about <b>481 square kilometers</b>, which is extremely large.</p><p class="note">For grown-ups: See the “Zengwen Reservoir Sediment Bypass Tunnel Project Plan – Pre-use Safety Review Summary Report” issued by the South Region Water Resources Bureau of the Water Resources Department of the Ministry of Economic Affairs (2018; the catchment area is about 481 square kilometers). The shape of the mountains and the way raindrops flow serve as illustrative examples.</p>',
+   task:'Tap the <b>4 raindrops</b> that will flow into the reservoir. Leave the drops on the far side of the peak. They flow somewhere else!',game:'rain',stamp:['rain','Rain collected'],
+   win:'All four drops have been found! The rain on the side of the mountain top flows into the reservoir; while the rain on the other side of the mountain top goes into other streams.',
+   why:['Why are reservoirs built in the mountains?','A reservoir is needed to catch the rainwater that flows down from the surrounding mountains. The valley is surrounded by hills, and rainwater converges towards the valley from all directions. By building a dam at the exit of the valley, the water can be trapped and stored.'],
+   q:{t:'Where does rain have to fall to reach Zengwen Reservoir?',o:['On the mountains within the entire catchment area','Only those placed on the surface of the lake.'],a:0,hint:'Where do those raindrops that just fell on the hillside eventually end up?',
+      e:'That’s right! All the rain that falls within the entire <b>catchment area</b> will flow into the reservoir.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Dam',h:'A dam of earth and rock',
+   html:'<p>The <b>dam</b> of the reservoir is located in a place called <b>Liutengtan</b>. A dam is simply a high wall used to hold back the river water.</p><p>This dam was not constructed by pouring cement, but rather by piling up soil and stones to form an <b>earth and rock dam</b>. Construction began in <b>1967</b> and was completed in <b>1973</b>, taking about six years in total.</p><p class="note">For grown-ups: The Southern Region Water Resources Office’s 2019 dam monitoring report places the dam upstream of Liutengtan on the Zengwen River in Chiayi County. Work ran from October 31, 1967, to October 31, 1973. Its sediment tunnel report places Liutengtan on the former Tainan County–Chiayi County border and uses the traditional spelling of the name. Central News Agency (October 31, 2023) reports eight years of planning and six of construction in Dapu, Chiayi. See also Wikipedia on Zengwen Reservoir (earth and rock dam, planning from 1959). For children, the wider base is explained by the greater pressure of deeper water. Sources differ on height. The arrows and the way the three dams fail are illustrations only.</p>',
+   task:'Drag the water surface up to fill the reservoir. The deeper the water, the longer the red arrows. Which dam will hold?',game:'push',stamp:['dam','Dam built'],
+   win:'The deeper the water, the greater the force required to push it. The earth and rock dam is narrower at the top and much wider at the bottom, resembling a long, low mountain.',
+   why:['Why was the dam built over Liutengtan?','According to one account, <b>in 1939</b> someone proposed building a dam here, but the project was halted due to the war. Planning resumed <b>in 1959</b>, and ultimately Liutengtan was chosen as the site.'],
+   q:{t:'What did workers pile up to build Zengwen Dam?',o:['cement','Earth and stones'],a:1,hint:'According to the story, this dam was not constructed using cement.',
+      e:'That’s right! It is an <b>earth and rock dam</b> built by piling up soil and stones.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Power',h:'Falling water makes power',
+   html:'<p>Hidden in the mountains beside the dam is a <b>power station</b>. When the reservoir releases water, the water rushes down from a higher position, driving the <b>turbine</b> to rotate and generate electricity.</p><p>The height from the water surface to the turbine is called the <b>water head</b>. After generating electricity, the water is channeled into the <b>Wushantou Reservoir</b> for everyone to use.</p><p class="note">For grown-ups: See the English Wikipedia entry “Zengwen Dam”: The power station is located underground on the left bank south of the dam; the amount of water released is determined by the needs of irrigation and domestic water supply, with power generation being merely a byproduct. The data regarding the power generation capacity and the height of the water head vary among different sources, so they are not included here. The illustrations of the turbine and the light are for illustrative purposes only.</p>',
+   task:'Drag the <b>turbine</b> up or down. The lower it goes, the faster it spins. Light all <b>3 lamps</b> without going below the river!',game:'head',stamp:['power','Lights on'],
+   win:'During <b>low-water periods</b>, the water head decreases, and the turbine rotates more slowly (low-water periods refer to times when it doesn’t rain for a long time and the water level in the reservoir drops). The greater the water head, the greater the force with which the water rushes downward.',
+   why:['Was the Zengwen Reservoir built for the purpose of generating electricity?','No. The power generation at Zengwen is merely <b>an incidental benefit</b>: The amount of water released from the reservoir is determined by the actual water demand. When the water is released, power is generated incidentally, and the water that has been used for power generation then flows back into the Wushantou Reservoir.'],
+   q:{t:'What happens to the turbine when the water level drops?',o:['It rotates relatively slowly.','It rotates quite quickly'],a:0,hint:'If the water level drops, will the water head increase or decrease?',
+      e:'That’s right! When the water head decreases, the turbine rotates more slowly.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Spillway',h:'Make room for heavy rain',
+   html:'<p>The reservoir is almost full, and the weather forecast predicts heavy rain. The aunt said, “We need to release some water first to make room.”</p><p>The area that is set aside in advance to accommodate heavy rainfall is called a <b>flood storage space</b>. If the reservoir is already full and it continues to rain, the water will have to flow through the <b>spillway</b>. The spillway serves as a channel for the excess water to flow through when the reservoir is at its maximum capacity.</p><p class="note">For grown-ups: See the report by CNA on September 11, 2023: “The water level at Zengwen Reservoir has approached 230 meters, representing a storage capacity of 99.18%.”Starting from the evening of September 10, water discharge was adjusted through the permanent river channel outlets and the sediment bypass tunnel to reserve sufficient flood storage space. The last time the spillway gates were opened was in August 2021. The exact amount of water to be released is determined by the Water Resources Department, based on weather forecasts and the amount of rainfall in the upstream areas. The grids, clouds, and drain outlets here are merely illustrative.</p>',
+   task:'Count the rain units in the cloud. Make that much room in the reservoir. Hold the outlet to let water out and release to stop. Start the rain to check. Play twice.',game:'room',stamp:['spill','Flood space'],
+   win:'Both times were just right! By leaving some space in advance, the heavy rainwater could be contained without having to be discharged through the spillway.',
+   why:['Isn’t it also a problem if there’s too much empty space?','If too much water is released in advance, the reservoir won’t be able to hold enough water when the rain stops, and it will be insufficient during times of water shortage. Therefore, it is necessary to check the weather forecast and decide how much water should be released in advance. (This is just a theoretical consideration; the actual amount to be released is determined by the Water Resources Department.)'],
+   q:{t:'Why let some water out before heavy rain?',o:['Make the reservoir clean again','To make room for the extra rainwater'],a:1,hint:'Why was it necessary to release water first just now?',
+      e:'That’s right! First, create a <b>flood storage space</b> to hold the water from heavy rains.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Silt',h:'Flush mud from the bottom',
+   html:'<p>Heavy rains can carry the sediment from the mountains into the reservoir, where it settles at the bottom in front of the dam. This sediment that accumulates in the reservoir is referred to as <b>sediment buildup</b>.</p><p>When the Zengwen Reservoir was being constructed, there was no outlet for sediment at the bottom of the water. During the <b>Typhoon Morakot</b> in <b>2009</b>, an enormous amount of silt was carried into the reservoir, accumulating to a height greater than that of the water inlets for power generation. Later, a <b>sediment bypass tunnel</b> was built and completed in <b>2018</b>.</p><p class="note">For grown-ups: Reference: Report of the Southern Regional Water Resources Bureau of the Water Resources Department (At the time of construction, no facilities for discharging sediment at the bottom of the reservoir were planned; Morakot brought about 90 million cubic meters of sediment buildup at one time; The sediment buildup in front of the dam has now risen above the centers of the inlets for the permanent river channel and the power generation intake. Press release of the Executive Yuan on January 28, 2018 (Ceremony for the completion of the sediment bypass tunnel); About 1.04 million cubic meters of sediment are discharged each year. How the mud and water flow, as well as the location and appearance of the outlet, are all indicative elements.</p>',
+   task:'Muddy water from the typhoon is moving along the bottom. Tap an outlet to drain it. When the water runs clear, tap again to close it.',game:'silt',stamp:['silt','Silt out'],
+   win:'The muddy water is discharged through the sediment bypass tunnel! Once the water clears up, the tunnel is closed again, and the clean water remains in the reservoir.',
+   why:['How does the sediment bypass tunnel remove silt?','During heavy rains, the tunnels beneath the reservoir are opened to allow the sediment-laden water to flow directly downstream of the dam. This process is known as <b>hydraulic flushing</b>, which utilizes the power of water to carry away the sediment. According to a press release from the Executive Yuan, this method can remove a considerable amount of sediment each year.'],
+   q:{t:'Where is the entrance to the sediment bypass tunnel?',o:['Deep down near the bottom of the reservoir','The very top of the dam'],a:0,hint:'Where does the sediment settle?',
+      e:'That’s right! It needs to be located in a relatively deep area in order to be able to remove the sediment that has settled at the bottom.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · New tunnel',h:'Through the hills to Wushantou',
+   html:'<p>The water from the Zengwen Reservoir has to pass through a mountain called <b>Wushanling</b> before being delivered to the <b>Wushantou Reservoir</b>. The tunnel that carries the water through the mountain is called the <b>diversion tunnel</b>.</p><p>The old Wushanling Tunnel was planned and constructed over a hundred years ago, in <b>1920</b>. Reports indicate that starting in <b>2015</b>, a <b>new Wushanling Tunnel</b> was built alongside it, with a length of about <b>3.4 kilometers</b>.</p><p class="note">For grown-ups: See the report in the Liberty Times on June 15, 2020: The new tunnel is about 3.4 kilometers long and runs from downstream of the Zengwen Reservoir in Nanxi to Dongshan. Construction began in 2015, and the main structure was completed in 2020. It is capable of diverting 56 cubic meters of water per second, while the old tunnel can only handle about 40 cubic meters per second. Due to the additional two bends in the geological structure, the new tunnel is more than 200 meters longer than the old one. The old tunnel was planned and constructed in 1920 and is now used as a backup option. Both routes lead to the west entrance of Dongshan. Only this report has been found regarding these matters. Really, how to dig and where the rock layers are located—this here is just for illustration.</p>',
+   task:'Look down at the mountain. Drag the <b>2 bends</b> to connect the east and west entrances. Go around the gray rock. It can crumble!',game:'bend',stamp:['tunnel','Tunnel linked'],
+   win:'It’s connected! Reports indicate that due to geological reasons, the new tunnel takes two extra bends compared to the old one, which also results in it being longer.',
+   why:['If there are already old tunnels, why dig new ones?','The old tunnel has been in use for a long time. Reports indicate that the new tunnel is capable of transporting 56 cubic meters of water per second, which is about 40 cubic meters more than the capacity of the old tunnel. Once the new tunnel is completed, the old one will be retained as a backup.'],
+   q:{t:'Where does water from Zengwen Reservoir go after it passes through Wushanling?',o:['the ocean','Wushantou Reservoir'],a:1,hint:'Let’s take a look at the first paragraph of the card.',
+      e:'That’s right! It is first sent to the <b>Wushantou Reservoir</b> and then to the Jianan Plain.'}},
+  {cam:[70,-46,700,700],kick:'Mission complete',h:'Zengwen',
+   html:'<p>You find the rainwater that flows into the reservoir on the mountains upstream, use it to fill the reservoir and identify the earth and rock dam that is least vulnerable to the force of the water. Then, use the turbine to generate electricity and light up the area. Before the heavy rain arrives, clear the space and open the sediment bypass tunnel to drain the silt and water. Finally, have the new tunnel bypass the unstable rock layers. Next time you visit Nanxi, take a look at this huge reservoir from a distance.</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F0F4',W_LAND='#EEF2E0';
+var W_LAKE='<path d="M-70 10Q-60 -14 -20 -12Q20 -20 60 -6Q74 6 50 16Q0 26 -50 20Z" fill="'+WATER+'"/>';
+var WORDS={
+  'reservoir':['Large pools are used to store rainwater, which is then released for use when there is a shortage of water.',W_LAKE+damSide(64,24,40,8,30),W_SKY],
+  'catchment area':['After it rains, the rainwater flows into the entire mountain range where the reservoir is located.',hill(-30,30,140,70,MTN)+hill(40,30,120,50,MTN2)+cloud(-10,-46,.8)+drop(-26,-20,.7)+drop(6,-26,.7),W_SKY],
+  'dam':['A high wall that blocks the river and holds back the water.',damSide(10,30,110,16,60)+'<path d="M-80 30V-14H-37L-60 30Z" fill="'+WATER+'"/>',W_SKY],
+  'Liutengtan':['The location where the dam of Zengwen Reservoir is situated is on the Zengwen River, at the border between Tainan and Chiayi. Official reports refer to it as Liulintan.',hill(-46,30,100,70,MTN2)+hill(46,30,100,70,MTN2)+'<path d="M-14 30Q0 10 14 30Z" fill="'+RIVER+'"/>',W_SKY],
+  'earth and rock dam':['The dam is constructed by piling up soil and stones, rather than being filled with cement. The dam of Zengwen Reservoir is of this type.',damSide(0,30,150,16,64),W_LAND],
+  'power station':['A place where the flow of water is used to drive turbines to generate electricity. Zeng Wen’s power station was built at the foot of the mountain next to the dam.','<circle r="44" fill="'+ROCK+'"/>'+wheel(0,0,26,20),W_LAND],
+  'turbine':['A wheel that is turned by the force of water. When the turbine rotates, it drives the machine to generate electricity.',wheel(0,0,40,10),W_SKY],
+  'water head':['The height from the water surface to the turbine. The greater the water head, the greater the force with which the water rushes downward.','<rect x="-70" y="-40" width="60" height="70" fill="'+WATER+'"/><path d="M0 -40V30" stroke="#DB2E27" stroke-width="3"/><path d="M-8 -40H8M-8 30H8" stroke="#DB2E27" stroke-width="3"/>'+wheel(40,30,14,0),W_SKY],
+  'flood storage space':['Before the heavy rain arrives, it is necessary to free up the spaces in the reservoirs that are meant to store rainwater.','<rect x="-50" y="-40" width="100" height="80" fill="none" stroke="#5A4E48" stroke-width="3"/><rect x="-48" y="0" width="96" height="38" fill="'+WATER+'"/><path d="M-48 -2H48" stroke="#DB2E27" stroke-width="2" stroke-dasharray="5 4"/>'+cloud(0,-52,.7),W_SKY],
+  'spillway':['A channel through which water is allowed to flow when the reservoir is too full.','<rect x="-60" y="-30" width="120" height="50" rx="6" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="2"/><path d="M-30 -30V20M0 -30V20M30 -30V20" stroke="'+DAMS+'" stroke-width="3"/><path d="M-15 20V40M15 20V40" stroke="'+WATER2+'" stroke-width="8" stroke-linecap="round"/>',W_LAND],
+  'sediment buildup':['Sediment that is washed into the reservoir by heavy rain and settles at the bottom.','<rect x="-70" y="-30" width="140" height="64" fill="'+WATER+'"/><path d="M-70 34V10Q-20 0 30 12Q50 18 70 4V34Z" fill="'+MUD+'"/>',W_SKY],
+  'sediment bypass tunnel':['The tunnel, which allows the muddy water to flow downstream of the dam, was completed in 2018.',portal(0,10,2.4)+'<ellipse cx="0" cy="36" rx="50" ry="8" fill="'+MUD+'"/>',W_LAND],
+  'hydraulic flushing':['Using the power of water, the silt and sand are washed out of the reservoir.','<path d="M-70 0Q-30 -14 0 0T70 0" stroke="'+MUD+'" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M40 -12L66 0L40 12" stroke="#6A4E2E" stroke-width="4" fill="none"/>',W_SKY],
+  'diversion tunnel':['Tunnels that pass through mountains and deliver water to the other side of the mountains.',hill(0,30,170,70,MTN2)+'<path d="M-80 18H80" stroke="'+WATER2+'" stroke-width="7" stroke-dasharray="10 6"/>',W_SKY],
+  'Wushantou Reservoir':['The reservoir in Guantian receives water from the Zengwen Reservoir and then distributes it to the Jianan Plain.',W_LAKE+hill(0,-10,120,30,MTN),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Zengwen Reservoir","Zengwen Reservoir"]],"2":[["Zengwen Dam","Zengwen Dam"]],"6":[["Wushantou Reservoir","Wushantou Reservoir"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+// 點到線段的距離，和投影在線段上的位置（0～1）
+function segP(p,a,b){var dx=b.x-a.x,dy=b.y-a.y,t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy),0,1);return {d:Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy),t:t}}
+var LEARN='';  // 延伸閱讀頁
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var KEY='tainan-zengwen';
+var NOTE='For grown-ups: The Zengwen Reservoir is located in the mountains at the border between Nanxi District of Tainan City and Dapu Township of Chiayi County; the dam is situated on the Chiayi side. The water near the reservoir is very deep, so do not approach the shore or climb the railings. To find out whether you can visit the dam, the walking trails, or the lake today, and what time they open, please call in advance before setting off.<br>Sources: According to the ”Overall Report on Safety Reevaluation before Commissioning of the Sediment Bypass Tunnel Project of Zengwen Reservoir” issued by the Southern Regional Water Resources Bureau of the Water Resources Department of the Ministry of Economic Affairs (2018): The site is located in Liulintan, at the border between Tainan County and Chiayi County. Reservoir storage began in April 1973; The total area of these water collection areas is about 481 square kilometers. No facilities for discharging sediment at the bottom of the reservoir were planned during the construction phase. The Morakot typhoon resulted in about 90 million cubic meters of sediment buildup, which covered the area above the water inlets of the power plants. Press release of the Executive Yuan on January 28, 2018 (Ceremony for the completion of the sediment bypass tunnel); About 1.04 million cubic meters of sediment are discharged each year. According to a report by CNA on September 11, 2023, the water level was close to the full mark of 230 meters. Adjust the discharge in advance and reserve flood storage space; The spillway was last opened in August 2021; according to a report by the Liberty Times on June 15, 2020, the Xinwushanling Tunnel is about 3.4 kilometers long, construction began in 2015, it has a flow rate of 56 cubic meters per second, and it contains two additional bends. The old tunnel was planned and constructed in 1920 and is currently used as a backup option; the Taiwan Fact-Finding Center states that the water generated by power production is channeled into the Wushantou Reservoir for further use, with power generation being merely a byproduct; Wikipedia’s entry for “Zengwen Reservoir” and the English Wikipedia entry for “Zengwen Dam” provide details such as the earth and rock dam, the construction starting in 1967 and completion in 1973, and the initial planning in 1959. (The power station is located underground on the left bank of the dam.) In 1939, Yoichi Hatta proposed to build a dam at Liutengtan. However, only encyclopedias mention this, stating that it is merely ”one of the theories.”Only one report could be found regarding the New Wushanling Tunnel; it is phrased as “according to reports”. The height, length, capacity, and power generation capacity of the dam are stated differently in various sources; these details are not included in the game. How raindrops flow, the arrows indicated by the moving water, the three types of dams, the turbine and the lamp, the grid pattern of the rain, the mud and the outlet, how to dig a tunnel and where the rock layers are located—all these are elements of the game illustration. The exact amount of water to be released is determined by the Water Resources Department. Maps are schematic representations and do not reflect actual proportions.';
+
+
+var GAMES={
+  start:function(area){
+    var art=hill(40,160,220,90,MTN)+hill(150,160,200,110,MTN2)+hill(300,160,220,100,MTN)+
+      '<path d="M-400 112H222L198 160H-400Z" fill="'+WATER+'"/>'+damSide(243,160,94,18,52)+
+      '<path d="M290 160Q300 150 330 152" stroke="'+RIVER+'" stroke-width="6" fill="none"/>';
+    setScene(idCard('Zengwen','Tainan–Chiayi border',art,[['Dam',266,80,243,114],['Lake',96,96,96,132]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：雨落在山上，點會流進reservoir的雨滴（Peak另一邊的不算），找出 4 滴 */
+  rain:function(area,i,l){
+    var T=[[-400,120],[-10,95],[30,64],[72,100],[100,128],[118,150],[140,150],[162,128],[190,92],[215,52],[242,92],[268,136],[285,152],[300,152],[340,120],[720,120]];
+    function ty(x){for(var k=1;k<T.length;k++)if(x<=T[k][0]){var a=T[k-1],b=T[k];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return 120}
+    // to：流到哪裡（湖的中間 130、右邊的溪 288、左邊山外 -30）
+    var D=[{x:14,to:-30},{x:62,to:130},{x:92,to:130},{x:170,to:130},{x:198,to:130},{x:232,to:288},{x:260,to:288}],got=0,done=false,sel=-1;
+    D.forEach(function(d){d.y=ty(d.x)-10;d.cx=d.x});
+    var ground='M-400 230L'+T.map(function(p){return p[0]+' '+p[1]}).join('L')+'L720 230Z';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0F4"><rect x="-400" y="160" width="1200" height="60" fill="'+MTN+'"/>'+
+      cloud(96,22,1)+cloud(226,16,.9)+'<path d="'+ground+'" fill="'+MTN+'" stroke="'+MTN2+'" stroke-width="2"/>'+
+      '<path d="M100 128L118 150L140 150L162 128Z" fill="'+WATER+'"/><path d="M262 141L285 152L300 152L322 138Z" fill="'+RIVER+'"/>'+
+      '<text x="131" y="174" font-size="14" font-weight="700" fill="#2E5A7A" text-anchor="middle">Zengwen Reservoir</text><text x="292" y="174" font-size="13" font-weight="700" fill="#2E5A7A" text-anchor="middle">Away</text>'+
+      '<text x="215" y="42" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle" stroke="#E6F0F4" stroke-width="3" paint-order="stroke">Peak</text><text x="36" y="54" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle" stroke="#E6F0F4" stroke-width="3" paint-order="stroke">Peak</text>'+
+      '<path d="M215 52V30M30 64V58" stroke="#8A7A70" stroke-width="1" stroke-dasharray="2 2"/><g id="dg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),dg=svg.querySelector('#dg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';D.forEach(function(d,j){if(d.gone)return;
+      h+=drop(d.cx,d.y,1.3,d.go&&d.to!==130?'#9A9AA0':'#4E9ED0');
+      if(!d.go&&!done)h+='<circle cx="'+f1(d.cx)+'" cy="'+f1(d.y)+'" r="16" fill="none" stroke="'+(sel===j?'#DB2E27':'#fff')+'" stroke-width="'+(sel===j?2.4:1.4)+'" stroke-dasharray="3 3"/>'});
+      dg.innerHTML=h;bar.style.width=(done?100:got/4*90)+'%'}
+    draw();
+    function flow(d){d.go=true;var dir=d.to>d.x?1:-1;
+      anim(function(dt){d.cx+=dir*dt*90;if((dir>0&&d.cx>=d.to)||(dir<0&&d.cx<=d.to)){d.cx=d.to;d.gone=true;draw();return false}d.y=Math.min(ty(d.cx)-8,d.to===130?126:200);draw()})}
+    function pick(j){if(done||j<0)return;var d=D[j];if(d.go)return;flow(d);
+      if(d.to!==130){say(msg,'This drop of rain fell on <b>the other side of the mountain top</b> and flowed down the slope to some other place; it did not enter the reservoir.',1);return}
+      got++;draw();
+      if(got>=4){done=true;wait(function(){draw();lvDone(area,i,l,msg,'It’s flowing into the reservoir!')},900);say(msg,'It’s flowing into the reservoir!');return}
+      say(msg,'Into the reservoir! Find  '+(4-got)+' more.')}
+    drag(svg,function(t,p){if(t!=='down'||done)return;var j=-1,bd=26;D.forEach(function(d,m){if(d.go)return;var dd=dist(p,{x:d.cx,y:d.y});if(dd<bd){bd=dd;j=m}});
+      if(j<0){say(msg,'Tap a <b>raindrop</b> in a dashed white circle on the hillside.',1);return}pick(j)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Left or Right selects a raindrop. Press Enter to release the selected drop.');
+    svg.addEventListener('keydown',function(e){if(done)return;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();var n=D.length;for(var k=0;k<n;k++){sel=(sel+(e.key==='ArrowLeft'?n-1:1)+n)%n;if(!D[sel].go)break}draw()}
+      else if((e.key==='Enter'||e.key===' ')&&sel>=0){e.preventDefault();pick(sel)}});
+    later(function(){if(!done&&!got)say(msg,'See where the <b>mountain top</b> is located. It is the rain on the slopes between the mountain top and the reservoir that will flow into the reservoir.')},8000);
+  },
+
+  /* 第 2 關：按住水面往上拖，水越深箭頭越長；Even、Wide top的壩先後倒下，只有Wide base的撐到滿水 */
+  push:function(area,i,l){
+    var GY=168,TOP=76,lvl=.15,hold=false,done=false,sy=0,sl=0,fellAt=0;
+    var D=[{n:'Even',x:70,f:.45,p:'M63 68H77V168H63Z',L:24,pv:77,face:function(y){return 63},rb:'M58 168Q80 150 104 168Z',
+            w:'The dam, which was <b>of equal width from top to bottom</b>, collapsed! Its bottom was too thin to withstand the immense force of the water flowing in the deeper areas. Keep pulling it upward.'},
+           {n:'Wide top',x:160,f:.72,p:'M135 68H185L167 168H153Z',L:100,pv:167,face:function(y){return 135+18*(y-68)/100},rb:'M148 168Q170 150 192 168Z',
+            w:'Even those that are <b>wider at the top and narrower at the bottom</b> have ended up falling over! The narrowest part is right at the bottom, and yet that’s exactly where the water exerts the greatest force.'},
+           {n:'Wide base',x:250,f:9,p:'M245 68H255L285 168H215Z',L:196,pv:285,face:function(y){return 245-30*(y-68)/100}}];
+    D.forEach(function(d){d.ang=0;d.fallen=false;d.wl=0;d.gone=false});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0F4"><rect x="-400" y="'+GY+'" width="1200" height="60" fill="#B8A07A"/>'+
+      '<text x="160" y="30" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle">Which dam will hold?</text><g id="pg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pg=svg.querySelector('#pg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function yOf(v){return GY-v*(GY-TOP)}
+    function draw(){var h='',hd=false;
+      // 像三個做實驗的小水槽：左邊一道灰色的槽壁，水夾在槽壁和壩中間
+      D.forEach(function(d){h+='<path d="M'+(d.L-1.5)+' 62V'+GY+'" stroke="#7A8A9A" stroke-width="3" stroke-linecap="round"/>'});
+      D.forEach(function(d,j){var wl=d.fallen?d.wl:lvl,wy=yOf(wl);
+        if(wl>.01)h+='<path d="M'+d.L+' '+f1(wy)+'H'+f1(d.face(wy))+'L'+f1(d.face(GY))+' '+GY+'H'+d.L+'Z" fill="'+WATER+'"/><path d="M'+d.L+' '+f1(wy)+'H'+f1(d.face(wy))+'" stroke="'+WATER2+'" stroke-width="2"/>';
+        if(d.gone)h+='<path d="'+d.rb+'" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.4"/><circle cx="'+(d.pv+4)+'" cy="160" r="3" fill="#A8946C"/><circle cx="'+(d.pv-8)+'" cy="163" r="2.4" fill="#A8946C"/>';
+        else h+='<g transform="rotate('+f1(d.ang)+' '+d.pv+' '+GY+')"><path d="'+d.p+'" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.6"/></g>';
+        if(!d.fallen&&wl>.12){var ay=GY-12,xe=d.face(ay)-3,len=8+wl*30,xs=Math.max(d.L+3,xe-len),sw=2+wl*4;
+          h+='<path d="M'+f1(xs)+' '+ay+'H'+f1(xe-7)+'" stroke="#DB2E27" stroke-width="'+f1(sw)+'" stroke-linecap="round"/><path d="M'+f1(xe-9)+' '+(ay-7)+'L'+f1(xe)+' '+ay+'L'+f1(xe-9)+' '+(ay+7)+'Z" fill="#DB2E27"/>'}
+        if(!d.fallen&&!done&&!hd){hd=true;var mx=(d.L+d.face(wy))/2;
+          h+='<circle cx="'+f1(mx)+'" cy="'+f1(wy)+'" r="16" fill="#fff" fill-opacity=".35" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M'+f1(mx)+' '+f1(wy+7)+'V'+f1(wy-7)+'M'+f1(mx-5)+' '+f1(wy-2)+'L'+f1(mx)+' '+f1(wy-7)+'L'+f1(mx+5)+' '+f1(wy-2)+'" stroke="#DB2E27" stroke-width="2.2" fill="none" stroke-linecap="round"/>'}
+        if(d.fallen)h+='<text x="'+d.x+'" y="56" font-size="15" font-weight="700" fill="#DB2E27" text-anchor="middle">Fell</text>';
+        if(done&&j===2)h+='<text x="'+d.x+'" y="56" font-size="15" font-weight="700" fill="#3F6B2E" text-anchor="middle">Held</text>';
+        h+='<text x="'+d.x+'" y="184" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">'+d.n+'</text>'});
+      pg.innerHTML=h;bar.style.width=(done?100:lvl*90)+'%'}
+    draw();
+    function fall(d){d.fallen=true;d.wl=lvl;
+      anim(function(dt){d.ang=Math.min(16,d.ang+dt*40);d.wl=Math.max(0,d.wl-dt*.8);if(d.ang>=16)d.gone=true;draw();if(d.gone&&d.wl<=0)return false})}
+    function check(){if(done)return;
+      D.forEach(function(d){if(!d.fallen&&lvl>=d.f){fall(d);fellAt=Date.now();say(msg,d.w)}});
+      if(lvl>=.97&&D[0].fallen&&D[1].fallen){done=true;hold=false;draw();
+        wait(function(){lvDone(area,i,l,msg,'The tank was filled with water, and only the dam, which is <b>narrow at the top and wide at the bottom</b>, remained standing. The widest part of the dam was located at the bottom, precisely where it could withstand the strongest force exerted by the water.')},700);return}
+      draw()}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){hold=true;sy=p.y;sl=lvl;return}
+      if(t==='move'&&hold){lvl=clamp(sl+(sy-p.y)/(GY-TOP),.1,1);check();return}
+      if(t==='up'&&hold){hold=false;if(done)return;
+        if(lvl<sl-.02)say(msg,'You need to drag it <b>up</b> for the water level to rise.',1);
+        else if(!D[0].fallen)say(msg,'The water is not deep enough yet. Hold down the <b>water surface</b> and then drag it upwards.',1);
+        else if(lvl<.97&&Date.now()-fellAt>3000)say(msg,'It’s not yet full. Drag it up further to fill it to the maximum capacity.')}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','For the water in front of the three types of dams, use the up and down arrows to raise or lower the water level.');
+    svg.addEventListener('keydown',function(e){if(done)return;
+      if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();lvl=clamp(lvl+(e.key==='ArrowUp'?.05:-.05),.1,1);check()}});
+    later(function(){if(!done&&lvl<.2)say(msg,'Hold down the <b>red circle</b> on the water surface and drag it upwards.')},7000);
+  },
+
+  /* 第 3 關：上下拖turbine，water head越大轉越快，讓 3 盞燈都亮（不能比River低）；再看Lowwater head變小 */
+  head:function(area,i,l){
+    var WS=34,RV=160,ty=112,ang=0,hold=false,ok=false,done=false,lowMode=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0F4"><rect x="-400" y="172" width="1200" height="60" fill="'+ROCK+'"/>'+
+      '<path d="M150 20H720V172H-400V140L124 140L150 20Z" fill="'+ROCK+'"/><g id="wg"></g>'+
+      '<path d="M124 140L150 20H160L176 172" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.4"/>'+
+      '<rect x="230" y="'+RV+'" width="500" height="12" fill="'+RIVER+'"/><text x="282" y="186" font-size="13" font-weight="700" fill="#2E5A7A" text-anchor="middle">River</text>'+
+      '<text x="60" y="20" font-size="13" font-weight="700" fill="#2E5A7A" text-anchor="middle" id="wl">reservoir</text><g id="hg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wg=svg.querySelector('#wg'),hg=svg.querySelector('#hg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function lit(){var hd=ty-WS;return hd>=100?3:hd>=76?2:hd>=52?1:0}
+    function draw(){
+      wg.innerHTML='<path d="M-400 '+WS+'H'+f1(150-(WS-20)*26/120)+'L124 140H-400Z" fill="'+WATER+'"/>';
+      var n=lit(),low=ty>RV-3,h='';
+      // 水管：reservoir底部 → 山裡 → turbine → 溪
+      h+='<path d="M118 132H210V'+f1(ty)+'" stroke="'+WATER2+'" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M210 '+f1(ty)+'H232V'+RV+'" stroke="'+(low?'#DB2E27':WATER2)+'" stroke-width="6" fill="none" opacity=".8"/>';
+      // water head
+      h+='<path d="M190 '+WS+'V'+f1(ty)+'" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/><path d="M184 '+WS+'H196M184 '+f1(ty)+'H196" stroke="#DB2E27" stroke-width="2"/><text x="182" y="'+f1((WS+ty)/2+5)+'" font-size="14" font-weight="700" fill="#DB2E27" text-anchor="end" stroke="#E6F0F4" stroke-width="3" paint-order="stroke">water head</text>';
+      h+='<path d="M90 '+WS+'H150" stroke="#DB2E27" stroke-width="1.2" stroke-dasharray="2 3"/>';
+      h+=wheel(210,ty,15,ang);
+      if(!hold&&!ok)h+='<circle cx="210" cy="'+f1(ty)+'" r="24" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/>';
+      if(low)h+='<text x="262" y="'+f1(ty-4)+'" font-size="13" font-weight="700" fill="#DB2E27" text-anchor="middle" stroke="#E6F0F4" stroke-width="3" paint-order="stroke">Too low</text>';
+      for(var k=0;k<3;k++)h+=lamp(250+k*25,60,k<n);
+      h+='<text x="275" y="40" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle">Lights</text>';
+      hg.innerHTML=h;bar.style.width=(done?100:ok?70:lit()/3*50)+'%'}
+    anim(function(dt){ang+=dt*(ty-WS)*4;draw()});
+    function check(){if(ok)return;
+      if(ty>RV-3){say(msg,'It’s too low! The turbine is even lower than the stream downstream; the used water <b>cannot flow out</b>. Move it up a bit.',1);return}
+      if(lit()<3){say(msg,'Lights on —  '+lit()+' out of 3. Slide the turbine <b>lower</b> to increase the drop.',1);return}
+      ok=true;draw();say(msg,'All three lamps are on! With a large water head, the force of the rushing water is strong, so the turbine rotates very fast.<br>What about when the water level in that reservoir drops?');
+      var b=bigBtn(area,'Low<br>water');b.addEventListener('click',function(){if(lowMode)return;lowMode=true;b.disabled=true;
+        var t0=0;anim(function(dt){t0+=dt;WS=34+Math.min(1,t0/1.4)*42;if(t0>=1.4){WS=76;wait(function(){done=true;b.remove();draw();lvDone(area,i,l,msg,'In the dry season the water level drops. Lamps still lit —  '+lit()+' out of 3. The turbine turns more slowly.')},500);return false}})})}
+    drag(svg,function(t,p){if(ok)return;
+      if(t==='down'){if(dist(p,{x:210,y:ty})<30){hold=true;return}say(msg,'Hold down the <b>turbine</b> (marked by a red dotted line) in the mountain and drag it up and down.',1);return}
+      if(t==='move'&&hold){ty=clamp(p.y,96,170);return}
+      if(t==='up'&&hold){hold=false;wait(check,300)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Up or Down moves the turbine. Press Enter to check the lights.');
+    svg.addEventListener('keydown',function(e){if(ok)return;
+      if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();ty=clamp(ty+(e.key==='ArrowUp'?-4:4),96,170)}
+      else if(e.key==='Enter'||e.key===' '){e.preventDefault();check()}});
+    later(function(){if(!ok&&!hold&&ty<130)say(msg,'Hold down the <b>turbine</b> and drag it <b>down</b> to observe the effect of the water head and the light.')},7000);
+  },
+
+  /* 第 4 關：雲帶來幾units，按住Outlet放水空出一樣多的格子，再按「Rain」看看（玩 2 次） */
+  room:function(area,i,l){
+    var R=[{st:9,rain:3},{st:10,rain:5}],r=0,lv=9,hold=false,busy=false,done=false,over=0;
+    var X0=30,X1=188,YB=160,BH=12;
+    function yOf(v){return YB-v*BH}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0F4"><rect x="-400" y="160" width="1200" height="60" fill="'+MTN+'"/>'+
+      '<path d="M-400 28H'+X0+'V'+YB+'H-400Z" fill="'+MTN+'"/><rect x="'+X1+'" y="'+yOf(10)+'" width="18" height="'+(BH*10)+'" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.4"/>'+
+      '<rect x="206" y="'+(YB+2)+'" width="520" height="12" fill="'+RIVER+'"/><text x="262" y="186" font-size="13" font-weight="700" fill="#2E5A7A" text-anchor="middle">River</text>'+
+      '<text x="197" y="'+(yOf(10)-6)+'" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle">spillway</text>'+
+      '<g id="wg"></g><g id="cg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wg=svg.querySelector('#wg'),cg=svg.querySelector('#cg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var VX=197,VY=146;
+    function draw(){var h='<rect x="'+X0+'" y="'+f1(yOf(Math.min(lv,10)))+'" width="'+(X1-X0)+'" height="'+f1(Math.min(lv,10)*BH)+'" fill="'+WATER+'"/>';
+      for(var k=1;k<10;k++)h+='<path d="M'+X0+' '+yOf(k)+'H'+X1+'" stroke="'+(k<lv-.01?'#fff':'#9AAABB')+'" stroke-width="1.2" stroke-dasharray="3 3"/>';
+      h+='<rect x="'+X0+'" y="'+yOf(10)+'" width="'+(X1-X0)+'" height="'+(BH*10)+'" fill="none" stroke="#5A6A7A" stroke-width="1.6"/>';
+      if(over>0)h+='<path d="M196 '+yOf(10)+'Q214 '+(yOf(10)+20)+' 212 '+YB+'" stroke="'+WATER2+'" stroke-width="'+(4+over*3)+'" fill="none" opacity=".85"/>';
+      if(hold)h+='<path d="M'+(VX+6)+' '+VY+'Q222 '+(VY+4)+' 228 '+(YB+6)+'" stroke="'+WATER2+'" stroke-width="6" fill="none"/>';
+      h+='<circle cx="'+VX+'" cy="'+VY+'" r="10" fill="#6A7A8A" stroke="#fff" stroke-width="2"/><path d="M'+(VX-6)+' '+VY+'H'+(VX+6)+'M'+VX+' '+(VY-6)+'V'+(VY+6)+'" stroke="#fff" stroke-width="2"/>';
+      if(!busy&&!done)h+='<circle cx="'+VX+'" cy="'+VY+'" r="22" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/>';
+      h+='<text x="'+(VX-30)+'" y="'+(VY+4)+'" font-size="13" font-weight="700" fill="#2A2020" text-anchor="end" stroke="'+WATER+'" stroke-width="3" paint-order="stroke">Outlet</text>';
+      wg.innerHTML=h;
+      var q=R[Math.min(r,1)],c=cloud(262,38,1.1,'#E8ECF0');
+      for(var k=0;k<q.rain;k++)c+='<rect x="250" y="'+(58+k*BH)+'" width="24" height="'+(BH-2)+'" rx="2" fill="'+WATER2+'" opacity=".75"/>';
+      c+='<text x="262" y="42" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">'+q.rain+' units</text>';
+      cg.innerHTML=done?'':c;bar.style.width=(done?100:r/2*90)+'%'}
+    lv=R[0].st;draw();
+    anim(function(dt){if(hold&&!busy){lv=Math.max(0,lv-dt/.45);draw()}});
+    var rb=bigBtn(area,'Rain');rb.addEventListener('click',rainNow);
+    function rainNow(){if(busy||done)return;hold=false;lv=Math.round(lv);var q=R[r],end=lv+q.rain,t0=0,base=lv;busy=true;rb.disabled=true;
+      anim(function(dt){t0+=dt;var v=base+Math.min(1,t0/1.6)*q.rain;lv=v;over=v>10?(v-10):0;draw();if(t0<1.6)return;
+        wait(function(){
+          if(end>10){say(msg,'When the space was not empty enough and the water started to overflow, it had to be discharged through the <b>spillway</b>, causing the flow of water in the downstream streams to increase suddenly. Let’s try again: add a little more water.',1);reset()}
+          else if(end<10){say(msg,'There’s still too much space; even after the rain stops, the reservoir isn’t full yet. The water that was released earlier is no longer useful (indicating this). Let’s try again: release less water this time.',1);reset()}
+          else{r++;over=0;if(r>=2){done=true;rb.remove();busy=false;draw();lvDone(area,i,l,msg,'It just fits perfectly!');return}
+            say(msg,'It just fits perfectly! Another heavier rain is coming; let’s see how many “boxes” the clouds will bring with them.');wait(function(){lv=R[r].st;busy=false;rb.disabled=false;draw()},1400)}},600);
+        return false})}
+    function reset(){wait(function(){lv=R[r].st;over=0;busy=false;rb.disabled=false;draw()},1600)}
+    drag(svg,function(t,p){if(busy||done)return;
+      if(t==='down'){if(dist(p,{x:VX,y:VY})<30){hold=true;draw();return}say(msg,'Hold down the <b>water release outlet</b> (marked with a red dotted line) underneath the dam to release water.',1);return}
+      if(t==='up'&&hold){hold=false;lv=Math.round(lv);draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','At the outlet of the reservoir, press the button to release one unit of water.');
+    svg.addEventListener('keydown',function(e){if(busy||done)return;if(e.key==='ArrowDown'){e.preventDefault();lv=Math.max(0,Math.round(lv)-1);draw()}});
+    later(function(){if(!r&&lv>=R[0].st&&!busy)say(msg,'The clouds bring <b>3 levels</b> of rainfall. The reservoir currently has 1 level still available; 2 more levels need to be emptied: hold down the <b>water release valve</b> until the water level drops by 2 levels, and then release it.')},8000);
+  },
+
+  /* 第 5 關：泥水沉在水底流向dam，點對出口（底下的sediment bypass tunnel）排出去，水變清再關起來 */
+  silt:function(area,i,l){
+    var O=[{y:46,n:'Spillway'},{y:100,n:'Intake'},{y:150,n:'Tunnel'}],OX=216,front=-60,mud=1,open=false,clear=0,done=false,arrived=false,flowT=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0F4"><rect x="-400" y="168" width="1200" height="60" fill="#B8A07A"/>'+
+      '<path d="M-400 36H230L230 168H-400Z" fill="'+WATER+'"/><path d="M-400 162Q0 156 230 160V168H-400Z" fill="'+MUD+'"/>'+
+      '<path d="M228 168L238 30H254L304 168Z" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.4"/>'+
+      '<g id="mg"></g><g id="og"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),mg=svg.querySelector('#mg'),og=svg.querySelector('#og');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function mix(a){var c1=[168,134,90],c2=[94,158,192];return 'rgb('+c1.map(function(v,k){return Math.round(v*a+c2[k]*(1-a))}).join(',')+')'}
+    function draw(){
+      var h='';if(mud>0.02)h+='<path d="M-400 '+f1(168-34*mud)+'Q'+f1(front-40)+' '+f1(168-30*mud)+' '+f1(front)+' '+f1(168-10*mud)+'V168H-400Z" fill="'+MUD+'" opacity=".85"/>';
+      if(open){h+='<path d="M236 154Q270 156 300 170Q320 178 330 176" stroke="'+mix(mud)+'" stroke-width="9" fill="none" stroke-linecap="round"/>'}
+      mg.innerHTML=h;h='';
+      O.forEach(function(o,j){var on=open&&j===2;
+        h+='<circle cx="'+OX+'" cy="'+o.y+'" r="11" fill="'+(on?'#3A3A40':'#6A7A8A')+'" stroke="#fff" stroke-width="2"/>';
+        if(!done)h+='<circle cx="'+OX+'" cy="'+o.y+'" r="20" fill="none" stroke="'+(on?'#DB2E27':'#fff')+'" stroke-width="2" stroke-dasharray="4 3"/>';
+        h+='<text x="'+(OX-26)+'" y="'+(o.y+5)+'" font-size="14" font-weight="700" fill="#2A2020" text-anchor="end" stroke="'+WATER+'" stroke-width="3" paint-order="stroke">'+o.n+(on?'On':'')+'</text>'});
+      og.innerHTML=h;bar.style.width=(done?100:open?60:arrived?30:10)+'%'}
+    draw();
+    anim(function(dt){if(!arrived){front+=dt*80;if(front>=228){front=228;arrived=true;say(msg,'The muddy water flowed in front of the dam and settled at the <b>bottom of the water</b>. We need to open an outlet to let it drain away.')}}
+      if(open){flowT+=dt;mud=Math.max(0,mud-dt/3.2);if(mud===0){clear+=dt;if(clear>4&&clear-dt<=4)say(msg,'The water flowing out had already become clear. Tap <b>the sediment bypass tunnel entrance</b> to close it.')}}
+      draw()});
+    function pick(j){if(done)return;
+      if(!arrived){say(msg,'The mud hasn’t reached in front of the dam yet. Wait a moment.',1);return}
+      if(open){if(j!==2)return;
+        if(mud>0.12){say(msg,'What flows out is still <b>muddy water</b>. Just wait a little longer until the water clears up.',1);return}
+        open=false;done=true;draw();lvDone(area,i,l,msg,'It’s closed now! The muddy water has been drained, and only the clear water remains in the reservoir.');return}
+      if(j===0){say(msg,'When you open the top one, what flows out is <b>clear water</b>; the muddy water remains at the bottom. Let’s try another one.',1);return}
+      if(j===1){say(msg,'This is the <b>inlet for power generation</b>. The muddy water is located at a lower level than this area, and in the past, layers of silt and debris accumulated even higher than this point. Let’s try another one.',1);return}
+      open=true;draw();say(msg,'It’s open! The muddy water rushed through the <b>sediment bypass tunnel</b> at the bottom of the river and flowed downstream of the dam. Look at the color of the water flowing out.')}
+    drag(svg,function(t,p){if(t!=='down'||done)return;var j=-1,bd=26;O.forEach(function(o,m){var d=dist(p,{x:OX,y:o.y});if(d<bd){bd=d;j=m}});
+      if(j<0){say(msg,'Find the <b>exit</b> (marked by a white dashed line) in front of the dam.',1);return}pick(j)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Choose one of the three exits in front of the dam, labeled 1, 2, or 3.');
+    svg.addEventListener('keydown',function(e){var n='123'.indexOf(e.key);if(n>=0){e.preventDefault();pick(n)}});
+    later(function(){if(arrived&&!open&&!done)say(msg,'Where does the mud settle? Tap the exit that is <b>at the very bottom</b>.')},9000);
+  },
+
+  /* 第 6 關：從上面看山，拖隧道的 2 個轉彎點，讓新隧道繞開Loose rock，從East接到West */
+  bend:function(area,i,l){
+    var E={x:276,y:128},W={x:44,y:128},B=[{x:198,y:128},{x:122,y:128}],RK=[{x:160,y:114,r:26},{x:234,y:172,r:15},{x:88,y:98,r:16},{x:240,y:139,r:14}],hold=-1,done=false,sel=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+LAND+'"><rect x="-400" y="170" width="1200" height="60" fill="'+LAND+'"/>'+
+      '<path d="M30 36Q160 18 290 40Q312 110 290 182Q160 196 30 182Q8 110 30 36Z" fill="'+MTN2+'" opacity=".6"/>'+
+      '<path d="M44 66H276" stroke="#8A8A90" stroke-width="7" stroke-linecap="round"/><text x="160" y="56" font-size="13" font-weight="700" fill="#4A4A50" text-anchor="middle">Old tunnel (1920 plan)</text>'+
+      RK.map(function(k){return '<path d="M'+(k.x-k.r)+' '+k.y+'Q'+(k.x-k.r)+' '+(k.y-k.r)+' '+k.x+' '+(k.y-k.r*.9)+'Q'+(k.x+k.r*1.1)+' '+(k.y-k.r)+' '+(k.x+k.r)+' '+(k.y+k.r*.1)+'Q'+(k.x+k.r*.8)+' '+(k.y+k.r)+' '+k.x+' '+(k.y+k.r)+'Q'+(k.x-k.r*1.05)+' '+(k.y+k.r*.9)+' '+(k.x-k.r)+' '+k.y+'Z" fill="#9A9A9E" stroke="#6A6A70" stroke-width="1.4"/>'}).join('')+
+      '<text x="160" y="119" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Loose rock</text>'+
+      portal(E.x,E.y,.8)+portal(W.x,W.y,.8)+'<text x="'+E.x+'" y="'+(E.y-18)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">East</text><text x="'+W.x+'" y="'+(W.y-18)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">West</text>'+
+      '<text x="60" y="160" font-size="13" fill="#5A4E48" text-anchor="middle">To lake</text><text x="292" y="153" font-size="13" fill="#5A4E48" text-anchor="middle">From</text><text x="292" y="168" font-size="13" fill="#5A4E48" text-anchor="middle">Zengwen</text><g id="tg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tg=svg.querySelector('#tg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function pts(){return [E,B[0],B[1],W]}
+    function bad(a,b){return RK.some(function(k){return segP(k,a,b).d<k.r+4})}
+    function draw(fill){var P=pts(),h='',nb=0;
+      for(var k=0;k<3;k++){var x=bad(P[k],P[k+1]);if(x)nb++;
+        h+='<path d="M'+f1(P[k].x)+' '+f1(P[k].y)+'L'+f1(P[k+1].x)+' '+f1(P[k+1].y)+'" stroke="'+(x?'#DB2E27':'#6C2024')+'" stroke-width="6" stroke-linecap="round"/>';
+        if(fill)h+='<path d="M'+f1(P[k].x)+' '+f1(P[k].y)+'L'+f1(P[k+1].x)+' '+f1(P[k+1].y)+'" stroke="'+WATER2+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 5"/>'}
+      B.forEach(function(b,j){h+='<circle cx="'+f1(b.x)+'" cy="'+f1(b.y)+'" r="9" fill="#fff" stroke="#6C2024" stroke-width="2.4"/>';
+        if(!done)h+='<circle cx="'+f1(b.x)+'" cy="'+f1(b.y)+'" r="20" fill="none" stroke="'+(sel===j?'#DB2E27':'#BD9558')+'" stroke-width="2" stroke-dasharray="4 3"/>'});
+      tg.innerHTML=h;bar.style.width=(done?100:(3-nb)/3*80)+'%';return nb}
+    draw();
+    function check(){var nb=draw();if(done)return;
+      if(nb){say(msg,'Rock crossings — '+nb+'. Drag the <b>bends</b> so the red sections avoid the loose rock.',1);return}
+      done=true;draw();var t0=0;anim(function(dt){t0+=dt;draw(true);if(t0>1.2)return false});
+      wait(function(){lvDone(area,i,l,msg,'It’s bypassed! The water flows into the new tunnel through the east entrance and exits through the west entrance.')},900)}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var j=-1,bd=28;B.forEach(function(b,m){var d=dist(p,b);if(d<bd){bd=d;j=m}});if(j>=0){hold=j;sel=j;return}say(msg,'Hold down the <b>turning point</b> (marked by a golden dashed line) on the tunnel and drag it.',1);return}
+      if(t==='move'&&hold>=0){B[hold].x=clamp(p.x,62,254);B[hold].y=clamp(p.y,80,176);draw();return}
+      if(t==='up'&&hold>=0){hold=-1;wait(check,250)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Space switches bends. Arrows move the bend. Press Enter to test the tunnel route.');
+    svg.addEventListener('keydown',function(e){if(done)return;var b=B[sel],m={ArrowUp:[0,-6],ArrowDown:[0,6],ArrowLeft:[-6,0],ArrowRight:[6,0]}[e.key];
+      if(m){e.preventDefault();b.x=clamp(b.x+m[0],62,254);b.y=clamp(b.y+m[1],80,176);draw()}
+      else if(e.key===' '){e.preventDefault();sel=1-sel;draw()}
+      else if(e.key==='Enter'){e.preventDefault();check()}});
+    later(function(){if(!done)say(msg,'Try one moving <b>up</b> and one moving <b>down</b>.')},9000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

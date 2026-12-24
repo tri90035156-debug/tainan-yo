@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fir Log Mission · Fotou Canal</title>
+<meta name="description" content="A small boat brings fir logs from Fuzhou in China into Fotou Canal. Row like a dragon boat team, share the work fairly, and help the timber shop get the logs to the right places.">
+<link rel="canonical" href="https://tainanyo.tw/en/fotou.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/fotou.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/fotou.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/fotou.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/fotou.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/fotou.html">
+<meta property="og:title" content="Fir Log Mission · Fotou Canal">
+<meta property="og:description" content="A small boat brings fir logs from Fuzhou in China into Fotou Canal. Row like a dragon boat team, share the work fairly, and help the timber shop get the logs to the right places.">
+<meta property="og:image" content="https://tainanyo.tw/img/fotou.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fir Log Mission · Fotou Canal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Fir Log Mission","url":"https://tainanyo.tw/en/fotou.html","description":"A small boat brings fir logs from Fuzhou in China into Fotou Canal. Row like a dragon boat team, share the work fairly, and help the timber shop get the logs to the right places.","inLanguage":"en","image":"https://tainanyo.tw/img/fotou.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/fotou.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"府城（臺南市中西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"中西區"},"geo":{"@type":"GeoCoordinates","latitude":22.996,"longitude":120.197}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+<style>
+/* 這個遊戲自己的樣式（共用的在 共用/遊戲核心.css） */
+.log{transition:transform .45s cubic-bezier(.3,1.3,.5,1);cursor:pointer}
+.log:focus-visible{outline:none}.log:focus-visible rect{stroke:var(--red);stroke-width:3}
+.tap:focus,.log:focus{outline:none}
+.lb{transition:transform .6s cubic-bezier(.3,1.2,.5,1)}
+@media (prefers-reduced-motion:reduce){.stage{transition:none}.pin,.seal.pop,.chips i.pop,.conf{animation:none}.log,.lb{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Fir Log Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Picture map of Fotou Canal"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch eras"><button type="button" data-era="past" aria-pressed="true">Then</button><button type="button" data-era="now" aria-pressed="false">Now</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Fir log delivery slip"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close slip</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+// Fir logs：橫放的圓木，右端看得到年輪，身上有小臉
+function log(x,y,len,r,id){
+  var a=-len/2,e=len/2-r;
+  return '<g class="log" data-c="'+id+'"'+(id!=null?' role="button" tabindex="0" aria-label="Fir logs"':'')+' style="transform:translate('+x+'px,'+y+'px)"><rect x="'+a+'" y="'+(-r)+'" width="'+len+'" height="'+(2*r)+'" rx="'+r+'" fill="#D9A066" stroke="#8C5A2E" stroke-width="2"/>'+
+    '<path d="M'+(a+r)+' '+(-r*.45)+'H'+(e-r*1.4)+'" stroke="#B57A42" stroke-width="1.3" stroke-linecap="round"/>'+
+    '<circle cx="'+e+'" r="'+(r-1)+'" fill="#F3D3A0" stroke="#8C5A2E" stroke-width="2"/><circle cx="'+e+'" r="'+(r/2.6)+'" fill="none" stroke="#C99A6B" stroke-width="1"/>'+
+    (len>30&&len<200?'<circle cx="'+(-r*.9)+'" cy="'+(r*.15)+'" r="1.4" fill="#5A3E2B"/><circle cx="'+(r*.5)+'" cy="'+(r*.15)+'" r="1.4" fill="#5A3E2B"/><path d="M'+(-r*.55)+' '+(r*.45)+'Q'+(-r*.2)+' '+(r*.75)+' '+(r*.15)+' '+(r*.45)+'" stroke="#5A3E2B" stroke-width="1.2" fill="none" stroke-linecap="round"/>':'')+'</g>'}
+function boat(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><path d="M-34 -4H34L26 8H-26Z" fill="#B5794A" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><path d="M-32 0H32" stroke="#E2574C" stroke-width="2"/></g>'}
+function temple(x,y,s){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-15" y="-6" width="30" height="16" rx="2" fill="#FFF6E6" stroke="#7A4A2E" stroke-width="2"/><rect x="-5" y="0" width="10" height="10" rx="1" fill="#C0392B"/><path d="M-22 -4Q-15 -6 -13 -14H13Q15 -6 22 -4Z" fill="#E2574C" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><path d="M-15 -14Q0 -17 15 -14M-17 -16L-13 -14M17 -16L13 -14" stroke="#7A4A2E" stroke-width="2" fill="none" stroke-linecap="round"/></g>'}
+function house(x,y,c){return '<g transform="translate('+x+' '+y+')"><rect x="-7" y="-3" width="14" height="9" fill="#FFF6E6" stroke="#C99A6B" stroke-width="1.2"/><path d="M-9 -2L0 -9L9 -2Z" fill="'+c+'" stroke="#9C6B48" stroke-width="1.2" stroke-linejoin="round"/></g>'}
+function tree(x,y){return '<g transform="translate('+x+' '+y+')"><circle r="7" fill="#8CCB82"/><circle cx="-4" cy="2" r="5" fill="#7BC47F"/></g>'}
+function person(x,y,hat){return '<g transform="translate('+x+' '+y+')"><path d="M-4 -16L-5 0M4 -16L5 0" stroke="#5A3E2B" stroke-width="3.5" stroke-linecap="round"/><rect x="-7" y="-34" width="14" height="20" rx="6" fill="#F3E3C6" stroke="#9C6B48" stroke-width="1.5"/><circle cy="-40" r="7" fill="#F5CFA8"/><circle cx="-2.5" cy="-40" r="1.1" fill="#5A3E2B"/><circle cx="2.5" cy="-40" r="1.1" fill="#5A3E2B"/><path d="M-12 -45L0 -54L12 -45Z" fill="'+hat+'" stroke="#7A4A2E" stroke-width="1.5" stroke-linejoin="round"/></g>'}
+// 龍舟：前面有龍頭，船上有Row手和鼓
+function dragon(c,id){
+  var s='<g id="'+id+'"><path d="M-58 -8C-64 -18 -54 -22 -50 -12L-46 -4H46L54 -16C56 -25 68 -25 70 -16L64 -10L56 -2L50 6H-50Z" fill="'+c+'" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/>'+
+    '<circle cx="63" cy="-18" r="2.6" fill="#fff" stroke="#7A4A2E" stroke-width="1"/><circle cx="63.5" cy="-18" r="1.2" fill="#2B2B2B"/><path d="M-40 1h80" stroke="#FFD54F" stroke-width="2" stroke-dasharray="5 4"/>';
+  for(var k=0;k<5;k++){var x=-38+k*15;s+='<path d="M'+(x+3)+' -6L'+(x-6)+' 9" stroke="#8C5A2E" stroke-width="2.5" stroke-linecap="round"/><circle cx="'+x+'" cy="-11" r="4.5" fill="#F5CFA8" stroke="#9C6B48" stroke-width="1"/>'}
+  return s+'<ellipse cx="40" cy="-9" rx="6" ry="5" fill="#E2574C" stroke="#7A4A2E" stroke-width="1.5"/></g>'}
+var ICON={
+  fork:'<path d="M0 10V-10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -9H7L10 -6L7 -3H0Z" fill="#fff"/><path d="M0 1H-7L-10 4L-7 7H0Z" fill="#fff"/>',
+  dragon:'<path d="M-11 1H6L9 -5L7 -9L11 -8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-11 1Q-8 7 5 6L8 1Z" fill="#fff"/><path d="M-7 0L-9 -6M-2 0L-4 -6M3 0L1 -6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+  stele:'<path d="M-6 8V-5Q-6 -10 0 -10Q6 -10 6 -5V8Z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M-10 9H10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M-2.4 -4V4M2.4 -4V4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+  temple:'<path d="M-11 -2Q-6 -3 -5 -9H5Q6 -3 11 -2Z" fill="#fff"/><rect x="-7" y="-1" width="14" height="9" fill="none" stroke="#fff" stroke-width="2.2"/><rect x="-2" y="3" width="4" height="5" fill="#fff"/>',
+  saw:'<path d="M-9 10L4 -3L8 1L-5 14Z" transform="translate(0 -4)" fill="#fff"/><rect x="2" y="-12" width="10" height="7" rx="2.5" transform="rotate(45 7 -8.5)" fill="none" stroke="#fff" stroke-width="2"/>',
+  doc:'<rect x="-7" y="-9" width="14" height="18" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M-3.5 0l2.5 3L4 -3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+
+/* ---------- 地圖 ---------- */
+// Five Canals由北到南；Fotou過了Jingfu分成Three little canals
+var CANALS=[['Xingangqian','M190 322C250 272 300 196 380 186S560 176 650 160'],['Fotou','M190 326C250 300 290 262 360 258S500 262 548 265'],['Nanshi','M190 330C260 330 330 345 420 345S560 352 610 362'],['Nanhe','M190 334C250 370 320 400 420 405S540 412 610 428'],['Anhai','M190 338C240 400 300 460 400 470S520 480 590 498']];
+var BRANCH=[['Wanggong','M548 265C590 250 640 176 718 168','Guangan',742,166],['Mazu Canal','M548 265C610 262 660 254 722 252','Grand Mazu',746,252],['Guandi','M548 265C600 282 650 320 718 322','Kaiji Wumiao',742,322]];
+var ROUTE='M96 326L190 326C250 300 290 262 360 258S500 262 548 265';
+var STOPS=[{lv:1,n:'Entry',x:150,y:270,k:'sign'},{lv:2,n:'Race',x:282,y:262,k:'drag'},{lv:3,n:'Chongfu',x:420,y:222,k:'temple'},{lv:4,n:'Jingfu',x:512,y:222,k:'temple'},{lv:5,n:'Fir St.',x:590,y:208,k:'logs'},{lv:6,n:'Grand Mazu',x:746,y:252,k:'temple'}];
+function marker(s){
+  if(s.k==='temple')return temple(s.x,s.y,1.15);
+  if(s.k==='sign')return '<g transform="translate('+s.x+' '+s.y+')"><path d="M0 14V-18" stroke="#7A4A2E" stroke-width="3" stroke-linecap="round"/><path d="M0 -18H20L26 -12L20 -6H0Z" fill="#FFF6E6" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><path d="M0 -4H-20L-26 2L-20 8H0Z" fill="#FFF6E6" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/></g>';
+  if(s.k==='drag')return '<g transform="translate('+s.x+' '+s.y+') scale(.36)">'+dragon('#E2574C','mapDragon')+'</g>';
+  return log(s.x-3,s.y+5,30,6)+log(s.x+6,s.y-6,30,6)+log(s.x-1,s.y-17,26,5.5);
+}
+function buildMap(){
+  var h='<defs><pattern id="wave" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M4 12q6 -6 12 0t12 0" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/></pattern></defs>';
+  h+='<rect x="-400" y="-300" width="1600" height="1200" fill="#9ED9EC"/><rect x="-400" y="-300" width="1600" height="1200" fill="url(#wave)"/>';
+  // Then
+  h+='<g id="past"><path d="M178 -300H1200V900H178C162 520 188 420 172 330C160 250 186 120 178 -300Z" fill="#F8E7C2"/>';
+  h+='<path d="M60 326H190" stroke="#6EC3DD" stroke-width="16" fill="none" stroke-linecap="round"/>';
+  CANALS.forEach(function(c,k){h+='<path class="cn" d="'+c[1]+'" stroke="'+(k===1?'#3FA9CC':'#8FD3E8')+'" stroke-width="'+(k===1?15:9)+'" fill="none" stroke-linecap="round"/>'});
+  BRANCH.forEach(function(b){h+='<path class="cn" d="'+b[1]+'" stroke="#3FA9CC" stroke-width="9" fill="none" stroke-linecap="round"/>'});
+  h+='<g id="houses"></g>';
+  BRANCH.forEach(function(b,k){if(k!==1)h+=temple(b[3],b[4],1)+'<text x="'+b[3]+'" y="'+(b[4]+24)+'" font-size="12" fill="#5A3E2B" text-anchor="middle" stroke="#F8E7C2" stroke-width="3" paint-order="stroke">'+b[2]+'</text>'});
+  h+='<text x="420" y="294" font-size="24" fill="#1F6F8C" text-anchor="middle" stroke="#F8E7C2" stroke-width="4" paint-order="stroke">Fotou</text>';
+  [['Xingangqian',600,158],['Nanshi',590,382],['Nanhe',590,446],['Anhai',560,514]].forEach(function(t){h+='<text x="'+t[1]+'" y="'+t[2]+'" font-size="12" fill="#5B9DB5" text-anchor="middle">'+t[0]+'</text>'});
+  [['Wanggong',655,196],['Mazu Canal',666,246],['Guandi',662,322]].forEach(function(t){h+='<text x="'+t[1]+'" y="'+t[2]+'" font-size="11" fill="#1F6F8C" text-anchor="middle" stroke="#F8E7C2" stroke-width="3" paint-order="stroke">'+t[0]+'</text>'});
+  h+='<text x="232" y="440" font-size="18" fill="#1F6F8C" text-anchor="middle">Five Canals</text><text x="75" y="330" font-size="15" fill="#2E7FA0" text-anchor="middle">To Anping</text><text x="660" y="90" font-size="24" fill="#7A4A2E" text-anchor="middle">Fucheng</text>';
+  h+='</g>';
+  // Now
+  h+='<g id="now"><rect x="-400" y="-300" width="1600" height="1200" fill="#F3E3C6"/><g id="blocks"></g>';
+  h+='<path d="M-400 248H1200M-400 350H1200M-400 160H1200" stroke="#fff" stroke-width="11"/><path d="M232 -300V900M400 -300V900M615 -300V900" stroke="#fff" stroke-width="13"/><path d="M482 -300V900M705 -300V900M786 -300V900" stroke="#fff" stroke-width="6"/>';
+  h+='<path d="'+CANALS[1][1]+'" stroke="#6EC3DD" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none" opacity=".9"/>';
+  BRANCH.forEach(function(b){h+='<path d="'+b[1]+'" stroke="#6EC3DD" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none" opacity=".9"/>'});
+  BRANCH.forEach(function(b,k){if(k!==1)h+=temple(b[3],b[4],1)+'<text x="'+b[3]+'" y="'+(b[4]+24)+'" font-size="12" fill="#5A3E2B" text-anchor="middle" stroke="#F3E3C6" stroke-width="3" paint-order="stroke">'+b[2]+'</text>'});
+  var L=function(t,x,y,a,rot){return '<text x="'+x+'" y="'+y+'" font-size="14" fill="#9A7B62" text-anchor="'+(a||'start')+'"'+(rot?' transform="rotate(-90 '+x+' '+y+')"':'')+'>'+t+'</text>'};
+  h+=L('Minzu Rd.',305,243)+L('Minquan Rd.',300,345)+L('Chenggong Rd.',300,155)+L('Jinhua Rd.',227,520,'start',1)+L('Haian Rd.',394,520,'start',1)+L('Guohua St.',477,520,'start',1)+L('Ximen Rd.',609,520,'start',1)+L('Xinmei St.',700,520,'start',1)+L('Yongfu Rd.',781,520,'start',1);
+  h+='<text x="150" y="380" font-size="14" fill="#7A4A2E" text-anchor="middle">Xiejin School</text><text x="505" y="182" font-size="13" fill="#7A4A2E" text-anchor="middle">Yongle Market</text>';
+  h+='<text x="360" y="300" font-size="15" fill="#2E7FA0" text-anchor="middle" stroke="#F3E3C6" stroke-width="4" paint-order="stroke">Old Fotou</text><text x="360" y="318" font-size="12" fill="#2E7FA0" text-anchor="middle" stroke="#F3E3C6" stroke-width="4" paint-order="stroke">(now under the road)</text>';
+  h+='</g>';
+  // 走路路線、關卡、船
+  h+='<path d="M150 270L282 262L420 222L512 222L590 208L746 252" stroke="#E2574C" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round" fill="none"/>';
+  h+='<path id="route" d="'+ROUTE+'" fill="none" stroke="none"/>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+19)+'" cy="'+(s.y-22)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+19)+'" y="'+(s.y-17.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+(s.k==='temple'?26:22))+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="boat">'+boat(0,0,.8)+'<g id="boatLoad">'+log(-6,-9,40,5)+log(6,-17,36,5)+'</g></g>';
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+// 地圖畫好以後，再把房子撒在水道之間（避開水道和關卡）
+function decorate(){
+  var pts=[];map.querySelectorAll('.cn').forEach(function(p){var n=p.getTotalLength();for(var d=0;d<n;d+=8){var q=p.getPointAtLength(d);pts.push([q.x,q.y])}});
+  var avoid=STOPS.map(function(s){return [s.x,s.y]}).concat(BRANCH.map(function(b){return [b[3],b[4]]}));
+  var r=rnd(11),h='';
+  for(var y=60;y<580;y+=30)for(var x=200;x<800;x+=32){
+    var px=x+r()*10,py=y+r()*8;
+    if(pts.some(function(p){return Math.abs(p[0]-px)<16&&Math.abs(p[1]-py)<16}))continue;
+    if(avoid.some(function(a){return Math.abs(a[0]-px)<38&&Math.abs(a[1]-py)<36}))continue;
+    if(py>400&&px<260)continue;
+    h+=r()<.16?tree(px,py):house(px,py,r()<.5?'#E2574C':'#C98A5B');
+  }
+  map.querySelector('#houses').innerHTML=h;
+  var b='',cs=['#F7D9B9','#EED7C3','#FBE5CF','#E9DCC9'];
+  for(var bx=-120;bx<900;bx+=36)for(var by=-60;by<660;by+=30){
+    if([160,248,350].some(function(v){return Math.abs(by+10-v)<17}))continue;
+    if([232,400,615].some(function(v){return Math.abs(bx+14-v)<22})||[482,705,786].some(function(v){return Math.abs(bx+14-v)<18}))continue;
+    b+='<rect x="'+bx+'" y="'+by+'" width="28" height="20" rx="5" fill="'+cs[Math.floor(r()*4)]+'"/>';
+  }
+  map.querySelector('#blocks').innerHTML=b;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[85,-120,720,720],kick:'Fir Log Mission',h:'Help out at the timber shop!',
+   html:'<p>During the Qing dynasty, five waterways ran west of <b>Fucheng</b>, the old walled city. Boats could row up these <b>Five Canals</b> from the sea into town.</p><p>A big ship brought <b>fir logs</b> from <b>Fuzhou</b>. They’re on a small boat now, ready to enter <b>Fotou</b>, one of the <b>Five Canals</b>.</p><p class="task">Deliver the <b>fir logs</b> to the timber shop on <b>Fotou Canal</b>. Collect a stamp at each stop!</p>',
+   after:'<p class="note">Switch between <b>Then and Now</b> at the top right of the map.<br>For grown-ups: Play levels 1 and 2 at home. From level 3, visit Section 3 of Minzu Road. Walk from <b>Chongfu Temple</b> to <b>Jingfu Shrine</b> in <b>Yongle Market</b>, then cross Ximen Road to the <b>Grand Mazu Temple</b>.</p>',
+   game:'start'},
+  {cam:[60,170,300,225],kick:'Level 1 · Near Xiejin School',h:'Which canal is it?',
+   html:'<p>Your boat reaches the <b>Five Canals</b>. Here they split into five routes east to <b>Fucheng</b>.</p>',
+   task:'Tap <b>Fotou Canal</b>. It’s the second from the north, at the top.',game:'pick',stamp:['fork','Find Fotou'],
+   win:'That’s it! <b>Fotou Canal</b> ran east to <b>Jingfu Shrine</b>. Today Xiejin Elementary School is nearby. The old waterway is now a big drain beneath the road.',
+   why:['<b>Fotou</b> means Buddha’s head. Was there a giant Buddha?','No giant Buddha! People also called <b>Fotou</b> Bald Head Canal. Some scholars think the name once meant <b>more water flows in than out</b>. Later, people wrote it with similar-sounding words for <b>bald</b> or <b>Buddha</b>. Researchers are still looking for clues.']},
+  {cam:[170,150,300,225],kick:'Level 2 · Minzu Rd., Sec. 3',h:'Dragon Boat Festival race!',
+   html:'<p>It’s the Dragon Boat Festival! Boatmen and dockworkers used to race <b>dragon boats</b> on long, wide <b>Fotou Canal</b>.</p><p>A drummer on the <b>dragon boat</b> sets the beat. Everyone paddles together.</p>',
+   task:'Tap <b>Row</b> when the drum lights up.',game:'drum',stamp:['dragon','Race'],
+   win:'You won! Paddling to the beat kept your <b>dragon boat</b> fast and straight.',
+   why:['Why have a drummer on board?','A <b>dragon boat</b> has lots of paddlers. If they’re out of step, the boat swerves. When they paddle to the <b>boom, boom</b> of the drum, it goes fast and straight.']},
+  {cam:[270,130,300,225],kick:'Level 3 · Chongfu Temple',h:'Who gets to carry the logs?',pin:2,
+   html:'<p>Your boat docks by <b>Chongfu Temple</b>. Two teams of workers shared the family name Cai. One was the <b>Dalun Cai</b>, the other the <b>Qianpu Cai</b>.</p><p>They competed for jobs and sometimes even got into fights!</p><p class="note">Please speak softly in the temple so people can pray in peace.</p>',
+   task:'Tap a <b>log</b> to switch teams. Can you balance the scale above so each team carries a fair share?',game:'split',stamp:['stele','Fair shares'],
+   win:'Perfect balance! In <b>1816</b>, officials put the rules on a <b>stone tablet</b>. No claiming territory or keeping all the jobs for yourself. Rules helped keep the peace.',
+   why:['Why fight if both teams were named Cai?','Their families came from different villages, <b>Dalun</b> and <b>Qianpu</b>. Each team wanted more jobs to feed their families. A Taiwanese saying, <b>Cai against Cai</b>, means fighting among your own people.'],
+   q:{field:1,t:'Which god is honored at Chongfu Temple?',o:['Xuantian Shangdi (Shangdi Gong)','Mazu','Earth God'],a:0,hint:'Neighbors call this <b>Shangdi Gong Temple</b>.',
+      e:'<b>Xuantian Shangdi</b>, also called <b>Shangdi Gong</b>! This was the main place of worship for the Dalun Cai.'}},
+  {cam:[370,120,300,225],kick:'Level 4 · Jingfu Shrine, Yongle Market',h:'No taller than the shrine!',pin:3,
+   html:'<p>Workers carried the <b>logs</b> to <b>Jingfu Shrine</b>. People honored the <b>Earth God</b> here as guardian of <b>Fotou Canal</b>.</p><p>It’s Tainan’s only <b>Earth God</b> temple listed as a historic site!</p><p class="note"><b>Jingfu Shrine</b> is inside <b>Yongle Market</b>. Mornings are busy. Speak softly and stay close to your grown-up.</p>',
+   task:'A <b>stone tablet</b> says shops must be no taller than the shrine. Tap the tall ones to lower them.',game:'height',stamp:['temple','Earth God temple'],
+   win:'Just right! In <b>1780</b>, people put up a <b>stone tablet</b> saying no shop in front could be taller than the shrine.',
+   why:['Why limit the height of shops out front?','People respected the <b>Earth God</b> as guardian of the whole canal. A <b>1780 stone tablet</b> set a height limit for shops in front. Temple keepers could stop anyone breaking the rule and report them to officials. The tablet is still there!'],
+   q:{field:1,t:'What stands by the front pillar from the Japanese period?',o:['Mailbox','Fire hydrant','Traffic light'],a:1,hint:'It’s red and helps put out fires.',
+      e:'A <b>fire hydrant</b>! It’s been standing here since the Japanese period.'}},
+  {cam:[440,110,300,225],kick:'Level 5 · Fir Street',h:'Saw the log',pin:4,
+   html:'<p>The <b>logs</b> reached the shop! Puji Street in front of <b>Jingfu Shrine</b> used to be called <b>Fir Street</b>. It was full of timber shops.</p><p>A customer wants four equal lengths of <b>fir</b>.</p>',
+   task:'Hold down <b>Saw</b> to cut the <b>log</b> into four pieces.',game:'saw',stamp:['saw','Saw the log'],
+   win:'Done! Straight, light <b>fir</b> was used for houses, doors, windows and furniture.',
+   why:['Why call it <b>Fir Street</b>?','In the old name, <b>shan</b> means fir and <b>hang</b> means shop. Boats on <b>Fotou Canal</b> carried more fir from <b>Fuzhou</b> than anything else. So many shops sold it here that people called it <b>Fir Street</b>.'],
+   q:{t:'Where did the logs come from?',o:['By ship from Fuzhou','The hills behind Fucheng'],a:0,hint:'Remember where the big ship sailed from at the start?',
+      e:'<b>Fuzhou</b>! A big ship brought the <b>logs</b> across the Taiwan Strait. Small boats took them into <b>Fotou Canal</b>.'}},
+  {cam:[500,120,320,240],kick:'Level 6 · Across Ximen Road',h:'Three little canals',pin:5,
+   html:'<p>The shopkeeper says, “Three more deliveries! Each customer lives near a different temple.”</p><p>Past <b>Jingfu Shrine</b>, <b>Fotou Canal</b> split into three waterways, each leading to a temple.</p><p class="note">Use the crosswalk on Ximen Road and watch for traffic. Speak softly in the temple.</p>',
+   task:'Tap a boat, then its temple.',game:'link',stamp:['doc','Delivered'],
+   win:'You found all three! People named these waterways after the temples.',
+   why:['Why name canals after temples?','Each led to a temple. Mazu Canal went to the <b>Grand Mazu Temple</b> for <b>Mazu</b>, goddess of the sea. Guandi Canal went to <b>Kaiji Wumiao</b> for Guan Gong. Wanggong Canal went to <b>Guangan Temple</b> on Rice Street. The canals are gone, but you can still visit all three temples. Pick one!']},
+  {cam:[85,-120,720,720],kick:'Mission complete',h:'The logs are here!',
+   html:'<p>You brought <b>fir logs</b> from the entrance to the <b>Five Canals</b> all the way to the end of <b>Fotou Canal</b>. That’s how timber came into town.</p>',game:'end'}
+];
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"1": [["Xiejin School", "Xiejin Elementary School Tainan"]], "2": [["Minzu Rd., Sec. 3", "Section 3 Minzu Road West Central District Tainan"]], "3": [["Chongfu", "Fotougang Chongfu Temple Tainan"]], "4": [["Jingfu", "Jingfu Shrine Tainan"], ["Yongle Market", "Yongle Market Tainan"]], "6": [["Grand Mazu", "Grand Mazu Temple Tainan"], ["Kaiji Wumiao", "Kaiji Martial Temple Tainan"], ["Guangan", "Guangan Temple West Central District Tainan"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function billHTML(){
+  var h='<div class="doc"><h3>Fir log delivery slip</h3><dl><dt>Cargo</dt><dd>Fir logs</dd><dt>From</dt><dd>Fuzhou by ship</dd><dt>To</dt><dd>Fir Street, Fotou Canal, Fucheng</dd><dt>Name</dt><dd class="who"></dd></dl><ol>';
+  LV.forEach(function(l,i){if(l.stamp)h+='<li><div class="seal'+(st.done[i]?'':' empty')+'">'+(st.done[i]?icon(l.stamp[0]):'')+'</div>'+l.stamp[1]+'</li>'});
+  return h+'</ol></div>';
+}
+function fillWho(root){root.querySelectorAll('.who').forEach(function(d){d.textContent=st.name||'______'})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var KEY='tainan-fotou';
+var ERA0='past';  // 地圖一開始是哪一邊
+var NOTE='For grown-ups: Map not to scale. Accounts differ on whether Fir Street was today’s Puji Street or Minzu Road and on the origin of Fotou’s name. Please check locally, including whether the hydrant is still there.<br>Sources: Chen Wenyi on the Five Canals, STUST newsletter. Academia Sinica’s cultural atlas on Jingfu Shrine. Wikipedia on Jingfu Shrine, Fotougang Chongfu Temple and the Five Canals. National Taiwan University Library’s rubbing of the 1816 tablet against dock monopolies. United Daily News, July 23, 2020. Map reference: Academia Sinica’s 1875 map of Fucheng and Anping Harbor.';
+
+var GAMES={
+  start:function(area){var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：在五條水道裡點出Fotou */
+  pick:function(area,i,l){
+    var NAMES=['Xingangqian','Fotou','Nanshi','Nanhe','Anhai'],Y=[22,57,92,127,160];
+    function d(y){return 'M34 92C110 92 130 '+y+' 320 '+y}
+    var s='<svg class="mini" viewBox="0 0 320 178" style="background:#F8E7C2"><rect width="34" height="178" fill="#9ED9EC"/><path d="M0 92H40" stroke="#6EC3DD" stroke-width="16"/>';
+    Y.forEach(function(y,k){s+='<path class="cv" d="'+d(y)+'" stroke="#8FD3E8" stroke-width="12" fill="none" stroke-linecap="round"/>'});
+    [[205,40],[262,38],[300,40],[232,75],[290,74],[208,110],[270,110],[244,144],[298,143],[200,172],[262,172]].forEach(function(p,k){s+=k%4===3?tree(p[0],p[1]):house(p[0],p[1],k%2?'#E2574C':'#C98A5B')});
+    s+='<g transform="translate(66 22)"><path d="M0 12V-8M-6 -2L0 -10L6 -2" stroke="#7A4A2E" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="10" y="4" font-size="16" fill="#7A4A2E">N</text></g>';
+    s+='<g id="names" style="display:none">'+Y.map(function(y,k){return '<text x="'+(k===0?270:300)+'" y="'+(y-9)+'" font-size="14" fill="'+(k===1?'#E2574C':'#1F6F8C')+'" text-anchor="end" stroke="#F8E7C2" stroke-width="3" paint-order="stroke">'+NAMES[k]+'</text>'}).join('')+'</g>';
+    s+='<g id="pb" transform="translate(18 92)">'+boat(0,0,.5)+log(-3,-6,26,4)+'</g>';
+    Y.forEach(function(y,k){s+='<path class="hit tap" data-k="'+k+'" d="'+d(y)+'" stroke="transparent" stroke-width="30" fill="none" style="pointer-events:stroke" role="button" tabindex="0" aria-label="Canal '+(k+1)+' from the north"/>'});
+    var sc=setScene(s+'</svg>',1100),svg=sc.querySelector('svg'),cv=svg.querySelectorAll('.cv');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);var found=false;
+    svg.querySelectorAll('.hit').forEach(function(h){onKey(h,function(){
+      if(found)return;var k=+h.dataset.k;
+      if(k!==1){cv[k].setAttribute('stroke','#C9DDE3');say(msg,'This is “'+NAMES[k]+'”. Count from the top, one, two… Try again!',1);return}
+      found=true;cv[1].setAttribute('stroke','#3FA9CC');cv[1].setAttribute('stroke-width','15');svg.querySelector('#names').style.display='';
+      var pb=svg.querySelector('#pb'),len=cv[1].getTotalLength(),t0=performance.now(),D=reduce?1:1100;
+      (function step(now){var q=Math.max(0,Math.min(1,(now-t0)/D)),p=cv[1].getPointAtLength(q*len*.55);pb.setAttribute('transform','translate('+p.x+' '+p.y+')');if(q<1)requestAnimationFrame(step)})(t0);
+      say(msg,l.win);moveBoat(T1);finish(i);
+    })});
+  },
+
+  /* 第 2 關：跟著鼓聲Race */
+  drum:function(area,i,l){
+    var N=8,k=0,other=0,on=false,hit=false,miss=0,over=false,started=false,onMs=600,X0=70,LEN=158;
+    var s='<svg class="mini" viewBox="0 0 320 180" style="background:#F8E7C2"><rect y="70" width="320" height="110" fill="#7CCBE2"/>';
+    for(var x=20;x<280;x+=20)if(Math.abs(x-160)>34)s+='<rect x="'+(x-6)+'" y="44" width="12" height="18" rx="5" fill="'+['#F5A623','#7BC47F','#F7A8C4','#6EC3DD'][x/20%4|0]+'"/><circle cx="'+x+'" cy="38" r="6" fill="#F5CFA8"/>';
+    s+='<path d="M292 72V178" stroke="#fff" stroke-width="4" stroke-dasharray="8 6"/><path d="M292 72V34" stroke="#7A4A2E" stroke-width="2.5"/><path d="M292 34H312L306 41L312 48H292Z" fill="#E2574C"/>';
+    s+='<g transform="translate(160 38)"><circle id="glow" r="31" fill="#FFE27A" opacity="0"/><ellipse rx="22" ry="17" fill="#E2574C" stroke="#7A4A2E" stroke-width="2.5"/><ellipse id="skin" cy="-6" rx="19" ry="9" fill="#F3D3A0" stroke="#7A4A2E" stroke-width="2"/><text id="dong" y="9" font-size="16" fill="#fff" text-anchor="middle" opacity="0">Boom!</text></g>';
+    s+='<g id="you" style="transform:translate('+X0+'px,112px)'+(reduce?'':';transition:transform .3s')+'">'+dragon('#E2574C','d1')+'<text x="-4" y="22" font-size="14" fill="#fff" text-anchor="middle">You</text></g>';
+    s+='<g id="them" style="transform:translate('+X0+'px,160px)'+(reduce?'':';transition:transform .6s')+'">'+dragon('#7BC47F','d2')+'</g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),you=svg.querySelector('#you'),them=svg.querySelector('#them');
+    var glow=svg.querySelector('#glow'),skin=svg.querySelector('#skin'),dong=svg.querySelector('#dong'),myDrum=svg.querySelector('#d1 ellipse');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var b=el('<button class="big blue" type="button">Row</button>').firstChild;area.appendChild(b);
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function light(v){on=v;glow.setAttribute('opacity',v?'.9':'0');skin.setAttribute('fill',v?'#FFE27A':'#F3D3A0');dong.setAttribute('opacity',v?'1':'0');myDrum.setAttribute('fill',v?'#FFD54F':'#E2574C')}
+    // 鼓面亮起的時間是玩家的操作時間，減少動態效果時也要保留.
+    var beatEnd;
+    function beat(){
+      if(over)return;hit=false;light(true);clearTimeout(beatEnd);beatEnd=setTimeout(function(){light(false)},onMs);
+      if(started){other=Math.min(other+LEN/N*.6,LEN*.85);them.style.transform='translate('+(X0+other)+'px,160px)'}
+    }
+    var iv=setInterval(beat,1100);loops.push(function(){clearInterval(iv);clearTimeout(beatEnd)});beat();
+    b.addEventListener('click',function(){
+      if(over)return;started=true;
+      if(!on||hit){miss++;if(miss>=4)onMs=850;say(msg,hit?'You’ve paddled this beat. Wait for the next boom!':'Wait for the drum to light up!',1);return}
+      hit=true;k++;bar.style.width=(k/N*100)+'%';you.style.transform='translate('+(X0+LEN*k/N)+'px,112px)';
+      if(k<N){say(msg,['Nice stroke!','Yes, follow the beat!','All together!','Almost there!'][k%4]);return}
+      over=true;light(false);b.disabled=true;b.textContent='Finish';say(msg,l.win);finish(i);later(function(){moveBoat(T2)},400);
+    });
+  },
+
+  /* 第 3 關：把Fir logs公平分給兩隊 */
+  split:function(area,i,l){
+    var W=[2,2,1,1,1,1],side=[0,0,0,0,0,0],LEN=[64,64,36,36,36,36],R=[10,10,6,6,6,6];
+    var HOME=[[128,145],[196,145],[122,133],[162,133],[202,133],[162,119]];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F8E7C2"><rect y="150" width="320" height="40" fill="#7CCBE2"/><rect x="90" y="140" width="140" height="12" fill="#C9A06B"/>'+boat(162,166,1.7);
+    s+=person(18,138,'#E2574C')+person(40,142,'#E2574C')+person(280,142,'#5B8DB8')+person(302,138,'#5B8DB8');
+    s+='<text x="30" y="76" font-size="16" fill="#E2574C" text-anchor="middle">Dalun Cai</text><text x="290" y="76" font-size="16" fill="#2E6F98" text-anchor="middle">Qianpu Cai</text>';
+    s+='<path d="M160 52L150 70H170Z" fill="#B5794A" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><g id="beam" style="transform-origin:160px 50px'+(reduce?'':';transition:transform .4s')+'"><path d="M110 50H210" stroke="#7A4A2E" stroke-width="4" stroke-linecap="round"/>'+
+      '<path d="M110 50L100 64M110 50L120 64M210 50L200 64M210 50L220 64" stroke="#9C6B48" stroke-width="1.5"/><path d="M96 64H124Q120 74 110 74Q100 74 96 64Z" fill="#F4A08F" stroke="#7A4A2E" stroke-width="1.5"/><path d="M196 64H224Q220 74 210 74Q200 74 196 64Z" fill="#A9C9E2" stroke="#7A4A2E" stroke-width="1.5"/><g id="dots"></g></g>';
+    s+=W.map(function(w,k){return log(HOME[k][0],HOME[k][1],LEN[k],R[k],k)}).join('')+'</svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),logs=svg.querySelectorAll('.log'),beam=svg.querySelector('#beam'),dots=svg.querySelector('#dots');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);var ok=false;
+    function sum(sd){var n=0;side.forEach(function(v,k){if(v===sd)n+=W[k]});return n}
+    function layout(){
+      var c={1:0,2:0};
+      side.forEach(function(v,k){var x,y;if(!v){x=HOME[k][0];y=HOME[k][1]}else{var n=c[v]++;x=(v===1?82:238)+(n%2?4:-4);y=132-n*15}logs[k].style.transform='translate('+x+'px,'+y+'px)'});
+      var a=sum(1),b=sum(2),d='';for(var n=0;n<a;n++)d+='<circle cx="'+(103+(n%3)*7)+'" cy="'+(69-Math.floor(n/3)*6)+'" r="2.6" fill="#E2574C"/>';for(n=0;n<b;n++)d+='<circle cx="'+(203+(n%3)*7)+'" cy="'+(69-Math.floor(n/3)*6)+'" r="2.6" fill="#2E6F98"/>';
+      dots.innerHTML=d;beam.style.transform='rotate('+Math.max(-16,Math.min(16,(b-a)*6))+'deg)';
+      if(side.indexOf(0)>=0)return;
+      if(a!==b){say(msg,(a>b?'Dalun Cai':'Qianpu Cai')+' has more to carry. Tap a log to switch sides and make it fair!',1);return}
+      ok=true;say(msg,'Balanced! Both teams carry the same weight.');
+      area.appendChild(el('<p class="say">'+l.win+'</p><p class="note">For grown-ups: The tablet banning territory claims and cargo monopolies on Fotou Canal stood at Jingfu Shrine. Today it’s among the stone tablets in Nanmen Park by the Great South Gate.</p>'));
+      quiz(area,l,function(){finish(i)});
+    }
+    logs.forEach(function(g,k){onKey(g,function(){if(ok)return;side[k]=side[k]===1?2:1;layout()})});
+    layout();
+  },
+
+  /* 第 4 關：店不能蓋得比Earth God temple高 */
+  height:function(area,i,l){
+    var X=[26,76,244,294],F=[3,1,3,2],LINE=108,FH=28,G=180,C=['#F7D9B9','#FBE5CF','#EED7C3','#F7D9B9'];
+    function shop(k){
+      var cx=X[k],n=F[k],top=G-n*FH,bad=n>2,s='<g class="tap shop" data-k="'+k+'" role="button" tabindex="0" aria-label="Shop, floors: '+n+'">';
+      for(var f=0;f<n;f++){var y=G-(f+1)*FH;s+='<rect class="ring" x="'+(cx-23)+'" y="'+y+'" width="46" height="'+FH+'" fill="'+C[k]+'" stroke="'+(bad?'#E2574C':'#9C6B48')+'" stroke-width="'+(bad?2.5:1.5)+'"/>'+(f?'<rect x="'+(cx-9)+'" y="'+(y+8)+'" width="18" height="12" rx="2" fill="#9ED9EC" stroke="#9C6B48" stroke-width="1.2"/>':'<rect x="'+(cx-10)+'" y="'+(y+10)+'" width="20" height="18" fill="#B5794A"/><path d="M'+(cx-23)+' '+(y+8)+'H'+(cx+23)+'" stroke="#E2574C" stroke-width="4"/>')}
+      s+='<path d="M'+(cx-26)+' '+top+'L'+(cx-18)+' '+(top-9)+'H'+(cx+18)+'L'+(cx+26)+' '+top+'Z" fill="#C98A5B" stroke="#9C6B48" stroke-width="1.5" stroke-linejoin="round"/>';
+      if(bad)s+='<g transform="translate('+cx+' '+(top-24)+')"><rect x="-28" y="-13" width="56" height="23" rx="11.5" fill="#fff" stroke="#E2574C" stroke-width="2"/><text y="4" font-size="14" fill="#E2574C" text-anchor="middle">Too tall!</text></g>';
+      return s+'</g>'}
+    var sc=setScene('<svg class="mini" viewBox="0 0 320 200" style="background:#FBEBD3"><rect y="'+G+'" width="320" height="20" fill="#E8D5B8"/>'+temple(160,154,2.6)+
+      '<g transform="translate(118 '+G+')"><path d="M-6 0V-18Q-6 -24 0 -24Q6 -24 6 -18V0Z" fill="#D8D2C4" stroke="#7A6A55" stroke-width="1.5"/><path d="M-2.5 -18V-5M2 -18V-5" stroke="#9A8B76" stroke-width="1.2"/></g>'+
+      '<g id="shops"></g><path d="M0 '+LINE+'H320" stroke="#E2574C" stroke-width="2" stroke-dasharray="6 5"/><text x="160" y="'+(LINE-8)+'" font-size="14" fill="#E2574C" text-anchor="middle" stroke="#FBEBD3" stroke-width="3" paint-order="stroke">Shrine height</text></svg>',1100);
+    var svg=sc.querySelector('svg'),box=svg.querySelector('#shops');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);var ok=false;
+    function draw(){
+      box.innerHTML=X.map(function(_,k){return shop(k)}).join('');
+      box.querySelectorAll('.shop').forEach(function(g){onKey(g,function(){if(ok)return;var k=+g.dataset.k;F[k]=F[k]>=3?1:F[k]+1;draw();box.querySelector('[data-k="'+k+'"]').focus();check(k)})});
+    }
+    function check(k){
+      if(F.some(function(n){return n>2})){if(F[k]>2)say(msg,'Too tall again! Tap once more to go back to one floor.',1);else msg.hidden=true;return}
+      ok=true;say(msg,l.win);quiz(area,l,function(){finish(i)});
+    }
+    draw();
+  },
+
+  /* 第 5 關：按住不放Saw the log */
+  saw:function(area,i,l){
+    var M=[95,160,225],cut=0,p=0,holding=false,raf=0,last=0,done=false,told=false,TY=94,DEPTH=32;
+    var sc=setScene('<svg class="mini" viewBox="0 0 320 170" style="background:#FBEBD3"><rect y="150" width="320" height="20" fill="#E8D5B8"/>'+
+      [70,250].map(function(x){return '<path d="M'+(x-16)+' 150L'+(x-6)+' 124H'+(x+6)+'L'+(x+16)+' 150" stroke="#9C6B48" stroke-width="4" fill="none" stroke-linejoin="round"/><rect x="'+(x-20)+'" y="122" width="40" height="6" rx="2" fill="#B5794A"/>'}).join('')+
+      '<g id="wood">'+log(160,110,264,16)+'</g><g id="marks">'+M.map(function(x){return '<path d="M'+x+' 90V130" stroke="#E2574C" stroke-width="2" stroke-dasharray="4 3"/>'}).join('')+'</g><g id="cuts"></g><g id="dust"></g>'+
+      '<g id="saw" transform="translate(95 '+TY+')"><path d="M-12 -46H12L10 0H-10Z" fill="#DDE3E8" stroke="#6B7A86" stroke-width="2" stroke-linejoin="round"/><path d="M-10 0l2.5 4l2.5 -4l2.5 4l2.5 -4l2.5 4l2.5 -4l2.5 4l2.5 -4" stroke="#6B7A86" stroke-width="1.5" fill="none"/><rect x="-18" y="-60" width="36" height="15" rx="7" fill="#B5794A" stroke="#7A4A2E" stroke-width="2"/></g></svg>',1100);
+    var svg=sc.querySelector('svg'),sawEl=svg.querySelector('#saw'),cuts=svg.querySelector('#cuts'),dust=svg.querySelector('#dust');
+    svg.querySelectorAll('.log').forEach(function(g){g.removeAttribute('role');g.removeAttribute('tabindex');g.style.cursor='default'});
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var b=el('<button class="big blue hold" type="button">Saw</button>').firstChild;area.appendChild(b);
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function drawSaw(now){var wob=holding&&!reduce?Math.sin(now/55)*6:0;sawEl.setAttribute('transform','translate('+(M[Math.min(cut,2)]+wob)+' '+(TY+DEPTH*p)+')')}
+    function step(now){
+      var dt=Math.min(50,now-last);last=now;
+      if(holding&&!done){
+        var before=p;p=Math.min(1,p+dt/1300);
+        if(Math.floor(before*4)<Math.floor(p*4))dust.insertAdjacentHTML('beforeend','<circle cx="'+(M[cut]+(Math.random()*24-12))+'" cy="'+(146+Math.random()*3)+'" r="2" fill="#E9C48A"/>');
+        cuts.innerHTML=M.slice(0,cut).map(function(x){return '<path d="M'+x+' 94V126" stroke="#5A3E2B" stroke-width="3"/>'}).join('')+'<path d="M'+M[cut]+' 94V'+(94+DEPTH*p)+'" stroke="#5A3E2B" stroke-width="3"/>';
+        bar.style.width=((cut+p)/3*100)+'%';
+        if(p>=1){cut++;p=0;
+          if(cut===3){done=true;holding=false;b.classList.remove('down');b.disabled=true;b.textContent='Done';
+            svg.querySelector('#wood').innerHTML=[-1.5,-.5,.5,1.5].map(function(o){return log(160+o*72,110,60,16)}).join('');
+            svg.querySelector('#marks').innerHTML='';cuts.innerHTML='';sawEl.style.display='none';
+            svg.querySelectorAll('#wood .log').forEach(function(g){g.removeAttribute('role');g.removeAttribute('tabindex');g.style.cursor='default'});
+            say(msg,l.win);quiz(area,l,function(){finish(i)});return}
+          say(msg,'One cut down! Just '+(3-cut)+' to go.')}
+      }
+      drawSaw(now);
+      if(holding)raf=requestAnimationFrame(step);
+    }
+    function down(e){if(done)return;if(e)e.preventDefault();if(holding)return;holding=true;b.classList.add('down');last=performance.now();raf=requestAnimationFrame(step)}
+    function up(){if(!holding)return;holding=false;b.classList.remove('down');cancelAnimationFrame(raf);drawSaw(0);if(!done&&p>0&&!told){told=true;say(msg,'Keep holding to saw through!',1)}}
+    b.addEventListener('pointerdown',down);['pointerup','pointerleave','pointercancel'].forEach(function(t){b.addEventListener(t,up)});
+    b.addEventListener('contextmenu',function(e){e.preventDefault()});
+    b.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat)down(e)});
+    b.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter')up()});
+    loops.push(function(){holding=false;cancelAnimationFrame(raf)});
+  },
+
+  /* 第 6 關：小船連到對的廟 */
+  link:function(area,i,l){
+    var BX=[55,160,265],BOATS=['Wanggong','Guandi','Mazu Canal'],TEMPLES=[['Kaiji Wumiao','Guan Gong'],['Grand Mazu','Mazu'],['Guangan','Rice St.']],ANS=[2,0,1],matched=[0,0,0],sel=-1;
+    var s='<svg class="mini" viewBox="0 0 320 226" style="background:#F8E7C2"><rect y="172" width="320" height="54" fill="#7CCBE2"/><g id="chs"></g>';
+    TEMPLES.forEach(function(t,k){s+='<g class="tap tp" data-k="'+k+'" role="button" tabindex="0" aria-label="'+t[0]+', '+t[1]+'"><rect class="ring" x="'+(BX[k]-48)+'" y="30" width="96" height="100" rx="12" fill="#FFF8EC" stroke="#EBD9BF" stroke-width="2"/>'+temple(BX[k],70,1.3)+'<text x="'+BX[k]+'" y="102" font-size="17" fill="#5A3E2B" text-anchor="middle">'+t[0]+'</text><text x="'+BX[k]+'" y="118" font-size="14" fill="#9A7B62" text-anchor="middle">'+t[1]+'</text></g>'});
+    BOATS.forEach(function(n,k){s+='<g class="tap lb" data-k="'+k+'" role="button" tabindex="0" aria-label="Boat ·'+n+'" style="transform:translate('+BX[k]+'px,200px)"><ellipse class="ring" cx="0" cy="-8" rx="40" ry="24" fill="#FFE27A" opacity="0"/>'+boat(0,0,.6)+'<path d="M-2 -2V-30" stroke="#7A4A2E" stroke-width="2"/><rect x="-2" y="-34" width="52" height="21" rx="3" fill="#fff" stroke="#E2574C" stroke-width="1.5"/><text x="24" y="-18.5" font-size="14" fill="#E2574C" text-anchor="middle">'+n+'</text></g>'});
+    var sc=setScene(s+'</svg>',1100),svg=sc.querySelector('svg'),chs=svg.querySelector('#chs');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var lbs=svg.querySelectorAll('.lb');
+    function mark(){lbs.forEach(function(g,k){g.querySelector('ellipse').setAttribute('opacity',k===sel?'.85':'0')})}
+    lbs.forEach(function(g,k){onKey(g,function(){if(matched[k])return;sel=k;mark();say(msg,'You chose “'+BOATS[k]+'”. Which temple is it headed for?')})});
+    svg.querySelectorAll('.tp').forEach(function(g){onKey(g,function(){
+      var t=+g.dataset.k;
+      if(sel<0){say(msg,'Tap a boat below first!',1);return}
+      if(ANS[sel]!==t){say(msg,'Try another. Match the canal name with the god or place.',1);return}
+      var k=sel;matched[k]=1;sel=-1;mark();
+      chs.insertAdjacentHTML('beforeend','<path d="M'+BX[k]+' 192C'+BX[k]+' 154 '+BX[t]+' 164 '+BX[t]+' 124" stroke="#7CCBE2" stroke-width="12" fill="none" stroke-linecap="round"/>');
+      lbs[k].style.transform='translate('+BX[t]+'px,156px) scale(.8)';
+      g.querySelector('.ring').setAttribute('stroke','#7BC47F');
+      if(matched.indexOf(0)>=0){say(msg,'Yes! “'+BOATS[k]+'” leads to '+TEMPLES[t][0]+'.');return}
+      say(msg,'All three boats made it!');
+      var b=el('<button class="big" type="button">Deliver</button>').firstChild;area.appendChild(b);into(b);
+      b.addEventListener('click',function(){b.remove();area.appendChild(el('<p class="say">'+l.win+'</p>'));finish(i)});
+    })});
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+<script>
+/* ---------- Five Canals自己的：船沿著港道走（要等共用核心畫好地圖才能接上） ---------- */
+var routeEl=document.getElementById('route'),RL=routeEl.getTotalLength(),boatEl=document.getElementById('boat');
+function tAtX(x){var a=0,b=1;for(var k=0;k<24;k++){var m=(a+b)/2;if(routeEl.getPointAtLength(m*RL).x<x)a=m;else b=m}return a}
+var T1=tAtX(210),T2=tAtX(470);
+var boatT=0,boatRaf=0;
+function placeBoat(t){var p=routeEl.getPointAtLength(t*RL);boatEl.setAttribute('transform','translate('+p.x+' '+(p.y+1)+')');boatT=t}
+function moveBoat(t){
+  cancelAnimationFrame(boatRaf);var a=boatT,t0=performance.now(),D=reduce?1:900;
+  (function step(now){var q=Math.max(0,Math.min(1,(now-t0)/D));placeBoat(a+(t-a)*(1-Math.pow(1-q,3)));if(q<1)boatRaf=requestAnimationFrame(step)})(t0);
+}
+// 換關（或重新玩這一關）的時候，船放到這一關開始的位置；定位針的高度照這張地圖
+function atLevel(i){var l=LV[i];
+  cancelAnimationFrame(boatRaf);placeBoat(i===0?0:i===1?(st.done[1]?T1:0):i===2?(st.done[2]?T2:T1):T2);
+  document.getElementById('boatLoad').style.display=i<3||(i===3&&!st.done[3])?'':'none';
+  if(l.pin!==undefined){var s=STOPS[l.pin];pinEl.setAttribute('transform','translate('+s.x+' '+(s.y-16)+')')}
+}
+var setUp=-1,go0=go,restart0=restart,render0=render;
+go=function(i){setUp=i;go0(i)};
+restart=function(i){setUp=i;restart0(i)};
+render=function(i){if(setUp===i){setUp=-1;atLevel(i)}render0(i)};
+atLevel(cur);
+</script>
+</body>
+</html>

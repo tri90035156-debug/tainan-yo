@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meteor Mission · Tainan Astronomical Education Area</title>
+<meta name="description" content="Watch the Geminid meteor shower in Danei. Switch off the lights, turn a speck of space dust into a meteor and guide Earth through the trail left by Phaethon. Trace the streaks backward, let your eyes adjust and pack for a visit to the museum.">
+<link rel="canonical" href="https://tainanyo.tw/en/meteor.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/meteor.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/meteor.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/meteor.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/meteor.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/meteor.html">
+<meta property="og:title" content="Meteor Mission · Tainan Astronomical Education Area">
+<meta property="og:description" content="Watch the Geminid meteor shower in Danei. Switch off the lights, turn a speck of space dust into a meteor and guide Earth through the trail left by Phaethon. Trace the streaks backward, let your eyes adjust and pack for a visit to the museum.">
+<meta property="og:image" content="https://tainanyo.tw/img/meteor.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Meteor Mission · Tainan Astronomical Education Area">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Meteor Mission","url":"https://tainanyo.tw/en/meteor.html","description":"Watch the Geminid meteor shower in Danei. Switch off the lights, turn a speck of space dust into a meteor and guide Earth through the trail left by Phaethon. Trace the streaks backward, let your eyes adjust and pack for a visit to the museum.","inLanguage":"en","image":"https://tainanyo.tw/img/meteor.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/meteor.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"南瀛天文館（臺南市大內區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"大內區"},"geo":{"@type":"GeoCoordinates","latitude":23.1174,"longitude":120.3917}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Meteor Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map of Tainan Astronomical Education Area"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between On and Off"><button type="button" data-era="past" aria-pressed="false">On</button><button type="button" data-era="now" aria-pressed="true">Off</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var SKY='#1E2846',SKY2='#2C3A62',HILL='#2E4636',HILL2='#3A5A44',GRASS='#34503C',STARC='#FFF4C8',GLOW='#FFC85A',DOMEC='#E4E0D6',WALL='#C8C0B0',ROAD='#4A4A52';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 一stars星星（小小的四角星或圓點）
+function star(x,y,r,o){return '<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(r)+'" fill="'+STARC+'" opacity="'+f1(o===undefined?1:o)+'"/>'}
+// 一片星空：n stars，每stars有一個 t（0～1，越小越亮、越早看得到）
+function starField(n,seed,x0,y0,w,h){var a=[],s=seed||1;function rnd(){s=(s*9301+49297)%233280;return s/233280}
+  for(var k=0;k<n;k++){var t=rnd();a.push({x:x0+rnd()*w,y:y0+rnd()*h,r:t<.15?2.2:(t<.4?1.6:1.1),t:t})}return a}
+// meteor：從 (x,y) 往 ang 方向劃一道光，長 len
+function meteorStreak(x,y,ang,len,w){var dx=Math.cos(ang)*len,dy=Math.sin(ang)*len;
+  return '<path d="M'+f1(x)+' '+f1(y)+'L'+f1(x+dx)+' '+f1(y+dy)+'" stroke="'+STARC+'" stroke-width="'+(w||2.4)+'" stroke-linecap="round" opacity=".9"/><circle cx="'+f1(x+dx)+'" cy="'+f1(y+dy)+'" r="'+f1((w||2.4)*.9)+'" fill="#fff"/>'}
+// streetlight：x,y 是燈頭，Ground在 gy
+function streetLamp(x,y,gy,on){return '<path d="M'+x+' '+gy+'V'+(y+2)+'" stroke="#6A6A76" stroke-width="3"/>'+(on?'<circle cx="'+x+'" cy="'+y+'" r="16" fill="'+GLOW+'" opacity=".35"/>':'')+
+  '<path d="M'+(x-8)+' '+(y-2)+'H'+(x+8)+'L'+(x+5)+' '+(y+4)+'H'+(x-5)+'Z" fill="'+(on?'#FFE27A':'#5A5A66')+'" stroke="#3A3A44" stroke-width="1"/>'}
+// 天文館的圓頂房子：x 是中間，y 是Ground，s 大小
+function domeHouse(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-26" y="-30" width="52" height="30" fill="'+WALL+'" stroke="#8A8070" stroke-width="1.4"/><path d="M-24 -30A24 24 0 0 1 24 -30Z" fill="'+DOMEC+'" stroke="#8A8070" stroke-width="1.4"/><path d="M-3 -53V-30" stroke="#6A6458" stroke-width="3"/><rect x="-6" y="-18" width="12" height="18" fill="#5A5048"/></g>'}
+// 躺著的人（從旁邊看）：x,y 是頭
+function lying(x,y,c){return '<g transform="translate('+f1(x)+' '+f1(y)+')"><rect x="-6" y="2" width="70" height="8" rx="3" fill="#8A6A9A"/><path d="M6 0Q30 -8 46 0Q30 6 6 4Z" fill="'+(c||'#C8584A')+'"/><path d="M44 1H66" stroke="#4A4E68" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="0" r="7" fill="#E8B890"/><path d="M-7 -1Q-6 -8 1 -7" stroke="#3A2E28" stroke-width="3" fill="none"/></g>'}
+// 站著的人
+function person(x,y,s,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><path d="M-4 0V-14M4 0V-14" stroke="#4A4E68" stroke-width="4" stroke-linecap="round"/><path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/><circle cy="-39" r="7.5" fill="#E8B890"/><path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="#3A2E28"/></g>'}
+var ICON={
+  lamp:'<path d="M0 10V-4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-7 -6H7L4 -1H-4Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-10 -9L-7 -6M10 -9L7 -6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M-6 10H6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  meteor:'<path d="M-10 -10L4 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-10 -3L0 7" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".7"/><circle cx="6" cy="6" r="3.4" fill="none" stroke="#fff" stroke-width="2"/>',
+  orbit:'<ellipse rx="11" ry="6" fill="none" stroke="#fff" stroke-width="1.8"/><circle r="3" fill="#fff"/><circle cx="10" cy="-3" r="2.4" fill="none" stroke="#fff" stroke-width="1.8"/>',
+  radiant:'<path d="M0 0L-10 6M0 0L10 6M0 0L-6 -10M0 0L7 -9" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 2"/><circle r="2.6" fill="#fff"/>',
+  eye:'<path d="M-11 0Q0 -10 11 0Q0 10 -11 0Z" fill="none" stroke="#fff" stroke-width="2"/><circle r="3.4" fill="#fff"/><path d="M-6 -10L-5 -7M0 -11V-8M6 -10L5 -7" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>',
+  dome:'<path d="M-10 9V0H10V9Z" fill="none" stroke="#fff" stroke-width="2"/><path d="M-9 0A9 9 0 0 1 9 0" fill="none" stroke="#fff" stroke-width="2"/><path d="M-1 -9V-4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+// 開場的大卡：夜裡的天文館（深色底，字是亮的）
+function nightCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="160" width="1200" height="60" fill="'+HILL+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#C8C0B0" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#FFF4C8" text-anchor="middle" stroke="'+SKY+'" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="32" font-size="22" font-weight="900" fill="#FFF8EC" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="'+SKY+'" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="182" font-size="14" font-weight="700" fill="#F3E8D6" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+// 遊戲圖裡的字：亮字、深色描邊（Sky上看得清楚）
+function TX(t,x,y,sz,c,w){return '<text x="'+x+'" y="'+y+'" font-size="'+(sz||15)+'" font-weight="'+(w||700)+'" fill="'+(c||'#FFF4C8')+'" text-anchor="middle" stroke="'+SKY+'" stroke-width="4" paint-order="stroke">'+t+'</text>'}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Tainan Astronomical Education AreaIn Danei的山坡上。下面是山坡、小路、streetlight和Grass，上面是Sky。
+// 「Off」（地圖一開始的樣子）：streetlight暗了，天上很多星星；「On」：streetlight亮，天上只剩幾stars。
+var STOPS=[{lv:1,n:'Path',x:230,y:420,k:'lamp'},{lv:2,n:'Sky',x:570,y:200,k:'meteor'},{lv:3,n:'Space',x:220,y:170,k:'orbit'},{lv:4,n:'Gemini',x:420,y:110,k:'radiant'},{lv:5,n:'Grass',x:590,y:430,k:'grass'},{lv:6,n:'Museum',x:400,y:330,k:'dome'}];
+var LAMPS=[[150,436],[200,428],[262,418],[310,404],[470,330]];
+var MSTARS=starField(70,11,-100,-120,1000,420);
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='lamp')return t+'<path d="M-40 18Q0 8 40 2" stroke="'+ROAD+'" stroke-width="14" fill="none" stroke-linecap="round"/>'+streetLamp(0,-22,14,false)+'</g>';
+  if(s.k==='meteor')return t+meteorStreak(-30,-20,.6,56,3.4)+meteorStreak(-4,-30,.6,30,2)+'</g>';
+  if(s.k==='orbit')return t+'<ellipse rx="34" ry="16" fill="none" stroke="#A8B8D8" stroke-width="2" stroke-dasharray="4 3"/><circle r="9" fill="#FFC94A"/><circle cx="-34" cy="0" r="6" fill="#5EA8E0" stroke="#fff" stroke-width="1.4"/></g>';
+  if(s.k==='radiant')return t+'<path d="M0 0L-30 18M0 0L30 16M0 0L-20 -22M0 0L26 -20" stroke="#FFF4C8" stroke-width="1.6" stroke-dasharray="3 3"/>'+star(0,0,4)+star(-8,-6,3)+'</g>';
+  if(s.k==='grass')return t+'<ellipse cx="0" cy="8" rx="44" ry="12" fill="'+HILL2+'"/>'+lying(-30,2,'#C8584A')+'</g>';
+  return t+domeHouse(0,14,1.2)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+SKY+'"/>';
+  h+='<g id="deco"></g>';
+  // 山坡
+  h+='<path d="M-400 380Q100 330 300 352Q450 320 600 356Q760 330 1200 360V900H-400Z" fill="'+HILL+'"/>';
+  h+='<path d="M-400 520Q200 470 500 500Q800 470 1200 500V900H-400Z" fill="'+HILL2+'"/>';
+  // 小路：從streetlight那邊通到天文館
+  h+='<path d="M120 450Q260 420 330 395Q380 372 400 346" stroke="'+ROAD+'" stroke-width="12" fill="none" stroke-linecap="round"/>';
+  h+='<path d="M430 350Q520 380 590 420" stroke="'+ROAD+'" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="2 10"/>';
+  h+='<g id="lamps"></g>';
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+SKY+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Danei',620,520,16,'#E8E0C8');
+  h+='<g transform="translate(320 262)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',400,560,13,'#C8C0B0');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+38)+'" cy="'+(s.y-38)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+38)+'" y="'+(s.y-33.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  // Off（now）：滿天星星；On（past）：streetlight亮，天邊被照亮，星星只剩幾stars
+  var q='',p='<ellipse cx="300" cy="420" rx="520" ry="200" fill="'+GLOW+'" opacity=".16"/>';
+  MSTARS.forEach(function(s){q+=star(s.x,s.y,s.r*1.3,1-s.t*.5);if(s.t<.12)p+=star(s.x,s.y,s.r*1.3,.8)});
+  LAMPS.forEach(function(L){p+=streetLamp(L[0],L[1]-30,L[1],true);q+=streetLamp(L[0],L[1]-30,L[1],false)});
+  p+='<rect x="388" y="326" width="10" height="10" fill="#FFE27A"/>';
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'<text x="400" y="40" font-size="15" fill="#FFF4C8" text-anchor="middle" stroke="'+SKY+'" stroke-width="4" paint-order="stroke">Lights on · Few stars</text></g><g id="now">'+q+'<text x="400" y="40" font-size="15" fill="#FFF4C8" text-anchor="middle" stroke="'+SKY+'" stroke-width="4" paint-order="stroke">Lights off · More stars</text></g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[50,-50,700,700],kick:'Meteor Mission',h:'A night at the astronomy park',
+   html:'<p>You can watch the stars and explore space at the <b>Tainan Astronomical Education Area</b> in <b>Danei</b>. Every <b>mid-December</b>, a <b>meteor shower</b> lights up the sky. How many times can you spot a <b>meteor</b> in one night?</p><p class="task">Head out after dark with your guide to look for shooting stars. Earn a stamp for every level you finish!</p>',
+   after:'<p class="note">Switch between <b>On</b> and <b>Off</b> at the top right of the map. What happens to the stars?<br>Always take a grown-up when you go stargazing at night. Check the website or call about opening hours and stargazing events.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Path by the museum',h:'Lights out, stars out!',
+   html:'<p>It’s night. Your guide leads you outside the astronomy center. Streetlights glow and windows shine. Look up. Only a few stars are visible.</p><p>“Bright lights hide the faint stars,” he says. Too much light where it doesn’t belong can make stars hard to see. That’s <b>light pollution</b>.</p><p class="note">For grown-ups: Star Walk’s introduction to meteor showers says you can see more meteors away from city lights. Experts quoted by TVBS News (Nov. 2020) distinguish unwanted light from useful lighting at night. The numbers of lights and stars are examples. At the center, let staff decide which lights can be switched off.</p>',
+   task:'Tap the lights to switch them off one at a time. Check the stars after each tap.',game:'lights',stamp:['lamp','Lights out'],
+   win:'Lights out! Look at all those stars! They were there the whole time, hidden by the glare.',
+   why:['Why do we see fewer stars in a city?','A city’s many bright lights light up even the sky. Faint stars get lost in the glow. One report says an astronomer in downtown Los Angeles in the US saw only about 12 stars at night.'],
+   q:{t:'Why did you see more stars with the lights off?',o:['Stars come out only when the lights go off.','They were there all along, hidden by glare.'],a:1,hint:'What did your guide say was hiding the faint stars?',
+      e:'Right! The stars were there all along. The lights were too bright to see them.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Night sky',h:'Are shooting stars really stars?',
+   html:'<p>Whoosh! A streak of light crosses the sky. “Did a star fall?” your guide asks. “Here’s what really happened.”</p><p>A <b>meteor</b> is a streak of light. A tiny bit of space rock makes it when it rushes into the <b>atmosphere</b>, the air around Earth, and burns up. Very rarely, part of a bigger rock makes it to the ground. That piece is a <b>meteorite</b>.</p><p class="note">For grown-ups: Star Walk’s guide to meteor showers explains that a meteor is the trail of light from a small particle burning up in Earth’s atmosphere. Only a few larger fragments reach the ground as meteorites. The three sizes and burn times are examples.</p>',
+   task:'Three pieces of different sizes are waiting above. Drag one down into the <b>atmosphere</b> and let go. What happens? Try all three.',game:'burn',stamp:['meteor','Meteor facts'],
+   win:'The small pieces burned up, leaving streaks of light. Those were meteors. A bit of the biggest piece survived and landed. That’s a meteorite.',
+   why:['Why does a meteor glow?','Bits of rock rush into the atmosphere and burn, making light. They’re fast! NASA says the Geminid meteors travel about 35 kilometers every second.'],
+   q:{t:'What’s a meteor?',o:['Light from a tiny piece of space rock burning up','A star falling from the sky'],a:0,hint:'Did you drop a star or a piece of rock into the atmosphere?',
+      e:'Right! A meteor is the light made by a tiny piece of rock burning up in the air.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Space',h:'Why every December?',
+   html:'<p>“The Geminid <b>meteor shower</b> comes every year in mid-December,” says your guide. How does it stay on time?</p><p>An <b>asteroid</b> called <b>Phaethon</b> goes around the Sun, leaving a long trail of tiny pieces. Each piece is a <b>meteoroid</b>. Earth’s path around the Sun is its <b>orbit</b>. Once a year, Earth crosses that trail.</p><p class="note">For grown-ups: NASA’s Geminids page links the mid-December peak to Earth crossing debris from asteroid 3200 Phaethon. Taiwan’s Public Television Service (Aug. 13, 2023) describes Earth meeting dust and small stones on its yearly trip. Star Walk also explains why Earth returns to the same spot. The orbit shape, trail location and width are illustrative.</p>',
+   task:'Hold the blue Earth and drag it along the dotted line. Let go where the line crosses the trail of rocks.',game:'orbit',stamp:['orbit','Trail crossed'],
+   win:'Every year Earth returns to the same spot and crosses the same trail. That’s why the meteor shower comes at the same time each year.',
+   why:['Is Phaethon a comet?','Most meteor showers come from bits left by a <b>comet</b>. The Geminids are special. Their bits came from the asteroid Phaethon. NASA says scientists are still figuring out what kind of object it is. One idea is that it’s a comet that has gone inactive.'],
+   q:{t:'Why do the Geminids come every year in mid-December?',o:['Meteors grow only in December.','Earth crosses the same trail every year.'],a:1,hint:'When you tapped “Next year”, where did Earth return to?',
+      e:'Right! Each year, Earth crosses the trail Phaethon left behind.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Night sky',h:'Where do the streaks start?',
+   html:'<p>A meteor here, another there! Your guide says, “Trace them backward. Their paths meet in one spot.”</p><p>The point in the sky where meteors seem to start is called the <b>radiant</b>. The Geminids get their name because their radiant is in <b>Gemini</b>, the Twins.</p><p class="note">For grown-ups: Public Television Service (Aug. 13, 2023) explains the radiant. Star Walk describes the parallel paths of the particles. NASA and Wikipedia place the radiant in Gemini. NASA advises watching beyond that constellation too. Meteor positions and constellation drawings are illustrative.</p>',
+   task:'Tap each meteor to trace a dotted line back. Once you have all 4 lines, drag the red flag to where they meet.',game:'radiant',stamp:['radiant','Radiant found'],
+   win:'You found it! All 4 paths lead back to the same spot in Gemini. That’s the radiant.',
+   why:['Why do meteors seem to come from one spot?','The pieces travel side by side in the same direction. From Earth they seem to spread out from a single point. Meteors can light up any part of the sky, so let your eyes wander beyond Gemini.'],
+   q:{t:'Should you watch just the small patch of sky around Gemini?',o:['No, meteors can appear anywhere in the sky.','Yes, just that small patch.'],a:0,hint:'Were all 4 meteors in Gemini or were they spread across the sky?',
+      e:'Right! Meteors can appear anywhere in the sky.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Lawn',h:'Let your eyes adjust to the dark',
+   html:'<p>Your guide takes you to the grass. You spread out a blanket and lie down. The lights have just gone out. The sky looks dark, with only a few stars.</p><p>Give your eyes <b>20 to 30 minutes</b> in the dark. Fainter stars and meteors slowly come into view. You don’t need a <b>telescope</b>. Lie back and take in as much sky as you can.</p><p class="note">For grown-ups: Star Walk recommends lying back, looking overhead, allowing 20–30 minutes to adjust and avoiding bright screens, headlights and white flashlights. It was our only source on preserving night vision with red light. NASA suggests 30 minutes, warm clothing and a sleeping bag, blanket or reclining chair. Public Television Service also says special equipment is unnecessary. Time speeds up in the game.</p>',
+   task:'Hold the screen to speed up time while your eyes adjust. Wait 30 minutes in the game to see the stars.',game:'adapt',stamp:['eye','Night vision'],
+   win:'After 30 minutes the sky is full of stars. You even caught a meteor!',
+   why:['Why put your phone away when watching meteors?','Bright light makes your eyes start adjusting all over again. One tip is to avoid phone screens, white flashlights and headlights. Red light may disturb your night vision less.'],
+   q:{t:'How long should you let your eyes adjust to see fainter meteors?',o:['Just a moment','20 to 30 minutes'],a:1,hint:'How many minutes passed before you saw all those stars?',
+      e:'Right! Give your eyes 20 to 30 minutes.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Astronomy park',h:'Pack your bag and go inside',
+   html:'<p>Pack your bag for the next shower. December nights can be cold. NASA suggests dressing warmly and bringing a blanket or a reclining chair.</p><p>Tainan Astronomical Education Area has three buildings to explore, the <b>Observatory</b>, the <b>Exhibition Hall</b> and the <b>Planetarium</b>. The observatory’s big telescope has a mirror <b>76 centimeters</b> across.</p><p class="note">For grown-ups: NASA recommends warm clothes and a sleeping bag, blanket or reclining chair. Star Walk says no telescope is needed and is our only source for red light. The park website lists the three buildings. Tainan Travel mentions a 76 cm telescope, a space shuttle simulator, a Hubble model and a 3D theater. Wikipedia identifies the dome’s 76 cm telescope as a Newtonian. Sources disagree on whether it’s Taiwan’s largest. Check exhibits on site. Check the website or call ahead for opening times, admission and events.</p>',
+   task:'Tap 3 things to pack. If you pick something you won’t need, your guide will explain why.',game:'pack',stamp:['dome','Inside'],
+   win:'Bag packed, all three buildings visited! In mid-December, find a dark spot and look up for the meteor shower.',
+   why:['Is the big telescope for watching meteors?','No. A telescope shows a tiny patch of sky at a time. Meteors appear all over the sky, so your eyes alone are best.'],
+   q:{t:'How wide is the mirror in the big telescope at the observatory?',o:['76 centimeters','7 centimeters'],a:0,hint:'Look at the second paragraph of the card.',
+      e:'Right! It’s <b>76 centimeters</b> across.'}},
+  {cam:[50,-50,700,700],kick:'Mission complete',h:'Tainan Astronomical Education Area',
+   html:'<p>You switched off lights, made meteors with pieces of space rock and took Earth through Phaethon’s trail. You traced the radiant, lay on the grass while your eyes adjusted, then packed your bag and went inside. On a night in mid-December, go with a grown-up to a darker spot and look up!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#2A3456';
+var W_DOTS=star(-50,-30,2)+star(40,-40,1.6)+star(60,20,1.6)+star(-60,26,1.4)+star(10,-50,1.4);
+var WORDS={
+  'light pollution':['Too much light where it isn’t needed, making the stars harder to see.','<ellipse cx="0" cy="40" rx="90" ry="40" fill="'+GLOW+'" opacity=".35"/>'+streetLamp(-30,-10,50,true)+streetLamp(30,0,50,true)+star(-60,-40,2,.5)+star(50,-46,1.6,.5),W_SKY],
+  'meteor':['A streak of light from a tiny bit of space rock burning up in the air. The rock is much smaller than a star.',W_DOTS+meteorStreak(-50,-30,.6,80,4),W_SKY],
+  'meteorite':['Part of a larger rock that reaches the ground before it all burns up.','<rect x="-90" y="30" width="180" height="40" fill="'+HILL+'"/><path d="M-16 30Q-14 14 0 12Q16 12 18 30Z" fill="#6A5E58" stroke="#4A4040" stroke-width="2"/>'+meteorStreak(-60,-50,.9,50,3),W_SKY],
+  'meteoroid':['A tiny grain or bit of rock following a path through space.',[[-50,-10],[-30,-4],[-10,0],[10,6],[30,10],[50,16],[-40,-20],[0,-6],[40,4]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#C8B8A0"/>'}).join(''),W_SKY],
+  'meteor shower':['Many meteors in one night as Earth passes through a trail of tiny pieces.',W_DOTS+meteorStreak(-10,-20,2.6,40,3)+meteorStreak(10,-20,.5,44,3)+meteorStreak(-6,-30,-2.2,34,2.4)+meteorStreak(6,-12,1.4,40,2.4),W_SKY],
+  'comet':['An object that goes around the Sun. As it gets close, it releases ice, dust and bits of rock.','<path d="M20 -10L-70 -40L-70 20Z" fill="#A8C8E8" opacity=".5"/><circle cx="24" cy="-8" r="12" fill="#E8F0F8"/>',W_SKY],
+  'asteroid':['A rocky object orbiting the Sun. The asteroid Phaethon left the pieces that make the Geminids.','<path d="M-30 -10Q-24 -34 4 -30Q32 -30 34 -4Q36 24 6 28Q-28 30 -30 -10Z" fill="#8A7E74" stroke="#5A5048" stroke-width="2"/><circle cx="-6" cy="-8" r="6" fill="#6A5E58"/><circle cx="14" cy="10" r="4" fill="#6A5E58"/>',W_SKY],
+  'Phaethon':['The asteroid that left the trail behind the Geminids. NASA says it’s about 5 km wide and circles the Sun in about 1.4 years.','<path d="M-20 -6Q-16 -24 2 -22Q22 -22 24 -2Q24 18 4 20Q-20 22 -20 -6Z" fill="#8A7E74" stroke="#5A5048" stroke-width="2"/><path d="M-26 6Q-60 20 -90 30" stroke="#C8B8A0" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>',W_SKY],
+  'orbit':['Earth’s path around the Sun. One trip takes a year.','<ellipse rx="70" ry="36" fill="none" stroke="#A8B8D8" stroke-width="2.4" stroke-dasharray="6 4"/><circle r="16" fill="#FFC94A"/><circle cx="-70" cy="0" r="9" fill="#5EA8E0" stroke="#fff" stroke-width="2"/>',W_SKY],
+  'radiant':['The spot in the sky that meteors seem to shoot out from.','<path d="M0 0L-60 30M0 0L60 26M0 0L-40 -40M0 0L50 -36M0 0L4 50" stroke="#FFF4C8" stroke-width="2" stroke-dasharray="4 4"/><circle r="6" fill="#DB2E27"/>',W_SKY],
+  'Gemini':['A constellation in the sky. The Geminids take their name from Gemini because their radiant is there.','<path d="M-20 -40L-30 0L-36 40M-20 -40L-6 -36M10 -34L4 4L0 42M-30 0L4 4" stroke="#A8B8D8" stroke-width="1.6"/>'+star(-20,-40,5)+star(10,-34,5)+star(-30,0,3)+star(4,4,3)+star(-36,40,3)+star(0,42,3),W_SKY],
+  'telescope':['A tool for seeing faraway things clearly. It shows a small part of the sky at a time.','<g transform="rotate(-30)"><rect x="-50" y="-12" width="90" height="24" rx="4" fill="#E4E0D6" stroke="#6A6458" stroke-width="2"/><rect x="40" y="-16" width="14" height="32" rx="3" fill="#C8C0B0" stroke="#6A6458" stroke-width="2"/></g><path d="M-6 14L-30 60M-6 14L18 60" stroke="#C8C0B0" stroke-width="4"/>',W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Tainan Astronomical Education Area","Tainan Astronomical Education Area"]],"6":[["Tainan Astronomical Education Area","Tainan Astronomical Education Area, Danei District"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+// 點到線段的距離
+function segD(p,a,b){var dx=b.x-a.x,dy=b.y-a.y,t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy),0,1);return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-meteor';
+var NOTE='For grown-ups: Tainan Astronomical Education Area is in Quxi Village, Danei District. Children need an adult for outdoor stargazing at night. Dress warmly. Check the website or call about hours, tickets and events. The Geminids peak in mid-December. Depending on darkness and moonlight, you might see dozens per hour, or over 100 under excellent conditions.<br>Sources: NASA’s Geminids guide on asteroid 3200 Phaethon and viewing conditions. Star Walk, PTS (August 13, 2023) and NOWnews (2025, citing Taipei Astronomical Museum) on meteors, the radiant and night vision. Wikipedia, the park website and Tainan Travel on exhibits and the 76 cm telescope. TVBS (November 2020) on light pollution. Sources checked in October 2026. Star and meteor counts are illustrations. The map is not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var art='';starField(26,5,10,40,300,90).forEach(function(s){art+=star(s.x,s.y,s.r,1-s.t*.5)});
+    art+=meteorStreak(212,46,.55,62,3)+'<path d="M-400 150Q80 128 160 136Q250 124 720 146V230H-400Z" fill="'+HILL2+'"/>'+domeHouse(118,150,1.1)+domeHouse(196,150,.8);
+    setScene(nightCard('Tainan Astronomy Center','In Danei',art,[['Dome',70,74,114,104],['Meteor',262,104,248,70]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：點streetlight、窗燈一盞一盞關掉，每關一盞，天上浮出更多星星（看得到的星星數字變大） */
+  lights:function(area,i,l){
+    var GY=150,L=[{x:58,y:112,k:'pole'},{x:112,y:118,k:'pole'},{x:166,y:124,k:'pole'},{x:220,y:116,k:'pole'},{x:272,y:112,k:'win'}],off=0,done=false,sel=-1;
+    L.forEach(function(d){d.on=true});
+    var S=starField(48,7,24,34,272,70);
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><g id="sk"></g>'+
+      '<path d="M-400 '+GY+'Q100 136 200 142Q260 130 720 140V230H-400Z" fill="'+HILL+'"/><rect x="-400" y="160" width="1200" height="60" fill="'+HILL+'"/>'+
+      '<path d="M20 168Q120 150 240 152" stroke="'+ROAD+'" stroke-width="10" fill="none" stroke-linecap="round"/>'+
+      '<rect x="248" y="94" width="50" height="50" fill="'+WALL+'" stroke="#8A8070" stroke-width="1.4"/><path d="M250 94A23 23 0 0 1 296 94Z" fill="'+DOMEC+'" stroke="#8A8070" stroke-width="1.4"/>'+
+      '<g id="lg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sk=svg.querySelector('#sk'),lg=svg.querySelector('#lg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var lit=5-off,h='<ellipse cx="160" cy="'+GY+'" rx="300" ry="'+(30+lit*16)+'" fill="'+GLOW+'" opacity="'+f1(.05*lit)+'"/>',n=0,lim=.08+off*.184;
+      S.forEach(function(st){if(st.t<lim){n++;h+=star(st.x,st.y,st.r,1)}});
+      h+=TX('Visible: '+n+' stars',160,24,15);sk.innerHTML=h;
+      var g='';L.forEach(function(d,j){
+        if(d.k==='win')g+=(d.on?'<circle cx="'+d.x+'" cy="'+d.y+'" r="18" fill="'+GLOW+'" opacity=".35"/>':'')+'<rect x="'+(d.x-8)+'" y="'+(d.y-8)+'" width="16" height="16" fill="'+(d.on?'#FFE27A':'#3A3A44')+'" stroke="#5A5048" stroke-width="1.4"/>';
+        else g+=streetLamp(d.x,d.y,GY+6,d.on);
+        if(d.on&&!done)g+='<circle cx="'+d.x+'" cy="'+d.y+'" r="18" fill="none" stroke="'+(sel===j?'#DB2E27':'#fff')+'" stroke-width="'+(sel===j?2.4:1.4)+'" stroke-dasharray="3 3"/>'});
+      lg.innerHTML=g;bar.style.width=(done?100:off/5*90)+'%';return n}
+    draw();
+    function pick(j){if(done||j<0||!L[j].on)return;L[j].on=false;off++;var n=draw();
+      if(off>=5){done=true;draw();wait(function(){lvDone(area,i,l,msg,'All 5 lights are off! You can see '+n+' stars.')},700);say(msg,'All 5 lights are off!');return}
+      say(msg,'You switched off a '+(L[j].k==='win'?'window light':'streetlight')+'. It’s darker. You can see '+n+' stars. Lights still on: '+(5-off)+' more.')}
+    drag(svg,function(t,p){if(t!=='down'||done)return;var j=-1,bd=26;L.forEach(function(d,m){if(!d.on)return;var dd=dist(p,d);if(dd<bd){bd=dd;j=m}});
+      if(j<0){say(msg,'Tap a bright <b>light</b> in a white circle.',1);return}pick(j)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Use Left and Right to choose a light. Press Enter to switch it off.');
+    svg.addEventListener('keydown',function(e){if(done)return;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();for(var k=0;k<5;k++){sel=(sel+(e.key==='ArrowLeft'?4:1)+5)%5;if(L[sel].on)break}draw()}
+      else if((e.key==='Enter'||e.key===' ')&&sel>=0){e.preventDefault();pick(sel)}});
+    later(function(){if(!done&&!off)say(msg,'Tap a streetlight to switch it off.')},8000);
+  },
+
+  /* 第 2 關：三塊大小不一樣的Space碎屑，一塊一塊往下拖進Air：小的燒光變成meteor，大的剩一小塊掉到地上變meteorite */
+  burn:function(area,i,l){
+    var AT=100,GY=162,busy=false,done=false,hold=-1,cnt=0,sel=-1;
+    var D=[{n:'Sand',r:4,hx:84,end:120,m:'A grain of sand burns up in the air in a quick flash. That’s a <b>meteor</b>.'},
+           {n:'Pebble',r:7,hx:160,end:140,m:'The pebble leaves a streak of light too. It burns up before it hits the ground.'},
+           {n:'Rock',r:12,hx:236,end:170,m:'A piece of the large rock survives the long burn and lands. That’s a <b>meteorite</b>.'}];
+    D.forEach(function(d){d.x=d.hx;d.y=54;d.st=0;d.cr=d.r;d.y0=0});
+    var bg='';starField(30,3,10,10,300,80).forEach(function(s){bg+=star(s.x,s.y,s.r*.8,.6)});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#141C34">'+bg+
+      '<rect x="-400" y="'+AT+'" width="1200" height="'+(GY-AT)+'" fill="#3A5A8E" opacity=".55"/><path d="M-400 '+AT+'H720" stroke="#7AA0D8" stroke-width="1.6" stroke-dasharray="5 4"/>'+
+      '<rect x="-400" y="'+GY+'" width="1200" height="60" fill="'+HILL+'"/>'+
+      TX('Space',40,92,14,'#C8D0E8')+TX('Air',44,136,15,'#E8F0FF')+TX('Ground',44,182,14,'#E8E0C8')+'<g id="dg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),dg=svg.querySelector('#dg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function rock(x,y,r){return '<path d="M'+f1(x-r)+' '+f1(y)+'Q'+f1(x-r*.8)+' '+f1(y-r)+' '+f1(x)+' '+f1(y-r)+'Q'+f1(x+r)+' '+f1(y-r*.9)+' '+f1(x+r)+' '+f1(y)+'Q'+f1(x+r*.8)+' '+f1(y+r)+' '+f1(x)+' '+f1(y+r)+'Q'+f1(x-r)+' '+f1(y+r*.9)+' '+f1(x-r)+' '+f1(y)+'Z" fill="#9A8E84" stroke="#6A5E58" stroke-width="1.2"/>'}
+    function draw(){var h='';D.forEach(function(d,j){
+        if(d.st===2){if(d.tr>0)h+='<path d="M'+d.x+' '+AT+'L'+d.x+' '+f1(d.ty)+'" stroke="#FFD27A" stroke-width="'+f1(d.r*.7)+'" stroke-linecap="round" opacity="'+f1(d.tr)+'"/>';
+          if(d.n==='Rock')h+=rock(d.x,GY-3,4)+TX('meteorite',d.x,GY+20,14,'#FFF4C8');return}
+        if(d.st===1&&d.y>AT){h+='<path d="M'+d.x+' '+AT+'L'+d.x+' '+f1(d.y)+'" stroke="#FFD27A" stroke-width="'+f1(d.r*.7)+'" stroke-linecap="round" opacity=".85"/><circle cx="'+d.x+'" cy="'+f1(d.y)+'" r="'+f1(d.cr+5)+'" fill="#FFB84A" opacity=".55"/>'}
+        h+=rock(d.x,d.y,d.cr);
+        if(d.st===0){h+=TX(d.n,d.hx,d.y+d.r+18,14,'#FFF4C8');if(!busy||hold===j)h+='<circle cx="'+f1(d.x)+'" cy="'+f1(d.y)+'" r="'+(d.r+12)+'" fill="none" stroke="'+(sel===j||hold===j?'#DB2E27':'#fff')+'" stroke-width="1.6" stroke-dasharray="3 3"/>'}});
+      dg.innerHTML=h;bar.style.width=(done?100:cnt/3*90)+'%'}
+    draw();
+    function fallDone(d){cnt++;say(msg,d.m+(cnt<3?' Left: '+(3-cnt)+' more.':''));busy=false;draw();
+      if(cnt>=3){done=true;wait(function(){lvDone(area,i,l,msg,'You tried all three!')},1000)}}
+    function drop(j){var d=D[j];d.st=1;busy=true;hold=-1;d.x=d.hx;draw();
+      anim(function(dt){d.y+=dt*110;if(d.y>AT)d.cr=Math.max(d.n==='Rock'?4:0,d.r*(1-(d.y-AT)/(d.end-AT)));
+        if(d.n!=='Rock'&&d.y>=d.end){d.st=2;d.ty=d.y;d.tr=.85;draw();
+          anim(function(dt){d.tr-=dt*.8;draw();if(d.tr<=0){d.tr=0;draw();return false}});fallDone(d);return false}
+        if(d.n==='Rock'&&d.y>=GY-3){d.st=2;d.ty=GY-3;d.tr=.6;draw();
+          anim(function(dt){d.tr-=dt*.6;draw();if(d.tr<=0){d.tr=0;draw();return false}});fallDone(d);return false}
+        draw()})}
+    drag(svg,function(t,p,e){if(done)return;
+      if(t==='down'){if(busy)return;var j=-1,bd=30;D.forEach(function(d,m){if(d.st)return;var dd=dist(p,d);if(dd<bd){bd=dd;j=m}});
+        if(j<0){say(msg,'Drag a space rock in a white circle down.',1);return}hold=j;busy=true;draw();return}
+      if(t==='move'&&hold>=0){var d=D[hold];d.x=clamp(p.x,30,290);d.y=clamp(p.y-14,30,AT-4);draw();return}
+      if(t==='up'&&hold>=0){var d2=D[hold],j2=hold;
+        if(d2.y>=AT-30){d2.hx=Math.round(d2.x);drop(j2)}
+        else{d2.x=d2.hx;d2.y=54;hold=-1;busy=false;draw();say(msg,'A little lower! Let go near the dotted edge of the atmosphere.',1)}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Use Left and Right to choose a space rock. Press Enter to send it into the atmosphere.');
+    svg.addEventListener('keydown',function(e){if(done||busy)return;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();for(var k=0;k<3;k++){sel=(sel+(e.key==='ArrowLeft'?2:1)+3)%3;if(!D[sel].st)break}draw()}
+      else if((e.key==='Enter'||e.key===' ')&&sel>=0&&!D[sel].st){e.preventDefault();drop(sel)}});
+    later(function(){if(!done&&!cnt)say(msg,'Drag the tiny <b>grain of sand</b> into the blue atmosphere and let go.')},8000);
+  },
+
+  /* 第 3 關：按住Earth沿著orbit的虛線拖，找到穿過Phaethon碎屑帶的地方放開；再按 3 次「再過一year」，Earth每year都回到這裡 */
+  orbit:function(area,i,l){
+    var CX=160,CY=96,RX=118,RY=56,A0=.62,a=Math.PI,hold=false,stage=0,yrs=0,done=false,spin=false,flash=0;
+    var BA={x:224,y:178},BB={x:292,y:76};
+    var bg='';starField(30,9,10,10,300,170).forEach(function(s){bg+=star(s.x,s.y,s.r*.7,.45)});
+    var dots='';for(var k=0;k<=22;k++){var t=k/22,jx=((k*37)%7)-3,jy=((k*53)%7)-3;dots+='<circle cx="'+f1(BA.x+(BB.x-BA.x)*t+jx)+'" cy="'+f1(BA.y+(BB.y-BA.y)*t+jy)+'" r="2" fill="#C8B8A0"/>'}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#141C34">'+bg+'<rect x="-400" y="190" width="1200" height="40" fill="#141C34"/>'+
+      '<ellipse cx="'+CX+'" cy="'+CY+'" rx="'+RX+'" ry="'+RY+'" fill="none" stroke="#7A8AB8" stroke-width="2" stroke-dasharray="6 5"/>'+
+      '<circle cx="'+CX+'" cy="'+CY+'" r="16" fill="#FFC94A"/><circle cx="'+CX+'" cy="'+CY+'" r="22" fill="#FFC94A" opacity=".25"/>'+TX('Sun',CX,CY+38,14)+
+      '<g id="band">'+dots+'</g><path d="M292 76L297 70L303 74L300 81L293 82Z" fill="#9A8E84" stroke="#6A5E58"/>'+TX('Phaethon’s trail',238,40,13,'#E8E0C8')+
+      '<g id="eg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),eg=svg.querySelector('#eg'),band=svg.querySelector('#band');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);var yb=null;
+    function pos(){return {x:CX+RX*Math.cos(a),y:CY+RY*Math.sin(a)}}
+    function inBand(){var d=Math.atan2(Math.sin(a-A0),Math.cos(a-A0));return Math.abs(d)<.2}
+    function draw(){var e=pos(),h='',lit=inBand();
+      band.setAttribute('opacity',lit||stage?1:.75);
+      if(lit||flash>0){h+=TX('Mid-Dec',258,150,15,'#FFE27A');
+        if(flash>0||(lit&&!spin))for(var k=0;k<4;k++){var an=-2.4+k*.5;h+=meteorStreak(e.x+Math.cos(an)*14,e.y+Math.sin(an)*14,an,10,1.8)}}
+      h+='<circle cx="'+f1(e.x)+'" cy="'+f1(e.y)+'" r="9" fill="#5EA8E0" stroke="#fff" stroke-width="1.6"/><path d="M'+f1(e.x-4)+' '+f1(e.y-3)+'q3 -2 5 1q-1 4 -4 3z" fill="#7AC07A"/>';
+      if(!stage)h+='<circle cx="'+f1(e.x)+'" cy="'+f1(e.y)+'" r="20" fill="none" stroke="'+(hold?'#DB2E27':'#fff')+'" stroke-width="1.8" stroke-dasharray="3 3"/>'+TX('Earth',e.x,e.y-26,14,'#E8F0FF');
+      if(stage&&yrs>0)h+=TX('Year '+yrs+'',CX,24,15);
+      eg.innerHTML=h;bar.style.width=(done?100:(stage?30+yrs*20:0))+'%'}
+    draw();
+    function arrive(){stage=1;a=A0;hold=false;flash=1;draw();
+      say(msg,'As Earth crosses the trail, bits of rock enter our atmosphere. A meteor shower! It’s mid-December. Tap “Next year” to see what happens.');
+      yb=bigBtn(area,'Next<br>year');yb.addEventListener('click',year);}
+    function year(){if(spin||done)return;spin=true;flash=0;var go2=0;
+      anim(function(dt){go2+=dt*Math.PI*2/1.6;a=A0-Math.min(go2,Math.PI*2);draw();
+        if(go2>=Math.PI*2){a=A0;spin=false;yrs++;flash=1;draw();
+          if(yrs>=3){done=true;if(yb)yb.remove();wait(function(){lvDone(area,i,l,msg,'Three years in a row! Each time Earth came back in mid-December, there was a meteor shower.')},800)}
+          else say(msg,'Earth went around the Sun in a year. It’s back in the same spot in mid-December. More meteors! Tap “Next year” again.');
+          return false}})}
+    drag(svg,function(t,p){if(done||stage)return;
+      if(t==='down'){if(dist(p,pos())<30){hold=true;draw()}else say(msg,'Drag blue Earth along the dotted line.',1);return}
+      if(t==='move'&&hold){a=Math.atan2((p.y-CY)/RY,(p.x-CX)/RX);draw();return}
+      if(t==='up'&&hold){hold=false;if(inBand())arrive();else{draw();say(msg,'No debris here. Drag Earth to the slanting trail of dots at bottom right and release.',1)}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Use Left and Right to move Earth. Press Enter to let go.');
+    svg.addEventListener('keydown',function(e){if(done||stage)return;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();a+=e.key==='ArrowLeft'?-.12:.12;draw()}
+      else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(inBand())arrive();else say(msg,'Not at the trail yet.',1)}});
+    later(function(){if(!done&&!stage)say(msg,'Earth is on the left. Follow the dots down and right.')},8000);
+  },
+
+  /* 第 4 關：點 4 條meteor，每條往回畫出虛線；再把小旗拖到虛線碰在一起的地方（radiant，在Gemini） */
+  radiant:function(area,i,l){
+    var R={x:165,y:78},AN=[160,20,100,-140].map(function(d){return d*Math.PI/180}),done=false,cnt=0,hold=false,sel=-1;
+    var M=AN.map(function(an){var u={x:Math.cos(an),y:Math.sin(an)};return {u:u,a:{x:R.x+u.x*56,y:R.y+u.y*56},b:{x:R.x+u.x*90,y:R.y+u.y*90},on:false}});
+    var F={x:272,y:156};
+    var bg='';starField(40,13,10,10,300,150).forEach(function(s){bg+=star(s.x,s.y,s.r*.8,.55)});
+    var gem='<path d="M150 64L138 96L130 122M168 72L160 102L156 128M138 96L160 102" stroke="#7A8AB8" stroke-width="1.4"/>'+star(150,64,3.4)+star(168,72,3.4)+star(138,96,2)+star(160,102,2)+star(130,122,2)+star(156,128,2);
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#141C34">'+bg+gem+'<path d="M-400 176Q160 168 720 176V230H-400Z" fill="'+HILL+'"/><rect x="-400" y="180" width="1200" height="60" fill="'+HILL+'"/><g id="rg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rg=svg.querySelector('#rg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';
+      M.forEach(function(m,j){
+        if(m.on){var e={x:R.x-m.u.x*30,y:R.y-m.u.y*30};h+='<path d="M'+f1(m.a.x)+' '+f1(m.a.y)+'L'+f1(e.x)+' '+f1(e.y)+'" stroke="#FFE27A" stroke-width="1.8" stroke-dasharray="4 4"/>'}
+        h+='<path d="M'+f1(m.a.x)+' '+f1(m.a.y)+'L'+f1(m.b.x)+' '+f1(m.b.y)+'" stroke="'+STARC+'" stroke-width="3" stroke-linecap="round"/><circle cx="'+f1(m.b.x)+'" cy="'+f1(m.b.y)+'" r="3" fill="#fff"/>';
+        if(!m.on&&!done){var c={x:(m.a.x+m.b.x)/2,y:(m.a.y+m.b.y)/2};h+='<circle cx="'+f1(c.x)+'" cy="'+f1(c.y)+'" r="22" fill="none" stroke="'+(sel===j?'#DB2E27':'#fff')+'" stroke-width="'+(sel===j?2.2:1.2)+'" stroke-dasharray="3 3"/>'}});
+      if(done)h+='<circle cx="'+R.x+'" cy="'+R.y+'" r="14" fill="none" stroke="#FFE27A" stroke-width="2.4"/>'+TX('Gemini',210,62,16,'#FFE27A');
+      if(cnt>=4){h+='<path d="M'+f1(F.x)+' '+f1(F.y)+'V'+f1(F.y-28)+'" stroke="#E8E0C8" stroke-width="2.4"/><path d="M'+f1(F.x)+' '+f1(F.y-28)+'L'+f1(F.x+18)+' '+f1(F.y-22)+'L'+f1(F.x)+' '+f1(F.y-16)+'Z" fill="#DB2E27"/><circle cx="'+f1(F.x)+'" cy="'+f1(F.y)+'" r="3" fill="#DB2E27"/>';
+        if(!done)h+='<circle cx="'+f1(F.x)+'" cy="'+f1(F.y-14)+'" r="22" fill="none" stroke="'+(hold?'#DB2E27':'#fff')+'" stroke-width="1.6" stroke-dasharray="3 3"/>'+(hold?'':TX('Flag',F.x-4,F.y+18,13))}
+      rg.innerHTML=h;bar.style.width=(done?100:cnt/4*60+(cnt>=4?10:0))+'%'}
+    draw();
+    function pickM(j){var m=M[j];if(m.on)return;m.on=true;cnt++;draw();
+      if(cnt<4)say(msg,'You traced one! '+(4-cnt)+' left.');
+      else say(msg,'All four traced! Drag the red <b>flag</b> where the dotted lines meet.')}
+    function check(){if(dist(F,R)<20){F.x=R.x;F.y=R.y;done=true;hold=false;draw();wait(function(){lvDone(area,i,l,msg,'The flag marks the meeting point!')},700)}
+      else{draw();say(msg,'Aim the tip of the flag, the red dot, where all four lines meet.',1)}}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){
+        if(cnt>=4){if(dist(p,{x:F.x,y:F.y-14})<30){hold=true;draw()}else say(msg,'Drag the red <b>flag</b> over.',1);return}
+        var j=-1,bd=24;M.forEach(function(m,k){if(m.on)return;var dd=segD(p,m.a,m.b);if(dd<bd){bd=dd;j=k}});
+        if(j<0){say(msg,'Tap <b>meteors</b>, the bright lines in white circles.',1);return}pickM(j);return}
+      if(t==='move'&&hold){F.x=clamp(p.x,20,300);F.y=clamp(p.y-20,20,170);draw();return}
+      if(t==='up'&&hold){hold=false;check()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Choose a meteor with Left and Right. Press Enter to trace it back. Then move the flag with the arrows and press Enter to plant it.');
+    svg.addEventListener('keydown',function(e){if(done)return;
+      if(cnt<4){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();for(var k=0;k<4;k++){sel=(sel+(e.key==='ArrowLeft'?3:1)+4)%4;if(!M[sel].on)break}draw()}
+        else if((e.key==='Enter'||e.key===' ')&&sel>=0){e.preventDefault();pickM(sel)}return}
+      var mv={ArrowLeft:[-6,0],ArrowRight:[6,0],ArrowUp:[0,-6],ArrowDown:[0,6]}[e.key];
+      if(mv){e.preventDefault();F.x=clamp(F.x+mv[0],20,300);F.y=clamp(F.y+mv[1],20,170);draw()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();check()}});
+    later(function(){if(!done&&!cnt)say(msg,'Tap a <b>meteor</b> to trace its path back.')},8000);
+  },
+
+  /* 第 5 關：Hold down讓時間快轉，星星一stars一stars浮出來；中途朋友的White light照過來，星星又淡掉，要按「Red」才能繼續等到 30 min */
+  adapt:function(area,i,l){
+    var m=0,hold=false,phase=0,white=false,done=false,rb=null,shown=0;
+    var S=starField(56,21,20,30,280,100);
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#10162A"><g id="ag"></g>'+
+      '<path d="M-400 156Q160 146 720 156V230H-400Z" fill="'+GRASS+'"/><rect x="-400" y="170" width="1200" height="60" fill="'+GRASS+'"/>'+
+      lying(110,164,'#C8584A')+person(268,172,.9,'#5A7AA8')+'<g id="beam"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ag=svg.querySelector('#ag'),beam=svg.querySelector('#beam');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='',lim=m/30;
+      if(white)h+='<rect x="-400" y="-100" width="1200" height="400" fill="#FFFFFF" opacity=".18"/>';
+      S.forEach(function(st){var o=clamp((lim-st.t*.95)*6,0,1);if(white)o*=.25;if(o>0)h+=star(st.x,st.y,st.r,o)});
+      if(m>=26&&!white)h+=meteorStreak(70,44,.5,60,2.6);
+      h+=TX('In the dark: '+Math.floor(m)+' min',160,24,16);
+      if(!hold&&!done&&!white)h+=TX('Hold down',160,96,17,'#FFE27A');
+      ag.innerHTML=h;
+      beam.innerHTML=white?'<path d="M262 140L140 176L170 190L270 146Z" fill="#FFFFFF" opacity=".55"/><circle cx="262" cy="142" r="4" fill="#fff"/>':(phase===2?'<path d="M262 140L210 170L224 176L266 146Z" fill="#E84A3A" opacity=".35"/><circle cx="262" cy="142" r="3.4" fill="#E84A3A"/>':'');
+      bar.style.width=(done?100:m/30*90)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;
+      if(hold&&!white){m=Math.min(30,m+dt*6);
+        if(phase===0&&m>=12){white=true;hold=false;m=4;phase=1;draw();
+          say(msg,'Your friend’s white light makes the stars fade. Red light may be easier on the eyes. Let go and tap “Red”.',1);
+          rb=bigBtn(area,'Red');rb.addEventListener('click',toRed);return}
+        if(m>=30){done=true;hold=false;draw();wait(function(){lvDone(area,i,l,msg,'30 minutes!')},600);return false}}
+      var n=Math.floor(m/6);if(n!==shown&&!white){shown=n;if(hold&&m>2&&m<30&&phase!==1)say(msg,'You waited '+Math.floor(m)+' minutes. More stars are appearing. Keep holding!')}
+      draw()});
+    function toRed(){if(!white)return;white=false;phase=2;shown=Math.floor(m/6);if(rb){rb.remove();rb=null}draw();say(msg,'That’s easier on your eyes. Hold down again and wait.')}
+    drag(svg,function(t){if(done)return;
+      if(t==='down'){if(white){say(msg,'Too bright! Tap “Red” first.',1);return}hold=true;draw()}
+      if(t==='up'){hold=false;draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Hold the space bar to speed up time as you watch the sky.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key===' '||e.key==='Enter'){e.preventDefault();if(white)toRed();else{hold=true}}});
+    svg.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter')hold=false});
+    later(function(){if(!done&&m<1)say(msg,'Hold the night sky to speed up time.')},7000);
+  },
+
+  /* 第 6 關：點要帶去看meteor shower的東西放進背包（帶錯的會說為什麼），再點天文館的三個館看看 */
+  pack:function(area,i,l){
+    var IT=[{n:'Coat',ok:1,m:'Take a coat. December nights are cold!'},
+            {n:'Scope',ok:0,m:'No telescope needed. It shows only a small patch, but meteors can appear anywhere in the sky.'},
+            {n:'Blanket',ok:1,m:'Take a blanket to lie on the grass.'},
+            {n:'White light',ok:0,m:'Skip the white light. It may make your eyes start adjusting to darkness all over again.'},
+            {n:'Red light',ok:1,m:'Take the red light. It may help your eyes stay used to the dark.'}];
+    var IX=[40,98,160,222,280];IT.forEach(function(d,j){d.x=IX[j];d.y=56;d.in=false;d.no=false});
+    var got=0,stage=0,done=false,sel=-1,seen={};
+    var H=[{n:'Dome',x:72,m:'The <b>observatory</b> has a telescope 76 cm across under its dome.'},
+           {n:'Exhibits',x:160,m:'At the <b>exhibit hall</b>, Tainan Travel says you can try flying a space shuttle in a simulator.'},
+           {n:'Sky show',x:248,m:'<b>Planetarium</b>. The park reportedly had a model of Hubble, the telescope that takes pictures from orbit. Can you find out whether it’s still here and where?'}];
+    var bg='';starField(24,17,10,8,300,40).forEach(function(s){bg+=star(s.x,s.y,s.r*.8,.55)});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'">'+bg+'<rect x="-400" y="168" width="1200" height="60" fill="'+HILL+'"/><g id="pg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pg=svg.querySelector('#pg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function art(d){var x=d.x,y=d.y;
+      if(d.n==='Coat')return '<path d="M'+(x-14)+' '+(y-12)+'L'+(x-6)+' '+(y-16)+'Q'+x+' '+(y-10)+' '+(x+6)+' '+(y-16)+'L'+(x+14)+' '+(y-12)+'L'+(x+12)+' '+(y+14)+'H'+(x-12)+'Z" fill="#C8584A" stroke="#7A2E28" stroke-width="1.4"/><path d="M'+x+' '+(y-10)+'V'+(y+14)+'" stroke="#7A2E28" stroke-width="1.4"/>';
+      if(d.n==='telescope')return '<g transform="translate('+x+' '+y+') rotate(-30)"><rect x="-16" y="-6" width="28" height="12" rx="2" fill="#E4E0D6" stroke="#6A6458" stroke-width="1.4"/><rect x="11" y="-8" width="6" height="16" rx="2" fill="#C8C0B0" stroke="#6A6458" stroke-width="1.4"/></g><path d="M'+(x-2)+' '+(y+4)+'L'+(x-10)+' '+(y+16)+'M'+(x-2)+' '+(y+4)+'L'+(x+6)+' '+(y+16)+'" stroke="#C8C0B0" stroke-width="2"/>';
+      if(d.n==='Blanket')return '<rect x="'+(x-15)+'" y="'+(y-12)+'" width="30" height="24" rx="4" fill="#8A6A9A" stroke="#5A3E6A" stroke-width="1.4"/><path d="M'+(x-15)+' '+(y-3)+'H'+(x+15)+'M'+(x-15)+' '+(y+5)+'H'+(x+15)+'" stroke="#B898C8" stroke-width="2"/>';
+      var red=d.n==='Red light';
+      return '<path d="M'+(x+6)+' '+(y-4)+'L'+(x+18)+' '+(y-12)+'V'+(y+12)+'L'+(x+6)+' '+(y+4)+'Z" fill="'+(red?'#E84A3A':'#FFFFFF')+'" opacity=".6"/><rect x="'+(x-14)+'" y="'+(y-5)+'" width="20" height="10" rx="2" fill="#4A4E5A" stroke="#2A2E3A" stroke-width="1"/><rect x="'+(x+4)+'" y="'+(y-7)+'" width="5" height="14" rx="1" fill="'+(red?'#E84A3A':'#F4F4F0')+'"/>'}
+    function bag(){return '<g transform="translate(0 10)"><path d="M126 112Q126 100 160 100Q194 100 194 112V162Q194 168 188 168H132Q126 168 126 162Z" fill="#6A8A5A" stroke="#3E5A34" stroke-width="2"/><path d="M144 100Q144 88 160 88Q176 88 176 100" stroke="#3E5A34" stroke-width="3" fill="none"/><rect x="140" y="128" width="40" height="22" rx="4" fill="#5A7A4A" stroke="#3E5A34" stroke-width="1.4"/>'+TX(got+' / 3',160,143,14,'#FFF4C8')+'</g>'}
+    function draw(){var h='';
+      if(stage===0){h+=bag();IT.forEach(function(d,j){if(d.in)return;h+=art(d)+TX(d.n,d.x,d.y+(j%2?46:30),13,d.no?'#C8C0B0':'#FFF4C8');
+          if(!d.no)h+='<circle cx="'+d.x+'" cy="'+d.y+'" r="22" fill="none" stroke="'+(sel===j?'#DB2E27':'#fff')+'" stroke-width="'+(sel===j?2.2:1.2)+'" stroke-dasharray="3 3"/>';
+          else h+='<path d="M'+(d.x-12)+' '+(d.y-12)+'L'+(d.x+12)+' '+(d.y+12)+'M'+(d.x+12)+' '+(d.y-12)+'L'+(d.x-12)+' '+(d.y+12)+'" stroke="#DB2E27" stroke-width="2.4" opacity=".8"/>'})}
+      else{h+='<rect x="34" y="96" width="76" height="72" fill="'+WALL+'" stroke="#8A8070" stroke-width="1.4"/><path d="M38 96A34 34 0 0 1 106 96Z" fill="'+DOMEC+'" stroke="#8A8070" stroke-width="1.4"/><path d="M68 62V70" stroke="#5A5048" stroke-width="5"/>'+
+          '<rect x="124" y="100" width="72" height="68" fill="#B8B0A0" stroke="#8A8070" stroke-width="1.4"/><path d="M124 100L160 82L196 100Z" fill="#8A8070"/><rect x="138" y="116" width="44" height="12" fill="#6A7A9A"/>'+
+          '<rect x="212" y="104" width="72" height="64" fill="'+WALL+'" stroke="#8A8070" stroke-width="1.4"/><ellipse cx="248" cy="104" rx="36" ry="14" fill="#D8D0C0" stroke="#8A8070" stroke-width="1.4"/>'+star(236,124,2.4)+star(252,134,2)+star(264,120,2.4);
+        H.forEach(function(b,j){h+=TX(b.n,b.x,186,14,seen[j]?'#FFE27A':'#FFF4C8');
+          if(!done&&!seen[j])h+='<circle cx="'+b.x+'" cy="128" r="26" fill="none" stroke="'+(sel===j?'#DB2E27':'#fff')+'" stroke-width="'+(sel===j?2.2:1.2)+'" stroke-dasharray="3 3"/>';
+          else if(seen[j])h+='<circle cx="'+b.x+'" cy="128" r="10" fill="#3F6B2E"/><path d="M'+(b.x-5)+' 128L'+(b.x-1)+' 132L'+(b.x+6)+' 124" stroke="#fff" stroke-width="2.4" fill="none"/>'});
+        h+=TX('Tainan Astronomy Center',160,40,17,'#FFE27A')}
+      pg.innerHTML=h;var sn=Object.keys(seen).length;bar.style.width=(done?100:got*15+sn*15)+'%'}
+    draw();
+    function pickItem(j){var d=IT[j];if(d.in||d.no||got>=3)return;
+      if(!d.ok){d.no=true;draw();say(msg,d.m,1);return}
+      d.in=true;got++;draw();
+      if(got>=3){say(msg,d.m+' Packed! Let’s go inside.');wait(function(){stage=1;sel=-1;draw();say(msg,'Tap each of the three buildings to explore.')},1400);return}
+      say(msg,d.m+' Pack '+(3-got)+' more.')}
+    function pickHall(j){if(seen[j])return;seen[j]=1;draw();var n=Object.keys(seen).length;
+      if(n>=3){done=true;draw();say(msg,H[j].m);wait(function(){lvDone(area,i,l,msg,H[j].m+'<br>You saw all three buildings!')},1600);return}
+      say(msg,H[j].m+'<br>Still to visit: '+(3-n)+' more.')}
+    drag(svg,function(t,p){if(t!=='down'||done)return;
+      if(stage===0){var j=-1,bd=26;IT.forEach(function(d,m){if(d.in||d.no)return;var dd=dist(p,d);if(dd<bd){bd=dd;j=m}});
+        if(j<0){say(msg,'Tap an item to pack in a white circle.',1);return}pickItem(j);return}
+      var k=-1,bk=40;H.forEach(function(b,m){var dd=dist(p,{x:b.x,y:128});if(dd<bk&&!seen[m]){bk=dd;k=m}});
+      if(k<0){say(msg,'Tap a <b>building</b> in a white circle.',1);return}pickHall(k)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Use Left and Right to choose gear or a building. Press Enter to confirm.');
+    svg.addEventListener('keydown',function(e){if(done)return;var arr=stage?H:IT,n=arr.length;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();for(var k=0;k<n;k++){sel=(sel+(e.key==='ArrowLeft'?n-1:1)+n)%n;if(stage?!seen[sel]:!(IT[sel].in||IT[sel].no))break}draw()}
+      else if((e.key==='Enter'||e.key===' ')&&sel>=0){e.preventDefault();if(stage)pickHall(sel);else pickItem(sel)}});
+    later(function(){if(!done&&!got)say(msg,'You’ll be outside a long time. Think about warmth, lying down and gentle light.')},9000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

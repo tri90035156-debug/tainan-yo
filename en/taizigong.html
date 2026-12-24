@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nezha Mission · Xinying Taizi Temple</title>
+<meta name="description" content="Join Grandma, who lives next to Taizi Temple, to wish Prince Nezha a happy birthday. Photograph the four magic weapons held by the statue on the roof, circle and pull the weeds in the carp pond, walk softly in the main hall, flip cards to learn about the old temple, count the bats on the big incense burner, and follow the god’s sedan chair back home.">
+<link rel="canonical" href="https://tainanyo.tw/en/taizigong.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/taizigong.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/taizigong.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/taizigong.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/taizigong.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/taizigong.html">
+<meta property="og:title" content="Nezha Mission · Xinying Taizi Temple">
+<meta property="og:description" content="Join Grandma, who lives next to Taizi Temple, to wish Prince Nezha a happy birthday. Photograph the four magic weapons held by the statue on the roof, circle and pull the weeds in the carp pond, walk softly in the main hall, flip cards to learn about the old temple, count the bats on the big incense burner, and follow the god’s sedan chair back home.">
+<meta property="og:image" content="https://tainanyo.tw/img/taizigong.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nezha Mission · Xinying Taizi Temple">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Nezha Mission","url":"https://tainanyo.tw/en/taizigong.html","description":"Join Grandma, who lives next to Taizi Temple, to wish Prince Nezha a happy birthday. Photograph the four magic weapons held by the statue on the roof, circle and pull the weeds in the carp pond, walk softly in the main hall, flip cards to learn about the old temple, count the bats on the big incense burner, and follow the god’s sedan chair back home.","inLanguage":"en","image":"https://tainanyo.tw/img/taizigong.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/taizigong.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"新營（臺南市新營區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"新營區"},"geo":{"@type":"GeoCoordinates","latitude":23.295,"longitude":120.274}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Nezha Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of Xinying Taizi Temple"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between an ordinary day and the birthday"><button type="button" data-era="past" aria-pressed="false">Usual day</button><button type="button" data-era="now" aria-pressed="true">Birthday</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var GOLD='#E2B23C',GOLDD='#A97A1E';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// Nezha：(x,y) 是腳下Fire Wheels的位置，s 大小；g=true 是屋頂的銅像（全身金色）
+var TZ={ring:[-46,-68],sash:[-56,-30],tip:[31,-158],wheel:[0,-8]};
+function taizi(x,y,s,g){
+  var c=g?{skin:'#E8B84A',hair:'#B98A24',armor:'#D9A83A',armorD:'#9A7420',sash:'#E7AE45',pants:'#C99530',ring:'#F2CF6A',pole:'#B98A24',tip:'#F2CF6A',wheel:'#C99530',fire:'#F2D27A',eye:'#7A5414',cheek:'none'}:
+    {skin:'#F6D3B2',hair:'#2A2020',armor:'#E8B84A',armorD:'#A97A1E',sash:'#E0453A',pants:'#D8372C',ring:'#F2C14C',pole:'#8A6A3A',tip:'#C9CED6',wheel:'#C9402F',fire:'#F5A623',eye:'#2A2020',cheek:'#F2A3A0'};
+  var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')">';
+  // Red Sash（飄在後面的紅色長布）
+  h+='<path d="M-18 -76Q-58 -74 -52 -46Q-46 -20 -72 -8" stroke="'+c.sash+'" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M18 -76Q50 -98 68 -86" stroke="'+c.sash+'" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  // Fire Spear
+  h+='<path d="M31 -150V-4" stroke="'+c.pole+'" stroke-width="3.4" stroke-linecap="round"/><path d="M31 -166L25 -148H37Z" fill="'+c.tip+'" stroke="'+c.pole+'" stroke-width="1"/><path d="M27 -146Q22 -138 27 -132M35 -146Q40 -138 35 -132" stroke="'+(g?c.sash:'#E0453A')+'" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  // Fire Wheels
+  [-13,13].forEach(function(d){h+='<path d="M'+(d-9)+' -2Q'+(d-18)+' 2 '+(d-16)+' 8Q'+(d-10)+' 4 '+(d-5)+' 3ZM'+(d+9)+' -2Q'+(d+18)+' 2 '+(d+16)+' 8Q'+(d+10)+' 4 '+(d+5)+' 3Z" fill="'+c.fire+'"/><circle cx="'+d+'" cy="-8" r="9" fill="none" stroke="'+c.wheel+'" stroke-width="4"/><circle cx="'+d+'" cy="-8" r="2.6" fill="'+c.wheel+'"/>'});
+  // 腳、身體、盔甲
+  h+='<rect x="-11" y="-38" width="9" height="22" rx="3" fill="'+c.pants+'"/><rect x="2" y="-38" width="9" height="22" rx="3" fill="'+c.pants+'"/><ellipse cx="-7" cy="-16" rx="6" ry="3" fill="'+c.armorD+'"/><ellipse cx="7" cy="-16" rx="6" ry="3" fill="'+c.armorD+'"/>';
+  h+='<path d="M-17 -78H17L21 -34H-21Z" fill="'+c.armor+'" stroke="'+c.armorD+'" stroke-width="1.4"/><rect x="-21" y="-48" width="42" height="6" rx="2" fill="'+c.armorD+'"/><circle cx="0" cy="-62" r="6" fill="none" stroke="'+c.armorD+'" stroke-width="1.6"/>';
+  // 手：左手拿Magic Ring，右手拿槍
+  h+='<path d="M-15 -72L-34 -66" stroke="'+c.armor+'" stroke-width="8" stroke-linecap="round"/><circle cx="-35" cy="-66" r="4.5" fill="'+c.skin+'"/><circle cx="-46" cy="-68" r="11" fill="none" stroke="'+c.ring+'" stroke-width="4.5"/>';
+  h+='<path d="M15 -72L29 -60" stroke="'+c.armor+'" stroke-width="8" stroke-linecap="round"/><circle cx="31" cy="-59" r="4.5" fill="'+c.skin+'"/>';
+  h+='<path d="M-17 -75Q0 -62 17 -75" stroke="'+c.sash+'" stroke-width="5" fill="none"/>';
+  // 頭：小孩的臉，頭上兩個髮髻
+  h+='<circle cx="-13" cy="-117" r="7" fill="'+c.hair+'"/><circle cx="13" cy="-117" r="7" fill="'+c.hair+'"/><circle cx="0" cy="-97" r="19" fill="'+c.skin+'"/><path d="M-19 -99A19 19 0 0 1 19 -99Q9 -109 0 -104Q-9 -109 -19 -99Z" fill="'+c.hair+'"/>';
+  h+='<circle cx="-7" cy="-95" r="2.2" fill="'+c.eye+'"/><circle cx="7" cy="-95" r="2.2" fill="'+c.eye+'"/><path d="M-4 -88Q0 -84.5 4 -88" stroke="'+c.eye+'" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+  if(c.cheek!=='none')h+='<circle cx="-12" cy="-89" r="3.4" fill="'+c.cheek+'" opacity=".7"/><circle cx="12" cy="-89" r="3.4" fill="'+c.cheek+'" opacity=".7"/>';
+  return h+'</g>';
+}
+// palanquin（四個人抬）
+function sedan(x,y,s,lift){
+  var u=lift||0,h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')">';
+  [-30,30].forEach(function(d){h+='<circle cx="'+d+'" cy="-28" r="6" fill="#F1C9A5" stroke="#C8946A" stroke-width=".8"/><path d="M'+(d-7)+' -20H'+(d+7)+'L'+(d+6)+' 0H'+(d-6)+'Z" fill="#F2F0EA" stroke="#B9B2A4" stroke-width=".8"/><path d="M'+(d-4)+' 0V8M'+(d+4)+' 0V8" stroke="#3A3A3A" stroke-width="3" stroke-linecap="round"/>'});
+  h+='<g transform="translate(0 '+f1(-u)+')"><path d="M-46 -24H46" stroke="#8A5A2A" stroke-width="4" stroke-linecap="round"/>'+
+    '<rect x="-18" y="-58" width="36" height="34" rx="2" fill="#D8372C" stroke="#8A2A20" stroke-width="1.2"/><rect x="-11" y="-52" width="22" height="18" rx="2" fill="#F7D35A"/><circle cx="0" cy="-44" r="5" fill="#F6D3B2"/><circle cx="-4" cy="-50" r="2.4" fill="#2A2020"/><circle cx="4" cy="-50" r="2.4" fill="#2A2020"/>'+
+    '<path d="M-26 -58Q-14 -64 -10 -72H10Q14 -64 26 -58Z" fill="#E2B23C" stroke="#A97A1E" stroke-width="1"/><circle cx="0" cy="-76" r="3.4" fill="#E2B23C"/></g>';
+  return h+'</g>';
+}
+// incense burner（小圖）
+function censer(x,y,s){
+  return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')"><path d="M-14 6L-18 14M14 6L18 14M0 8V15" stroke="#6E4A2A" stroke-width="3" stroke-linecap="round"/><path d="M-20 -10H20Q20 8 0 9Q-20 8 -20 -10Z" fill="#8A6A3A" stroke="#5A3E22" stroke-width="1.2"/><path d="M-22 -10H22" stroke="#5A3E22" stroke-width="3" stroke-linecap="round"/>'+
+    '<path d="M-8 -10V-24M0 -10V-28M8 -10V-24" stroke="#C9402F" stroke-width="1.6"/><circle cx="-8" cy="-24" r="1.6" fill="#F5A623"/><circle cx="0" cy="-28" r="1.6" fill="#F5A623"/><circle cx="8" cy="-24" r="1.6" fill="#F5A623"/></g>';
+}
+// 蝙蝠
+function bat(x,y,s,c){
+  return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')"><path d="M0 2C-5 -5 -14 -7 -20 -2C-15 -1 -13 3 -12 6C-9 3 -5 3 0 6C5 3 9 3 12 6C13 3 15 -1 20 -2C14 -7 5 -5 0 2Z" fill="'+(c||GOLD)+'" stroke="#7A5414" stroke-width=".8"/><circle cx="0" cy="0" r="3.2" fill="'+(c||GOLD)+'" stroke="#7A5414" stroke-width=".8"/><path d="M-2 -3L-3 -6M2 -3L3 -6" stroke="#7A5414" stroke-width="1"/></g>';
+}
+// Card上的四樣東西
+function itemArt(k,x,y){
+  var t='<g transform="translate('+f1(x)+' '+f1(y)+')">';
+  if(k==='idol')return t+taizi(0,16,.24,false)+'</g>';
+  if(k==='burner')return t+censer(0,4,1.1)+'</g>';
+  if(k==='sedan')return t+sedan(0,18,.46)+'</g>';
+  return t+'<path d="M-14 -20V18M14 -20V18" stroke="#8A5A2A" stroke-width="3"/><path d="M-16 -20H16" stroke="#8A5A2A" stroke-width="3" stroke-linecap="round"/><path d="M-4 -20V-12M4 -20V-12" stroke="#5A3E22" stroke-width="1.2"/><circle cx="0" cy="0" r="12" fill="#D9A83A" stroke="#9A7420" stroke-width="1.6"/><circle cx="0" cy="0" r="4" fill="#F2CF6A"/><path d="M-20 14L-10 6" stroke="#8A5A2A" stroke-width="2.4" stroke-linecap="round"/><circle cx="-21" cy="15" r="3" fill="#C9402F"/></g>';
+}
+var ICON={
+  wheel:'<circle r="6" fill="none" stroke="#fff" stroke-width="2.4"/><circle r="1.8" fill="#fff"/><path d="M-6 6Q-11 9 -11 4M6 6Q11 9 11 4M-3 8Q0 12 3 8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+  fish:'<path d="M-9 0Q-2 -7 5 0Q-2 7 -9 0Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 0L10 -5V5Z" fill="#fff"/><circle cx="-4.5" cy="-1" r="1.3" fill="#fff"/>',
+  trio:'<g fill="none" stroke="#fff" stroke-width="2"><circle cx="-7" cy="-3" r="2.6"/><circle cx="0" cy="-5" r="2.6"/><circle cx="7" cy="-3" r="2.6"/><path d="M-11 7Q-7 -1 -3 7M-4 5Q0 -3 4 5M3 7Q7 -1 11 7" stroke-linecap="round"/></g>',
+  oldtemple:'<g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M-11 -4Q-9 -2 -6 -3L-3 -8H3L6 -3Q9 -2 11 -4"/><path d="M-7 -2V8H7V-2"/><path d="M-2 8V3H2V8"/></g>',
+  bat:'<path d="M0 2C-4 -4 -10 -5 -12 -1C-9 -1 -8 2 -7 4C-5 2 -3 2 0 4C3 2 5 2 7 4C8 2 9 -1 12 -1C10 -5 4 -4 0 2Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="0" cy="0" r="1.8" fill="#fff"/>',
+  sedan:'<g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M-11 4H11"/><rect x="-5" y="-4" width="10" height="8"/><path d="M-7 -4Q-3 -6 -2 -9H2Q3 -6 7 -4"/><path d="M-8 4V9M8 4V9"/></g>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+// 開場的認Nezha圖：大大的Nezha，加上幾個認得出祂的特徵
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6EEDF" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="176" width="1200" height="60" fill="#E4D2B0"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F6EEDF" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="34" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#F6EEDF" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="190" font-size="14" font-weight="700" fill="#7A3A20" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Xinying Taizi Temple一帶。中間是新廟（屋頂站著Nezha銅像），左邊是Old temple，前面是水池「Carp Pond」，右邊遠遠的是Freeway 1
+var STOPS=[{lv:1,n:'On the roof',x:486,y:118,k:'cam'},{lv:2,n:'Carp Pond',x:440,y:452,k:'pond'},{lv:3,n:'Main hall',x:440,y:300,k:'hall'},{lv:4,n:'Old temple',x:190,y:250,k:'old'},{lv:5,n:'Burner',x:200,y:352,k:'burner'},{lv:6,n:'Homecoming',x:640,y:400,k:'sedan'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='cam')return t+'<rect x="-15" y="-9" width="30" height="21" rx="4" fill="#4A4A52"/><rect x="-7" y="-13" width="12" height="6" rx="2" fill="#4A4A52"/><circle cx="0" cy="1.5" r="7" fill="#BFE3F0" stroke="#2A2A30" stroke-width="2"/><circle cx="10" cy="-5" r="1.6" fill="#F5A623"/></g>';
+  if(s.k==='pond')return t+'<path d="M-16 2Q-6 -8 8 2Q-6 12 -16 2Z" fill="#F08A3C" stroke="#B85A1E" stroke-width="1"/><path d="M8 2L16 -5V9Z" fill="#F08A3C" stroke="#B85A1E" stroke-width="1"/><circle cx="-10" cy="0" r="1.4" fill="#2A2020"/></g>';
+  if(s.k==='hall')return t+[-14,0,14].map(function(d){return '<circle cx="'+d+'" cy="-4" r="5" fill="#F6D3B2" stroke="#A97A1E" stroke-width="1"/><path d="M'+(d-6)+' 10Q'+d+' -2 '+(d+6)+' 10Z" fill="#E2B23C" stroke="#A97A1E" stroke-width="1"/>'}).join('')+'</g>';
+  if(s.k==='old')return t+'<rect x="-52" y="-18" width="104" height="40" fill="#EADCC2" stroke="#9A7A55" stroke-width="1.2"/><rect x="-10" y="-4" width="20" height="26" fill="#9A3A2A"/><rect x="-38" y="0" width="14" height="22" fill="#9A3A2A"/><rect x="24" y="0" width="14" height="22" fill="#9A3A2A"/>'+
+    '<path d="M-64 -14Q-62 -28 -52 -22L-38 -38H38L52 -22Q62 -28 64 -14Q52 -20 40 -20H-40Q-52 -20 -64 -14Z" fill="#7A3428" stroke="#4A1E18" stroke-width="1"/><path d="M-30 -40Q-20 -46 -12 -40M12 -40Q20 -46 30 -40" stroke="#3E8A6A" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="0" cy="-42" r="3.6" fill="#E2B23C"/></g>';
+  if(s.k==='burner')return t+censer(0,0,1.15)+'</g>';
+  return t+sedan(0,14,.62)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#E7DEC8"/><g id="trees"></g>';
+  // 路、Freeway 1
+  h+='<path d="M-400 520H1200M640 -300V900" stroke="#F3EBD8" stroke-width="20"/>';
+  h+='<rect x="728" y="-300" width="64" height="1200" fill="#BDBDB4"/><path d="M760 -300V900" stroke="#F3F1E8" stroke-width="2" stroke-dasharray="14 12"/>';
+  [[744,60,'#E2574C'],[776,230,'#6EC3DD'],[744,380,'#F5A623']].forEach(function(c){h+='<rect x="'+(c[0]-7)+'" y="'+(c[1]-12)+'" width="14" height="24" rx="4" fill="'+c[2]+'"/><rect x="'+(c[0]-5)+'" y="'+(c[1]-6)+'" width="10" height="7" rx="1.5" fill="#E8F4F8"/>'});
+  // 廟前廣場和水池
+  h+='<rect x="320" y="282" width="240" height="104" rx="8" fill="#F1E9D6"/>';
+  h+='<rect x="352" y="404" width="176" height="96" rx="10" fill="#A9A08E"/><rect x="360" y="412" width="160" height="80" rx="8" fill="#6FB3C9"/><path d="M372 430Q400 424 430 432M450 470Q480 462 508 470" stroke="#BFE3F0" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  // 新廟：兩邊是香客大樓，中間主殿，屋頂上站著Nezha銅像
+  h+='<rect x="330" y="196" width="44" height="86" fill="#F1E3C8" stroke="#B89A6A" stroke-width="1.2"/><rect x="506" y="196" width="44" height="86" fill="#F1E3C8" stroke="#B89A6A" stroke-width="1.2"/>';
+  [208,226,244,262].forEach(function(y){h+='<path d="M338 '+y+'H366M514 '+y+'H542" stroke="#C9B48E" stroke-width="5"/>'});
+  h+='<rect x="372" y="208" width="136" height="74" fill="#F4E6CC" stroke="#B89A6A" stroke-width="1.2"/><rect x="424" y="238" width="32" height="44" fill="#C9402F"/><rect x="388" y="248" width="22" height="34" fill="#C9402F"/><rect x="470" y="248" width="22" height="34" fill="#C9402F"/>';
+  h+='<path d="M356 214Q374 208 382 198H498Q506 208 524 214Z" fill="#D8572C" stroke="#9A3A1E" stroke-width="1"/>';
+  h+='<rect x="394" y="170" width="92" height="30" fill="#F4E6CC" stroke="#B89A6A" stroke-width="1.2"/><path d="M380 176Q396 170 402 160H478Q484 170 500 176Z" fill="#D8572C" stroke="#9A3A1E" stroke-width="1"/>';
+  h+='<rect x="426" y="150" width="28" height="11" fill="#C9B07A" stroke="#9A7A44" stroke-width="1"/>'+taizi(440,151,.4,true);
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||'#E7DEC8')+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Xinying Taizi Temple',230,150,26,'#7A3428')+T('Freeway 1',760,128,14,'#4A4A4A','#BDBDB4')+T('Taizigong',120,450,16,'#7A5A3A');
+  h+='<g transform="translate(96 92)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+='<g id="past"><g id="frPast"></g>'+T('A quiet day at the temple',420,552,15,'#6C2024')+'</g>';
+  h+='<g id="now"><g id="frNow"></g>'+T('Nezha comes home from far and wide',420,552,15,'#6C2024')+'</g>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+26)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+26)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+36)+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function near(x,y,w,hh){return STOPS.some(function(s){return Math.abs(s.x-x)<w&&Math.abs(s.y-y)<hh})}
+function decorate(){
+  var t='',p='',q='',R=rnd(7);
+  // Taizigong的房子和樹
+  for(var x=-40;x<730;x+=46)for(var y=-40;y<620;y+=42){
+    var cx=x+23,cy=y+21;
+    if(near(cx,cy,64,62))continue;
+    if(cx>306&&cx<574&&cy>130&&cy<512)continue; // 新廟、廣場、水池
+    if(cx>110&&cx<318&&cy>120&&cy<392)continue; // 舊廟、incense burner、廟名
+    if(Math.abs(cy-520)<26||Math.abs(cx-640)<26||cx>712)continue; // 路
+    if(Math.abs(cx-96)<34&&Math.abs(cy-92)<34)continue;
+    if(Math.abs(cx-120)<54&&Math.abs(cy-446)<20)continue;
+    if(cy>532&&Math.abs(cx-420)<220)continue; // 下面的字
+    if(R()<.3){t+='<circle cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="13" fill="#9CC48A"/><circle cx="'+f1(cx-5)+'" cy="'+f1(cy-4)+'" r="7" fill="#B5D6A0"/>';continue}
+    var col=['#F3E6CC','#EFD9C0','#E9E2D2'][Math.floor(R()*3)],rf=['#B9563A','#8A6A5A','#C77A4A'][Math.floor(R()*3)];
+    t+='<rect x="'+f1(cx-16)+'" y="'+f1(cy-8)+'" width="32" height="22" fill="'+col+'" stroke="#B8A486" stroke-width="1"/><path d="M'+f1(cx-19)+' '+f1(cy-7)+'L'+f1(cx)+' '+f1(cy-20)+'L'+f1(cx+19)+' '+f1(cy-7)+'Z" fill="'+rf+'"/><rect x="'+f1(cx-4)+'" y="'+f1(cy+3)+'" width="8" height="11" fill="#9A7A55"/>';
+  }
+  // Usual day：廟前只有幾個人
+  [[360,330],[470,300],[520,356],[214,316]].forEach(function(c){p+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="5" fill="#8A7A70"/>'});
+  // Double Ninth：旗子、燈籠、滿滿的人、Pilgrims的遊覽車
+  q+='<path d="M330 292Q440 316 550 292" stroke="#8A6A3A" stroke-width="1" fill="none"/>';
+  for(var k=0;k<11;k++){var bx=338+k*20,by=294+Math.sin(k/10*Math.PI)*11;q+='<path d="M'+f1(bx)+' '+f1(by)+'l7 0l-3.5 9Z" fill="'+['#DB2E27','#F5A623','#3E8A6A','#2F5590'][k%4]+'"/>'}
+  [384,420,460,496].forEach(function(x){q+='<ellipse cx="'+x+'" cy="214" rx="6" ry="8" fill="#DB2E27"/><path d="M'+x+' 222V227" stroke="#F5A623" stroke-width="2"/>'});
+  for(k=0;k<70;k++){var px=326+R()*228,py=312+R()*70;q+='<circle cx="'+f1(px)+'" cy="'+f1(py)+'" r="4" fill="'+['#8A7A70','#5A4E48','#DB2E27','#2F5590','#F5A623'][k%5]+'"/>'}
+  for(k=0;k<14;k++){q+='<circle cx="'+f1(626+R()*28)+'" cy="'+f1(330+R()*170)+'" r="4" fill="'+['#5A4E48','#DB2E27','#2F5590'][k%3]+'"/>'}
+  [[90,520],[200,520],[540,520]].forEach(function(c){q+='<rect x="'+(c[0]-34)+'" y="'+(c[1]-12)+'" width="68" height="24" rx="5" fill="#F7F3EA" stroke="#8A8070" stroke-width="1.2"/><path d="M'+(c[0]-28)+' '+(c[1]-4)+'H'+(c[0]+28)+'" stroke="#6EC3DD" stroke-width="6"/><text x="'+c[0]+'" y="'+(c[1]+9)+'" font-size="11" fill="#6C2024" text-anchor="middle" font-weight="700">Pilgrims</text>'});
+  map.querySelector('#trees').innerHTML=t;
+  map.querySelector('#frPast').innerHTML=p;
+  map.querySelector('#frNow').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[110,-30,620,620],kick:'Nezha Mission',h:'Nezha’s birthday on the Double Ninth',
+   html:'<p>The <b>Double Ninth</b> is a festival on day 9 of month 9 by the lunar calendar. It’s also the birthday of <b>Nezha</b>, the child god. People call him <b>Taiziye</b>.</p><p>In <b>Xinying</b> in northern Tainan stands an old, famous temple called <b>Taizigong</b>. Many temples honoring Nezha trace their roots here.</p><p class="task">Join <b>Grandma</b> next door to wish Nezha a happy birthday. Visit the bronze statue on the roof, the pond and the old temple. Earn a stamp at each stop!</p>',
+   after:'<p class="note">Switch between <b>Usual day and Birthday</b> at the top right to see the square change.<br>For grown-ups: In 2026 the birthday falls on October 18. Free entry daily from 6:00 to 21:00. Hold hands in the birthday crowds.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Nezha on the roof',h:'Snap four magic treasures',
+   html:'<p>See the huge <b>bronze statue of Nezha</b> up on the <b>roof</b>? You can even see it from <b>Freeway 1</b>!</p><p>Nezha looks like a <b>child</b>. He carries four <b>magic treasures</b>, special tools for gods.</p><p class="note">For grown-ups: The temple chronicle says the statue stands 31 Taiwanese feet (over 9 m) tall and weighs 12 tons. It uses over 140 bronze pieces. The treasures come from folk tales.</p>',
+   task:'Drag the <b>frame</b> over a treasure and tap <b>Snap</b>. Get all <b>4</b>!',game:'photo',stamp:['wheel','Four treasures on camera'],
+   win:'You got them all! <b>Fire Wheels</b>, <b>Magic Ring</b>, <b>Fire Spear</b> and <b>Red Sash</b>.',
+   why:['Why does Nezha look like a child?','In stories, the third prince <b>Nezha</b> is a brave boy. People call him the <b>child god</b>. Lots of kids love him!'],
+   q:{t:'What is Nezha standing on?',o:['Fire Wheels','Magic Ring','A cloud'],a:0,hint:'Think of your photos. What spits fire under his feet?',
+      e:'Yes! In stories Nezha flies on his <b>Fire Wheels</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Temple pond',h:'Circle the rushes',
+   html:'<p>Elders call this big pool <b>Carp Pond</b>. Legend says <b>three streams</b> once met here.</p><p>They say someone planted <b>rushes</b> here in 1957 to weave mats. The plants blocked the water. <b>Every family</b> sent someone to help clear the pond.</p><p class="note">Stay off the railings and keep hands out of the water.<br>For grown-ups: Elders told this story in a 2012 Tainan District Prosecutors Office release about restoring the pond. Residents cleaned it again in 2012.</p>',
+   task:'Use your finger to <b>draw a loop</b> around the <b>rushes</b>. The villagers will pull them out. Clear all <b>6 clumps</b>!',game:'lasso',stamp:['fish','Pond cleared'],
+   win:'All clear! The water sparkles and the carp are back.',
+   why:['What does the pond’s name mean?','Elders say this is a <b>lucky spot</b>, like a home for carp. That’s what the last part of the name means in feng shui. They say Nezha became a <b>boy</b> to play mud fights here with kids tending cattle. These are <b>legends</b> passed down in families.'],
+   q:{t:'What did people do when rushes blocked the pond?',o:['Every family helped clear it','Filled it in to build houses','Left it alone'],a:0,hint:'Remember pulling out one clump at a time?',
+      e:'Yes! <b>Every family</b> sent someone to clean the pond.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Main hall',h:'Tiptoe up to the princes',
+   html:'<p>Lots of people are praying in the main hall of the <b>new temple</b>.</p><p>All three brothers are here. <b>Jinzha, the eldest</b>, <b>Muzha, the second</b>, and <b>Nezha, the youngest</b>.</p><p class="note">Speak softly, walk quietly and stay out of people’s way as they pray.<br>For grown-ups: Building began in 1980 and ended in 1992. Lunar birthdays are 11/10 for Jinzha, 4/8 for Muzha and 9/9 for Nezha (Wikipedia).</p>',
+   task:'Hold <b>You</b> and go <b>slowly</b> up the aisle to the altar. <b>Don’t bump into</b> anyone!',game:'tiptoe',stamp:['trio','Meet the three princes'],
+   win:'You reached the altar without disturbing anyone. Here are all three princes!',
+   why:['Why be quiet here?','People are <b>sharing their feelings</b> with the gods. Some make wishes, others say thanks. Walk softly so they can pray in peace.'],
+   q:{t:'Whose birthday is the Double Ninth?',o:['Nezha, the youngest','Jinzha, the eldest','Muzha, the second'],a:0,hint:'The boy on the wheels is the third brother.',
+      e:'Yes! It’s the birthday of <b>Nezha, the youngest</b>. He’s the one people call Taiziye.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Historic temple',h:'Nezha comes by boat',
+   html:'<p>The <b>old temple</b> next door is shorter. See the forked <b>swallowtail ridge</b> and a <b>porcelain mosaic</b> made of broken dishes? It became a <b>historic site</b> in 1999.</p><p>Temple stories say five people sailed from <b>Quanzhou</b> in 1663 with a <b>statue</b>, <b>incense burner</b>, <b>palanquin</b> and <b>gong</b>. They prayed in a straw hut until a temple was built in <b>1688</b>.</p><p class="note">For grown-ups: Tainan Travel dates the temple to 1688. Wikipedia gives the 1663 story, likely from the temple chronicle. One account says Koxinga’s troops farmed here under the Xinying banner. Check access before visiting the old temple.</p>',
+   task:'Flip cards to find <b>matching pairs</b>. Match all <b>4 things</b> from the boat!',game:'pairs',stamp:['oldtemple','Explore the old temple'],
+   win:'All 4 pairs! The statue, burner, palanquin and gong came by boat with Nezha.',
+   why:['Why keep the old temple?','Even after the new temple opened, people kept the old one. With <b>over 300 years</b> of stories and a beautiful roof mosaic, it’s a <b>historic site</b> everyone protects.'],
+   q:{t:'What’s the village beside the temple called?',o:['Taizigong','Carp Village','Fire Wheels'],a:0,hint:'It shares the temple’s name.',
+      e:'Yes! The temple came first. People named the village <b>Taizigong</b> after it.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Incense burner',h:'Count the bats',
+   html:'<p>People use the big <b>incense burner</b> out front to honor the <b>Jade Emperor</b>, lord of heaven.</p><p>Local teachers say the old burner has <b>lots of bats</b>. In Chinese, <b>fu</b> in the word for bat sounds like <b>good fortune</b>.</p><p class="note">Burning incense is hot. Stay back and don’t touch.<br>For grown-ups: Xinxing Elementary School’s temple walk mentions 100 bats. This count has yet to be checked on site. The drawing is an example.</p>',
+   task:'Count the <b>bats</b> on this side. Set the number with <b>−</b> and <b>+</b>, then tap <b>OK</b>.',game:'count',stamp:['bat','Bats counted'],
+   win:'There are <b>8 bats</b> here! They’re all around the burner, bringing good luck.',
+   why:['Aren’t bats scary?','Here bats mean <b>good luck</b> because both words sound like fu. Look for carved bats on old homes and furniture too.'],
+   q:{t:'Why put bats on the burner?',o:['Bat sounds like good luck in Chinese','Lots of bats live here','To scare thieves'],a:0,hint:'Which lucky word sounds like fu?',
+      e:'Yes! <b>Fu</b> in bat sounds like <b>fu</b> in luck. Bats stand for <b>good fortune</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Homecoming',h:'Follow the procession',
+   html:'<p>Many temples began by <b>sharing incense</b> from Xinying. People took some of Nezha’s sacred incense to start a new temple elsewhere.</p><p>On the Double Ninth, people carry Nezha statues back in a <b>palanquin</b>, a special chair. It’s a <b>Homecoming</b>! A <b>parade troupe</b> plays drums and gongs ahead.</p><p class="note">Hold an adult’s hand and stand to the side. Cover your ears if the firecrackers get loud.<br>For grown-ups: Sources for the homecoming include Newtalk (2011), Wikipedia and Global Views. Groups vary each year. Check temple notices.</p>',
+   task:'<b>Swipe</b> the way the <b>arrow</b> points. Take <b>8 steps</b> to bring Nezha inside!',game:'steps',stamp:['sedan','Back home'],
+   win:'All 8 steps! Nezha is back home for his birthday.',
+   why:['Why call it a homecoming?','A married daughter’s visit to her parents is a <b>Homecoming</b>. When Nezha visits his first temple, it’s like going home too.'],
+   q:{t:'What does sharing incense mean?',o:['Taking sacred incense to start a new temple','Cutting a statue in half','Moving the whole temple'],a:0,hint:'Where did people take the incense?',
+      e:'Yes! People start a new temple by <b>sharing incense</b>. That’s why everyone comes back today.'}},
+  {cam:[110,-30,620,620],kick:'Mission complete',h:'Happy birthday, Nezha!',
+   html:'<p>You snapped four treasures, cleared Carp Pond, tiptoed through the hall, heard about Nezha’s voyage, counted bats and walked home with the procession. Come with your family on the Double Ninth!</p>',game:'end'}
+];
+
+
+/* ---------- 詞卡：點粗體字看小圖（共用核心會放大縮小到圓的中間） ---------- */
+var W_SKY='#E8F0F4',W_WARM='#F6EEDC',W_POND='#DCEFF2';
+// 舊廟（swallowtail ridge屋頂）；tail：把swallowtail ridge圈起來
+function wOld(tail){return '<rect x="-52" y="-18" width="104" height="40" fill="#EADCC2" stroke="#9A7A55" stroke-width="1.2"/><rect x="-10" y="-4" width="20" height="26" fill="#9A3A2A"/><rect x="-38" y="0" width="14" height="22" fill="#9A3A2A"/><rect x="24" y="0" width="14" height="22" fill="#9A3A2A"/>'+
+  '<path d="M-64 -14Q-62 -28 -52 -22L-38 -38H38L52 -22Q62 -28 64 -14Q52 -20 40 -20H-40Q-52 -20 -64 -14Z" fill="#7A3428" stroke="#4A1E18" stroke-width="1"/><path d="M-30 -40Q-20 -46 -12 -40M12 -40Q20 -46 30 -40" stroke="#3E8A6A" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="0" cy="-42" r="3.6" fill="'+GOLD+'"/>'+
+  (tail?'<circle cx="-60" cy="-20" r="12" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="3 3"/><circle cx="60" cy="-20" r="12" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="3 3"/>':'')}
+function wReed(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')">'+[-8,-4,0,4,8].map(function(d,k){return '<path d="M'+d+' 0Q'+(d*1.4)+' -16 '+(d*2.2)+' '+(-26-k%2*6)+'" stroke="'+(k%2?'#6E9A3A':'#8AB84A')+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>'}).join('')+'</g>'}
+var WORDS={
+  'Double Ninth':['Day 9 of lunar month 9 is both a festival and Nezha’s birthday. In 2026 it falls on October 18.','<rect x="-44" y="-50" width="88" height="100" rx="8" fill="#fff" stroke="#C9402F" stroke-width="4"/><rect x="-44" y="-50" width="88" height="26" rx="8" fill="#C9402F"/><text y="-31" font-size="16" font-weight="900" fill="#fff" text-anchor="middle">Lunar</text><text y="10" font-size="22" font-weight="900" fill="#2A2020" text-anchor="middle">Mo. 9</text><text y="38" font-size="22" font-weight="900" fill="#2A2020" text-anchor="middle">Day 9</text>',W_WARM],
+  'Nezha':['The youngest of three brothers is also called Taiziye. He looks like a boy with four magic treasures.',taizi(0,0,1,false),W_SKY],
+  'Taizigong':['A famous temple for Nezha in Xinying, built in 1688. The village took its name.',wOld(0)+taizi(0,-44,.3,true),W_SKY],
+  'magic treasures':['Tools for gods. Nezha flies on fire wheels, fights with a spear, changes his ring’s size and wears a red sash.',taizi(0,0,1,false)+'<circle cx="'+TZ.ring[0]+'" cy="'+TZ.ring[1]+'" r="17" fill="none" stroke="#DB2E27" stroke-width="3.4" stroke-dasharray="5 4"/><circle cx="'+TZ.wheel[0]+'" cy="'+TZ.wheel[1]+'" r="30" fill="none" stroke="#DB2E27" stroke-width="3.4" stroke-dasharray="5 4"/><circle cx="'+TZ.tip[0]+'" cy="'+TZ.tip[1]+'" r="14" fill="none" stroke="#DB2E27" stroke-width="3.4" stroke-dasharray="5 4"/><circle cx="'+TZ.sash[0]+'" cy="'+TZ.sash[1]+'" r="16" fill="none" stroke="#DB2E27" stroke-width="3.4" stroke-dasharray="5 4"/>',W_SKY],
+  'child god':['A god shaped like a child, or gín-á in Taiwanese. Nezha is a brave one.','<circle cx="0" cy="-97" r="34" fill="#FFE9A8"/>'+taizi(0,0,1,false),W_WARM],
+  'Carp Pond':['A large pond outside Taizigong. Elders say three streams once met at this lucky spot.','<ellipse rx="90" ry="40" fill="#8FCFE3" stroke="#F7EEDA" stroke-width="5"/><g transform="translate(-10 0) scale(3)"><path d="M-16 2Q-6 -8 8 2Q-6 12 -16 2Z" fill="#F08A3C" stroke="#B85A1E" stroke-width=".6"/><path d="M8 2L16 -5V9Z" fill="#F08A3C" stroke="#B85A1E" stroke-width=".6"/><circle cx="-10" cy="0" r="1.4" fill="#2A2020"/></g>',W_POND],
+  'rushes':['Plants used to weave mats. People say rushes blocked Carp Pond in 1957 and every family helped clear it.','<ellipse cy="10" rx="80" ry="22" fill="#8FCFE3"/>'+wReed(-40,14,1.6)+wReed(0,8,1.9)+wReed(40,14,1.6),W_POND],
+  'swallowtail ridge':['Both ends of the roof curl up like a swallow’s tail. Look at the old temple!',wOld(1),W_SKY],
+  'porcelain mosaic':['A roof decoration made from broken dishes. The old temple has beautiful ones.','<path d="M-70 30Q-40 -20 0 -10Q40 -20 70 30" stroke="#7A3428" stroke-width="10" fill="none" stroke-linecap="round"/>'+[[-40,-10,'#3E8A6A'],[-20,-20,'#E2B23C'],[0,-24,'#C9402F'],[20,-20,'#4A86B8'],[40,-10,'#3E8A6A'],[-30,-28,'#C9402F'],[30,-28,'#E2B23C'],[0,-40,'#4A86B8']].map(function(p){return '<path d="M'+p[0]+' '+p[1]+'l8 -6l6 8l-8 6Z" fill="'+p[2]+'" stroke="#fff" stroke-width="1"/>'}).join(''),W_SKY],
+  'historic site':['An important old place people protect. The old temple became one in 1999.',wOld(0),W_SKY],
+  'incense burner':['A burner for the Jade Emperor at the front of the temple. Local teachers say the old one has lots of bats.',censer(0,0,3)+bat(-34,-6,.8)+bat(34,-6,.8),W_WARM],
+  'palanquin':['A special seat several people carry a god in.',sedan(0,0,1.3),W_WARM],
+  'sharing incense':['Taking sacred incense from one temple to start another. Many Nezha temples began this way in Xinying.',censer(-50,10,1.6)+censer(50,10,1.6)+'<path d="M-20 -10Q0 -30 20 -10" stroke="#DB2E27" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 -18L20 -10L11 -9" stroke="#DB2E27" stroke-width="3" fill="none" stroke-linecap="round"/>',W_WARM],
+  'Homecoming':['On the Double Ninth, Nezha returns to Xinying by palanquin, like a daughter visiting her parents.',sedan(-34,34,1.1)+wOld(0).replace('<rect x="-52"','<g transform="translate(52 6) scale(.75)"><rect x="-52"')+'</g>',W_WARM]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0": [["Xinying Taizi Temple", "Xinying Taizi Temple"]], "1": [["Xinying Taizi Temple", "Xinying Taizi Temple"]]};
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-taizigong';
+var NOTE='For grown-ups: Map not to scale. Temple and village stories are marked as traditions. Please keep quiet around people praying.<br>Sources: Tainan Travel (1688, roof statue and hours). Wikipedia on Xinying Taizi Temple citing the temple chronicle (1663 voyage from Quanzhou, 1999 designation, 1980–92 construction, 31-foot 12-ton statue and birthdays). Chen Yao-chang in The Storm Media and Newtalk, Sept 9, 2011 (Koxinga’s troops, Xinying and homecoming). Global Views temple guide (historic site and troupes). United Daily News 2024 (treasures and child god). Xinxing Elementary temple walk (bats and treasures). Tainan District Prosecutors Office 2012 (pond and 1957 cleanup). TVBS (Oct 18, 2026).';
+
+
+var GAMES={
+  start:function(area){
+    setScene(idCard('Nezha','Xinying · Lunar 9/9',taizi(110,166,.78,false),[['A child',236,90,121,94],['Fire Spear',232,52,136,44],['Magic Ring',36,86,64,110],['Red Sash',34,134,64,144],['Fire Wheels',236,154,124,160]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：拖著相機框框對準magic treasures，再按Snap */
+  photo:function(area,i,l){
+    var S=.95,BX=160,BY=178,n=0,N=4,done=false,fx=250,fy=112,held=false,ox=0,oy=0;
+    function P(v){return {x:BX+v[0]*S,y:BY+v[1]*S}}
+    var T=[{n:'Fire Wheels',p:P(TZ.wheel),lb:[234,162],t:'<b>Fire Wheels</b> spin and shoot flames under his feet. In stories he flies on them.'},
+      {n:'Magic Ring',p:P(TZ.ring),lb:[112,88],t:'<b>Magic Ring</b> is gold. He can throw it and change its size.'},
+      {n:'Fire Spear',p:P(TZ.tip),lb:[238,30],t:'<b>Fire Spear</b> is the long weapon he usually holds.'},
+      {n:'Red Sash',p:P(TZ.sash),lb:[62,152],t:'<b>Red Sash</b> is a long strip of cloth that flutters in the breeze.'}];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#CFE9F5"><ellipse cx="62" cy="44" rx="26" ry="9" fill="#fff" opacity=".8"/><ellipse cx="262" cy="70" rx="22" ry="8" fill="#fff" opacity=".8"/>'+
+      '<rect x="-400" y="176" width="1200" height="100" fill="#C9572E"/><path d="M-400 177H720" stroke="#9A3A1E" stroke-width="4"/><rect x="138" y="169" width="44" height="9" fill="#C9B07A" stroke="#9A7A44" stroke-width="1"/>'+
+      taizi(BX,BY,S,true)+'<g id="tg"></g><g id="fr"></g><rect id="fl" x="-400" y="-100" width="1200" height="400" fill="#fff" style="opacity:0" pointer-events="none"/></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tg=svg.querySelector('#tg'),fr=svg.querySelector('#fr'),fl=svg.querySelector('#fl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var btn=bigBtn(area,'Snap');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function inFrame(t){return Math.abs(t.p.x-fx)<24&&Math.abs(t.p.y-fy)<18}
+    function hit(){var r=null;T.forEach(function(t){if(!r&&inFrame(t)&&!t.ok)r=t});if(!r)T.forEach(function(t){if(!r&&inFrame(t))r=t});return r}
+    function drawF(){
+      var h=hit(),c=h&&!h.ok?'#F7D35A':'#fff',x0=fx-30,y0=fy-23,x1=fx+30,y1=fy+23;
+      fr.innerHTML='<rect x="'+f1(x0)+'" y="'+f1(y0)+'" width="60" height="46" fill="#fff" fill-opacity=".14" stroke="'+c+'" stroke-width="1.2" stroke-dasharray="4 4"/>'+
+        '<path d="M'+f1(x0)+' '+f1(y0+10)+'V'+f1(y0)+'H'+f1(x0+10)+'M'+f1(x1-10)+' '+f1(y0)+'H'+f1(x1)+'V'+f1(y0+10)+'M'+f1(x1)+' '+f1(y1-10)+'V'+f1(y1)+'H'+f1(x1-10)+'M'+f1(x0+10)+' '+f1(y1)+'H'+f1(x0)+'V'+f1(y1-10)+'" stroke="'+c+'" stroke-width="3.6" fill="none" stroke-linecap="round"/>'+
+        '<path d="M'+f1(fx-5)+' '+f1(fy)+'H'+f1(fx+5)+'M'+f1(fx)+' '+f1(fy-5)+'V'+f1(fy+5)+'" stroke="'+c+'" stroke-width="1.6"/>';
+    }
+    drawF();
+    function shoot(){
+      if(done)return;
+      fl.style.transition='none';fl.style.opacity='.85';void fl.getBoundingClientRect();fl.style.transition='opacity .45s';fl.style.opacity='0';
+      var t=hit();
+      if(!t){say(msg,'No treasure in the frame. Aim at a <b>treasure</b> and tap Snap.',1);return}
+      if(t.ok){say(msg,'<b>'+t.n+'</b> is in your album. Try another.');return}
+      t.ok=1;n++;bar.style.width=(n/N*100)+'%';
+      tg.insertAdjacentHTML('beforeend','<text x="'+t.lb[0]+'" y="'+t.lb[1]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">'+t.n+' ✓</text>');
+      drawF();
+      if(n>=N){done=true;btn.disabled=true;fr.innerHTML='';say(msg,t.t);later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1600)}
+      else say(msg,t.t+' Just '+(N-n)+' to go.');
+    }
+    btn.addEventListener('click',shoot);
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=true;if(Math.abs(p.x-fx)<40&&Math.abs(p.y-fy)<34){ox=p.x-fx;oy=p.y-fy}else{ox=0;oy=0}}
+      if(t==='up'){held=false;return}
+      if(!held||t==='hover')return;
+      fx=Math.max(34,Math.min(286,p.x-ox));fy=Math.max(24,Math.min(166,p.y-oy));drawF();
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Nezha statue. Press Enter to snap a treasure.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var t=T.filter(function(o){return !o.ok})[0];if(t){fx=t.p.x;fy=t.p.y;drawF();shoot()}}});
+    later(function(){if(!n&&!done)say(msg,'Drag the <b>frame</b> to the <b>wheels</b> at his feet, then tap <b>Snap</b> below.')},8000);
+  },
+
+  /* 第 2 關：在水面畫圈，Circle the rushes拔掉 */
+  lasso:function(area,i,l){
+    var C=[[62,98],[108,134],[152,82],[198,126],[244,90],[262,140]].map(function(c){return {x:c[0],y:c[1],out:0,t:0}}),n=0,N=6,done=false,pts=null,raf=0,last=performance.now(),doneAt=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEBD6"><rect x="-400" y="-100" width="1200" height="140" fill="#A9CC92"/>';
+    for(var k=-24;k<=344;k+=16)s+='<path d="M'+k+' 22V38" stroke="#F1ECE2" stroke-width="2.4"/>';
+    s+='<path d="M-400 24H720M-400 32H720" stroke="#F1ECE2" stroke-width="2"/><rect x="-400" y="38" width="1200" height="10" fill="#B8B0A0"/><rect id="wt" x="-400" y="48" width="1200" height="112" fill="#6E8F66"/><g id="fs"></g><g id="cl"></g>'+
+      '<path id="ln" fill="none" stroke="#DB2E27" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-400" y="160" width="1200" height="10" fill="#B8B0A0"/><rect x="-400" y="170" width="1200" height="100" fill="#CFC4AA"/>'+
+      '<text x="160" y="186" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">Carp Pond</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cl=svg.querySelector('#cl'),ln=svg.querySelector('#ln'),wt=svg.querySelector('#wt'),fs=svg.querySelector('#fs');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function grass(c,now){
+      var q=c.t?Math.min(1,(now-c.t)/700):0;c.out=q;if(q>=1)return '';
+      var h='<g transform="translate('+c.x+' '+f1(c.y-q*70)+')" opacity="'+f1(1-q)+'"><ellipse cx="0" cy="6" rx="12" ry="4" fill="#4E6A3E" opacity=".6"/>';
+      [-5,-3,-1,1,3,5].forEach(function(d,j){var tx=d*3.4,ty=-26-(j%3)*5;h+='<path d="M'+d+' 6Q'+f1(d*1.6)+' -8 '+f1(tx)+' '+ty+'" stroke="'+(j%2?'#5E9A46':'#7DB45A')+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>'});
+      return h+'<circle cx="-6" cy="-24" r="2" fill="#8A6A3A"/><circle cx="7" cy="-28" r="2" fill="#8A6A3A"/></g>';
+    }
+    function pip(x,y,P){var c=false;for(var a=0,b=P.length-1;a<P.length;b=a++){var A=P[a],B=P[b];if(((A.y>y)!==(B.y>y))&&(x<(B.x-A.x)*(y-A.y)/(B.y-A.y)+A.x))c=!c}return c}
+    (function loop(now){last=now;
+      cl.innerHTML=C.map(function(c){return grass(c,now)}).join('');
+      var q=n/N,a=[110,143,102],b=[95,175,198];wt.setAttribute('fill','rgb('+a.map(function(v,j){return Math.round(v+(b[j]-v)*q)}).join(',')+')');
+      if(doneAt){fs.innerHTML=[0,1,2].map(function(k){var t=(now-doneAt)/1000,x=60+((t*30+k*90)%220),y=76+k*28+Math.sin(t*2+k)*5;return '<g transform="translate('+f1(x)+' '+f1(y)+') scale(1.7)"><path d="M-12 0Q-4 -7 8 0Q-4 7 -12 0Z" fill="#F08A3C"/><path d="M-12 0L-19 -5V5Z" fill="#F08A3C"/><circle cx="4" cy="-1" r="1.3" fill="#2A2020"/></g>'}).join('')}
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function pull(list){
+      var now=performance.now();list.forEach(function(c){c.t=now});n+=list.length;bar.style.width=(n/N*100)+'%';
+      if(n>=N){done=true;say(msg,'All the rushes are gone!');later(function(){doneAt=performance.now();say(msg,l.win);quiz(area,l,function(){finish(i)})},900)}
+      else say(msg,(list.length>1?'You got '+list.length+' at once! ':'One clump out! ')+'Just '+(N-n)+' to go.');
+    }
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){pts=[p];ln.setAttribute('d','');return}
+      if(!pts||t==='hover')return;
+      if(t==='move'){var q=pts[pts.length-1];if(Math.hypot(p.x-q.x,p.y-q.y)>3){pts.push(p);ln.setAttribute('d','M'+pts.map(function(o){return f1(o.x)+' '+f1(o.y)}).join('L'))}return}
+      if(t==='up'){
+        var P=pts;pts=null;var len=0;for(var k=1;k<P.length;k++)len+=Math.hypot(P[k].x-P[k-1].x,P[k].y-P[k-1].y);
+        later(function(){ln.setAttribute('d','')},400);
+        if(P.length<6||len<60){say(msg,'<b>Draw a loop</b> around the rushes with your finger.',1);return}
+        if(Math.hypot(P[0].x-P[P.length-1].x,P[0].y-P[P.length-1].y)>60&&len<160){say(msg,'<b>Join the ends</b> around the whole clump.',1);return}
+        ln.setAttribute('d',ln.getAttribute('d')+'Z');
+        var got=C.filter(function(c){return !c.t&&pip(c.x,c.y-8,P)});
+        if(!got.length){say(msg,'No rushes inside. <b>Loop around</b> the whole clump.',1);return}
+        pull(got);
+      }
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Pond. Press Enter to clear a clump.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var c=C.filter(function(o){return !o.t})[0];if(c)pull([c])}});
+    later(function(){if(!n&&!done)say(msg,'Touch the water and draw around the <b>rushes</b> like a rope. Then lift your finger.')},8000);
+  },
+
+  /* 第 3 關：沿著走道慢慢走到神桌前，不要碰到拜拜的人 */
+  tiptoe:function(area,i,l){
+    var P=[[40,152],[82,160],[110,128],[150,154],[192,126],[232,154],[272,128],[246,98],[160,84]],HW=15,seg=[],tot=0,done=false,held=false,best=0,ppl=[],raf=0,shk=null,shkT=0;
+    P.forEach(function(p,k){if(k){var a=P[k-1],L=Math.hypot(p[0]-a[0],p[1]-a[1]);seg.push({a:a,b:p,L:L,s0:tot});tot+=L}});
+    function proj(x,y){var r={d:1e9,s:0};seg.forEach(function(g){var dx=g.b[0]-g.a[0],dy=g.b[1]-g.a[1],t=Math.max(0,Math.min(1,((x-g.a[0])*dx+(y-g.a[1])*dy)/(g.L*g.L))),px=g.a[0]+dx*t,py=g.a[1]+dy*t,d=Math.hypot(x-px,y-py);if(d<r.d)r={d:d,s:g.s0+t*g.L}});return r}
+    var pos={x:P[0][0],y:P[0][1]},safe={x:pos.x,y:pos.y},end={x:P[P.length-1][0],y:P[P.length-1][1]},R=rnd(11);
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAD9BC"><rect x="-400" y="-100" width="1200" height="162" fill="#B8875A"/><rect x="-400" y="172" width="1200" height="100" fill="#D3B98E"/>'+
+      '<g id="halo" style="opacity:0;transition:opacity .6s">'+[112,160,208].map(function(x){return '<circle cx="'+x+'" cy="22" r="20" fill="#F7D35A" opacity=".55"/>'}).join('')+'</g>'+
+      taizi(112,44,.21,false)+taizi(160,42,.21,false)+taizi(208,44,.21,false)+
+      '<rect x="68" y="42" width="184" height="20" rx="3" fill="#8A3428"/><rect x="74" y="48" width="172" height="10" fill="#C9402F"/><path d="M74 48H246" stroke="#E2B23C" stroke-width="1.6"/>'+
+      '<path d="M'+P.map(function(p){return p.join(' ')}).join('L')+'" stroke="#F8F1E3" stroke-width="'+(HW*2)+'" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'+
+      '<path d="M'+P.map(function(p){return p.join(' ')}).join('L')+'" stroke="#D9BC88" stroke-width="2" stroke-dasharray="4 6" fill="none"/>'+
+      '<ellipse cx="'+end.x+'" cy="'+end.y+'" rx="14" ry="8" fill="#C9402F" opacity=".85"/><g id="pp"></g><g id="me"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pp=svg.querySelector('#pp'),me=svg.querySelector('#me'),halo=svg.querySelector('#halo');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    // 拜拜的人：放在走道兩邊
+    for(var gx=22;gx<=298;gx+=21)for(var gy=74;gy<=168;gy+=19){
+      var x=gx+(R()-.5)*8,y=gy+(R()-.5)*6;
+      if(Math.pow((x-160)/152,2)+Math.pow((y-95)/104,2)>1)continue;
+      if(proj(x,y).d<HW+11||y>168)continue;
+      ppl.push({x:x,y:y,c:['#5A7AA8','#A85A5A','#6A8A5A','#8A6AA0','#C08A3A'][ppl.length%5]});
+    }
+    function drawP(now){pp.innerHTML=ppl.map(function(o){var dx=o===shk?Math.sin(now/25)*2:0;return '<g transform="translate('+f1(o.x+dx)+' '+f1(o.y)+')"><ellipse cx="0" cy="5" rx="8" ry="7" fill="'+o.c+'"/><circle cx="0" cy="-5" r="5.4" fill="#3A2A22"/></g>'}).join('')}
+    function drawMe(){me.innerHTML='<circle cx="'+f1(pos.x)+'" cy="'+f1(pos.y)+'" r="10" fill="#DB2E27" stroke="#fff" stroke-width="2.2"/><text x="'+f1(pos.x)+'" y="'+f1(pos.y+4)+'" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">You</text>'}
+    (function loop(now){if(shk&&now-shkT>450)shk=null;drawP(now);raf=requestAnimationFrame(loop)})(performance.now());
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drawMe();
+    function arrive(){done=true;held=false;pos={x:end.x,y:end.y};drawMe();bar.style.width='100%';halo.style.opacity='1';say(msg,'You reached the altar!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1100)}
+    function bump(q){
+      held=false;var b=null,bd=1e9;ppl.forEach(function(o){var d=Math.hypot(o.x-q.x,o.y-q.y);if(d<bd){bd=d;b=o}});shk=b;shkT=performance.now();
+      pos={x:safe.x,y:safe.y};drawMe();say(msg,'Shh! That was close. Go <b>slowly</b> down the middle.',1);
+    }
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){if(Math.hypot(p.x-pos.x,p.y-pos.y)<26){held=true;msg.hidden=true}else say(msg,'Hold the red <b>You</b> marker and drag slowly.',1);return}
+      if(t==='up'){held=false;return}
+      if(!held||t!=='move')return;
+      var dx=p.x-pos.x,dy=p.y-pos.y,d=Math.hypot(dx,dy),k=Math.max(1,Math.ceil(d/3));
+      for(var j=1;j<=k;j++){var q={x:pos.x+dx*j/k,y:pos.y+dy*j/k},r=proj(q.x,q.y);
+        if(r.d>HW){pos=q;bump(q);return}
+        if(r.d<HW-4)safe=q;best=Math.max(best,r.s)}
+      pos={x:p.x,y:p.y};drawMe();bar.style.width=f1(Math.min(100,best/tot*100))+'%';
+      if(Math.hypot(pos.x-end.x,pos.y-end.y)<20)arrive();
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Hall. Press Enter to walk to the altar.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();arrive()}});
+    later(function(){if(!best&&!done)say(msg,'Drag the red <b>You</b> marker from bottom left along the white path to the red mat.')},8000);
+  },
+
+  /* 第 4 關：翻Card，找出一樣的兩張 */
+  pairs:function(area,i,l){
+    var KD=[['idol','Statue','People also call Nezha’s <b>statue</b> his <b>golden body</b>.'],['burner','Burner','The <b>incense burner</b> holds incense sticks. This one is said to be bronze.'],['sedan','Chair','A <b>palanquin</b> carries Nezha when he goes out.'],['gong','Gong','The <b>gong</b> goes CLANG!']];
+    var deck=[0,0,1,1,2,2,3,3].sort(function(){return Math.random()-.5}),W=52,H=64,X0=38,Y0=32,cards=[],first=null,lock=false,n=0,N=4,done=false,raf=0,last=performance.now();
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F1E6D2"><rect x="-400" y="-100" width="1200" height="112" fill="#CFE9F5"/><path d="M-20 26Q10 20 24 4Q30 -4 40 -2Q36 6 48 8H272Q284 6 280 -2Q290 -4 296 4Q310 20 340 26Z" fill="#7A3428"/><path d="M50 6Q160 -2 270 6" stroke="#3E8A6A" stroke-width="3" fill="none"/><rect x="-400" y="26" width="1200" height="146" fill="#EADCC2"/><rect x="-400" y="172" width="1200" height="100" fill="#D3BE98"/><g id="cd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cd=svg.querySelector('#cd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    deck.forEach(function(k,j){
+      var g=document.createElementNS(NS,'g'),cx=X0+(j%4)*(W+8)+W/2,cy=Y0+Math.floor(j/4)*(H+10)+H/2;
+      g.setAttribute('class','tap');g.setAttribute('role','button');g.setAttribute('tabindex','0');g.setAttribute('aria-label','Card '+(j+1));
+      var c={k:k,g:g,cx:cx,cy:cy,a:0,want:0,ok:0,face:null};cards.push(c);cd.appendChild(g);paintC(c);
+      onKey(g,function(){flip(c)});
+    });
+    function paintC(c){
+      var face=c.a>90,sx=Math.abs(Math.cos(c.a*Math.PI/180));
+      if(face!==c.face){c.face=face;
+        c.g.innerHTML=face?'<rect class="ring" x="-26" y="-32" width="52" height="64" rx="7" fill="#FFFDF7" stroke="'+(c.ok?'#3F6B2E':'#BD9558')+'" stroke-width="2"/>'+itemArt(KD[c.k][0],0,-6)+'<text y="27" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">'+KD[c.k][1]+'</text>':
+          '<rect class="ring" x="-26" y="-32" width="52" height="64" rx="7" fill="#DB2E27" stroke="#BD9558" stroke-width="2"/><rect x="-20" y="-26" width="40" height="52" rx="4" fill="none" stroke="#F3E8D6" stroke-width="1.2" stroke-dasharray="3 3"/><text y="9" font-size="24" font-weight="900" fill="#F3E8D6" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">N</text>'}
+      c.g.setAttribute('transform','translate('+c.cx+' '+c.cy+') scale('+f1(Math.max(.02,sx))+' 1)');
+    }
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      cards.forEach(function(c){var tg=c.want*180;if(c.a!==tg){c.a=c.a<tg?Math.min(tg,c.a+dt*900):Math.max(tg,c.a-dt*900);paintC(c)}});
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function flip(c){
+      if(done||lock||c.ok||c.want)return;
+      c.want=1;
+      if(!first){first=c;msg.hidden=true;return}
+      var a=first;first=null;
+      if(a.k===c.k){a.ok=c.ok=1;a.face=c.face=null;n++;bar.style.width=(n/N*100)+'%';
+        later(function(){paintC(a);paintC(c)},250);
+        if(n>=N){done=true;say(msg,KD[c.k][2]);later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1500)}
+        else say(msg,'A match! '+KD[c.k][2]+' Just '+(N-n)+' to go.')}
+      else{lock=true;say(msg,'Remember where they are and try again.');later(function(){a.want=0;c.want=0;lock=false},1000)}
+    }
+    svg.setAttribute('aria-label','Matching cards');
+    svg.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target===svg&&!done){e.preventDefault()}});
+    later(function(){if(!n&&!done)say(msg,'Tap two cards to flip them. Match pairs or remember their spots and try again.')},9000);
+  },
+
+  /* 第 5 關：數一數incense burner上的蝙蝠，用 － ＋ 按出數字 */
+  count:function(area,i,l){
+    var B=[[92,74,1],[136,70,1.05],[182,74,.95],[226,72,1],[108,106,1],[154,110,1.1],[200,106,.95],[240,98,.85]],N=B.length,v=0,done=false,tries=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F1E9DB"><rect x="-400" y="172" width="1200" height="100" fill="#CDBB98"/>'+
+      '<path d="M128 52V24M146 52V18M160 52V14M174 52V18M192 52V24" stroke="#C9402F" stroke-width="2"/>'+[128,146,160,174,192].map(function(x,k){return '<circle cx="'+x+'" cy="'+[24,18,14,18,24][k]+'" r="2" fill="#F5A623"/>'}).join('')+
+      '<path d="M156 10Q150 2 158 -6" stroke="#CFC6B8" stroke-width="2" fill="none" opacity=".7"/>'+
+      '<path d="M112 130L104 152M208 130L216 152" stroke="#5A3E22" stroke-width="7" stroke-linecap="round"/>'+
+      '<path d="M48 54H272Q272 136 160 140Q48 136 48 54Z" fill="#8A6A3A" stroke="#5A3E22" stroke-width="2"/><path d="M42 54H278" stroke="#5A3E22" stroke-width="8" stroke-linecap="round"/>';
+    [[124,90],[170,92],[214,90],[62,70],[258,70]].forEach(function(c){s+='<path d="M'+(c[0]-9)+' '+c[1]+'a4.5 4.5 0 1 1 9 0a4.5 4.5 0 1 1 9 0" stroke="#B08F5C" stroke-width="1.6" fill="none"/>'});
+    B.forEach(function(b){s+=bat(b[0],b[1],b[2])});
+    s+='<g id="nm"></g><g class="tap" id="mi" role="button" tabindex="0" aria-label="One less"><circle class="ring" cx="70" cy="160" r="22" fill="#6C2024"/><path d="M60 160H80" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>'+
+      '<g class="tap" id="pl" role="button" tabindex="0" aria-label="One more"><circle class="ring" cx="250" cy="160" r="22" fill="#6C2024"/><path d="M240 160H260M250 150V170" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>'+
+      '<rect x="126" y="144" width="68" height="34" rx="12" fill="#fff" stroke="#BD9558" stroke-width="2"/><text id="vv" x="160" y="170" font-size="26" font-weight="700" fill="#2A2020" text-anchor="middle">0</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),vv=svg.querySelector('#vv'),nm=svg.querySelector('#nm');
+    var msg=document.createElement('p');msg.hidden=true;
+    var btn=bigBtn(area,'OK');area.appendChild(msg);
+    function setV(x){if(done)return;v=Math.max(0,Math.min(20,x));vv.textContent=v}
+    onKey(svg.querySelector('#mi'),function(){setV(v-1)});onKey(svg.querySelector('#pl'),function(){setV(v+1)});
+    btn.addEventListener('click',function(){
+      if(done)return;
+      if(v===N){done=true;btn.disabled=true;nm.innerHTML=B.map(function(b){return '<circle cx="'+b[0]+'" cy="'+b[1]+'" r="'+f1(20*b[2])+'" fill="#F7D35A" opacity=".35"/>'}).join('');say(msg,'Yes, there are '+N+' bats!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1100);return}
+      tries++;
+      var t=v<N?'Too few. Count again.':'Too many. Did you count one twice?';
+      if(tries>=2)t+='Start at the <b>top left</b>. Count one row at a time.';
+      if(tries>=3){t+='Numbers mark the ones you counted.';nm.innerHTML=B.map(function(b,k){return '<text x="'+b[0]+'" y="'+(b[1]-9)+'" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" stroke="#5A3E22" stroke-width="3" paint-order="stroke">'+(k+1)+'</text>'}).join('')}
+      say(msg,t,1);
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Burner. Use Up and Down to change the count.');
+    svg.addEventListener('keydown',function(e){if(e.target!==svg)return;if(e.key==='ArrowUp'){e.preventDefault();setV(v+1)}if(e.key==='ArrowDown'){e.preventDefault();setV(v-1)}});
+    later(function(){if(!v&&!done&&!tries)say(msg,'Gold shapes with open wings are <b>bats</b>. Curls are clouds. Tap <b>+</b> to count up and <b>OK</b> to check.')},9000);
+  },
+
+  /* 第 6 關：看箭頭往哪邊滑，帶Back home */
+  steps:function(area,i,l){
+    var SEQ=['→','↑','→','↓','←','→','↑','→'],ANG={'→':0,'↓':90,'←':180,'↑':-90},n=0,N=SEQ.length,done=false,x=56,tx=56,mv=null,mt=0,raf=0,last=performance.now(),down=null,parts=[];
+    var SAY={'→':'Step forward!','↑':'Lift it high!','↓':'Lower it to greet everyone.','←':'Step back and wait for the troupe.'};
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6EBD9"><rect x="-400" y="150" width="1200" height="120" fill="#E3D2B2"/>'+
+      '<path d="M24 16Q160 36 296 16" stroke="#8A6A3A" stroke-width="1" fill="none"/>';
+    for(var k=0;k<13;k++){var bx=30+k*21,by=17+Math.sin(k/12*Math.PI)*9.5;s+='<path d="M'+f1(bx)+' '+f1(by)+'l8 0l-4 10Z" fill="'+['#DB2E27','#F5A623','#3E8A6A','#2F5590'][k%4]+'"/>'}
+    s+='<rect x="254" y="94" width="46" height="58" fill="#F4E6CC" stroke="#B89A6A" stroke-width="1.2"/><rect x="267" y="114" width="20" height="38" fill="#C9402F"/><path d="M244 98Q254 92 258 82H296Q300 92 310 98Z" fill="#D8572C" stroke="#9A3A1E" stroke-width="1"/><text x="277" y="108" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">Taizigong</text>'+
+      '<g id="sd"></g><g id="pt"></g><g id="ar"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sd=svg.querySelector('#sd'),ar=svg.querySelector('#ar'),pt=svg.querySelector('#pt');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function drawA(){ar.innerHTML=done?'':'<circle cx="160" cy="56" r="24" fill="#fff" stroke="#DB2E27" stroke-width="3"/><g transform="translate(160 56) rotate('+ANG[SEQ[n]]+')"><path d="M-12 0H10M1 -9L11 0L1 9" stroke="#DB2E27" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="192" y="61" font-size="14" font-weight="700" fill="#6C2024">Step '+(n+1)+'</text>'}
+    drawA();
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      x+=(tx-x)*Math.min(1,dt*6);
+      var u=0,ox=0,q=mv?Math.min(1,(now-mt)/550):1,w=Math.sin(Math.PI*q);
+      if(mv==='↑')u=w*14;if(mv==='↓')u=-w*8;if(mv==='←')ox=-w*16;if(q>=1)mv=null;
+      var bob=Math.abs(tx-x)>1?Math.abs(Math.sin(now/90))*2:0;
+      sd.innerHTML='<g transform="translate('+f1(x+44+ox)+' 150)"><circle cx="0" cy="-34" r="6" fill="#F1C9A5"/><path d="M-7 -26H7L6 -4H-6Z" fill="#2F5590"/><path d="M-4 -4V6M4 -4V6" stroke="#3A3A3A" stroke-width="3" stroke-linecap="round"/><path d="M8 -26V-62" stroke="#8A5A2A" stroke-width="2"/><path d="M8 -62L26 -55L8 -48Z" fill="#DB2E27"/></g>'+sedan(x+ox,150-bob,.9,u);
+      parts=parts.filter(function(p){p.vy+=260*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;return p.y<150});
+      pt.innerHTML=parts.map(function(p){return '<rect x="'+f1(p.x)+'" y="'+f1(p.y)+'" width="4" height="6" fill="'+p.c+'"/>'}).join('');
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function go1(d){
+      if(done)return;
+      if(d!==SEQ[n]){say(msg,'Check the <b>arrow</b> and swipe that way.',1);return}
+      mv=d;mt=performance.now();n++;tx=56+n*22;bar.style.width=(n/N*100)+'%';
+      if(n>=N){done=true;drawA();for(var k=0;k<30;k++)parts.push({x:250+Math.random()*50,y:90+Math.random()*20,vx:(Math.random()-.5)*120,vy:-80-Math.random()*80,c:['#DB2E27','#F5A623','#F7D35A'][k%3]});
+        say(msg,'You’re inside!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1300)}
+      else{drawA();say(msg,SAY[d]+' Just '+(N-n)+' to go.')}
+    }
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){down=p;return}
+      if(t!=='up'||!down)return;
+      var dx=p.x-down.x,dy=p.y-down.y;down=null;
+      if(Math.max(Math.abs(dx),Math.abs(dy))<16){say(msg,'<b>Swipe</b> by dragging along the arrow and lifting your finger.',1);return}
+      go1(Math.abs(dx)>Math.abs(dy)?(dx>0?'→':'←'):(dy>0?'↓':'↑'));
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Palanquin. Follow the arrow with the arrow keys.');
+    svg.addEventListener('keydown',function(e){var m={ArrowRight:'→',ArrowLeft:'←',ArrowUp:'↑',ArrowDown:'↓'}[e.key];if(m&&!done){e.preventDefault();go1(m)}});
+    later(function(){if(!n&&!done)say(msg,'Follow the <b>arrow</b> in the circle. Swipe right for right and up for up.')},8000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

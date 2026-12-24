@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lotus Mission · Baihe</title>
+<meta name="description" content="Join Grandma in Baihe. Drain a field, feel for lotus roots in the mud, lift the filter cloth, let the starch settle and dry it in flakes. Blow on your hot drink!">
+<link rel="canonical" href="https://tainanyo.tw/en/oufen.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/oufen.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/oufen.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/oufen.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/oufen.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/oufen.html">
+<meta property="og:title" content="Lotus Mission · Baihe">
+<meta property="og:description" content="Join Grandma in Baihe. Drain a field, feel for lotus roots in the mud, lift the filter cloth, let the starch settle and dry it in flakes. Blow on your hot drink!">
+<meta property="og:image" content="https://tainanyo.tw/img/oufen.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lotus Mission · Baihe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Lotus Mission","url":"https://tainanyo.tw/en/oufen.html","description":"Join Grandma in Baihe. Drain a field, feel for lotus roots in the mud, lift the filter cloth, let the starch settle and dry it in flakes. Blow on your hot drink!","inLanguage":"en","image":"https://tainanyo.tw/img/oufen.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/oufen.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"白河（臺南市白河區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"白河區"},"geo":{"@type":"GeoCoordinates","latitude":23.37,"longitude":120.41}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+<style>
+/* 這個遊戲自己的樣式（共用的在 共用/遊戲核心.css） */
+.link-btn{background:none;border:0;padding:8px 0;color:#8A7A70;font-size:15px;text-decoration:underline;cursor:pointer;min-height:44px}
+.big.on{transform:scale(.93)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Lotus Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Baihe illustrated map"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Harvest and Bloom"><button type="button" data-era="now" aria-pressed="true">Harvest</button><button type="button" data-era="past" aria-pressed="false">Bloom</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var WATER='#8EC5E0',MUD='#8A6A4E',MUDL='#B89A78',ROOT='#EBCFC0',ROOTD='#B8846C',LEAFG='#6A9A4A',PINK='#F2A8C0',PINKD='#D0708E',POW='#F4E6E0';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 一條lotus root（從旁邊看，Sections）：n 節，每節長 L；淡紅色的皮
+function lotusRoot(x,y,s,rot,n,op){var h='<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+(rot||0)+') scale('+f1(s)+')"'+(op!=null?' opacity="'+op+'"':'')+'>',L=30;
+  for(var k=0;k<(n||3);k++){var cx=k*(L+3);
+    h+='<path d="M'+(cx-2)+' 0Q'+(cx-1)+' -9 '+(cx+L/2)+' -10Q'+(cx+L+1)+' -9 '+(cx+L+2)+' 0Q'+(cx+L+1)+' 9 '+(cx+L/2)+' 10Q'+(cx-1)+' 9 '+(cx-2)+' 0Z" fill="'+ROOT+'" stroke="'+ROOTD+'" stroke-width="1.3"/>'+
+       '<ellipse cx="'+(cx+L/2-2)+'" cy="-4" rx="8" ry="2" fill="#fff" opacity=".4"/>'+
+       '<circle cx="'+(cx+L/2-6)+'" cy="3" r=".9" fill="'+ROOTD+'"/><circle cx="'+(cx+L/2+5)+'" cy="5" r=".9" fill="'+ROOTD+'"/>';
+    if(k)h+='<path d="M'+(cx-2.5)+' -5V5" stroke="'+ROOTD+'" stroke-width="2.2" stroke-linecap="round"/>'}
+  return h+'</g>'}
+// lotus root切開的樣子（很多洞）
+function slice(x,y,r){var h='<g transform="translate('+f1(x)+' '+f1(y)+')"><circle r="'+r+'" fill="#FBF0EA" stroke="'+ROOTD+'" stroke-width="1.6"/><circle r="'+f1(r*.18)+'" fill="#D8B8A8"/>';
+  for(var k=0;k<7;k++){var a=k/7*Math.PI*2;h+='<circle cx="'+f1(Math.cos(a)*r*.58)+'" cy="'+f1(Math.sin(a)*r*.58)+'" r="'+f1(r*.17)+'" fill="#D8B8A8"/>'}
+  return h+'</g>'}
+// 荷葉（從旁邊看）、lotus flower、枯掉的荷梗
+function leaf(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><path d="M0 0V-26" stroke="'+LEAFG+'" stroke-width="2"/><path d="M-18 -26Q0 -38 18 -26Q0 -20 -18 -26Z" fill="#7FB060" stroke="'+LEAFG+'" stroke-width="1"/></g>'}
+function flower(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><path d="M0 0V-34" stroke="'+LEAFG+'" stroke-width="2"/><path d="M0 -34Q-10 -40 -9 -50Q-2 -46 0 -38Q2 -46 9 -50Q10 -40 0 -34Z" fill="'+PINK+'" stroke="'+PINKD+'" stroke-width="1"/><path d="M0 -36Q-4 -46 0 -54Q4 -46 0 -36Z" fill="#F8C8D8" stroke="'+PINKD+'" stroke-width="1"/></g>'}
+function stalk(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><path d="M0 0Q-2 -14 4 -22L10 -16" stroke="#7A5A3A" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>'}
+// 桶子（從旁邊看）
+function bucket(x,y,w,h){return '<path d="M'+f1(x-w/2)+' '+f1(y-h)+'L'+f1(x-w/2+6)+' '+f1(y)+'H'+f1(x+w/2-6)+'L'+f1(x+w/2)+' '+f1(y-h)+'Z" fill="#A8C0C8" stroke="#5E7A86" stroke-width="2" stroke-linejoin="round"/><path d="M'+f1(x-w/2-2)+' '+f1(y-h)+'H'+f1(x+w/2+2)+'" stroke="#5E7A86" stroke-width="3.4" stroke-linecap="round"/>'}
+// 從旁邊看的人：c 衣服顏色；hat 斗笠
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  if(opt.arm)h+='<path d="M6 -26L16 -34" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/><circle cx="17" cy="-35" r="2.6" fill="#E8B890"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  if(opt.hat)h+='<path d="M-14 -42L0 -54L14 -42Z" fill="#E6CC88" stroke="#A88A48" stroke-width="1"/>';
+  else h+='<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  return h+'</g>'}
+var ICON={
+  gate:'<path d="M-10 10V-8M10 10V-8M-12 -8H12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-6 2q3 -3 6 0t6 0M-6 7q3 -3 6 0t6 0" stroke="#fff" stroke-width="1.8" fill="none"/>',
+  root:'<path d="M-11 0Q-11 -5 -5 -5Q0 -5 0 0Q0 -5 5 -5Q11 -5 11 0Q11 5 5 5Q0 5 0 0Q0 5 -5 5Q-11 5 -11 0Z" fill="none" stroke="#fff" stroke-width="2.2"/>',
+  cloth:'<path d="M-10 -8L0 -2L10 -8L6 6Q0 10 -6 6Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 9V12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  layer:'<path d="M-9 -9L-7 10H7L9 -9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-8 2H8" stroke="#fff" stroke-width="2" stroke-dasharray="3 2"/><path d="M-7 6H7" stroke="#fff" stroke-width="2.6"/>',
+  flake:'<path d="M-9 -2L-3 -7L1 -2L-4 3Z M2 3L8 0L10 6L4 8Z M-6 5L-2 9L-7 10Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  cup:'<path d="M-8 -2H8L6 10H-6Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-3 -6Q-5 -9 -3 -12M3 -6Q1 -9 3 -12" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4ECE4" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="170" width="1200" height="60" fill="'+MUD+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F4ECE4" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#F4ECE4" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Baihe的lotus field、農會。「Harvest」lotus field放乾了，只剩枯荷梗；「Bloom」lotus field有water、荷葉和lotus flower
+var STOPS=[{lv:1,n:'Drain',x:150,y:200,k:'gate'},{lv:2,n:'Dig',x:340,y:170,k:'dig'},{lv:3,n:'Rinse',x:560,y:190,k:'wash'},{lv:4,n:'Settle',x:640,y:370,k:'settle'},{lv:5,n:'Dry',x:450,y:440,k:'dry'},{lv:6,n:'Mix',x:235,y:440,k:'cup'}];
+var PONDS=[[60,110,190,150],[270,95,175,135],[465,105,185,140],[690,100,100,160],[560,290,170,140],[60,300,180,90],[270,280,170,90],[750,300,90,130]];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='gate')return t+'<rect x="-34" y="-4" width="40" height="22" fill="'+WATER+'"/><path d="M6 -14V20M22 -14V20M2 -14H26" stroke="#7A5A3A" stroke-width="4" stroke-linecap="round"/><rect x="8" y="-20" width="12" height="16" fill="#C8A070" stroke="#8A6A4A" stroke-width="1"/><path d="M26 10q6 -4 12 0" stroke="#5E9EC0" stroke-width="3" fill="none"/></g>';
+  if(s.k==='dig')return t+lotusRoot(-30,10,.65,-6,3)+stalk(-4,0,.8)+stalk(14,4,.8)+'</g>';
+  if(s.k==='wash')return t+bucket(0,22,44,26)+'<path d="M-24 -20L0 -6L24 -20L14 2Q0 8 -14 2Z" fill="#FFF8EC" stroke="#B8A888" stroke-width="1.2"/><path d="M0 6V14" stroke="#F4E6E0" stroke-width="2" stroke-dasharray="2 3"/></g>';
+  if(s.k==='settle')return t+bucket(0,22,52,42)+'<rect x="-21" y="-12" width="42" height="18" fill="#C8DCE4" opacity=".8"/><rect x="-21" y="6" width="42" height="14" fill="'+POW+'"/></g>';
+  if(s.k==='dry')return t+'<ellipse cy="10" rx="34" ry="10" fill="#E2C890" stroke="#A88A48" stroke-width="1.6"/><path d="M-18 8l6 -4l4 4l-6 3ZM0 6l7 -3l3 5l-7 2ZM14 10l6 -2l2 4l-6 2Z" fill="'+POW+'" stroke="#C8A8A0" stroke-width=".8"/><circle cx="24" cy="-26" r="9" fill="#F5C040"/></g>';
+  return t+'<path d="M-14 -8H14L11 18H-11Z" fill="#FFF8EC" stroke="#8A6A4A" stroke-width="1.6"/><rect x="-12" y="-4" width="24" height="10" fill="#9A4A3A"/><path d="M-5 -14Q-8 -20 -5 -26M5 -14Q2 -20 5 -26" stroke="#B8A898" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="-46" y="-26" width="26" height="40" fill="#F4ECDC" stroke="#B8A888" stroke-width="1"/><path d="M-50 -26H-16L-22 -36H-44Z" fill="#C88A6A"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#D8C8A0"/>';
+  // lotus field：一塊一塊（底色是泥，有water的樣子放在「Bloom」）
+  PONDS.forEach(function(p){h+='<rect x="'+p[0]+'" y="'+p[1]+'" width="'+p[2]+'" height="'+p[3]+'" rx="4" fill="'+MUDL+'" stroke="#C8B488" stroke-width="5"/>'});
+  // 路、溝
+  h+='<path d="M-400 272H1200M258 -300V900M455 -300V900" stroke="#F8F2E4" stroke-width="14" fill="none" stroke-linecap="round"/>';
+  h+='<path d="M-400 92H1200" stroke="#7EB0CC" stroke-width="6"/>';
+  // 聚落：房子
+  var r=rnd(19);[[120,470],[170,520],[330,505],[380,550],[530,540],[600,560],[110,560],[690,480]].forEach(function(p){var w=26+r()*12;h+='<rect x="'+f1(p[0]-w/2)+'" y="'+(p[1]-14)+'" width="'+f1(w)+'" height="22" fill="#F4ECDC" stroke="#B8A888" stroke-width="1"/><path d="M'+f1(p[0]-w/2-3)+' '+(p[1]-14)+'L'+p[0]+' '+(p[1]-24)+'L'+f1(p[0]+w/2+3)+' '+(p[1]-14)+'Z" fill="#C88A6A"/>'});
+  // 走過的路
+  h+='<path d="M150 200Q250 150 340 170Q450 190 560 190Q650 260 640 370Q560 450 450 440Q340 430 235 440" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  h+='<g id="past"><g id="frPast"></g><text x="420" y="610" font-size="15" fill="#6C2024" text-anchor="middle" stroke="#D8C8A0" stroke-width="4" paint-order="stroke">Bloom: flowers cover the water</text></g>';
+  h+='<g id="now"><g id="frNow"></g><text x="420" y="610" font-size="15" fill="#6C2024" text-anchor="middle" stroke="#D8C8A0" stroke-width="4" paint-order="stroke">Harvest: dry stalks in the field</text></g>';
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="#D8C8A0" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Baihe',560,500,30,'#6C2024');
+  h+=T('Baihe District',560,522,14,'#8A7A70');
+  h+=T('lotus field',350,262,14,'#6A4A2A');
+  h+=T('Baihe Farmers’ Association',235,500,14,'#6A4A2A');
+  h+='<g transform="translate(720 50)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',420,632,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+40)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var r=rnd(43),p='',q='';
+  function free(x,y){return STOPS.every(function(s){return Math.abs(s.x-x)>60||Math.abs(s.y-y)>60})}
+  PONDS.forEach(function(pl){
+    // Bloom：water、荷葉、lotus flower
+    p+='<rect x="'+(pl[0]+3)+'" y="'+(pl[1]+3)+'" width="'+(pl[2]-6)+'" height="'+(pl[3]-6)+'" rx="3" fill="'+WATER+'" opacity=".85"/>';
+    for(var y=pl[1]+34;y<pl[1]+pl[3]+4;y+=30)for(var x=pl[0]+16;x<pl[0]+pl[2]-8;x+=26)if(free(x,y))p+=(r()<.3?flower(x,y,.5):leaf(x,y,.6));
+    // Harvest：乾掉的泥、裂縫、枯荷梗
+    for(var y2=pl[1]+26;y2<pl[1]+pl[3]-4;y2+=26)for(var x2=pl[0]+14;x2<pl[0]+pl[2]-10;x2+=24)if(free(x2,y2))q+=(r()<.5?stalk(x2,y2,.7):'<path d="M'+x2+' '+y2+'l6 4l-3 6" stroke="#9A7A58" stroke-width="1.2" fill="none"/>')});
+  map.querySelector('#frPast').innerHTML=p;
+  map.querySelector('#frNow').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[45,-25,660,660],kick:'Lotus Mission',h:'Baihe lotus roots',
+   html:'<p><b>Baihe</b> grows more <b>lotus root</b> than anywhere else in Taiwan. Spot a <b>lotus flower</b> in summer. Come winter, it’s time to dig!</p><p>Most of the harvest becomes <b>lotus starch</b>. It takes about ten catties of roots (6 kg) to make just one catty of starch (600 g).</p><p class="task">Join <b>Grandma</b> in Baihe. Drain the field, dig up lotus roots and make a warm cup of lotus starch. Earn a stamp for each level!</p>',
+   after:'<p class="note">Switch between <b>Harvest</b> and <b>Bloom</b> at the top right of the map.<br>The mud is deep. Stay out of the farmers’ fields.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Drain',h:'Drain, then wait two months',
+   html:'<p>In summer, the lotus field is filled with water, and the <b>lotus flowers</b> bloom in abundance. After the lotus seeds have been harvested, in autumn, the water in the field needs to be <b>drained away</b>.</p><p>It takes about <b>two months</b> for the lotus field to mature. Only after the water has dried up can people go to the field to dig up the <b>lotus root</b>.</p><p class="note">For grown-ups: See Smile Taiwan (lotus root in the lotus field needs to be left for two months until the water dries up before it can be harvested; the season for making lotus starch in Baihe areas is from October to December), CNA, and TVBS 2017 (the harvesting period for lotus root in the southern regions is about from November to January of the following year). Tilting the phone sideways to allow the water to drain is a simplified game model; in reality, this action is used to open the water channels and let the water drain away slowly so that the lotus root can dry.</p>',
+   task:'Tap <b>Open gate</b>. Tilt your phone right to drain the field, then let the sun dry it. Can’t tilt? Hold the water and <b>drag right</b>.',game:'drain',stamp:['gate','Field drained'],
+   win:'Two months have passed, and the mud in the fields has dried up; it’s time to go down to the fields and dig for lotus root.',
+   why:['Why wait until the field is dry before digging?','Lotus root grows in the muddy bottom of the lotus field. Lotus farmers in Baihe say that it takes about <b>two months</b> for the water in the lotus field to dry up before they can go down to dig up the lotus root.'],
+   q:{t:'After draining the field, how long do farmers wait before digging up the roots?',o:['Two days','Two months','Two years'],a:1,hint:'Read the card again.',
+      e:'That’s right! About <b>two months</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Dig',h:'Feel for roots in the mud',
+   html:'<p>When the fields dried up, Grandma bent down and went into the fields to dig for <b>lotus root</b>. The lotus root was hidden in the mud and couldn’t be seen; one had to feel around carefully and dig slowly.</p><p>The dug-out lotus root has its <b>ends</b> cut off using a small sickle. The lotus root is white and tender, and is also known as Xi Shi’s arm.</p><p class="note">For grown-ups: See Smile Taiwan (where farmers bend down to dig out lotus root and use small sickles to remove the ends), and TVBS 2017 (the lotus root has a white and tender appearance and is also known as Xi Shi’s arm; the part with light red skin and flesh contains more starch, which is often used to make lotus starch, while the part with yellow skin and white flesh is suitable for cooking). It was not possible to determine whether lotus root is dug out by hand, with feet, or with tools; however, it is known that touching it will cause it to bubble, which is a simplified game model.</p>',
+   task:'Slide slowly over the mud. Bubbles mark a <b>lotus root</b>. Your phone might buzz too! Trace both roots to pull them out.',game:'feel',stamp:['root','Roots found'],
+   win:'Both lotus roots have been dug out! Their pale red skin makes them perfect for making lotus starch.',
+   why:['What kind of lotus root is used to make lotus starch?','Lotus root with a <b>slightly red skin and flesh</b> contains relatively more, and is often used to make lotus starch. Those with yellow skin and white flesh are crisp and juicy, and are perfect for cooking.'],
+   q:{t:'What nickname comes from the pale, tender look of lotus roots?',o:['Xi Shi’s arm','watermelon rind','White carrots'],a:0,hint:'Like an arm.',
+      e:'That’s right! Lotus root is also known as <b>Xi Shi’s arm</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Rinse',h:'Lift all four corners',
+   html:'<p>Wash the lotus root, cut it into sections, and then <b>grind</b> it into a paste. Add water to the ground lotus root paste and <b>wash</b> it; the white starch will then dissolve into the water.</p><p>Lotus starch is actually the <b>starch</b> contained within the lotus root. It is filtered through a cloth: the residue remains on the cloth, while the starch passes through.</p><p class="note">For grown-ups: See TVBS 2017: “Preparing lotus starch takes 3 to 4 days – including digging, cutting, washing, grinding, washing the starch, filtering, settling, removing sand, polishing the powder, and drying it.” Using a cloth and lifting the four corners is a simplified game model; however, the specific methods and tools used by different households should be confirmed on-site.</p>',
+   task:'Drag the <b>four corners</b> of the cloth to the center, one at a time. Lift the cloth to let the starchy water drip into the bucket.',game:'cloth',stamp:['cloth','Starch rinsed'],
+   win:'The four corners were all lifted up, and the white powder flowed into the bucket!',
+   why:['Which part of the lotus root is used to make lotus starch?','It is the <b>starch</b> contained in the lotus root. After grinding and washing with water, the starch dissolves into the liquid; any large residues that cannot pass through the cloth remain on it.'],
+   q:{t:'Which step comes first when making lotus starch?',o:['Apply powder','Dig up the roots','settling'],a:1,hint:'First, the lotus root needs to be removed from the field.',
+      e:'That’s right! The first step is to <b>dig up</b> the lotus root.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Settle',h:'Water above, starch below',
+   html:'<p>When the starchy water is left <b>untouched</b>, the heavier powder will slowly <b>settle to the bottom</b>, leaving the upper layer clear and liquid. This process is called <b>settling</b>.</p><p>Pour out the water above, and then <b>filter out the sand</b> to leave only the white powder.</p><p class="note">For grown-ups: See TVBS 2017: Steps such as washing, filtering, settling, and sand filtering are involved; on average, 10 catty of lotus root can produce 1 catty of lotus starch. The layered structure and the settling time are illustrated in the game illustration.</p>',
+   task:'Wait for two layers. Draw a line <b>from left to right</b> between the clear water and the starch to pour off the water.',game:'settle',stamp:['layer','Layers formed'],
+   win:'The water on top was poured out, leaving behind a white powder at the bottom of the bucket.',
+   why:['Why does the powder settle to the bottom?','Powder is <b>heavier</b> than water. If the mixture of powder and water is left untouched, the powder will gradually settle to the bottom, leaving only water on top.'],
+   q:{t:'How much starch can you make from 10 catties of lotus roots?',o:['10 catties','1 catty','100 catties'],a:1,hint:'Making lotus starch requires a large amount of lotus root.',
+      e:'That’s right! It’s about only <b>1 catty</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Dry',h:'Press into flakes',
+   html:'<p>The starch dries in a big lump. Watch Grandma <b>shave</b> off thin flakes and dry them in the sun.</p><p>Pure lotus starch is made in a completely manual process and appears in the form of <b>small flaky pieces</b>, rather than fine powder. Its color is <b>off-white</b>, with a slight <b>pinkish tinge</b> sometimes.</p><p class="note">For grown-ups: See TVBS 2017: (The lotus starch is ground and then dried in the sun; according to the Food and Agriculture Bureau, pure lotus starch produced by manual methods appears in small flake form rather than powder, and is either off-white or slightly pink in color.) Some product descriptions claim that the process involves ”sun-drying and scraping with bamboo strips” (although this is just one of the methods mentioned). Using the finger to shape the starch into small flakes is simply a simplified game model.</p>',
+   task:'Tap each lump on the bamboo tray <b>twice</b> to make flakes. Too many taps will turn it to dust!',game:'flake',stamp:['flake','Flakes ready'],
+   win:'Each piece has been broken into small fragments, just like real lotus starch made by hand!',
+   why:['How can one distinguish lotus starch that is truly made by hand?','Notice three things: it comes in <b>small flake form</b>; its color is <b>off-white</b> or with a slight pink tint; when mixed with hot water, it <b>melts</b> quickly, turning into a <b>deep reddish-brown</b> color.'],
+   q:{t:'What does pure handmade lotus starch look like?',o:['Fine white powder','Small, thin flakes','One by one, those round balls...'],a:1,hint:'That’s exactly the appearance you just created.',
+      e:'That’s right! They are <b>small, flaky pieces</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Mix',h:'Cool your lotus drink',
+   html:'<p>Once the lotus starch has been dried, it can be delivered to the <b>Baihe Farmers’ Association</b> for packaging into individual packets.</p><p>Prepare a cup by using <b>boiling water</b>: The pure lotus starch will quickly <b>melts</b> and turn into a <b>deep red-brown color</b>.</p><p class="note">Hot water should be prepared by adults to avoid burns.</p><p class="note">For grown-ups: See TVBS 2017: Most lotus root from Baihe is processed into lotus starch, which is convenient to consume and also helps to extend its shelf life; when dissolved in boiling water, it quickly turns into a deep red-brown color. The Baihe Farmers’ Association purchases lotus seeds and lotus root to produce lotus starch and lotus root-flavored noodles. For this task, you need to use the microphone to detect the sound of blowing; the volume is only measured within the phone itself, and no recording will be made or transmitted outside. If you cannot use the microphone, you can also hold down the button instead.</p>',
+   task:'Hot! Tap <b>Lift cup</b> and blow into the mic at the bottom of your phone. No mic? Press and hold <b>Blow here</b>.',game:'blow',stamp:['cup','Drink ready'],
+   win:'It’s cooled down now! The deep red-brown lotus starch smells nice and is ready to be consumed.',
+   why:['Why is most of the lotus root from Baihe processed into lotus starch?','Fresh lotus root doesn’t last long. Turning it into lotus starch makes it <b>easier to consume</b> and also allows it to <b>be stored for a longer time</b>.'],
+   q:{t:'What color does handmade lotus starch turn when you add boiling water?',o:['Dark reddish-brown','Green','blue'],a:0,hint:'Look at the color inside the cup.',
+      e:'That’s right! It will turn into <b>deep reddish-brown.</b>'}},
+  {cam:[45,-25,660,660],kick:'Mission complete',h:'Baihe lotus roots',
+   html:'<p>You drain the water from the lotus field, dig out the lotus root from the mud, then use a cloth to filter out the lotus starch. Draw lines on the starch and pour off the excess water. Press the starch into small pieces, and finally let it cool down to prepare a cup of warm lotus starch. In winter, take a walk along the Baihe, observe the withered lotus stems in the lotus field, and give lotus starch a try!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的Center ---------- */
+var W_SKY='#E6F2E0',W_LAND='#F1E6CC',W_MUD='#D8CCB0';
+var WORDS={
+  'lotus root':['The stem of the lotus flower grows in the mud, consisting of separate segments that contain numerous holes when cut open. Baihe is the place in Taiwan where the most lotus root is cultivated.',lotusRoot(-8,0,1)+slice(26,4,9),W_MUD],
+  'lotus starch':['It is made from the starch extracted from lotus root. About 10 catties of lotus root are needed to produce 1 catty of lotus starch. Just rinse it with hot water and it can be eaten immediately.','<path d="M-30 -4H30Q28 22 0 24Q-28 22 -30 -4Z" fill="#fff" stroke="#BD9558" stroke-width="1.6"/><ellipse cx="0" cy="-4" rx="30" ry="7" fill="#C89A9A"/>',W_LAND],
+  'lotus flower':['These flowers grow in paddy fields and bloom in summer. After the flowers wither, lotus seeds are produced, and the stem buried in the mud is the lotus root.',flower(0,0,1)+leaf(18,10,.7),W_SKY],
+  'Xi Shi’s arm':['The lotus root is white and tender, resembling the arm of the ancient beauty Xi Shi, which is why it is also called Xi Shi’s arm.',lotusRoot(0,0,1),W_MUD],
+  'starch':['The nutrients stored in the plant have a powdery texture when touched. Lotus starch is simply the starch found within the lotus root.','<path d="M-24 14Q0 -22 24 14Z" fill="#F4F0E8" stroke="#C8C0B0" stroke-width="1.4"/>',W_LAND],
+  'settling':['If the water is left standing still, the heavier powder particles will gradually settle to the bottom, leaving the upper layer clear and transparent.',bucket(0,0,40,46)+'<rect x="-14" y="-14" width="28" height="12" fill="#F0E8E0"/><rect x="-16" y="-40" width="32" height="26" fill="#D8E8F0" opacity=".8"/>',W_LAND],
+  'shave':['Slice it off piece by piece with a knife. Grandma chopped the dried chunks of starch into smaller pieces and then dried them in the sun.','<rect x="-30" y="0" width="34" height="20" rx="3" fill="#F4F0E8" stroke="#C8C0B0" stroke-width="1.4"/><path d="M4 0L24 -18L30 -12L10 6Z" fill="#C8CDD2" stroke="#7A7268"/><path d="M14 10L22 14M18 18L28 16M8 18L12 26" stroke="#F0E8E0" stroke-width="4" stroke-linecap="round"/>',W_LAND]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Baihe Lotus Park (lotus fields)","Baihe Lotus Park"],["Baihe Farmers’ Association","Baihe Farmers’ Association, Tainan"]],"6":[["Baihe Farmers’ Association","Baihe Farmers’ Association, Tainan"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0，等感應器、等settling不能這樣）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-oufen';
+var NOTE='For grown-ups: Baihe is the place in Taiwan where the most lotus seeds and lotus root are cultivated. The lotus fields belong to farmers, and the mud there is very deep, so do not walk into them on your own. In winter, you can see the lotus fields with drained water and withered lotus stems; in summer, you can admire the lotus flowers. Please ask an adult to help you heat the water.<br>Sources: According to reports by CNA and TVBS in 2017, the area covered by lotus root plantations nationwide reached about 870 hectares, while that in Baihe area was around 300 hectares. The harvesting of lotus root in the southern regions takes place from around November to January of the following year. Xi Shi’s arm; Starch with a light red hue is mostly used to make lotus starch. Most of the lotus root from Baihe is processed into lotus starch. The process of producing lotus starch takes 3 to 4 days, including digging, cutting into sections, washing, grinding, washing the starch, filtering, settling, removing sand, polishing the powder, and drying it in the sun. 10 catties of lotus root are used to produce 1 catty of lotus starch. Pure lotus starch is in small flake form, milky white or with a pink tint, and dissolves quickly into a dark reddish-brown color when soaked in boiling water. Smile Taiwan (from October to December, Baihe Family produces lotus starch); It takes two months for the water in the lotus field to dry up before it can be dug up. Use a small sickle to trim the ends off. TVBS Health 2024 (Baihe is the largest production area for lotus seeds and lotus root in Taiwan). Placing the phone at an angle to let water drain, feeling for the bubbles that form, lifting the four corners of the cloth, drawing lines to guide the pouring of water, and cutting it into small pieces are all simplified for the game. The tools used for digging lotus roots and processing lotus starch must be confirmed on-site. Maps are schematic representations and do not reflect actual proportions.';
+
+
+var GAMES={
+  start:function(area){
+    var art=lotusRoot(60,110,1.6,0,3)+slice(266,112,28);
+    setScene(idCard('Lotus root','Baihe makes lotus starch',art,[['Sections',96,66,108.8,102],['Pink skin',150,158,168,124],['Holes',266,66,266,86]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：打開Gate，把手機往右斜（感應器）讓water流出去；不能用的改手指往右拖。water流光後快轉Two months，田曬乾 */
+  drain:function(area,i,l){
+    var W=1,tl=0,open=false,mode='',done=false,dry=0,hold=null,x0=0,warned=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEFF6"><rect x="-400" y="150" width="1200" height="80" fill="#C8B488"/>'+
+      '<rect x="20" y="86" width="244" height="90" rx="4" fill="#8A6A4E" stroke="#C8B488" stroke-width="6"/><g id="mud"></g><g id="wa"></g>'+
+      '<rect x="270" y="132" width="60" height="44" fill="#7EB0CC"/><g id="gt"></g><g id="wk"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wa=svg.querySelector('#wa'),gt=svg.querySelector('#gt'),mud=svg.querySelector('#mud'),wk=svg.querySelector('#wk');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var b=bigBtn(area,'Open<br>gate');
+    var alt=el('<p><button type="button" class="link-btn">Can’t tilt? Drag instead</button></p>').firstChild;area.appendChild(alt);
+    alt.querySelector('button').addEventListener('click',function(){useFinger()});
+    var r=rnd(5),ST=[];for(var k=0;k<9;k++)ST.push({x:40+k*25+r()*8,y:120+r()*40});
+    function draw(){var lv=172-W*62,dy=tl*18,c=dry;
+      // 泥巴：越乾越淡，乾了有裂縫
+      var mc=c<.5?'#8A6A4E':'#A88A68';var h='<rect x="23" y="89" width="238" height="84" fill="'+mc+'" opacity="'+f1(.4+c*.6)+'"/>';
+      if(c>.4)for(var k=0;k<9;k++){var p=ST[k];h+='<path d="M'+f1(p.x)+' '+f1(p.y)+'l7 5l-3 7m3 -7l8 -2" stroke="#7A5A3A" stroke-width="1.2" fill="none" opacity="'+f1((c-.4)/.6)+'"/>'}
+      ST.forEach(function(p,k){if(k%2===0)h+=stalk(p.x,p.y-4,.8)});
+      mud.innerHTML=h;
+      wa.innerHTML=W>0?'<path d="M23 '+f1(Math.min(173,lv-dy))+'L261 '+f1(Math.min(173,lv+dy))+'V173H23Z" fill="'+WATER+'" opacity=".85"/>':'';
+      var flow=open&&W>0&&tl>.25;
+      gt.innerHTML='<path d="M262 80V176M282 80V176M258 80H286" stroke="#7A5A3A" stroke-width="5" stroke-linecap="round"/><rect x="264" y="'+(open?86:120)+'" width="16" height="'+(open?30:52)+'" fill="#C8A070" stroke="#8A6A4A" stroke-width="1.2"/>'+
+        (flow?'<path d="M262 '+f1(lv+dy-2)+'Q280 '+f1(lv+dy+8)+' 300 150" stroke="#5E9EC0" stroke-width="'+f1(3+tl*5)+'" fill="none" stroke-linecap="round"/>':'')+
+        '<text x="272" y="72" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#DCEFF6" stroke-width="3" paint-order="stroke">Gate</text>';
+      wk.innerHTML=dry>0?'<g transform="translate(70 34)"><rect x="-44" y="-16" width="88" height="30" rx="15" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.4"/><text y="5" font-size="15" font-weight="700" fill="#2A2020" text-anchor="middle">Week '+Math.min(8,Math.round(dry*8))+'</text></g>':
+        (open&&W>0?'<g transform="translate(150 40) rotate('+f1(tl*14)+')"><rect x="-60" y="-12" width="120" height="24" rx="12" fill="#FFF8EC" opacity=".9"/><text y="5" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">Tilt right →</text></g>':'');
+      bar.style.width=(done?100:(1-W)*60+dry*35)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;
+      if(open&&W>0&&tl>.25){W=Math.max(0,W-dt*.22*tl);if(W<=0){window.removeEventListener('deviceorientation',onOri);say(msg,'All the water has already drained away! Next, let the soil dry slowly in the sun…')}}
+      if(W<=0){dry=Math.min(1,dry+dt/2.6);if(dry>=1){done=true;draw();lvDone(area,i,l,msg,'The field has dried up!');return false}}
+      draw()});
+    function onOri(e){if(done||e.gamma==null)return;if(!mode){mode='tilt';say(msg,'Okay! Tilt your phone <b>towards the right</b> so that the water can flow out through the spout.')}
+      if(mode==='tilt')tl=clamp((e.gamma-6)/24,0,1)}
+    loops.push(function(){window.removeEventListener('deviceorientation',onOri)});
+    function start(){if(open)return;open=true;if(b.parentNode)b.remove();draw();
+      var go2=function(){window.addEventListener('deviceorientation',onOri);wait(function(){if(!mode&&!done)useFinger(1)},1800)};
+      if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){
+        DeviceOrientationEvent.requestPermission().then(function(r2){if(r2==='granted')go2();else useFinger(1)}).catch(function(){useFinger(1)})}
+      else if(window.DeviceOrientationEvent)go2();else useFinger(1)}
+    b.addEventListener('click',start);
+    function useFinger(auto){if(done||mode==='finger')return;mode='finger';tl=0;if(!open){open=true;if(b.parentNode)b.remove()}alt.hidden=true;draw();
+      say(msg,(auto?'Tilt isn’t available here. ':'')+'Use your finger. Drag the water <b>right</b> toward the gate.');into(msg)}
+    drag(svg,function(t,p){if(done||W<=0)return;
+      if(t==='down'){if(!open){if(!warned){warned=1;say(msg,'First, tap the following “<b>Open the water gate</b>”.',1)}return}if(mode!=='finger')useFinger();hold=true;x0=p.x;return}
+      if(t==='move'&&hold&&mode==='finger'){tl=clamp((p.x-x0)/70,0,1);return}
+      if(t==='up'){hold=false;if(mode==='finger')tl=0}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to drain some water.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();open=true;if(b.parentNode)b.remove();W=Math.max(0,W-.34);draw()}});
+  },
+
+  /* 第 2 關：在泥巴上慢慢摸，摸到lotus root會冒泡（手機輕震），兩條都摸出來就拔起來 */
+  feel:function(area,i,l){
+    var R=[{x:46,y:108,rot:6},{x:182,y:150,rot:-6}],done=false,last=0,hold=false;
+    R.forEach(function(q){var a=q.rot*Math.PI/180,len=97;q.pts=[];for(var k=0;k<7;k++){var t=k/6*len;q.pts.push({x:q.x+Math.cos(a)*t,y:q.y+Math.sin(a)*t,on:false})}q.got=false;q.up=0});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEFF6"><rect x="-400" y="62" width="1200" height="170" fill="'+MUD+'"/><path d="M-400 64H800" stroke="#6A4E36" stroke-width="3"/>'+
+      person(290,64,1,'#C8507A',{hat:true,dir:-1})+'<g id="sk"></g><g id="rt"></g><g id="bb"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rt=svg.querySelector('#rt'),bb=svg.querySelector('#bb'),sk=svg.querySelector('#sk');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var h0='';[[60,64],[130,64],[210,64],[250,64],[30,64]].forEach(function(p){h0+=stalk(p[0],p[1],1)});sk.innerHTML=h0;
+    function draw(){var h='',g='',n=0;
+      R.forEach(function(q){var c=q.pts.filter(function(p){return p.on}).length;n+=q.got?7:c;
+        if(q.got)h+=lotusRoot(q.x,q.y-q.up*(q.y-50),1,q.rot*(1-q.up),3);
+        else q.pts.forEach(function(p){if(p.on)g+='<circle cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" r="9" fill="'+ROOT+'" opacity=".55"/><circle cx="'+f1(p.x-3)+'" cy="'+f1(p.y-12)+'" r="3.5" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="'+f1(p.x+4)+'" cy="'+f1(p.y-18)+'" r="2.2" fill="none" stroke="#fff" stroke-width="1.3"/>'})});
+      rt.innerHTML=h;bb.innerHTML=g;bar.style.width=(done?100:n/14*90)+'%'}
+    draw();
+    function pull(q){q.got=true;var t=0;anim(function(dt){t=Math.min(1,t+dt*2);q.up=t;draw();if(t>=1)return false});
+      if(R.every(function(x){return x.got})){done=true;later(function(){draw();lvDone(area,i,l,msg,'I found it!')},700)}
+      else say(msg,'I found an entire one and pulled it out! There’s also <b>one more</b>; let me check again.')}
+    function feel(p){var hit=false;
+      R.forEach(function(q){if(q.got)return;q.pts.forEach(function(pt){if(!pt.on&&dist(pt,p)<20){pt.on=true;hit=true}});
+        if(q.pts.filter(function(pt){return pt.on}).length>=6)pull(q)});
+      if(hit){draw();var now=performance.now();if(now-last>120&&navigator.vibrate){try{navigator.vibrate(12)}catch(_){}}last=now;
+        if(!done&&R.every(function(q){return !q.got}))say(msg,'It’s bubbling! There’s <b>lotus root</b> down there. Follow the bubbles and touch along the side to pull the whole thing out.')}}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(p.y<66){say(msg,'Rub it on <b>clay</b>.',1);return}hold=true;feel(p);return}
+      if(t==='move'&&hold){feel(p);return}
+      if(t==='up')hold=false});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to dig up one lotus root.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<2;k++)if(!R[k].got){R[k].pts.forEach(function(pt){pt.on=true});pull(R[k]);break}}});
+    later(function(){if(!done&&R.every(function(q){return q.pts.every(function(p){return !p.on})}))say(msg,'Keep your finger <b>firmly pressed</b> against the mud and slowly move it around.')},8000);
+  },
+
+  /* 第 3 關：把過濾布的四個角，一個一個拖到Center提起來，powderwater流到桶子裡 */
+  cloth:function(area,i,l){
+    var M={x:160,y:58},C=[{x:66,y:44},{x:254,y:44},{x:254,y:122},{x:66,y:122}],cur=null,off=null,n=0,done=false,drip=0;
+    C.forEach(function(c){c.x0=c.x;c.y0=c.y;c.ok=false});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2EAE0"><rect x="-400" y="178" width="1200" height="60" fill="#B8A888"/>'+
+      '<g id="bk"></g><g id="cl"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bk=svg.querySelector('#bk'),cl=svg.querySelector('#cl'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var lvl=n/4;
+      bk.innerHTML=bucket(160,178,150,48)+(lvl>0?'<path d="M'+f1(92+(1-lvl)*2)+' '+f1(176-lvl*36)+'H'+f1(228-(1-lvl)*2)+'L222 176H98Z" fill="#E8D4C8" stroke="#D0B8A8" stroke-width="1"/>':'');
+      var cx=(C[0].x+C[1].x+C[2].x+C[3].x)/4,cy=(C[0].y+C[1].y+C[2].y+C[3].y)/4,sag=n>=4?54:20+n*8;
+      var h='<path d="M'+f1(C[0].x)+' '+f1(C[0].y)+'Q'+f1(cx)+' '+f1(cy+sag*.4)+' '+f1(C[1].x)+' '+f1(C[1].y)+'Q'+f1(cx+18)+' '+f1(cy+sag)+' '+f1(C[2].x)+' '+f1(C[2].y)+'Q'+f1(cx)+' '+f1(cy+sag*1.2)+' '+f1(C[3].x)+' '+f1(C[3].y)+'Q'+f1(cx-18)+' '+f1(cy+sag)+' '+f1(C[0].x)+' '+f1(C[0].y)+'Z" fill="#FFFBF2" stroke="#B8A888" stroke-width="1.6"/>';
+      if(n>=4)h='<path d="M'+(M.x-4)+' '+(M.y+2)+'Q'+(M.x-34)+' '+(M.y+30)+' '+(M.x-22)+' '+(M.y+56)+'Q'+M.x+' '+(M.y+70)+' '+(M.x+22)+' '+(M.y+56)+'Q'+(M.x+34)+' '+(M.y+30)+' '+(M.x+4)+' '+(M.y+2)+'Z" fill="#FFFBF2" stroke="#B8A888" stroke-width="1.6"/><path d="M'+(M.x-8)+' '+(M.y+2)+'H'+(M.x+8)+'" stroke="#A88A48" stroke-width="4" stroke-linecap="round"/><path d="M'+M.x+' '+(M.y-2)+'V'+(M.y-30)+'" stroke="#8A7A70" stroke-width="2"/>';
+      else h+='<ellipse cx="'+f1(cx)+'" cy="'+f1(cy+sag*.6)+'" rx="'+f1(Math.max(14,40-n*6))+'" ry="'+f1(Math.max(8,14-n))+'" fill="#C8A090"/>';
+      for(var k=0;k<(n>0?2+n:0);k++){var dx=cx-12+k*6,dy=(n>=4?M.y+66:cy+sag*.9)+((drip*60+k*13)%40);h+='<ellipse cx="'+f1(dx)+'" cy="'+f1(dy)+'" rx="1.8" ry="3" fill="'+POW+'" stroke="#D8C0B8" stroke-width=".6"/>'}
+      cl.innerHTML=h;
+      var g='';if(!done)g+='<circle cx="'+M.x+'" cy="'+M.y+'" r="14" fill="#F3E8D6" stroke="#BD9558" stroke-width="1.5" stroke-dasharray="3 3"/><text x="'+M.x+'" y="'+(M.y-20)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">Center</text>';
+      C.forEach(function(c){if(!c.ok)g+='<circle cx="'+f1(c.x)+'" cy="'+f1(c.y)+'" r="11" fill="#DB2E27" stroke="#fff" stroke-width="2.4"/>'});
+      hd.innerHTML=g;bar.style.width=(done?100:n/4*90)+'%'}
+    draw();
+    anim(function(dt){if(n>0){drip+=dt;draw()}});
+    function snap(c){c.ok=true;c.x=M.x+(C.indexOf(c)%3?6:-6);c.y=M.y+(C.indexOf(c)>1?4:-2);n++;draw();
+      if(n>=4){done=true;later(function(){draw();lvDone(area,i,l,msg,'It’s been brought up again!')},900)}
+      else say(msg,['Drag one corner over, and then drag <b>the other corner</b> to the middle.','Two corners! The pink liquid began to drip down.','Three corners left! Only <b>the last one</b> remains.'][n-1])}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var best=null,bd=30;C.forEach(function(c){if(c.ok)return;var dd=dist(p,c);if(dd<bd){bd=dd;best=c}});
+        if(!best){say(msg,'Hold down the <b>red corner</b> of the fabric and drag it to the center.',1);return}cur=best;off={x:best.x-p.x,y:best.y-p.y};return}
+      if(t==='move'&&cur){cur.x=clamp(p.x+off.x,20,300);cur.y=clamp(p.y+off.y,20,170);draw();return}
+      if(t==='up'&&cur){var c=cur;cur=null;if(dist(c,M)<28)snap(c);else{c.x=c.x0;c.y=c.y0;draw();say(msg,'It can only be lifted by dragging it into the circle <b>in the middle</b>.',1)}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to lift one corner of the cloth.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<4;k++)if(!C[k].ok){snap(C[k]);break}}});
+    later(function(){if(!done&&n===0)say(msg,'Hold down the <b>red dot</b> on the corner of the fabric with your finger and drag it to the middle circle.')},8000);
+  },
+
+  /* 第 4 關：powderwater慢慢分成兩層，從左到右畫一條線在water和powder的Center，倒掉上面的water */
+  settle:function(area,i,l){
+    var B=126,T=40,st=0,ready=false,done=false,pts=[],hold=false,pour=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2EAE0"><rect x="-400" y="178" width="1200" height="60" fill="#B8A888"/>'+
+      '<defs><clipPath id="bkc"><path d="M66 '+T+'L80 172H240L254 '+T+'Z"/></clipPath></defs><g clip-path="url(#bkc)"><g id="lq"></g></g>'+
+      '<path d="M66 '+T+'L80 172H240L254 '+T+'" fill="none" stroke="#5E7A86" stroke-width="3" stroke-linejoin="round"/><path d="M60 '+T+'H260" stroke="#5E7A86" stroke-width="4" stroke-linecap="round"/>'+
+      '<g id="lb"></g><g id="ln"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),lq=svg.querySelector('#lq'),ln=svg.querySelector('#ln'),lb=svg.querySelector('#lb');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function mix(a,b,t){var A=parseInt(a.slice(1),16),Bc=parseInt(b.slice(1),16),r=Math.round((A>>16)+(((Bc>>16)-(A>>16))*t)),g=Math.round(((A>>8)&255)+((((Bc>>8)&255)-((A>>8)&255))*t)),bl=Math.round((A&255)+(((Bc&255)-(A&255))*t));return 'rgb('+r+','+g+','+bl+')'}
+    function draw(){var top=T+8+pour*(B-T-8),pb=172-(172-B)*st;
+      lq.innerHTML='<rect x="60" y="'+f1(top)+'" width="200" height="'+f1(Math.max(0,172-top))+'" fill="'+mix('#E6D8D2','#C8DCE4',st)+'"/>'+
+        '<rect x="60" y="'+f1(Math.max(top,pb))+'" width="200" height="'+f1(172-Math.max(top,pb))+'" fill="'+POW+'"/>'+
+        '<rect x="60" y="166" width="200" height="8" fill="#B8A898" opacity="'+f1(st*.8)+'"/>';
+      lb.innerHTML=ready&&!done?'<text x="282" y="'+f1((T+B)/2+5)+'" font-size="15" font-weight="700" fill="#3E6E88" text-anchor="middle">water</text><text x="282" y="'+f1((B+166)/2+5)+'" font-size="15" font-weight="700" fill="#8A6A5A" text-anchor="middle">powder</text>':
+        (!ready?'<text x="160" y="28" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">Wait for the starch to sink</text>':'');
+      ln.innerHTML=pts.length>1?'<path d="M'+pts.map(function(p){return f1(p.x)+' '+f1(p.y)}).join('L')+'" stroke="#DB2E27" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-dasharray="6 4"/>':'';
+      bar.style.width=(done?100:st*50+(pour*40))+'%'}
+    draw();
+    anim(function(dt){if(st<1){st=Math.min(1,st+dt/4);if(st>=1){ready=true;say(msg,'It’s divided into two layers! On the top is <b>water</b>, and below is white <b>powder</b>. Draw a line from the left to the right, right in the middle of the two layers.')}draw()}});
+    function ok(){done=true;var t=0;anim(function(dt){t=Math.min(1,t+dt*1.2);pour=t;draw();if(t>=1){pts=[];draw();lvDone(area,i,l,msg,'That’s just perfect!');return false}})}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(!ready){say(msg,'We haven’t assigned them yet; just <b>wait a moment</b>.',1);return}hold=true;pts=[p];draw();return}
+      if(t==='move'&&hold){if(dist(p,pts[pts.length-1])>3){pts.push(p);draw()}return}
+      if(t==='up'&&hold){hold=false;var xs=pts.map(function(q){return q.x}),mn=Math.min.apply(null,xs),mx=Math.max.apply(null,xs),avg=pts.reduce(function(a,q){return a+q.y},0)/pts.length;
+        if(mn>100||mx<220){say(msg,'Draw the line all the way from the <b>left side</b> of the bucket to the <b>right side</b>.',1);pts=[];draw();return}
+        if(Math.abs(avg-B)<=14){ok();return}
+        say(msg,avg<B?'It’s too high! In this way, a lot of <b>water</b> will still remain on top. Draw it a bit lower, in between the two layers.':'It’s too low! This way, the <b>powder</b> will be poured out together. Draw it a bit higher, in between the two layers.',1);
+        later(function(){pts=[];draw()},900)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to pour off the clear water.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&ready){e.preventDefault();ok()}});
+  },
+
+  /* 第 5 關：點powder塊Press into flakes，每塊兩下Just right，點太多會碎成powder末（再換一塊） */
+  flake:function(area,i,l){
+    var P=[[95,88],[160,82],[225,88],[95,134],[160,140],[225,134]].map(function(q){return {x:q[0],y:q[1],n:0}}),done=false,good=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEFF6"><rect x="-400" y="168" width="1200" height="60" fill="#C8B488"/><circle cx="280" cy="26" r="13" fill="#F7C948"/>'+
+      '<ellipse cx="160" cy="112" rx="146" ry="62" fill="#E2C890" stroke="#A88A48" stroke-width="3"/><ellipse cx="160" cy="112" rx="134" ry="54" fill="none" stroke="#C8A868" stroke-width="1.2" stroke-dasharray="4 3"/><g id="pc"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pc=svg.querySelector('#pc');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function piece(q){var x=q.x,y=q.y;
+      if(q.n===0)return '<rect x="'+(x-20)+'" y="'+(y-13)+'" width="40" height="26" rx="6" fill="'+POW+'" stroke="#C8A8A0" stroke-width="1.4"/><path d="M'+(x-12)+' '+(y-6)+'h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>';
+      if(q.n===1)return '<rect x="'+(x-20)+'" y="'+(y-13)+'" width="40" height="26" rx="6" fill="'+POW+'" stroke="#C8A8A0" stroke-width="1.4"/><path d="M'+(x-14)+' '+(y-10)+'l10 9l-4 12M'+(x-4)+' '+(y-1)+'l14 -4l6 10" stroke="#B89088" stroke-width="1.4" fill="none"/>';
+      if(q.n===2)return [[-14,-6,10,-2,4,6,-10,4],[2,-10,16,-6,14,4,4,2],[-6,4,6,6,2,13,-10,11],[8,6,18,8,14,14,6,12]].map(function(a){return '<path d="M'+(x+a[0])+' '+(y+a[1])+'L'+(x+a[2])+' '+(y+a[3])+'L'+(x+a[4])+' '+(y+a[5])+'L'+(x+a[6])+' '+(y+a[7])+'Z" fill="'+POW+'" stroke="#C8A8A0" stroke-width="1"/>'}).join('');
+      return '<path d="M'+(x-20)+' '+(y+10)+'Q'+x+' '+(y-12)+' '+(x+20)+' '+(y+10)+'Z" fill="#FBF6F2" stroke="#E0D0C8" stroke-width="1"/><circle cx="'+(x-6)+'" cy="'+(y+4)+'" r="1" fill="#D8C8C0"/><circle cx="'+(x+5)+'" cy="'+(y+2)+'" r="1" fill="#D8C8C0"/>'}
+    function draw(){pc.innerHTML=P.map(piece).join('');good=P.filter(function(q){return q.n===2}).length;bar.style.width=(done?100:good/6*90)+'%'}
+    draw();
+    function press(q){q.n++;draw();
+      if(q.n===1)say(msg,'It’s cracked! Just give this piece another <b>tap</b>.');
+      else if(q.n===2){if(good>=6){done=true;later(function(){draw();lvDone(area,i,l,msg,'They’ve all been cut into small pieces!')},500)}else say(msg,'It has turned into <b>small pieces</b>, just right! Time to replace it with another one.')}
+      else{say(msg,'Oh no, I pressed it too hard, and it turned into <b>fine powder</b>! Hand-made lotus starch should be in small pieces. Grandma, I’ll give you another piece.',1);later(function(){q.n=0;draw()},1100)}}
+    drag(svg,function(t,p){if(done||t!=='down')return;var best=null,bd=28;P.forEach(function(q){var dd=dist(p,q);if(dd<bd){bd=dd;best=q}});
+      if(!best){say(msg,'Tap on the <b>powder blocks</b> on the bamboo sieve.',1);return}
+      if(best.n>2)return;press(best)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to break a lump into flakes.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<6;k++)if(P[k].n<2){P[k].n=1;press(P[k]);break}}});
+    later(function(){if(!done&&good===0)say(msg,'Use your finger to <b>tap</b> on a piece of powder; tapping it twice will turn it into small fragments.')},8000);
+  },
+
+  /* 第 6 關：對著麥克風吹氣，把熱lotus starch吹涼（不能用麥克風的，按住「呼呼吹」） */
+  blow:function(area,i,l){
+    var H=1,done=false,mode='',hold=false,an=null,buf=null,stream=null,ctx=null,lvl=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2EAE0"><rect x="-400" y="160" width="1200" height="70" fill="#C8A878"/>'+
+      '<g id="stm"></g><path d="M118 70H202L192 158H128Z" fill="#FFFDF7" stroke="#8A6A4A" stroke-width="2.4" stroke-linejoin="round"/><path d="M202 88Q226 92 222 112Q218 130 196 128" fill="none" stroke="#8A6A4A" stroke-width="5"/>'+
+      '<path d="M122 82H198L192.4 155H127.6Z" fill="#9A4A3A"/><ellipse cx="160" cy="82" rx="38" ry="5" fill="#B05A48"/>'+
+      '<g id="th"></g><g id="wd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),stm=svg.querySelector('#stm'),th=svg.querySelector('#th'),wd=svg.querySelector('#wd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var b=bigBtn(area,'Lift<br>cup');
+    var alt=el('<p><button type="button" class="link-btn">No mic? Use a button</button></p>').firstChild;area.appendChild(alt);
+    alt.querySelector('button').addEventListener('click',function(){useBtn()});
+    var ph=0;
+    function draw(){var h='';for(var k=0;k<3;k++){var x=138+k*22;h+='<path d="M'+x+' 64Q'+f1(x-8+Math.sin(ph+k)*4)+' 50 '+x+' 38Q'+f1(x+8+Math.sin(ph+k)*4)+' 26 '+x+' 12" stroke="#B8A898" stroke-width="3" fill="none" stroke-linecap="round" opacity="'+f1(Math.max(0,H-.12)*.9)+'"/>'}
+      stm.innerHTML=h;
+      th.innerHTML='<g transform="translate(272 0)"><rect x="-7" y="30" width="14" height="104" rx="7" fill="#FFF8EC" stroke="#8A7A70" stroke-width="1.4"/><circle cy="140" r="11" fill="'+(H>.5?'#DB2E27':'#E8A040')+'"/><rect x="-3.5" y="'+f1(134-H*96)+'" width="7" height="'+f1(H*96+6)+'" fill="'+(H>.5?'#DB2E27':'#E8A040')+'"/>'+
+        '<text y="22" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">'+(H>.6?'Hot':H>.25?'Warm':'Just right')+'</text></g>';
+      wd.innerHTML=lvl>.05?'<path d="M40 50q12 -6 24 0t24 0M34 70q12 -6 24 0t24 0M40 90q12 -6 24 0t24 0" stroke="#8EC5E0" stroke-width="3" fill="none" stroke-linecap="round" opacity="'+f1(Math.min(1,lvl*2))+'"/>':'';
+      bar.style.width=(done?100:(1-H)*95)+'%'}
+    draw();
+    function stopMic(){try{if(stream)stream.getTracks().forEach(function(t){t.stop()});if(ctx)ctx.close()}catch(_){}stream=null;ctx=null;an=null}
+    loops.push(stopMic);
+    anim(function(dt){if(done)return false;ph+=dt*3;
+      var v=0;if(an){an.getFloatTimeDomainData(buf);var sum=0;for(var k=0;k<buf.length;k++)sum+=buf[k]*buf[k];var rms=Math.sqrt(sum/buf.length);v=rms>.06?Math.min(2,rms/.12):0}
+      if(hold)v=1;lvl=v;
+      if(v>0)H=Math.max(0,H-dt*.3*v);
+      if(H<=.12){done=true;stopMic();lvl=0;draw();lvDone(area,i,l,msg,'It’s getting cold!');return false}
+      draw()});
+    function start(){if(b.parentNode)b.remove();
+      if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){useBtn(1);return}
+      navigator.mediaDevices.getUserMedia({audio:true}).then(function(st2){if(done){st2.getTracks().forEach(function(t){t.stop()});return}
+        stream=st2;var AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();var src=ctx.createMediaStreamSource(stream);an=ctx.createAnalyser();an.fftSize=1024;buf=new Float32Array(an.fftSize);src.connect(an);
+        mode='mic';say(msg,'Point the <b>microphone</b> at the bottom of your phone and blow hard into it—<b>huh—huh—</b>.')}).catch(function(){useBtn(1)})}
+    b.addEventListener('click',start);
+    function useBtn(auto){if(done||mode==='btn')return;mode='btn';stopMic();if(b.parentNode)b.remove();alt.hidden=true;
+      var hb=bigBtn(area,'Blow<br>here');hb.style.touchAction='none';hb.style.userSelect='none';hb.style.webkitUserSelect='none';
+      hb.addEventListener('pointerdown',function(e){e.preventDefault();hold=true;hb.classList.add('on')});
+      ['pointerup','pointercancel','pointerleave'].forEach(function(t){hb.addEventListener(t,function(){hold=false;hb.classList.remove('on')})});
+      hb.addEventListener('contextmenu',function(e){e.preventDefault()});
+      hb.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();hold=true}});
+      hb.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();hold=false}});
+      say(msg,(auto?'The microphone isn’t available here. ':'')+'<b>Hold the blow button</b> to cool the drink.');into(hb)}
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to blow once.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();if(b.parentNode)b.remove();H=Math.max(0,H-.3);draw()}});
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

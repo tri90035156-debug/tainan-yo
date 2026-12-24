@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rice Harvest Mission · Tainan Rice</title>
+<meta name="description" content="Join Grandpa, a rice farmer in Jingliao, from the old street to the fields. Dip white cloth into an indigo dye pot to learn where the name Jingliao comes from, lift the rice to find the fullest heads, drive a harvester across the whole field, beat the grain loose in a threshing tub, spread it flat in the drying yard, and rub it until it turns into white rice.">
+<link rel="canonical" href="https://tainanyo.tw/en/rice.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/rice.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/rice.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/rice.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/rice.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/rice.html">
+<meta property="og:title" content="Rice Harvest Mission · Tainan Rice">
+<meta property="og:description" content="Join Grandpa, a rice farmer in Jingliao, from the old street to the fields. Dip white cloth into an indigo dye pot to learn where the name Jingliao comes from, lift the rice to find the fullest heads, drive a harvester across the whole field, beat the grain loose in a threshing tub, spread it flat in the drying yard, and rub it until it turns into white rice.">
+<meta property="og:image" content="https://tainanyo.tw/img/rice.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rice Harvest Mission · Tainan Rice">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Rice Harvest Mission","url":"https://tainanyo.tw/en/rice.html","description":"Join Grandpa, a rice farmer in Jingliao, from the old street to the fields. Dip white cloth into an indigo dye pot to learn where the name Jingliao comes from, lift the rice to find the fullest heads, drive a harvester across the whole field, beat the grain loose in a threshing tub, spread it flat in the drying yard, and rub it until it turns into white rice.","inLanguage":"en","image":"https://tainanyo.tw/img/rice.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/rice.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"菁寮（臺南市後壁區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"後壁區"},"geo":{"@type":"GeoCoordinates","latitude":23.3748,"longitude":120.3615}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Rice Harvest Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of rice fields in Jingliao, Houbi"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between planting and harvest"><button type="button" data-era="past" aria-pressed="false">Planting</button><button type="button" data-era="now" aria-pressed="true">Harvest</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var GOLD='#E2B23C',GOLDD='#B98A24',PALE='#DCD39A',LEAFC='#5E9A46',STEM='#A89A3A';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 一支rice heads：(x,y) 是穗的頂端，ang 是方向（0 往上，越大越往右下垂），full 飽滿
+function ear(x,y,ang,s,full){
+  var dx=Math.sin(ang),dy=-Math.cos(ang),px=-dy,py=dx,L=(full?44:38)*s,h='';
+  h+='<path d="M'+f1(x)+' '+f1(y)+'L'+f1(x+dx*L)+' '+f1(y+dy*L)+'" stroke="'+STEM+'" stroke-width="'+f1(1.4*s)+'"/>';
+  for(var k=1;k<=9;k++){var t=k/9.5,cx=x+dx*L*t,cy=y+dy*L*t,side=k%2?1:-1,o=(full?3.4:2.4)*s,gx=cx+px*o*side,gy=cy+py*o*side,a=Math.atan2(dy,dx)*57.3+side*25;
+    h+='<ellipse cx="'+f1(gx)+'" cy="'+f1(gy)+'" rx="'+f1((full?4:3)*s)+'" ry="'+f1((full?2.3:1.3)*s)+'" fill="'+(full?GOLD:PALE)+'" stroke="'+GOLDD+'" stroke-width="'+f1(.4*s)+'" transform="rotate('+f1(a)+' '+f1(gx)+' '+f1(gy)+')"/>'}
+  return h;
+}
+// 一叢稻子（地圖上的小圖）
+function clump(x,y,s,gold){
+  var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')">';
+  [-6,-2,2,6].forEach(function(d){h+='<path d="M0 0Q'+f1(d*.6)+' -8 '+d+' -16" stroke="'+(gold?STEM:LEAFC)+'" stroke-width="1.4" fill="none"/>';if(gold)h+=ear(d,-16,(d<0?-1.9:1.9),.32,true)});
+  return h+'</g>';
+}
+// 一粒米：st 0 grains（有husk）、1 brown rice、2 white rice
+function grain(x,y,s,st){
+  var c=['#D9A93A','#D2B07C','#FBF8F0'][st],k=['#9A7420','#A8875A','#CFC6B2'][st],h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')"><ellipse rx="10" ry="17" fill="'+c+'" stroke="'+k+'" stroke-width="1"/>';
+  if(st===0)h+='<path d="M0 -17V17M-5 -15Q-7.5 0 -5 15M5 -15Q7.5 0 5 15" stroke="'+k+'" stroke-width=".7" fill="none"/><path d="M0 -17V-21" stroke="'+k+'" stroke-width="1.2"/>';
+  if(st===1)h+='<path d="M-4 12Q0 17 4 12Z" fill="#E9D3A6" stroke="#B8945E" stroke-width=".8"/><path d="M-6 -6Q-7 2 -5 8" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" fill="none"/>';
+  if(st===2)h+='<path d="M-5 -8Q-7 0 -5 8" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  return h+'</g>';
+}
+// combine harvester（往右開，前面黃色的是割刀）
+function combine(x,y,a,s){
+  return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(a)+') scale('+(s||1)+')">'+
+    '<rect x="-17" y="-13" width="30" height="5" rx="2" fill="#4A4A4A"/><rect x="-17" y="8" width="30" height="5" rx="2" fill="#4A4A4A"/>'+
+    '<rect x="-16" y="-10" width="28" height="20" rx="3" fill="#E2574C" stroke="#9A2A22" stroke-width="1"/>'+
+    '<rect x="-12" y="-7" width="10" height="9" rx="1.5" fill="#BFE3F0" stroke="#9A2A22" stroke-width=".8"/><circle cx="6" cy="0" r="3" fill="#C9402F"/>'+
+    '<path d="M13 -15H19V15H13Z" fill="#F2C94C" stroke="#A88420" stroke-width="1"/><path d="M19 -13H22M19 -8H22M19 -3H22M19 2H22M19 7H22M19 12H22" stroke="#A88420" stroke-width="1.4"/></g>';
+}
+// threshing tub（木頭桶子）
+function tub(x,y,s){
+  return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')"><path d="M-32 -14H32L26 14H-26Z" fill="#A8774A" stroke="#6E4A2A" stroke-width="1.2"/><path d="M-30 -5H30M-28 6H28" stroke="#6E4A2A" stroke-width="2"/><path d="M-32 -14H32" stroke="#6E4A2A" stroke-width="2.4"/></g>';
+}
+// drying yard上的grain rake
+function rakeArt(x,y,s){
+  return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')"><path d="M0 0V-34" stroke="#8A6A3A" stroke-width="2.6" stroke-linecap="round"/><path d="M-13 0H13" stroke="#6E4A2A" stroke-width="3.4" stroke-linecap="round"/><path d="M-11 0V5M-5.5 0V5M0 0V5M5.5 0V5M11 0V5" stroke="#6E4A2A" stroke-width="1.8" stroke-linecap="round"/></g>';
+}
+var ICON={
+  cloth:'<path d="M-8 -8H8V7Q4 10 0 7Q-4 4 -8 7Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-10 -9H10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
+  ear:'<path d="M-7 10Q-5 -4 3 -8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="#fff"><ellipse cx="0" cy="-5" rx="2.6" ry="1.6" transform="rotate(30 0 -5)"/><ellipse cx="4" cy="-3" rx="2.6" ry="1.6" transform="rotate(70 4 -3)"/><ellipse cx="6" cy="1" rx="2.6" ry="1.6" transform="rotate(80 6 1)"/><ellipse cx="6.5" cy="5.5" rx="2.6" ry="1.6" transform="rotate(95 6.5 5.5)"/><ellipse cx="2" cy="1" rx="2.6" ry="1.6" transform="rotate(60 2 1)"/></g>',
+  combine:'<rect x="-10" y="-3" width="13" height="9" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><rect x="-7" y="-9" width="6" height="6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M7 -7V10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M3 1H7" stroke="#fff" stroke-width="2"/><circle cx="-6" cy="8.5" r="2" fill="#fff"/><circle cx="0" cy="8.5" r="2" fill="#fff"/>',
+  tub:'<path d="M-9 -1H9L6 9H-6Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-3 -3L3 -11" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="-6" cy="-6" r="1.4" fill="#fff"/><circle cx="7" cy="-5" r="1.4" fill="#fff"/><circle cx="1" cy="-7" r="1.2" fill="#fff"/>',
+  rake:'<path d="M0 -10V4M-8 4H8M-8 4V9M-3 4V9M3 4V9M8 4V9" stroke="#fff" stroke-width="2.1" stroke-linecap="round" fill="none"/>',
+  bowl:'<path d="M-10 0H10A10 9 0 0 1 -10 0Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-6.5 0Q-4 -6 0 -2.5Q4 -7 6.5 0" fill="none" stroke="#fff" stroke-width="1.8"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+// 開場的認rice heads圖：大大的rice heads，加上幾個認得出它的特徵
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2F1E4" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="172" width="1200" height="60" fill="#E4DAB4"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F2F1E4" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="34" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#F2F1E4" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="190" font-size="14" font-weight="700" fill="#7A5A20" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：後壁Jingliao一帶，老街在十字路口旁邊，四周都是稻田；「Planting」田裡有水和seedlings，「Harvest」一片金黃
+var STOPS=[{lv:1,n:'Old Street',x:300,y:200,k:'street'},{lv:2,n:'October',x:530,y:170,k:'ear'},{lv:3,n:'Combine',x:630,y:330,k:'combine'},{lv:4,n:'By hand',x:440,y:330,k:'tub'},{lv:5,n:'Drying',x:250,y:400,k:'yard'},{lv:6,n:'Rice mill',x:500,y:450,k:'mill'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='street'){[-1,0,1].forEach(function(k){t+='<rect x="'+(k*16-7)+'" y="-6" width="14" height="18" fill="#F3E6CC" stroke="#9A7A55" stroke-width="1"/><path d="M'+(k*16-9)+' -6L'+(k*16)+' -14L'+(k*16+9)+' -6Z" fill="#8A5A3A"/><rect x="'+(k*16-3)+'" y="3" width="6" height="9" fill="#9A7A55"/>'});return t+'<path d="M26 -10V14" stroke="#8A6A3A" stroke-width="1.6"/><rect x="27" y="-8" width="10" height="16" fill="#2F5590"/></g>'}
+  if(s.k==='ear')return t+clump(-16,14,1.8,true)+clump(16,14,1.8,true)+clump(0,12,2.2,true)+'</g>';
+  if(s.k==='combine')return t+combine(0,2,0,1.1)+'</g>';
+  if(s.k==='tub')return t+tub(0,6,.8)+'<path d="M-6 -24L2 -6M2 -24L6 -6" stroke="'+STEM+'" stroke-width="2"/>'+ear(2,-6,2.6,.4,true)+'</g>';
+  if(s.k==='yard')return t+'<rect x="-26" y="-6" width="52" height="20" rx="3" fill="#E8C55A" stroke="#B98A24" stroke-width="1"/>'+rakeArt(14,6,.8)+'</g>';
+  return t+'<rect x="-18" y="-10" width="36" height="22" rx="2" fill="#E9E4DA" stroke="#8A8070" stroke-width="1.2"/><path d="M-22 -9L0 -22L22 -9Z" fill="#7A8A96"/><rect x="-5" y="2" width="10" height="10" fill="#8A8070"/><path d="M14 4H24V12H14Z" fill="#F3E6CC" stroke="#9A7A55" stroke-width=".8"/></g>';
+}
+function buildMap(){
+  var h='<defs><pattern id="pSeed" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#A9D3CC"/><path d="M4 6V2.5M4 4.2L2.4 2.6M4 4.2L5.6 2.6" stroke="#4E9A3A" stroke-width="1"/></pattern>'+
+    '<pattern id="pGold" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#E8C55A"/><path d="M2 6Q4 2 6.5 3" stroke="#C4952C" stroke-width="1" fill="none"/></pattern></defs>';
+  h+='<rect x="-400" y="-300" width="1600" height="1200" fill="#E4DBBE"/><g id="trees"></g>';
+  // 十字路口和老街前的路
+  h+='<path d="M-400 262H1200M360 -300V900" stroke="#F3EBD8" stroke-width="16"/>';
+  // Jingliao Holy Cross Church（尖尖的屋頂）
+  h+='<g transform="translate(170 214)"><rect x="-14" y="-6" width="28" height="18" fill="#F1ECE2" stroke="#9A8C7A" stroke-width="1.2"/><path d="M-16 -6L0 -38L16 -6Z" fill="#8A9AA6" stroke="#6A7A86" stroke-width="1"/><path d="M0 -46V-36M-4 -42H4" stroke="#6A5E50" stroke-width="1.6"/></g>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||'#E4DBBE')+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Jingliao',390,118,26,'#7A4A2E')+T('Church',170,250,14,'#6A5E50');
+  h+='<g transform="translate(110 476)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+='<g id="past"><g id="frPast"></g>'+T('Planting: green seedlings in flooded fields',420,540,15,'#6C2024')+'</g>';
+  h+='<g id="now"><g id="frNow"></g>'+T('Harvest: fields of gold',420,540,15,'#6C2024')+'</g>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+24)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+24)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+34)+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function near(x,y,w,hh){return STOPS.some(function(s){return Math.abs(s.x-x)<w&&Math.abs(s.y-y)<hh})}
+function decorate(){
+  var t='',p='',q='';
+  for(var x=-40;x<840;x+=50)for(var y=-40;y<620;y+=40){
+    var cx=x+25,cy=y+20;
+    if(near(cx,cy,62,60))continue;
+    if(Math.abs(cy-262)<28||Math.abs(cx-360)<30)continue; // 路
+    if(Math.abs(cx-170)<46&&Math.abs(cy-214)<56)continue; // 天主堂
+    if(Math.abs(cx-390)<62&&Math.abs(cy-110)<26)continue; // Jingliao
+    if(Math.abs(cx-110)<30&&Math.abs(cy-476)<30)continue;
+    if(cy>516&&cy<566&&Math.abs(cx-420)<200)continue; // 季節的字
+    t+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="46" height="36" rx="3" fill="#C9B98C"/>';
+    p+='<rect x="'+(x+5)+'" y="'+(y+5)+'" width="40" height="30" rx="2" fill="url(#pSeed)"/>';
+    q+='<rect x="'+(x+5)+'" y="'+(y+5)+'" width="40" height="30" rx="2" fill="url(#pGold)"/>';
+  }
+  map.querySelector('#trees').innerHTML=t;
+  map.querySelector('#frPast').innerHTML=p;
+  map.querySelector('#frNow').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[100,0,620,620],kick:'Rice Harvest Mission',h:'Fields of gold',
+   html:'<p>In fall, fields turn gold in <b>Houbi</b> in northern Tainan. This is the year’s <b>second rice crop</b>.</p><p><b>Jingliao</b> is an old farming village surrounded by rice fields. The rice in your bowl comes from fields like these.</p><p class="task">Join <b>Grandpa</b> to harvest, dry and mill the rice. Follow a grain all the way to your bowl. Earn a stamp at each stop!</p>',
+   after:'<p class="note">Switch between <b>planting and harvest</b> at the top right.<br>For grown-ups: Houbi’s second crop usually forms heads in October and is harvested in mid-November. Weather and typhoons can change the dates. Please keep out of the fields.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Jingliao Old Street',h:'How Jingliao got its name',
+   html:'<p><b>Jingliao Old Street</b> still has wooden houses from the Japanese period. You could buy everything for a wedding here. People called it <b>Dowry Street</b>.</p><p>One story says villagers grew <b>indigo</b> to make <b>blue dye</b> for cloth. They called this place <b>Jingzailiao</b>, later shortened to <b>Jingliao</b>.</p><p class="note">Keep quiet and respect people’s homes.<br>For grown-ups: The name story comes from travel guides and lacks official or scholarly confirmation. Nearby <b>Holy Cross Church</b> was designed by German architect Böhm and built around 1955–60. A typhoon damaged it in 2025. Check opening hours first.</p>',
+   task:'Drag the <b>white cloth</b> down into the <b>dye vat</b> and pull it back up. Dip it <b>4 times</b>!',game:'dye',stamp:['cloth','Blue cloth'],
+   win:'Four dips turned white cloth blue! That’s how villagers used indigo.',
+   why:['Why Dowry Street?','This road led to <b>the old walled city (Fucheng)</b> and <b>Chiayi</b>. Jewelry, wedding cakes and cloth were all sold here. Families could shop for a wedding in one trip.'],
+   q:{t:'In one story, what does the “Jing” in Jingliao mean?',o:['A plant used for blue dye','A fish','A mountain'],a:0,hint:'What color was the dye?',
+      e:'Right! One story says people grew <b>indigo</b> for blue dye and called the village <b>Jingzailiao</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Rice field in October',h:'The rice bows down',
+   html:'<p>In summer Grandpa floods the field and plants green <b>seedlings</b>. In <b>October</b>, <b>rice heads</b> appear. As <b>grains</b> fill up, they get heavier.</p><p>People say, “The fuller the head, the lower it <b>bows</b>.” Full heads bend down. Light, empty ones point up.</p><p class="note">For grown-ups: Taiwan’s second crop is planted May 1–September 30 and harvested that year. By late October 2024 about 70% of Houbi’s Wumile community crop had formed heads.</p>',
+   task:'<b>Lift</b> a rice head and <b>let go</b>. Is it heavy? Find <b>3 full heads</b>!',game:'lift',stamp:['ear','Full heads'],
+   win:'All three! They bend down as soon as you let go. Full of rice!',
+   why:['What’s the second rice crop?','Warm Tainan can grow rice <b>twice a year</b>. The <b>first rice crop</b> grows from spring to summer. The <b>second rice crop</b> grows from summer to fall.']},
+  {cam:[0,0,300,225],kick:'Level 3 · Harvest in mid-November',h:'Drive across the field',
+   html:'<p>In mid-November the golden heads bow down. Grandpa calls in a <b>combine harvester</b>!</p><p>It cuts stalks as it moves, knocks off the <b>grains</b> and collects them. It leaves the <b>straw</b> in the field.</p><p class="note">For grown-ups: Some Houbi farmers harvested early in 2024 before Typhoon Kong-rey to avoid wind damage.</p>',
+   task:'Hold and move your finger. The combine follows! Drive back and forth to <b>cut every golden row</b>.',game:'reap',stamp:['combine','Field cleared'],
+   win:'The machine is full of grain. Only short stalks are left in the field!',
+   why:['Why rush before a typhoon?','Strong winds can <b>knock down</b> heavy rice plants. The rice spoils in water, so farmers may <b>harvest early</b>.'],
+   q:{t:'When is rice ready to cut?',o:['Golden heads bending down','While the rice is green','Just after planting'],a:0,hint:'What happened to the full rice heads?',
+      e:'Yes! <b>Golden</b> heads <b>bow down</b> when they’re ready.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Harvest long ago',h:'Smack out the grains',
+   html:'<p>Before combines, neighbors <b>helped each other</b>. Your field today, theirs tomorrow, with no pay. This was <b>trading work</b>.</p><p>People cut rice by hand and hit a bundle against a <b>threshing tub</b>. The grains fell inside.</p><p class="note">For grown-ups: A threshing tub in the Taiwan Folk Museum collection shows how grain was separated from straw. Some restaurants near Jingliao still serve harvest meals.</p>',
+   task:'Hold the <b>rice bundle</b> and <b>flick down hard</b> against the rim. Hit it <b>6 times</b>!',game:'slam',stamp:['tub','Threshed'],
+   win:'Six hits! Grains rain into the tub. Only straw is left in your hand.',
+   why:['Why help each other?','Ripe rice can’t wait. One family couldn’t cut it all by hand in time, so neighbors took turns <b>trading work</b>.'],
+   q:{t:'Who shared the farmer’s harvest meal?',o:['Neighbors who helped','People walking past','Only the farmer’s family'],a:0,hint:'Who helped for free?',
+      e:'Right! The host carried food to the field on a shoulder pole. This <b>harvest meal</b> was for the <b>neighbors</b> who helped.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Drying yard',h:'Spread the grain in the sun',
+   html:'<p>Fresh grain is <b>damp</b>. Dry it quickly or it can grow <b>mold</b>.</p><p>Farmers spread grain in a <b>drying yard</b>. A <b>grain rake</b> turned it so each grain caught the sun. On bright days they turned it often.</p><p class="note">For grown-ups: Most rice now goes into dryers to reach 14–15% moisture. Some small farms still sun-dry it.</p>',
+   task:'Hold the <b>grain rake</b> and <b>spread the pile flat</b>. When it shines gold, it’s dry!',game:'rake',stamp:['rake','Dried grain'],
+   win:'Evenly spread and sunny. Every grain is dry and bright!',
+   why:['Why not dry it in a pile?','Grain underneath stays <b>damp</b> and can grow mold. A <b>thin layer</b> turned often dries quickly.'],
+   q:{t:'Why dry grain right after harvest?',o:['To stop mold','To make it white','To make it heavier'],a:0,hint:'What happens when things stay wet?',
+      e:'Yes! Damp grain can grow <b>mold</b>. Dry it in the sun or a machine right away.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Rice mill',h:'From grain to white rice',
+   html:'<p>Dry grain goes to the <b>rice mill</b>. Remove the hard <b>husk</b> to reveal <b>brown rice</b>.</p><p>A machine rubs away the outer layer of <b>bran</b> to make <b>white rice</b>.</p>',
+   task:'<b>Rub back and forth</b> to remove the husk and then the bran. Turn <b>3 grains</b> white!',game:'rub',stamp:['bowl','White rice'],
+   win:'Three white grains! Grandpa cooked the new rice. Smell that!',
+   why:['Where does the bran go?','The <b>bran</b> can become <b>animal feed</b>.'],
+   q:{t:'How is white rice different from brown rice?',o:['White rice has the bran rubbed off','White rice is a different plant','Brown rice isn’t ripe yet'],a:0,hint:'First the husk came off. What came off next?',
+      e:'Yes! Rub the <b>bran</b> off <b>brown rice</b> and you get <b>white rice</b>.'}},
+  {cam:[100,0,620,620],kick:'Mission complete',h:'One grain, many steps',
+   html:'<p>From Jingliao Old Street you found full rice heads, drove a combine, threshed, dried and milled the grain. Next time you eat rice, think of all the hands that helped it reach your bowl.</p>',game:'end'}
+];
+
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F2E0',W_LAND='#F1E6CC',W_GOLD='#F6E9C4';
+function w_people(){return '<g fill="#8A6A4A"><circle cx="-14" cy="-14" r="6"/><path d="M-22 14V0Q-22 -6 -14 -6Q-6 -6 -6 0V14Z"/><circle cx="14" cy="-14" r="6"/><path d="M6 14V0Q6 -6 14 -6Q22 -6 22 0V14Z"/></g><path d="M-6 2H6" stroke="#DB2E27" stroke-width="3" stroke-linecap="round"/>'}
+var WORDS={
+  'second rice crop':['The year’s second planting, harvested in fall. Warm Tainan can grow rice twice a year.',clump(-12,0,1,true)+clump(12,2,1,true),W_GOLD],
+  'first rice crop':['The year’s first rice, planted in spring and cut in summer.',clump(-12,0,1)+clump(12,2,1),W_SKY],
+  'Dowry Street':['A nickname for Jingliao Old Street. Families could buy everything for a wedding there.','<path d="M-40 10V-10L-28 -18L-16 -10V10ZM-16 10V-12L-2 -20L12 -12V10ZM12 10V-8L24 -16L36 -8V10Z" fill="#C8A878" stroke="#8A6A4A" stroke-width="1.4"/><rect x="-32" y="-2" width="8" height="12" fill="#6A4A30"/><rect x="-6" y="-4" width="8" height="14" fill="#6A4A30"/><rect x="20" y="-2" width="8" height="12" fill="#6A4A30"/>',W_LAND],
+  'indigo':['One story says people in Jingliao grew this plant to make <b>blue dye</b> for cloth.','<path d="M0 30V-6" stroke="#5E8A3A" stroke-width="3"/><path d="M0 0Q-18 -6 -22 -20Q-6 -18 0 -4M0 -6Q16 -14 22 -28Q6 -24 0 -10M0 10Q-14 6 -20 -4Q-6 -4 0 8" fill="#7DB357"/><path d="M20 10Q24 18 20 24Q16 18 20 10Z" fill="#2E5AA8"/>',W_SKY],
+  'dye vat':['A big jar of dye. Dip and lift the cloth to turn it blue.','<path d="M-26 -10H26L20 26H-20Z" fill="#8A6A4A"/><ellipse cx="0" cy="-10" rx="26" ry="6" fill="#2E5AA8"/><path d="M6 -40V-10" stroke="#5A8AC8" stroke-width="10"/>',W_LAND],
+  'seedlings':['Young rice plants. Grandpa plants them one by one in a flooded field in summer.','<rect x="-46" y="4" width="92" height="20" fill="#A9CFD8"/>'+[-30,-10,10,30].map(function(x){return '<path d="M'+x+' 10V-6M'+x+' 6L'+(x-6)+' -4M'+x+' 6L'+(x+6)+' -4" stroke="#6AAA48" stroke-width="2" stroke-linecap="round"/>'}).join(''),W_SKY],
+  'rice heads':['Clusters of grains at the top of rice plants. They bow as the grains fill up.',ear(-8,-20,30,1,true)+ear(10,-18,40,1,true),W_GOLD],
+  'grains':['Rice grains still in their husks.',grain(-12,0,1,0)+grain(0,4,1,0)+grain(12,0,1,0),W_GOLD],
+  'combine harvester':['A machine that cuts rice and collects the grains as it moves.',combine(0,0,0,1),W_GOLD],
+  'trading work':['Neighbors harvest one family’s field today and another’s tomorrow, helping each other for free.',w_people(),W_GOLD],
+  'threshing tub':['A big wooden tub. Hit rice stalks against it and grains fall in.',tub(0,0,1),W_GOLD],
+  'drying yard':['Open ground where farmers spread grain to dry in the sun and prevent mold.','<rect x="-44" y="4" width="88" height="20" fill="#D8C8A8"/><path d="M-36 6H36" stroke="#E8C060" stroke-width="5"/><circle cx="26" cy="-24" r="9" fill="#F5C842"/>',W_SKY],
+  'grain rake':['A tool for spreading grain in a thin, even layer so it can dry.',rakeArt(0,0,1),W_GOLD],
+  'rice mill':['A place where grain is turned into white rice.','<path d="M-34 24V-6L-14 -18V-6L6 -18V-6L26 -18V24Z" fill="#B8B0A0" stroke="#7A7268" stroke-width="1.4"/><rect x="-6" y="6" width="12" height="18" fill="#6A6258"/>'+grain(-24,14,.8,2)+grain(16,14,.8,2),W_SKY],
+  'husk':['A hard shell around a grain. Inside is brown rice.',grain(0,0,1,0),W_GOLD],
+  'brown rice':['The brown grain left after the husk comes off.',grain(0,0,1,1),W_GOLD],
+  'bran':['The outer layer of brown rice. Rub it off to make white rice. Animals can eat the bran.',grain(-14,0,1,1)+'<path d="M-4 0H6M2 -4L6 0L2 4" stroke="#8A6A4A" stroke-width="1.4" fill="none"/>'+grain(16,0,1,2),W_GOLD]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0": [["Houbi District", "Houbi District, Tainan"]], "1": [["Jingliao Old Street", "Jingliao Old Street"], ["Jingliao Holy Cross Church", "Jingliao Holy Cross Church"]]};
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-rice';
+var NOTE='For grown-ups: Map not to scale. Harvest dates vary each year. Please keep out of the fields.<br>Sources: PTS (Oct 29, 2024) on Houbi’s October rice heads, November harvest and typhoons. Ministry of Agriculture Knowledge Portal on second crops, drying and moisture. Yam Travel and Smile Taiwan on the name story and indigo. Smile Taiwan on Old Street, wedding shops, travel and the film Let It Be. Tamkang Times 952 and Museum of World Religions on Holy Cross Church. Getty AAT on combines. Taiwan Digital Archives and Taiwan Folk Museum on threshing tubs. China Times (Sept 27, 2019) and Bring You on shared work and meals. Smile Taiwan on raking and drying. Ministry of Agriculture on milling and bran feed.';
+
+
+var GAMES={
+  start:function(area){
+    var art='<path d="M70 190Q78 120 100 52" stroke="#8A9A3A" stroke-width="4" fill="none"/><path d="M74 160Q40 120 30 84Q56 118 78 146Z" fill="'+LEAFC+'"/><path d="M84 120Q112 100 136 104Q110 112 88 130Z" fill="#6FAA52"/>'+ear(100,52,2.1,2,true)+grain(258,104,2,0);
+    setScene(idCard('rice heads','Jingliao · Second harvest in November',art,[['Bows when ripe',118,166,150,84],['Rice grains',250,166,258,140],['Long leaves',36,70,44,100]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：把白布往下拖進dye vat泡一泡，再拉上來 */
+  dye:function(area,i,l){
+    var C=['#F6F3EA','#C9D7E6','#97B0D0','#6585B4','#2F5590'],n=0,N=4,done=false,held=false,cy=26,off=0,sub=false,rise=false,raf=0,drops=[],last=performance.now();
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF2F4"><rect x="-400" y="166" width="1200" height="100" fill="#CDB894"/>'+
+      '<path d="M52 18V166M268 18V166" stroke="#8A6A3A" stroke-width="4"/><path d="M40 18H280" stroke="#8A6A3A" stroke-width="5" stroke-linecap="round"/>'+
+      '<ellipse cx="160" cy="112" rx="56" ry="11" fill="#1F3A66"/><ellipse cx="160" cy="112" rx="50" ry="8" fill="#2C4A7A"/><g id="cl"></g>'+
+      '<path d="M104 112V172Q160 186 216 172V112Q160 126 104 112Z" fill="#A8774A" stroke="#6E4A2A" stroke-width="1.4"/><path d="M106 132Q160 146 214 132M106 154Q160 168 214 154" stroke="#6E4A2A" stroke-width="2.4" fill="none"/>'+
+      '<text x="160" y="150" font-size="16" font-weight="700" fill="#FFF8EC" text-anchor="middle">dye vat</text><g id="dr"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cl=svg.querySelector('#cl'),dr=svg.querySelector('#dr');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){cl.innerHTML='<path d="M160 18V'+f1(cy)+'" stroke="#6E4A2A" stroke-width="1.6"/><rect x="134" y="'+f1(cy)+'" width="52" height="64" rx="2" fill="'+C[n]+'" stroke="#9AA6B0" stroke-width="1"/><path d="M130 '+f1(cy)+'H190" stroke="#8A6A3A" stroke-width="4" stroke-linecap="round"/>'}
+    function check(){
+      if(cy>=88&&!sub){sub=true;for(var k=0;k<8;k++)drops.push({x:120+Math.random()*80,y:110,vx:(Math.random()-.5)*60,vy:-60-Math.random()*50,c:'#4A6FA5'})}
+      if(sub&&cy<=44)dip();
+    }
+    function dip(){
+      sub=false;n++;bar.style.width=(n/N*100)+'%';
+      for(var k=0;k<6;k++)drops.push({x:140+Math.random()*40,y:cy+64,vx:0,vy:10+Math.random()*30,c:C[n]});
+      if(n>=N){done=true;held=false;rise=true;say(msg,'Four dips. Done!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1200)}
+      else say(msg,['One dip. Pale blue! Dip again.','Bluer! Two more.','Deeper blue! One more dip.'][n-1]);
+    }
+    (function loop(now){var dt=Math.min(60,now-last)/1000;last=now;
+      if(rise&&!held){cy=Math.max(26,cy-150*dt);check();if(cy<=26)rise=false}
+      drops=drops.filter(function(d){d.vy+=300*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;return d.y<170});
+      dr.innerHTML=drops.map(function(d){return '<circle cx="'+f1(d.x)+'" cy="'+f1(d.y)+'" r="2" fill="'+d.c+'"/>'}).join('');
+      draw();raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){if(p.x>124&&p.x<196&&p.y>cy-12&&p.y<cy+72){held=true;rise=false;off=p.y-cy}else say(msg,'Drag the <b>white cloth</b> down from the top.',1);return}
+      if(!held)return;
+      if(t==='move'){cy=Math.max(26,Math.min(100,p.y-off));check();return}
+      if(t==='up'){held=false;rise=true;if(!sub&&cy<80&&cy>30)say(msg,'Go <b>deeper</b>. Cover the whole cloth in blue dye.',1)}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to dip the cloth once');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();cy=26;sub=true;dip()}});
+    later(function(){if(!n&&!done)say(msg,'Pull the <b>white cloth</b> all the way into the vat, then lift it back up.')},8000);
+  },
+
+  /* 第 2 關：把rice heads往上托再放開，飽滿的會重重垂下去 */
+  lift:function(area,i,l){
+    var X=[48,104,160,216,272],F=[1,1,1,0,0].sort(function(){return Math.random()-.5}),n=0,N=3,done=false,held=null,raf=0,last=performance.now();
+    var S=X.map(function(x,k){var f=F[k];return {x:x,full:f,rest:f?2.2:.45,a:f?2.2:.45,v:0,max:0,ok:0}});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF1F4"><rect x="-400" y="150" width="1200" height="120" fill="#B9A36A"/>';
+    X.forEach(function(x){s+='<path d="M'+x+' 176Q'+(x-22)+' 130 '+(x-30)+' 104Q'+(x-14)+' 132 '+(x+2)+' 170Z" fill="#8FA24E"/><path d="M'+x+' 176Q'+(x+20)+' 136 '+(x+30)+' 116Q'+(x+16)+' 140 '+(x+2)+' 172Z" fill="#9AAE56"/>'});
+    s+='<g id="st"></g><g id="ok"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),stG=svg.querySelector('#st'),okG=svg.querySelector('#ok');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function tip(o){return {x:o.x+Math.sin(o.a)*8,y:66}}
+    (function loop(now){var dt=Math.min(40,now-last)/1000;last=now;var h='';
+      S.forEach(function(o){
+        if(o!==held){var r=o.rest+.04*Math.sin(now/650+o.x),k=o.full?36:90,c=o.full?4.5:7;o.v+=(-k*(o.a-r)-c*o.v)*dt;o.a+=o.v*dt}
+        var t=tip(o);h+='<path d="M'+o.x+' 176Q'+f1(o.x+Math.sin(o.a)*2)+' 120 '+f1(t.x)+' '+t.y+'" stroke="'+STEM+'" stroke-width="2.6" fill="none"/>'+ear(t.x,t.y,o.a,1.4,o.full);
+      });
+      stG.innerHTML=h;raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function release(o){
+      if(!o.full){say(msg,'Light! It <b>springs up</b> when you let go. The grains are empty.',1);return}
+      if(o.max<.6){say(msg,'<b>Lift higher</b> before letting go.',1);return}
+      if(o.full){if(o.ok){say(msg,'Already tried that one. Find another.');return}
+        o.ok=1;n++;bar.style.width=(n/N*100)+'%';okG.insertAdjacentHTML('beforeend','<circle cx="'+o.x+'" cy="164" r="9" fill="#fff" stroke="#3F6B2E" stroke-width="2"/><path d="M'+(o.x-4)+' 164L'+(o.x-1)+' 167L'+(o.x+5)+' 160" stroke="#3F6B2E" stroke-width="2.2" fill="none" stroke-linecap="round"/>');
+        if(n>=N){done=true;say(msg,'It bent right down!');later(function(){say(msg,l.win);finish(i)},1200)}
+        else say(msg,'Heavy! It <b>bows down</b>, full of rice. Just '+(N-n)+' more.')}
+    }
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=null;S.forEach(function(o){var q=tip(o),L=o.full?62:53,cx=q.x+Math.sin(o.a)*L*.5,cy=q.y-Math.cos(o.a)*L*.5;if(Math.hypot(p.x-cx,p.y-cy)<28||Math.hypot(p.x-q.x,p.y-q.y)<16)held=o});
+        if(held){held.v=0;held.max=0;held.a0=held.a}else say(msg,'Hold the <b>rice heads</b> where the yellow grains are and lift.',1);return}
+      if(!held)return;
+      if(t==='move'){var q=tip(held),a=Math.atan2(p.x-q.x,-(p.y-q.y));held.a=Math.max(-.3,Math.min(2.6,a));held.max=Math.max(held.max,Math.abs(held.a-held.a0));return}
+      if(t==='up'){var o=held;held=null;o.v=0;release(o)}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to lift a full head');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var o=S.filter(function(o){return o.full&&!o.ok})[0];if(o){o.max=1;o.a=.3;release(o)}}});
+    later(function(){if(!n&&!done)say(msg,'Lift a <b>rice head</b> and let go. Does it bow down or spring up?')},8000);
+  },
+
+  /* 第 3 關：拖著combine harvester，把整片田割完 */
+  reap:function(area,i,l){
+    var CO=14,RO=6,X0=20,Y0=40,CW=20,CH=18,cells=[],cut=0,TOT=CO*RO,done=false,pos={x:40,y:168},ang=0,tgt=null,raf=0,last=performance.now();
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8F0F2"><defs><pattern id="rG" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#E8C55A"/><path d="M2 7Q4 2 6.5 3" stroke="#C4952C" stroke-width="1.1" fill="none"/></pattern>'+
+      '<pattern id="rS" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#D5C48E"/><path d="M2 5V3M4.5 5V3" stroke="#A88E50" stroke-width=".9"/></pattern></defs>'+
+      '<rect x="-400" y="154" width="1200" height="120" fill="#A88E5E"/><rect x="'+(X0-6)+'" y="'+(Y0-6)+'" width="'+(CO*CW+12)+'" height="'+(RO*CH+12)+'" rx="4" fill="#9A845A"/><g id="cl"></g><g id="cb"></g>'+
+      '<text x="160" y="182" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">Field path</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cl=svg.querySelector('#cl'),cb=svg.querySelector('#cb');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    for(var r=0;r<RO;r++)for(var c=0;c<CO;c++){var e=document.createElementNS(NS,'rect');e.setAttribute('x',X0+c*CW);e.setAttribute('y',Y0+r*CH);e.setAttribute('width',CW+.5);e.setAttribute('height',CH+.5);e.setAttribute('fill','url(#rG)');cl.appendChild(e);cells.push({e:e,cut:0})}
+    function cutAt(x,y){var c=Math.floor((x-X0)/CW),r=Math.floor((y-Y0)/CH);if(c<0||c>=CO||r<0||r>=RO)return;var o=cells[r*CO+c];if(o.cut)return;o.cut=1;cut++;o.e.setAttribute('fill','url(#rS)')}
+    function progress(){bar.style.width=Math.min(100,cut/(TOT*.95)*100)+'%';
+      if(!done&&cut>=TOT*.95){done=true;cells.forEach(function(o){if(!o.cut){o.cut=1;o.e.setAttribute('fill','url(#rS)')}});cut=TOT;bar.style.width='100%';say(msg,'All cut!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1000)}}
+    var said=0;
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      if(tgt&&!done){var dx=tgt.x-pos.x,dy=tgt.y-pos.y,d=Math.hypot(dx,dy);
+        if(d>2){var st=Math.min(d,170*dt);pos.x+=dx/d*st;pos.y+=dy/d*st;var want=Math.atan2(dy,dx),da=want-ang;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;ang+=da*Math.min(1,dt*10)}
+        pos.x=Math.max(14,Math.min(306,pos.x));pos.y=Math.max(28,Math.min(176,pos.y));
+        var fx=pos.x+Math.cos(ang)*23,fy=pos.y+Math.sin(ang)*23,px=-Math.sin(ang),py=Math.cos(ang);
+        [-17,-8.5,0,8.5,17].forEach(function(o){cutAt(fx+px*o,fy+py*o)});
+        progress();
+        if(!said&&cut>TOT*.4){said=1;say(msg,'Nearly halfway! Where is it still <b>gold</b>?')}
+      }
+      cb.innerHTML=combine(pos.x,pos.y,ang*57.3,1.3);raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'||t==='move')tgt={x:p.x,y:p.y};
+      if(t==='up')tgt=null;
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to harvest one row');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var r=0;r<RO;r++){var row=cells.slice(r*CO,r*CO+CO);if(row.some(function(o){return !o.cut})){for(var c=0;c<CO;c++)cutAt(X0+c*CW+5,Y0+r*CH+5);pos={x:X0+CO*CW-10,y:Y0+r*CH+CH/2};break}}progress()}});
+    later(function(){if(!cut&&!done)say(msg,'Hold your finger on the <b>field</b>. Drive back and forth like coloring in rows.')},7000);
+  },
+
+  /* 第 4 關：抓著稻子用力往下甩，打在threshing tub上 */
+  slam:function(area,i,l){
+    var n=0,N=6,done=false,held=false,hx=160,hy=40,off=0,armed=true,hist=[],parts=[],raf=0,last=performance.now(),shake=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF0E6"><rect x="-400" y="168" width="1200" height="100" fill="#C2AA72"/>'+
+            '<g id="tb"><ellipse id="gr" cx="160" cy="124" rx="4" ry="3" fill="'+GOLD+'"/><path d="M92 122H228L214 178H106Z" fill="#A8774A" stroke="#6E4A2A" stroke-width="1.4"/><path d="M98 140H222M102 158H218" stroke="#6E4A2A" stroke-width="2.4"/><path d="M92 122H228" stroke="#6E4A2A" stroke-width="4" stroke-linecap="round"/>'+
+      '<text x="160" y="153" font-size="16" font-weight="700" fill="#FFF8EC" text-anchor="middle">threshing tub</text></g><g id="bd"></g><g id="pt"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bd=svg.querySelector('#bd'),pt=svg.querySelector('#pt'),tb=svg.querySelector('#tb'),gr=svg.querySelector('#gr');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function bundle(){var h='',left=1-n/N;
+      for(var k=-3;k<=3;k++){var x=hx+k*4;h+='<path d="M'+f1(x)+' '+f1(hy-24)+'L'+f1(x+k*2)+' '+f1(hy+22)+'" stroke="#C9B060" stroke-width="2"/>'}
+      h+='<rect x="'+f1(hx-12)+'" y="'+f1(hy-8)+'" width="24" height="7" rx="3" fill="#8A6A3A"/>';
+      for(k=-3;k<=3;k++){if(Math.abs(k)>left*3.5+.5)continue;h+=ear(hx+k*6,hy+20,Math.PI+k*.12,.9,true)}
+      return h+'<circle cx="'+f1(hx)+'" cy="'+f1(hy-4)+'" r="7" fill="#F1C9A5" stroke="#C8946A" stroke-width="1"/>'}
+    function hit(){
+      armed=false;n++;bar.style.width=(n/N*100)+'%';shake=.25;
+      for(var k=0;k<14;k++)parts.push({x:hx+(Math.random()-.5)*30,y:124,vx:(Math.random()-.5)*120,vy:-80-Math.random()*90});
+      gr.setAttribute('rx',f1(6+n*8));gr.setAttribute('ry',f1(3+n*1.2));
+      if(n>=N){done=true;held=false;say(msg,'All threshed!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1100)}
+      else say(msg,['Hit! Grains fell in. <b>Lift high</b> and swing down again!','Good! Again!','Halfway!','Fewer grains left on the stalks.','One last swing!'][n-1]);
+    }
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      if(!held&&!done&&hy>40)hy=Math.max(40,hy-160*dt);
+      if(done&&hy>40)hy=Math.max(40,hy-160*dt);
+      parts=parts.filter(function(p){p.vy+=400*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;return p.y<126||p.vy<0});
+      pt.innerHTML=parts.map(function(p){return '<ellipse cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" rx="2.4" ry="1.4" fill="'+GOLD+'"/>'}).join('');
+      if(shake>0){shake-=dt;tb.setAttribute('transform','translate('+f1(Math.sin(now/20)*2*shake/.25)+' 0)')}else tb.removeAttribute('transform');
+      bd.innerHTML=bundle();raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(t,p,e){
+      if(done)return;
+      if(t==='down'){if(Math.abs(p.x-hx)<34&&p.y>hy-34&&p.y<hy+70){held=true;off=p.y-hy;hist=[{y:hy,t:performance.now()}]}else say(msg,'Hold the <b>bundle</b> above and flick down.',1);return}
+      if(!held)return;
+      if(t==='move'){var ny=Math.max(24,Math.min(82,p.y-off)),now=performance.now();hx=Math.max(124,Math.min(196,p.x));hy=ny;hist.push({y:hy,t:now});hist=hist.filter(function(h){return now-h.t<120});
+        if(hy<46&&!armed)armed=true;
+        if(armed&&hy+58>=118){var h0=hist[0],v=(hy-h0.y)/Math.max(.016,(now-h0.t)/1000);
+          if(v>260)hit();else{armed=false;say(msg,'Too slow. <b>Lift high</b> and flick down <b>quickly</b>!',1)}}
+        return}
+      if(t==='up'){held=false;if(!armed&&!done&&n<N)armed=true}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to hit the tub once');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();hit()}});
+    later(function(){if(!n&&!done)say(msg,'Flick the <b>bundle</b> down <b>fast</b> to hit the rim.')},8000);
+  },
+
+  /* 第 5 關：用grain rake把一堆穀子推開、推平，曬乾 */
+  rake:function(area,i,l){
+    var CO=10,RO=4,X0=20,Y0=50,W=28,H=26,a=[],w=[],done=false,raf=0,last=performance.now(),prev=-1,pt=null,held=false,said=0,R=[],M=[];
+    for(var k=0;k<CO*RO;k++){a[k]=0;w[k]=1}
+    [[3,1],[4,1],[5,1],[6,1],[3,2],[4,2],[5,2],[6,2]].forEach(function(c){a[c[1]*CO+c[0]]=5});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2ECDD"><rect x="-400" y="162" width="1200" height="100" fill="#CBB991"/>'+
+      '<circle cx="290" cy="24" r="13" fill="#F7D35A"/><path d="M290 4V0M290 48V44M270 24H266M314 24H310" stroke="#F7D35A" stroke-width="2.4" stroke-linecap="round"/>'+
+      '<rect x="'+(X0-6)+'" y="'+(Y0-6)+'" width="'+(CO*W+12)+'" height="'+(RO*H+12)+'" rx="4" fill="#DCD3C2" stroke="#BFB39C" stroke-width="1.2"/><g id="gc"></g><g id="mo"></g><g id="rk"></g>'+
+      '<text x="160" y="184" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#CBB991" stroke-width="4" paint-order="stroke">Drying yard</text><text id="dt" x="20" y="34" font-size="14" font-weight="700" fill="#6C2024"></text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),gc=svg.querySelector('#gc'),mo=svg.querySelector('#mo'),rk=svg.querySelector('#rk'),dtx=svg.querySelector('#dt');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    for(k=0;k<CO*RO;k++){var c=k%CO,r=Math.floor(k/CO),e=document.createElementNS(NS,'rect');e.setAttribute('x',X0+c*W+1);e.setAttribute('y',Y0+r*H+1);e.setAttribute('width',W-2);e.setAttribute('height',H-2);e.setAttribute('rx','4');gc.appendChild(e);R.push(e);
+      var m=document.createElementNS(NS,'ellipse');m.setAttribute('cx',X0+c*W+W/2);m.setAttribute('cy',Y0+r*H+H/2);mo.appendChild(m);M.push(m)}
+    function col(q){var A=[150,118,46],B=[236,198,92];return 'rgb('+A.map(function(v,j){return Math.round(v+(B[j]-v)*q)}).join(',')+')'}
+    function cellAt(p){var c=Math.floor((p.x-X0)/W),r=Math.floor((p.y-Y0)/H);if(c<0||c>=CO||r<0||r>=RO)return -1;return r*CO+c}
+    function stats(){var ok=0,mx=0,sa=0,sw=0,ex=0;for(var k=0;k<CO*RO;k++){if(a[k]>=.3)ok++;mx=Math.max(mx,a[k]);ex+=Math.max(0,a[k]-1.9);sa+=a[k];sw+=a[k]*w[k]}return {ok:ok,mx:mx,ex:ex,wet:sw/sa}}
+    (function loop(now){var dt=Math.min(60,now-last)/1000;last=now;
+      for(var k=0;k<CO*RO;k++){if(a[k]>.05)w[k]=Math.max(0,w[k]-dt*(a[k]<=1.7?.085:.01));
+        R[k].setAttribute('fill',col(1-w[k]));R[k].setAttribute('opacity',f1(a[k]<.05?0:Math.min(1,.3+a[k]*.7)));
+        var big=a[k]>1.7;M[k].setAttribute('rx',f1(big?Math.min(16,6+a[k]*1.1):0));M[k].setAttribute('ry',f1(big?Math.min(12,4+a[k]*.8):0));M[k].setAttribute('fill',col((1-w[k])*.7))}
+      if(!done){var S=stats(),sp=S.ok>=32&&S.mx<=1.9,sf=sp?1:Math.min(.98,.5*Math.min(1,S.ok/32)+.5*(1-S.ex/24.8)),df=Math.max(0,Math.min(1,(1-S.wet)/.88));
+        bar.style.width=f1((sf*.5+(sp?df:0)*.5)*100)+'%';
+        dtx.textContent=S.wet>.6?'Damp':S.wet>.3?'Nearly dry':'Dry';
+        if(sp&&!said){said=1;say(msg,'All flat! The <b>thin layer</b> will dry. Rake again to <b>turn it over</b>.')}
+        if(!sp&&said===0&&S.mx>1.9&&S.ok>=26){said=-1;say(msg,'Spread out the <b>thick piles</b> that are left.',1)}
+        if(sp&&S.wet<.12){done=true;rk.innerHTML='';say(msg,'Dry and shiny!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1100)}}
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=true;prev=cellAt(p)}
+      if(t==='up'){held=false;rk.innerHTML='';prev=-1;return}
+      if(t==='hover')return;
+      rk.innerHTML=rakeArt(p.x,p.y+4,1.1);
+      var cur=cellAt(p);
+      if(cur>=0){w[cur]=Math.max(0,w[cur]-.012);
+        if(prev>=0&&cur!==prev&&a[prev]>a[cur]){var d=(a[prev]-a[cur])*.5;a[prev]-=d;a[cur]+=d;w[prev]=Math.max(0,w[prev]-.03)}}
+      prev=cur;
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to spread the grain');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<CO*RO;k++){a[k]=1;w[k]=Math.min(w[k],.1)}}});
+    later(function(){if(!said&&!done)say(msg,'Drag from the middle of the <b>grain</b> pile <b>outward</b>. Push in different directions until flat.')},7000);
+  },
+
+  /* 第 6 關：在grains上來回搓，搓掉husk、磨掉bran */
+  rub:function(area,i,l){
+    var G=[{x:80},{x:160},{x:240}],Y=92,NEED=400,n=0,done=false,cur=null,lp=null,acc=0,parts=[],raf=0,last=performance.now(),NAME=['grains','brown rice','white rice'];
+    G.forEach(function(g){g.p=0;g.st=0});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F3EEE4"><rect x="-400" y="152" width="1200" height="120" fill="#C9A774"/><g id="gr"></g><g id="pt"></g><g id="lb"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),grG=svg.querySelector('#gr'),ptG=svg.querySelector('#pt'),lb=svg.querySelector('#lb');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function paintG(){grG.innerHTML=G.map(function(g){var q=g.st<2?g.p/NEED:0,wob=cur===g?Math.sin(performance.now()/30)*1.5:0;
+        return grain(g.x+wob,Y,2.6,g.st)+(q>0?'<circle cx="'+g.x+'" cy="'+Y+'" r="50" fill="none" stroke="#EADFD3" stroke-width="3"/><path d="M'+g.x+' '+(Y-50)+'A50 50 0 '+(q>.5?1:0)+' 1 '+f1(g.x+Math.sin(q*6.283)*50)+' '+f1(Y-Math.cos(q*6.283)*50)+'" stroke="#DB2E27" stroke-width="3" fill="none"/>':'')}).join('');
+      lb.innerHTML=G.map(function(g){return '<text x="'+g.x+'" y="172" font-size="16" font-weight="700" fill="'+(g.st===2?'#3F6B2E':'#6C2024')+'" text-anchor="middle" stroke="#C9A774" stroke-width="4" paint-order="stroke">'+NAME[g.st]+'</text>'}).join('')}
+    function prog(){var t=0;G.forEach(function(g){t+=g.st*NEED+(g.st<2?g.p:0)});bar.style.width=f1(t/(G.length*2*NEED)*100)+'%'}
+    function adv(g){
+      g.st++;g.p=0;
+      if(g.st===1)say(msg,'Husk off! Here’s <b>brown rice</b>. Rub again to remove the <b>bran</b>.');
+      else{n++;if(n>=N()){done=true;cur=null;say(msg,'Three grains of white rice!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1100)}
+        else say(msg,'It’s <b>white rice</b>! Just '+(N()-n)+' more.')}
+      prog();
+    }
+    function N(){return G.length}
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      parts=parts.filter(function(p){p.vy+=260*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=dt*2;return p.y<154});
+      ptG.innerHTML=parts.map(function(p){return p.k?'<circle cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" r="1.6" fill="#C8A878"/>':'<path d="M'+f1(p.x)+' '+f1(p.y)+'l5 '+f1(Math.sin(p.r)*3)+'" stroke="#C99A2E" stroke-width="2" stroke-linecap="round"/>'}).join('');
+      paintG();raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function hitG(p){var r=null;G.forEach(function(g){if(g.st<2&&Math.abs(p.x-g.x)<36&&Math.abs(p.y-Y)<54)r=g});return r}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){cur=hitG(p);lp=p;if(!cur)say(msg,G.every(function(g){return g.st===2})?'':'Press the <b>grains</b> and rub back and forth.',1);return}
+      if(t==='up'){cur=null;return}
+      if(t!=='move'||!cur)return;
+      if(hitG(p)!==cur){lp=p;return}
+      var d=Math.hypot(p.x-lp.x,p.y-lp.y);lp=p;cur.p+=d;acc+=d;
+      if(acc>14){acc=0;parts.push({x:cur.x+(Math.random()-.5)*30,y:Y+(Math.random()-.5)*50,vx:(Math.random()-.5)*80,vy:-30,r:Math.random()*3,k:cur.st})}
+      if(cur.p>=NEED){var g=cur;adv(g);if(g.st===2)cur=null}
+      prog();
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to remove one layer');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var g=G.filter(function(o){return o.st<2})[0];if(g)adv(g)}});
+    later(function(){if(!n&&!done&&G[0].st+G[1].st+G[2].st===0)say(msg,'Rub one of the <b>grains</b> <b>side to side</b>. A layer comes off when the red ring fills.')},7000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

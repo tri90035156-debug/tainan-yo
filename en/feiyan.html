@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Feiyan Mission · Feiyan Village radio station, Yongkang</title>
+<meta name="description" content="Turn a loop antenna to help a pilot find a radio station at Feiyan Village. Add thick walls and blast-resistant doors and windows. Stop work when you find ancient fragments, call the archaeologists and leave space for the trees.">
+<link rel="canonical" href="https://tainanyo.tw/en/feiyan.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/feiyan.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/feiyan.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/feiyan.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/feiyan.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/feiyan.html">
+<meta property="og:title" content="Feiyan Mission · Feiyan Village radio station, Yongkang">
+<meta property="og:description" content="Turn a loop antenna to help a pilot find a radio station at Feiyan Village. Add thick walls and blast-resistant doors and windows. Stop work when you find ancient fragments, call the archaeologists and leave space for the trees.">
+<meta property="og:image" content="https://tainanyo.tw/img/feiyan.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Feiyan Mission · Feiyan Village radio station, Yongkang">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Feiyan Mission","url":"https://tainanyo.tw/en/feiyan.html","description":"Turn a loop antenna to help a pilot find a radio station at Feiyan Village. Add thick walls and blast-resistant doors and windows. Stop work when you find ancient fragments, call the archaeologists and leave space for the trees.","inLanguage":"en","image":"https://tainanyo.tw/img/feiyan.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/feiyan.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"飛雁新村（臺南市永康區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"永康區"},"geo":{"@type":"GeoCoordinates","latitude":23.0218,"longitude":120.22}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Feiyan Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map of Feiyan Village radio station, Yongkang"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Now and 1943"><button type="button" data-era="now" aria-pressed="true">Now</button><button type="button" data-era="past" aria-pressed="false">1943</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#E4E8CC',PLAZA='#E8DCC0',BRICK='#B8866A',BRICK2='#946450',SLAB='#8E8C88',SLAB2='#6A6864',LEAF='#7FA866',LEAF2='#5E8A4E',TRUNK='#8A6A4A',ROAD='#D4CCC0',TIN='#9AA4AC',SOIL='#B89868',SOIL2='#8A6A48',HOLE='#5A4632',SKY='#DDEBF2';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 雲：x,y 是Mid間
+function cloud(x,y,s,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-30 8Q-34 -6 -20 -8Q-16 -22 0 -18Q12 -26 22 -12Q36 -12 32 8Z" fill="'+(c||'#fff')+'" stroke="#B8C4CC" stroke-width="1.4"/></g>'}
+// Tree（從上面看或從旁邊看都可以用）：x,y 是樹冠Mid間，r 是樹冠半徑
+function tree(x,y,r){return '<circle cx="'+f1(x+r*.25)+'" cy="'+f1(y+r*.2)+'" r="'+f1(r)+'" fill="'+LEAF2+'"/><circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(r)+'" fill="'+LEAF+'"/><circle cx="'+f1(x-r*.35)+'" cy="'+f1(y-r*.3)+'" r="'+f1(r*.35)+'" fill="#9CC07E"/>'}
+// 從旁邊看的Tree：x 是樹幹，y 是地面
+function treeSide(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-4" y="-34" width="8" height="34" fill="'+TRUNK+'"/>'+tree(0,-44,22)+'</g>'}
+// Old house（從旁邊看）：低低的磚房，Roof是很厚的平板；x 是Mid間，y 是地面
+function bunker(x,y,w,h,s){var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  g+='<rect x="'+f1(-w/2)+'" y="'+f1(-h)+'" width="'+w+'" height="'+h+'" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="1.6"/>';
+  for(var k=1;k<h/8;k++)g+='<path d="M'+f1(-w/2)+' '+f1(-h+k*8)+'H'+f1(w/2)+'" stroke="'+BRICK2+'" stroke-width=".6" opacity=".6"/>';
+  g+='<rect x="'+f1(-w/2-5)+'" y="'+f1(-h-12)+'" width="'+(w+10)+'" height="12" rx="2" fill="'+SLAB+'" stroke="'+SLAB2+'" stroke-width="1.4"/>';
+  g+='<rect x="'+f1(-w/4-6)+'" y="'+f1(-h*.62)+'" width="12" height="10" fill="#5A5450" stroke="'+SLAB2+'"/><rect x="'+f1(w/4-6)+'" y="'+f1(-h*.62)+'" width="12" height="10" fill="#5A5450" stroke="'+SLAB2+'"/>';
+  g+='<rect x="-6" y="'+f1(-h*.55)+'" width="12" height="'+f1(h*.55)+'" fill="#4A4644" stroke="'+SLAB2+'"/>';
+  return g+'</g>'}
+// Old house（從上面看）：x,y 是Mid間
+function roofTop(x,y,w,h,c){return '<rect x="'+f1(x-w/2)+'" y="'+f1(y-h/2)+'" width="'+w+'" height="'+h+'" rx="3" fill="'+(c||SLAB)+'" stroke="'+SLAB2+'" stroke-width="1.8"/><rect x="'+f1(x-w/2+5)+'" y="'+f1(y-h/2+5)+'" width="'+(w-10)+'" height="'+(h-10)+'" rx="2" fill="none" stroke="#A8A6A0" stroke-width="1.2"/>'}
+// Oil tank（從上面看）
+function tank(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#C8C4BC" stroke="#7A7670" stroke-width="1.8"/><circle cx="'+x+'" cy="'+y+'" r="'+f1(r*.55)+'" fill="none" stroke="#9A968E" stroke-width="1.4"/>'}
+// Homes（從上面看，斜Roof）
+function hut(x,y){return '<rect x="'+(x-16)+'" y="'+(y-11)+'" width="32" height="22" rx="2" fill="#C8785A" stroke="#8A4A34" stroke-width="1.4"/><path d="M'+(x-16)+' '+y+'H'+(x+16)+'" stroke="#8A4A34" stroke-width="1.4"/>'}
+// 飛機（從上面看，機頭朝上）
+function plane(x,y,s,rot){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(rot||0)+') scale('+f1(s||1)+')"><path d="M0 -26Q4 -22 4 -12V-4L28 4V10L4 6V18L11 23V27L0 24L-11 27V23L-4 18V6L-28 10V4L-4 -4V-12Q-4 -22 0 -26Z" fill="#E8ECEE" stroke="#5A6A78" stroke-width="1.6" stroke-linejoin="round"/><circle cy="-15" r="2.6" fill="#7AAAC8"/></g>'}
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  if(opt.sit)h+='<path d="M-4 -12H8V0M2 -12H12V0" stroke="#5A4E48" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M-9 -11Q-10 -28 0 -30Q10 -28 9 -11Z" fill="'+c+'"/>';
+  else h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/><path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  var hy=opt.sit?-37:-39;
+  h+='<circle cy="'+hy+'" r="7.5" fill="#E8B890"/><circle cx="3" cy="'+(hy-1)+'" r="1.1" fill="#2A2020"/>';
+  if(opt.cap)h+='<path d="M-8 '+(hy-3)+'Q0 '+(hy-13)+' 8 '+(hy-3)+'Z" fill="#E8C048"/><path d="M4 '+(hy-3)+'H12" stroke="#E8C048" stroke-width="2.4"/>';
+  else h+='<path d="M-7 '+(hy-2)+'Q-6 '+(hy-9)+' 0 '+(hy-8.5)+'Q6 '+(hy-9)+' 7 '+(hy-2)+'" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  return h+'</g>'}
+// 碎陶片
+function shard(x,y,r,c){return '<path transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(r||0)+')" d="M-8 -4L5 -7L9 3L-3 7Z" fill="'+(c||'#C0603A')+'" stroke="#6A3020" stroke-width="1"/>'}
+var ICON={
+  radio:'<circle cx="0" cy="-2" r="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 4V10M-5 10H5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-10 -7Q-13 -2 -10 3M10 -7Q13 -2 10 3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+  wall:'<path d="M-11 -9H11V9H-11Z" fill="none" stroke="#fff" stroke-width="2"/><path d="M-11 -3H11M-11 3H11M-3 -9V-3M5 -3V3M-3 3V9" stroke="#fff" stroke-width="1.6"/>',
+  dig:'<path d="M-8 9L6 -5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M4 -10L11 -3L8 0L1 -7Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M-11 4L-5 2L-3 7L-9 9Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>',
+  fence:'<circle cx="4" cy="-5" r="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M4 1V5" stroke="#fff" stroke-width="2"/><path d="M-11 9V-1M-5 9V-1M-11 2H1M-11 7H1M1 9V-1" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF2E6" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="160" width="1200" height="60" fill="#C8BC98"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EEF2E6" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="22" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#EEF2E6" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="184" font-size="14" font-weight="700" fill="#5A4A3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：永康Feiyan Village裡的historic building「Former Yongkang Airfield Radio Direction Finding Station」一帶。北邊是Nantai St.，東南邊是Chi Mei。
+// 「Now」（地圖一開始的樣子）：鐵皮fence圍著修復，東邊有Homes；「1943」（報導說的年份）：沒有fence、沒有Homes和醫院
+var STOPS=[{lv:1,n:'Station',x:300,y:230,k:'radio'},{lv:2,n:'Walls',x:480,y:220,k:'wall'},{lv:3,n:'Worksite',x:480,y:400,k:'dig'},{lv:4,n:'Fence',x:290,y:410,k:'fence'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='radio')return t+roofTop(0,0,64,40)+'</g>';
+  if(s.k==='wall')return t+roofTop(0,0,56,44)+'<path d="M-28 -22H28V22H-28Z" fill="none" stroke="'+SLAB2+'" stroke-width="4"/></g>';
+  if(s.k==='dig')return t+'<ellipse cx="0" cy="6" rx="34" ry="14" fill="'+SOIL+'"/><ellipse cx="0" cy="6" rx="20" ry="8" fill="'+HOLE+'"/>'+shard(-8,6,10)+shard(6,4,-30)+'</g>';
+  return t+tree(-10,-4,16)+'<circle cx="-10" cy="-4" r="24" fill="none" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M14 -14V16M24 -14V16M14 -6H28M14 8H28" stroke="'+TIN+'" stroke-width="2.4"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 路
+  h+='<path d="M-400 50H1200" stroke="'+ROAD+'" stroke-width="22"/><path d="M110 50V700" stroke="'+ROAD+'" stroke-width="14"/><path d="M-400 590H1200" stroke="'+ROAD+'" stroke-width="22"/>';
+  // historic building的範圍（廣場）
+  h+='<path d="M200 150H600V480H200Z" fill="'+PLAZA+'"/>';
+  h+='<g id="deco"></g>';
+  // Hall：連著兩棟房子
+  h+='<path d="M332 214H448" stroke="#B8A890" stroke-width="10"/><path d="M332 214H448" stroke="#8A7A62" stroke-width="2" stroke-dasharray="6 4"/>';
+  // 第三棟、Oil tank
+  h+=roofTop(390,300,52,34)+tank(560,160,16);
+  // 很多Tree
+  [[230,170,18],[250,300,20],[560,250,18],[580,330,16],[420,170,16],[220,470,18],[560,470,18],[370,460,16],[640,140,20],[150,260,18],[150,420,20],[680,330,18]].forEach(function(t){h+=tree(t[0],t[1],t[2])});
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Nantai St.',390,40,16,'#5A4E48');
+  h+=T('Oil tank',560,194,14,'#5A4E48');
+  h+=T('Hall',390,206,14,'#5A4E48');
+  h+='<g transform="translate(400 352)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',390,510,13,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+40)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+40)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+44)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var lab=function(t){return '<text x="390" y="110" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  // Now：鐵皮fence、東邊的Homes、東南邊的Chi Mei
+  var q='<path d="M190 140H610V490H190Z" fill="none" stroke="'+TIN+'" stroke-width="5" stroke-dasharray="14 6"/>';
+  [[700,200],[740,200],[700,250],[740,250],[700,400],[740,400]].forEach(function(p){q+=hut(p[0],p[1])});
+  q+='<rect x="660" y="500" width="120" height="70" rx="4" fill="#E8EEF2" stroke="#7A8A98" stroke-width="1.8"/><path d="M712 522H728M720 514V530" stroke="#DB2E27" stroke-width="4"/>';
+  q+='<text x="720" y="556" font-size="14" fill="#4A5A68" text-anchor="middle">Chi Mei</text><text x="720" y="290" font-size="14" fill="#5A4E48" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Homes</text>';
+  q+=lab('Now · Fenced off for repairs');
+  // 1943（報導說）：還沒有fence、Homes、醫院
+  var p=lab('Reportedly built in 1943')+plane(620,90,1,-60);
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'</g><g id="now">'+q+'</g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[105,30,570,570],kick:'Feiyan Mission',h:'An old military site in Yongkang',
+   html:'<p>Tucked away in Yongkang’s <b>Feiyan Village</b> are military buildings from the Japanese period. The station housed a <b>radio direction finder</b>. It was listed as a <b>historic building</b> in <b>2009</b>.</p><p class="task">Join a guide from the Cultural Affairs Bureau to see how these thick-walled buildings are being restored. Earn a stamp for every level you finish!</p>',
+   after:'<p class="note">Switch between <b>Now</b> and <b>1943</b> at the top right of the map. Reports say the station was finished in 1943.<br>The site is fenced off for repairs. Ask Tainan’s Cultural Affairs Bureau about access and opening dates before you go.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],era:'past',kick:'Level 1 · Radio direction finder',h:'Finding the way in the clouds',
+   html:'<p>Our guide explains, “A <b>compass</b> has a needle that points the way. This station’s name combines the idea of a compass with <b>radio</b>.”</p><p>Radio signals can help a plane find its way. One method uses a round <b>loop antenna</b> on the plane. Turn it slowly. When the signal is <b>weakest</b>, the red arrow in the game points toward the station sending the signal.</p><p class="note">For grown-ups: A rotating loop can locate a radio signal’s minimum. See Radio direction finder on English Wikipedia, TIGHAR’s Direction Finding and Kotobank’s entry on aviation radio aids. A full turn gives two opposite minima. Telling them apart needs another method. Following TIGHAR, the game uses a half-turn and one minimum. The actual equipment at Yongkang is unknown. The needle definition follows Nihon Kokugo Daijiten. The clouds, plane and station are illustrative.</p>',
+   task:'Thick clouds hide the ground! Hold the red <b>antenna handle</b> and slowly slide it along the half-circle. Watch the bars on the right. Let go when the signal is <b>weakest</b>.',game:'loop',stamp:['radio','Direction found'],
+   win:'Found it! The plane turned toward the weakest signal. As the clouds parted, the station came into view.',
+   why:['Why use radio to find the way?','Pilots can’t always see the ground at night or through thick clouds. A <b>radio</b> signal tells them which way the station is even then.'],
+   q:{t:'When the signal is weakest, what does the antenna tell the pilot?',o:['How high the plane is','Which way the station is','Whether it will rain tomorrow'],a:1,hint:'Which way did the plane turn at the end?',
+      e:'Right! The weakest signal helps you find the direction of the <b>radio station</b>.'}},
+  {cam:[0,0,300,225],era:'past',kick:'Level 2 · Thick walls',h:'Protect the building from blasts',
+   html:'<p>Our guide opens a government report. Look at the <b>blast-resistant doors and windows</b> and the <b>air vent</b>! The brick walls are <b>80 cm</b> thick. The roof slab is made of <b>reinforced concrete</b> and is <b>120 cm</b> thick.</p><p class="note">For grown-ups: Tainan’s Cultural Affairs Bureau review minutes of July 5, 2021 list these military features, including 80 cm brick walls and a 120 cm roof slab. They don’t identify individual walls or doors, or the intended type of blast. The cutaway is illustrative. A wooden door is included for comparison.</p>',
+   task:'Drag the pieces on the left to the four gaps in the cutaway. Find the roof, wall, window and door.',game:'blast',stamp:['wall','Stronger walls'],
+   win:'All fitted! The <b>blast-resistant doors and windows</b>, 80 cm brick wall, 120 cm roof and <b>air vent</b> are in place.',
+   why:['Why are the walls and roof so thick?','The official record explains why this is a <b>historic building</b>. Its doors, windows, vents, thick walls and roof show how the military built for its needs back then. Buildings like this are unusual around Tainan.'],
+   q:{t:'According to the record, how thick is the roof slab?',o:['80 cm','12 cm','120 cm'],a:2,hint:'The roof slab is thicker than the walls.',
+      e:'Right! The <b>reinforced concrete</b> roof slab is 120 cm thick.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Restoration site',h:'Stop when you find a relic',
+   html:'<p>The repairs meant digging beside the buildings. A report says a <b>cultural layer</b> of the <b>Liujiading Site</b> lies beneath them. Experts watched the digging and recorded finds. That’s <b>archaeological monitoring</b>, and it took extra time.</p><p class="note">For grown-ups: The United Daily News (April 2026) is the only source found on the delay for archaeological monitoring and rescue work. See Article 57 of the Cultural Heritage Preservation Act, New Taipei’s Cultural Affairs Department guidance and English Wikipedia on cultural layers. The site’s age and finds are unconfirmed. The layers, fragments and three holes are illustrative.</p>',
+   task:'Dig 3 holes down to the dashed line. Each tap digs one layer. If you see <b>fragments</b> left by people long ago, stop digging there and drag the archaeologist over.',game:'dig',stamp:['dig','Work stopped'],
+   win:'Two holes reached the line. You stopped at the fragments in the other hole and let the archaeologist record them.',
+   why:['Why have an archaeologist watch the digging?','We could lose clues to the past forever if we damage them. The law says builders who spot what might be an ancient site must stop work and tell the authorities.'],
+   q:{t:'What should you do if you uncover old fragments?',o:['Stop and ask an archaeologist to record them','Dig faster','Throw them away'],a:0,hint:'What did you do at the hole with fragments?',
+      e:'Yes! Stop digging and let an archaeologist record the find.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Trees and fences',h:'Leave room for the trees',
+   html:'<p>The repair site needs a <b>fence</b>. But look at all the big trees beside the buildings!</p><p>The city plan calls for keeping large trees where possible. Their roots are underground. If digging or heavy loads hurt them, germs can get in through the wounds.</p><p class="note">For grown-ups: See Tainan’s 2012 Feiyan Village renewal plan and the Ministry of Agriculture’s guidance on brown root rot. The number of trees and spread of the roots are unknown. The root circles, yellow lines and fence are game illustrations.</p>',
+   task:'Drag the middle handle on each side of the <b>fence</b> in or out. Keep the building and yellow dashed work area inside. Leave the <b>root circles</b> outside.',game:'fence',stamp:['fence','Fence ready'],
+   win:'The fence is up! All the roots are safely outside.',
+   why:['Why can one repair take so long?','A news report says plans changed during repairs. The team also had to protect ancient finds, respond to requests for more play areas and make urgent repairs after a typhoon.']},
+  {cam:[105,30,570,570],kick:'Mission complete',h:'Feiyan Village radio station',
+   html:'<p>You found the station, fitted sturdy walls, a roof, special doors, windows and a vent. You stopped to protect a find and fenced the work area without hurting the trees. Next time you pass Feiyan Village, look for the thick walls from outside the fence.</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的Mid間 ---------- */
+var W_SKY='#E6F0F4',W_LAND='#EEF2E0',W_SOIL='#F2E8D8';
+var WORDS={
+  'Feiyan Village':['A village built here for Air Force officers after the war.',hut(-30,0)+hut(10,0)+hut(-30,30)+hut(10,30)+plane(50,-30,.9,-30),W_LAND],
+  'radio direction finder':['The buildings are listed as the former Yongkang Airfield radio direction-finding station.',bunker(0,30,110,44)+tree(-80,-10,20)+tree(80,-6,18),W_LAND],
+  'historic building':['An old building listed for protection. This one was listed in 2009.',bunker(0,30,120,50),W_LAND],
+  'compass':['A tool with a needle that turns to show direction.','<circle r="40" fill="#FFF8EC" stroke="#BD9558" stroke-width="3"/><path d="M0 -32L7 0L0 32L-7 0Z" fill="#8A8A90"/><path d="M0 -32L7 0H-7Z" fill="#DB2E27"/><circle r="3" fill="#2A2020"/>',W_SKY],
+  'radio':['A way to send signals without wires, using invisible waves.','<path d="M0 30V-10" stroke="#5A6A78" stroke-width="5"/><path d="M-14 30H14" stroke="#5A6A78" stroke-width="5"/><path d="M-18 -24Q-26 -10 -18 4M18 -24Q26 -10 18 4M-30 -34Q-42 -10 -30 14M30 -34Q42 -10 30 14" stroke="#DB2E27" stroke-width="3.5" fill="none" stroke-linecap="round"/>',W_SKY],
+  'loop antenna':['A ring-shaped antenna. In the game, the weakest signal tells you which way the station is.','<ellipse rx="34" ry="34" fill="none" stroke="#5A6A78" stroke-width="7"/><path d="M0 34V54" stroke="#5A6A78" stroke-width="6"/><path d="M-50 -40A64 64 0 0 1 50 -40" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="6 5"/><path d="M44 -48L52 -38L40 -36" stroke="#DB2E27" stroke-width="3" fill="none"/>',W_SKY],
+  'blast-resistant doors and windows':['Thick, strong doors and windows made to withstand the force of an explosion.','<rect x="-50" y="-44" width="40" height="88" fill="#5A5856" stroke="#3A3836" stroke-width="3"/><circle cx="-18" cy="0" r="3" fill="#C8C4BC"/><rect x="10" y="-30" width="40" height="34" fill="#5A5856" stroke="#3A3836" stroke-width="3"/><path d="M10 -13H50M30 -30V4" stroke="#3A3836" stroke-width="2"/>',W_LAND],
+  'air vent':['A small opening that lets air flow in and out.','<rect x="-50" y="-40" width="100" height="80" fill="'+BRICK+'"/><circle r="18" fill="#3A3634" stroke="#C8C4BC" stroke-width="3"/><path d="M-12 -6H12M-12 0H12M-12 6H12" stroke="#C8C4BC" stroke-width="2"/><path d="M28 -4H58M48 -12L58 -4L48 4" stroke="#4E9ED0" stroke-width="3" fill="none"/>',W_LAND],
+  'reinforced concrete':['Steel bars make this concrete strong. The roof slab here is 120 cm thick.','<rect x="-70" y="-24" width="140" height="48" fill="'+SLAB+'" stroke="'+SLAB2+'" stroke-width="3"/><path d="M-62 -8H62M-62 8H62" stroke="#4A3A30" stroke-width="3" stroke-dasharray="10 4"/>',W_LAND],
+  'Liujiading Site':['A site reported beneath Feiyan Village. Archaeological sites hold traces of how people lived long ago.','<rect x="-80" y="-40" width="160" height="80" fill="'+SOIL+'"/><rect x="-80" y="0" width="160" height="22" fill="'+SOIL2+'"/>'+shard(-30,10,20)+shard(10,12,-20)+shard(44,8,60),W_SOIL],
+  'cultural layer':['A layer of soil that can hold traces of homes, tools or pottery from long ago.','<rect x="-80" y="-44" width="160" height="30" fill="#C8A878"/><rect x="-80" y="-14" width="160" height="28" fill="#6A4A30"/><rect x="-80" y="14" width="160" height="30" fill="#A88858"/>'+shard(-36,0,20)+shard(0,2,-30)+shard(36,-2,50),W_SOIL],
+  'archaeological monitoring':['Archaeologists watch the digging and record what they see.','<rect x="-80" y="10" width="160" height="40" fill="'+SOIL+'"/><ellipse cx="-10" cy="22" rx="34" ry="10" fill="'+HOLE+'"/>'+person(48,10,1.1,'#4E7A9A',{cap:1}),W_SOIL],
+  'fence':['A barrier around a work site. The one here is made of sheet metal.','<path d="M-70 -30V30M-35 -30V30M0 -30V30M35 -30V30M70 -30V30" stroke="'+TIN+'" stroke-width="5"/><rect x="-70" y="-24" width="140" height="44" fill="'+TIN+'" opacity=".7"/>',W_LAND]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Former Yongkang Airfield Radio Direction Finding Station","Former Yongkang Airfield Radio Direction Finding Station"]],"1":[["Former Yongkang Airfield Radio Direction Finding Station","Former Yongkang Airfield Radio Direction Finding Station"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+// 點到線段的距離
+function segD(p,a,b){var dx=b.x-a.x,dy=b.y-a.y,t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1),0,1);return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-feiyan';
+var NOTE='For grown-ups: The former Yongkang Airfield radio direction finding station is in Feiyan Village, northwest of Chi Mei Hospital in Yongkang District, Tainan. The buildings are fenced off for repairs. Ask Tainan’s Cultural Affairs Bureau about access before visiting.<br>Sources: Tainan’s Cultural Affairs Bureau minutes (July 5, 2021) on blast protection, vents, 80 cm brick walls and 120 cm reinforced concrete roofs. Tainan Urban Development Bureau (2012) on historic registration in 2009 and tree protection. United Daily News (April 2026) is the sole report used for the 1943 date, camouflage, archaeological monitoring and delays. Other references include Wikipedia, TIGHAR, Kotobank, a Japanese dictionary, Article 57 of the Cultural Heritage Preservation Act and the Ministry of Agriculture. The original equipment and archaeological finds are unconfirmed. A real loop antenna has two signal minima per turn. The game uses one. Structures, soil layers, fragments and fencing are illustrations. The map is not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var art=treeSide(44,160,1.1)+treeSide(282,160,1)+bunker(165,160,130,52)+'<path d="M80 160H250" stroke="#A89878" stroke-width="2"/>';
+    setScene(idCard('Radio Direction Finder','Feiyan Village in Yongkang',art,[['Thick roof',112,64,130,100],['Tree',272,64,280,92]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：雲很厚，按住天線把手沿著半圓轉，看Signal格子，在SignalMin的地方放開（只轉半圈，只有一個Min的方向） */
+  loop:function(area,i,l){
+    var C={x:150,y:132},R=62,th=40,TS=128,hold=false,done=false,fog=1,prot=0,tried=0;
+    function sig(a){return Math.abs(Math.sin((a-TS)*Math.PI/180))}
+    function pt(a,r){var t=a*Math.PI/180;return {x:C.x+r*Math.cos(t),y:C.y-r*Math.sin(t)}}
+    var st=pt(TS,96);
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="172" width="1200" height="60" fill="#F4F6F8"/>'+
+      '<g id="gnd" opacity="0"><rect x="-400" y="-100" width="1200" height="400" fill="'+LAND+'"/><path d="M-400 30H800" stroke="'+ROAD+'" stroke-width="12"/>'+tree(40,150,14)+tree(230,170,14)+
+        '<g transform="translate('+f1(st.x)+' '+f1(st.y)+')"><rect x="-18" y="-10" width="36" height="20" rx="2" fill="'+SLAB+'" stroke="'+SLAB2+'" stroke-width="1.6"/><path d="M0 -10V-24M-6 -20Q0 -26 6 -20" stroke="#5A6A78" stroke-width="2" fill="none"/></g>'+
+        '<text x="'+f1(st.x+4)+'" y="'+f1(st.y+28)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Radio</text></g>'+
+      '<g id="fog">'+cloud(40,40,1.4,'#F4F6F8')+cloud(110,26,1.2,'#F4F6F8')+cloud(200,40,1.3,'#F4F6F8')+cloud(270,70,1.2,'#F4F6F8')+cloud(30,110,1.3,'#F4F6F8')+cloud(240,150,1.3,'#F4F6F8')+cloud(60,168,1.2,'#F4F6F8')+cloud(150,60,1,'#F4F6F8')+'</g>'+
+      '<path d="M'+(C.x-R)+' '+C.y+'A'+R+' '+R+' 0 0 1 '+(C.x+R)+' '+C.y+'" stroke="#BD9558" stroke-width="3" fill="none" stroke-dasharray="5 5"/>'+
+      '<text x="280" y="44" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">Signal</text><g id="mg"></g><g id="pg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pg=svg.querySelector('#pg'),mg=svg.querySelector('#mg'),gnd=svg.querySelector('#gnd'),fogE=svg.querySelector('#fog');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var v=sig(th),h='',n=Math.round(v*5);
+      // Signal格子：越大聲格子越多
+      for(var k=0;k<5;k++)h+='<rect x="'+(266+k*0)+'" y="'+(132-k*16)+'" width="28" height="12" rx="2" fill="'+(k<n?(n<=1?'#3F6B2E':'#DB2E27'):'#fff')+'" stroke="#8A7A70" stroke-width="1.2"/>';
+      h+='<text x="280" y="152" font-size="14" font-weight="700" fill="'+(n<=1?'#3F6B2E':'#6C2024')+'" text-anchor="middle">'+(n<=0?'Min':n<=1?'Low':n<=3?'Mid':'High')+'</text>';
+      mg.innerHTML=h;h='';
+      // 飛機和天線：天線從上面看是一條粗線，紅色箭頭是它對著的方向
+      var a=pt(th,R),e=pt(th,R+14),tr=th-90;
+      h+=plane(C.x,C.y,1,prot);
+      for(var w=1;w<=3;w++)if(v*3>=w-.2)h+='<circle cx="'+C.x+'" cy="'+(C.y-34)+'" r="'+(6+w*6)+'" fill="none" stroke="#DB2E27" stroke-width="1.4" opacity="'+f1(.75-w*.18)+'"/>';
+      h+='<g transform="translate('+C.x+' '+(C.y-34)+') rotate('+f1(-tr)+')"><rect x="-11" y="-3" width="22" height="6" rx="3" fill="#5A6A78"/></g>';
+      h+='<path d="M'+C.x+' '+(C.y-34)+'L'+f1(a.x)+' '+f1(a.y)+'" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>';
+      h+='<path transform="translate('+f1(e.x)+' '+f1(e.y)+') rotate('+f1(-th)+')" d="M6 0L-6 -6L-3 0L-6 6Z" fill="#DB2E27"/>';
+      if(!done)h+='<circle cx="'+f1(a.x)+'" cy="'+f1(a.y)+'" r="'+(hold?13:11)+'" fill="#DB2E27" stroke="#fff" stroke-width="2.4"/>'+(hold?'':'<circle cx="'+f1(a.x)+'" cy="'+f1(a.y)+'" r="20" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>');
+      pg.innerHTML=h;gnd.setAttribute('opacity',f1(1-fog));fogE.setAttribute('opacity',f1(fog));
+      bar.style.width=(done?100:(1-v)*80)+'%'}
+    draw();
+    function check(){if(done)return;var v=sig(th);tried++;
+      if(Math.abs(th-TS)<=9){done=true;draw();say(msg,'Weakest signal! The red arrow points to the radio station.');
+        var t0=0,r0=prot,r1=-(TS-90);anim(function(dt){t0+=dt;var k=Math.min(1,t0/1.6);prot=r0+(r1-r0)*k;fog=1-k;draw();if(k>=1){wait(function(){lvDone(area,i,l,msg,'The clouds parted. There’s the station!')},400);return false}});return}
+      if(v>.5)say(msg,'Still <b>strong</b>. Turn slowly along the arc. Watch the bars on the right drop.',1);
+      else say(msg,'Nearly there! Turn <b>a little more</b>. Let go at the fewest bars.',1)}
+    function setA(p){var a=Math.atan2(C.y-p.y,p.x-C.x)*180/Math.PI;if(a<-90)a=180;else if(a<0)a=0;th=clamp(a,0,180);draw()}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var d=dist(p,C);if(dist(p,pt(th,R))<28||(d>36&&d<92&&p.y<C.y+16)){hold=true;setA(p);return}
+        say(msg,'Drag the red <b>antenna handle</b> along the gold arc.',1);return}
+      if(t==='move'&&hold){setA(p);return}
+      if(t==='up'&&hold){hold=false;draw();check()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Use Left and Right to turn the loop antenna. Press Enter to confirm the direction.');
+    svg.addEventListener('keydown',function(e){if(done)return;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();th=clamp(th+(e.key==='ArrowLeft'?3:-3),0,180);draw()}
+      else if(e.key==='Enter'||e.key===' '){e.preventDefault();check()}});
+    later(function(){if(!done&&!tried)say(msg,'Turn the red <b>handle</b> slowly left. Watch the signal bars on the right.')},8000);
+  },
+
+  /* 第 2 關：房子的剖面圖，把Roof、Wall、Window、Door拖到對的空格（Wood door是對照，放不進去），最後再裝air vent */
+  blast:function(area,i,l){
+    var S={roof:{x:220,y:61,n:'Roof'},wall:{x:159,y:120,n:'Wall'},win:{x:281,y:98,n:'Window'},door:{x:281,y:144,n:'Door'},vent:{x:159,y:92,n:'Vent'}};
+    var T=[{id:'roof',n:'120 cm roof'},{id:'wood',n:'Wood door'},{id:'win',n:'Blast pane'},{id:'wall',n:'80 cm wall'},{id:'door',n:'Blast door'}];
+    T.forEach(function(t,k){t.hx=70;t.hy=40+k*30;t.x=t.hx;t.y=t.hy});
+    var filled={},hold=null,ox=0,oy=0,phase=1,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF2E6"><rect x="-400" y="165" width="1200" height="60" fill="#C8BC98"/>'+
+      '<rect x="168" y="74" width="104" height="91" fill="#F8F2E6"/><g id="bg"></g><g id="tg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bg=svg.querySelector('#bg'),tg=svg.querySelector('#tg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var bricks=function(x,y,w,h){var g='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="1.4"/>';for(var yy=y+8;yy<y+h;yy+=8)g+='<path d="M'+x+' '+yy+'H'+(x+w)+'" stroke="'+BRICK2+'" stroke-width=".7"/>';return g};
+    function look(id,x,y){
+      if(id==='roof')return '<rect x="144" y="48" width="152" height="26" fill="'+SLAB+'" stroke="'+SLAB2+'" stroke-width="1.6"/><path d="M150 56H290M150 66H290" stroke="#4A3A30" stroke-width="1.6" stroke-dasharray="8 3"/><text x="220" y="66" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">120 cm</text>';
+      if(id==='wall')return bricks(150,74,18,91)+'<text x="159" y="181" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle">80 cm</text>';
+      if(id==='win')return '<rect x="272" y="87" width="18" height="22" fill="#5A5856" stroke="#3A3836" stroke-width="1.6"/><path d="M272 98H290M281 87V109" stroke="#3A3836" stroke-width="1.2"/>';
+      if(id==='door')return '<rect x="272" y="124" width="18" height="41" fill="#5A5856" stroke="#3A3836" stroke-width="1.6"/><circle cx="276" cy="146" r="1.6" fill="#C8C4BC"/><circle cx="286" cy="130" r="1" fill="#C8C4BC"/><circle cx="286" cy="158" r="1" fill="#C8C4BC"/>';
+      if(id==='vent')return '<circle cx="159" cy="92" r="6" fill="#3A3634" stroke="#C8C4BC" stroke-width="1.6"/><path d="M155 90H163M155 94H163" stroke="#C8C4BC" stroke-width="1"/>';
+      return ''}
+    function token(t){var w=112,c=t.id==='wood'?'#C8A070':t.id==='vent'?'#3A3634':(t.id==='roof'?SLAB:t.id==='wall'?BRICK:'#5A5856');
+      return '<g transform="translate('+f1(t.x)+' '+f1(t.y)+')"><rect x="'+(-w/2)+'" y="-12" width="'+w+'" height="24" rx="12" fill="#FFF8EC" stroke="'+(hold===t?'#DB2E27':'#BD9558')+'" stroke-width="'+(hold===t?2.4:1.6)+'"/><rect x="'+(-w/2+7)+'" y="-7" width="14" height="14" rx="3" fill="'+c+'"/><text x="'+(-w/2+27)+'" y="5" font-size="14" font-weight="700" fill="#2A2020">'+t.n+'</text></g>'}
+    function draw(){var h='';
+      // 右邊的Wall（開著Window和Door的洞）
+      h+=bricks(272,74,18,13)+bricks(272,109,18,15);
+      ['roof','wall','win','door'].forEach(function(k){if(filled[k])h+=look(k);else{var b={roof:[144,48,152,26],wall:[150,74,18,91],win:[272,87,18,22],door:[272,124,18,41]}[k];
+        h+='<rect x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+b[3]+'" fill="#fff" fill-opacity=".5" stroke="#DB2E27" stroke-width="1.8" stroke-dasharray="4 3"/>'}});
+      if(phase===2&&!filled.vent)h+='<circle cx="159" cy="92" r="9" fill="#fff" stroke="#DB2E27" stroke-width="2" stroke-dasharray="3 2"/>';
+      if(filled.vent)h+=look('vent')+'<path d="M176 92H200M192 86L200 92L192 98" stroke="#4E9ED0" stroke-width="2.4" fill="none"/>';
+      h+='<text x="220" y="40" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">Inside the building</text>';
+      bg.innerHTML=h;h='';
+      T.forEach(function(t){if(!t.used&&t!==hold)h+=token(t)});if(hold)h+=token(hold);
+      tg.innerHTML=h;var n=Object.keys(filled).length;bar.style.width=(done?100:n/5*90)+'%'}
+    draw();
+    function home(t){t.x=t.hx;t.y=t.hy}
+    function drop(t,p){var best=null,bd=34;Object.keys(S).forEach(function(k){if(filled[k]||(k==='vent')!==(phase===2))return;var d=dist(p,S[k]);if(d<bd){bd=d;best=k}});
+      if(!best){home(t);return}
+      if(t.id==='wood'){home(t);say(msg,'That’s a thin <b>wooden door</b>. Records describe <b>blast-resistant doors and windows</b>. Try another.',1);return}
+      if(t.id===best){filled[best]=1;t.used=true;
+        if(phase===1&&filled.roof&&filled.wall&&filled.win&&filled.door){phase=2;T.forEach(function(u){if(u.id==='wood')u.used=true});
+          T.push({id:'vent',n:'Vent',hx:70,hy:70,x:70,y:70});
+          say(msg,'Thick walls and tightly closed doors! How does air get in? Drag the <b>air vent</b> to the little circle in the left wall.')}
+        else if(best==='vent'){done=true;draw();lvDone(area,i,l,msg,'Air can pass through the vent now!');return}
+        else say(msg,{roof:'Roof in place! The thickest slab, 120 cm, goes on top.',wall:'The brick wall is 80 cm thick!',win:'<b>Blast-resistant window</b> in place!',door:'<b>Blast-resistant door</b> in place!'}[best]);
+        return}
+      home(t);
+      if(t.id==='wall'&&best==='roof')say(msg,'That’s the 80 cm brick wall. Put it at the side. The roof is thicker.',1);
+      else if(t.id==='roof')say(msg,'The long, thick slab is 120 cm. Put it on top.',1);
+      else if((t.id==='win'&&best==='door')||(t.id==='door'&&best==='win'))say(msg,'Door and window swapped! The door is tall and the window is small.',1);
+      else say(msg,'Something else goes here. Check the shape and position.',1)}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var b=null,bd=999;T.forEach(function(u){if(u.used)return;if(Math.abs(p.x-u.x)<60&&Math.abs(p.y-u.y)<15){var d=Math.abs(p.y-u.y);if(d<bd){bd=d;b=u}}});
+        if(!b){say(msg,'Drag a label on the left to the red outline in the drawing.',1);return}
+        hold=b;ox=0;oy=-20;b.x=p.x;b.y=p.y+oy;draw();return}
+      if(t==='move'&&hold){hold.x=p.x;hold.y=p.y+oy;draw();return}
+      if(t==='up'&&hold){var h=hold;hold=null;drop(h,{x:h.x,y:h.y});draw()}});
+    var ks=0;svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Choose a label with Up and Down. Press 1 for the roof, 2 for the wall, 3 for the window, 4 for the door or 5 for the vent.');
+    svg.addEventListener('keydown',function(e){if(done)return;var free=T.filter(function(u){return !u.used});if(!free.length)return;
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();ks=(ks+(e.key==='ArrowDown'?1:free.length-1))%free.length;hold=free[ks];draw();hold=null;return}
+      var n='12345'.indexOf(e.key);if(n>=0){e.preventDefault();var u=free[ks%free.length];drop(u,S[['roof','wall','win','door','vent'][n]]);draw()}});
+    later(function(){if(!Object.keys(filled).length)say(msg,'The longest slab goes on top as the roof.')},9000);
+  },
+
+  /* 第 3 關：點洞挖一層，看到碎片就停，把Expert拖過去；另外兩個洞挖到虛線 */
+  dig:function(area,i,l){
+    var GY=56,LH=24,DEEP=4,H=[{x:64,d:0,rock:1},{x:152,d:0,shard:2},{x:240,d:0}],P={x:284,y:GY,home:true},hold=false,called=false,done=false,broke=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="'+GY+'" width="1200" height="200" fill="'+SOIL+'"/>'+
+      '<g opacity=".35">'+[[20,80],[110,120],[200,90],[290,130],[40,170],[130,160],[230,176],[300,100]].map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="2" fill="'+SOIL2+'"/>'}).join('')+'</g>'+
+      '<path d="M-400 '+(GY+LH*DEEP)+'H800" stroke="#6C2024" stroke-width="2" stroke-dasharray="6 4"/><text x="196" y="'+(GY+LH*DEEP+18)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="'+SOIL+'" stroke-width="3" paint-order="stroke">Dig to the line</text>'+
+      '<g id="hg"></g><g id="pg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),hg=svg.querySelector('#hg'),pgE=svg.querySelector('#pg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function floorY(c){return GY+LH*c.d}
+    function draw(){var h='';
+      H.forEach(function(c,j){var x0=c.x-22,fy=floorY(c);
+        // 挖出來的土堆在洞口旁邊
+        if(c.d)h+='<path d="M'+(c.x+16)+' '+GY+'Q'+(c.x+26)+' '+f1(GY-6-c.d*2.5)+' '+(c.x+36)+' '+GY+'Z" fill="'+SOIL2+'"/>';
+        if(c.d)h+='<rect x="'+x0+'" y="'+GY+'" width="44" height="'+(fy-GY)+'" fill="'+HOLE+'"/>';
+        // 洞底露出來的東西
+        if(c.shard&&c.d===c.shard){h+='<rect x="'+x0+'" y="'+(fy-7)+'" width="44" height="7" fill="#3E2E20"/>'+shard(c.x-10,fy-4,15)+shard(c.x+4,fy-3,-25)+shard(c.x+14,fy-5,40,'#D07850')}
+        if(c.shard&&c.broke)h+='<path d="M'+(c.x-8)+' '+(fy-12)+'L'+(c.x+8)+' '+(fy+2)+'M'+(c.x+8)+' '+(fy-12)+'L'+(c.x-8)+' '+(fy+2)+'" stroke="#DB2E27" stroke-width="3"/>';
+        if(c.rock&&c.d===c.rock)h+='<ellipse cx="'+(c.x+6)+'" cy="'+(fy-4)+'" rx="10" ry="6" fill="#9A9690" stroke="#6A6660" stroke-width="1.2"/>';
+        if(!done&&!(c.shard&&called)&&c.d<DEEP)h+='<rect x="'+(x0-4)+'" y="'+(GY-4)+'" width="52" height="'+Math.max(30,fy-GY+10)+'" rx="8" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="4 3"/>';
+        if(c.d>=DEEP)h+='<text x="'+c.x+'" y="'+(GY-8)+'" font-size="13" font-weight="700" fill="#3F6B2E" text-anchor="middle">Done</text>';
+        if(c.shard&&called)h+='<text x="'+c.x+'" y="'+(GY-34)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="'+SKY+'" stroke-width="3" paint-order="stroke">Noting</text>'});
+      hg.innerHTML=h;
+      pgE.innerHTML=person(P.x,P.y,.8,'#4E7A9A',{cap:1})+(P.home&&!called&&!done?'<circle cx="'+P.x+'" cy="'+(P.y-16)+'" r="22" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/><text x="'+P.x+'" y="'+(P.y+16)+'" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">Expert</text>':'');
+      var n=Math.min(H[0].d,DEEP)+Math.min(H[2].d,DEEP)+(called?4:0);bar.style.width=(done?100:n/12*90)+'%'}
+    draw();
+    function check(){if(H[0].d>=DEEP&&H[2].d>=DEEP&&called&&!done){done=true;draw();wait(function(){lvDone(area,i,l,msg,'Two pits dug! The archaeologist recorded the fragments in the other pit.')},600);return true}}
+    function digAt(j){if(done)return;var c=H[j];
+      if(c.shard&&called){say(msg,'Recording in progress. Leave this pit alone.',1);return}
+      if(c.d>=DEEP){say(msg,'Deep enough! You reached the dotted line. Try another pit.',1);return}
+      if(c.shard&&c.d===c.shard){c.d++;c.broke=1;draw();say(msg,'Stop! You dug too far and damaged the fragments. Stop when you see them. Try this pit again.',1);
+        wait(function(){c.d=0;c.broke=0;draw()},1800);return}
+      c.d++;draw();
+      if(c.shard&&c.d===c.shard){say(msg,'Something in the soil! People long ago left fragments here. Stop and drag the archaeologist over.');return}
+      if(c.rock&&c.d===c.rock){say(msg,'A natural stone. Keep digging.');return}
+      if(c.d>=DEEP){if(!check())say(msg,'You reached the line! '+(called?'':'Keep digging in the other pits.'));return}
+      say(msg,'One layer dug.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(!called&&dist(p,{x:P.x,y:P.y-16})<26){hold=true;P.home=false;return}
+        var j=-1,bd=34;H.forEach(function(c,m){var d=Math.abs(p.x-c.x);if(d<bd&&p.y>GY-30&&p.y<floorY(c)+24){bd=d;j=m}});
+        if(j<0){say(msg,'Tap a white outline to dig one layer.',1);return}digAt(j);return}
+      if(t==='move'&&hold){P.x=clamp(p.x,20,300);P.y=clamp(p.y+20,40,180);draw();return}
+      if(t==='up'&&hold){hold=false;var c=H[1];
+        if(Math.abs(P.x-c.x)<34&&c.d===c.shard){called=true;P.x=c.x+30;P.y=GY;draw();say(msg,'The archaeologist is recording each piece. Stop work at this pit.');check();return}
+        var near=H.some(function(h){return Math.abs(P.x-h.x)<34});
+        P.x=284;P.y=GY;P.home=true;draw();
+        say(msg,near?'No artifacts here yet. Keep digging while the archaeologist watches.':'Drag the archaeologist to the <b>pit with fragments</b>.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press 1, 2 or 3 to dig one layer in that pit. Press C to call an archaeologist to pit 2.');
+    svg.addEventListener('keydown',function(e){if(done)return;var n='123'.indexOf(e.key);if(n>=0){e.preventDefault();digAt(n);return}
+      if((e.key==='c'||e.key==='C')&&!called){e.preventDefault();if(H[1].d===H[1].shard){called=true;P.x=182;P.y=GY;P.home=false;draw();check()}else say(msg,'No artifacts in pit 2 yet.',1)}});
+    later(function(){if(!H[0].d&&!H[1].d&&!H[2].d)say(msg,'Tap a pit in a white outline to dig one layer.')},8000);
+  },
+
+  /* 第 4 關：拖fence四邊的把手往外、往內，圍住Old house和施工的地方，又不壓到Roots；再選一個最想保護的 */
+  fence:function(area,i,l){
+    var E={L:112,R:208,T:72,B:128},Z={L:100,R:220,T:62,B:138},TR=[{x:56,y:100,r:20},{x:264,y:100,r:20},{x:160,y:24,r:14},{x:160,y:172,r:14}];
+    var hold=null,sel='L',done=false,moved=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+LAND+'"><rect x="-400" y="170" width="1200" height="60" fill="'+LAND+'"/>'+
+      TR.map(function(t){return '<circle cx="'+t.x+'" cy="'+t.y+'" r="'+t.r+'" fill="#C8D8A8" stroke="'+LEAF2+'" stroke-width="1.6" stroke-dasharray="4 3"/>'+tree(t.x,t.y,t.r*.6)}).join('')+
+      '<rect x="'+Z.L+'" y="'+Z.T+'" width="'+(Z.R-Z.L)+'" height="'+(Z.B-Z.T)+'" fill="#F4E4A8" fill-opacity=".5" stroke="#D8A82A" stroke-width="2" stroke-dasharray="6 4"/>'+
+      roofTop(160,100,80,44)+'<text x="160" y="105" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Old house</text>'+
+      '<text x="56" y="136" font-size="13" font-weight="700" fill="#3E6A2E" text-anchor="middle">Roots</text><g id="fg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fg=svg.querySelector('#fg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function seg(k){return k==='L'?[{x:E.L,y:E.T},{x:E.L,y:E.B}]:k==='R'?[{x:E.R,y:E.T},{x:E.R,y:E.B}]:k==='T'?[{x:E.L,y:E.T},{x:E.R,y:E.T}]:[{x:E.L,y:E.B},{x:E.R,y:E.B}]}
+    function hitTree(k){var q=seg(k);return TR.some(function(t){return segD(t,q[0],q[1])<t.r+2})}
+    function inside(k){return k==='L'?E.L>Z.L:k==='R'?E.R<Z.R:k==='T'?E.T>Z.T:E.B<Z.B}
+    function stOf(k){return hitTree(k)?'tree':inside(k)?'in':'ok'}
+    function hp(k){return k==='L'?{x:E.L,y:(E.T+E.B)/2}:k==='R'?{x:E.R,y:(E.T+E.B)/2}:k==='T'?{x:(E.L+E.R)/2,y:E.T}:{x:(E.L+E.R)/2,y:E.B}}
+    function draw(){var h='',ok=0;
+      ['L','R','T','B'].forEach(function(k){var q=seg(k),st=stOf(k),c=st==='tree'?'#DB2E27':st==='in'?'#D8A82A':'#5A6670';if(st==='ok')ok++;
+        h+='<path d="M'+q[0].x+' '+q[0].y+'L'+q[1].x+' '+q[1].y+'" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/>';
+        h+='<path d="M'+q[0].x+' '+q[0].y+'L'+q[1].x+' '+q[1].y+'" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 8"/>'});
+      if(!done)['L','R','T','B'].forEach(function(k){var p=hp(k);h+='<circle cx="'+p.x+'" cy="'+p.y+'" r="9" fill="#fff" stroke="#6C2024" stroke-width="2.4"/>'+
+        '<circle cx="'+p.x+'" cy="'+p.y+'" r="17" fill="none" stroke="'+(hold===k||sel===k&&!hold?'#DB2E27':'#BD9558')+'" stroke-width="2" stroke-dasharray="4 3"/>'});
+      fg.innerHTML=h;bar.style.width=(done?100:ok/4*80)+'%';return ok}
+    draw();
+    function check(k){var ok=draw();if(done)return;
+      if(ok===4){done=true;draw();say(msg,'Perfect! The fence surrounds the building and work area but leaves the roots outside.');wait(choose,900);return}
+      var st=stOf(k);
+      if(st==='tree')say(msg,'The red fence crosses the roots! Pull it inward a little.',1);
+      else if(st==='in')say(msg,'The work area in yellow still sticks out. Drag the fence outward.',1);
+      else say(msg,'That side is just right! '+(4-ok)+' sides left.')}
+    function choose(){
+      var box=el('<p class="kick" style="margin-top:6px">Think</p><p>Three things here need protecting. Which would you most like to protect?</p>'),opts=document.createElement('div'),m2=document.createElement('p');m2.hidden=true;
+      var R=[['Walls','The thick walls and <b>blast-resistant doors and windows</b> helped earn the building its historic status. Once removed, they’re gone.'],
+             ['Tree','The plan calls for keeping some old trees. Reports say many trees once hid the building.'],
+             ['The buried site','Once dug away, an archaeological layer is lost forever. Reports say an archaeologist watched the work to record it.']],fin=false;
+      R.forEach(function(r){var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=r[0];
+        tap(b,function(){opts.querySelectorAll('.opt').forEach(function(x){x.classList.remove('yes')});b.classList.add('yes');
+          say(m2,r[1]+'<br>All three matter. That’s why repairs take time.');if(!fin){fin=true;later(function(){finish(i)},900)}});opts.appendChild(b)});
+      box.appendChild(opts);box.appendChild(m2);area.appendChild(box);into(box)}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var k=null,bd=24;['L','R','T','B'].forEach(function(m){var d=dist(p,hp(m));if(d<bd){bd=d;k=m}});
+        if(!k){say(msg,'Drag a handle in a dotted circle midway along the fence.',1);return}hold=k;sel=k;draw();return}
+      if(t==='move'&&hold){if(hold==='L')E.L=clamp(p.x,20,150);else if(hold==='R')E.R=clamp(p.x,170,300);else if(hold==='T')E.T=clamp(p.y,8,76);else E.B=clamp(p.y,124,186);draw();return}
+      if(t==='up'&&hold){var k=hold;hold=null;moved++;check(k)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Choose a side with 1 for left, 2 for right, 3 for top or 4 for bottom. Move it with the arrows. Press Enter to check the fence.');
+    svg.addEventListener('keydown',function(e){if(done)return;var n='1234'.indexOf(e.key);if(n>=0){e.preventDefault();sel='LRTB'[n];draw();return}
+      var m={ArrowUp:-4,ArrowDown:4,ArrowLeft:-4,ArrowRight:4}[e.key];
+      if(m!==undefined){e.preventDefault();var hz=e.key==='ArrowLeft'||e.key==='ArrowRight';
+        if(sel==='L'&&hz)E.L=clamp(E.L+m,20,150);else if(sel==='R'&&hz)E.R=clamp(E.R+m,170,300);else if(sel==='T'&&!hz)E.T=clamp(E.T+m,8,76);else if(sel==='B'&&!hz)E.B=clamp(E.B+m,124,186);draw()}
+      else if(e.key==='Enter'){e.preventDefault();check(sel)}});
+    later(function(){if(!moved)say(msg,'Pull the <b>left handle</b> a little to the left.')},8000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Water Caltrop Mission · Tainan Fruits</title>
+<meta name="description" content="Join Grandma, who grows water caltrops in Guantian, from June to October. Zoom in to see water from Wushantou Reservoir flow into the fields, lift the leaves to find water caltrops (a horned nut that grows under water), help a jacana dad keep his chicks out of the rain, then press the horns and sort the nuts in water into hard and tender ones.">
+<link rel="canonical" href="https://tainanyo.tw/en/lingjiao.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/lingjiao.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/lingjiao.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/lingjiao.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/lingjiao.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/lingjiao.html">
+<meta property="og:title" content="Water Caltrop Mission · Tainan Fruits">
+<meta property="og:description" content="Join Grandma, who grows water caltrops in Guantian, from June to October. Zoom in to see water from Wushantou Reservoir flow into the fields, lift the leaves to find water caltrops (a horned nut that grows under water), help a jacana dad keep his chicks out of the rain, then press the horns and sort the nuts in water into hard and tender ones.">
+<meta property="og:image" content="https://tainanyo.tw/img/lingjiao.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Water Caltrop Mission · Tainan Fruits">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Water Caltrop Mission","url":"https://tainanyo.tw/en/lingjiao.html","description":"Join Grandma, who grows water caltrops in Guantian, from June to October. Zoom in to see water from Wushantou Reservoir flow into the fields, lift the leaves to find water caltrops (a horned nut that grows under water), help a jacana dad keep his chicks out of the rain, then press the horns and sort the nuts in water into hard and tender ones.","inLanguage":"en","image":"https://tainanyo.tw/img/lingjiao.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/lingjiao.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"官田（臺南市官田區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"官田區"},"geo":{"@type":"GeoCoordinates","latitude":23.1959,"longitude":120.3178}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Water Caltrop Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of Guantian’s water caltrop fields"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between spring and fall"><button type="button" data-era="past" aria-pressed="false">Spring</button><button type="button" data-era="now" aria-pressed="true">Fall</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var RIPE='#4E1F2C',RED='#8E3346',YOUNG='#A85A70',LEAF='#5C9A3E',LEAF2='#3F7A2C';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 二角water plant（正面看，Two horns像蝙蝠的翅膀）。(x,y) 是中間；col 殼的顏色；bend 尖角往下彎幾度
+function lj(x,y,s,col,bend){
+  col=col||RED;var b=bend||0;
+  return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')">'+
+    '<path class="hl" d="M-6 -4Q-12 -7 -17 0Q-12 -2 -6 1Z" fill="'+col+'" transform="rotate('+(-b)+' -6 -1.5)"/>'+
+    '<path class="hr" d="M6 -4Q12 -7 17 0Q12 -2 6 1Z" fill="'+col+'" transform="rotate('+b+' 6 -1.5)"/>'+
+    '<path d="M-7 -3Q-8 6 0 8Q8 6 7 -3Q4 -7 0 -7Q-4 -7 -7 -3Z" fill="'+col+'"/>'+
+    '<rect x="-1.6" y="-10" width="3.2" height="3.6" rx="1" fill="#5A4030"/>'+
+    '<path d="M-4 -3Q-4.5 2 -1.5 4.5" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>';
+}
+// 剝開的water caltrop：裡面White kernel
+function ljOpen(x,y,s){
+  return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')"><path d="M-6 -4Q-12 -7 -17 0Q-12 -2 -6 1ZM6 -4Q12 -7 17 0Q12 -2 6 1Z" fill="'+RIPE+'"/>'+
+    '<path d="M-7 -3Q-8 6 0 8Q8 6 7 -3Q4 -7 0 -7Q-4 -7 -7 -3Z" fill="'+RIPE+'"/><path d="M-5 -2.5Q-5.6 5 0 6.2Q5.6 5 5 -2.5Q3 -5 0 -5Q-3 -5 -5 -2.5Z" fill="#FBF6EA" stroke="#E6DCC6" stroke-width=".5"/></g>';
+}
+// 小花（4 片花瓣）
+function flower(x,y,s){
+  var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')">';
+  for(var k=0;k<4;k++)h+='<ellipse cy="-2.6" rx="1.9" ry="2.8" fill="#FFF6F2" stroke="#E5C2C8" stroke-width=".5" transform="rotate('+(k*90+45)+')"/>';
+  return h+'<circle r="1.1" fill="#F0C64A"/></g>';
+}
+// rosette（從上面看：一圈water plant形的葉子）。o 有 flower 就開花
+function pan(x,y,s,o){
+  var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')">';
+  for(var k=0;k<12;k++)h+='<path d="M0 -3L4.6 -10L0 -16.5L-4.6 -10Z" fill="'+(k%2?LEAF:'#6AAA48')+'" stroke="'+LEAF2+'" stroke-width=".7" stroke-linejoin="round" transform="rotate('+(k*30)+')"/>';
+  for(var j=0;j<8;j++)h+='<path d="M0 -1L3.4 -6L0 -10L-3.4 -6Z" fill="#7DBB55" stroke="'+LEAF2+'" stroke-width=".6" stroke-linejoin="round" transform="rotate('+(j*45+22)+')"/>';
+  if(o==='flower')h+=flower(-3,-4,1.3)+flower(4,3,1.1);
+  return h+'</g>';
+}
+// jacana（夏天的羽毛：臉和脖子白白的、脖子後面金黃色、身體黑褐色、長長的尾巴，腳和腳趾很長）。臉朝左，(0,0) 是腳底
+// o：shelter 張開翅膀蹲著替寶寶擋雨
+function jac(x,y,s,o){
+  var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')">',ft='#6E7F86';
+  if(o==='shelter'){
+    h+='<path d="M-14 0H14" stroke="'+ft+'" stroke-width="1" stroke-linecap="round"/>'+
+      '<path d="M8 -12Q22 -14 32 -4Q24 -10 9 -8Z" fill="#2B211C"/>'+
+      '<path d="M-2 -13Q-22 -30 -32 -3Q-18 -9 -4 -6Z" fill="#F4F1EA" stroke="#BDB3A8" stroke-width=".8"/>'+
+      '<path d="M4 -13Q22 -30 32 -3Q18 -9 6 -6Z" fill="#F4F1EA" stroke="#BDB3A8" stroke-width=".8"/>'+
+      '<ellipse cx="1" cy="-10" rx="10" ry="6" fill="#2F2420"/>'+
+      '<path d="M-6 -13Q-9 -18 -9 -22" stroke="#F7F4EE" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M-5.4 -14Q-6.8 -18 -6 -22" stroke="#E7BE3C" stroke-width="3" fill="none" stroke-linecap="round"/>'+
+      '<circle cx="-9.5" cy="-24" r="3.8" fill="#F7F4EE" stroke="#BDB3A8" stroke-width=".6"/><circle cx="-10.6" cy="-24.5" r=".8" fill="'+K+'"/><path d="M-9.6 -24.2Q-6 -23 -6 -19" stroke="#2B211C" stroke-width="1" fill="none"/><path d="M-13 -24.6L-17.5 -23.6L-13 -22.8Z" fill="#7A8FA8"/>';
+    return h+'</g>';
+  }
+  h+='<path d="M-1 -16L-2 0M3 -16L4 0" stroke="'+ft+'" stroke-width="1.3" stroke-linecap="round"/>'+
+    '<path d="M-13 0H8M-2 0L-6 2.6M-9 0L-11 2M4 0H17M4 0L8 2.6" stroke="'+ft+'" stroke-width="1" stroke-linecap="round"/>'+
+    '<path d="M8 -20Q22 -22 32 -12Q24 -18 9 -17Z" fill="#2B211C"/>'+
+    '<ellipse cx="2" cy="-20" rx="10" ry="6" fill="#2F2420"/><path d="M-4 -23Q4 -27 11 -22Q4 -20 -3 -21Z" fill="#F4F1EA"/>'+
+    '<path d="M-5 -24Q-8 -30 -8 -34" stroke="#F7F4EE" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M-4.4 -25Q-5.8 -30 -5 -34" stroke="#E7BE3C" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-2.8 -24Q-4.2 -29 -3.4 -33" stroke="#2B211C" stroke-width="1" fill="none"/>'+
+    '<circle cx="-8.5" cy="-36" r="3.8" fill="#F7F4EE" stroke="#BDB3A8" stroke-width=".6"/><circle cx="-9.6" cy="-36.5" r=".8" fill="'+K+'"/><path d="M-8.6 -36.2Q-5 -35 -5 -31" stroke="#2B211C" stroke-width="1" fill="none"/><path d="M-12 -36.6L-16.5 -35.6L-12 -34.8Z" fill="#7A8FA8"/>';
+  return h+'</g>';
+}
+// 小jacana（毛茸茸、腳很長，臉朝左，(0,0) 是腳底）
+function jchick(x,y,s){
+  var ft='#7E8F96';
+  return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')"><path d="M-1 -8L-1.5 0M2 -8L2.5 0" stroke="'+ft+'" stroke-width="1.1" stroke-linecap="round"/><path d="M-8 0H5M0 0H10" stroke="'+ft+'" stroke-width=".9" stroke-linecap="round"/>'+
+    '<ellipse cx="1" cy="-11" rx="6" ry="4.6" fill="#B58C5E"/><ellipse cx="0" cy="-9.4" rx="4.4" ry="2.6" fill="#F6EFE2"/>'+
+    '<circle cx="-4" cy="-16" r="3.6" fill="#B58C5E"/><path d="M-7 -17Q-4 -19 -1 -17" stroke="#F6EFE2" stroke-width="1.2" fill="none"/><path d="M-6.6 -15.4H-1.6" stroke="#4A3A2E" stroke-width=".9"/><circle cx="-5" cy="-16" r=".75" fill="'+K+'"/><path d="M-7.4 -16L-10 -15.4L-7.4 -14.8Z" fill="#7A8FA8"/></g>';
+}
+// 阿嬤穿waders，戴斗笠，腰上綁著harvest basin（大鋁盆）。(0,0) 是水面
+function ama(x,y,s){
+  return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')"><ellipse cy="1" rx="20" ry="3.6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.4"/>'+
+    '<rect x="-7" y="-22" width="14" height="22" rx="5" fill="#4E6B3A"/><path d="M-7 -18L-12 -6M7 -18L11 -9" stroke="#E59A8C" stroke-width="3.4" stroke-linecap="round"/>'+
+    '<circle cy="-27" r="5" fill="#F1C9A5"/><path d="M-15 -29L0 -39L15 -29Z" fill="#E8D28E" stroke="#B89A55" stroke-width="1"/>'+
+    '<ellipse cx="14" cy="-5" rx="10" ry="3.6" fill="#DADFE3" stroke="#8F969C" stroke-width="1"/><path d="M4 -5L6 1H22L24 -5" fill="#C8CDD2" stroke="#8F969C" stroke-width="1"/>'+lj(13,-6.5,.32,RIPE)+lj(17,-5.5,.3,RED)+'</g>';
+}
+// bat-shaped的「water caltrop」招牌
+function bat(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')"><path d="M-32 -8Q-24 -20 -11 -12Q-6 -20 0 -14Q6 -20 11 -12Q24 -20 32 -8Q26 2 19 -1Q15 8 8 3Q4 10 0 6Q-4 10 -8 3Q-15 8 -19 -1Q-26 2 -32 -8Z" fill="#DB2E27"/><text y="-1" font-size="12" font-weight="900" fill="#fff" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">Caltrop</text></g>'}
+var ICON={
+  water:'<path d="M0 -10C-5 -3 -7 1 -7 4A7 7 0 0 0 7 4C7 1 5 -3 0 -10Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-3 4Q-3 7 0 7.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+  sprout:'<path d="M0 10V-1M0 -1C-2 -7 -8 -8 -10 -6C-8 -1 -3 0 0 -1M0 2C2 -4 8 -6 10 -4C8 1 3 2 0 2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-8 10H8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+  leaf:'<path d="M0 -10L4 -4L10 0L4 4L0 10L-4 4L-10 0L-4 -4Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle r="2.6" fill="#fff"/>',
+  bird:'<path d="M-11 2Q0 -12 11 2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M-5 2V9M-7 9H-3M0 2V9M-2 9H2M5 2V9M3 9H7" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+  ling:'<path d="M-5 -3Q-5 6 0 7Q5 6 5 -3Q3 -6 0 -6Q-3 -6 -5 -3ZM-5 -3Q-9 -5 -11 0M5 -3Q9 -5 11 0" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>',
+  bucket:'<path d="M-10 -4H10L8 9H-8Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-9 0Q-5 -2 0 0T9 0" stroke="#fff" stroke-width="1.6" fill="none"/><circle cx="-3" cy="-3" r="1.7" fill="#fff"/><circle cx="3" cy="6" r="1.7" fill="#fff"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+
+// 開場的認水果圖：大大的water caltrop，加上幾個認得出它的特徵
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF4EC" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="172" width="1200" height="60" fill="#DCE7D2"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EEF4EC" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="34" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#EEF4EC" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="190" font-size="14" font-weight="700" fill="#4E6B3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：右上是Wushantou Reservoir，水順著Chianan Irrigation Canal往西流，兩邊是一格一格的田（Spring種稻、Fall種water caltrop），左邊是Hwy 1
+var STOPS=[{lv:1,n:'Canal gate',x:540,y:290,k:'gate'},{lv:2,n:'Nursery',x:452,y:198,k:'sprout'},{lv:3,n:'Caltrop field',x:404,y:372,k:'leaf'},{lv:4,n:'Jacana home',x:268,y:450,k:'bird'},{lv:5,n:'Harvest',x:290,y:250,k:'ling'},{lv:6,n:'Stall',x:182,y:360,k:'stall'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='gate')return t+'<rect x="-20" y="-6" width="40" height="13" rx="3" fill="#6BB7D6" stroke="#F7EEDA" stroke-width="2"/><rect x="-5" y="-16" width="10" height="20" rx="1.5" fill="#B08A55" stroke="#6E5530" stroke-width="1.2"/><path d="M0 -16V-22" stroke="#6E5530" stroke-width="2.4"/><path d="M12 -20C9 -15 8 -13 8 -11A4 4 0 0 0 16 -11C16 -13 15 -15 12 -20Z" fill="#4FA3C7"/></g>';
+  if(s.k==='sprout')return t+'<ellipse rx="26" ry="13" fill="#8FC7D6" stroke="#F7EEDA" stroke-width="3"/>'+pan(-12,0,.42)+pan(0,-3,.42)+pan(12,1,.42)+pan(-4,6,.36)+pan(9,-7,.34)+'</g>';
+  if(s.k==='leaf')return t+'<ellipse rx="27" ry="20" fill="#8FC7D6"/>'+pan(0,0,1.2,'flower')+'</g>';
+  if(s.k==='bird')return t+'<ellipse cy="3" rx="30" ry="12" fill="#8FC7D6"/>'+pan(-12,4,.75)+pan(12,6,.6)+jac(-2,4,.7)+'</g>';
+  if(s.k==='ling')return t+'<ellipse cy="2" rx="26" ry="9" fill="#8FC7D6"/>'+pan(-16,3,.5)+ama(0,4,.85)+'</g>';
+  return t+'<rect x="-18" y="-2" width="36" height="16" rx="2" fill="#C98A4E" stroke="#8A5A2E" stroke-width="1.2"/><path d="M-18 -2H18L14 -8H-14Z" fill="#E8C27A"/>'+lj(-8,6,.4,RIPE)+lj(2,7,.4,RIPE)+lj(10,5,.4,RED)+bat(0,-20,.85)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#E9E1C6"/>';
+  // 東邊的山
+  h+='<ellipse cx="740" cy="60" rx="120" ry="70" fill="#C3D6A0"/><ellipse cx="800" cy="230" rx="90" ry="80" fill="#BBD198"/><ellipse cx="690" cy="-10" rx="90" ry="50" fill="#B2CA8C"/>';
+  // Hwy 1
+  h+='<rect x="128" y="-300" width="22" height="1200" fill="#D3CCBE"/><path d="M139 -300V900" stroke="#fff" stroke-width="2" stroke-dasharray="12 12"/>';
+  h+='<g id="pans"></g>';
+  // Wushantou Reservoir和Chianan Irrigation Canal
+  h+='<path transform="translate(-40 10)" d="M552 112Q578 80 622 92Q660 70 688 104Q706 140 682 176Q664 214 620 206Q584 222 566 192Q534 152 552 112Z" fill="#7CC7E0" stroke="#F7EEDA" stroke-width="3"/>';
+  h+='<path d="M508 206L530 236" stroke="#B5AFA3" stroke-width="9" stroke-linecap="round"/>';
+  h+='<path d="M522 238Q534 266 524 284Q500 302 450 302Q370 306 300 306Q220 308 160 304Q60 300 -200 306" stroke="#6BB7D6" stroke-width="13" fill="none" stroke-linecap="round"/>';
+  // Hulu Pond
+  h+='<ellipse cx="322" cy="168" rx="30" ry="20" fill="#8FC7D6" stroke="#F7EEDA" stroke-width="3"/><ellipse cx="366" cy="158" rx="22" ry="15" fill="#8FC7D6" stroke="#F7EEDA" stroke-width="3"/>';
+  // Jacana Ecology Education Park的水池
+  h+='<path d="M210 420Q240 400 300 412Q336 430 320 470Q290 494 240 486Q200 470 210 420Z" fill="#8FC7D6" stroke="#F7EEDA" stroke-width="3"/>';
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="#E9E1C6" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Guantian',250,118,26,'#7A4A2E')+T('Wushantou',569,166,17,'#2E7FA0')+T('Chianan Canal',406,330,15,'#2E7FA0')+T('Hulu Pond',344,200,14,'#2E7FA0')+T('Hwy 1',139,236,14,'#6A5E50')+T('Jacana Park',268,512,13,'#4E6B3A');
+  h+='<g transform="translate(650 420)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  // Spring: rice grows here
+  h+='<g id="past"><g id="pansPast"></g>'+T('Spring: rice grows here',420,566,15,'#6C2024')+'</g>';
+  // Fall: caltrops take the place of rice
+  h+='<g id="now">'+T('Fall: caltrops take the place of rice',420,566,15,'#6C2024')+'</g>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+24)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+24)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+34)+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function near(x,y,w,hh){return STOPS.some(function(s){return Math.abs(s.x-x)<w&&Math.abs(s.y-y)<hh})}
+function decorate(){
+  var r=rnd(17),p='',q='';
+  for(var x=22;x<640;x+=44)for(var y=-40;y<600;y+=34){
+    var cx=x+19,cy=y+14;
+    if(cx>110&&cx<170)continue; // Hwy 1
+    if(near(cx,cy,48,44))continue;
+    if(cy>278&&cy<332)continue; // Chianan Irrigation Canal
+    if(Math.pow((cx-578)/96,2)+Math.pow((cy-160)/92,2)<1.15)continue; // 水庫
+    if(cx>520&&cy<250)continue;
+    if(Math.abs(cx-340)<70&&Math.abs(cy-172)<40)continue; // Hulu Pond
+    if(Math.abs(cx-250)<44&&Math.abs(cy-110)<24)continue; // Guantian
+    if(Math.abs(cx-266)<80&&cy>396&&cy<522)continue; // jacana園區
+    if(Math.abs(cx-650)<30&&Math.abs(cy-420)<30)continue;
+    if(cy>540&&Math.abs(cx-420)<170)continue; // 季節的字
+    if(r()<.1)continue;
+    p+='<rect x="'+x+'" y="'+y+'" width="38" height="28" rx="3" fill="#A9CFD8" stroke="#F3EAD4" stroke-width="3"/><circle cx="'+f1(x+9+r()*6)+'" cy="'+f1(y+9+r()*4)+'" r="5" fill="#6AA548"/><circle cx="'+f1(x+25+r()*5)+'" cy="'+f1(y+17+r()*4)+'" r="6" fill="#5C9A3E"/>';
+    q+='<rect x="'+x+'" y="'+y+'" width="38" height="28" rx="3" fill="#BCD68C" stroke="#F3EAD4" stroke-width="3"/><path d="M'+(x+5)+' '+(y+8)+'H'+(x+33)+'M'+(x+5)+' '+(y+14)+'H'+(x+33)+'M'+(x+5)+' '+(y+20)+'H'+(x+33)+'" stroke="#8DB05A" stroke-width="2" stroke-dasharray="2 3"/>';
+  }
+  map.querySelector('#pans').innerHTML=p;
+  map.querySelector('#pansPast').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[90,10,600,600],kick:'Water Caltrop Mission',h:'Red horns in October',
+   html:'<p>Every fall, red <b>bat-shaped</b> signs pop up along Tainan’s roads. They say <b>water caltrop</b>. That’s the fruit of a <b>water plant</b>.</p><p><b>Guantian</b> grows the most water caltrops in Taiwan. Its spring rice paddies turn into <b>caltrop fields</b> in fall.</p><p class="task">Follow <b>Grandma</b> from June to October. Watch tiny seedlings grow into tasty treats. Earn a stamp at each stop!</p>',
+   after:'<p class="note">Switch between <b>spring and fall</b> at the top right to compare the same field.<br>For grown-ups: Peak season runs from late September to November. Look for stalls along Highway 1 in Guantian. Stay out of farm fields. Visit Jacana Ecology Education Park to see the fields and birds.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Wushantou Reservoir in June',h:'Where does the water come from?',era:'past',
+   html:'<p>Caltrops need <b>lots of water</b>. Flood the whole field up to a grown-up’s <b>knees</b>.</p><p>Water flows from nearby <b>Wushantou Reservoir</b> through the <b>Chianan Irrigation Canal</b>, a very long waterway. It’s June. Grandma has harvested the <b>rice</b>. Time to flood her field!</p><p class="note">For grown-ups: Built from 1920 to 1930 between Guantian, Liujia, Danei and Dongshan, this reservoir feeds the canal. Drawings are not to scale.</p>',
+   task:'<b>Spread two fingers</b> to zoom in. On a computer, <b>double-click</b> inside the red circle. Follow the water to Grandma’s field.',game:'zoom',stamp:['water','Water’s here'],
+   win:'Water rushes in! Now the field is a shallow pond, ready for caltrops.',
+   why:['Why wait until after the rice harvest?','Growing <b>rice first and caltrops next</b> is called <b>crop rotation</b>. In 1983 the government encouraged farmers to try a different second crop. Guantian’s farmers’ association helped them switch to caltrops.'],
+   q:{t:'Where does most of the water for Guantian’s caltrops come from?',o:['Wushantou Reservoir via the canal','The sea','Rain alone'],a:0,hint:'Look again. Follow the water from the big blue patch at the top right.',
+      e:'Right! <b>Wushantou Reservoir</b> and many canals give Guantian plenty of water. That’s how it became the <b>home of water caltrops</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Around the Dragon Boat Festival',h:'Plant one bunch at a time',
+   html:'<p>Grandma saved last year’s fruit for <b>seeds</b>. They sprout in spring in a little <b>nursery pond</b> beside the field, called tsai-á-khut in Taiwanese.</p><p>Around the <b>Dragon Boat Festival</b>, Grandma moves the seedlings to the field. She pinches the roots with a thin <b>bamboo strip</b> and tucks them into the mud.</p><p class="note">For grown-ups: Tsai-á means caltrop seedling in Taiwanese. One nursery pond can supply a field ten times its size. From transplanting to picking, it’s all done by hand.</p>',
+   task:'Tap the water to plant <b>7 bunches</b>. Dotted circles show how big they’ll grow. <b>Keep them apart</b>!',game:'space',stamp:['sprout','Planted'],
+   win:'All planted! A few weeks later, leaves cover the field.',
+   why:['Why leave so much space?','Each bunch spreads into a big floating plate of leaves. Grandma <b>walks a few steps</b> between bunches so they have room to grow.']},
+  {cam:[0,0,300,225],kick:'Level 3 · Caltrop field, July to September',h:'What’s hiding underwater?',
+   html:'<p>All that green comes from a <b>water plant</b>. Its leaves form a <b>rosette</b>, a circle that floats like a plate.</p><p>Tiny summer flowers have <b>four petals</b>. Fruit starts growing when they fade. Where is it?</p><p class="note">For grown-ups: Sources differ on flower color (pink or white), so we leave it open. Caltrops bloom several times a year, allowing several harvests.</p>',
+   task:'Hold a rosette and <b>swipe up</b> to peek underneath. Lift all three!',game:'lift',stamp:['leaf','Underwater fruit'],
+   win:'There they are! Caltrops grow <b>underwater</b>, turning from green to purplish red.',
+   why:['Why don’t the leaves sink?','Each puffy <b>leaf stalk</b> holds air like a <b>tiny balloon</b>. That keeps the whole rosette afloat.'],
+   q:{t:'Where do caltrops grow?',o:['Underwater','On top of the leaves','In the mud'],a:0,hint:'Think back. Where did the fruit hang when you lifted the leaves?',
+      e:'Right! Flowers bloom above water. Then fruit grows <b>underwater</b>. That’s why pickers flip the leaves over.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Near the jacana park in August',h:'Home of the caltrop bird',
+   html:'<p>Meet the <b>jacana</b>, nicknamed the <b>caltrop bird</b>. Long legs and toes help it walk on floating leaves to find bugs and snails.</p><p>Jacanas nest on the leaves. Mom lays the eggs and <b>Dad</b> keeps them warm and cares for the chicks. Uh-oh, a downpour!</p><p class="note">For grown-ups: Jacanas have Class II protection in Taiwan. Males sit on four eggs for about 25–27 days. Conservation workers have filmed a male sheltering four chicks under his wings in the rain.</p>',
+   task:'Drag <b>Dad</b> to all four chicks. Lead them to the <b>nest</b> in the red dotted circle.',game:'herd',stamp:['bird','Home of the caltrop bird'],
+   win:'All four are snug under Dad’s wings. Only their long skinny legs stick out!',
+   why:['Why call it the caltrop bird?','As jacanas grew scarce, most were left in <b>Tainan’s caltrop fields</b>. Egg laying starts in April, around the change from rice to caltrops. The leaves become their homes. Guantian’s <b>Jacana Ecology Education Park</b> protects them.'],
+   q:{t:'Grandma spots a nest while picking. What should she do?',o:['Go around it and tell park staff','Take the eggs home','Move the nest to the bank'],a:0,hint:'Jacanas are protected. How can you keep their home safe?',
+      e:'Right! Farmers <b>go around</b> nests and tell conservation workers. They can earn a <b>reward</b> if the chicks hatch safely.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Picking in October',h:'Press the tips. Ripe yet?',
+   html:'<p>It’s October! Grandma puts on waterproof <b>waders</b> and ties a floating <b>harvest basin</b> to her waist. She kneels in the water and <b>flips over</b> each rosette.</p><p>Fruit on one rosette ripens at different times. Grandma’s trick? <b>Press both horns</b>.</p><p class="note">For grown-ups: Each field is picked by hand two to seven times, about two to three weeks apart. In Taiwanese each round is counted as a “water.”</p>',
+   task:'Tap to <b>press the horns</b>. Leave bendy ones. Put firm ones in the basin. Pick <b>6 ripe caltrops</b>!',game:'press',stamp:['ling','Ripe fruit'],
+   win:'Six in the basin! Come back in two or three weeks for the rest.',
+   why:['Why not pick them all at once?','Some are ripe while others are still soft. Grandma returns every <b>two or three weeks</b>. Only <b>hands</b> can do this job.']},
+  {cam:[0,0,300,225],kick:'Level 6 · A stall on Highway 1',h:'Float or sink?',
+   html:'<p>Back on shore, Grandma pours the fruit into a tub of water and stirs with a ladle. That’s <b>water sorting</b>.</p><p>Let the water settle. <b>Firm</b> ones <b>sink</b>. <b>Boil</b> them for a fluffy, fragrant roadside snack. <b>Tender</b> ones <b>float</b> and are crunchier.</p><p class="note">For grown-ups: Try boiled or steamed caltrops plain or with garlic soy sauce. They also go into fritters, rice dumplings and pork rib soup. Many of the people who shell them by hand are over 70.</p>',
+   task:'Drag the <b>harvest basin</b> right to pour the fruit into the tub.',game:'pour',stamp:['bucket','Sorted'],
+   win:'Sorted and boiled! Hang up the <b>bat-shaped</b> sign. We’re open!',
+   why:['What happens to the shells?','Piles of shells once lay by the fields. Burning them polluted the air. Now Guantian turns them into <b>charcoal</b> to remove smells, clean water and improve soil.'],
+   q:{t:'What should you do right away with the tender ones that float?',o:['Shell and freeze them','Dry them in the sun','Save them as seeds for next year'],a:0,hint:'They lose sweetness after picking. How can we keep it?',
+      e:'Right! <b>Shell</b> them quickly and freeze the <b>kernels</b>. They keep for a year. Try them in <b>pork rib soup</b> or <b>rice dumplings</b>.'}},
+  {cam:[90,10,600,600],kick:'Mission complete',h:'See you next fall!',
+   html:'<p>From June to October you flooded the field, planted seedlings, peeked under leaves, sheltered chicks, tested horns and sorted the harvest. Next time you see a <b>bat-shaped</b> sign, you’ll know where those tasty treats came from!</p>',game:'end'}
+];
+
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做；圖的範圍 -50 -50 100 100，放在圓裡） ---------- */
+var W_WATER='<rect x="-60" y="-60" width="120" height="120" fill="#A3C4BE"/>',W_SOIL='<rect x="-60" y="-60" width="120" height="120" fill="#E9DDBE"/>';
+function sprout(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')"><path d="M0 0V-14M0 0L-4 5M0 0L3 6M0 0L1 7" stroke="#8C6E4A" stroke-width="1.2" stroke-linecap="round" fill="none"/>'+pan(0,-16,.42)+'</g>'}
+var WORDS={
+  'water plant':['This plant’s leaves float on water. Its fruit, the <b>water caltrop</b>, grows underneath.',W_WATER+'<rect x="-60" y="-8" width="120" height="70" fill="#8DB7B4"/><path d="M-60 -8H60" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><g transform="scale(1 .42) translate(0 -22)">'+pan(0,0,2.1)+'</g><path d="M0 -6Q-6 10 -14 20M0 -6Q6 10 14 22" stroke="#6E8F55" stroke-width="2" fill="none"/>'+lj(-16,26,1.15,RIPE)+lj(16,28,1.15,RED)],
+  'bat-shaped':['Like a bat with wings spread. Guantian’s signs look like bats and like caltrops too!',W_SOIL+bat(0,4,1.35)],
+  'Chianan Irrigation Canal':['A long waterway that brings water from <b>Wushantou Reservoir</b> to farms.',
+    '<rect x="-60" y="-60" width="120" height="120" fill="#B9D38F"/><path d="M-50 -16H50M-50 16H50M-16 -50V50M16 -50V50" stroke="#9FBE74" stroke-width="2"/><path d="M60 -46Q20 -40 6 -10Q-8 22 -60 30" stroke="#5E9FC2" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M40 -40Q20 -34 10 -16" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/>'],
+  'nursery pond':['A small pool for raising <b>seedlings</b> until they’re ready for the field. Its Taiwanese name is tsai-á-khut.',W_SOIL+'<ellipse cx="0" cy="6" rx="44" ry="26" fill="#A3C4BE" stroke="#B49A62" stroke-width="2.4"/>'+pan(-20,4,.62)+pan(2,-4,.62)+pan(22,10,.62)+pan(-2,20,.5)],
+  'bamboo strip':['A thin sliver of bamboo. Grandma uses it to tuck <b>seedling</b> roots into mud.',W_WATER+'<rect x="-60" y="20" width="120" height="40" fill="#8A7558"/><path d="M-60 20H60" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>'+sprout(-4,28,2.3)+'<path d="M40 -46L0 26" stroke="#C9A866" stroke-width="5" stroke-linecap="round"/><path d="M39 -46L1 24" stroke="#E4CC92" stroke-width="1.4" stroke-linecap="round"/>'],
+  'rosette':['A ring of leaves that floats on the water like a plate.',W_WATER+pan(0,0,2.75,'flower')],
+  'leaf stalk':['The stalk that holds a leaf. Air inside keeps it afloat like a balloon.',W_WATER+'<path d="M-60 -18H60" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><path d="M0 50V6" stroke="#6E8F55" stroke-width="3"/><ellipse cx="0" cy="-2" rx="7" ry="13" fill="#8CC064" stroke="#3F7A2C" stroke-width="1.6"/><path d="M0 -14L22 -22L0 -30L-22 -22Z" fill="#6AAA48" stroke="#3F7A2C" stroke-width="1.6" stroke-linejoin="round"/><path d="M-3 -6Q-4 0 -2 5" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" fill="none" stroke-linecap="round"/>'],
+  'jacana':['A bird with long legs and toes that walks on floating leaves. Also called the <b>caltrop bird</b>.',W_WATER+pan(-30,40,1.3)+pan(24,46,1.1)+jac(-8,34,1.55)],
+  'caltrop bird':['Another name for the <b>jacana</b>. It often lives in caltrop fields and nests on the leaves.',W_WATER+pan(-30,40,1.3)+pan(24,46,1.1)+jac(-8,34,1.55)],
+  'waders':['Waterproof pants with boots attached. They keep your clothes dry in water.',W_WATER+'<path d="M-60 34H60" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>'+ama(-6,34,1.75)],
+  'harvest basin':['A floating aluminum bowl tied to the picker’s waist for collecting caltrops.',W_WATER+'<ellipse cx="0" cy="-4" rx="40" ry="13" fill="#DADFE3" stroke="#8F969C" stroke-width="2"/><path d="M-40 -4L-32 20H32L40 -4" fill="#C8CDD2" stroke="#8F969C" stroke-width="2" stroke-linejoin="round"/><ellipse cx="0" cy="-4" rx="34" ry="9" fill="#B9BFC4"/>'+lj(-14,-6,1.1,RIPE)+lj(8,-8,1.1,RED)+lj(20,-3,1,RIPE)],
+  'water sorting':['Pour fruit into water. Firm ones <b>sink</b> and are good for boiling. Tender ones <b>float</b>.',W_SOIL+'<path d="M-36 -30H36L30 40H-30Z" fill="#B7D8E2" stroke="#7E9DAA" stroke-width="2.4" stroke-linejoin="round"/><path d="M-34 -18Q-17 -22 0 -18T34 -18" stroke="#fff" stroke-width="2" fill="none"/>'+lj(-14,-20,1.05,YOUNG)+lj(14,-19,1.05,YOUNG)+lj(-12,30,1.05,RIPE)+lj(13,31,1.05,RIPE)],
+  'kernels':['The white part inside the shell that you can eat.',W_SOIL+ljOpen(0,2,2.5)]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0": [["Guantian District", "Guantian District, Tainan"]], "1": [["Wushantou Reservoir", "Wushantou Reservoir"], ["Chianan Irrigation Canal", "Chianan Irrigation Canal"]], "4": [["Jacana Ecology Education Park", "Jacana Ecology Education Park"]], "6": [["Caltrop stalls on Highway 1", "Guantian water caltrop Highway 1 Taiwan"]]};
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-lingjiao';
+var NOTE='For grown-ups: The map, waterways, fields and stall are sketches, not to scale. Harvest dates and yields vary. Please keep out of farm fields.<br>Sources: Smile Taiwan, A Home for the Jacana (Wu Ke-wei and Tsai Yu-jou), on Guantian’s leading crop, Hulu Pond around 1770, the 1980s move to paddies, the 1983 crop plan, nurseries, bamboo planting, hand harvesting in waders with basins, picking rounds, ripeness, sorting, freezing and signs. Liberty Times and Ministry of Agriculture on irrigation. Executive Yuan and Ministry of Culture on the 1920–30 reservoir and canal. Agricultural Knowledge Portal, Aquatic Plants Handbook, on leaves and flowers. CommonWealth and Guantian festival news on recipes. PTS on shelling and charcoal, Global Views on charcoal. PTS, Smile Taiwan and Liberty Times on jacanas, protection, nesting and rewards.';
+
+
+var GAMES={
+  start:function(area){setScene(idCard('water caltrop','Fruit that grows underwater',lj(128,104,4.6,RED)+ljOpen(262,122,3),[['Two horns',58,64,62,100],['Hard red shell',112,166,118,132],['White kernel',262,80,262,114]]));var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：兩根手指張開放大，跟著水從Wushantou Reservoir流到Farm */
+  zoom:function(area,i,l){
+    var Z=[[1,160,95],[3.2,74,131],[9,73,136]],at=0,busy=false,done=false,v=[1,160,95],raf=0;
+    var w='<rect x="-400" y="-300" width="1200" height="800" fill="#E5DDBF"/>'+
+      '<ellipse cx="300" cy="6" rx="64" ry="28" fill="#BCD196"/><ellipse cx="226" cy="0" rx="46" ry="18" fill="#C8DBA4"/>'+
+      '<path d="M200 40Q220 18 255 24Q290 14 304 38Q312 62 292 80Q268 98 238 90Q214 96 204 78Q190 60 200 40Z" fill="#7CC7E0"/><path d="M198 70L210 88" stroke="#B5AFA3" stroke-width="4" stroke-linecap="round"/>'+
+      '<path d="M206 86Q186 100 160 104Q120 108 96 118Q70 126 40 128Q20 129 -60 131" stroke="#6BB7D6" stroke-width="6" fill="none" stroke-linecap="round"/>';
+    var r=rnd(9);
+    for(var gx=-70;gx<260;gx+=22)for(var gy=138;gy<330;gy+=16){
+      var isT=gx===62&&gy===138;
+      w+='<rect '+(isT?'id="tf" ':'')+'x="'+gx+'" y="'+gy+'" width="20" height="14" rx="1.5" fill="'+(isT||r()<.45?'#CDB98A':'#B9D58A')+'" stroke="#EFE6CF" stroke-width="1"/>';
+    }
+    // 稻子剛收完：田裡一點一點的稻頭
+    for(var k=0;k<14;k++)w+='<circle class="stub" cx="'+f1(64+(k%7)*2.6)+'" cy="'+f1(141+Math.floor(k/7)*5+(k%2))+'" r=".45" fill="#9C8456"/>';
+    w+='<path id="br" d="M73 125V137.6" stroke="#6BB7D6" stroke-width="1.6"/><path id="flow" d="M73 125V137.6" stroke="#fff" stroke-width=".6" stroke-dasharray="1 1.4" opacity="0"/>'+
+      '<rect id="gt" x="71.4" y="136.4" width="3.2" height="2" rx=".4" fill="#9A7A48"/>'+
+      '<g transform="translate(120 128)"><rect x="-6" y="-6" width="12" height="7" fill="#F3EAD9" stroke="#C9B89A" stroke-width=".6"/><path d="M-7 -6L0 -10L7 -6Z" fill="#C0583F"/></g>'+
+      '<ellipse cx="30" cy="116" rx="9" ry="6" fill="#9CC08A"/><ellipse cx="150" cy="120" rx="7" ry="5" fill="#9CC08A"/>';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E5DDBF;overflow:visible"><rect x="-400" y="150" width="1200" height="100" fill="#E5DDBF"/><g id="w">'+w+'</g><g id="ov"></g><circle id="ring" r="26" fill="none" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="6 5"/></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),W=svg.querySelector('#w'),ov=svg.querySelector('#ov'),ring=svg.querySelector('#ring');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function scr(x,y){return [(x-v[1])*v[0]+160,(y-v[2])*v[0]+95]}
+    function lab(t,x,y,c){return '<text x="'+f1(x)+'" y="'+f1(y)+'" font-size="15" font-weight="700" fill="'+(c||'#6C2024')+'" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">'+t+'</text>'}
+    // 每一層要看的東西
+    var LB=[[['Wushantou',245,58,'#2E7FA0'],['Chianan Canal',150,120,'#2E7FA0'],['Fields',76,182]],[['Chianan Canal',220,62,'#2E7FA0'],['Canal',204,102,'#2E7FA0'],['Farm',154,178]],[['Gate',206,100],['Farm',160,170]]];
+    var RG=[[74,140,30],[73,138,9]];
+    function setW(){W.setAttribute('transform','translate(160 95) scale('+f1(v[0]*100)/100+') translate('+f1(-v[1])+' '+f1(-v[2])+')')}
+    function deco(){
+      ov.innerHTML=LB[at].map(function(t){return lab(t[0],t[1],t[2],t[3])}).join('');
+      if(at<2){var c=scr(RG[at][0],RG[at][1]);ring.setAttribute('cx',f1(c[0]));ring.setAttribute('cy',f1(c[1]));ring.setAttribute('r',f1(Math.max(24,RG[at][2]*v[0])));ring.style.display=''}else ring.style.display='none';
+    }
+    function zoomIn(){
+      if(busy||done||at>=2)return;busy=true;ov.innerHTML='';ring.style.display='none';
+      var from=v.slice(),to=Z[at+1],t0=performance.now(),D=reduce?1:900;
+      (function f(now){var q=Math.min(1,(now-t0)/D),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
+        v=[Math.exp(Math.log(from[0])+(Math.log(to[0])-Math.log(from[0]))*e),from[1]+(to[1]-from[1])*e,from[2]+(to[2]-from[2])*e];setW();
+        if(q<1){raf=requestAnimationFrame(f);return}
+        at++;busy=false;deco();bar.style.width=(at/3*100)+'%';
+        if(at===1)say(msg,'A <b>small canal</b> branches off to Grandma’s field. Zoom in again.');
+        else fill();
+      })(t0);
+    }
+    function fill(){
+      done=true;say(msg,'Grandma opens the <b>gate</b>. Here comes the water…');
+      var gt=svg.querySelector('#gt'),tf=svg.querySelector('#tf'),fl=svg.querySelector('#flow'),t0=performance.now();
+      gt.setAttribute('y','134.6');fl.setAttribute('opacity','1');
+      (function f(now){var q=Math.min(1,(now-t0)/(reduce?1:1800));fl.setAttribute('stroke-dashoffset',f1(-now/120));
+        var a=[205,185,138],b=[140,203,224];tf.setAttribute('fill','rgb('+a.map(function(c,k){return Math.round(c+(b[k]-c)*q)}).join(',')+')');
+        svg.querySelectorAll('.stub').forEach(function(d){d.setAttribute('opacity',String(1-q))});
+        if(q<1){raf=requestAnimationFrame(f);return}
+        bar.style.width='100%';ov.innerHTML=lab('Gate',206,100)+lab('Water’s flowing in',160,170,'#2E7FA0');
+        say(msg,l.win);quiz(area,l,function(){finish(i)});
+      })(t0);
+    }
+    loops.push(function(){cancelAnimationFrame(raf)});
+    // 兩根手指張開；也可以點兩下、滾輪往上
+    var pts={},d0=0,lastT=0,lastP=null;
+    svg.style.touchAction='none';
+    function dist(){var a=Object.keys(pts).map(function(k){return pts[k]});return a.length<2?0:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}
+    svg.addEventListener('pointerdown',function(e){
+      pts[e.pointerId]={x:e.clientX,y:e.clientY};
+      var n=Object.keys(pts).length;
+      if(n===2){d0=dist();return}
+      if(n===1){var now=performance.now();if(lastP&&now-lastT<400&&Math.hypot(e.clientX-lastP.x,e.clientY-lastP.y)<40){lastT=0;zoomIn();return}lastT=now;lastP={x:e.clientX,y:e.clientY}}
+    });
+    svg.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;pts[e.pointerId]={x:e.clientX,y:e.clientY};if(d0>0){var d=dist();if(d>d0*1.3){d0=0;zoomIn()}}});
+    ['pointerup','pointercancel','pointerleave'].forEach(function(t){svg.addEventListener(t,function(e){delete pts[e.pointerId];if(Object.keys(pts).length<2)d0=0})});
+    svg.addEventListener('wheel',function(e){e.preventDefault();if(e.deltaY<0)zoomIn()},{passive:false});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Map. Press Enter to zoom in');
+    svg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='+'){e.preventDefault();zoomIn()}});
+    later(function(){if(at===0&&!busy)say(msg,'<b>Slowly spread</b> two fingers on the red circle or <b>double-click</b> inside it.')},8000);
+    setW();deco();
+  },
+
+  /* 第 2 關：照間隔種water caltrop苗，長大的葉子不能疊在一起 */
+  space:function(area,i,l){
+    var N=7,MIN=50,R=25,P=[],done=false,raf=0,box=[46,42,274,146];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#CDB680"><rect x="30" y="26" width="260" height="136" rx="12" fill="#A3C4BE" stroke="#B49A62" stroke-width="3"/>'+
+      '<path d="M50 60q8 -4 16 0M200 120q8 -4 16 0M120 140q8 -4 16 0M230 50q8 -4 16 0" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+
+      '<rect x="-400" y="162" width="1200" height="80" fill="#CDB680"/>'+
+      '<ellipse cx="244" cy="176" rx="30" ry="8" fill="#8FC7D6"/>'+pan(230,175,.34)+pan(244,173,.34)+pan(258,176,.34)+
+      '<text x="190" y="182" font-size="13" font-weight="700" fill="#6C2024" text-anchor="end" stroke="#CDB680" stroke-width="3" paint-order="stroke">nursery pond</text>'+
+      '<g id="pl"></g><g id="fx"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pl=svg.querySelector('#pl'),fx=svg.querySelector('#fx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(g){pl.innerHTML=P.map(function(p){return '<circle cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" r="'+R+'" fill="#fff" fill-opacity="'+(g?0:.12)+'" stroke="#3F7A2C" stroke-width="1.4" stroke-dasharray="4 4" opacity="'+(g?1-g:1)+'"/>'+pan(p.x,p.y,.5+(g||0)*1.35)}).join('')}
+    function plant(p){
+      if(done)return;
+      if(p.x<box[0]||p.x>box[2]||p.y<box[1]||p.y>box[3]){say(msg,'Plant <b>in the water</b>.',1);return}
+      var c=null;P.forEach(function(q){if(Math.hypot(q.x-p.x,q.y-p.y)<MIN)c=q});
+      if(c){fx.innerHTML='<circle cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" r="'+R+'" fill="#DB2E27" fill-opacity=".18" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>';later(function(){fx.innerHTML=''},700);
+        say(msg,'Too close! Leave <b>more room</b> for the leaves.',1);return}
+      P.push({x:p.x,y:p.y});draw();bar.style.width=(P.length/N*100)+'%';
+      fx.innerHTML='<path d="M'+f1(p.x+4)+' '+f1(p.y-26)+'L'+f1(p.x+1)+' '+f1(p.y-2)+'" stroke="#B08A55" stroke-width="2.6" stroke-linecap="round"/>';later(function(){fx.innerHTML=''},350);
+      if(P.length>=N){grow();return}
+      say(msg,P.length===1?'One bunch! The dotted circle shows how big it’ll grow.':'Planted '+P.length+' bunches. Just '+(N-P.length)+' to go.');
+    }
+    function grow(){
+      done=true;say(msg,'All seven planted! A few weeks later…');var t0=performance.now()+500;
+      (function f(now){var q=Math.max(0,Math.min(1,(now-t0)/(reduce?1:1600)));draw(q*q*(3-2*q));if(q<1){raf=requestAnimationFrame(f);return}
+        later(function(){say(msg,l.win);finish(i)},400)})(performance.now());
+      loops.push(function(){cancelAnimationFrame(raf)});
+    }
+    svg.addEventListener('pointerdown',function(e){plant(toSvg(svg,e))});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Field. Press Enter to plant a bunch');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();
+      for(var y=50;y<=146;y+=48)for(var x=52+(y===98?27:0);x<=270;x+=54){var ok=!P.some(function(q){return Math.hypot(q.x-x,q.y-y)<MIN});if(ok){plant({x:x,y:y});return}}}});
+    later(function(){if(!P.length&&!done)say(msg,'Tap the light blue water to plant a bunch.')},8000);
+  },
+
+  /* 第 3 關：往上滑掀開rosette，看看Underwater */
+  lift:function(area,i,l){
+    var X=[64,160,256],SY=100,UP=72,up=[0,0,0],cnt=0,done=false,held=-1,y0=0,dy=0,raf=0;
+    var LB=[['Puffy stalk','Like a balloon'],['Flowers','Above water'],['Fruit','Underwater']];
+    var SAY=['Look! Air fills the <b>leaf stalk</b> like a balloon.','A <b>tiny flower</b> with four petals! Fruit grows when it fades.','Found a <b>water caltrop</b>! It hangs underwater and turns purplish red as it ripens.'];
+    function plant(k){
+      var h='',L=[-30,-20,-9,9,20,30];
+      L.forEach(function(lx){var bx=f1(lx*.62);h+='<path d="M'+lx+' 0Q'+f1(lx*.7)+' 12 '+f1(lx*.12)+' 24" stroke="#7FA65A" stroke-width="1.6" fill="none"/><ellipse cx="'+bx+'" cy="9" rx="'+(k===0?3.6:2.6)+'" ry="'+(k===0?6:5.2)+'" fill="#A7C878" stroke="#6F944C" stroke-width=".8" transform="rotate('+f1(-lx*1.1)+' '+bx+' 9)"/>'});
+      h+='<path d="M0 24V96" stroke="#7A8A4E" stroke-width="2.4"/>';
+      if(k===1)h+=lj(-8,30,.6,'#8FA65A')+lj(9,33,.55,'#8FA65A');
+      if(k===2)h+=lj(-12,30,1.15,RIPE)+lj(12,32,1.1,RED)+lj(0,41,1.05,RIPE);
+      for(var j=-3;j<=3;j++)h+='<path d="M'+(j*10-8)+' 1Q'+(j*10)+' '+(j?-8:-11)+' '+(j*10+8)+' 1Z" fill="'+(j%2?LEAF:'#6AAA48')+'" stroke="'+LEAF2+'" stroke-width=".7"/>';
+      h+=k===1?flower(-15,-4,1.5)+flower(13,-5,1.5)+flower(0,-7,1.2):flower(14,-4,1.1);
+      return h;
+    }
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E4F1F4">';
+    X.forEach(function(x,k){s+='<g class="pl" transform="translate('+x+' '+SY+') scale(1.5)">'+plant(k)+'</g>'});
+    s+='<rect x="-400" y="'+SY+'" width="1200" height="200" fill="#6E9C8A"/><path d="M-400 '+(SY+.5)+'H720" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/>'+
+      '<path d="M30 170q8 -4 16 0M140 176q8 -4 16 0M230 168q8 -4 16 0" stroke="#fff" stroke-opacity=".3" stroke-width="1.6" fill="none" stroke-linecap="round"/><g id="lb"></g><g id="ar"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),G=svg.querySelectorAll('.pl'),lb=svg.querySelector('#lb'),ar=svg.querySelector('#ar');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function setT(k,d){G[k].setAttribute('transform','translate('+X[k]+' '+f1(SY+d)+') scale(1.5)')}
+    function arrows(){ar.innerHTML=X.map(function(x,k){return up[k]?'':'<path d="M'+x+' 70V46M'+(x-6)+' 52L'+x+' 46L'+(x+6)+' 52" stroke="#DB2E27" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>'}).join('')}
+    function labels(){var h='';X.forEach(function(x,k){if(!up[k])return;h+='<text x="'+x+'" y="'+(SY+28)+'" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" stroke="#3E5E50" stroke-width="3" paint-order="stroke">'+LB[k][0]+'</text><text x="'+x+'" y="'+(SY+46)+'" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" stroke="#3E5E50" stroke-width="3" paint-order="stroke">'+LB[k][1]+'</text>'});lb.innerHTML=h}
+    function anim(k,from,to,then){var t0=performance.now();cancelAnimationFrame(raf);(function f(now){var q=Math.min(1,(now-t0)/(reduce?1:260));setT(k,from+(to-from)*q*(2-q));if(q<1)raf=requestAnimationFrame(f);else if(then)then()})(t0)}
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function open(k){
+      up[k]=1;cnt++;bar.style.width=(cnt/3*100)+'%';arrows();labels();
+      if(cnt>=3){done=true;say(msg,SAY[k]);later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1200)}
+      else say(msg,SAY[k]+'Lift another rosette.');
+    }
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=-1;var bd=48;X.forEach(function(x,k){if(!up[k]&&Math.abs(p.x-x)<bd&&p.y>30&&p.y<180){bd=Math.abs(p.x-x);held=k}});y0=p.y;dy=0;return}
+      if(held<0)return;
+      if(t==='move'){dy=Math.max(-UP,Math.min(0,p.y-y0));setT(held,dy);return}
+      if(t==='up'){var k=held;held=-1;
+        if(dy<-24)anim(k,dy,-UP,function(){open(k)});
+        else{anim(k,dy,0);if(dy>-4)say(msg,'Hold the leaves and <b>swipe up</b> to lift them.',1)}}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Field. Press Enter to lift a rosette');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var k=up.indexOf(0);if(k>=0){setT(k,-UP);open(k)}}});
+    later(function(){if(!cnt&&!done)say(msg,'Hold a rosette and <b>swipe up</b> as if lifting it out of the water.')},8000);
+    arrows();
+  },
+
+  /* 第 4 關：拖著jacana爸爸，把 4 隻小jacana帶回Nest躲雨 */
+  herd:function(area,i,l){
+    var dad={x:70,y:104},C=[{x:214,y:66},{x:256,y:134},{x:116,y:150},{x:156,y:58}],NEST={x:182,y:118},held=false,done=false,fol=[],raf=0,last=0,face=1,warned=0;
+    var r=rnd(4),s='<svg class="mini" viewBox="0 0 320 190" style="background:#82BCC8"><rect x="-400" y="1" width="1200" height="260" fill="#82BCC8"/>';
+    [[40,60,1],[96,40,.9],[120,96,1.2],[200,40,1],[262,70,1.1],[290,120,.9],[226,150,1.1],[160,160,1],[70,140,1.1],[30,110,.9],[148,104,.9],[214,100,.8],[262,170,.9],[100,180,.9],[56,98,1.1],[244,108,.8],[176,78,.8]].forEach(function(p){s+=pan(p[0],p[1],p[2])});
+    s+=pan(NEST.x,NEST.y,1.5)+'<ellipse cx="'+NEST.x+'" cy="'+(NEST.y+1)+'" rx="11" ry="4.5" fill="#C9AE7A" stroke="#9A7A48" stroke-width="1.6" stroke-dasharray="3 2"/>'+
+      '<circle id="nr" cx="'+NEST.x+'" cy="'+(NEST.y-6)+'" r="26" fill="none" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="6 5"/>'+
+      '<text x="'+NEST.x+'" y="'+(NEST.y+30)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">Nest</text>'+
+      '<g id="cs"></g><g id="dd"></g><g id="rain"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cs=svg.querySelector('#cs'),dd=svg.querySelector('#dd'),rain=svg.querySelector('#rain');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var cg=C.map(function(c){var g=document.createElementNS(NS,'g');g.innerHTML=jchick(0,0,1.7);cs.appendChild(g);return g});
+    dd.innerHTML='<g id="dg">'+jac(0,0,1.6)+'</g>';var dg=dd.querySelector('#dg');
+    var drops=[];for(var k=0;k<34;k++){var p=document.createElementNS(NS,'path');p.setAttribute('stroke','#E8F3F7');p.setAttribute('stroke-width','1.4');p.setAttribute('stroke-linecap','round');p.setAttribute('opacity','.8');rain.appendChild(p);drops.push({x:Math.random()*340-10,y:Math.random()*190,v:150+Math.random()*90,el:p})}
+    function step(now){
+      var dt=Math.min(60,now-last)/1000;last=now;
+      drops.forEach(function(d){d.y+=d.v*dt*(done?1.6:1);if(d.y>200)d.y=-10;d.el.setAttribute('d','M'+f1(d.x)+' '+f1(d.y)+'l-2 7')});
+      if(!done){
+        C.forEach(function(c,k){if(!c.f&&Math.hypot(c.x-dad.x,c.y-dad.y)<38){c.f=1;fol.push(c);bar.style.width=(fol.length/5*100)+'%';
+          say(msg,fol.length<4?'Dad has '+fol.length+' of 4 chicks following him!':'All four! Hurry back to the <b>nest</b> in the dotted red circle.')}});
+        fol.forEach(function(c,k){var t=k?fol[k-1]:dad,d=Math.hypot(t.x-c.x,t.y-c.y);if(d>24){var m=(d-24)*Math.min(1,dt*7);c.x+=(t.x-c.x)/d*m;c.y+=(t.y-c.y)/d*m}});
+        var inN=Math.hypot(dad.x-NEST.x,dad.y-NEST.y)<26;
+        if(inN&&fol.length===4)complete();
+        else if(inN&&!warned){warned=1;say(msg,'Oh no! '+(4-fol.length)+' still out in the rain!',1)}
+        else if(!inN)warned=0;
+      }
+      C.forEach(function(c,k){var wob=c.f||done?0:Math.sin(now/260+k*2)*1.2;cg[k].setAttribute('transform','translate('+f1(c.x+wob)+' '+f1(c.y)+')')});
+      dg.setAttribute('transform','translate('+f1(dad.x)+' '+f1(dad.y)+') scale('+(face>0?-1:1)+' 1)');
+      raf=requestAnimationFrame(step);
+    }
+    function complete(){
+      done=true;bar.style.width='100%';dad.x=NEST.x;dad.y=NEST.y;face=-1;svg.querySelector('#nr').style.display='none';
+      [[-16,8],[-6,10],[6,10],[16,8]].forEach(function(o,k){C[k].x=NEST.x+o[0];C[k].y=NEST.y+o[1]});
+      cg.forEach(function(g){g.innerHTML=jchick(0,0,1.35)});
+      dg.innerHTML=jac(0,0,1.6,'shelter');say(msg,'Dad spreads his wings…');
+      later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1500);
+    }
+    last=performance.now();raf=requestAnimationFrame(step);loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=Math.hypot(p.x-dad.x,p.y-(dad.y-26))<42;if(!held)say(msg,'Drag <b>Dad</b>. Look for a long black tail and a yellow neck.',1);return}
+      if(!held)return;
+      if(t==='move'){var nx=Math.max(34,Math.min(286,p.x)),ny=Math.max(60,Math.min(172,p.y+22));if(Math.abs(nx-dad.x)>.5)face=nx>dad.x?1:-1;dad.x=nx;dad.y=ny;return}
+      if(t==='up')held=false;
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to guide the chicks home');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();C.forEach(function(c){if(!c.f){c.f=1;fol.push(c)}});complete()}});
+    later(function(){if(!fol.length&&!done)say(msg,'<b>Hold Dad</b> and drag him near a chick. It’ll follow.')},8000);
+  },
+
+  /* 第 5 關：壓一壓water caltrop的尖角，壓不動的才是熟的 */
+  press:function(area,i,l){
+    var N=6,n=0,round=0,done=false,busy=false,items=[],raf=0,tried=0;
+    var POS=[[100,64],[160,42],[220,64],[106,114],[160,130],[214,114]],HUB=[160,86];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#7FB5C2"><rect x="-400" y="152" width="1200" height="100" fill="#7FB5C2"/>'+
+      '<g id="pl"></g><path d="M112 166H208L202 196H118Z" fill="#C8CDD2" stroke="#8F969C" stroke-width="1.6"/><ellipse cx="160" cy="166" rx="48" ry="9" fill="#DADFE3" stroke="#8F969C" stroke-width="1.6"/><g id="inb"></g>'+
+      '<text x="240" y="182" font-size="14" font-weight="700" fill="#fff" stroke="#3E6E7A" stroke-width="3" paint-order="stroke">Basin</text><g id="fx"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pl=svg.querySelector('#pl'),inb=svg.querySelector('#inb'),fx=svg.querySelector('#fx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function setup(){
+      // 翻過來的rosette：中間是莖，leaf stalk往外長，water caltrop掛在中間附近
+      var h='<g transform="translate('+HUB[0]+' '+HUB[1]+') scale(5.2 4.4)">';
+      for(var k=0;k<12;k++)h+='<path d="M0 -3L4.6 -10L0 -16.5L-4.6 -10Z" fill="'+(k%2?'#A3C982':'#B4D494')+'" stroke="#7FA65A" stroke-width=".25" stroke-linejoin="round" transform="rotate('+(k*30)+')"/><path d="M0 -3V-15" stroke="#C08A7A" stroke-width=".35" transform="rotate('+(k*30)+')"/>';
+      for(var j=0;j<8;j++)h+='<path d="M0 -1L3.4 -6L0 -10L-3.4 -6Z" fill="#BEDA9E" stroke="#7FA65A" stroke-width=".25" transform="rotate('+(j*45+22)+')"/>';
+      h+='</g><circle cx="'+HUB[0]+'" cy="'+HUB[1]+'" r="9" fill="#8E9A5A"/>';
+      pl.innerHTML=h;
+      var ripe=[0,1,2,3,4,5].sort(function(){return Math.random()-.5}).slice(0,3);items=[];
+      POS.forEach(function(p,k){var g=document.createElementNS(NS,'g');var it={x:p[0],y:p[1],ripe:ripe.indexOf(k)>=0,el:g,gone:0};
+        g.innerHTML='<path d="M'+HUB[0]+' '+HUB[1]+'L'+p[0]+' '+(p[1]-12)+'" stroke="#7F8A4E" stroke-width="1.6"/><g class="lj" transform="translate('+p[0]+' '+p[1]+')">'+lj(0,0,1.6,it.ripe?RIPE:YOUNG)+'</g>';
+        pl.appendChild(g);items.push(it)});
+    }
+    function bend(it,b){var g=it.el.querySelector('.lj');g.querySelector('.hl').setAttribute('transform','rotate('+f1(-b)+' -6 -1.5)');g.querySelector('.hr').setAttribute('transform','rotate('+f1(b)+' 6 -1.5)')}
+    function press(it){
+      if(busy||done||it.gone)return;busy=true;tried++;var t0=performance.now(),lj0=it.el.querySelector('.lj');
+      fx.innerHTML='<circle cx="'+it.x+'" cy="'+(it.y-6)+'" r="16" fill="#fff" fill-opacity=".35"/>';later(function(){fx.innerHTML=''},300);
+      if(!it.ripe){
+        (function f(now){var q=Math.min(1,(now-t0)/(reduce?1:480));bend(it,Math.sin(q*Math.PI)*32);if(q<1){raf=requestAnimationFrame(f);return}busy=false})(t0);
+        it.el.style.opacity='.75';
+        say(msg,tried<3?'The horn <b>bends</b>. Leave it to ripen.':'Soft tips again. This one needs more time too.',1);return}
+      say(msg,'Firm and <b>ripe</b>! Into the basin it goes.');
+      var tx=134+(n%6)*10,ty=172-(n%2)*3;
+      (function f(now){var q=Math.min(1,(now-t0)/(reduce?1:700));
+        if(q<.3){lj0.setAttribute('transform','translate('+f1(it.x+Math.sin(q*60)*1.6)+' '+it.y+')')}
+        else{var e=(q-.3)/.7,x=it.x+(tx-it.x)*e,y=it.y+(ty-it.y)*e-30*Math.sin(Math.PI*e);lj0.setAttribute('transform','translate('+f1(x)+' '+f1(y)+') scale('+f1(1-.45*e)+')')}
+        if(q<1){raf=requestAnimationFrame(f);return}
+        it.gone=1;it.el.remove();inb.insertAdjacentHTML('beforeend',lj(tx,ty,.85,RIPE));n++;bar.style.width=(n/N*100)+'%';busy=false;
+        if(n>=N){done=true;say(msg,l.win);finish(i)}
+        else if(n===3){busy=true;say(msg,'That’s all the ripe ones here. Flip the next rosette!');later(function(){round++;setup();busy=false},900)}
+      })(t0);
+    }
+    loops.push(function(){cancelAnimationFrame(raf)});
+    svg.addEventListener('pointerdown',function(e){var p=toSvg(svg,e),best=null,bd=30;items.forEach(function(it){if(it.gone)return;var d=Math.hypot(it.x-p.x,it.y-p.y);if(d<bd){bd=d;best=it}});if(best)press(best)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to pick a ripe caltrop');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var it=items.filter(function(x){return x.ripe&&!x.gone})[0];if(it)press(it)}});
+    later(function(){if(!tried&&!done)say(msg,'Tap a fruit and Grandma will <b>press</b> the horns.')},8000);
+    setup();
+  },
+
+  /* 第 6 關：把harvest basin往右拖倒進水桶，沉下去的是硬的、浮起來的是嫩的 */
+  pour:function(area,i,l){
+    var ang=0,held=false,sx=0,sy=0,done=false,raf=0,PV=[134,90],L=[];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EAD8">'+
+      '<rect x="196" y="40" width="100" height="40" fill="#C98A4E" stroke="#8A5A2E" stroke-width="1.4"/><path d="M190 40H302L292 28H200Z" fill="#E8C27A" stroke="#B88A4A" stroke-width="1.2"/>'+bat(246,30,1.5)+
+      '<rect x="-400" y="152" width="1200" height="100" fill="#D9CBB0"/>'+
+      '<path d="M58 120V152M118 120V152M50 120H126" stroke="#8A6A48" stroke-width="5" stroke-linecap="round"/>'+
+      '<g id="bk"><path d="M42 90H134L126 118Q88 126 50 118Z" fill="#C8CDD2" stroke="#8F969C" stroke-width="1.8"/><ellipse cx="88" cy="90" rx="46" ry="9" fill="#DADFE3" stroke="#8F969C" stroke-width="1.8"/><g id="pile">'+
+        [[62,88,RIPE],[80,86,RED],[98,87,RIPE],[116,89,RIPE],[70,94,RIPE],[90,94,RED],[110,95,RIPE],[86,80,RIPE],[104,81,RED]].map(function(p){return lj(p[0],p[1],1,p[2])}).join('')+'</g></g>'+
+      '<path d="M148 84H294L286 168Q221 178 156 168Z" fill="#5E9FC4" stroke="#3F7FA6" stroke-width="2"/><g id="ls"></g>'+
+      '<path d="M151 98H291L284 166Q221 175 158 166Z" fill="#A8D6EA" fill-opacity=".55"/><g id="sw"></g><g id="tx"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bk=svg.querySelector('#bk'),pile=svg.querySelector('#pile'),ls=svg.querySelector('#ls'),sw=svg.querySelector('#sw'),tx=svg.querySelector('#tx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function setA(a){ang=a;bk.setAttribute('transform','rotate('+f1(a)+' '+PV[0]+' '+PV[1]+')');bar.style.width=(Math.min(1,a/60)*40)+'%'}
+    function lab(t,x,y){return '<text x="'+x+'" y="'+y+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">'+t+'</text>'}
+    function pour(){
+      done=true;setA(Math.max(ang,64));pile.style.display='none';say(msg,'Splash! Grandma stirs the water with a ladle…');
+      // 9 顆water caltrop：6 顆紫黑色的「硬的」會沉下去，3 顆紫紅色的「嫩的」會浮起來
+      var K9=[1,0,0,1,0,0,1,0,0];
+      K9.forEach(function(f,k){L.push({fl:f,x0:136,y0:90,x1:174+k*12,ty:f?100:154+(k%2)*6,sx:172+((k*5)%9)*12,c:f?RED:RIPE})});
+      var t0=performance.now();
+      (function f(now){var q=(now-t0)/(reduce?1:3600),h='';
+        L.forEach(function(o,k){var x,y,a=(now-t0)/300+k;
+          var qd=Math.min(1,Math.max(0,(q*3600-k*60)/600));
+          if(q<.28){x=o.x0+(o.x1-o.x0)*qd;y=o.y0+(124-o.y0)*qd-24*Math.sin(Math.PI*qd)}
+          else if(q<.62){var e=(q-.28)/.34;x=o.x1+Math.cos(a)*18*(1-e*.4);y=128+Math.sin(a)*8}
+          else{var e2=Math.min(1,(q-.62)/.3),xs=o.x1+Math.cos(a)*10*(1-e2);x=xs+(o.sx-xs)*e2;y=128+(o.ty-128)*e2+(o.fl&&e2>=1?Math.sin(now/300+k)*1.2:0)}
+          h+=lj(x,y,1,o.c)});
+        ls.innerHTML=h;
+        sw.innerHTML=q>.28&&q<.66?'<ellipse cx="218" cy="128" rx="'+f1(40+Math.sin(now/120)*4)+'" ry="14" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="10 8" stroke-dashoffset="'+f1(-now/20)+'"/><path d="M218 70L'+f1(218+Math.cos(now/180)*24)+' '+f1(128+Math.sin(now/180)*8)+'" stroke="#8A6A48" stroke-width="3" stroke-linecap="round"/>':'';
+        if(q<.66)bar.style.width=(40+q/.66*40)+'%';
+        if(q>=.92&&!tx.innerHTML){bar.style.width='100%';tx.innerHTML=lab('Float: tender',221,80)+lab('Sink: firm',221,190);say(msg,'Sorted! Firm ones <b>sink</b>. Tender ones <b>float</b>.');
+          later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1400)}
+        raf=requestAnimationFrame(f)})(t0);
+    }
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function back(){var a0=ang,t0=performance.now();(function f(now){var q=Math.min(1,(now-t0)/(reduce?1:300));setA(a0*(1-q));if(q<1)raf=requestAnimationFrame(f)})(t0)}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=p.x>30&&p.x<150&&p.y>56&&p.y<156;sx=p.x;sy=p.y;if(!held)say(msg,'Hold the <b>harvest basin</b> on the left and drag right.',1);return}
+      if(!held)return;
+      if(t==='move'){var a=Math.max(0,Math.min(80,(p.x-sx)*1.1+(sy-p.y)*.5));setA(a);if(a>=60){held=false;pour()}return}
+      if(t==='up'){held=false;if(ang>3){back();say(msg,'Tip it a little farther to spill the fruit.',1)}}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to pour the fruit into the tub');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();pour()}});
+    later(function(){if(!done&&ang<1)say(msg,'Drag the <b>harvest basin</b> toward the tub on the right to tip it over.')},8000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

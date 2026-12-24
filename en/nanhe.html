@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Welcome Mission · Nanhe Canal</title>
+<meta name="description" content="A new official is arriving by boat! Blow the boat to shore, lead him through the stone welcome gate, learn about Tainan’s coming-of-age party at 16, and fetch water at the Great Well.">
+<link rel="canonical" href="https://tainanyo.tw/en/nanhe.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/nanhe.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/nanhe.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/nanhe.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/nanhe.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/nanhe.html">
+<meta property="og:title" content="Welcome Mission · Nanhe Canal">
+<meta property="og:description" content="A new official is arriving by boat! Blow the boat to shore, lead him through the stone welcome gate, learn about Tainan’s coming-of-age party at 16, and fetch water at the Great Well.">
+<meta property="og:image" content="https://tainanyo.tw/img/nanhe.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Welcome Mission · Nanhe Canal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Welcome Mission","url":"https://tainanyo.tw/en/nanhe.html","description":"A new official is arriving by boat! Blow the boat to shore, lead him through the stone welcome gate, learn about Tainan’s coming-of-age party at 16, and fetch water at the Great Well.","inLanguage":"en","image":"https://tainanyo.tw/img/nanhe.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/nanhe.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"府城（臺南市中西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"中西區"},"geo":{"@type":"GeoCoordinates","latitude":22.996,"longitude":120.197}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Welcome Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Picture map of Nanhe Canal"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch eras"><button type="button" data-era="past" aria-pressed="true">Then</button><button type="button" data-era="now" aria-pressed="false">Now</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+function boat(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><path d="M-34 -4H34L26 8H-26Z" fill="#B5794A" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><path d="M-32 0H32" stroke="#E2574C" stroke-width="2"/></g>'}
+// VIP船：大帆船，船頭有船眼，桅杆上掛「VIP」字旗
+function ship(x,y,s,full){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><path class="sail" d="'+(full?'M-20 -72H10Q26 -36 14 0H-24Q-8 -36 -20 -72Z':'M-20 -72H10L14 0H-24Z')+'" fill="#FBEFD6" stroke="#C99A6B" stroke-width="2"/><path d="M-21 -54H12M-22 -36H13M-23 -18H14" stroke="#C99A6B" stroke-width="1.5"/><path d="M-4 -72V-86" stroke="#7A4A2E" stroke-width="2.5"/><path d="M-4 -86H14V-74H-4Z" fill="#E2574C" stroke="#7A4A2E" stroke-width="1.5"/><text x="5" y="-76.5" font-size="9" fill="#fff" text-anchor="middle">VIP</text><path d="M-62 0H62L50 22H-48Z" fill="#B5794A" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><path d="M44 0L66 -12L62 0Z" fill="#B5794A" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><path d="M-60 8H56" stroke="#E2574C" stroke-width="3"/><circle cx="46" cy="10" r="5" fill="#fff" stroke="#7A4A2E" stroke-width="1.5"/><circle cx="47" cy="10" r="2.4" fill="#2B2B2B"/></g>'}
+function temple(x,y,s){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-15" y="-6" width="30" height="16" rx="2" fill="#FFF6E6" stroke="#7A4A2E" stroke-width="2"/><rect x="-5" y="0" width="10" height="10" rx="1" fill="#C0392B"/><path d="M-22 -4Q-15 -6 -13 -14H13Q15 -6 22 -4Z" fill="#E2574C" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><path d="M-15 -14Q0 -17 15 -14M-17 -16L-13 -14M17 -16L13 -14" stroke="#7A4A2E" stroke-width="2" fill="none" stroke-linecap="round"/></g>'}
+function house(x,y,c){return '<g transform="translate('+x+' '+y+')"><rect x="-7" y="-3" width="14" height="9" fill="#FFF6E6" stroke="#C99A6B" stroke-width="1.2"/><path d="M-9 -2L0 -9L9 -2Z" fill="'+c+'" stroke="#9C6B48" stroke-width="1.2" stroke-linejoin="round"/></g>'}
+function tree(x,y){return '<g transform="translate('+x+' '+y+')"><circle r="7" fill="#8CCB82"/><circle cx="-4" cy="2" r="5" fill="#7BC47F"/></g>'}
+function person(x,y,hat,s){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><path d="M-4 -16L-5 0M4 -16L5 0" stroke="#5A3E2B" stroke-width="3.5" stroke-linecap="round"/><rect x="-7" y="-34" width="14" height="20" rx="6" fill="#F3E3C6" stroke="#9C6B48" stroke-width="1.5"/><circle cy="-40" r="7" fill="#F5CFA8"/><circle cx="-2.5" cy="-40" r="1.1" fill="#5A3E2B"/><circle cx="2.5" cy="-40" r="1.1" fill="#5A3E2B"/><path d="M-12 -45L0 -54L12 -45Z" fill="'+hat+'" stroke="#7A4A2E" stroke-width="1.5" stroke-linejoin="round"/></g>'}
+// VIP員：藍袍、黑VIP帽（虛構人物）
+function official(x,y){return '<g transform="translate('+x+' '+y+')"><path d="M-9 -30H9L12 0H-12Z" fill="#5B8DB8" stroke="#2E5F86" stroke-width="1.5" stroke-linejoin="round"/><circle cy="-37" r="7" fill="#F5CFA8"/><circle cx="-2.5" cy="-37" r="1.1" fill="#5A3E2B"/><circle cx="2.5" cy="-37" r="1.1" fill="#5A3E2B"/><path d="M-8 -42H8V-47H-8Z M-12 -44H-8M8 -44H12" fill="#2B2B2B" stroke="#2B2B2B" stroke-width="1.5"/></g>'}
+// Welcome Pavilion arch：花崗岩石牌坊
+function arch(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><rect x="-38" y="-52" width="8" height="52" fill="#D5D9DC" stroke="#6B7A86" stroke-width="2"/><rect x="30" y="-52" width="8" height="52" fill="#D5D9DC" stroke="#6B7A86" stroke-width="2"/><rect x="-14" y="-46" width="6" height="46" fill="#D5D9DC" stroke="#6B7A86" stroke-width="1.5"/><rect x="8" y="-46" width="6" height="46" fill="#D5D9DC" stroke="#6B7A86" stroke-width="1.5"/><rect x="-44" y="-60" width="88" height="10" rx="2" fill="#D5D9DC" stroke="#6B7A86" stroke-width="2"/><path d="M-48 -60Q0 -70 48 -60L44 -66Q0 -76 -44 -66Z" fill="#B8C2C8" stroke="#6B7A86" stroke-width="2" stroke-linejoin="round"/><rect x="-12" y="-58" width="24" height="6" fill="#EEF0F1"/></g>'}
+function well(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><ellipse cy="-12" rx="22" ry="7" fill="#3C6E8F" stroke="#7A6A55" stroke-width="2"/><path d="M-22 -12V6Q0 14 22 6V-12" fill="#D8D2C4" stroke="#7A6A55" stroke-width="2"/><path d="M-22 -2Q0 6 22 -2" stroke="#B5AC97" stroke-width="1.5" fill="none"/></g>'}
+var ICON={
+  wind:'<path d="M-10 -4H4A3.5 3.5 0 1 0 0.5 -7.5M-10 2H8A3.5 3.5 0 1 1 4.5 5.5M-7 -10H0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+  arch:'<path d="M-10 9V-5M10 9V-5M-4 9V-3M4 9V-3" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-12 -5H12M-11 -9Q0 -12 11 -9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/>',
+  anchor:'<circle cy="-7" r="2.6" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 -4V9M-5 -1H5M-9 2Q-8 9 0 9Q8 9 9 2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+  pav:'<path d="M-9 -2L0 -10L9 -2Z" fill="#fff"/><rect x="-6" y="-2" width="12" height="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M-9 9H9M0 -2V7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  find:'<circle cx="-2" cy="-2" r="6" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M2.5 2.5L9 9" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>',
+  well:'<ellipse cy="-3" rx="9" ry="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M-9 -3V6Q0 10 9 6V-3" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M0 -11V-5" stroke="#fff" stroke-width="2"/>',
+  doc:'<rect x="-7" y="-9" width="14" height="18" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M-3.5 0l2.5 3L4 -3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+
+/* ---------- 地圖 ---------- */
+// 五條港由北到南；NanheFromZhendu（Pavilion一帶）往東，沿著Now的Heping St.，一直到Great Well
+var CANALS=[['Xingangqian','M190 318C240 280 262 222 320 200S470 186 560 182'],['Fotou','M190 324C250 300 300 284 380 280S520 284 600 288'],['Nanshi','M190 330C260 334 330 344 420 344S560 346 610 352'],['Nanhe','M190 336C240 360 300 392 380 398S600 400 735 386'],['Anhai','M190 344C230 440 300 500 400 510S520 516 600 520']];
+var HL=3;
+var ROUTE='M96 336L190 336C240 360 300 392 380 398S600 400 735 386';
+var STOPS=[{lv:1,n:'Wind Temple',x:236,y:432,k:'temple'},{lv:2,n:'Pavilion',x:318,y:452,k:'arch'},{lv:3,n:'Nansha',x:430,y:446,k:'temple'},{lv:4,n:'Xiluo',x:530,y:446,k:'temple'},{lv:5,n:'Heping St.',x:630,y:452,k:'sign'},{lv:6,n:'Great Well',x:735,y:430,k:'well'}];
+function marker(s){
+  if(s.k==='temple')return temple(s.x,s.y,1.15);
+  if(s.k==='arch')return arch(s.x,s.y+8,.42);
+  if(s.k==='well')return well(s.x,s.y+6,.9);
+  return '<g transform="translate('+s.x+' '+s.y+')"><path d="M0 14V-18" stroke="#7A4A2E" stroke-width="3" stroke-linecap="round"/><path d="M0 -18H20L26 -12L20 -6H0Z" fill="#FFF6E6" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/></g>';
+}
+function buildMap(){
+  var h='<defs><pattern id="wave" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M4 12q6 -6 12 0t12 0" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/></pattern></defs>';
+  h+='<rect x="-400" y="-300" width="1600" height="1200" fill="#9ED9EC"/><rect x="-400" y="-300" width="1600" height="1200" fill="url(#wave)"/>';
+  h+='<g id="past"><path d="M178 -300H1200V900H178C162 520 188 420 172 330C160 250 186 120 178 -300Z" fill="#F8E7C2"/>';
+  h+='<path d="M60 336H190" stroke="#6EC3DD" stroke-width="16" fill="none" stroke-linecap="round"/>';
+  CANALS.forEach(function(c,k){h+='<path class="cn" d="'+c[1]+'" stroke="'+(k===HL?'#3FA9CC':'#8FD3E8')+'" stroke-width="'+(k===HL?15:9)+'" fill="none" stroke-linecap="round"/>'});
+  h+='<g id="houses"></g>';
+  h+='<text x="560" y="388" font-size="24" fill="#1F6F8C" text-anchor="middle" stroke="#F8E7C2" stroke-width="4" paint-order="stroke">Nanhe</text>';
+  [['Xingangqian',600,176],['Fotou',640,292],['Nanshi',650,356],['Anhai',640,526]].forEach(function(t){h+='<text x="'+t[1]+'" y="'+t[2]+'" font-size="12" fill="#5B9DB5" text-anchor="middle">'+t[0]+'</text>'});
+  h+='<text x="182" y="378" font-size="15" fill="#7A4A2E" text-anchor="middle" stroke="#F8E7C2" stroke-width="4" paint-order="stroke">Zhendu</text><text x="92" y="318" font-size="15" fill="#2E7FA0" text-anchor="middle">To Anping</text><text x="690" y="110" font-size="24" fill="#7A4A2E" text-anchor="middle">Fucheng</text>';
+  h+='</g>';
+  h+='<g id="now"><rect x="-400" y="-300" width="1600" height="1200" fill="#F3E3C6"/><g id="blocks"></g>';
+  h+='<path d="M-400 356H1200M-400 480H1200M250 -300V900M520 -300V900M660 -300V900M760 -300V900" stroke="#fff" stroke-width="12"/><path d="M300 404H760M600 -300V900" stroke="#fff" stroke-width="6"/>';
+  h+='<path d="'+CANALS[HL][1]+'" stroke="#6EC3DD" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none" opacity=".9"/>';
+  var L=function(t,x,y,rot){return '<text x="'+x+'" y="'+y+'" font-size="14" fill="#9A7B62"'+(rot?' transform="rotate('+rot+' '+x+' '+y+')"':'')+'>'+t+'</text>'};
+  h+=L('Minquan Rd.',300,350)+L('Heping St.',350,410)+L('Minsheng Rd.',356,500)+L('Jinhua Rd.',244,240,-90)+L('Haian Rd.',514,240,-90)+L('Guohua St.',594,240,-90)+L('Ximen Rd.',654,240,-90)+L('Yongfu Rd.',754,240,-90);
+  h+='<text x="150" y="300" font-size="14" fill="#7A4A2E" text-anchor="middle">Xiejin School</text>';
+  h+='<text x="470" y="384" font-size="14" fill="#2E7FA0" text-anchor="middle" stroke="#F3E3C6" stroke-width="4" paint-order="stroke">Old Nanhe (now under the road)</text>';
+  h+='</g>';
+  h+='<path d="M236 432L318 452L430 446L530 446L630 452L735 430" stroke="#E2574C" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round" fill="none"/>';
+  h+='<path id="route" d="'+ROUTE+'" fill="none" stroke="none"/>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+19)+'" cy="'+(s.y-24)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+19)+'" y="'+(s.y-19.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+(s.k==='temple'?26:22))+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="boat">'+ship(0,0,.32)+'</g>';
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var pts=[];map.querySelectorAll('.cn').forEach(function(p){var n=p.getTotalLength();for(var d=0;d<n;d+=8){var q=p.getPointAtLength(d);pts.push([q.x,q.y])}});
+  var avoid=STOPS.map(function(s){return [s.x,s.y]});
+  var r=rnd(31),h='';
+  for(var y=50;y<580;y+=30)for(var x=200;x<800;x+=32){
+    var px=x+r()*10,py=y+r()*8;
+    if(pts.some(function(p){return Math.abs(p[0]-px)<16&&Math.abs(p[1]-py)<16}))continue;
+    if(avoid.some(function(a){return Math.abs(a[0]-px)<40&&Math.abs(a[1]-py)<38}))continue;
+    if(py>420&&px<220)continue;
+    h+=r()<.16?tree(px,py):house(px,py,r()<.5?'#E2574C':'#C98A5B');
+  }
+  map.querySelector('#houses').innerHTML=h;
+  var b='',cs=['#F7D9B9','#EED7C3','#FBE5CF','#E9DCC9'];
+  for(var bx=-120;bx<900;bx+=36)for(var by=-60;by<660;by+=30){
+    var cx=bx+14,cy=by+10;
+    if([356,480].some(function(v){return Math.abs(cy-v)<17}))continue;
+    if([250,520,660,760].some(function(v){return Math.abs(cx-v)<22}))continue;
+    if(Math.abs(cx-600)<16||(cx>290&&Math.abs(cy-404)<14))continue;
+    b+='<rect x="'+bx+'" y="'+by+'" width="28" height="20" rx="5" fill="'+cs[Math.floor(r()*4)]+'"/>';
+  }
+  map.querySelector('#blocks').innerHTML=b;
+}
+// 地圖上的船：第 1 關以後停在Zhendu（Pavilion）
+function boatFor(i){return i===0||(i===1&&!st.done[1])?0:tAtX(230)}
+var BILL={title:'Welcome card',rows:[['Mission','Meet the new official'],['From','Welcome Pavilion (Zhendu Landing)'],['To','Great Well']]};
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[165,120,640,640],kick:'Welcome Mission',h:'A new official is coming!',
+   html:'<p>During the Qing dynasty, five little waterways ran west of <b>Fucheng</b>, the old walled city. People called them the <b>Five Canals</b>.</p><p>Officials sent to Taiwan from mainland China came ashore near <b>Nanhe Canal</b>.</p><p class="task">Meet the new official and guide him from the <b>Welcome Pavilion</b> to the <b>Great Well</b>. Earn a stamp at each stop!</p>',
+   after:'<p class="note">Switch between <b>Then and Now</b> at the top right of the map.<br>For grown-ups: Play level 1 at home. From level 2, explore Section 3 of Minquan Road. Visit the <b>Wind God Temple</b> and <b>Welcome Pavilion</b> arch, then <b>Nansha Temple</b>, <b>Xiluo Temple</b>, <b>Heping Street</b> and the <b>Great Well</b> at Minquan and Yongfu Roads. Hold hands on busy Minquan Road.</p>',
+   game:'start'},
+  {cam:[80,280,300,225],kick:'Level 1 · Wind God Temple',h:'Waiting for a breeze',
+   html:'<p>The official’s ship is almost here, but there’s too little wind to sail!</p><p>The <b>Wind God Temple</b> by the shore was built in <b>1739</b>. It’s Taiwan’s only temple with the wind god as its main god.</p>',
+   task:'Hold <b>Blow</b> to fill the sail and bring the ship to shore!',game:'wind',stamp:['wind','Fair wind'],
+   win:'The ship is in! The official reached the port of <b>Fucheng</b> safely.',
+   why:['Why pray to the wind god?','Boats had no motors. Wind filled their sails. Too little wind and they stopped. Too much and they might tip over! People prayed for just the right wind.']},
+  {cam:[170,300,300,225],kick:'Level 2 · Welcome Pavilion arch',h:'Lead the way into town',pin:1,
+   html:'<p>The official is ashore! In front of the <b>Wind God Temple</b> stands the <b>Welcome Pavilion arch</b>, a big stone gate. People greeted new officials here when they arrived in Taiwan.</p>',
+   task:'Tap the signs to guide the official.',game:'path',stamp:['arch','Welcome'],
+   win:'You led him through the arch! After a rest at the <b>Welcome Pavilion</b>, he’ll enter <b>Fucheng</b>.',
+   why:['Why the <b>Welcome Pavilion</b>?','Officials from mainland China came ashore here. Those leaving Taiwan boarded here too. People welcomed new officials and saw the others off at this <b>Welcome Pavilion</b>.'],
+   q:{field:1,t:'Feel the arch. What is it made of?',o:['Stone','Wood','Bamboo'],a:0,hint:'Remember the big <b>stone</b> gate?',
+      e:'Stone! The arch is made of hard granite. That’s why it still stands.'}},
+  {cam:[290,300,300,225],kick:'Level 3 · Nansha Temple',h:'Stop by the temple',pin:2,
+   html:'<p>A boat will take the official’s bags east. Boats often stopped in front of <b>Nansha Temple</b>, so people called it the <b>Harbor Head Temple</b>.</p><p class="note">Please speak softly in the temple so people can pray in peace.</p>',
+   task:'The boat moves back and forth. Tap <b>Stop</b> inside the yellow box by the temple.',game:'dock',stamp:['anchor','Docked'],
+   win:'Perfect stop! All the bags are ashore.',
+   why:['Why <b>Harbor Head Temple</b>?','Boats lined up in front of <b>Nansha Temple</b>. It looked like the <b>head</b> of the harbor, so people called it the <b>Harbor Head Temple</b>. Its god, Huangfu Er Qiansui, was nicknamed <b>Lord of the Harbor</b>.']},
+  {cam:[390,300,300,225],kick:'Level 4 · Xiluo Temple',h:'Turning sixteen',pin:3,
+   html:'<p>One porter is only 12! Many children once carried goods at the <b>Five Canals</b>. They got just half an adult’s <b>pay</b>.</p><p class="note">Today, <b>Xiluo Temple</b> holds a <b>coming-of-age rite at sixteen</b> every year at the Qixi festival. Please be quiet inside.</p>',
+   task:'Tap the calendar to add a year. When will our young worker earn full <b>pay</b>?',game:'birthday',stamp:['pav','Turning sixteen'],
+   win:'Sixteen! Now the worker earns full <b>pay</b>. The family celebrates with a feast. That’s the story behind Tainan’s <b>coming-of-age rite at sixteen</b>.',
+   why:['Why celebrate <b>turning sixteen</b>?','At the <b>Five Canals</b>, workers under 16 earned half <b>pay</b>. At 16, full pay meant you’d grown up! Families invited guests to celebrate. That became Tainan’s special <b>coming-of-age rite at sixteen</b>.'],
+   q:{t:'At what age could dockworkers earn full pay?',o:['12','16','20'],a:1,hint:'The name of the ceremony tells you.',
+      e:'Sixteen! That’s why it’s called <b>turning sixteen</b>.'}},
+  {cam:[490,300,300,225],kick:'Level 5 · Heping Street',h:'Where did the canal go?',pin:4,
+   html:'<p><b>Nanhe Canal</b> ran near today’s <b>Heping Street</b>. Workers found traces of it while repairing <b>Xiluo Temple</b> in <b>2017</b>!</p>',
+   task:'The past is on top. Find 3 differences in the <b>Now</b> picture below!',game:'diff',stamp:['find','Spot changes'],
+   win:'All three! A road replaced the canal, a scooter replaced the boat and a pole stands where the tree was.',
+   why:['Why did the canal disappear?','Rivers carried in <b>mud and sand</b>. They built up until boats couldn’t get through. People filled the canal and built a road. Water now runs through a large drain underneath.']},
+  {cam:[600,290,300,225],kick:'Level 6 · Great Well, Minquan & Yongfu',h:'Great Well',pin:5,
+   html:'<p>The <b>Great Well</b> was at the east end of <b>Nanhe Canal</b>. Over 300 years ago, boats could pull up right beside it.</p><p>Our official is thirsty after that long walk. Let’s fetch him water!</p>',
+   task:'Keep tapping <b>Pull</b> to raise the bucket.',game:'bucket',stamp:['well','Fetch water'],
+   win:'Fresh water! People coming ashore could get clean drinking water here.',
+   why:['What does <b>Dajingtou</b> mean?','Here <b>tou</b> means landing. <b>Dajingtou</b> means <b>the landing by the Great Well</b>. As <b>mud and sand</b> built up, land formed. The landing moved west in stages, finally reaching <b>Zhendu Landing</b> near the <b>Welcome Pavilion</b>.'],
+   q:{field:1,t:'What does the well look like today?',o:['It has an iron lid','People still draw water','It’s a fountain'],a:0,hint:'Look beside Minquan Road for an information sign.',
+      e:'The well has an iron lid and a sign beside it. Watch out for traffic!'}},
+  {cam:[165,120,640,640],kick:'Mission complete',h:'The official is in Fucheng!',
+   html:'<p>You guided the official from the <b>Welcome Pavilion</b> to the <b>Great Well</b> along the old route of <b>Nanhe Canal</b>.</p>',game:'end'}
+];
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"1": [["Wind Temple", "Wind God Temple Tainan"]], "2": [["Welcome Pavilion arch", "Jieguanting Stone Arch Tainan"]], "3": [["Nansha", "Nansha Temple Tainan"]], "4": [["Xiluo", "Xiluo Temple Tainan"]], "5": [["Heping St.", "Heping Street West Central District Tainan"]], "6": [["Great Well", "Dajingtou Tainan"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function billHTML(){
+  var h='<div class="doc"><h3>'+BILL.title+'</h3><dl>'+BILL.rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('')+'<dt>Name</dt><dd class="who"></dd></dl><ol>';
+  LV.forEach(function(l,i){if(l.stamp)h+='<li><div class="seal'+(st.done[i]?'':' empty')+'">'+(st.done[i]?icon(l.stamp[0]):'')+'</div>'+l.stamp[1]+'</li>'});
+  return h+'</ol></div>';
+}
+function fillWho(root){root.querySelectorAll('.who').forEach(function(d){d.textContent=st.name||'______'})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var KEY='tainan-nanhe';
+var ERA0='past';  // 地圖一開始是哪一邊
+var NOTE='For grown-ups: Map not to scale. Please check the local names for Nansha Temple and its god, the arch material (reported as granite), and whether the well lid and sign remain. Only one account traces the coming-of-age rite to Nanhe dockworkers named Guo, so the game refers only to the Five Canals.<br>Sources: Wikipedia on Tainan’s Five Canals, citing Fu Chaoching (2001), Hong Minlin (1979), Watch Taiwan (2013), the district office on Nansha Temple and November 2017 Liberty Times and China Times reports on Xiluo Temple. Chen Wenyi on the canals in the STUST newsletter. Central News Agency and Tainan City on the rite. STUST university social responsibility project. Smile Taiwan on the Wind God Temple. Tainan Travel on Dajingtou. Map reference: Academia Sinica’s 1875 map of Fucheng and Anping Harbor.';
+
+var GAMES={
+  start:function(area){var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：按住吹風，把VIP船吹到岸邊 */
+  wind:function(area,i,l){
+    var p=0,holding=false,raf=0,last=0,done=false,told=false,X0=70,X1=196;
+    var s='<svg class="mini" viewBox="0 0 320 180" style="background:#DFF3F8"><rect x="-400" y="118" width="1200" height="200" fill="#9ED9EC"/>'+
+      '<rect x="248" y="104" width="400" height="16" fill="#C9A06B" stroke="#9C6B48" stroke-width="1.5"/><rect x="248" y="40" width="400" height="64" fill="#F8E7C2"/>'+temple(292,90,1.1)+arch(262,104,.35)+
+      '<g transform="translate(116 40)"><path d="M-22 6Q-24 -8 -10 -8Q-6 -18 6 -14Q20 -16 20 -2Q30 0 26 8Z" fill="#fff" stroke="#B9D9E6" stroke-width="2"/></g>'+
+      '<g id="gust" opacity="0"><path class="g1" d="M20 60H90M10 80H80M30 100H96" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="20 14"/></g>'+
+      '<g id="sh" transform="translate('+X0+' 124)">'+ship(0,0,.55)+'</g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sh=svg.querySelector('#sh'),gust=svg.querySelector('#gust'),g1=svg.querySelector('.g1');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var b=el('<button class="big blue hold" type="button">Blow</button>').firstChild;area.appendChild(b);
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(now){sh.innerHTML=ship(0,0,.55,holding);sh.setAttribute('transform','translate('+(X0+(X1-X0)*p)+' 124)');gust.setAttribute('opacity',holding?'1':'0');if(holding&&!reduce)g1.setAttribute('stroke-dashoffset',-(now/12)%34)}
+    function step(now){
+      var dt=Math.min(200,now-last);last=now;
+      if(holding&&!done){p=Math.min(1,p+dt/2600);bar.style.width=(p*100)+'%';
+        if(p>=1){done=true;holding=false;b.classList.remove('down');b.disabled=true;b.textContent='Docked';draw(now);say(msg,l.win);moveBoat(tAtX(230));finish(i);return}}
+      draw(now);if(holding)raf=requestAnimationFrame(step);
+    }
+    function down(e){if(done)return;if(e)e.preventDefault();if(holding)return;holding=true;b.classList.add('down');last=performance.now();raf=requestAnimationFrame(step)}
+    function up(){if(!holding)return;holding=false;b.classList.remove('down');cancelAnimationFrame(raf);draw(0);if(!done&&p>0&&!told){told=true;say(msg,'No wind, no movement! Keep holding.',1)}}
+    b.addEventListener('pointerdown',down);['pointerup','pointerleave','pointercancel'].forEach(function(t){b.addEventListener(t,up)});
+    b.addEventListener('contextmenu',function(e){e.preventDefault()});
+    b.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat)down(e)});
+    b.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter')up()});
+    loops.push(function(){holding=false;cancelAnimationFrame(raf)});
+  },
+
+  /* 第 2 關：點路牌，帶VIP員穿過Arch進城 */
+  path:function(area,i,l){
+    var POS=[34,150,232,300],STEP=[['Arch','Sea','That’s the shore. The official needs to go into town!'],['Pavilion','Boat','He just got off the boat. Let him rest at the pavilion first!'],['Fucheng','Pond','That’s a fish pond. Take him to Fucheng!']],k=0;
+    var s='<svg class="mini" viewBox="0 0 320 180" style="background:#DFF3F8"><rect x="-400" y="-400" width="414" height="700" fill="#9ED9EC"/><rect x="14" y="100" width="800" height="120" fill="#F8E7C2"/><rect x="14" y="150" width="800" height="14" fill="#E2C590"/><rect x="-400" y="164" width="1200" height="60" fill="#F8E7C2"/>'+
+      arch(150,152,.95)+'<g transform="translate(232 152)"><path d="M-18 0V-26M18 0V-26" stroke="#9C6B48" stroke-width="3"/><path d="M-26 -24L0 -40L26 -24Z" fill="#E2574C" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/></g>'+
+      '<path d="M284 152V108H330V152" fill="#F5EFE4" stroke="#7A4A2E" stroke-width="2"/><path d="M292 152V132A10 10 0 0 1 312 132V152" fill="#7A4A2E"/><text x="302" y="102" font-size="14" fill="#7A4A2E" text-anchor="middle">Fucheng</text>'+
+      boat(-2,130,.5)+'<g id="who" style="transform:translate('+POS[0]+'px,156px)'+(reduce?'':';transition:transform .8s ease-in-out')+'">'+official(0,0)+'</g><g id="signs"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),who=svg.querySelector('#who'),signs=svg.querySelector('#signs');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function sign(x,y,t,ok){return '<g class="tap sg" data-ok="'+ok+'" role="button" tabindex="0" aria-label="Sign ·'+t+'" transform="translate('+x+' '+y+')"><path d="M0 0V22" stroke="#7A4A2E" stroke-width="3"/><rect class="ring" x="-30" y="-16" width="60" height="22" rx="5" fill="#FFF6E6" stroke="#7A4A2E" stroke-width="2"/><text y="0" font-size="16" fill="#5A3E2B" text-anchor="middle">'+t+'</text></g>'}
+    function show(){
+      var x=Math.min(POS[k]+66,286),up=Math.random()<.5;
+      signs.innerHTML=sign(x,up?26:58,STEP[k][0],1)+sign(x,up?58:26,STEP[k][1],0);
+      signs.querySelectorAll('.sg').forEach(function(g){onKey(g,function(){
+        if(g.dataset.ok!=='1'){say(msg,STEP[k][2],1);return}
+        k++;who.style.transform='translate('+POS[k]+'px,156px)';signs.innerHTML='';
+        if(k<3){say(msg,['Through the arch!','All rested at the pavilion!'][k-1]);later(show,850);return}
+        say(msg,l.win);quiz(area,l,function(){finish(i)});
+      })});
+    }
+    show();
+  },
+
+  /* 第 3 關：抓準時間，把小船Stop by the temple */
+  dock:function(area,i,l){
+    var x=40,dir=1,raf=0,last=0,tol=14,miss=0,done=false,SP=reduce?70:120;
+    var s='<svg class="mini" viewBox="0 0 320 170" style="background:#F8E7C2"><rect x="-400" y="100" width="1200" height="200" fill="#7CCBE2"/>'+temple(200,78,1.7)+house(60,70,'#E2574C')+house(90,76,'#C98A5B')+house(290,72,'#E2574C')+tree(130,72)+tree(258,70)+
+      '<rect x="174" y="104" width="52" height="46" rx="6" fill="#FFE27A" opacity=".35" stroke="#F5A623" stroke-width="2" stroke-dasharray="5 4"/>'+
+      '<g id="sb" transform="translate(40 128)">'+boat(0,0,.6)+'<rect x="-12" y="-16" width="24" height="12" rx="2" fill="#E9B872" stroke="#A8743A" stroke-width="1.5"/></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sb=svg.querySelector('#sb');
+    var b=bigBtn(area,'Stop'),msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function step(now){var dt=Math.min(100,now-last);last=now;x+=dir*SP*dt/1000;if(x>280){x=280;dir=-1}if(x<40){x=40;dir=1}sb.setAttribute('transform','translate('+x+' 128)');if(!done)raf=requestAnimationFrame(step)}
+    last=performance.now();raf=requestAnimationFrame(step);loops.push(function(){cancelAnimationFrame(raf)});
+    b.addEventListener('click',function(){
+      if(done)return;
+      if(Math.abs(x-200)<=tol){done=true;cancelAnimationFrame(raf);x=200;sb.setAttribute('transform','translate(200 128)');b.disabled=true;b.textContent='Docked';say(msg,l.win);finish(i);return}
+      miss++;if(miss>=3)tol=24;
+      var early=(dir>0&&x<200)||(dir<0&&x>200);say(msg,early?'Too soon! Wait for the boat to enter the yellow box.':'Too late! Wait for the boat to come back.',1);
+    });
+  },
+
+  /* 第 4 關：翻日曆長大，16領全部工錢 */
+  birthday:function(area,i,l){
+    var age=12;
+    function coin(x,y){return '<g transform="translate('+x+' '+y+')"><circle r="9" fill="#E9B872" stroke="#A8743A" stroke-width="2"/><rect x="-3" y="-3" width="6" height="6" fill="#FBEBD3" stroke="#A8743A" stroke-width="1.2"/></g>'}
+    function coins(n){var c='';for(var j=0;j<n;j++)c+=coin(206+(j%3)*20,128-Math.floor(j/3)*18);return c}
+    var s='<svg class="mini" viewBox="0 0 320 180" style="background:#FBEBD3"><rect y="146" width="320" height="34" fill="#E8D5B8"/>'+
+      '<g id="pav" opacity="0"><g transform="translate(118 146)"><path d="M-26 0V-46M26 0V-46" stroke="#E2574C" stroke-width="4"/><path d="M-34 -44L0 -70L34 -44Z" fill="#F7A8C4" stroke="#C0392B" stroke-width="2" stroke-linejoin="round"/><path d="M-26 -40H26" stroke="#FFD54F" stroke-width="4"/><path d="M-20 -30H20M-20 -20H20" stroke="#7BC47F" stroke-width="3" stroke-dasharray="4 4"/></g></g>'+
+      '<g id="kid" transform="translate(60 146) scale(.8)">'+person(0,0,'#D9B26B')+'</g><g id="age" transform="translate(60 52)"><rect x="-26" y="-14" width="52" height="24" rx="12" fill="#fff" stroke="#E2574C" stroke-width="2"/><text y="3" font-size="16" fill="#E2574C" text-anchor="middle">12</text></g>'+
+      '<g id="cs">'+coins(3)+'</g><text id="wage" x="226" y="90" font-size="15" fill="#9A7B62" text-anchor="middle">Half pay</text>'+
+      '<g class="tap" id="cal" role="button" tabindex="0" aria-label="Calendar. Tap to add a year." transform="translate(280 52)"><rect class="ring" x="-28" y="-24" width="56" height="46" rx="6" fill="#fff" stroke="#7A4A2E" stroke-width="2"/><rect x="-28" y="-24" width="56" height="12" rx="4" fill="#E2574C"/><path d="M-10 -28V-20M10 -28V-20" stroke="#7A4A2E" stroke-width="3" stroke-linecap="round"/><text y="12" font-size="15" fill="#5A3E2B" text-anchor="middle">+1 yr</text></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),done=false;
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    onKey(svg.querySelector('#cal'),function(){
+      if(done)return;age++;svg.querySelector('#age text').textContent=age+' yrs';svg.querySelector('#kid').setAttribute('transform','translate(60 146) scale('+(.8+(age-12)*.07)+')');
+      if(age<16){say(msg,age+' years old. Still half pay!');return}
+      done=true;svg.querySelector('#cs').innerHTML=coins(6);var w=svg.querySelector('#wage');w.textContent='Full pay!';w.setAttribute('fill','#E2574C');svg.querySelector('#pav').setAttribute('opacity','1');
+      say(msg,l.win);quiz(area,l,function(){finish(i)});
+    });
+  },
+
+  /* 第 5 關：Then／NowSpot changes */
+  diff:function(area,i,l){
+    function row(y,c){var s='';for(var x=20;x<320;x+=44)s+=house(x,y,c);return s}
+    var past='<rect width="320" height="104" fill="#DFF3F8"/>'+row(26,'#E2574C')+'<rect y="40" width="320" height="64" fill="#F8E7C2"/><rect y="64" width="320" height="26" fill="#7CCBE2"/>'+boat(140,78,.5)+tree(270,52)+'<text x="312" y="14" font-size="16" fill="#7A4A2E" text-anchor="end">Then</text>';
+    var now='<g transform="translate(0 112)"><rect width="320" height="104" fill="#E6F2F7"/>'+row(26,'#E2574C')+'<rect y="40" width="320" height="64" fill="#F3E3C6"/><rect y="64" width="320" height="26" fill="#9AA3A8"/><path d="M10 77H310" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/>'+
+      '<g transform="translate(140 80)"><circle cx="-10" cy="6" r="5" fill="#5A3E2B"/><circle cx="10" cy="6" r="5" fill="#5A3E2B"/><path d="M-13 1H10L13 -5H4L1 -11" stroke="#2E93B8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-2" cy="-16" r="4.5" fill="#F5CFA8"/></g>'+
+      '<path d="M270 30V64M262 36H278" stroke="#8C7F68" stroke-width="3"/><text x="312" y="14" font-size="16" fill="#7A4A2E" text-anchor="end">Now</text></g>';
+    var Z=[['road',40,176,70,28,'A road replaced the canal!'],['moto',122,178,38,26,'A scooter replaced the boat!'],['pole',256,140,30,40,'A pole replaced the tree!']];
+    var s='<svg class="mini" viewBox="0 0 320 220" style="background:#FBEBD3">'+past+'<rect y="104" width="320" height="8" fill="#FBEBD3"/>'+now+'<g id="rings"></g>';
+    Z.forEach(function(z,k){s+='<rect class="tap dz" data-k="'+k+'" role="button" tabindex="0" aria-label="Difference '+(k+1)+'" x="'+z[1]+'" y="'+z[2]+'" width="'+z[3]+'" height="'+z[4]+'" fill="transparent"/>'});
+    var sc=setScene(s+'</svg>',1100),svg=sc.querySelector('svg'),got=[0,0,0],rings=svg.querySelector('#rings');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    svg.addEventListener('click',function(e){if(!e.target.closest('.dz')&&got.indexOf(0)>=0){var p=toSvg(svg,e);if(p.y>112)say(msg,'This spot is the same. Keep looking!',1)}});
+    svg.querySelectorAll('.dz').forEach(function(z){onKey(z,function(){
+      var k=+z.dataset.k,d=Z[k];if(got[k])return;got[k]=1;
+      var cx=d[1]+d[3]/2,cy=d[2]+d[4]/2,e='rx="'+(d[3]/2+5)+'" ry="'+(d[4]/2+5)+'" fill="none" stroke="#E2574C" stroke-width="3"/>';
+      rings.insertAdjacentHTML('beforeend','<ellipse cx="'+cx+'" cy="'+cy+'" '+e+'<ellipse cx="'+cx+'" cy="'+(cy-112)+'" '+e);
+      if(got.indexOf(0)>=0){say(msg,d[5]+' Still '+got.filter(function(g){return !g}).length+' to find.');return}
+      say(msg,l.win);finish(i);
+    })});
+  },
+
+  /* 第 6 關：連按把水桶From大井Pull上來 */
+  bucket:function(area,i,l){
+    var N=6,k=0,Y0=148,Y1=74;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DFF3F8"><rect y="104" width="320" height="86" fill="#C9A06B"/><rect y="100" width="320" height="8" fill="#E8D5B8"/>'+
+      '<rect x="138" y="104" width="44" height="58" fill="#5B4636"/><rect x="138" y="140" width="44" height="22" fill="#3C6E8F"/>'+
+      '<path d="M128 104V88H192V104" fill="#D8D2C4" stroke="#7A6A55" stroke-width="2"/><path d="M134 88V34M186 88V34M128 34H192" stroke="#9C6B48" stroke-width="4" stroke-linecap="round"/><circle cx="160" cy="40" r="7" fill="#fff" stroke="#7A4A2E" stroke-width="2.5"/>'+
+      '<path id="rope" d="M160 40V'+Y0+'" stroke="#B08A4A" stroke-width="2"/><g id="bk" transform="translate(160 '+Y0+')"><path d="M-9 -6H9L7 8H-7Z" fill="#B5794A" stroke="#7A4A2E" stroke-width="2"/><path d="M-9 -6Q0 -16 9 -6" stroke="#7A4A2E" stroke-width="1.5" fill="none"/></g>'+
+      '<path d="M160 40L210 120" stroke="#B08A4A" stroke-width="2"/>'+person(222,150,'#D9B26B')+official(70,104)+'<text x="312" y="18" font-size="14" fill="#9A7B62" text-anchor="end">(Cutaway view of the well)</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bk=svg.querySelector('#bk'),rope=svg.querySelector('#rope');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var b=bigBtn(area,'Pull',1),msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    b.addEventListener('click',function(){
+      if(k>=N)return;k++;var y=Y0-(Y0-Y1)*k/N;bk.setAttribute('transform','translate(160 '+y+')');rope.setAttribute('d','M160 40V'+y);bar.style.width=(k/N*100)+'%';
+      if(k===1)bk.insertAdjacentHTML('beforeend','<rect x="-7" y="-4" width="14" height="6" fill="#6EC3DD"/>');
+      if(k<N)return;b.disabled=true;b.textContent='Up!';say(msg,l.win);quiz(area,l,function(){finish(i)});
+    });
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+<script>
+/* ---------- 五條港自己的：船沿著港道走（要等共用核心畫好地圖才能接上） ---------- */
+var routeEl=document.getElementById('route'),RL=routeEl.getTotalLength(),boatEl=document.getElementById('boat');
+function tAtX(x){var a=0,b=1;for(var k=0;k<24;k++){var m=(a+b)/2;if(routeEl.getPointAtLength(m*RL).x<x)a=m;else b=m}return a}
+var boatT=0,boatRaf=0;
+function placeBoat(t){var p=routeEl.getPointAtLength(t*RL);boatEl.setAttribute('transform','translate('+p.x+' '+(p.y+1)+')');boatT=t}
+function moveBoat(t){
+  cancelAnimationFrame(boatRaf);var a=boatT,t0=performance.now(),D=reduce?1:900;
+  (function step(now){var q=Math.max(0,Math.min(1,(now-t0)/D));placeBoat(a+(t-a)*(1-Math.pow(1-q,3)));if(q<1)boatRaf=requestAnimationFrame(step)})(t0);
+}
+// 換關（或重新玩這一關）的時候，船放到這一關開始的位置；定位針的高度照這張地圖
+function atLevel(i){var l=LV[i];
+  cancelAnimationFrame(boatRaf);placeBoat(boatFor(i));
+  if(l.pin!==undefined){var s=STOPS[l.pin];pinEl.setAttribute('transform','translate('+s.x+' '+(s.y-(s.k==='temple'?24:18))+')')}
+}
+var setUp=-1,go0=go,restart0=restart,render0=render;
+go=function(i){setUp=i;go0(i)};
+restart=function(i){setUp=i;restart0(i)};
+render=function(i){if(setUp===i){setUp=-1;atLevel(i)}render0(i)};
+atLevel(cur);
+</script>
+</body>
+</html>

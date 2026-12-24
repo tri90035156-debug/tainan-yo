@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Milkfish Mission · Fish farming in Tainan</title>
+<meta name="description" content="Join an uncle who raises milkfish in Xuejia. Scoop up baby fish from below, draw circles so the fish can eat the algae, pull the net from both sides to bring in the fish, herd small fish into a winter ditch when a cold snap comes, scrape off scales at the fish stall, and pick the bones out of your milkfish at breakfast.">
+<link rel="canonical" href="https://tainanyo.tw/en/milkfish.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/milkfish.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/milkfish.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/milkfish.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/milkfish.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/milkfish.html">
+<meta property="og:title" content="Milkfish Mission · Fish farming in Tainan">
+<meta property="og:description" content="Join an uncle who raises milkfish in Xuejia. Scoop up baby fish from below, draw circles so the fish can eat the algae, pull the net from both sides to bring in the fish, herd small fish into a winter ditch when a cold snap comes, scrape off scales at the fish stall, and pick the bones out of your milkfish at breakfast.">
+<meta property="og:image" content="https://tainanyo.tw/img/milkfish.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Milkfish Mission · Fish farming in Tainan">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Milkfish Mission","url":"https://tainanyo.tw/en/milkfish.html","description":"Join an uncle who raises milkfish in Xuejia. Scoop up baby fish from below, draw circles so the fish can eat the algae, pull the net from both sides to bring in the fish, herd small fish into a winter ditch when a cold snap comes, scrape off scales at the fish stall, and pick the bones out of your milkfish at breakfast.","inLanguage":"en","image":"https://tainanyo.tw/img/milkfish.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/milkfish.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"學甲（臺南市學甲區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"學甲區"},"geo":{"@type":"GeoCoordinates","latitude":23.2325,"longitude":120.1808}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Milkfish Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of Xuejia fish ponds"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between summer and a cold snap"><button type="button" data-era="now" aria-pressed="true">Summer</button><button type="button" data-era="past" aria-pressed="false">Cold snap</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var WATER='#8CCBDA',WATERD='#5E9FB8',ALGA='#6FA84E',ALGAD='#4E8A3A';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// Milkfish（側面，頭朝右）。o.dir=-1 頭朝左；o.top 從上面看
+function mfish(x,y,s,o){
+  o=o||{};var t='translate('+f1(x)+' '+f1(y)+') scale('+f1((o.dir||1)*s)+' '+f1(s)+')'+(o.rot?' rotate('+f1(o.rot)+')':'');
+  if(o.top)return '<g transform="'+t+'"><path d="M-26 0L-36 -7L-33 0L-36 7Z" fill="#7F98A8"/><path d="M-27 0Q-8 -6 16 -4Q26 -2 28 0Q26 2 16 4Q-8 6 -27 0Z" fill="#8EA6B4" stroke="#5E7684" stroke-width=".6"/><circle cx="22" cy="-2.6" r="1.3" fill="#2A2020"/><circle cx="22" cy="2.6" r="1.3" fill="#2A2020"/></g>';
+  return '<g transform="'+t+'"><path d="M-28 0L-40 -11L-35 0L-40 11Z" fill="#8EA2AE" stroke="#5E7684" stroke-width=".6"/>'+
+    '<path d="M-30 0Q-10 -12 16 -7Q27 -4 31 0Q27 4 16 7Q-10 12 -30 0Z" fill="#E6EEF2" stroke="#5E7684" stroke-width=".8"/>'+
+    '<path d="M-30 0Q-10 -12 16 -7Q27 -4 31 0Q14 -2 -30 0Z" fill="#8EA6B4"/><path d="M-6 -9L0 -15L6 -8Z" fill="#8EA6B4"/><path d="M-4 8L2 12L5 7Z" fill="#B9C8D0"/>'+
+    '<path d="M14 -6Q18 0 14 6" stroke="#9AB0BC" stroke-width=".8" fill="none"/><circle cx="23" cy="-1.6" r="2.6" fill="#fff" stroke="#5E7684" stroke-width=".5"/><circle cx="23.4" cy="-1.6" r="1.5" fill="#2A2020"/></g>';
+}
+// 小小的fry
+function fry(x,y,a,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(a||0)+') scale('+(s||1)+')"><path d="M-7 0Q0 -2 6 0Q0 2 -7 0Z" fill="#E8F4F8" fill-opacity=".8" stroke="#9AB8C4" stroke-width=".5"/><circle cx="4" r="1.3" fill="#2A2020"/></g>'}
+// 一團algae
+function alga(x,y,s){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';[[-8,2,9],[6,-2,10],[0,6,8],[-2,-6,7],[10,6,6]].forEach(function(c){h+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="'+ALGA+'"/>'});
+  return h+'<path d="M-10 0Q-6 -4 -2 0M2 2Q6 -2 10 2M-4 6Q0 3 4 6" stroke="'+ALGAD+'" stroke-width="1.2" fill="none"/></g>'}
+// 撈fry的網子（網口在 (x,y)）
+function scoop(x,y,s){s=s||1;return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')"><path d="M14 -6L46 -60" stroke="#8A6A3A" stroke-width="3.4" stroke-linecap="round"/><path d="M-16 -4Q-14 18 0 22Q14 18 16 -4" fill="#fff" fill-opacity=".35" stroke="#9AA6B0" stroke-width="1"/><path d="M-10 4L10 4M-8 12L8 12M-6 -4V18M0 -4V22M6 -4V18" stroke="#B5C0C8" stroke-width=".7"/><ellipse cy="-4" rx="16" ry="5" fill="none" stroke="#6E4A2A" stroke-width="2.6"/></g>'}
+// Winter ditch的windbreak
+function shed(x,y,w){return '<g transform="translate('+f1(x)+' '+f1(y)+')"><path d="M0 0L0 -16L'+w+' -16L'+w+' 0" stroke="#8A6A3A" stroke-width="2" fill="none"/><path d="M-4 -14L'+(w+4)+' -14L'+w+' 6L0 6Z" fill="#E8DDC4" fill-opacity=".9" stroke="#B5A884" stroke-width="1"/></g>'}
+var ICON={
+  scoop:'<ellipse cx="-2" cy="2" rx="8" ry="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M-10 2Q-8 11 -2 12Q4 11 6 2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M5 0L11 -10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',
+  alga:'<path d="M-6 10Q-10 2 -5 -2Q0 -6 -4 -10M2 10Q-2 3 3 -1Q8 -5 4 -9M8 10Q6 6 9 2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>',
+  net:'<path d="M-10 -6Q0 10 10 -6" stroke="#fff" stroke-width="2.2" fill="none"/><path d="M-6 0L-2 4M2 4L6 0M-4 -2L4 -2" stroke="#fff" stroke-width="1.3"/><circle cx="-10" cy="-7" r="2.2" fill="#fff"/><circle cx="10" cy="-7" r="2.2" fill="#fff"/>',
+  shed:'<path d="M-10 -2L-8 -8H8L10 -2Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-10 4Q-5 1 0 4Q5 7 10 4M-10 9Q-5 6 0 9Q5 12 10 9" stroke="#fff" stroke-width="1.8" fill="none"/>',
+  scale:'<path d="M-11 0Q-2 -8 8 -4Q11 -2 12 0Q11 2 8 4Q-2 8 -11 0Z" fill="none" stroke="#fff" stroke-width="2"/><path d="M-4 -2A3 3 0 0 1 -4 2M0 -3A3 3 0 0 1 0 1M0 1A3 3 0 0 1 0 5M4 -2A3 3 0 0 1 4 2" stroke="#fff" stroke-width="1.2" fill="none"/>',
+  bone:'<path d="M-11 0H9" stroke="#fff" stroke-width="2"/><path d="M-6 -6V6M-2 -7V7M2 -6V6M6 -5V5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><path d="M9 0L12 -4M9 0L12 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+// 開場的認魚圖：大大的Milkfish，加上幾個認得出牠的特徵
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8F3F6" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="168" width="1200" height="60" fill="#B9DCE6"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#E8F3F6" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="34" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#E8F3F6" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="188" font-size="14" font-weight="700" fill="#2E6A80" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Xuejia一帶，北邊是Jishui River，四周一格一格的fish ponds，Xuejia街上有菜市場；切到「Cold snap」，北風吹來，魚Winter shelter
+var STOPS=[{lv:1,n:'Wild fry',x:150,y:120,k:'fry'},{lv:2,n:'Shallows',x:350,y:200,k:'alga'},{lv:3,n:'Netting fish',x:600,y:210,k:'net'},{lv:4,n:'Winter ditch',x:620,y:380,k:'shed'},{lv:5,n:'Fish stall',x:420,y:440,k:'market'},{lv:6,n:'Milkfish congee',x:220,y:420,k:'bowl'}];
+var RIVER='M-300 60Q0 90 200 70Q420 46 600 70Q800 96 1100 60';
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='fry')return t+scoop(-4,6,.7)+fry(14,10,10)+fry(20,2,-20)+'</g>';
+  if(s.k==='alga')return t+'<rect x="-26" y="-12" width="52" height="28" rx="4" fill="#A9DCE3" stroke="#6E9AA8" stroke-width="1.2"/>'+alga(-8,2,.55)+alga(10,4,.45)+mfish(4,-4,.4,{top:1})+'</g>';
+  if(s.k==='net')return t+'<rect x="-28" y="-14" width="56" height="30" rx="4" fill="'+WATER+'" stroke="#6E9AA8" stroke-width="1.2"/><path d="M-28 -2Q0 14 28 -2" stroke="#F3EBD8" stroke-width="1.6" fill="none" stroke-dasharray="3 2"/>'+mfish(-6,6,.35,{top:1})+mfish(10,8,.35,{top:1,dir:-1})+'</g>';
+  if(s.k==='shed')return t+'<rect x="-28" y="-6" width="56" height="20" rx="3" fill="'+WATERD+'"/>'+shed(-26,0,52)+'</g>';
+  if(s.k==='market')return t+'<path d="M-24 -10H24L20 -2H-20Z" fill="#DB2E27"/><path d="M-24 -10H24" stroke="#fff" stroke-width="1" stroke-dasharray="4 4"/><rect x="-20" y="-2" width="40" height="14" fill="#F3E6CC" stroke="#9A7A55" stroke-width="1"/>'+mfish(0,4,.38,{})+'</g>';
+  return t+'<rect x="-18" y="-10" width="36" height="22" rx="2" fill="#F3E6CC" stroke="#9A7A55" stroke-width="1.2"/><path d="M-22 -9L0 -22L22 -9Z" fill="#C0583F"/><path d="M-10 4H10A10 8 0 0 1 -10 4Z" fill="#fff" stroke="#9A7A55" stroke-width="1"/></g>';
+}
+function buildMap(){
+  var h='<defs><pattern id="pSum" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#8CCBDA"/><path d="M1 6Q3.5 4 6 6T11 6" stroke="#B9E2EA" stroke-width="1" fill="none"/></pattern>'+
+    '<pattern id="pCold" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#6E9CB4"/><path d="M1 3L7 6" stroke="#E4EEF2" stroke-width=".9"/></pattern></defs>';
+  h+='<rect x="-400" y="-300" width="1600" height="1200" fill="#E6DDC2"/><g id="trees"></g>';
+  h+='<path d="'+RIVER+'" stroke="#E2D9B8" stroke-width="54" fill="none"/><path d="'+RIVER+'" stroke="#6BB7D6" stroke-width="26" fill="none"/>';
+  h+='<path d="M-400 300H1200M330 280V900" stroke="#F3EBD8" stroke-width="14"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||'#E6DDC2')+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Xuejia',500,330,26,'#7A4A2E')+T('Jishui River',470,40,17,'#2E7FA0');
+  h+='<g transform="translate(110 500)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+='<g id="past"><g id="frPast"></g><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M200 -20l20 30M420 -10l20 30M640 -20l20 30M300 150l20 30M520 140l20 30"/></g>'+T('Cold snap · Fish hide deep from the north wind',420,560,15,'#6C2024')+'</g>';
+  h+='<g id="now"><g id="frNow"></g>'+T('Summer · Sun helps algae grow in shallow ponds',420,560,15,'#6C2024')+'</g>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+24)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+24)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+34)+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function near(x,y,w,hh){return STOPS.some(function(s){return Math.abs(s.x-x)<w&&Math.abs(s.y-y)<hh})}
+function decorate(){
+  var t='',p='',q='';
+  for(var x=-40;x<840;x+=56)for(var y=110;y<620;y+=44){
+    var cx=x+28,cy=y+22;
+    if(near(cx,cy,64,62))continue;
+    if(Math.abs(cy-300)<28||Math.abs(cx-330)<30&&cy>280)continue; // 路
+    if(Math.abs(cx-500)<56&&Math.abs(cy-322)<26)continue; // Xuejia
+    if(Math.abs(cx-110)<30&&Math.abs(cy-500)<30)continue;
+    if(cy>536&&cy<586&&Math.abs(cx-420)<220)continue; // 季節的字
+    t+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="52" height="40" rx="3" fill="#CDBF96"/>';
+    q+='<rect x="'+(x+6)+'" y="'+(y+6)+'" width="44" height="32" rx="2" fill="url(#pSum)"/>';
+    p+='<rect x="'+(x+6)+'" y="'+(y+6)+'" width="44" height="32" rx="2" fill="url(#pCold)"/><rect x="'+(x+38)+'" y="'+(y+6)+'" width="12" height="32" fill="#4E7E98"/>';
+  }
+  map.querySelector('#trees').innerHTML=t;
+  map.querySelector('#frPast').innerHTML=p;
+  map.querySelector('#frNow').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[60,0,650,650],kick:'Milkfish Mission',h:'Autumn brings in the milkfish',
+   html:'<p>In Tainan, breakfast often means <b>Milkfish congee</b>, a warm rice soup. Tainan raises about <b>half</b> of Taiwan’s milkfish.</p><p>Rows of <b>fish ponds</b> surround <b>Xuejia</b>. Milkfish <b>can’t stand the cold</b>. Farmers net them from August to December before the cold sets in.</p><p class="task">Join <b>Uncle</b>, a fish farmer in Xuejia. Follow tiny fish all the way to your bowl. Earn a stamp at each stop!</p>',
+   after:'<p class="note">Try <b>Summer and Cold snap</b> at the top right to compare the ponds.<br>For grown-ups: These private ponds can be deep. Don’t approach the edge on your own.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Catching fry long ago',h:'Scoop from below',
+   html:'<p>Farmers start with tiny fish called <b>fry</b>. Before they could breed them, people netted wild fry along the <b>coast</b> and at <b>river mouths</b> to raise in ponds.</p><p>They’re tiny. Scoop gently!</p><p class="note">For grown-ups: Milkfish were first bred successfully in 1978. A natural spawning method in 1983 made large-scale production possible. Most fry now come from hatcheries.</p>',
+   task:'Drag the <b>net</b> just <b>below</b> the fry. <b>Scoop up</b> to catch <b>6</b>!',game:'scoop',stamp:['scoop','Fry caught'],
+   win:'You caught 6! Slip them into the bucket for the trip to the pond.',
+   why:['Why catch fry at sea long ago?','No one knew how to get milkfish to breed in ponds. People had to rely on the <b>wild fry</b> they could catch. Then scientists learned to breed them.'],
+   q:{t:'Where did farmers once get fry?',o:['At the coast and river mouths','In shops','Up in the mountains'],a:0,hint:'Where did you just scoop them up?',
+      e:'Yes! They came from the <b>coast</b> and <b>river mouths</b>. From 1978 on, more came from hatcheries.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Shallow summer ponds',h:'Circle food for the fish',
+   html:'<p>Tainan’s traditional coastal ponds have <b>shallow beds</b>. Water comes up to an adult’s knees. At high tide, farmers open gates to let <b>seawater</b> in.</p><p>Summer sun helps <b>algae</b> grow on the bottom. Dinner for milkfish!</p><p class="note">For grown-ups: Water is about 30–40 cm deep (up to 60 cm in some accounts). Fish eat bottom algae with a little rice bran and soybean cake. Common in Qigu for 400 years, this method is giving way to deep ponds and prepared feed.</p>',
+   task:'<b>Draw a circle</b> around the <b>algae</b>. The fish will swim over to eat. Find <b>3 patches</b>!',game:'lasso',stamp:['alga','Feeding time'],
+   win:'All 3 patches gone! Full bellies help milkfish grow day by day.',
+   why:['Why keep the water shallow?','In shallow water, <b>sunlight</b> reaches the bottom. Algae grow there and feed the fish.'],
+   q:{t:'What do milkfish eat most in shallow ponds?',o:['Algae on the bottom','Pebbles','Rice'],a:0,hint:'What green food did you find?',
+      e:'Yes! Milkfish mainly eat <b>algae</b> from the pond bottom.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Autumn harvest',h:'Pull both ends together',
+   html:'<p>By autumn the fish are big! Farmers often start <b>before dawn</b>. They slowly pull a long <b>net</b> across the pond.</p><p>Pull both ends <b>together</b>. Keep the <b>big fish</b> on shore. Put the <b>little ones</b> back to grow.</p><p class="note">For grown-ups: Harvest runs from August to December and usually ends by late December. Predawn netting is documented in Qigu and unconfirmed in Xuejia.</p>',
+   task:'Pull the <b>left</b> and <b>right</b> ropes down. Use two fingers or take turns. Keep the ends even all the way to <b>shore</b>!',game:'rope',stamp:['net','Fish ashore'],
+   win:'The net is in! Shiny big fish leap up. Back go the little ones.',
+   why:['Why net them before a cold snap?','Milkfish are <b>sensitive to cold</b>. Icy water can make them pass out or die. Farmers try to bring them in before late autumn chills.'],
+   q:{t:'When do farmers usually net milkfish?',o:['August to December','In the January cold','Only at New Year'],a:0,hint:'Think of when it gets too cold for them.',
+      e:'Yes! Most are caught from <b>August to December</b>, by the end of the year.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Cold snap',era:'past',h:'Guide fish to deeper water',
+   html:'<p>The <b>small fish</b> stay all winter. Uncle dug a deep <b>Winter ditch</b> by the pond and put a <b>windbreak</b> on the north side.</p><p>A cold snap is coming! Guide the fish into the ditch and <b>shut the gate</b>.</p><p class="note">For grown-ups: Ditches are about 1.5–2 m deep with a windbreak to the north. Farmers move fish in, close the gate and refresh the seawater. Some raise water levels or add groundwater to retain warmth.</p>',
+   task:'Tap the water <b>behind</b> the fish. Guide all <b>8</b> into the <b>ditch</b> on the right. Tap the <b>gate</b> to close it!',game:'herd',stamp:['shed','Winter shelter'],
+   win:'All 8 are in and the gate is shut! Deeper water stays warmer all winter.',
+   why:['Why dig so deep?','Cold winds quickly chill shallow water. <b>Deeper water</b> cools more slowly. A <b>windbreak</b> blocks the north wind.'],
+   q:{t:'Where should the windbreak go?',o:['North, to block the north wind','South','No need for one'],a:0,hint:'Where does the winter wind come from?',
+      e:'Yes! The <b>north wind</b> blows in winter. Put it on the <b>north side</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Market fish stall',h:'Scrape off the scales',
+   html:'<p>Some <b>fish stalls</b> in Tainan sell just milkfish. Skilled sellers cut out the <b>belly</b>, <b>skin</b> and <b>back meat</b> and remove the bones while you watch.</p><p>First scrape off the <b>scales</b>.</p><p class="note">Knives are sharp. At home, let a grown-up do this.<br>For grown-ups: Sellers prepare boneless belly by hand. They scale the fish, remove the head, cut along the side line and separate flesh from bone.</p>',
+   task:'Hold the <b>back of the knife</b> on screen. Scrape from <b>tail to head</b>!',game:'scrape',stamp:['scale','Scales off'],
+   win:'All clean! Now the seller separates the belly, skin and back meat.',
+   why:['Why go from tail to head?','Scales overlap from head to tail. Go <b>against</b> them to lift their edges.'],
+   q:{t:'What can a milkfish seller in Tainan do for you?',o:['Cut boneless pieces','Raise fish','Just wash the fish'],a:0,hint:'What can a skilled seller remove?',
+      e:'Yes! They cut <b>boneless</b> pieces and make <b>fish balls</b> from fish paste.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Breakfast congee',h:'Pick out the bones',
+   html:'<p>Uncle treats you to <b>Milkfish congee</b>. People in the old walled city used to eat it before work.</p><p>One milkfish has about <b>222 bones</b>! A few fine ones are still in the belly. Pick them out carefully.</p><p class="note">For grown-ups: The Ministry of Agriculture gives 222 bones. Other sources count 178–184 fine bones besides the spine and ribs.</p>',
+   task:'Hold the tip of a <b>bone</b> and pull straight out <b>along the bone</b>. Remove <b>6</b>!',game:'bone',stamp:['bone','Bones out'],
+   win:'All 6 are out! Tender fish belly and hot congee taste great together.',
+   why:['Can you eat the whole fish?','Tainan cooks use it <b>from head to tail</b>. Bones make stock, skin goes in soup, belly goes in a pan or congee and back meat makes <b>fish balls</b>. Even the head goes in stew!'],
+   q:{t:'About how many bones does a milkfish have?',o:['About 222','Just 2','None'],a:0,hint:'Lots and lots. That’s why we pick them out one by one.',
+      e:'Yes! About <b>222</b>. Take your time picking them out or buy boneless <b>belly</b>.'}},
+  {cam:[60,0,650,650],kick:'Mission complete',h:'A bowl begins with a tiny fish',
+   html:'<p>You scooped fry, fed them algae, pulled the net and found winter shelter. Then you scraped scales and picked out bones. That’s a year with milkfish! Remember Xuejia next time you have congee.</p>',game:'end'}
+];
+
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#DFF3F8',W_POND='#CFE6EC',W_LAND='#F1E6CC';
+var WORDS={
+  'Milkfish congee':['Rice cooked with milkfish, a favorite Tainan breakfast.','<path d="M-34 -4H34Q32 24 0 26Q-32 24 -34 -4Z" fill="#F4F0E8" stroke="#8A8A84" stroke-width="1.6"/><ellipse cx="0" cy="-4" rx="34" ry="8" fill="#FBF8F0" stroke="#8A8A84" stroke-width="1.6"/><path d="M-16 -6Q-8 -10 0 -6M6 -4Q14 -8 20 -3" stroke="#C8B8A0" stroke-width="4" stroke-linecap="round"/><circle cx="-4" cy="-2" r="1.5" fill="#6AAA48"/><circle cx="12" cy="-6" r="1.5" fill="#6AAA48"/>',W_LAND],
+  'fish ponds':['Pools for raising fish. They line up in rows around Xuejia.','<rect x="-40" y="-24" width="80" height="48" rx="3" fill="#A9CFD8" stroke="#B49A70" stroke-width="5"/>'+mfish(-6,-6,.5)+mfish(10,10,.5,{dir:-1}),W_LAND],
+  'fry':['Tiny baby fish. People once caught them with nets at the coast and river mouths.',fry(-6,-4,0,1.6)+fry(6,2,20,1.6)+fry(-2,8,-10,1.6),W_POND],
+  'shallow beds':['Traditional ponds on Tainan’s coast. Water only comes up to an adult’s knees.','<rect x="-46" y="0" width="92" height="20" fill="#A9CFD8"/><rect x="-46" y="20" width="92" height="8" fill="#9A7A56"/>'+mfish(-8,10,.4)+'<circle cx="26" cy="-22" r="9" fill="#F5C842"/>',W_SKY],
+  'algae':['Tiny living things that grow in sunny water. Milkfish feed on them.',alga(0,0,1),W_POND],
+  'Winter ditch':['A deep channel by a pond where fish shelter from cold snaps.','<path d="M-46 -4H-12V24H12V-4H46V30H-46Z" fill="#9A7A56"/><path d="M-46 -4H-12V22H12V-4H46" fill="none"/><rect x="-46" y="-12" width="34" height="8" fill="#A9CFD8"/><rect x="12" y="-12" width="34" height="8" fill="#A9CFD8"/><rect x="-12" y="-12" width="24" height="34" fill="#6EA8BE"/>'+mfish(0,10,.3),W_SKY],
+  'windbreak':['A screen north of the ditch to block winter winds.',shed(0,0,70),W_SKY],
+  'gate':['Open it at high tide to let seawater in. Close it during a cold snap to keep water in.','<rect x="-40" y="-6" width="80" height="30" fill="#A9CFD8"/><rect x="-12" y="-28" width="24" height="40" fill="#8A8A84" stroke="#5A5A54" stroke-width="2"/><path d="M-12 -14H12" stroke="#5A5A54" stroke-width="2"/>',W_LAND],
+  'belly':['The soft underside of a milkfish. Sellers separate it from skin and back meat.',mfish(0,0,1)+'<ellipse cx="0" cy="6" rx="14" ry="6" fill="none" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="3 2"/>',W_POND],
+  'scales':['Hard little plates overlap from head to tail. Scrape from tail to head to lift them.',mfish(0,0,1),W_POND],
+  'back of the knife':['The blunt edge. It scrapes off scales without easily cutting into the fish.','<path d="M-36 4H20L30 -6H-36Z" fill="#C8CDD2" stroke="#7A7268" stroke-width="1.4"/><rect x="-52" y="-6" width="18" height="10" rx="2" fill="#6A4A30"/><path d="M-30 -10H26" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="4 3"/>',W_LAND]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0": [["Xuejia District", "Xuejia District, Tainan"]]};
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-milkfish';
+var NOTE='For grown-ups: Map not to scale. Ponds are private and can be deep. Stay away from the edge unless accompanied.<br>Sources: CNA, July 29, 2020 (half of Taiwan’s milkfish). Taiwan Ocean University aquaculture course, CNA 2017–18 and PTS (cold, risk below 10°C and Xuejia). Global Views (August–December harvest and sorting). Smile Taiwan (predawn fishing in Qigu). Ministry of Agriculture knowledge portal and China Times, Nov 13, 2025 (winter ditches, windbreaks and gates). Ministry and Smile Taiwan (ponds and algae). Fisheries Agency and FoodNEXT (wild fry and breeding in 1978). Ministry (222 bones). FoodNEXT and TVBS Health (boning, stalls, cooking and breakfast).';
+
+
+var GAMES={
+  start:function(area){
+    var art=mfish(150,104,3.4,{});
+    setScene(idCard('Milkfish','Xuejia · Aug–Dec',art,[['Silver body',150,160,140,120],['Forked tail',40,70,26,98],['Big eyes',268,70,230,98]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：網子移到fry下面，再往上撈 */
+  scoop:function(area,i,l){
+    var n=0,N=6,done=false,F=[],pt=null,held=false,hist=[],warned=0,raf=0,last=performance.now(),flying=[];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF4F7"><path d="M-400 62H700" stroke="#fff" stroke-width="2"/><rect x="-400" y="62" width="1200" height="200" fill="#8CCBDA"/>'+
+      '<path d="M-20 66Q20 60 60 66T140 66T220 66T300 66T380 66" stroke="#B9E2EA" stroke-width="2" fill="none"/>'+
+      '<g transform="translate(262 46)"><path d="M-16 -12H16L12 14H-12Z" fill="#7FA8C0" stroke="#4E7E98" stroke-width="1.2"/><path d="M-16 -12Q0 -24 16 -12" stroke="#4E7E98" stroke-width="1.6" fill="none"/></g>'+
+      '<text x="262" y="20" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EAF4F7" stroke-width="4" paint-order="stroke">Pail</text><g id="fr"></g><g id="fl"></g><g id="nt"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),frG=svg.querySelector('#fr'),flG=svg.querySelector('#fl'),nt=svg.querySelector('#nt');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function spawn(){var d=Math.random()<.5?1:-1;F.push({x:40+Math.random()*200,y:96+Math.random()*64,vx:d*(8+Math.random()*10),w:Math.random()*6})}
+    for(var k=0;k<5;k++)spawn();
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      F.forEach(function(f){f.x+=f.vx*dt;f.w+=dt*3;if(f.x<30||f.x>290){f.vx=-f.vx;f.x=Math.max(30,Math.min(290,f.x))}});
+      frG.innerHTML=F.map(function(f){return fry(f.x,f.y+Math.sin(f.w)*2,f.vx<0?180:0,2.3)}).join('');
+      flying=flying.filter(function(o){o.t+=dt/.6;return o.t<1});
+      flG.innerHTML=flying.map(function(o){var q=o.t,x=o.x+(262-o.x)*q,y=o.y+(40-o.y)*q-40*Math.sin(Math.PI*q);return fry(x,y,0,2.3)}).join('');
+      nt.innerHTML=held&&pt?scoop(pt.x,pt.y,1.2):'';
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function catchF(f){F.splice(F.indexOf(f),1);flying.push({x:f.x,y:f.y,t:0});n++;bar.style.width=(n/N*100)+'%';
+      if(n>=N){done=true;held=false;say(msg,'Got all 6!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1100)}
+      else{say(msg,'One fry! Into the bucket it goes. Just '+(N-n)+' left.');later(spawn,600)}}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=true;pt=p;hist=[{x:p.x,y:p.y,t:performance.now()}];return}
+      if(t==='up'){held=false;return}
+      if(t!=='move')return;
+      var now=performance.now();pt=p;hist.push({x:p.x,y:p.y,t:now});hist=hist.filter(function(h){return now-h.t<140});
+      var h0=hist[0],dtm=Math.max(.016,(now-h0.t)/1000),vy=(p.y-h0.y)/dtm,vx=(p.x-h0.x)/dtm;
+      F.slice().forEach(function(f){var dx=f.x-p.x,dy=f.y-p.y;
+        if(Math.abs(dx)<20&&dy>-22&&dy<10&&vy<-120&&h0.y>f.y-4)catchF(f);
+        else if(Math.abs(dx)<18&&Math.abs(dy)<16&&(vy>60||Math.abs(vx)>140)){f.vx=(dx<0?-1:1)*30;f.y=Math.max(92,Math.min(160,f.y+(Math.random()-.5)*20));if(!warned){warned=1;say(msg,'You scared them away! Dip the net <b>below</b> them and scoop <b>up</b>.',1)}}
+      });
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Fry. Press Enter to scoop one.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&F.length){e.preventDefault();catchF(F[0])}});
+    later(function(){if(!n&&!done)say(msg,'Drag the net <b>below</b> a fry and quickly scoop <b>up</b>.')},8000);
+  },
+
+  /* 第 2 關：畫一個圈把algae圍起來，魚就游過去吃 */
+  lasso:function(area,i,l){
+    var A=[{x:72,y:62},{x:248,y:60},{x:92,y:140},{x:232,y:142}],n=0,N=3,done=false,pts=[],drawing=false,raf=0,last=performance.now();
+    A.forEach(function(a){a.s=1;a.eat=0});
+    var Fs=[];for(var k=0;k<8;k++)Fs.push({x:140+Math.random()*40,y:80+Math.random()*30,a:Math.random()*6.28,t:null});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#A9DCE3"><rect x="-400" y="2" width="1200" height="260" fill="#A9DCE3"/><path d="M-400 6H700" stroke="#CDBF96" stroke-width="10"/>'+
+      '<g id="al"></g><g id="fs"></g><path id="ln" fill="none" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"/><text x="160" y="184" font-size="14" font-weight="700" fill="#2E6A80" text-anchor="middle" stroke="#A9DCE3" stroke-width="4" paint-order="stroke">Knee-deep for adults</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),alG=svg.querySelector('#al'),fsG=svg.querySelector('#fs'),ln=svg.querySelector('#ln');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function inside(p,poly){var c=false;for(var a=0,b=poly.length-1;a<poly.length;b=a++){var pa=poly[a],pb=poly[b];if((pa.y>p.y)!==(pb.y>p.y)&&p.x<(pb.x-pa.x)*(p.y-pa.y)/(pb.y-pa.y)+pa.x)c=!c}return c}
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      Fs.forEach(function(f,j){var tx,ty;
+        var tgt=A.filter(function(a){return a.eat===1})[0];
+        if(tgt){tx=tgt.x+Math.cos(j*.8)*12;ty=tgt.y+Math.sin(j*.8)*8}else{f.a+=dt*(.6+j*.05);tx=160+Math.cos(f.a+j)*40;ty=96+Math.sin(f.a*1.3+j)*26}
+        var dx=tx-f.x,dy=ty-f.y,d=Math.hypot(dx,dy)||1,v=Math.min(d,(tgt?70:30)*dt);f.x+=dx/d*v;f.y+=dy/d*v;f.r=Math.atan2(dy,dx)*57.3});
+      A.forEach(function(a){if(a.eat===1){a.s-=dt*.4;if(a.s<=0){a.s=0;a.eat=2;n++;bar.style.width=(n/N*100)+'%';
+        if(n>=N){done=true;say(msg,'All gone!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1000)}else say(msg,'All eaten! Circle another. Just '+(N-n)+' left.')}}});
+      alG.innerHTML=A.map(function(a){return a.s>0?alga(a.x,a.y,1.3*a.s+.05):''}).join('');
+      fsG.innerHTML=Fs.map(function(f){return mfish(f.x,f.y,.42,{top:1,rot:f.r})}).join('');
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function close(){
+      var len=0;for(var k=1;k<pts.length;k++)len+=Math.hypot(pts[k].x-pts[k-1].x,pts[k].y-pts[k-1].y);
+      var a0=pts[0],a1=pts[pts.length-1];
+      if(len<90){say(msg,'Too small. Draw a big loop around the <b>algae</b>.',1);return}
+      if(Math.hypot(a0.x-a1.x,a0.y-a1.y)>50){say(msg,'<b>Close the loop</b> where you started.',1);return}
+      if(A.some(function(a){return a.eat===1})){say(msg,'Wait until they finish eating.',1);return}
+      var hit=A.filter(function(a){return !a.eat&&inside(a,pts)})[0];
+      if(hit){hit.eat=1;say(msg,'Nice circle! They’re gobbling the <b>algae</b>.')}
+      else say(msg,'Nothing inside. Circle the green <b>algae</b>.',1);
+    }
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){drawing=true;pts=[{x:p.x,y:p.y}];return}
+      if(!drawing)return;
+      if(t==='move'){var q=pts[pts.length-1];if(Math.hypot(p.x-q.x,p.y-q.y)>3)pts.push({x:p.x,y:p.y});ln.setAttribute('d','M'+pts.map(function(o){return f1(o.x)+' '+f1(o.y)}).join('L'));return}
+      if(t==='up'){drawing=false;close();later(function(){if(!drawing)ln.setAttribute('d','')},500)}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Pond. Press Enter to circle algae.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!A.some(function(a){return a.eat===1})){e.preventDefault();var a=A.filter(function(o){return !o.eat})[0];if(a)a.eat=1}});
+    later(function(){if(!n&&!done&&!A.some(function(a){return a.eat}))say(msg,'Loop around a patch of <b>green algae</b>. Lift your finger where you started.')},8000);
+  },
+
+  /* 第 3 關：左右兩邊一起把網子Pull到Shore */
+  rope:function(area,i,l){
+    var yL=44,yR=44,MAX=146,done=false,P={},raf=0,last=performance.now(),warnT=0,Fs=[];
+    for(var k=0;k<10;k++)Fs.push({x:60+Math.random()*200,y:60+Math.random()*90,vx:(Math.random()-.5)*40,vy:(Math.random()-.5)*30,j:0});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#8CCBDA"><rect x="-400" y="2" width="1200" height="260" fill="#8CCBDA"/><rect x="-400" y="162" width="1200" height="100" fill="#CDBF96"/>'+
+      '<text x="160" y="182" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">Shore</text><g id="fs"></g><g id="nt"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fsG=svg.querySelector('#fs'),nt=svg.querySelector('#nt'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function netY(x){var t=(x-40)/240;return yL+(yR-yL)*t+16*Math.sin(Math.PI*t)}
+    function handle(x,y,on){return '<g transform="translate('+x+' '+f1(y)+')"><circle r="16" fill="'+(on?'#DB2E27':'#6C2024')+'" stroke="#fff" stroke-width="2.4"/><text y="5" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Pull</text></g>'}
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      var d='M40 '+f1(yL);for(var x=54;x<=280;x+=14)d+='L'+x+' '+f1(netY(x));
+      var fl='';for(x=54;x<280;x+=28)fl+='<circle cx="'+x+'" cy="'+f1(netY(x))+'" r="3.4" fill="#F2C94C" stroke="#A88420" stroke-width=".8"/>';
+      nt.innerHTML='<path d="'+d+'" stroke="#F3EBD8" stroke-width="2.4" fill="none" stroke-dasharray="4 2"/>'+fl;
+      Fs.forEach(function(f){f.x+=f.vx*dt;f.y+=f.vy*dt;if(Math.random()<dt)f.vx=(Math.random()-.5)*50;if(Math.random()<dt)f.vy=(Math.random()-.5)*30;
+        if(f.x<50||f.x>270)f.vx=-f.vx;f.x=Math.max(50,Math.min(270,f.x));var top=netY(f.x)+8;if(f.y<top){f.y=top;f.vy=Math.abs(f.vy)}if(f.y>154){f.y=154;f.vy=-Math.abs(f.vy)}
+        f.j=Math.max(0,f.j-dt);if(!f.j&&Math.random()<dt*(yL+yR>200?1.2:.2))f.j=.4});
+      fsG.innerHTML=Fs.map(function(f){return mfish(f.x,f.y-(f.j?Math.sin(f.j/.4*Math.PI)*8:0),.42,{top:1,rot:Math.atan2(f.vy,f.vx)*57.3})}).join('');
+      hd.innerHTML=handle(40,yL,P.L!==undefined)+handle(280,yR,P.R!==undefined);
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function prog(){bar.style.width=f1(Math.min(1,(yL+yR-88)/(2*MAX-88))*100)+'%';
+      if(!done&&yL>=MAX&&yR>=MAX){done=true;P={};say(msg,'At the shore!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1100)}}
+    function setY(side,y){
+      var other=side==='L'?yR:yL,ny=Math.max(44,Math.min(MAX,y));
+      if(ny>other+30){ny=other+30;var now=performance.now();if(now-warnT>2500){warnT=now;say(msg,'Pull <b>together</b> or the fish slip out! Catch up on the other side.',1)}}
+      if(side==='L')yL=Math.max(yL,ny);else yR=Math.max(yR,ny);prog();
+    }
+    svg.style.touchAction='none';
+    svg.addEventListener('pointerdown',function(e){if(done)return;var p=toSvg(svg,e),side=null;
+      if(Math.hypot(p.x-40,p.y-yL)<44||p.x<100)side='L';else if(Math.hypot(p.x-280,p.y-yR)<44||p.x>220)side='R';
+      if(!side){say(msg,'Drag either red <b>Pull</b> button down.',1);return}
+      P[side]=e.pointerId;P['o'+side]=p.y-(side==='L'?yL:yR);try{svg.setPointerCapture(e.pointerId)}catch(_){}});
+    svg.addEventListener('pointermove',function(e){if(done)return;var p=toSvg(svg,e);['L','R'].forEach(function(s){if(P[s]===e.pointerId)setY(s,p.y-P['o'+s])})});
+    ['pointerup','pointercancel'].forEach(function(t){svg.addEventListener(t,function(e){['L','R'].forEach(function(s){if(P[s]===e.pointerId)delete P[s]})})});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Net. Press Enter to pull both ends.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();yL=Math.min(MAX,yL+24);yR=Math.min(MAX,yR+24);prog()}});
+    later(function(){if(yL+yR<100&&!done)say(msg,'Drag <b>Pull</b> on the left down a little, then <b>Pull</b> on the right. Take turns all the way in.')},8000);
+  },
+
+  /* 第 4 關：在魚後面點水，把魚趕進Winter ditch，再關gate */
+  herd:function(area,i,l){
+    var WX=236,G0=44,G1=146,N=8,done=false,shut=false,raf=0,last=performance.now(),rip=[],ready=false;
+    var Fs=[];for(var k=0;k<N;k++)Fs.push({x:30+Math.random()*170,y:30+Math.random()*130,vx:0,vy:0,a:Math.random()*6});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#9CC9D8"><rect x="-400" y="2" width="1200" height="260" fill="#9CC9D8"/><rect x="'+WX+'" y="-100" width="400" height="400" fill="#4E7E98"/>'+
+      '<g stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".75"><path d="M40 4l10 16M110 2l10 16M180 6l10 16"/></g>'+shed(WX+6,26,66)+
+      '<text x="'+(WX+40)+'" y="176" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Deep</text><text x="110" y="182" font-size="14" font-weight="700" fill="#2E6A80" text-anchor="middle">Cold shallows</text>'+
+      '<path d="M'+WX+' -100V'+G0+'M'+WX+' '+G1+'V300" stroke="#8A6A3A" stroke-width="5"/><g id="gt"></g><g id="rp"></g><g id="fs"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),gt=svg.querySelector('#gt'),rp=svg.querySelector('#rp'),fsG=svg.querySelector('#fs');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function inn(f){return f.x>WX+6}
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;var cnt=0;
+      Fs.forEach(function(f){f.a+=dt;
+        if(!inn(f)){f.vx+=Math.cos(f.a*1.7)*10*dt;f.vy+=Math.sin(f.a*1.3)*10*dt;f.vy+=((G0+G1)/2-f.y)*.25*dt}else{f.vx+=(WX+44-f.x)*dt*.8;f.vx*=.9}
+        f.vx*=Math.exp(-1.2*dt);f.vy*=Math.exp(-1.2*dt);var nx=f.x+f.vx*dt,ny=f.y+f.vy*dt;
+        var gate=ny>G0+6&&ny<G1-6&&!shut;
+        if((f.x<=WX-6&&nx>WX-6||f.x>=WX+6&&nx<WX+6)&&!gate){f.vx=-f.vx*.6;nx=f.x}
+        if(inn(f)&&nx<WX+6)nx=WX+6;
+        f.x=Math.max(12,Math.min(308,nx));f.y=Math.max(14,Math.min(170,ny));if(f.y<=14||f.y>=170)f.vy=-f.vy;if(f.x<=12)f.vx=Math.abs(f.vx);
+        if(inn(f))cnt++});
+      fsG.innerHTML=Fs.map(function(f){var sp=Math.hypot(f.vx,f.vy);return mfish(f.x,f.y,.36,{top:1,rot:sp>3?Math.atan2(f.vy,f.vx)*57.3:0})}).join('');
+      rip=rip.filter(function(r){r.t+=dt;return r.t<.6});
+      rp.innerHTML=rip.map(function(r){return '<circle cx="'+f1(r.x)+'" cy="'+f1(r.y)+'" r="'+f1(6+r.t*60)+'" fill="none" stroke="#fff" stroke-width="2" opacity="'+f1(1-r.t/.6)+'"/>'}).join('');
+      gt.innerHTML=shut?'<path d="M'+WX+' '+G0+'V'+G1+'" stroke="#6E4A2A" stroke-width="7"/>':(ready?'<rect x="'+(WX-10)+'" y="'+G0+'" width="20" height="'+(G1-G0)+'" rx="8" fill="#F2C94C" opacity="'+f1(.5+.4*Math.sin(now/200))+'"/><text x="'+(WX-14)+'" y="'+((G0+G1)/2+5)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="end" stroke="#9CC9D8" stroke-width="4" paint-order="stroke">gate</text>':'');
+      if(!done&&!shut){bar.style.width=f1(cnt/N*90)+'%';if(cnt>=N&&!ready){ready=true;say(msg,'All 8 are in! Tap the <b>gate</b> to close it.')}if(cnt<N&&ready){ready=false}}
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function closeGate(){shut=true;done=true;bar.style.width='100%';say(msg,'Gate shut!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1000)}
+    function tap(p){
+      if(done)return;
+      if(Math.abs(p.x-WX)<22&&p.y>G0-6&&p.y<G1+6){if(ready){closeGate();return}say(msg,'Some fish are still outside. Guide them in first.',1);return}
+      rip.push({x:p.x,y:p.y,t:0});
+      Fs.forEach(function(f){if(inn(f))return;var dx=f.x-p.x,dy=f.y-p.y,d=Math.hypot(dx,dy)||1;if(d<90){var k=150*(1-d/90);f.vx+=dx/d*k;f.vy+=dy/d*k}});
+    }
+    svg.style.touchAction='manipulation';
+    svg.addEventListener('pointerdown',function(e){e.preventDefault();tap(toSvg(svg,e))});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Ditch. Press Enter to guide fish in and shut the gate.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();Fs.forEach(function(f){f.x=WX+20+Math.random()*50;f.vx=0});ready=true;closeGate()}});
+    later(function(){if(!ready&&!done)say(msg,'Tap to the <b>left</b> of fish to send them right. Guide them through the <b>gate</b>, the gap in the right wall.')},8000);
+  },
+
+  /* 第 5 關：從尾巴往頭Scrape off the scales */
+  scrape:function(area,i,l){
+    var S=[],done=false,last=null,warned=0,parts=[],raf=0,lt=performance.now(),pt=null,held=false,N=0,n=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F3EEE4"><rect x="-400" y="150" width="1200" height="120" fill="#C9A774"/><rect x="24" y="44" width="272" height="112" rx="12" fill="#E8D2A8" stroke="#B88A55" stroke-width="1.4"/>'+mfish(160,98,3.4,{})+'<g id="sc"></g><g id="pt"></g><g id="kn"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),scG=svg.querySelector('#sc'),ptG=svg.querySelector('#pt'),kn=svg.querySelector('#kn');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    for(var x=72;x<=226;x+=9)for(var y=72;y<=124;y+=8){var ex=(x-150)/84,ey=(y-98)/(30-Math.max(0,x-200)*.35);if(ex*ex+ey*ey<1){var e=document.createElementNS(NS,'path');e.setAttribute('d','M'+(x-3)+' '+(y-4)+'A4.4 4.4 0 0 1 '+(x-3)+' '+(y+4));e.setAttribute('stroke','#7F98A8');e.setAttribute('stroke-width','1.1');e.setAttribute('fill','#DDE7EC');scG.appendChild(e);S.push({x:x,y:y,e:e,on:1})}}
+    N=S.length;
+    (function loop(now){var dt=Math.min(50,now-lt)/1000;lt=now;
+      parts=parts.filter(function(p){p.vy+=300*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;return p.y<170});
+      ptG.innerHTML=parts.map(function(p){return '<ellipse cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" rx="2.4" ry="1.6" fill="#E6EEF2" stroke="#9AB0BC" stroke-width=".5"/>'}).join('');
+      kn.innerHTML=held&&pt?'<g transform="translate('+f1(pt.x)+' '+f1(pt.y)+') rotate(-70)"><rect x="-4" y="-34" width="8" height="26" rx="2" fill="#8A6A3A"/><path d="M-5 -8H5L4 18Q0 24 -4 18Z" fill="#C9D2D8" stroke="#6E777D" stroke-width="1"/></g>':'';
+      raf=requestAnimationFrame(loop)})(lt);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function check(){bar.style.width=f1(Math.min(1,n/(N*.88))*100)+'%';
+      if(!done&&n>=N*.88){done=true;held=false;S.forEach(function(o){if(o.on){o.on=0;o.e.remove()}});bar.style.width='100%';say(msg,'All clean!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1000)}}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=true;last=p;pt=p;return}
+      if(t==='up'){held=false;last=null;return}
+      if(t!=='move'||!last)return;
+      var dx=p.x-last.x;pt=p;
+      if(dx>1){S.forEach(function(o){if(o.on&&Math.abs(o.x-p.x)<9&&Math.abs(o.y-p.y)<9){o.on=0;o.e.remove();n++;if(Math.random()<.5)parts.push({x:o.x,y:o.y,vx:20+Math.random()*60,vy:-60-Math.random()*40})}});check()}
+      else if(dx<-1&&S.some(function(o){return o.on&&Math.abs(o.x-p.x)<9&&Math.abs(o.y-p.y)<9})&&warned<3){warned++;say(msg,'Go from <b>tail to head</b>. That’s to the <b>right</b>!',1)}
+      last=p;
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Scales. Press Enter to scrape a row.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var c=0;S.forEach(function(o){if(o.on&&c<12){o.on=0;o.e.remove();n++;c++}});check()}});
+    later(function(){if(!n&&!done)say(msg,'Start at the <b>tail</b> on the left and scrape <b>right</b> to the head. Watch the scales fly!')},8000);
+  },
+
+  /* 第 6 關：順著刺的方向，把魚刺Pull出來 */
+  bone:function(area,i,l){
+    var B=[{x:96,y:72,a:200},{x:134,y:58,a:250},{x:188,y:58,a:290},{x:226,y:74,a:330},{x:112,y:120,a:150},{x:210,y:122,a:30}],n=0,N=6,done=false,cur=null,st=null,pt=null,warnT=0,raf=0,fly=[],last=performance.now();
+    B.forEach(function(b){b.r=b.a/57.3;b.dx=Math.cos(b.r);b.dy=Math.sin(b.r);b.off=0;b.on=1});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6EEDF"><rect x="-400" y="150" width="1200" height="120" fill="#C9A774"/>'+
+      '<ellipse cx="160" cy="98" rx="124" ry="62" fill="#fff" stroke="#D8CFC0" stroke-width="2"/><ellipse cx="160" cy="98" rx="108" ry="50" fill="#F2E6C8"/>'+
+      '<path d="M76 92Q100 50 160 46Q220 50 244 92Q232 132 160 138Q88 132 76 92Z" fill="#F7EFE6" stroke="#B9C8D0" stroke-width="3"/><path d="M90 84Q160 70 230 84" stroke="#E8DDCC" stroke-width="2" fill="none"/>'+
+      '<g id="bn"></g><g id="tw"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bn=svg.querySelector('#bn'),tw=svg.querySelector('#tw');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function boneSvg(b){var tx=b.x+b.dx*b.off,ty=b.y+b.dy*b.off,bx=tx-b.dx*26,by=ty-b.dy*26,ex=tx+b.dx*12,ey=ty+b.dy*12,sx=b.off>0?bx:b.x-b.dx*3,sy=b.off>0?by:b.y-b.dy*3;
+      return '<path d="M'+f1(bx)+' '+f1(by)+'L'+f1(b.x)+' '+f1(b.y)+'" stroke="#E2D4BC" stroke-width="2.4" stroke-linecap="round"/><path d="M'+f1(sx)+' '+f1(sy)+'L'+f1(ex)+' '+f1(ey)+'" stroke="#8A7A62" stroke-width="5.4" stroke-linecap="round"/><path d="M'+f1(sx)+' '+f1(sy)+'L'+f1(ex)+' '+f1(ey)+'" stroke="#FFFDF6" stroke-width="3.2" stroke-linecap="round"/>'}
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      fly=fly.filter(function(o){o.t+=dt/.7;return o.t<1});
+      bn.innerHTML=B.filter(function(b){return b.on}).map(boneSvg).join('')+fly.map(function(o){var x=o.x+o.dx*(40+o.t*60),y=o.y+o.dy*(40+o.t*60)-o.t*20;return '<path d="M'+f1(x)+' '+f1(y)+'l'+f1(o.dx*26)+' '+f1(o.dy*26)+'" stroke="#FFFDF6" stroke-width="2.4" opacity="'+f1(1-o.t)+'"/>'}).join('');
+      tw.innerHTML=pt?'<g transform="translate('+f1(pt.x)+' '+f1(pt.y)+')"><path d="M0 0L14 -40M0 0L22 -36" stroke="#8A949A" stroke-width="3" stroke-linecap="round"/></g>':'';
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function pull(b){b.on=0;fly.push({x:b.x,y:b.y,dx:b.dx,dy:b.dy,t:0});n++;bar.style.width=(n/N*100)+'%';
+      if(n>=N){done=true;pt=null;say(msg,'All out!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1000)}
+      else say(msg,'One bone out! Just '+(N-n)+' left.')}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){cur=null;var bd=24;B.forEach(function(b){if(!b.on)return;var d=Math.hypot(p.x-(b.x+b.dx*7),p.y-(b.y+b.dy*7));if(d<bd){bd=d;cur=b}});
+        if(cur){st=p;pt=p}else say(msg,'Hold the white tip of a <b>bone</b>.',1);return}
+      if(!cur)return;
+      if(t==='move'){pt=p;var vx=p.x-st.x,vy=p.y-st.y,along=vx*cur.dx+vy*cur.dy,side=Math.abs(-vx*cur.dy+vy*cur.dx);
+        if(side>22||along<-14){cur.off=0;cur=null;pt=null;var now=performance.now();if(now-warnT>1500){warnT=now;say(msg,'It might snap! Pull straight out <b>along the bone</b>.',1)}return}
+        cur.off=Math.max(0,along);if(along>34){var b=cur;cur=null;pt=null;pull(b)}return}
+      if(t==='up'){if(cur){cur.off=0;say(msg,'Pull a <b>little farther</b> to get it all out.',1)}cur=null;pt=null}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Bones. Press Enter to remove one.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var b=B.filter(function(o){return o.on})[0];if(b)pull(b)}});
+    later(function(){if(!n&&!done)say(msg,'See the thin white <b>bones</b>? Hold one and pull <b>out</b> along its length.')},8000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

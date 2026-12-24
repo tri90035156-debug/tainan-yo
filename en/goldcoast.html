@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Beach Mission · Gold Coast, Wanli</title>
+<meta name="description" content="Explore the Gold Coast with Grandma. Join sandy islands to the land, put a leaf under a rice cake, clean a river and measure the beach. Block waves and bring sand back.">
+<link rel="canonical" href="https://tainanyo.tw/en/goldcoast.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/goldcoast.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/goldcoast.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/goldcoast.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/goldcoast.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/goldcoast.html">
+<meta property="og:title" content="Beach Mission · Gold Coast, Wanli">
+<meta property="og:description" content="Explore the Gold Coast with Grandma. Join sandy islands to the land, put a leaf under a rice cake, clean a river and measure the beach. Block waves and bring sand back.">
+<meta property="og:image" content="https://tainanyo.tw/img/goldcoast.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Beach Mission · Gold Coast, Wanli">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Beach Mission","url":"https://tainanyo.tw/en/goldcoast.html","description":"Explore the Gold Coast with Grandma. Join sandy islands to the land, put a leaf under a rice cake, clean a river and measure the beach. Block waves and bring sand back.","inLanguage":"en","image":"https://tainanyo.tw/img/goldcoast.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/goldcoast.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"黃金海岸（臺南市南區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"南區"},"geo":{"@type":"GeoCoordinates","latitude":22.9318,"longitude":120.1763}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Beach Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Gold Coast, Wanli illustrated map"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Now and Long ago"><button type="button" data-era="now" aria-pressed="true">Now</button><button type="button" data-era="past" aria-pressed="false">Long ago</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var SEA='#7EB8D6',SEA2='#9CCCE2',SAND='#EED9A4',SAND2='#D8BE84',LAND='#D8DCB0',LEAF='#5E9A48';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 浪（一小段白色的線）
+function wave(x,y,s){return '<path d="M'+f1(x-10*s)+' '+f1(y)+'q'+f1(5*s)+' '+f1(-5*s)+' '+f1(10*s)+' 0t'+f1(10*s)+' 0" stroke="#fff" stroke-width="'+f1(2*s)+'" fill="none" stroke-linecap="round"/>'}
+// red tortoise cake（從上面看）
+function kue(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><ellipse rx="16" ry="13" fill="#E2574C" stroke="#B83A30" stroke-width="1.4"/><path d="M-7 -5Q0 -10 7 -5Q9 1 0 4Q-9 1 -7 -5Z" fill="none" stroke="#B83A30" stroke-width="1.4"/><path d="M-10 6Q0 10 10 6" stroke="#B83A30" stroke-width="1.2" fill="none"/></g>'}
+// sea hibiscus的葉子（心形）
+function leaf(x,y,s,rot){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+(rot||0)+') scale('+f1(s||1)+')"><path d="M0 18Q-22 4 -18 -10Q-12 -22 0 -12Q12 -22 18 -10Q22 4 0 18Z" fill="#6EAA4A" stroke="#4A7E2E" stroke-width="1.4"/><path d="M0 16V-10M0 4L-9 -4M0 4L9 -4" stroke="#4A7E2E" stroke-width="1"/></g>'}
+// 卡車（從旁邊看）：load 0..1
+function truck(x,y,load,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-26" y="-22" width="34" height="16" rx="2" fill="#E8B830" stroke="#A8801E" stroke-width="1.2"/>'+(load>0?'<path d="M-24 -22Q-9 '+f1(-22-14*load)+' 6 -22Z" fill="'+SAND2+'"/>':'')+
+  '<rect x="10" y="-20" width="16" height="14" rx="3" fill="#DB2E27"/><rect x="14" y="-17" width="8" height="6" fill="#BFE0EE"/><circle cx="-16" cy="-4" r="5" fill="#3A3434"/><circle cx="16" cy="-4" r="5" fill="#3A3434"/></g>'}
+// 從旁邊看的人
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hat?'<path d="M-15 -42L0 -52L15 -42Z" fill="#E8D8A8" stroke="#B8A070" stroke-width="1"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  return h+'</g>'}
+var ICON={
+  island:'<ellipse cx="-6" cy="-4" rx="5" ry="3" fill="none" stroke="#fff" stroke-width="1.8"/><ellipse cx="3" cy="2" rx="5" ry="3" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M8 8Q10 10 12 8" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M-10 -10Q-8 -12 -6 -10" stroke="#fff" stroke-width="1.6" fill="none"/>',
+  leaf:'<path d="M0 10Q-12 2 -10 -5Q-7 -12 0 -6Q7 -12 10 -5Q12 2 0 10Z" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 8V-5" stroke="#fff" stroke-width="1.4"/>',
+  river:'<path d="M-11 -6Q-4 -10 2 -4T12 -2M-11 4Q-4 0 2 6T12 8" stroke="#fff" stroke-width="2" fill="none"/><path d="M-2 -1l2 -2l2 2" stroke="#fff" stroke-width="1.4" fill="none"/>',
+  steps:'<path d="M-9 8l3 -4M-3 4l3 -4M3 0l3 -4M9 -4l2 -3" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-12 11H12" stroke="#fff" stroke-width="1.6"/>',
+  wall:'<rect x="-11" y="-3" width="9" height="6" rx="1.5" fill="none" stroke="#fff" stroke-width="1.8"/><rect x="2" y="-3" width="9" height="6" rx="1.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M-11 -8q3 -3 6 0t6 0t6 0t6 0" stroke="#fff" stroke-width="1.6" fill="none"/>',
+  truck:'<rect x="-11" y="-5" width="13" height="9" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 -3H9L11 1V4H3Z" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="-6" cy="7" r="2.4" fill="#fff"/><circle cx="7" cy="7" r="2.4" fill="#fff"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6E8D0" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="168" width="1200" height="60" fill="'+SAND+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F6E8D0" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#F6E8D0" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="185" font-size="14" font-weight="700" fill="#5A4A3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：South DistrictWanli、Xishu一帶。西邊是Taiwan Strait和The Gold Coast的Beach，北邊是Xishu，南邊是Wanli和Erren River出海口。
+// 「Now」Sea有Beach、offshore breakwater（地圖一開始的樣子）；「Long ago」這裡還是Taijiang Inland Sea外面的沙洲小島（kunshen）
+var STOPS=[{lv:1,n:'Qikunshen',x:420,y:330,k:'island'},{lv:2,n:'Xishu',x:440,y:150,k:'leaf'},{lv:3,n:'Erren River',x:470,y:510,k:'river'},{lv:4,n:'Beach',x:250,y:230,k:'beach'},{lv:5,n:'Barrier',x:110,y:360,k:'wall'},{lv:6,n:'Sand',x:250,y:440,k:'truck'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='island')return t+'<ellipse cx="-10" cy="-6" rx="16" ry="8" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="2"/><ellipse cx="12" cy="8" rx="16" ry="8" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="2"/></g>';
+  if(s.k==='leaf')return t+leaf(-8,0,.9,-20)+kue(12,4,.8)+'</g>';
+  if(s.k==='river')return t+'<path d="M-30 0Q-10 -10 10 0T40 0" stroke="#5A9AC0" stroke-width="10" fill="none"/>'+wave(0,0,.8)+'</g>';
+  if(s.k==='beach')return t+person(0,16,.8,'#DB2E27')+'</g>';
+  if(s.k==='wall')return t+'<rect x="-24" y="-6" width="20" height="12" rx="3" fill="#B8B8B0" stroke="#7A7A74" stroke-width="1.6"/><rect x="4" y="-6" width="20" height="12" rx="3" fill="#B8B8B0" stroke="#7A7A74" stroke-width="1.6"/></g>';
+  return t+truck(0,14,1,1)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 海和Beach（Now）
+  h+='<g id="now"><path d="M-400 -300H170Q150 100 180 300Q200 500 170 900H-400Z" fill="'+SEA+'"/><path d="M170 -300Q150 100 180 300Q200 500 170 900" stroke="'+SAND+'" stroke-width="44" fill="none"/>'+
+    '<g fill="#B8B8B0" stroke="#7A7A74" stroke-width="2"><rect x="80" y="250" width="40" height="14" rx="4"/><rect x="86" y="310" width="40" height="14" rx="4"/><rect x="88" y="370" width="40" height="14" rx="4"/><rect x="86" y="430" width="40" height="14" rx="4"/><rect x="80" y="490" width="40" height="14" rx="4"/></g>'+wave(40,200,1.4)+wave(30,420,1.4)+'<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Now: the islands form the coast</text></g>';
+  // Long ago：海一直到這裡，海上有一串沙洲小島
+  h+='<g id="past"><rect x="-400" y="-300" width="760" height="1200" fill="'+SEA+'"/><path d="M360 -300V900" stroke="'+SEA2+'" stroke-width="8"/>';
+  [[-60,-120],[0,-40],[60,40],[120,120],[180,200],[240,280],[300,360]].forEach(function(q,k){h+='<ellipse cx="'+q[0]+'" cy="'+q[1]+'" rx="46" ry="22" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="2"/><text x="'+q[0]+'" y="'+(q[1]+5)+'" font-size="14" font-weight="700" fill="#6A4A2E" text-anchor="middle">'+'1234567'.charAt(k)+'kunshen</text>'});
+  h+='<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Long ago: a chain of sandy islands</text></g>';
+  // Erren River
+  h+='<path d="M900 540Q700 520 560 530Q420 540 300 520Q220 510 170 520" stroke="#5A9AC0" stroke-width="22" fill="none"/>';
+  // 路、聚落
+  h+='<path d="M300 -300V900" stroke="#F8F2E4" stroke-width="16"/><path d="M300 330H900" stroke="#F8F2E4" stroke-width="12"/>';
+  h+='<g fill="#E0CBAA" stroke="#B8A27E" stroke-width="2"><rect x="380" y="380" width="30" height="26"/><rect x="420" y="384" width="34" height="24"/><rect x="470" y="378" width="28" height="28"/><rect x="380" y="200" width="30" height="26"/><rect x="520" y="196" width="34" height="26"/></g>';
+  h+='<path d="M420 330Q440 240 440 150Q340 170 250 230Q140 300 110 360Q170 420 250 440Q380 500 470 510" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Wanli',560,440,28,'#6C2024');
+  h+=T('South District',560,460,14,'#8A7A70');
+  h+=T('Xishu',580,250,24,'#6C2024');
+  h+=T('Gold Coast',200,140,16,'#8A6A10',SAND);
+  h+=T('Taiwan Strait',-60,300,15,'#2E5A74',SEA);
+  h+='<g transform="translate(760 80)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',420,640,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'Beach Mission',h:'Gold Coast',
+   html:'<p>In the southernmost part of the <b>South District</b> of Tainan City, there are two old settlements that are over 300 years old: <b>Xishi</b> and <b>Wanli</b>. To their west lies the <b>Gold Coast</b>, which is the best place to watch the <b>sunset</b>.</p><p>However, the <b>beaches</b> of the Gold Coast have <b>narred</b> over the past few decades.</p><p class="task">Explore the coast with Grandma from Wanli. See the little island of long ago and find out how people are saving today’s beach. Earn a stamp for each level!</p>',
+   after:'<p class="note">In the upper right corner of the map, you can switch between <b>today / a long time ago</b> to view these two different representations.<br>The waves are strong by the sea, so children should always be accompanied by adults and should not enter the water on their own. Starting from 2026, coastal protection measures will be in place on the beaches; please follow the signs posted on site.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],era:'past',kick:'Level 1 · Qikunshen',h:'Islands join the land',
+   html:'<p>A very long time ago, outside the <b>Taijiang Inland Sea</b>, there was a chain of sandbars and small islands called <b>kunshen</b>. There were <b>seven</b> of them in total, stretching from north to south. <b>Xi Shu</b> was the fifth one in the sequence (<b>Wu Kunshen</b>), while <b>Wanli</b> was the seventh and the southernmost one (<b>Qi Kunshen</b>).</p><p>Later on, the <b>Erren River</b> brought a large amount of <b>sediment</b>, which connected the seven kunshens to the land.</p><p class="note">For grown-ups: See “Water Control and Improvement Projects in Wanli and Xishu, Southern District…”, Tainan City Government Electronic Bulletin 2017. Xishu refers to Wujunshen; the ancient name of Wanli was Qijunshen, and it is the southernmost of the seven kunshen islands located in the Taijiang Inland Sea. The Erren River carries a large amount of silt, which has connected these islands into land. After Koxinga moved to Taiwan, ancestors surnamed Ye, Lin, Du, Su, and Huang settled here. The direction of the silt flow is indicated in the game illustration.</p>',
+   task:'Hold the screen to draw sand from the <b>Erren River</b> at the bottom right. Fill the red circle between the seventh island and the mainland.',game:'silt',stamp:['island','Islands joined'],
+   win:'The sediment filled it up! The seven kunshens were connected to the land, forming what is now Wanli.',
+   why:['Who lived here afterwards?','After Koxinga arrived in Taiwan, ancestors with surnames such as <b>Ye, Lin, Du, Su, and Huang</b> settled in Wanli. Today, this has become an established community that has existed for <b>over 300 years</b>.'],
+   q:{t:'What was Wanli called long ago?',o:['Qikunshen','One kunshen','Luermen'],a:0,hint:'Which is the southernmost of the islands in Wanli?',
+      e:'That’s right! In ancient times, Wanli was called <b>Qiqueshen</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Xishu',h:'A leaf under a rice cake',
+   html:'<p>How did the name <b>Xi Shu</b> come about? <b>According to legend,</b> in the past, when celebrations or happy events were held and <b>red tortoise cake</b> was prepared, the leaves of the <b>guoye tree</b> would be used as a base.</p><p>The guoye tree is also known as the <b>sea hibiscus</b>. Many of these trees grow in this area, which is why it is also called “the hometown of the guoye tree“.</p><p class="note">For grown-ups: According to the Water Resources Bureau of the Tainan City Government, Tainan City Government Electronic Bulletin 2017: It is said that during local celebrations or weddings, the leaves of the sea hibiscus tree are often used as padding for the red tortoise cake. Since many sea hibiscus trees grow in this area, this place is also known as the hometown of the sea hibiscus tree. This is the only explanation available for the origin of its name; therefore, the phrase “it is said” is used in this context.</p>',
+   task:'Drag a <b>sea hibiscus</b> leaf from the pile under each of the five red rice cakes.',game:'leafpad',stamp:['leaf','Leaf mat'],
+   win:'The 5 red tortoise cakes are all lined with sea hibiscus leaves, so they won’t stick to the table.',
+   why:['Why use leaves as padding?','Red tortoise cake is sticky in nature, and it will <b>stick</b> to surfaces if placed on a table or in a steamer. If a leaf is placed underneath it before picking it up, it won’t break. The leaves of sea hibiscus are large and round, making them perfect for covering the red tortoise cake.'],
+   q:{t:'What does one story link the name Xishu to?',o:['Coconut tree','Sea hibiscus leaves used to wrap rice cakes','The beard of the banyan tree'],a:1,hint:'Look at the leaves that were just placed underneath the rice cake.',
+      e:'That’s right! It is said to be related to the leaves of the <b>guay leaf tree (sea hibiscus)</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Erren River',h:'Clean the river',
+   html:'<p>The <b>Erren River</b> flows into the sea from the southern side of Wanli. In the past, Wanli was filled with <b>scrap metal</b> (such as old wires and broken machinery). Some people tried to dispose of it by pickling or burning it, which released smoke of various colors and darkened the sky to the point where it was almost impossible to see the sun. As a result, the river water was also contaminated.</p><p>Later, the government and <b>environmental organizations</b> worked together to protect the Erren River. The scrap metal disappeared, and the water of the river gradually became clearer.</p><p class="note">For grown-ups: According to the Tainan City Government Water Resources Bureau and the Tainan City Government e-newsletter in 2017, “During the peak period of pollution in Wanli, scrap metal filled the entire area, and the acid washing or burning of this waste generated smoke of various colors, obscuring the sun almost completely. Thanks to the joint efforts of the government and environmental organizations to protect the Erren River, the water gradually returned to clarity, and baby mullet and glass eels once again appeared in the estuary.” Dragging scrap metal to recycling vehicles is a simplified game model example of this phenomenon.</p>',
+   task:'Drag the four piles of <b>scrap metal</b> onto the truck on the right. Watch the sky and river change!',game:'cleanup',stamp:['river','Clear river'],
+   win:'The scrap metal has been cleared away! The sky has turned blue, the streams have become clear again, and small fish fry can be seen at the estuary.',
+   why:['The stream has become clean again—who has returned?','After the Erren River became clean again, <b>baby mullet</b> and <b>glass eels</b> reappeared at its estuary. The return of these small fish indicated that the water quality of the river had truly improved.'],
+   q:{t:'What returned to the mouth of the Erren River as the water got cleaner?',o:['scrap metal','garbage hill','baby mullet and glass eels'],a:2,hint:'Let’s take a look at “why”.',
+      e:'That’s right! The <b>baby mullet</b> and <b>glass eels</b> appeared.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Beach',h:'A shorter beach',
+   html:'<p>Grandma said, “When I was a child, I would walk <b>for several minutes</b> from the embankment to the seaside to play in the water. Now, it only takes a few steps.”</p><p>Reports in 2019 stated that the coastline of the Gold Coast had retreated by about <b>30 meters</b> in <b>20 years</b>. The beaches are becoming narrower and narrower.</p><p class="note">For grown-ups: See Public Television Taiwan’s report in 2019: On the Gold Coast, the coastline has receded by 30 meters in 20 years; in the past, it would take several minutes to walk to the beach to play in the water; residents of Xinnan Li said that the sand carried by the northeast monsoon from the Zengwen River is blocked by the breakwater, causing the sand to continuously erode away; the government has installed many wave-absorbing blocks. Walking just a few steps constitutes a game illustration.</p>',
+   task:'Walk the beach as it was years ago, then as it is today. Tap the sand in front of you to step toward the sea. Count both walks!',game:'steps',stamp:['steps','Two walks'],
+   win:'Previously, it took 12 steps; today, only 4 steps are needed – the beach has really gotten shorter!',
+   why:['Where has all the sand on the beach gone?','The village chief said that in the past, the sand would be carried over from the Zengwen River in the north by the <b>northeast monsoon</b>; but after a <b>breakwater</b> was built in the north, the sand was blocked and could no longer make its way over. Nevertheless, the waves continued to carry the sand away, causing the beach to become narrower and narrower.'],
+   q:{t:'How far did the Gold Coast shoreline retreat in 20 years?',o:['About 30 meters','3 centimeters','300 kilometers'],a:0,hint:'Look at the second paragraph of the card.',
+      e:'That’s right! About <b>30 meters</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Barrier',h:'Stop the big waves',
+   html:'<p>In order to save the beach, <b>in July 2026</b>, work began on constructing <b>5 offshore breakwaters</b> in the sea off the Gold Coast.</p><p>An <b>offshore breakwater</b> is a long wall constructed in the sea at a certain distance from the shore. When large waves approach, they first strike the offshore breakwater, which reduces their intensity, thus preventing the sand on the beach from being washed away.</p><p class="note">For grown-ups: United Daily News (June 17, 2026) reported that the first phase of coastal protection at Wanli would begin in July 2026. The Sixth River Management Branch planned five offshore breakwaters along about 800 meters by the Gold Coast visitor center. They help reduce wave energy and erosion and keep replenished sand in place. The budget exceeded NT$310 million. The waves and barrier positions are illustrations.</p>',
+   task:'Waves wash away sand. Drag the five barriers on the left out to sea. Put one in front of each row of waves!',game:'breakwater',stamp:['wall','Waves blocked'],
+   win:'All 5 offshore breakwaters have been installed! The huge waves have been reduced to smaller ones, and the beach has been protected.',
+   why:['Why isn’t the offshore breakwater built on top of the beach?','When it covers the <b>sea</b>, the waves are stopped before they even reach the shore, reducing their intensity. With weaker waves, it’s less likely that the sand on the beach will be carried away, and the added sand is more likely to remain in place.'],
+   q:{t:'What do offshore breakwaters do?',o:['Make the ship stop at the dock','Weaken the power of the waves and protect the beaches','It’s like offering people an opportunity to fish.'],a:1,hint:'Think about what happened after the huge waves hit the offshore breakwater.',
+      e:'That’s right! An offshore breakwater can <b>reduce the intensity of waves</b> and protect the beach.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Sand',h:'Bring back the sand',
+   html:'<p>Just blocking the waves is not enough; it is also necessary to <b>replace the lost sand</b>, and this process is called <b>beach nourishment</b>.</p><p>The north beach has <b>too much sand</b>, while the south beach has <b>too little sand</b> due to erosion. As a result, workers used <b>trucks</b> to transport sand from the north to the south. By July 2026, a total of <b>150,000 cubic meters</b> of sand had been transported and added to the south beach.</p><p class="note">For grown-ups: See United Daily News, July 31, 2026 (Qiu Zhongchuan, Director of the Tainan Water Resources Bureau, reported to the legislature: 150,000 cubic meters of sand have been used for beach nourishment on the Gold Coast; clean sand from the sediment buildup area on the north side was transported to the erosion area on the south side by truck); and United Daily News, June 17, 2026 (For the first phase of the project, about 180,000 cubic meters of sand were obtained from the waters south of Anping Port, located about 4 kilometers away). After the sand is backfilled, it is gradually carried into the subtidal zone by waves and ocean currents, thus forming a relatively stable beach. It’s just a simplified game model when the truck makes a few trips.</p>',
+   task:'Drag the truck left to the northern sand pile. Hold to load it. Drag right to the gap in the south and hold to unload. Make <b>three trips</b>!',game:'nourish',stamp:['truck','Sand restored'],
+   win:'After running three times, the sand on the southern beach was restored to its original state! In the evening, the setting sun cast a golden glow over the sand.',
+   why:['Will the added sand be washed away again?','It will gradually move. The added sand will be slowly carried underwater by <b>waves and ocean currents</b>, turning into a more stable beach. Therefore, it is necessary to <b>block the waves while replenishing the sand</b>, and to continuously monitor and maintain the process.'],
+   q:{t:'What do people do in beach nourishment?',o:['Raising small crabs','Plant trees on the beach','Put the sand back on the beach'],a:2,hint:'Look at the first sentence on the card.',
+      e:'That’s right! Beach nourishment simply means <b>returning sand to the beach</b>.'}},
+  {cam:[40,-40,740,740],kick:'Mission complete',h:'Gold Coast',
+   html:'<p>You used the silt from the Erren River to connect the seven kunshens into land, used sea hibiscus leaves to cover the red tortoise cake, cleared the scrap metal to make the river water clear, walked along the beach twice and noticed it had become shorter, built five offshore breakwaters, and even used a truck to replenish the sand. In the evening, head to the Gold Coast and watch the golden sunset!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字看小圖（共用核心會讀） ---------- */
+var W_SKY='#E6F0F2',W_LAND='#F4EEE0',W_WARM='#F6E2DA';
+// 小魚（從旁邊看）
+function wFish(x,y,s,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><path d="M-14 0Q-4 -9 10 0Q-4 9 -14 0Z" fill="'+c+'"/><path d="M-12 0L-20 -6V6Z" fill="'+c+'"/><circle cx="5" cy="-1.5" r="1.6" fill="#2A2020"/></g>'}
+// 海上一串kunshen小島（從上面看）
+function wIslands(land){var s=(land?'<path d="M100 -100V100H40Q60 0 40 -100Z" fill="'+LAND+'"/>':'');for(var k=0;k<7;k++)s+='<ellipse cx="'+(-60+k*14)+'" cy="'+(-78+k*26)+'" rx="22" ry="10" fill="'+SAND+'" stroke="'+(k===4||k===6?'#DB2E27':SAND2)+'" stroke-width="'+(k===4||k===6?4:2)+'"/>';return s}
+var WORDS={
+  'kunshen':['A long time ago, there were a series of sandbar islets outside the Taijiang Inland Sea, seven in total from north to south. Xishi was the fifth one, and Wanli was the seventh.',wIslands(0),SEA],
+  'Taijiang Inland Sea':['A long time ago, there was a vast expanse of sea to the west of Tainan, surrounded by a chain of kunshen islands.','<rect x="-50" y="-50" width="100" height="100" fill="'+SEA+'"/><path d="M50 -50V50H24Q32 0 24 -50Z" fill="'+LAND+'"/><g transform="scale(.42) translate(-8 6)">'+wIslands(0)+'</g>'],
+  'Erren River':['The stream that flows into the sea from the southern part of Wanli serves as the boundary between Tainan and Kaohsiung’s Qialiao area. It carries a large amount of silt, which connects Qilunshen to the mainland.','<rect x="-50" y="-50" width="100" height="100" fill="'+LAND+'"/><path d="M-50 -4Q-25 -16 0 -2T50 -6" stroke="#5A9AC0" stroke-width="18" fill="none"/>'+wave(-24,-8,.9)+wave(16,-3,.9)],
+  'red tortoise cake':['Red rice cakes with tortoise patterns on them are made during celebrations and happy events.',leaf(0,6,3.4)+kue(0,0,3),W_WARM],
+  'sea hibiscus':['The tree with large, round leaves is also called the ”guoye tree”. It is said that in the past, when people made red tortoise cake, they would use its leaves as a base.',leaf(-30,0,2.4,-20)+leaf(30,-8,2.4,20)+'<g transform="translate(0 40)"><circle r="16" fill="#F0D040" stroke="#C8A020" stroke-width="2"/><circle r="6" fill="#8A3A2A"/></g>',W_LAND],
+  'scrap metal':['Old electrical wires, old machines – all these types of metal waste. In the past, Wanli was filled with scrap metal; some people would use acid to treat it or burn it, causing the sky to darken to the point where the sun could hardly be seen.','<path d="M-90 50Q-60 -20 0 -30Q60 -20 90 50Z" fill="#8A8A84" stroke="#5A5A54" stroke-width="2"/><path d="M-60 20q10 -20 30 -10t20 -16M10 0q20 -10 30 6t20 -4" stroke="#C86A2A" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="20" cy="30" r="14" fill="none" stroke="#5A5A54" stroke-width="6"/><rect x="-40" y="24" width="30" height="18" fill="#6A6A64"/><path d="M-30 -30q-10 -20 6 -36q16 -16 6 -36" stroke="#6A6A64" stroke-width="10" fill="none" stroke-linecap="round" opacity=".6"/>',W_LAND],
+  'baby mullet':['The babies of the baby mullet. After the Erren River became clean again, baby mullet were spotted at its estuary.',''+[[-50,-20],[0,-30],[40,10],[-20,24],[60,-24]].map(function(q){return wFish(q[0],q[1],1.8,'#5A6470')}).join(''),SEA],
+  'glass eels':['The babies of glass eels are tiny and long. After the Erren River became clean again, glass eels were spotted at its estuary.',''+[[-60,-24],[-20,12],[20,-30],[30,30]].map(function(q){return '<path d="M'+q[0]+' '+q[1]+'q10 -8 20 0t20 0t20 0" stroke="#4A4038" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="'+(q[0]+60)+'" cy="'+(q[1]-1)+'" r="1.6" fill="#fff"/>'}).join(''),SEA],
+  'northeast monsoon':['The wind that blows in from the northeast during winter. The village chief said that in the past, sand would be carried here from the north, along with the northeast monsoon, through the Zengwen River.',''+[-30,0,30].map(function(d){return '<path d="M'+(60+d)+' '+(-50+d)+'Q'+(10+d)+' '+(-10+d)+' '+(-40+d)+' '+(30+d)+'" stroke="#5A9AC0" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M'+(-52+d)+' '+(16+d)+'L'+(-42+d)+' '+(32+d)+'L'+(-26+d)+' '+(26+d)+'" stroke="#5A9AC0" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}).join('')+'<g transform="translate(78 -48)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>',W_SKY],
+  'breakwater':['A long embankment that extends from the shore into the sea to block the waves. Li Chang said that a breakwater had been built on the north side, which prevented the sand from moving forward.','<rect x="-50" y="-50" width="100" height="100" fill="'+SEA+'"/><rect x="22" y="-50" width="28" height="100" fill="'+SAND+'"/><rect x="-38" y="-12" width="62" height="11" rx="3" fill="#B8B8B0" stroke="#7A7A74" stroke-width="1.6"/>'+wave(-20,16,1.2)+wave(4,30,1.2)+wave(-26,-30,1)],
+  'offshore breakwater':['Long dikes that are built out into the sea, at a certain distance from the shore. When large waves hit them, their force is weakened, and as a result, the sand on the shore is less likely to be washed away.','<rect x="-50" y="-50" width="100" height="100" fill="'+SEA+'"/><path d="M-50 28Q0 22 50 28V50H-50Z" fill="'+SAND+'"/>'+[0,1,2,3,4].map(function(k){return '<rect x="'+(-45+k*19)+'" y="2" width="14" height="7" rx="2" fill="#B8B8B0" stroke="#7A7A74" stroke-width="1.2"/>'}).join('')+wave(-22,-24,1.2)+wave(18,-30,1.2)+wave(0,-12,1)],
+  'beach nourishment':['Scrape the sand back onto the beach. The Gold Coast used trucks to transport the excess sand from the north to areas in the south where there was a shortage of sand.','<path d="M-110 60Q-40 30 0 40T110 50V70H-110Z" fill="'+SAND+'"/><path d="M40 50Q70 10 100 50Z" fill="'+SAND2+'"/>'+truck(-30,50,1,2.6),W_WARM]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["The Gold Coast","Gold Coast, Tainan"]],"3":[["Erren River","Erren River"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-goldcoast';
+var NOTE='For grown-ups: The Gold Coast is located in the Wanli and Xishu areas of the Southern District. Many people come here in the evening to watch the sunset. The waves at the beach are quite strong, so children should always be accompanied by adults and should never go into the water on their own. Starting from July 2026, coastal protection works will be carried out; please follow the signs on site.<br>Sources: Water Resources Bureau of Tainan City Government, “Water Management and Improvement Projects in Wanli and Xishu, Southern District…” Tainan City Government Electronic Bulletin 2017. (Xishu is actually Wujunshen; the ancient name of Wanli was Qijunshen.) The silt from the Erren River formed landmasses; The ancestors of the Ye, Lin, Du, and Su clans settled here. View the sunset at the Gold Coast; It is said that the name ”happy tree” is related to the use of the leaves of the guaiye tree (sea hibiscus) as a lining for the red tortoise cake. Pollution from scrap metal, the restoration of baby mullet and glass eels after the protection of the Erren River; Public Television Taiwan, 2019 (the shoreline receded by 30 meters in 20 years; previously, it took several minutes to cover the same distance; the sand carried by the northeast monsoon was blocked by the breakwater); United Daily News, 2026-06-17 (coastal protection projects of the Sixth River Division, construction of 5 offshore breakwaters, beach nourishment involving about 180,000 cubic meters of material; sand was sourced from the south side of Anping Port; the functions of the offshore breakwaters and beach nourishment measures); United Daily News, 2026-07-31 (150,000 cubic meters of artificial beach nourishment material have already been deployed; trucks were used to transport the sediment buildup from the north side to the south side). The direction of the mudflow, the size of the leaves, the scrap metal and the recycling vehicles, the number of steps taken, the shape of the waves, and the number of trips made by the truck—all these are simplified for the game. Maps are schematic representations and do not reflect actual proportions.';
+
+
+var GAMES={
+  start:function(area){
+    var art='<rect x="-400" y="40" width="560" height="130" fill="'+SEA+'"/><circle cx="90" cy="76" r="22" fill="#F5A040"/><rect x="-400" y="90" width="560" height="10" fill="#F5B860" opacity=".6"/>'+wave(60,120,1.3)+wave(120,140,1.3)+
+      '<rect x="96" y="104" width="34" height="10" rx="3" fill="#B8B8B0" stroke="#7A7A74" stroke-width="1.4"/><path d="M160 40Q150 110 172 168H400V40Z" fill="'+SAND+'"/>'+leaf(250,92,1.3,-15)+kue(282,128,1)+person(210,150,.7,'#DB2E27');
+    setScene(idCard('Gold Coast','Wanli and Xishu',art,[['Sunset',90,58,90,58],['Barrier',112,96,112,104],['Leaf',250,60,250,72],['Rice cake',290,104,284,116]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：按住，Erren River口的泥沙流向手指；送到Qikunshen和land中間，把海填起來 */
+  silt:function(area,i,l){
+    var IS=[[52,22],[68,42],[84,62],[100,82],[116,102],[132,122],[150,142]],M={x:226,y:152},GP={x:190,y:146},tgt=null,fill=0,P=[],done=false,miss=0,warned=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:linear-gradient(90deg,'+SEA+' 68.8%,'+LAND+' 68.8%)"><rect x="-400" y="-100" width="626" height="400" fill="'+SEA+'"/>'+
+      '<path d="M226 -10H720V230H222Q214 190 226 152Q214 110 230 60Q218 20 226 -10Z" fill="'+LAND+'"/><path d="M226 -10Q218 20 230 60Q214 110 226 152Q214 190 222 230" stroke="'+SAND+'" stroke-width="6" fill="none"/>'+
+      '<path d="M720 152H226" stroke="#5A9AC0" stroke-width="14"/><text x="276" y="140" font-size="13" font-weight="700" fill="#2E5A74" text-anchor="middle">Erren River</text><text x="276" y="40" font-size="14" font-weight="700" fill="#5A4A3A" text-anchor="middle">land</text>'+
+      IS.map(function(q,k){return '<ellipse cx="'+q[0]+'" cy="'+q[1]+'" rx="'+(k===6?22:15)+'" ry="'+(k===6?11:8)+'" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="1.6"/>'+(k===4||k===6?'<text x="'+(q[0]-(k===6?6:22))+'" y="'+(q[1]+(k===6?26:4))+'" font-size="12" font-weight="700" fill="#5A3A20" text-anchor="end" stroke="'+SEA+'" stroke-width="3" paint-order="stroke">'+(k===4?'Xishu':'Wanli')+'</text>':'')}).join('')+
+      '<g id="fl"></g><g id="pt"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fl=svg.querySelector('#fl'),pt=svg.querySelector('#pt');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){fl.innerHTML=(fill>0?'<path d="M166 '+f1(146-8*fill)+'Q190 '+f1(140-10*fill)+' 226 '+f1(140-6*fill)+'L226 '+f1(160+4*fill)+'Q190 '+f1(156+10*fill)+' 166 '+f1(150+6*fill)+'Z" fill="'+SAND+'" opacity="'+f1(.25+.75*fill)+'"/>':'')+
+        (done?'':'<circle cx="'+GP.x+'" cy="'+GP.y+'" r="24" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/>');
+      pt.innerHTML=P.map(function(q){return '<circle cx="'+f1(q.x)+'" cy="'+f1(q.y)+'" r="2.2" fill="#8A6A3E" opacity="'+f1(1-q.t)+'"/>'}).join('');
+      bar.style.width=(done?100:fill*90)+'%'}
+    draw();
+    anim(function(dt){if(tgt&&!done){for(var k=0;k<2;k++){var dx=tgt.x-M.x,dy=tgt.y-M.y,d=Math.hypot(dx,dy)||1;P.push({x:M.x,y:M.y+(Math.random()-.5)*8,vx:dx/d*80+(Math.random()-.5)*14,vy:dy/d*80+(Math.random()-.5)*14,t:0})}
+        if(dist(tgt,GP)<34){fill=Math.min(1,fill+dt*.32);if(fill>=1){done=true;tgt=null;draw();lvDone(area,i,l,msg,'The seven kunshens have connected with the land!');}}
+        else{miss+=dt;if(miss>1.2&&!warned){warned=1;say(msg,'The sediment flows into the sea and <b>disperses</b>. The finger should be placed at the <b>red dotted line</b>.',1)}}}
+      P.forEach(function(q){q.t+=dt*1.4;q.x+=q.vx*dt;q.y+=q.vy*dt});P=P.filter(function(q){return q.t<1});draw();if(done&&!P.length)return false});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'||t==='move'){tgt={x:p.x,y:p.y};if(t==='down'&&fill===0&&dist(p,GP)<34)say(msg,'The sediment kept flowing forward and gradually <b>accumulated</b>! Hold it down without releasing it.');return}
+      if(t==='up'){tgt=null;if(!done&&fill>0)say(msg,'Filled '+Math.round(fill*100)+'%. Hold a bit longer.')}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to fill in the gaps.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();fill=1;done=true;draw();lvDone(area,i,l,msg,'The seven kunshens have connected with the land!')}});
+    later(function(){if(!done&&fill===0)say(msg,'Place your finger firmly on the <b>red dotted line</b> and hold it there; observe how the sediment flows in from the Erren River on the right side.')},6000);
+  },
+
+  /* 第 2 關：從葉子堆拖Leaf，墊到每個red tortoise cake下面 */
+  leafpad:function(area,i,l){
+    var KU=[[70,66],[160,56],[250,66],[110,124],[210,124]].map(function(q,k){return {x:q[0],y:q[1],lf:false,r:(k*37)%60-30}}),PILE={x:160,y:170},hold=null,done=false,n=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2E4CC"><rect x="-400" y="20" width="1200" height="140" fill="#D8B888"/><path d="M-400 20H720M-400 160H720" stroke="#B89464" stroke-width="3"/><rect x="-400" y="160" width="1200" height="60" fill="#C8A478"/>'+
+      '<g id="kk"></g><g id="pl"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),kk=svg.querySelector('#kk'),pl=svg.querySelector('#pl'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){kk.innerHTML=KU.map(function(k){return (k.lf?leaf(k.x,k.y+2,1.25,k.r):'<ellipse cx="'+k.x+'" cy="'+(k.y+3)+'" rx="17" ry="12" fill="#000" opacity=".12"/>')+kue(k.x,k.y,1.05)+(k.lf?'':'<circle cx="'+k.x+'" cy="'+k.y+'" r="22" fill="none" stroke="#DB2E27" stroke-width="1.8" stroke-dasharray="4 3"/>')}).join('');
+      pl.innerHTML=done?'':leaf(PILE.x-10,PILE.y,1,-25)+leaf(PILE.x+10,PILE.y+2,1,20)+leaf(PILE.x,PILE.y-4,1,0)+'<text x="'+(PILE.x+44)+'" y="'+(PILE.y+4)+'" font-size="12" font-weight="700" fill="#FFF8EC">Leaf</text>';
+      hd.innerHTML=hold?leaf(hold.x,hold.y,1.2,0):'';
+      bar.style.width=(done?100:n/5*90)+'%'}
+    draw();
+    function drop(x,y){var k=null,best=24;KU.forEach(function(q){if(q.lf)return;var d=dist({x:x,y:y},q);if(d<best){best=d;k=q}});
+      if(!k){say(msg,'Drag the leaf onto the <b>red tortoise cake</b> and then release it; it will settle underneath the cake.',1);return}
+      k.lf=true;n++;draw();if(n>=5){done=true;draw();lvDone(area,i,l,msg,'All 5 of them have been properly padded!');return}
+      say(msg,'In place! Just '+(5-n)+'  left.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,PILE)<34){hold={x:p.x,y:p.y};draw()}else say(msg,'First, hold down the <b>sea hibiscus leaves</b> below.',1);return}
+      if(t==='move'&&hold){hold.x=p.x;hold.y=p.y;draw();return}
+      if(t==='up'&&hold){var h=hold;hold=null;draw();drop(h.x,h.y)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to lay down a leaf.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var k=KU.filter(function(q){return !q.lf})[0];drop(k.x,k.y)}});
+    later(function(){if(!n)say(msg,'Hold down the <b>sea hibiscus leaves</b> below and drag them onto a red tortoise cake before releasing them.')},6000);
+  },
+
+  /* 第 3 關：河邊 4 堆scrap metal拖到Truck，天空和溪水跟著變乾淨，魚苗回來 */
+  cleanup:function(area,i,l){
+    var J=[{x:46,y:104},{x:104,y:98},{x:164,y:106},{x:220,y:98}].map(function(q){q.hx=q.x;q.hy=q.y;q.gone=false;return q}),TR={x:286,y:96},hold=null,done=false,n=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#BFE0EE"><rect id="sky" x="-400" y="-100" width="1200" height="220" fill="#9A9088"/>'+
+      '<rect x="-400" y="108" width="1200" height="24" fill="#B8A878"/><rect id="rv" x="-400" y="128" width="1200" height="40" fill="#6A6A58"/><rect x="-400" y="168" width="1200" height="60" fill="#B8A878"/>'+
+      '<text x="20" y="152" font-size="13" font-weight="700" fill="#FFF8EC">Erren River</text><g id="sm"></g><g id="fs"></g><g id="jk"></g><g id="tr"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sky=svg.querySelector('#sky'),rv=svg.querySelector('#rv'),sm=svg.querySelector('#sm'),fs=svg.querySelector('#fs'),jk=svg.querySelector('#jk'),tr=svg.querySelector('#tr');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function mix(a,b,t){var A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),r=function(sh){return Math.round(((A>>sh)&255)*(1-t)+((B>>sh)&255)*t)};return 'rgb('+r(16)+','+r(8)+','+r(0)+')'}
+    function junk(x,y){return '<g transform="translate('+f1(x)+' '+f1(y)+')"><path d="M-20 8Q-16 -12 0 -14Q16 -12 20 8Z" fill="#7A7A74" stroke="#4A4A44" stroke-width="1.2"/><path d="M-12 -2l8 -6M2 -6l10 4M-6 4h12" stroke="#B85A3A" stroke-width="2"/><circle cx="8" cy="0" r="3" fill="none" stroke="#3A3A34" stroke-width="1.6"/></g>'}
+    function draw(){var c=n/4;sky.setAttribute('fill',mix('#8A8078','#BFE0EE',c));rv.setAttribute('fill',mix('#5A5A48','#5A9AC0',c));
+      var sh='';J.forEach(function(q,k){if(!q.gone)sh+='<path d="M'+f1(q.hx)+' '+(q.hy-16)+'q-8 -14 4 -26t-2 -30" stroke="'+['#A87AC8','#7AA888','#C8A048','#888'][k]+'" stroke-width="6" fill="none" opacity=".55" stroke-linecap="round"/>'});sm.innerHTML=sh;
+      fs.innerHTML=done?[[60,146],[120,152],[190,144],[240,154]].map(function(q,k){return '<path d="M'+q[0]+' '+q[1]+'q6 -4 12 0q-6 4 -12 0Z" fill="'+(k%2?'#E8E0C8':'#C8D0D8')+'"/><path d="M'+(q[0]+12)+' '+q[1]+'l4 -3v6Z" fill="'+(k%2?'#E8E0C8':'#C8D0D8')+'"/>'}).join(''):'';
+      jk.innerHTML=J.map(function(q){return q.gone?'':junk(q.x,q.y)}).join('');
+      tr.innerHTML=truck(TR.x,TR.y+16,n/4,1.1)+'<text x="'+TR.x+'" y="'+(TR.y-12)+'" font-size="12" font-weight="700" fill="#2A2020" text-anchor="middle">Truck</text>';
+      bar.style.width=(done?100:n/4*90)+'%'}
+    draw();
+    function put(q){if(dist(q,TR)>40){q.x=q.hx;q.y=q.hy;say(msg,'Drag it to the <b>recycle bin</b> on the right and then release it.',1);return}
+      q.gone=true;n++;draw();if(n>=4){done=true;draw();lvDone(area,i,l,msg,'All the scrap metal has been taken away! Look, there are little fish fry in the stream!');return}
+      say(msg,'One pile gone! The air and stream are cleaner. Just '+(4-n)+' to go.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var k=null,best=28;J.forEach(function(q){if(q.gone)return;var d=dist(p,q);if(d<best){best=d;k=q}});if(k)hold=k;else say(msg,'Hold down the gray <b>scrap metal</b> by the riverbank.',1);return}
+      if(t==='move'&&hold){hold.x=p.x;hold.y=p.y;draw();return}
+      if(t==='up'&&hold){var q=hold;hold=null;put(q);draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to remove a pile of scrap.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var q=J.filter(function(q){return !q.gone})[0];q.x=TR.x;q.y=TR.y;put(q)}});
+    later(function(){if(!n)say(msg,'Hold down a pile of <b>scrap metal</b> and drag it to the <b>recycling bin</b> on the right.')},6000);
+  },
+
+  /* 第 4 關：以前和Now的Beach各走一次，點人前面的Beach走一steps，比steps數 */
+  steps:function(area,i,l){
+    var SH=[284,124],ph=0,x=44,st=0,res=[],done=false,busy=false,STEP=20;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF2F6"><rect x="-400" y="160" width="1200" height="60" fill="'+SAND2+'"/>'+
+      '<rect x="-400" y="96" width="436" height="80" fill="#B8B8B0"/><path d="M-400 96H36V176" stroke="#8A8A84" stroke-width="2" fill="none"/><text x="18" y="90" font-size="12" font-weight="700" fill="#5A4E48" text-anchor="middle">Bank</text>'+
+      '<g id="bc"></g><g id="pp"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bc=svg.querySelector('#bc'),pp=svg.querySelector('#pp'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var sh=SH[ph];
+      bc.innerHTML='<rect x="36" y="150" width="'+(sh-36)+'" height="30" fill="'+SAND+'"/><rect x="'+sh+'" y="146" width="'+(400-sh)+'" height="40" fill="'+SEA+'"/>'+wave(sh+20,150,1)+wave(sh+60,156,1)+
+        '<path d="M'+sh+' 140V186" stroke="#3E7EA8" stroke-width="2" stroke-dasharray="4 3"/><text x="'+(sh+30)+'" y="136" font-size="12" font-weight="700" fill="#2E5A74" text-anchor="middle">Sea</text>';
+      pp.innerHTML=person(x,154,.7,ph?'#DB2E27':'#4A86B8')+(!done&&!busy?'<circle cx="'+(x+STEP)+'" cy="150" r="12" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>':'');
+      ct.innerHTML='<rect x="96" y="6" width="128" height="26" rx="13" fill="'+(ph?'#DB2E27':'#4A86B8')+'"/><text x="160" y="24" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">'+(ph?'Now':'20+ years ago')+'</text>'+
+        '<text x="160" y="56" font-size="15" font-weight="700" fill="#2A2020" text-anchor="middle">Walked '+st+' steps</text>'+(res.length?'<text x="160" y="76" font-size="13" fill="#5A4E48" text-anchor="middle">Then:'+res[0]+' steps'+(res[1]!==undefined?'　Now:'+res[1]+' steps':'')+'</text>':'');
+      bar.style.width=(done?100:(ph*50+(x-44)/(SH[ph]-44)*45))+'%'}
+    draw();
+    function step(){x=Math.min(SH[ph],x+STEP);st++;draw();
+      if(x>=SH[ph]-2){res.push(st);
+        if(ph===0){busy=true;draw();say(msg,'It took '+st+'  steps to the sea! Try today’s beach.');wait(function(){ph=1;x=44;st=0;busy=false;draw()},reduce?200:1500)}
+        else{done=true;draw();lvDone(area,i,l,msg,'Today it’s just '+st+'  steps! It used to take '+res[0]+'  steps.')}}}
+    drag(svg,function(t,p){if(done||busy||t!=='down')return;
+      if(p.x<=x+4){say(msg,'How to get to the beach <b>in front of</b> (on the right) the designated area.',1);return}
+      if(p.x>x+STEP+26){say(msg,'Take it step by step! Tap the area <b>just a little ahead</b> (marked by the red dotted line).',1);return}
+      step()});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to take one step.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!busy){e.preventDefault();step()}});
+    later(function(){if(!st&&!res.length)say(msg,'Tap the <b>red dotted line</b> on the right side of the little character to move forward one step on the beach.')},6000);
+  },
+
+  /* 第 5 關：大浪一排一排打來，把 5 座offshore breakwater拖到每一排浪的前面 */
+  breakwater:function(area,i,l){
+    var LN=[30,62,94,126,158],BE=232,W=LN.map(function(y,k){return {y:y,x:-30-k*46,wall:null,beach:1}}),
+      BW=[0,1,2,3,4].map(function(k){return {x:298,y:36+k*28,hx:298,hy:36+k*28,lane:-1}}),hold=null,done=false,n=0,warned=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:linear-gradient(90deg,'+SEA+' 70.5%,'+SAND+' 70.5%,'+SAND+' 81.9%,'+LAND+' 81.9%)"><rect x="-400" y="-100" width="672" height="400" fill="'+SEA+'"/><rect x="'+(BE+40)+'" y="-100" width="400" height="400" fill="'+LAND+'"/>'+
+      '<text x="296" y="186" font-size="11" font-weight="700" fill="#5A4E48" text-anchor="middle"></text><g id="bc"></g><g id="wv"></g><g id="bw"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bc=svg.querySelector('#bc'),wv=svg.querySelector('#wv'),bwE=svg.querySelector('#bw'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function wall(x,y,on){return '<rect x="'+f1(x-14)+'" y="'+f1(y-5)+'" width="28" height="10" rx="3" fill="#B8B8B0" stroke="'+(on?'#3F6B2E':'#7A7A74')+'" stroke-width="1.6"/>'}
+    function draw(){bc.innerHTML='<rect x="'+BE+'" y="-100" width="40" height="114" fill="'+SAND+'"/><rect x="'+BE+'" y="174" width="40" height="130" fill="'+SAND+'"/>'+W.map(function(w){var bw=8+32*w.beach;return '<rect x="'+f1(BE+40-bw)+'" y="'+(w.y-16)+'" width="'+f1(bw)+'" height="32" fill="'+SAND+'"/>'}).join('');
+      wv.innerHTML=W.map(function(w){if(w.x<-10)return '';var small=w.wall&&w.x>w.wall.x;return wave(w.x,w.y,small?.6:1.8)}).join('');
+      bwE.innerHTML=BW.map(function(b){return wall(b.x,b.y,b.lane>=0)}).join('')+(hold?'':'')+LN.map(function(y,k){return W[k].wall?'':'<path d="M110 '+y+'H214" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 5" opacity=".7"/>'}).join('');
+      ct.innerHTML='<rect x="232" y="4" width="0" height="0"/>';
+      bar.style.width=(done?100:n/5*90)+'%'}
+    draw();
+    anim(function(dt){W.forEach(function(w){w.x+=dt*(w.wall?70:85);if(w.x>=BE+40-8-32*w.beach){if(!(w.wall&&true)&&!done){w.beach=Math.max(0,w.beach-.12);if(!warned){warned=1;say(msg,'When the huge waves hit the beach, <b>the sand was washed away</b>! Quick, build the offshore breakwater.',1)}}w.x=-30-Math.random()*60}});draw();if(done&&false)return false});
+    function place(b,p){var k=-1,best=16;LN.forEach(function(y,j){var d=Math.abs(p.y-y);if(d<best){best=d;k=j}});
+      if(k<0||p.x<100||p.x>220){b.x=b.hx;b.y=b.hy;if(b.lane>=0){W[b.lane].wall=null;b.lane=-1;n--}say(msg,'Placed in <b>the sea</b>, on that path lined with waves (where the white dashed line is).',1);return}
+      if(W[k].wall&&W[k].wall!==b){b.x=b.hx;b.y=b.hy;say(msg,'This row already has an offshore breakwater; place it in <b>another row</b>.',1);return}
+      if(b.lane>=0&&b.lane!==k){W[b.lane].wall=null;n--}
+      if(b.lane!==k){n++}b.lane=k;W[k].wall=b;b.x=clamp(p.x,110,214);b.y=LN[k];
+      if(n>=5){done=true;draw();lvDone(area,i,l,msg,'The waves are all blocked!');return}
+      say(msg,'Smaller waves here! Rows left — '+(5-n)+' more.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var k=null,best=20;BW.forEach(function(b){var d=dist(p,b);if(d<best){best=d;k=b}});if(k)hold=k;else say(msg,'Hold down the gray <b>offshore breakwater</b> on the right side of the land.',1);return}
+      if(t==='move'&&hold){hold.x=p.x;hold.y=p.y;draw();return}
+      if(t==='up'&&hold){var b=hold;hold=null;place(b,p);draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to place an offshore barrier.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var b=BW.filter(function(b){return b.lane<0})[0],k=W.findIndex(function(w){return !w.wall});place(b,{x:170,y:LN[k]});draw()}});
+    later(function(){if(!n)say(msg,'Hold down the gray <b>offshore breakwater</b> on the right and drag it to the path where the waves break.')},6000);
+  },
+
+  /* 第 6 關：卡車拖到北邊沙堆、按住裝沙；拖到南邊缺口、按住倒沙；跑 3 趟 */
+  nourish:function(area,i,l){
+    var PI={x:196,y:44},NO={x:196,y:146},T={x:262,y:96},load=0,fillN=0,mode=null,t0=0,start=null,done=false,trips=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:linear-gradient(90deg,'+SEA+' 47.2%,'+SAND+' 47.2%,'+SAND+' 68.8%,'+LAND+' 68.8%)"><rect x="-400" y="-100" width="600" height="400" fill="'+SEA+'"/>'+
+      '<path d="M150 -10H720V230H150Q170 190 154 150Q140 120 160 96Q172 60 150 -10Z" fill="'+SAND+'"/><rect x="226" y="-10" width="500" height="250" fill="'+LAND+'"/><path d="M244 -10V230" stroke="#F8F2E4" stroke-width="14"/>'+
+      '<text x="196" y="14" font-size="12" font-weight="700" fill="#5A4A3A" text-anchor="middle">North: extra sand</text><text x="196" y="180" font-size="12" font-weight="700" fill="#5A4A3A" text-anchor="middle">South: too little</text>'+
+      '<g id="pl"></g><g id="no"></g><g id="tk"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pl=svg.querySelector('#pl'),no=svg.querySelector('#no'),tk=svg.querySelector('#tk'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function at(q){return dist(T,q)<40}
+    function draw(){pl.innerHTML='<path d="M'+(PI.x-36)+' '+(PI.y+14)+'Q'+PI.x+' '+(PI.y-22+trips*4)+' '+(PI.x+36)+' '+(PI.y+14)+'Z" fill="'+SAND2+'" stroke="#B89A5E" stroke-width="1.4"/>';
+      var f=(fillN+(mode==='dump'?0:0))/3;
+      no.innerHTML='<path d="M154 128Q120 146 154 168Q180 160 204 150Q184 136 154 128Z" fill="'+SEA+'"/><path d="M154 128Q120 146 154 168Q180 160 204 150Q184 136 154 128Z" fill="'+SAND+'" opacity="'+f1(Math.min(1,f))+'"/>'+(done?'':'<circle cx="'+NO.x+'" cy="'+NO.y+'" r="26" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>');
+      tk.innerHTML=truck(T.x,T.y+12,load,1.2)+'<rect x="'+(T.x-24)+'" y="'+(T.y+16)+'" width="48" height="5" rx="2" fill="#fff" opacity=".8"/><rect x="'+(T.x-24)+'" y="'+(T.y+16)+'" width="'+f1(48*load)+'" height="5" rx="2" fill="#B89A5E"/>';
+      ct.innerHTML='<rect x="252" y="4" width="62" height="22" rx="11" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="283" y="20" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">'+trips+'/3</text>';
+      bar.style.width=(done?100:(trips+(load>0?.4:0))/3*90)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;
+      if(mode==='?'){t0+=dt;if(t0>.18)mode='hold'}
+      if(mode==='hold'){
+        if(at(PI)){if(load<1){load=Math.min(1,load+dt*.8);if(load>=1)say(msg,'It’s full! Drag the truck to the gap <b>to the south.</b>')}}
+        else if(at(NO)){if(load>0){load=Math.max(0,load-dt*.8);if(load<=0){trips++;fillN=trips;mode='none';if(trips>=3){done=true;draw();lvDone(area,i,l,msg,'After running three times, the gap on the south side was completely filled!');return false}say(msg,'Sand unloaded! Trip '+trips+' done. Head north to load more sand.')}}else say(msg,'There is no sand left in the car; we need to go back to the <b>north</b> first to get more sand.',1)}
+        else{say(msg,'You must park next to a <b>sandpile</b> or a <b>gap</b> in order to load or unload sand.',1);mode='none'}}
+      draw()});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,T)<34){mode='?';t0=0;start={x:p.x,y:p.y,tx:T.x,ty:T.y}}else{say(msg,'Hold down the <b>truck</b> and drag it along; after stopping, hold the truck still and it will start loading or unloading sand.',1);mode=null}return}
+      if(t==='move'&&mode&&start){if(mode==='?'&&dist(p,start)>8)mode='drag';if(mode==='drag'){T.x=clamp(start.tx+p.x-start.x,170,300);T.y=clamp(start.ty+p.y-start.y,30,160);draw()}return}
+      if(t==='up'){var was=mode;mode=null;start=null;if(was==='drag'){if(at(PI)&&load<1)say(msg,'We’ve reached the sand pile! Now, <b>hold down the truck firmly</b> while we load the sand.');else if(at(NO)&&load>0)say(msg,'We’re almost at the gap! <b>Hold down the truck firmly</b> and pour the sand down.')}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to bring one load of sand.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();trips++;fillN=trips;load=0;if(trips>=3){done=true;draw();lvDone(area,i,l,msg,'After running three times, the gap on the south side was completely filled!')}else draw()}});
+    later(function(){if(!trips&&!load)say(msg,'Hold down the <b>truck</b> on the right and drag it next to the <b>sandpile</b> at the top on the left.')},6000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

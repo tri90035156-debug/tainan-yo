@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>枝豆ミッション · 新市</title>
+<meta name="description" content="さやから枝豆を押し出そう。天気で種まきの日を決め、溝の水を調整。ふくらんださやを数えて収穫し、豆の選別と円グラフ作りに挑戦。">
+<link rel="canonical" href="https://tainanyo.tw/ja/edamame.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/edamame.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/edamame.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/edamame.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/edamame.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/edamame.html">
+<meta property="og:title" content="枝豆ミッション · 新市">
+<meta property="og:description" content="さやから枝豆を押し出そう。天気で種まきの日を決め、溝の水を調整。ふくらんださやを数えて収穫し、豆の選別と円グラフ作りに挑戦。">
+<meta property="og:image" content="https://tainanyo.tw/img/edamame.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="枝豆ミッション · 新市">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"枝豆ミッション","url":"https://tainanyo.tw/ja/edamame.html","description":"さやから枝豆を押し出そう。天気で種まきの日を決め、溝の水を調整。ふくらんださやを数えて収穫し、豆の選別と円グラフ作りに挑戦。","inLanguage":"ja","image":"https://tainanyo.tw/img/edamame.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/edamame.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"新市（臺南市新市區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"新市區"},"geo":{"@type":"GeoCoordinates","latitude":23.0795,"longitude":120.2953}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>枝豆ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="新市のイラスト地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="枝豆と乾燥豆を切り替える"><button type="button" data-era="now" aria-pressed="true">枝豆</button><button type="button" data-era="past" aria-pressed="false">乾燥豆</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#E8E2CC',SOIL='#C8A878',SOIL2='#A88A5E',WET='#8A6A44',GRN='#6FA84A',GRN2='#4E8A34',POD='#8CC45A',POD2='#5E9A3A',DRY='#B08E5E',DRY2='#7A5E3A',YEL='#D8C468',YEL2='#A8944A';
+var WATER='#8EC5E0',WATER2='#5EA0C8',WOOD='#8A5A3A',ROOF='#B84A3A',WALL='#F2EADA',STEEL='#9AA6AE',STEEL2='#5E6A72';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 豆莢（橫的，尾巴在左邊）：n 顆豆；o.flat 平たい、o.yel 變黃、o.dry 乾成褐色、o.gone 已經擠出去的豆子（從左邊數）、o.rot 角度
+function podLen(n){return 18*n+8}
+function pod(x,y,s,o){o=o||{};var n=o.n||3,L=podLen(n),h=o.flat?6:9,c=o.dry?DRY:(o.yel?YEL:POD),c2=o.dry?DRY2:(o.yel?YEL2:POD2),gone=o.gone||0;
+  var g='<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+(o.rot||0)+') scale('+f1(s||1)+')">';
+  g+='<path d="M'+(-L/2+1)+' -1Q'+(-L/2-6)+' -2 '+(-L/2-9)+' -7" stroke="'+c2+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  for(var x2=-L/2+4;x2<L/2-2;x2+=3.4)g+='<path d="M'+f1(x2)+' '+f1(-h-1)+'l-1 -2.6M'+f1(x2)+' '+f1(h+1)+'l-1 2.6" stroke="'+c2+'" stroke-width=".8" opacity=".7"/>';
+  g+='<path d="M'+(-L/2)+' 0Q'+(-L/2)+' '+(-h)+' '+(-L/2+h)+' '+(-h)+'H'+(L/2-h)+'Q'+(L/2+3)+' '+(-h)+' '+(L/2+5)+' 0Q'+(L/2+3)+' '+h+' '+(L/2-h)+' '+h+'H'+(-L/2+h)+'Q'+(-L/2)+' '+h+' '+(-L/2)+' 0Z" fill="'+c+'" stroke="'+c2+'" stroke-width="1.4"/>';
+  if(!o.flat)for(var k=gone;k<n;k++){var bx=-L/2+13+18*k;g+='<ellipse cx="'+bx+'" cy="0" rx="8.4" ry="'+(h-1)+'" fill="'+c+'" stroke="'+c2+'" stroke-width="1.1"/><ellipse cx="'+(bx-2.4)+'" cy="-3" rx="3" ry="1.6" fill="#fff" opacity=".35"/>'}
+  if(o.flat)g+='<path d="M'+(-L/2+6)+' 0H'+(L/2-4)+'" stroke="'+c2+'" stroke-width="1" opacity=".6"/>';
+  return g+'</g>'}
+// 豆子
+function bean(x,y,r,c){return '<ellipse cx="'+f1(x)+'" cy="'+f1(y)+'" rx="'+f1(r)+'" ry="'+f1(r*.82)+'" fill="'+(c||'#9CD06A')+'" stroke="#5E9A3A" stroke-width="1"/><ellipse cx="'+f1(x-r*.3)+'" cy="'+f1(y-r*.3)+'" rx="'+f1(r*.32)+'" ry="'+f1(r*.18)+'" fill="#fff" opacity=".5"/>'}
+// 一片葉子
+function leaf(x,y,r,c){return '<ellipse cx="'+f1(x)+'" cy="'+f1(y)+'" rx="9" ry="5.4" transform="rotate('+r+' '+f1(x)+' '+f1(y)+')" fill="'+(c||GRN)+'" stroke="'+GRN2+'" stroke-width="1"/>'}
+// 一株大豆：x,y 是根的位置；o.dry 乾燥豆（葉子掉光、豆莢乾褐）；o.droop 垂頭（缺水）
+function plant(x,y,s,o){o=o||{};var sc=o.dry?DRY2:GRN2,h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<path d="M0 0V-56M0 -18L-15 -30M0 -32L15 -44M0 -46L-11 -58" stroke="'+sc+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  if(!o.dry){var LF=o.droop?[[-17,-24,60],[17,-38,-60],[-12,-52,70],[0,-58,90]]:[[-19,-32,-20],[-24,-24,30],[19,-46,20],[24,-38,-30],[-13,-60,-40],[4,-62,10]];
+    LF.forEach(function(a){h+=leaf(a[0],a[1],a[2],o.droop?'#9AB86A':GRN)})}
+  if(!o.droop)[[-7,-12,62],[7,-24,-62],[-7,-38,62],[7,-50,-62]].forEach(function(a){h+=pod(a[0],a[1],.4,{n:3,dry:o.dry,rot:a[2]})});
+  return h+'</g>'}
+// 一條一條的うね（從旁邊看的剖面）：x 中間、y 地面、w 寬
+function ridge(x,y,w,c){return '<path d="M'+f1(x-w/2-8)+' '+y+'L'+f1(x-w/2)+' '+(y-24)+'H'+f1(x+w/2)+'L'+f1(x+w/2+8)+' '+y+'Z" fill="'+(c||SOIL)+'" stroke="'+SOIL2+'" stroke-width="1.2"/>'}
+// 大型コンバイン（車頭朝左）；o.night 開大燈
+function harvester(x,y,s,o){o=o||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  if(o.night)h+='<path d="M-40 -18L-110 -40V6Z" fill="#FFF3B0" opacity=".45"/>';
+  h+='<rect x="-34" y="-34" width="64" height="26" rx="4" fill="#3E8A4A" stroke="#22502A" stroke-width="1.4"/><rect x="2" y="-52" width="24" height="20" rx="3" fill="#4E9A5A" stroke="#22502A" stroke-width="1.2"/><rect x="6" y="-48" width="16" height="10" rx="2" fill="#DCEEF6"/>';
+  h+='<rect x="-50" y="-22" width="18" height="14" rx="3" fill="#E0A030" stroke="#8A5A1A" stroke-width="1.2"/><path d="M-48 -15H-34" stroke="#8A5A1A" stroke-width="1.2"/>';
+  h+='<circle cx="-18" cy="-6" r="8" fill="#2A2A2A"/><circle cx="16" cy="-6" r="8" fill="#2A2A2A"/><circle cx="-18" cy="-6" r="3" fill="#8A9AA2"/><circle cx="16" cy="-6" r="3" fill="#8A9AA2"/>';
+  if(o.night)h+='<circle cx="-34" cy="-30" r="3" fill="#FFE680"/>';
+  return h+'</g>'}
+// 冷藏貨車（車頭朝右）
+function truck(x,y,s){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<rect x="-34" y="-36" width="46" height="28" rx="2" fill="#F4F6F8" stroke="'+STEEL2+'" stroke-width="1.4"/><path d="M-20 -22h12M-14 -28v12M-18 -26l8 8M-10 -26l-8 8" stroke="'+WATER2+'" stroke-width="1.6" stroke-linecap="round"/>';
+  h+='<path d="M12 -8V-28H24L32 -18V-8Z" fill="#DB2E27" stroke="#8A1E1A" stroke-width="1.2"/><rect x="15" y="-25" width="8" height="7" fill="#DCEEF6"/>';
+  h+='<circle cx="-22" cy="-6" r="5.4" fill="#2A2A2A"/><circle cx="22" cy="-6" r="5.4" fill="#2A2A2A"/>';
+  return h+'</g>'}
+// 冷凍工場
+function factory(x,y,s){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<rect x="-46" y="-40" width="92" height="40" fill="#E4E8EA" stroke="'+STEEL2+'" stroke-width="1.4"/><path d="M-46 -40L-31 -54V-40L-16 -54V-40L-1 -54V-40L14 -54V-40L29 -54V-40L46 -54V-40" fill="#B8C4CA" stroke="'+STEEL2+'" stroke-width="1.2" stroke-linejoin="round"/>';
+  h+='<rect x="-12" y="-22" width="24" height="22" fill="#8A9AA2"/><circle cx="-30" cy="-22" r="8" fill="#fff" stroke="'+WATER2+'" stroke-width="1.4"/><path d="M-30 -28v12M-35 -25l10 6M-35 -19l10 -6" stroke="'+WATER2+'" stroke-width="1.4"/>';
+  return h+'</g>'}
+// 農會的房子（示意）
+function nonghui(x,y,s){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<rect x="-44" y="-46" width="88" height="46" fill="'+WALL+'" stroke="#B8A888" stroke-width="1.4"/><rect x="-48" y="-52" width="96" height="8" rx="2" fill="#5E9A48"/>';
+  for(var k=0;k<4;k++)h+='<rect x="'+(-36+k*20)+'" y="-38" width="12" height="12" fill="#CFE6EE" stroke="#9AB0B8"/>';
+  h+='<rect x="-12" y="-20" width="24" height="20" fill="#9AB0B8"/><path d="M0 -20V0" stroke="#7A8E96"/>';
+  return h+'</g>'}
+// 從旁邊看的人
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hat?'<path d="M-13 -42Q0 -56 13 -42Z" fill="#E8D49A" stroke="#B8A06A"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="#3A2E28"/>';
+  if(opt.point)h+='<path d="M6 -26L16 -44" stroke="#E8B890" stroke-width="3.4" stroke-linecap="round"/>';
+  return h+'</g>'}
+// 天氣小圖：k = sun 晴れ、rain 雨、storm 大雨
+function wx(x,y,k,s){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  if(k==='sun'){h+='<circle r="8" fill="#F5C842"/>';for(var a=0;a<8;a++){var r=a*Math.PI/4;h+='<path d="M'+f1(Math.cos(r)*11)+' '+f1(Math.sin(r)*11)+'L'+f1(Math.cos(r)*15)+' '+f1(Math.sin(r)*15)+'" stroke="#E0A020" stroke-width="2" stroke-linecap="round"/>'}}
+  else{h+='<g fill="'+(k==='storm'?'#7A8A98':'#B8C4CC')+'"><circle cx="-6" cy="-2" r="7"/><circle cx="4" cy="-5" r="8"/><circle cx="10" cy="0" r="6"/><rect x="-12" y="-2" width="26" height="8" rx="4"/></g>';
+    var n=k==='storm'?5:3;for(var j=0;j<n;j++)h+='<path d="M'+(-9+j*(18/(n-1)))+' 9l-2 6" stroke="'+WATER2+'" stroke-width="2" stroke-linecap="round"/>'}
+  return h+'</g>'}
+// 枝豆麵、枝豆香腸、茶豆香酥（農會的加工品，示意）
+function goods(x,y,k,s){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  if(k==='noodle')h+='<rect x="-14" y="-30" width="28" height="30" rx="3" fill="#F4E8C8" stroke="#B89A5A" stroke-width="1.2"/><path d="M-9 -20q3 3 6 0t6 0t6 0M-9 -13q3 3 6 0t6 0t6 0" stroke="#7EB04A" stroke-width="1.8" fill="none"/><ellipse cx="0" cy="-5" rx="5" ry="3" fill="#8CC45A"/>';
+  else if(k==='sausage')h+='<rect x="-16" y="-22" width="32" height="22" rx="3" fill="#F2D8C8" stroke="#B87A5A" stroke-width="1.2"/><rect x="-11" y="-16" width="22" height="9" rx="4.5" fill="#C0503A"/><circle cx="-4" cy="-12" r="1.6" fill="#8CC45A"/><circle cx="4" cy="-11" r="1.6" fill="#8CC45A"/>';
+  else h+='<rect x="-16" y="-24" width="32" height="24" rx="3" fill="#6A4A30" stroke="#3E2A1A" stroke-width="1.2"/>'+bean(-5,-12,4.4,'#A8865A')+bean(5,-12,4.4,'#A8865A');
+  return h+'</g>'}
+var ICON={
+  pod:'<path d="M-11 2Q-11 -5 -4 -5H6Q12 -5 12 0Q12 5 6 5H-4Q-11 5 -11 2Z" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="-3" cy="0" r="2.4" fill="#fff"/><circle cx="4" cy="0" r="2.4" fill="#fff"/><path d="M-11 1L-14 -3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+  sprout:'<path d="M0 11V-2" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M0 -2Q-10 -2 -10 -10Q-2 -10 0 -2ZM0 -2Q10 -2 10 -10Q2 -10 0 -2Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M-10 11H10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  water:'<path d="M0 -11Q8 -1 8 4A8 8 0 0 1 -8 4Q-8 -1 0 -11Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-3 4Q-3 7 0 7" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+  count:'<circle r="10" fill="none" stroke="#fff" stroke-width="1.9"/><path d="M-5 0l3.4 3.6L5.6 -4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  sorter:'<path d="M0 -11V-3M0 -3L-9 8M0 -3L9 8" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="0" cy="-3" r="2.2" fill="#fff"/><path d="M-12 11H-6M6 11H12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  pie:'<circle r="10" fill="none" stroke="#fff" stroke-width="1.9"/><path d="M0 0V-10A10 10 0 0 1 3 9.5Z" fill="#fff"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF4EE" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="168" width="1200" height="60" fill="'+SOIL+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EAF4EE" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="22" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#EAF4EE" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#5A4A3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：新市の枝豆畑。左邊是一塊一塊的枝豆畑，右上是冷凍工場（示意，不是真的位置），右下是新市区農会。
+// 「枝豆」（地圖一開始的樣子）綠綠的；「乾燥豆」葉子掉光、豆莢乾成褐色
+var STOPS=[{lv:1,n:'枝豆畑',x:200,y:230,k:'plant'},{lv:2,n:'種まき',x:370,y:330,k:'seed'},{lv:3,n:'溝',x:190,y:440,k:'ditch'},{lv:4,n:'収穫',x:430,y:170,k:'harvest'},{lv:5,n:'冷凍工場',x:650,y:160,k:'factory'},{lv:6,n:'農会',x:630,y:440,k:'nonghui'}];
+var FIELDS=[[90,110,230,190],[90,330,230,190],[330,90,190,150],[330,270,150,150]];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='plant')return t+plant(-14,18,.7)+plant(14,18,.7)+'</g>';
+  if(s.k==='seed')return t+ridge(0,18,60)+'<path d="M-14 4V-6M14 4V-6" stroke="'+GRN2+'" stroke-width="2"/><ellipse cx="-14" cy="-8" rx="5" ry="3" fill="'+GRN+'"/><ellipse cx="14" cy="-8" rx="5" ry="3" fill="'+GRN+'"/></g>';
+  if(s.k==='ditch')return t+'<rect x="-44" y="-2" width="88" height="20" fill="'+WATER+'"/>'+ridge(-24,18,30)+ridge(24,18,30)+'</g>';
+  if(s.k==='harvest')return t+harvester(4,18,.8)+'</g>';
+  if(s.k==='factory')return t+factory(0,18,.8)+truck(-56,18,.6)+'</g>';
+  return t+nonghui(0,18,.8)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 路
+  h+='<path d="M-400 560H1200M560 -300V900" stroke="#D8D0C0" stroke-width="30"/><path d="M-400 560H1200M560 -300V900" stroke="#fff" stroke-width="2" stroke-dasharray="14 12"/>';
+  // 田（うね的線）
+  FIELDS.forEach(function(f){h+='<rect x="'+f[0]+'" y="'+f[1]+'" width="'+f[2]+'" height="'+f[3]+'" rx="6" fill="'+SOIL+'" stroke="#D8C8A0" stroke-width="6"/>';
+    for(var y=f[1]+12;y<f[1]+f[3]-6;y+=16)h+='<path d="M'+(f[0]+8)+' '+y+'H'+(f[0]+f[2]-8)+'" stroke="'+SOIL2+'" stroke-width="2" opacity=".6"/>'});
+  // 灌溉的水溝
+  h+='<path d="M70 300H560M70 80V540" stroke="'+WATER+'" stroke-width="8"/>';
+  h+='<g id="deco"></g>';
+  // 往加工廠的路名
+  h+='<text x="600" y="76" font-size="13" fill="#8A7A70">工場へ</text>';
+  // 路線
+  h+='<path d="M200 230Q300 300 370 330Q260 400 190 440Q300 260 430 170Q540 140 650 160Q700 300 630 440" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('新市の枝豆畑',420,598,24,'#6C2024');
+  h+=T('臺南市新市區',420,616,14,'#8A7A70');
+  h+='<g transform="translate(740 60)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+=T('イメージ図です（実際の縮尺ではありません）',400,700,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+38)+'" cy="'+(s.y-38)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+38)+'" y="'+(s.y-33.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){
+  var p='',q='',R=rnd(7);
+  FIELDS.forEach(function(f){
+    for(var y=f[1]+24;y<f[1]+f[3]-6;y+=34)for(var x=f[0]+20;x<f[0]+f[2]-10;x+=34){var dx=(R()-.5)*6;
+      if(STOPS.some(function(t){return Math.hypot(t.x-x,t.y-y)<70}))continue;
+      q+=plant(x+dx,y,.3);p+=plant(x+dx,y,.3,{dry:1})}});
+  q+=person(150,300,.7,'#3E7EA8',{hat:1})+person(420,250,.7,'#C8402E',{hat:1,dir:-1});
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'<text x="420" y="636" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">約1か月後・さやは茶色に</text></g><g id="now">'+q+'<text x="420" y="636" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">緑のさやが8割ふくらむ</text></g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[110,24,620,620],kick:'枝豆ミッション',h:'新市の枝豆畑',
+   html:'<p><b>新市</b>は、<b><ruby>枝豆<rt>えだまめ</rt></ruby></b>と呼ばれるこの作物の故郷であり、臺南では枝豆が多く栽培されている地域です。新市では年に二度、春と秋に枝豆が栽培されます。</p><p>台湾の枝豆は、主に<b>11月、12月</b>と<b>4月から6月</b>に収穫されます。多くの枝豆は冷凍されて、船で<b>日本</b>に輸出されます。</p><p class="task">新市の農家の人と枝豆畑から新市区農会まで歩こう。ステージをクリアするたびにスタンプがもらえるよ！</p>',
+   after:'<p class="note">地図の右上角では、<b>枝豆の状態／乾燥した枝豆の状態</b>を切り替えて、同じ畑の様子を二つ比較することができます。<br>おうちの方へ：台湾における枝豆の主な生産期間は4月から6月、および11月から12月です（農業部発行の「農政と農情」第253号参照）。新市での秋作の収穫時期は、播種時期と生育日数をもとに算出されます（おおよそ11月上旬から12月上旬）。新市地区の農会ではこの時期について特に公告していません。枝豆の畑は個人が所有している場合が多いので、利用する場合は事前に所有者に許可を得る必要があります。勝手に畑に入ってはいけません。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・枝豆畑',h:'豆を押し出そう',
+   html:'<p>おじさんがいくつかの枝豆の莢を摘んであなたにくれました。この莢の表面には細かい<b>綿毛</b>が生えているので、<b>枝豆</b>と呼ばれているのです。</p><p>枝豆とは、実はまだ柔らかい<b><ruby>大豆<rt>だいず</rt></ruby></b>のことです。豆莢の中の豆が<b>8割ほどふくらんだ状態</b>になったら、収穫することができます。日本人はこれを<b>日本語の「枝豆」</b>と呼んでいます。もし収穫をしないでそのままにしておくと、豆莢が乾いてから収穫することになり、それが<b>黄大豆</b>、つまり乾燥した大豆になるのです。</p><p class="note">おうちの方へ：農業省発行の『農政と農情』第253号によると、枝豆とは大豆の莢が8割ほどふくらんだ状態で収穫される新鮮な莢であり、莢に綿毛があるためこの名前が付けられた。また、高雄区農業改良場の周国隆による論文「枝豆用の大豆品種及び栽培管理技術」によると、日本では枝豆と呼ばれ、大豆は種皮の色によって黄大豆、青大豆、黒大豆、茶大豆に分けられる。種子の収穫時期は枝豆の新鮮な莢が収穫される時期よりも25〜35日遅い。豆莢を押し潰す方向は、ゲーム用のイメージに従って行う。</p>',
+   task:'左の茎につながる方から指で押して、豆を1粒ずつ出そう。<b>3本のさや</b>を全部空にしてね！',game:'squeeze',stamp:['pod','豆が出た'],
+   win:'ボウルの中は緑の枝豆でいっぱいです！ふっくらしていて、まさにそれが枝豆です。',
+   why:['枝豆、黄大豆、黒豆は、異なる種類の豆なのでしょうか？','これらはすべて〈大豆〉という同じ植物です。若いうちに収穫すると枝豆と呼ばれます。その後〈25日から35日〉経つと、葉がすべて落ち、豆莢が茶色になります。この時に収穫されるのが乾燥した大豆です。大豆の皮には黄色、緑色、黒色、茶褐色（コーヒー色）などがあります。〈下営〉で栽培される黒豆は、黒い皮を持つ大豆なのです。'],
+   q:{t:'枝豆を摘まずにもう1か月待つと、乾いたさやの中には何があるかな？',o:['黄大豆のような乾いた大豆','緑豆','ピーナッツ'],a:0,hint:'考えてみてください。枝豆は、どのような植物で、まだ柔らかい状態の時期に収穫されるのでしょうか？',
+      e:'正解！中身は乾いた<b>大豆</b>で、<b>黄大豆</b>のようです。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・種まき',h:'種まきの日を選ぼう',
+   html:'<p>秋に収穫する枝豆は、<b>夏が終わりに近づく</b>時期に播種されます（おおよそ8月下旬から9月中旬にかけて）。</p><p>畑の大きな車、<b>トラクター</b>が種まき機を引くよ。土を盛って長い<b>うね</b>を作り、穴に1粒ずつまくんだ。土に水が多すぎると種が傷むから、日を選ぼう！</p><p class="note">おうちの方へ：参考：高雄地区農業改良場の周国隆文によると、雲嘉南地方では秋作の播種適期は8月下旬から9月中旬です。曳引機には真空播種機が取り付けられており、苗床を作り、1つの苗床に2列、各穴に1粒の種をまく。秋作の播種時に連日の降雨によって水害が発生すると、種子が腐敗したり、子葉が土から出てこなかったりすることがあります。発芽に最適な温度は28～32℃で、この温度条件下では3～5日で発芽します。また、台南区農業改良場の「台南アブラナ2号」では、播種後約3～7日で発芽します。天気カードと種の見た目は、ゲーム用のイメージです。</p>',
+   task:'上の<b>6日間の天気</b>を見て、種をまく日をタップしよう。無事に芽が出る日を選んでね。',game:'sow',stamp:['sprout','発芽'],
+   win:'まき終わってからはずっと晴れた天気が続き、種子はちょうど良い量の水を吸収して、芽を出し始めました！',
+   why:['なぜ秋に種をまくときは雨が降らないようにしなければならないのでしょうか？','種子は水を吸わなければ発芽しませんが、土の中の水分が<b>多すぎる</b>とそれも問題になります。秋に播種する際に<b>連日雨が降り</b>て田んぼが水浸しになると、種子は腐ってしまい、発芽することもできません。'],
+   q:{t:'枝豆の種をまいたあと、いちばん困る天気は？',o:['晴れた日','連日にわたって大雨が降っています','そよそよとした風'],a:1,hint:'さっき種がなぜ腐ってしまったのか考えてみてください。',
+      e:'正解！最も恐ろしいのは、<b>連日にわたる豪雨</b>で、田んぼが水浸しになることです。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・溝',h:'水を入れる？ぬく？',
+   html:'<p><b>枝豆</b>が育つ少し高い土の列が<b>うね</b>です。水を入れるのは低くなった<b>うねの間の溝</b>だけです。</p><p>水がうねの高さの<b>8割</b>まで来たら止めよう。紙が水を吸うように、土の中を水がじわじわ上がるよ。これが<b>毛細管現象</b>。枝豆に水は必要だけど、水につかったままでは困るんだ。</p><p class="note">おうちの方へ：参考：高雄区農業改良場の周國隆文の記述によると（播種後7〜10日で種子が発芽したら、うねの間の溝から水をかけてうねの高さが8センチになるまで注ぎ、残りの水は毛細管現象によってうねの表面に向かって上昇する。開花期や豆のさやが黄色くなり始めてから収穫するまでの間は乾燥した状態を保つことが望ましく、豪雨が降った場合は排水が必要である。うねの高さは約15〜20センチが適切である）。「ティッシュペーパーが水を吸うように」というのは比喩表現であり、3つの田んぼの例や、上から水を流して灌漑する方法はゲーム用のイメージとして示されている。</p>',
+   task:'水が足りない畑は<b>上</b>にスワイプして赤い点線まで水を入れよう。多すぎる畑は<b>下</b>にスワイプ。ちょうどいい畑はそのままだよ。',game:'ditch',stamp:['water','溝の手入れ'],
+   win:'水不足の場合は赤い点線の位置まで水をやり、水が溢れている場合は水を排出するだけで、3枚の田んぼの枝豆はすべて無事です！',
+   why:['なぜ水を畝全体に満たさないのでしょうか？','枝豆に水は必要だけど、<b>水につけたままにしない</b>よ。溝にうねの高さの8割まで水を入れると、根までしみ上がるんだ。花が咲くころと収穫の直前は<b>少し乾かし</b>、大雨のときはすぐ水を抜こう。'],
+   q:{t:'枝豆畑のどこに、どの高さまで水を入れるかな？',o:['全体の苗床を水で覆い尽くす','上から注ぎ続けて、溢れ出るまでにする','溝にうねの高さの約8割まで'],a:2,hint:'さっきの点線がどこにあったか考えてみてください。',
+      e:'正解！ <b>うねの間の溝</b>に、うねの高さの<b>約8割</b>まで水を入れるよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・収穫',h:'数えてみよう、もう収穫？',
+   html:'<p>枝豆が大きくなりました。いつ収穫すればいいのでしょうか？株全体でいくつの豆がふくらんでいるかを見て判断する必要があります。</p><p>株全体のうち、<b>10本中9本</b>（85%以上）の豆莢が8割ほどふくらんだ状態になったら、収穫してもいい。早すぎると豆がまだ小さいし、遅すぎると豆莢が黄色くなってしまい、売りにくくなる。収穫時期が来たら、大きなコンバインを呼んで収穫しよう。</p><p class="note">おうちの方へ：参考：高雄区農業改良場の周国隆文、台南区農業改良場の「台南アブラナ2号」——全体の85％以上が8割ほどふくらんだ状態になった時が収穫の適期である。収穫が遅れると莢果が黄化してしまい、商品価値を失ってしまいます。新鮮な莢は、主にFMC7100型の大型コンバインを使用して、夜間から明け方にかけて収穫されます。高雄場の別の記事では「全株の新鮮な莢の80%が十分に成熟している」と記されています。一本の植物に10個の莢がついており、数日おきに見に行くというのがゲーム用のイメージなのだ。</p>',
+   task:'<b>ふくらんださや</b>だけをタップして数えよう。ぺたんこのさやは数えないよ。収穫機を呼ぶ？もう少し待つ？',game:'count',stamp:['count','正しい数'],
+   win:'10個のうち9個が膨らんできた、これで十分だ！夜になると、大きな収穫機が畑に入ってきた。',
+   why:['なぜ8割ほどふくらんだ状態でなければ採取してはいけないのでしょうか？','早すぎて収穫すると、豆はまだ<b>小さい</b>状態です。遅すぎると、豆莢が<b>黄色く</b>なってしまい、売りにくくなってしまいます。だから、株全体のほとんどの豆莢がふっくらしてから収穫する必要があります。収穫の際には、大きな<b>コンバイン</b>が<b>夜から明け方にかけて</b>田んぼに入って収穫を行います。'],
+   q:{t:'機械で枝豆を収穫するのは主にどの時間帯？',o:['正午に太陽が最も輝く時刻','夜から明け方にかけて','大雨が降っているとき'],a:1,hint:'カードの上に書かれている通り、収穫機はいつ田んぼに入ってくるのでしょうか？',
+      e:'正解！<b>夜から明け方にかけて</b>採取します。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・冷凍工場',h:'よい枝豆を選ぼう',
+   html:'<p>枝豆が収穫されると、トラックに積まれ、<b>数時間以内</b>に冷凍加工工場に届けられます。多くの枝豆は、栽培する前にすでに工場と契約を結んでおり、これを<b>契約栽培</b>と呼びます。</p><p>工場内の<b>色彩選別機</b>は、黄ばんでしまったり平たくなってしまった枝豆を選り出します。良質な枝豆はまず<b>湯通し</b>をしてから冷凍されます。</p><p class="note">おうちの方へ：参考：高雄区農業改良場の周國隆文の記事（収穫後4〜6時間以内に加工場に運び、色彩選別機を使用して不良品を取り除いた後、湯通しをして冷凍する。これにより、豆の色合い、甘み、風味を保持できる）、遠見雑誌の「枝豆の輸出で30年間日本でトップを走る」、公視新聞2021年11月4日の記事（新市では枝豆の契約栽培を春と秋の2回に分けて行っている）、農業部の『農政と農情』第253号（原料の契約供給制度について）。2つの記事に記載されている時間帯が異なっており、ゲームに関する記事では「数時間以内」と記されています。実際には選別機が自動的に分別してくれるのですが、あなたに遮断板を操作させるのはゲーム用のイメージだというわけです。</p>',
+   task:'さやが落ちてきたら、画面をタップして板を切り替えよう。緑でふっくらした実は<b>左</b>、黄色やぺたんこの実は<b>右</b>だよ。',game:'sorter',stamp:['sorter','豆の選別'],
+   win:'良質な枝豆はすべて湯通しをして冷凍されています。色も甘みもそのまま保たれています。',
+   why:['なぜ摘んだ後、数時間以内に冷凍しなければならないのでしょうか？','枝豆を収穫した後、長時間置いておくと色合い、甘み、香りがすべて悪化してしまいます。そのため、<b>できるだけ早く</b>工場に運び、湯通しをして冷凍することで、枝豆の<b>色合い、甘み、風味</b>を最良の状態のまま保つことができるのです。'],
+   q:{t:'収穫した枝豆はいつまでに加工工場へ届けるかな？',o:['1週間置いてから送ります。','来年まで待つしかない。','数時間のうちに'],a:2,hint:'そのカードを見てみると、トラックは工場にいつ到着する必要があるのでしょうか？',
+      e:'正解！<b>数時間のうちに</b>届けられる予定です。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・農会',h:'日本で食べる枝豆',
+   html:'<p>最後に、新市區農会に行きましょう。枝豆は新鮮さを保つのが難しいため、農会では枝豆を使って枝豆麺や枝豆香腸/�、さらには<b>茶豆</b>を使ったお菓子も作っています。</p><p>台湾の枝豆は多くが日本に輸出されており、<b>台湾の緑の金</b>と呼ばれています。日本で販売されている冷凍枝豆の中で、実際に台湾産のものはどれくらいあるのでしょうか？</p><p class="note">おうちの方へ。新市区農会は台南市新市区復興路1-1号です。営業時間は事前にご確認ください。台南市農業局『台南好麺』は日持ちしない枝豆を使った麺や2020年の和え麺、茶豆のお菓子と、日本市場でのシェア約45％、台湾の緑の金という愛称を紹介。新頭殻（2022年9月23日）によるとソーセージの共同開発は2019年に開始。高雄区農業改良場の周国隆氏は日本の冷凍枝豆市場でのシェアを44.8％、遠見雑誌は別の年に37％と報じています。円グラフは説明用です。</p>',
+   task:'台湾産は<b>半分近く</b>。円グラフにそって指を動かし、緑の部分が半分近くなったら離そう。',game:'pie',stamp:['pie','円グラフ'],
+   win:'その通りです！日本で販売されている冷凍枝豆のほぼ半分は台湾産です。',
+   why:['なぜ台湾の枝豆は日本でそんなに売れるのでしょうか？','台湾の枝豆は<b>品質が良い</b>上に、加工技術も優れています。収穫後数時間以内に工場に運ばれ、選別され、湯通しを経て冷凍されるため、色合いも甘みもそのまま保たれます。日本人はこれを非常に好んでいます。'],
+   q:{t:'農会が枝豆で麺やソーセージを作るのはなぜ？',o:['枝豆が硬すぎる。','枝豆は新鮮さを保つのが難しいです。','枝豆は食べてはいけない。'],a:1,hint:'考えてみてください。枝豆は保存するのにどのような困難があるのでしょうか？',
+      e:'正解！なぜなら、枝豆は<b>新鮮さを保つのが難しい</b>からです。'}},
+  {cam:[110,24,620,620],kick:'ミッションクリア',h:'新市の枝豆畑',
+   html:'<p>枝豆を選り分け、適切な日に播種し、うねの間の溝の手入れをしっかり行い、10個中9個が十分に育つように管理し、良質な枝豆を選び出す。さらに、日本人が食べる枝豆のほぼ半分が台湾産であることも分かった。秋になったら新市に行き、緑々とした枝豆の畑を見に行き、新市の農会を訪れてみてはいかがでしょうか！</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#EAF4EE',W_LAND='#F4EADA';
+var WORDS={
+  '枝豆':['大豆がまだ柔らかい状態で、豆莢が8割ほどふくらんだ時に摘み取られた豆のことです。豆莢には細かい綿毛があるため、枝豆と呼ばれています。',pod(0,0,2,{n:3}),W_SKY],
+  '大豆':['豆類の植物の一種です。若いうちは枝豆と呼ばれ、乾燥した後に収穫されたものを黄大豆と呼びます。皮が黒いものを黒豆と呼びます。',plant(0,40,1.4),W_SKY],
+  '黄大豆':['乾燥させた後に収穫される大豆は、外皮が黄色をしています。枝豆よりも25日から35日遅れて収穫されます。',bean(-14,0,12,'#E8C870')+bean(14,4,12,'#E8C870')+bean(0,-14,12,'#E8C870'),W_LAND],
+  '日本語の「枝豆」':['日本人は枝豆を「日本語の「枝豆」」と呼び、英語ではedamameと呼びます。',pod(0,-8,1.6,{n:3})+'<path d="M-50 18H50" stroke="'+GRN2+'" stroke-width="4" stroke-linecap="round"/>',W_SKY],
+  '8割ほどふくらんだ状態':['豆莢の中の豆が約80％ほど大きくなり、ふっくらとしてきたこの時期に収穫するのが最適です。',pod(0,-16,1.4,{n:3})+pod(0,22,1.4,{n:3,flat:1}),W_SKY],
+  'うね':['畑の中に一本ずつ積み上げられた土の上に、枝豆が植えられている。',ridge(-30,20,40)+ridge(30,20,40)+plant(-30,-4,.5)+plant(30,-4,.5),W_LAND],
+  'うねの間の溝':['2つの畝の間には低い溝があります。水をやるときには、水がここに流れ込みます。','<rect x="-60" y="-4" width="120" height="24" fill="'+WATER+'"/>'+ridge(-34,20,40)+ridge(34,20,40),W_LAND],
+  '毛細管現象':['水は土の中にある細い隙間を通って、まるでティッシュペーパーが水を吸うように、ゆっくりと上に向かって上がっていきます。','<rect x="-20" y="-40" width="40" height="80" fill="#F4F0E8" stroke="#B8A888"/><rect x="-20" y="0" width="40" height="40" fill="'+WATER+'" opacity=".7"/><rect x="-40" y="24" width="80" height="16" fill="'+WATER2+'"/>',W_SKY],
+  'コンバイン':['一方で開花しながら、もう一方で枝豆の莢を摘み取る大型の機械です。',harvester(10,20,1.3),W_LAND],
+  '契約栽培':['栽培する前に、農民はまず工場と取り決めを行い、収穫した際にはその取り決め通りに工場に売ることになります。',person(-24,30,1.1,'#3E7EA8',{hat:1})+factory(30,30,.7),W_LAND],
+  '色彩選別機':['色を見て物を分別する機械で、黄色く変色してしまったり品質の悪い枝豆を選り出すことができます。','<path d="M0 -40V-6M0 -6L-30 30M0 -6L30 30" stroke="'+STEEL2+'" stroke-width="5" stroke-linecap="round" fill="none"/>'+pod(-36,30,.9,{n:2})+pod(36,30,.9,{n:2,yel:1}),W_SKY],
+  '湯通し':['冷凍する前にすばやく加熱して、枝豆の色と風味を保つようにしましょう。','<path d="M-34 -6H34L28 30H-28Z" fill="#C8CED2" stroke="'+STEEL2+'" stroke-width="2"/><path d="M-12 -18q4 -6 0 -12M0 -18q4 -6 0 -12M12 -18q4 -6 0 -12" stroke="#B8C4CC" stroke-width="3" fill="none"/>'+bean(-10,8,6)+bean(6,10,6),W_SKY],
+  '茶豆':['皮は茶褐色の枝豆で、芋のような香りがします。',pod(0,-10,1.6,{n:3})+bean(-14,24,8,'#A8865A')+bean(10,26,8,'#A8865A'),W_LAND],
+  '台湾の緑の金':['台湾の枝豆は日本で非常によく売れており、人々はそれを「緑の金」と呼んでいます。',pod(0,0,2,{n:3})+'<path d="M-30 -26l4 -8l4 8M26 -26l4 -8l4 8" stroke="#E0A020" stroke-width="2.4" fill="none" stroke-linecap="round"/>',W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["新市区農会","台南市新市区農会 復興路1-1号"]],"6":[["新市区農会","台南市新市区農会 復興路1-1号"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-edamame';
+var NOTE='おうちの方へ：新市區農会は臺南市新市區の復興路1-1にありますが、開放時間については事前に確認しておきましょう。新市での秋作の収穫時期は、雲嘉南地方の播種時期（8月下旬から9月中旬）および品種による緑の莢が成長する日数（秋作では66日から78日）をもとに算出されており、おおよそ11月上旬から12月上旬にかけてです。これは農会が公表するものではありません。また、枝豆を栽培している田んぼは個人の所有物であるため、利用する前に必ず所有者に許可を得る必要があります。<br>出典：農業部『農政と農情』第253号「台湾の緑の金－輸出用枝豆の生産拠点の概要と支援成果」（枝豆とは8割ほどふくらんだ状態の大豆の若い莢で、主な生産期間は4月から6月、および11月から12月であり、契約栽培制度が採用されている）、農業部『農政と農情』2018年号「台湾の緑の金が再び輸出で奇跡を創出」（2017年には37,591公トンが輸出された）、高雄地区農業改良場の周国隆による「枝豆用の大豆品種および栽培管理技術」（播種時期、うねの間の溝に播種する方法、うねの間の溝に水を8割ほどまで流し込むこと、毛細管現象の活用、連続して雨が降ると種子が腐敗するため注意が必要、85%の莢を8割ほどふくらんだ状態で収穫し、夜間から明け方にかけてコンバインを使用して収穫し、4時間から6時間以内に加工工場に運ぶこと、色彩選別機を使用すること、湯通しを行った後に冷凍すること、乾燥させた後は25日から35日後に出荷すること、日本では日本語の「枝豆」と呼ばれ、日本市場で44.8%のシェアを占めている）、台南地区農業改良場による「新しい枝豆品種－台南アスー2号（珍宝）の概要」（生育日数、発芽にかかる日数）、公視新聞2021年11月4日の報道（新市では毎年春と秋の2回にわたって枝豆の契約栽培が行われている）、雑誌『遠見』2021年号「枝豆の輸出が30年間にわたって日本市場を席巻している」（収穫後4時間以内に冷凍食品に加工される）、台南市政府農業局の『台南の美味しい麺』（新市は台南で最大の枝豆生産地であるという説もある。農会が製造する枝豆入り麺や茶豆入りのサクサクした麺も人気があり、枝豆は保存が容易で、日本市場で約45%のシェアを占めている）、新頭殻2022年9月23日の報道（新市は枝豆の発祥地として知られており、枝豆入りのソーセージも人気がある）。冷凍された時間の数値には2つの異なる出典があり、ゲーム内では数時間以内と記載されている。豆莢を絞る動作、天気カード、三つの畑、一本の植物に十個の莢がついている様子、レバー、そして円グラフも、すべてゲーム用のイメージです。地図は示唆的なものであり、実際の比率を表しているわけではありません。加工工場の位置も同様に示唆的なものです。';
+
+
+var GAMES={
+  start:function(area){
+    var art=plant(84,168,1.9)+pod(236,108,1.6,{n:3});
+    setScene(idCard('枝豆','新市でたくさん育つよ',art,[['うぶ毛',214,66,226,92],['豆',248,152,265,114],['葉',64,60,48,104]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：從豆莢的尾巴往前推，把豆子一顆一顆擠出來（3 個豆莢） */
+  squeeze:function(area,i,l){
+    var PY=84,CX=150,S=2.4,N=[3,3,2],pi=0,gone=0,got=0,done=false,busy=false,push=false,fx=0,fly=[],told=0;
+    function len(){return podLen(N[pi])*S}
+    function bx(k){return CX+(-podLen(N[pi])/2+13+18*k)*S}
+    function tail(){return CX-len()/2}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF4EE"><rect x="-400" y="168" width="1200" height="60" fill="'+SOIL+'"/>'+
+      '<path d="M222 140H302Q300 170 262 172Q224 170 222 140Z" fill="#F4F0E8" stroke="#B8A888" stroke-width="1.6"/><g id="bw"></g>'+
+      '<path d="M222 140H302" stroke="#B8A888" stroke-width="2"/><g id="pd"></g><g id="ht"></g><g id="fl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pd=svg.querySelector('#pd'),ht=svg.querySelector('#ht'),bw=svg.querySelector('#bw'),fl=svg.querySelector('#fl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function spot(g){return {x:236+(g%5)*13,y:150-Math.floor(g/5)*9}}
+    function draw(){
+      pd.innerHTML=done?'':pod(CX,PY,S,{n:N[pi],gone:Math.min(gone,N[pi])});
+      var t=tail(),e=CX+len()/2;
+      ht.innerHTML=done||push?'':'<circle cx="'+f1(t+10)+'" cy="'+PY+'" r="16" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>'+
+        '<path d="M'+f1(t+4)+' '+(PY+36)+'H'+f1(e-6)+'" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="5 4"/><path d="M'+f1(e-12)+' '+(PY+30)+'L'+f1(e-4)+' '+(PY+36)+'L'+f1(e-12)+' '+(PY+42)+'" stroke="#DB2E27" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+        '<text x="'+f1(t+4)+'" y="'+(PY+58)+'" font-size="14" font-weight="700" fill="#6C2024">先から押そう</text>';
+      var b='';for(var g=0;g<got;g++){var p=spot(g);b+=bean(p.x,p.y,6.4)}bw.innerHTML=b;
+      fl.innerHTML=fly.map(function(f){return bean(f.x,f.y,8)}).join('');
+      bar.style.width=(done?100:(got+fly.length)/8*90)+'%'}
+    draw();
+    anim(function(dt){if(!fly.length)return;
+      fly.forEach(function(f){f.t+=dt/.55;var t=Math.min(1,f.t);f.x=f.x0+(f.tx-f.x0)*t;f.y=f.y0+(f.ty-f.y0)*t-60*Math.sin(Math.PI*t)});
+      fly=fly.filter(function(f){if(f.t>=1){got++;return false}return true});draw()});
+    function pop(){var g=got+fly.length,p=spot(g);fly.push({x0:CX+len()/2+4,y0:PY,x:CX+len()/2+4,y:PY,tx:p.x,ty:p.y,t:0});gone++;
+      if(gone===1&&!told){told=1;say(msg,'ポン！豆が反対側から飛び出してきた。指で<b>さらに前に押し進めよう</b>！')}
+      if(gone>=N[pi]){push=false;busy=true;draw();
+        if(pi>=N.length-1){wait(function(){done=true;busy=false;draw();lvDone(area,i,l,msg,'3つの豆莢からすべての豆を取り出しました！ボウルの中は緑色の枝豆でいっぱいです。')},700);return}
+        say(msg,'この豆のさやはもう絞り尽くしたよ！おじさんがまた一つ持ってきた。');
+        wait(function(){pi++;gone=0;busy=false;draw()},800)}
+      draw()}
+    drag(svg,function(t,p){if(done||busy)return;
+      if(t==='down'){
+        if(Math.abs(p.y-PY)<36&&p.x>tail()-30&&p.x<bx(gone)-4){push=true;fx=p.x;draw();return}
+        if(Math.abs(p.y-PY)<36&&p.x>tail()-30&&p.x<CX+len()/2+10){say(msg,'豆莢の<b>尾っぽ</b>から押し始めます。指を豆莢の中にある豆の<b>左側</b>に置きます。',1);return}
+        say(msg,'指を豆莢の<b>尾</b>（赤い点線で囲んである部分）に当てて、右に押し進めます。',1);return}
+      if(t==='move'&&push){
+        if(Math.abs(p.y-PY)>46){push=false;draw();say(msg,'指が豆莢の中から滑り落ちてしまったので、もう一度尾の方から押してみてください。',1);return}
+        fx=Math.max(fx,p.x);while(push&&gone<N[pi]&&fx>bx(gone)-4)pop();return}
+      if(t==='up'&&push){push=false;draw();if(gone<N[pi]&&gone>0)say(msg,'中に豆も入っているので、<b>尾っぽ</b>から前に向かって押していきましょう。')}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで豆を1粒出す。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!busy){e.preventDefault();pop()}});
+    later(function(){if(!done&&!got&&!fly.length)say(msg,'指を豆莢の<b>左側の先端</b>に当て、離さずにゆっくりと<b>右側に</b>滑らせて反対側まで持っていきます。')},7000);
+  },
+
+  /* 第 2 關：看 6 天的天氣卡，點一天種まき；播下去以後連續下雨，種子會泡爛 */
+  sow:function(area,i,l){
+    var D=['sun','rain','storm','rain','sun','sun'],NM={sun:'晴れ',rain:'雨',storm:'大雨'},G=166,busy=false,done=false,lit=-1,wl=0,seed='',sp=0,rain='',tries=0;
+    function cx(k){return 40+48*k}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0F4"><rect x="-400" y="'+G+'" width="1200" height="60" fill="'+SOIL2+'"/>'+
+      '<g id="wt"></g><path d="M70 '+G+'L90 132H230L250 '+G+'Z" fill="'+SOIL+'" stroke="'+SOIL2+'" stroke-width="1.4"/><g id="sd"></g><g id="rn"></g><g id="cd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wt=svg.querySelector('#wt'),sd=svg.querySelector('#sd'),rn=svg.querySelector('#rn'),cd=svg.querySelector('#cd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var c='';
+      D.forEach(function(k,j){var x=cx(j),on=j===lit;
+        c+='<rect x="'+(x-21)+'" y="14" width="42" height="74" rx="8" fill="'+(on?'#FFF1C8':'#FFF8EC')+'" stroke="'+(on?'#DB2E27':'#BD9558')+'" stroke-width="'+(on?3:1.4)+'"/>'+
+          '<text x="'+x+'" y="32" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">'+(j+1)+'日</text>'+wx(x,52,k,.85)+
+          '<text x="'+x+'" y="82" font-size="14" font-weight="900" fill="'+(k==='sun'?'#B8740A':'#3E6E98')+'" text-anchor="middle">'+NM[k]+'</text>'});
+      cd.innerHTML=c;
+      wt.innerHTML=wl>0?'<rect x="40" y="'+f1(G-wl)+'" width="240" height="'+f1(wl)+'" fill="'+WATER+'" opacity=".9"/>':'';
+      var h='';
+      if(seed){var sx=160,sy=146;
+        if(sp>0)h+='<path d="M'+sx+' '+sy+'V'+f1(sy-6-sp*22)+'" stroke="'+GRN2+'" stroke-width="3" stroke-linecap="round"/><path d="M'+sx+' '+f1(sy-6-sp*22)+'q-12 -2 -14 -10q10 0 14 10zM'+sx+' '+f1(sy-6-sp*22)+'q12 -2 14 -10q-10 0 -14 10z" fill="'+GRN+'" opacity="'+f1(Math.min(1,sp*2))+'"/>';
+        h+='<ellipse cx="'+sx+'" cy="'+sy+'" rx="7" ry="5" fill="'+(seed==='rot'?'#6A4A2A':'#E8D49A')+'" stroke="'+(seed==='rot'?'#3E2A1A':'#A8944A')+'" stroke-width="1.2"/>';
+        if(seed==='rot')h+='<text x="'+sx+'" y="'+(sy-12)+'" font-size="14" font-weight="900" fill="#6A4A2A" text-anchor="middle">くさった</text>'}
+      if(wl>G-132)h+='<rect x="40" y="'+f1(G-wl)+'" width="240" height="'+f1(wl-(G-132)+2)+'" fill="'+WATER+'" opacity=".6"/>';
+      sd.innerHTML=h;
+      var r='';if(rain){var n=rain==='storm'?14:7;for(var j=0;j<n;j++){var x=70+j*(180/n)+(j%2)*8;r+='<path d="M'+f1(x)+' 100l-4 12" stroke="'+WATER2+'" stroke-width="2" stroke-linecap="round"/>'}}
+      rn.innerHTML=r;bar.style.width=(done?100:sp*90)+'%'}
+    draw();
+    function plantOn(k){busy=true;seed='ok';sp=0;wl=0;tries++;
+      var bad=false;for(var j=k;j<Math.min(D.length,k+3);j++)if(D[j]!=='sun')bad=true;
+      say(msg,''+(k+1)+'日目に種をまいたよ。次の天気は？');
+      var j=k;
+      (function day(){if(j>=D.length||j>k+3){end();return}
+        lit=j;rain=D[j]==='sun'?'':D[j];
+        if(D[j]==='storm')wl+=16;else if(D[j]==='rain')wl+=10;else wl=Math.max(0,wl-8);
+        draw();j++;wait(day,650)})();
+      function end(){rain='';
+        if(bad){seed='rot';draw();
+          say(msg,D[k]==='sun'?''+(k+1)+'日目は晴れ。でもその後の長雨で畑が水につかり、種がくさったよ。先の天気を見て選び直そう。':'雨の日に播種をすると、土が湿りすぎて種子が<b>腐って</b>しまいます。もう一日待ってからやりましょう。',1);
+          wait(function(){seed='';wl=0;lit=-1;busy=false;draw()},1800);return}
+        lit=k;draw();say(msg,'まき散らした後はずっと晴れた天気が続きます！数日が経って……');
+        anim(function(dt){sp=Math.min(1,sp+dt/1.2);draw();if(sp>=1){done=true;draw();lvDone(area,i,l,msg,''+(k+1)+'日目に種をまいたら、長雨がなく芽が出たよ！');return false}})}}
+    drag(svg,function(t,p){if(t!=='down'||busy||done)return;
+      var b=-1,bd=28;D.forEach(function(k,j){var d=Math.abs(p.x-cx(j));if(d<bd&&p.y>8&&p.y<96){bd=d;b=j}});
+      if(b<0){say(msg,'上にある<b>天気カード</b>をタップして、播種する日を選んでください。',1);return}
+      plantOn(b)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで5日目に種をまく。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!busy&&!done){e.preventDefault();plantOn(4)}});
+    later(function(){if(!done&&!tries)say(msg,'1日目は晴れていましたが、その後はどうでしょうか？続く数日間は、<b>雨が降らない方がいい</b>でしょう。')},8000);
+  },
+
+  /* 第 3 關：看三塊田的樣子，缺水的往上滑灌水（灌到8割），淹水的往下滑排水，剛好的不要動 */
+  ditch:function(area,i,l){
+    var G=160,TOP=118,LINE=f1(G-(G-TOP)*.8),busy=false,done=false,p0=null,k0=-1;
+    var F=[{x:56,st:'dry',lab:'発芽1週間',w:G,goal:'in',wet:0},{x:160,st:'flood',lab:'開花期の大雨',w:108,goal:'out',wet:1},{x:264,st:'ok',lab:'開花期',w:G,goal:null,wet:0}];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8F0F2"><defs>'+F.map(function(f,k){return '<clipPath id="rc'+k+'"><path d="M'+(f.x-30)+' '+G+'L'+(f.x-20)+' '+TOP+'H'+(f.x+20)+'L'+(f.x+30)+' '+G+'Z"/></clipPath>'}).join('')+'</defs>'+
+      '<rect x="-400" y="'+G+'" width="1200" height="60" fill="'+SOIL2+'"/><g id="fd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fd=svg.querySelector('#fd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';
+      F.forEach(function(f,k){var x=f.x,dry=f.st==='dry'&&!f.fixed;
+        h+='<text x="'+x+'" y="30" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">'+f.lab+'</text>';
+        if(f.w<G)h+='<rect x="'+(x-48)+'" y="'+f1(f.w)+'" width="96" height="'+f1(G-f.w)+'" fill="'+WATER+'"/>';
+        h+='<path d="M'+(x-30)+' '+G+'L'+(x-20)+' '+TOP+'H'+(x+20)+'L'+(x+30)+' '+G+'Z" fill="'+(dry?'#D8C08A':SOIL)+'" stroke="'+SOIL2+'" stroke-width="1.2"/>';
+        if(f.wet>0)h+='<rect x="'+(x-32)+'" y="'+f1(G-(G-TOP)*f.wet)+'" width="64" height="'+f1((G-TOP)*f.wet)+'" fill="'+WET+'" opacity=".45" clip-path="url(#rc'+k+')"/>';
+        if(dry)h+='<path d="M'+(x-12)+' '+(TOP+4)+'l4 8l-3 9M'+(x+8)+' '+(TOP+6)+'l-3 9l4 7" stroke="'+SOIL2+'" stroke-width="1.4" fill="none"/>';
+        h+=f.st==='dry'?plant(x,TOP,.55,{droop:dry}):plant(x,TOP,.75)+'<circle cx="'+(x-8)+'" cy="'+(TOP-22)+'" r="2.6" fill="#B888D0"/><circle cx="'+(x+7)+'" cy="'+(TOP-30)+'" r="2.6" fill="#B888D0"/>';
+        if(f.w<TOP+1)h+='<rect x="'+(x-48)+'" y="'+f1(f.w)+'" width="96" height="'+f1(TOP+4-f.w)+'" fill="'+WATER+'" opacity=".7"/>';
+        h+='<path d="M'+(x-48)+' '+LINE+'H'+(x+48)+'" stroke="#DB2E27" stroke-width="1.4" stroke-dasharray="4 3" opacity=".8"/>';
+        if(f.fixed)h+='<circle cx="'+x+'" cy="54" r="11" fill="#3F6B2E"/><path d="M'+(x-5)+' 54l4 4l7 -8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+        else if(f.goal)h+='<g opacity=".6"><path d="M'+x+' 42V66M'+(x-7)+' 50L'+x+' 42L'+(x+7)+' 50M'+(x-7)+' 58L'+x+' 66L'+(x+7)+' 58" stroke="#6C2024" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>'});
+      h+='<text x="10" y="'+(+LINE-4)+'" font-size="13" font-weight="700" fill="#DB2E27" stroke="#E8F0F2" stroke-width="3" paint-order="stroke">8割</text>';
+      fd.innerHTML=h;var n=F.filter(function(f){return f.fixed}).length;bar.style.width=(done?100:n/2*90)+'%'}
+    draw();
+    function check(){if(F[0].fixed&&F[1].fixed){done=true;draw();lvDone(area,i,l,msg,'水不足の場合は赤い点線の位置まで水をやり、水浸しになった場合は水を排出しました。3枚の田んぼの枝豆はすべて元気に育っています！')}}
+    function act(k,dir){var f=F[k];
+      if(f.fixed){say(msg,'この畑はもうしっかり世話をしてあるので、<b>他の畑</b>を見てみよう。');return}
+      if(!f.goal){say(msg,'この株は花を咲かせました。土はちょうど良いくらい乾いています。花が咲くときは、畑の土を<b>少し乾かした状態</b>にしておく必要があります。水やりも排水も不要です。',1);return}
+      if(dir!==f.goal){say(msg,f.st==='dry'?'この土地は乾燥してひび割れてしまい、豆の苗はしおれて頭を下げている。必要なのは<b><ruby>水<rt>みず</rt></ruby></b>だ——この畑に水を<b>上から流し込む</b>必要があるのだ。':'この畑はもう水浸しになっています！もう水をやると、根が腐ってしまいます。この畑では、<b>下にスクロール</b>して水を流し出してください。',1);return}
+      busy=true;var t=0;
+      if(dir==='in'){say(msg,'水はうねの間の溝を流れてきて……<b>赤い点線</b>の位置で止まる。');
+        anim(function(dt){t+=dt;f.w=G-(G-LINE)*Math.min(1,t/.8);if(t>.8)f.wet=Math.min(1,(t-.8)/1.2);draw();
+          if(t>=2){f.fixed=true;busy=false;draw();say(msg,'見てください！水が土の中から<b>ゆっくりと上に浸透して</b>いきます。苗床の表面も湿ってきて、豆の苗が頭を上げ始めています。');check();return false}})}
+      else{say(msg,'水の出口を開けると、水がゆっくりと流れ出していった……');
+        anim(function(dt){t+=dt;f.w=108+(G-108)*Math.min(1,t/1.2);f.wet=Math.max(.3,1-t*.6);draw();
+          if(t>=1.4){f.fixed=true;busy=false;draw();say(msg,'水を切りました！花が咲いた枝豆はもう水に浸ける必要はありません。');check();return false}})}}
+    drag(svg,function(t,p){if(done||busy)return;
+      if(t==='down'){p0=p;k0=-1;var bd=52;F.forEach(function(f,k){var d=Math.abs(p.x-f.x);if(d<bd){bd=d;k0=k}});return}
+      if(t==='up'&&p0){var dy=p.y-p0.y,k=k0;p0=null;if(k<0)return;
+        if(Math.abs(dy)<20){say(msg,'田んぼの上で<b>上にスワイプ</b>すると水がやられ、<b>下にスワイプ</b>すると水が排出されます。まずは各田んぼの様子を見てみましょう。',1);return}
+        act(k,dy<0?'in':'out')}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで次の畑の水を調整する。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!busy&&!done){e.preventDefault();var k=F[0].fixed?1:0;act(k,F[k].goal)}});
+    later(function(){if(!done&&!F[0].fixed&&!F[1].fixed)say(msg,'左側の土は<b>裂け</b>、中央は<b>水浸し</b>になり、右側は花が咲いていて乾いています。どの部分に水が必要なのでしょうか？どの部分には水が多すぎるのでしょうか？')},8000);
+  },
+
+  /* 第 4 關：點每一個鼓鼓的豆莢數一數，看有幾成飽滿，再決定収穫機を呼ぶ還是もう少し待つ */
+  count:function(area,i,l){
+    var COL=[112,208],ROW=[34,64,94,124,154],R=[[1,1,0,1,1,0,1,1,0,1],[1,1,1,1,0,1,1,1,1,1]],rd=0,mk={},n=0,done=false,ask=null,busy=false,hx=-1;
+    function pos(k){return {x:COL[k%2],y:ROW[Math.floor(k/2)]}}
+    function need(){return R[rd].filter(function(v){return v}).length}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF4EE"><rect x="-400" y="176" width="1200" height="60" fill="'+SOIL+'"/>'+
+      '<path d="M160 180V18" stroke="'+GRN2+'" stroke-width="4" stroke-linecap="round"/>'+ROW.map(function(y){return '<path d="M160 '+(y+6)+'L136 '+y+'M160 '+(y+6)+'L184 '+y+'" stroke="'+GRN2+'" stroke-width="2"/>'}).join('')+
+      leaf(146,20,-30)+leaf(174,16,30)+leaf(150,108,-40)+leaf(170,140,40)+'<g id="pd"></g><g id="hv"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pd=svg.querySelector('#pd'),hv=svg.querySelector('#hv');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';
+      for(var k=0;k<10;k++){var p=pos(k),L=k%2===0;h+=pod(p.x,p.y,1,{n:3,flat:!R[rd][k],rot:L?180:0});
+        if(mk[k]){var cx=L?p.x-46:p.x+46;h+='<circle cx="'+cx+'" cy="'+p.y+'" r="9" fill="#3F6B2E"/><path d="M'+(cx-4)+' '+p.y+'l3 3l6 -7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>'}}
+      pd.innerHTML=h;
+      hv.innerHTML=hx>=0?harvester(hx,176,1.1,{night:1}):'';
+      bar.style.width=(done?100:(rd*.5+n/need()*.4)*90)+'%'}
+    draw();
+    function nearest(p){var b=-1,bd=16;for(var k=0;k<10;k++){var q=pos(k),d=Math.hypot(Math.max(0,Math.abs(p.x-q.x)-26),p.y-q.y);if(d<bd){bd=d;b=k}}return b}
+    function choose(){if(ask)return;
+      say(msg,'数えたよ！10個のうち'+n+' 個がふっくら。収穫機を呼ぶ？もう少し待つ？');
+      ask=document.createElement('div');ask.className='opts';
+      [['収穫機を呼ぶ',1],['もう少し待つ',0]].forEach(function(a){var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=a[0];tap(b,function(){answer(a[1])});ask.appendChild(b)});
+      msg.after(ask);into(ask)}
+    function answer(go){if(busy||done)return;
+      if(rd===0){if(go){say(msg,'たったの<b>10個のうち7個</b>だけで、9個にも満たない。今収穫している豆の多くはまだ<b>とても小さい</b>状態だ。',1);return}
+        ask.remove();ask=null;busy=true;say(msg,'そうだ！10個のうち7個は、豆がもう少し大きくなるまで待つ必要がある。数日後になると……');
+        wait(function(){rd=1;mk={};n=0;busy=false;draw();say(msg,'数日が経ち、再び<b>数えてみる</b>と、ふっくらとした豆のさやがいくつあるかがわかります。')},1300);return}
+      if(!go){say(msg,'もう<b>10個のうち9個</b>ができ上がりました。これで十分です。もう少し待っていると、豆のさやが<b>黄色くなって</b>しまい、もう売れなくなってしまいます。',1);return}
+      ask.remove();ask=null;busy=true;say(msg,'10個のうち9個は収穫できる！夜になると、収穫機が畑に入っていく……');
+      svg.style.background='#2E3A5A';fitStage();hx=380;
+      anim(function(dt){hx-=90*dt;draw();if(hx<200){done=true;draw();lvDone(area,i,l,msg,'10個のうち9個が膨らんできた、これで十分だ！夜になると、大きな収穫機が田んぼに入って枝豆を収穫する。');return false}})}
+    function hit(k){if(busy||done||ask)return;
+      if(!R[rd][k]){say(msg,'これは平らで、まだ豆が成長していないので、<b>カウントには入らない</b>。',1);return}
+      if(mk[k]){say(msg,'この数はもうオーバーだから、<b>他の</b>ふっくらした豆のさやを探そう。',1);return}
+      mk[k]=1;n++;draw();
+      if(n>=need()){choose();return}
+      say(msg,'ふくらんださやは'+n+'個。')}
+    drag(svg,function(t,p){if(t!=='down')return;var k=nearest(p);if(k<0){if(!ask&&!busy&&!done)say(msg,'<b>豆莢</b>を選んでください。ふっくらしているものでなければなりません。',1);return}hit(k)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーでふくらんださやをもう一つ数える。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!busy&&!done){e.preventDefault();if(ask){answer(rd);return}for(var k=0;k<10;k++)if(R[rd][k]&&!mk[k]){hit(k);return}}});
+    later(function(){if(!done&&!n&&!rd)say(msg,'ふっくらとした豆の鞘には、一粒一粒の豆が入っています。平らな豆の鞘の中央には、一本の線しかありません。とてもふっくらしていますね！')},8000);
+  },
+
+  /* 第 5 關：枝豆一個一個掉下來，點畫面扳中間的擋板，好的送左邊、黃的扁的送右邊 */
+  sorter:function(area,i,l){
+    var Q=['g','g','y','g','f','g','g','y','g','f','g','g'],it=[],flap=-1,ok=0,T=1.2,done=false,bad=0,taps=0,first={};
+    var PV={x:160,y:100},BIN={'-1':{x:72,y:150},'1':{x:248,y:150}};
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF2F4"><rect x="-400" y="182" width="1200" height="40" fill="#C8CED2"/>'+
+      '<path d="M104 4H216L192 30H128Z" fill="#B8C4CA" stroke="'+STEEL2+'" stroke-width="1.4"/><text x="236" y="46" font-size="13" font-weight="700" fill="#3E4A52" text-anchor="middle">収穫機</text><text x="236" y="62" font-size="13" font-weight="700" fill="#3E4A52" text-anchor="middle">収穫</text>'+
+      '<path d="M128 30V84M192 30V84" stroke="'+STEEL2+'" stroke-width="2.4"/>'+
+      '<rect x="36" y="148" width="72" height="34" rx="4" fill="#DCEFD0" stroke="#3F6B2E" stroke-width="1.6"/><text x="72" y="170" font-size="14" font-weight="900" fill="#3F6B2E" text-anchor="middle">合格</text>'+
+      '<rect x="212" y="148" width="72" height="34" rx="4" fill="#F2E4D0" stroke="#A8643A" stroke-width="1.6"/><text x="248" y="170" font-size="14" font-weight="900" fill="#A8643A" text-anchor="middle">除く</text>'+
+      '<text x="46" y="100" font-size="13" fill="#3F6B2E" text-anchor="middle">湯通しして冷凍</text>'+
+      '<g id="it"></g><g id="fp"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ig=svg.querySelector('#it'),fp=svg.querySelector('#fp');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){
+      ig.innerHTML=it.map(function(o){return pod(o.x,o.y,.9,{n:3,yel:o.k==='y',flat:o.k==='f'})}).join('');
+      fp.innerHTML='<path d="M'+PV.x+' '+PV.y+'L'+(PV.x+flap*46)+' '+(PV.y+34)+'" stroke="#DB2E27" stroke-width="7" stroke-linecap="round"/><circle cx="'+PV.x+'" cy="'+PV.y+'" r="6" fill="#6C2024"/>';
+      var f=it.filter(function(o){return o.ph==='fall'})[0];svg.dataset.k=f?f.k:'';svg.dataset.flap=flap;
+      bar.style.width=(done?100:ok/12*90)+'%'}
+    draw();
+    var gap=.4;
+    anim(function(dt){if(done)return false;
+      gap-=dt;if(gap<=0&&Q.length&&it.filter(function(o){return o.ph==='fall'}).length===0){it.push({k:Q.shift(),x:160,y:8,ph:'fall'});gap=T}
+      it.forEach(function(o){
+        if(o.ph==='fall'){o.y+=62*dt;if(o.y>=PV.y-6){o.ph='slide';o.dir=flap;o.t=0;o.x0=o.x;o.y0=o.y}}
+        else if(o.ph==='slide'){o.t+=dt/.7;var b=BIN[o.dir],t=Math.min(1,o.t);o.x=o.x0+(b.x-o.x0)*t;o.y=o.y0+(b.y-o.y0)*t;if(o.t>=1)land(o)}});
+      it=it.filter(function(o){return o.ph!=='in'});
+      draw();
+      if(!Q.length&&!it.length&&ok>=12){done=true;draw();lvDone(area,i,l,msg,'12個すべて分けられました！良い枝豆は湯通しをして冷凍すると、色も甘みもそのまま保たれます。');return false}});
+    function land(o){o.ph='in';var good=o.k==='g',right=good?o.dir===-1:o.dir===1;
+      if(right){ok++;
+        if(!good&&!first.bad){first.bad=1;say(msg,'選り分けたよ！'+(o.k==='y'?'黄色い':'平たい')+'枝豆は冷凍用にできないよ。')}
+        else if(ok===6)say(msg,'もう半分に分けたから、続けよう！');
+        if(ok>=6)T=1;return}
+      bad++;Q.push(o.k);
+      say(msg,good?'この緑々としてふっくらしているのは<b>良質な枝豆</b>です。これを選び出してしまうのはもったいない！良いものは<b>左側</b>に運ばれます。もう少し待てば、また一度やってきますよ。':(o.k==='y'?'黄色い':'平たい')+'枝豆がよい豆に混ざったよ！ もう一度来たらタップして<b>右</b>に送ろう。',1)}
+    function flip(){flap=-flap;taps++;draw()}
+    drag(svg,function(t,p){if(t==='down'&&!done)flip()});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで板の向きを変える。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();flip()}});
+    later(function(){if(!done&&!taps)say(msg,'現在、遮板は<b>左</b>方向に動いています。<b>黄色く変色した</b>り、<b>平らになって</b>落ちてくるのが見えたら、すぐに1回タップして遮板を右側に動かしてください。')},5000);
+  },
+
+  /* 第 6 關：按住圓餅圖繞著拖，把綠色（台湾産）拖到約半分に及ぶ */
+  pie:function(area,i,l){
+    var C={x:104,y:98},R=62,a=.1,down=false,done=false,tries=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE2"><rect x="-400" y="178" width="1200" height="40" fill="#E2D4B8"/>'+
+      '<text x="238" y="38" font-size="15" font-weight="900" fill="#2A2020" text-anchor="middle">日本が買う</text><text x="238" y="56" font-size="15" font-weight="900" fill="#2A2020" text-anchor="middle">冷凍枝豆</text>'+
+      '<rect x="188" y="70" width="14" height="14" rx="3" fill="#6FA84A"/><text x="208" y="82" font-size="14" fill="#2A2020">台湾産</text>'+
+      '<rect x="188" y="92" width="14" height="14" rx="3" fill="#D8D0C4"/><text x="208" y="104" font-size="14" fill="#2A2020">その他</text>'+
+      '<g id="pc"></g><text id="pt" x="238" y="142" font-size="22" font-weight="900" fill="#3F6B2E" text-anchor="middle"></text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pc=svg.querySelector('#pc'),pt=svg.querySelector('#pt');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function ept(f,r){var th=f*2*Math.PI;return {x:C.x+r*Math.sin(th),y:C.y-r*Math.cos(th)}}
+    function draw(){var h='<circle cx="'+C.x+'" cy="'+C.y+'" r="'+R+'" fill="#D8D0C4" stroke="#fff" stroke-width="2"/>';
+      if(a>=.995)h+='<circle cx="'+C.x+'" cy="'+C.y+'" r="'+R+'" fill="#6FA84A"/>';
+      else if(a>.005){var e=ept(a,R);h+='<path d="M'+C.x+' '+C.y+'L'+C.x+' '+(C.y-R)+'A'+R+' '+R+' 0 '+(a>.5?1:0)+' 1 '+f1(e.x)+' '+f1(e.y)+'Z" fill="#6FA84A"/>'}
+      for(var k=0;k<10;k++){var q=ept(k/10,R),q2=ept(k/10,R-8);h+='<path d="M'+f1(q2.x)+' '+f1(q2.y)+'L'+f1(q.x)+' '+f1(q.y)+'" stroke="#fff" stroke-width="1.6"/>'}
+      h+='<path d="M'+C.x+' '+(C.y-R-6)+'V'+(C.y+R+6)+'" stroke="#6C2024" stroke-width="1.6" stroke-dasharray="4 3"/><text x="'+(C.x-6)+'" y="'+(C.y-R-10)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="end">半分</text>';
+      var e2=ept(a,R);h+='<circle cx="'+f1(e2.x)+'" cy="'+f1(e2.y)+'" r="11" fill="#DB2E27" stroke="#fff" stroke-width="3"/>';
+      if(done)h+='<text x="'+(C.x+24)+'" y="'+(C.y+6)+'" font-size="16" font-weight="900" fill="#fff" text-anchor="middle" stroke="#3F6B2E" stroke-width="3" paint-order="stroke">台湾</text>';
+      pc.innerHTML=h;pt.textContent=done?'約半分に及ぶ':'約 '+Math.round(a*100)+'%';
+      bar.style.width=(done?100:Math.min(a/.45,1)*60)+'%'}
+    draw();
+    function setA(p){var th=Math.atan2(p.x-C.x,-(p.y-C.y));if(th<0)th+=2*Math.PI;var n=th/(2*Math.PI);
+      if(a>.8&&n<.2)n=1;else if(a<.2&&n>.8)n=0;a=clamp(n,0,1);draw()}
+    function judge(){tries++;
+      if(a>=.4&&a<=.5){done=true;a=.45;draw();lvDone(area,i,l,msg,'その通りです！日本で販売されている冷凍枝豆の約45％は台湾産で、ほぼ半分にも上ります！');return}
+      if(a>.5)say(msg,'<b>半分</b>を超えています。<b>ほぼ半分</b>に達しており、あとわずかで半分になります。',1);
+      else if(a>=.3)say(msg,'もうすぐだ！あと少しで、<b>半分</b>にあたる破線に到達するが、それを超えてはいけない。',1);
+      else say(msg,'まだまだ少ないです。<b>ほぼ半分</b>に達しているにもかかわらず、あと少しで中央にあるその<b>半分</b>の破線に達するところまで来ていないのです。',1)}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,C)<R+30){down=true;setA(p)}else say(msg,'左側の<b>円形のアイコン</b>を長押しし、円を描くようにドラッグしてください。',1);return}
+      if(t==='move'&&down){setA(p);return}
+      if(t==='up'&&down){down=false;judge()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで台湾産を半分近くにする。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();a=.45;draw();judge()}});
+    later(function(){if(!done&&!tries)say(msg,'赤い点が円の上にあります。それを長押しし、<b>円に沿って</b>右下にドラッグすると、緑の色が増えていきます。')},7000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

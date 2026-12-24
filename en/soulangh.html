@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sugar Mission · Soulangh Cultural Park, Jiali</title>
+<meta name="description" content="Tour Soulangh Cultural Park with Grandpa, who worked here. Count train cars, squeeze cane through three sets of rollers and spin sugar out of molasses. Deliver sugar to the 14 warehouses, hang paintings and try the swing.">
+<link rel="canonical" href="https://tainanyo.tw/en/soulangh.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/soulangh.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/soulangh.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/soulangh.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/soulangh.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/soulangh.html">
+<meta property="og:title" content="Sugar Mission · Soulangh Cultural Park, Jiali">
+<meta property="og:description" content="Tour Soulangh Cultural Park with Grandpa, who worked here. Count train cars, squeeze cane through three sets of rollers and spin sugar out of molasses. Deliver sugar to the 14 warehouses, hang paintings and try the swing.">
+<meta property="og:image" content="https://tainanyo.tw/img/soulangh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sugar Mission · Soulangh Cultural Park, Jiali">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Sugar Mission","url":"https://tainanyo.tw/en/soulangh.html","description":"Tour Soulangh Cultural Park with Grandpa, who worked here. Count train cars, squeeze cane through three sets of rollers and spin sugar out of molasses. Deliver sugar to the 14 warehouses, hang paintings and try the swing.","inLanguage":"en","image":"https://tainanyo.tw/img/soulangh.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/soulangh.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"佳里（臺南市佳里區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"佳里區"},"geo":{"@type":"GeoCoordinates","latitude":23.1744,"longitude":120.1769}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Sugar Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map of Soulangh Cultural Park, Jiali"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Now and Mill days"><button type="button" data-era="now" aria-pressed="true">Now</button><button type="button" data-era="past" aria-pressed="false">Mill days</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#E8E0CC',GRASS='#B8CC8A',WARE='#C8B898',WARE2='#8A7A60',ROOF='#7A6A5A',RAIL='#5A4E48',CANE='#7A9A48',LOCO='#B8402E',SUGAR='#F8F4EC',MOL='#4A2A18';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 倉庫（正面）：中心 x、地面 y、寬 w、高 h、門上的號碼 n
+function ware(x,y,w,h,n){var g='<g transform="translate('+f1(x)+' '+f1(y)+')"><rect x="'+f1(-w/2)+'" y="'+f1(-h)+'" width="'+f1(w)+'" height="'+f1(h)+'" fill="'+WARE+'" stroke="'+WARE2+'" stroke-width="1.6"/>'+
+  '<path d="M'+f1(-w/2-4)+' '+f1(-h+2)+'L0 '+f1(-h-w*.28)+'L'+f1(w/2+4)+' '+f1(-h+2)+'Z" fill="'+ROOF+'" stroke="#4A3E34" stroke-width="1.4"/>'+
+  '<rect x="'+f1(-w*.24)+'" y="'+f1(-h*.62)+'" width="'+f1(w*.48)+'" height="'+f1(h*.62)+'" fill="#6A5240"/>';
+  if(n!=null)g+='<circle cy="'+f1(-h-w*.1)+'" r="'+f1(Math.max(8,w*.16))+'" fill="#FFF8EC" stroke="'+WARE2+'" stroke-width="1.2"/><text y="'+f1(-h-w*.1+5)+'" font-size="'+f1(Math.max(13,w*.24))+'" font-weight="700" fill="#2A2020" text-anchor="middle">'+n+'</text>';
+  return g+'</g>'}
+// sugar train的火車頭（從旁邊看，向右）
+function loco(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><rect x="-26" y="-26" width="40" height="18" rx="3" fill="'+LOCO+'" stroke="#6A1A12" stroke-width="1.4"/><rect x="-26" y="-40" width="18" height="16" rx="2" fill="'+LOCO+'" stroke="#6A1A12" stroke-width="1.4"/><rect x="-22" y="-36" width="10" height="7" fill="#DCEEF6"/><rect x="14" y="-22" width="8" height="10" fill="#F5D060" stroke="#6A1A12" stroke-width="1"/><circle cx="-16" cy="-6" r="6" fill="#2A2020"/><circle cx="4" cy="-6" r="6" fill="#2A2020"/><circle cx="-16" cy="-6" r="2" fill="#8A7A70"/><circle cx="4" cy="-6" r="2" fill="#8A7A70"/></g>'}
+// 車廂（load：true 裝sugarcane、false 空的）
+function car(x,y,s,load){var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><rect x="-18" y="-16" width="36" height="8" fill="#6A5A4E" stroke="#3A2E28" stroke-width="1.2"/><path d="M-18 -16V-28M18 -16V-28" stroke="#3A2E28" stroke-width="2"/><circle cx="-10" cy="-5" r="4.5" fill="#2A2020"/><circle cx="10" cy="-5" r="4.5" fill="#2A2020"/>';
+  if(load)g+='<path d="M-17 -18Q0 -36 17 -18Z" fill="'+CANE+'"/>'+[-12,-6,0,6,12].map(function(k){return '<circle cx="'+k+'" cy="'+(-20-Math.max(0,8-Math.abs(k))*1.2)+'" r="2.4" fill="#C8D890" stroke="#5A7A30" stroke-width=".8"/>'}).join('');
+  return g+'</g>'}
+// 一根sugarcane（橫的，中心 x,y，長 len）
+function caneStick(x,y,len,flat){var g='<g transform="translate('+f1(x)+' '+f1(y)+')"><rect x="'+f1(-len/2)+'" y="'+(flat?-2:-4)+'" width="'+f1(len)+'" height="'+(flat?4:8)+'" rx="'+(flat?2:4)+'" fill="'+(flat?'#D8C890':CANE)+'" stroke="'+(flat?'#A8985A':'#4A6A28')+'" stroke-width="1.2"/>';
+  if(!flat)for(var k=-len/2+10;k<len/2-4;k+=12)g+='<path d="M'+f1(k)+' -4V4" stroke="#4A6A28" stroke-width="1.4"/>';
+  return g+'</g>'}
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=(opt.hat?'<path d="M-11 -42H11L6 -48H-6Z" fill="#E8D8A8"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>');
+  return h+'</g>'}
+var ICON={
+  train:'<rect x="-11" y="-6" width="14" height="9" fill="none" stroke="#fff" stroke-width="2"/><rect x="-11" y="-11" width="7" height="5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="-7" cy="6" r="2.6" fill="#fff"/><circle cx="1" cy="6" r="2.6" fill="#fff"/><path d="M5 0H11" stroke="#fff" stroke-width="2"/>',
+  roller:'<circle cx="0" cy="-6" r="6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="0" cy="7" r="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M-12 1H12" stroke="#fff" stroke-width="2"/>',
+  spin:'<circle r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 -9A9 9 0 0 1 9 0" stroke="#fff" stroke-width="3.4" fill="none"/><circle r="2.4" fill="#fff"/>',
+  ware:'<path d="M-11 9V-3L0 -10L11 -3V9Z" fill="none" stroke="#fff" stroke-width="2"/><rect x="-4" y="1" width="8" height="8" fill="#fff"/>',
+  frame:'<rect x="-10" y="-8" width="20" height="16" fill="none" stroke="#fff" stroke-width="2"/><path d="M-6 4L-1 -2L3 2L6 -1" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M0 -8L0 -12" stroke="#fff" stroke-width="1.6"/>',
+  swing:'<path d="M-8 -11V4M8 -11V4M-11 -11H11" stroke="#fff" stroke-width="2"/><rect x="-10" y="4" width="20" height="4" fill="#fff"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE0" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="168" width="1200" height="60" fill="#C8B898"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F4EEE0" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#F4EEE0" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#5A3A20" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：佳里Soulangh Cultural Park（Once a sugar factory）。北、南兩排倉庫（共 14 buildings），中間是Sugar line；東南邊是Lawn和Playground。
+// 「Now」是園區Now的樣子（地圖一開始的樣子）；「Mill days」是以前Mill開工的時候
+var STOPS=[{lv:1,n:'Train',x:130,y:330,k:'train'},{lv:2,n:'Press',x:240,y:110,k:'roller'},{lv:3,n:'Spinner',x:430,y:110,k:'spin'},{lv:4,n:'Warehouses',x:560,y:440,k:'ware'},{lv:5,n:'Exhibit',x:360,y:230,k:'frame'},{lv:6,n:'Playground',x:640,y:580,k:'swing'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='train')return t+loco(0,14,.7)+'</g>';
+  if(s.k==='roller')return t+'<circle cx="-8" cy="-6" r="10" fill="#9A9A92" stroke="#5A5A54" stroke-width="2"/><circle cx="12" cy="-6" r="10" fill="#9A9A92" stroke="#5A5A54" stroke-width="2"/>'+caneStick(0,10,40)+'</g>';
+  if(s.k==='spin')return t+'<rect x="-16" y="-14" width="32" height="28" rx="6" fill="#9A9A92" stroke="#5A5A54" stroke-width="2"/><circle r="9" fill="'+SUGAR+'" stroke="#5A5A54" stroke-width="1.4"/></g>';
+  if(s.k==='ware')return t+ware(0,16,36,22,null)+'</g>';
+  if(s.k==='frame')return t+'<rect x="-18" y="-14" width="36" height="28" fill="#FFF8EC" stroke="#8A5A3A" stroke-width="3"/><path d="M-12 8L-2 -4L6 4L12 -2" stroke="#4A86B8" stroke-width="2.4" fill="none"/><circle cx="8" cy="-6" r="3" fill="#E8A040"/></g>';
+  return t+'<path d="M-16 16V-14M16 16V-14M-20 -14H20" stroke="#8A5A3A" stroke-width="3"/><path d="M-6 -14V6M6 -14V6" stroke="#5A4E48" stroke-width="1.4"/><rect x="-9" y="5" width="18" height="4" fill="#DB2E27"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  h+='<rect x="40" y="160" width="740" height="520" rx="20" fill="#EFE8D6" stroke="#C8B898" stroke-width="2"/>';
+  h+='<rect x="500" y="500" width="260" height="160" rx="16" fill="'+GRASS+'"/>';
+  // 以前的製糖工場（示意）
+  h+='<rect x="160" y="40" width="380" height="96" fill="#D8CCB4" stroke="'+WARE2+'" stroke-width="2" stroke-dasharray="8 6"/><text x="350" y="64" font-size="14" fill="#8A7A70" text-anchor="middle">Former sugar works</text>';
+  // 鐵道
+  h+='<path d="M20 330H800" stroke="'+RAIL+'" stroke-width="10"/><path d="M20 330H800" stroke="#D8CCB4" stroke-width="5" stroke-dasharray="3 9"/>';
+  // 北、南兩排倉庫
+  for(var k=0;k<7;k++){h+=ware(120+k*90,270,64,46,null);h+=ware(120+k*90,450,64,46,null)}
+  h+='<text x="410" y="190" font-size="14" fill="#5A4A3A" text-anchor="middle">North · 7 sheds</text><text x="410" y="478" font-size="14" fill="#5A4A3A" text-anchor="middle">South · 7 sheds</text>';
+  // Now
+  h+='<g id="now">'+person(560,600,1,'#DB2E27')+person(590,606,.8,'#4A86B8')+person(330,350,1,'#E8A040')+'<text x="400" y="716" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Now · Art halls and a lawn</text></g>';
+  // Mill days
+  h+='<g id="past">'+loco(220,332,1.2)+[0,1,2,3,4].map(function(k){return car(178-k*44,332,1.2,true)}).join('')+person(380,350,1,'#5A6A7A',{hat:1})+person(620,350,1,'#5A6A7A',{hat:1})+'<text x="400" y="716" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Then · Trains bring sugarcane</text></g>';
+  h+='<path d="M130 330Q180 200 240 110Q330 90 430 110Q560 260 560 440Q460 330 360 230Q520 420 640 580" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Soulangh Cultural Park',410,8,24,'#6C2024');
+  h+=T('Jiali',410,28,14,'#8A7A70');
+  h+=T('Rails',720,320,14,'#5A4A3A');
+  h+=T('Lawn',710,530,14,'#4A6A2A',GRASS);
+  h+='<g transform="translate(700 150)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',400,740,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[20,-20,780,780],kick:'Sugar Mission',h:'Soulangh Cultural Park',
+   html:'<p><b>Soulangh Cultural Park</b> in Jiali used to be a <b>sugar factory</b>. In <b>1906</b>, Japan’s Meiji Sugar Company built its first modern factory in Taiwan here.</p><p>When the factory closed in <b>1998</b>, it left behind <b>14 warehouses</b> and a <b>railway</b> for carrying sugar. Now you can see exhibitions and play here.</p><p class="task">Grandpa used to work here. See how sugarcane turns into sugar, then explore the old warehouses with him. Earn a stamp for every level you finish!</p>',
+   after:'<p class="note">Switch between <b>Now</b> and <b>Mill days</b> at the top right of the map.<br>For grown-ups: Sources give both 1905 and 1906 for the factory’s construction. This game uses 1906, the year given by Tainan’s Cultural Affairs Bureau.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],era:'past',kick:'Level 1 · Sugar train',h:'Here comes the sugar train!',
+   html:'<p>Every winter, the factory <b>started up</b>. In came the little <b>sugar train</b>, pulling car after car of <b>sugarcane</b>.</p><p>On opening day, that first load of cane meant the <b>crushing season</b> had begun!</p><p class="note">For grown-ups: CNA (Dec. 9, 2016) describes the first cane train and a season of about 94 days ending in mid-March at Huwei Sugar Factory. Soulangh closed in 1998. The number of cars is for the game.</p>',
+   task:'Here comes the train! Watch the cars go by and <b>count the ones carrying sugarcane</b>. Skip the empty cars. Then tap your answer.',game:'count',stamp:['train','Cars counted'],
+   win:'You counted right! The train brought the cane to the factory.',
+   why:['Why does the cane need to get there fast?','Once you cut sugarcane, you need to make sugar <b>quickly</b>. Wait too long and the cane loses some of its <b>sugar</b>.'],
+   q:{t:'What begins when the train brings in the first load of cane?',o:['Summer vacation','crushing season','Typhoon season'],a:1,hint:'Look at the second paragraph of the card.',
+      e:'That’s right! It’s the start of the <b>crushing season</b>.'}},
+  {cam:[0,0,300,225],era:'past',kick:'Level 2 · Cane press',h:'Squeeze the juice out of the cane',
+   html:'<p>First the factory <b>chops up</b> the cane. Then big <b>rollers</b> squeeze it again and again. Out comes sweet <b>cane juice</b>!</p><p>The dry bits left after squeezing are called <b>bagasse</b>.</p><p class="note">For grown-ups: PTS (Jan. 2, 2026) and The News Lens describe chopping cane, pressing it repeatedly, cleaning the juice, boiling off water and separating sugar crystals from molasses. We couldn’t confirm which machines Soulangh used. The rollers are an illustration.</p>',
+   task:'Drag the <b>sugarcane</b> between the first pair of rollers. Take the flat stalk through the second pair, then the third. Squeeze all the juice out of both stalks!',game:'press',stamp:['roller','Cane juice'],
+   win:'Three squeezes per stalk! We got all the sweet juice and left just the dry bagasse.',
+   why:['What can you do with bagasse?','Bagasse makes good <b>fuel</b>. A 100-year-old sugar factory in Australia uses it to <b>make electricity</b>.'],
+   q:{t:'What do we call the dry bits left after we squeeze out the juice?',o:['Flour','Candy','bagasse'],a:2,hint:'Look at the second paragraph of the card.',
+      e:'That’s right! It’s called <b>bagasse</b>.'}},
+  {cam:[0,0,300,225],era:'past',kick:'Level 3 · Centrifuge',h:'Separate sugar from molasses',
+   html:'<p>First, <b>clean the juice</b>. Then <b>boil</b> it. As water turns to steam, the juice grows thick and sticky. Little crystals of <b>sugar</b> start to grow!</p><p>A machine called a <b>centrifuge</b> spins very fast to separate the sugar from the dark syrup called <b>molasses</b>.</p><p class="note">For grown-ups: PTS (Jan. 2, 2026) and The News Lens describe clearing the juice with lime, boiling off water and using a centrifuge to separate sugar and molasses. The spinning effect is illustrative.</p>',
+   task:'<b>Hold down</b> the button to spin the centrifuge faster and faster. Keep spinning the molasses out until the sugar turns <b>white</b>!',game:'spin',stamp:['spin','Sugar crystals'],
+   win:'Out went the molasses! Look at the little sugar crystals left behind.',
+   why:['When do factories make sugar?','In <b>winter</b>. Huwei Sugar Factory, for example, starts in December and keeps going until mid-March.'],
+   q:{t:'What does the centrifuge separate from sugar?',o:['molasses','Stones','Milk'],a:0,hint:'Look at the second paragraph of the card.',
+      e:'That’s right! The machine separates sugar from <b>molasses</b>.'}},
+  {cam:[0,0,300,225],era:'past',kick:'Level 4 · 14 warehouses',h:'Take the sugar to the warehouses',
+   html:'<p>Workers packed the sugar in bags and stored it in a <b>warehouse</b>. There were <b>14 buildings</b> here, known together as <b>Soulangh’s 14 warehouses</b>.</p><p>A <b>railway</b> carried sugar between all 14 buildings. There’s a long <b>covered walkway</b> along each row, one to the north and one to the south.</p><p class="note">For grown-ups: Tainan’s Cultural Affairs Bureau describes the 14 warehouses and 13.8-hectare park. Yam Travel describes the Japanese-period railway and the two walkways. The building numbers and delivery slips are for the game.</p>',
+   task:'Check the number on the <b>delivery slip</b>. Drag the loaded cart <b>left or right</b> along the track. Stop at the right warehouse door. Make <b>3 deliveries</b>!',game:'deliver',stamp:['ware','Sugar stored'],
+   win:'All 3 deliveries arrived at the right doors! The bags are neatly stacked inside.',
+   why:['Why did the factory close?','<b>Growing sugarcane</b> in Taiwan cost more and more. Sugar from abroad was cheap. Factories closed one by one, including Soulangh in <b>1998</b>. By 2016 only <b>Huwei</b> and <b>Shanhua</b> still made sugar from cane in Taiwan.'],
+   q:{t:'How many warehouses did Soulangh Sugar Factory have?',o:['4 buildings','14 buildings','40 buildings'],a:1,hint:'Think of the name “Soulangh’s 14 warehouses.”',
+      e:'That’s right! There were <b>14 buildings</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Exhibition',h:'A warehouse becomes a gallery',
+   html:'<p>After the factory closed, the warehouses stood empty. People fixed them up. In <b>2005</b>, they became <b>Soulangh Cultural Park</b>.</p><p>The old warehouses now host <b>art shows</b>. Artists from all over come for an <b>artist residency</b>. They live here for a while and focus on making art.</p><p class="note">For grown-ups: Yam Travel (2020) covers the January 2005 opening, 14 restored warehouses, exhibitions and original walkways. See also the Cultural Affairs Bureau’s June 2026 call for 2027 artists. Exhibitions change often. The paintings are examples.</p>',
+   task:'Drag a <b>picture</b> to a frame on the wall. If it tilts, drag <b>sideways</b> on the picture until the bubble in the <b>level</b> above it is in the middle. Hang 3 pictures!',game:'hang',stamp:['frame','Show ready'],
+   win:'All 3 pictures are straight! The show can open!',
+   why:['Why keep the old warehouses?','The warehouses hold <b>memories</b> of the factory. During repairs, workers <b>kept the walkways as they were</b> so visitors could see how the factory once looked.'],
+   q:{t:'What has an old Soulangh warehouse become?',o:['A parking lot','An exhibition hall','A swimming pool'],a:1,hint:'Think of the pictures you just hung.',
+      e:'That’s right! It’s an <b>exhibition hall</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Playground',h:'A swing at the sugar mill',
+   html:'<p>Beside the big lawn are a <b>slide</b> and <b>swings</b>. There’s a <b>children’s playroom</b> in a warehouse, too. Kids now play where workers once moved sugar!</p><p class="note">For grown-ups: Yam Travel (2020) reported outdoor slides and swings and a free playroom with online reservations. Check current hours and booking requirements before visiting.</p>',
+   task:'When the swing goes <b>all the way back</b> to the far left, tap to give it a push. Go higher and higher until you touch the <b>red dashed line</b>!',game:'swing',stamp:['swing','High swing'],
+   win:'Look how high you went! What a fun day at the old sugar factory.',
+   why:['Where did the name Soulangh come from?','The <b>Siraya people</b> who lived here called their village Soulangh. Its name means <b>Contract Land</b>.'],
+   q:{t:'Which people gave their village the name Soulangh?',o:['Atayal people','Amis people','Siraya people'],a:2,hint:'Let’s take a look at “why”.',
+      e:'That’s right! It comes from a village of the <b>Siraya people</b>.'}},
+  {cam:[20,-20,780,780],kick:'Mission complete',h:'Soulangh Cultural Park',
+   html:'<p>You counted train cars, squeezed cane, spun out molasses and delivered sugar to the 14 warehouses. You even hung an art show and rode a swing by the lawn. Come walk the long warehouse paths at Soulangh Cultural Park in Jiali!</p>',game:'end'}
+];
+
+var W_SKY='#E6F2E0',W_LAND='#F1E6CC',W_GRAY='#E4E2DC';
+var WORDS={
+  'sugar train':['A little train that carries sugarcane and sugar. As the season starts it brings cane from the fields to the factory.',loco(24,20,1)+car(-22,20,1,true),W_SKY],
+  'sugarcane':['A plant used to make sugar. Its stalk has many joints and holds sweet juice.',caneStick(0,0,80),W_LAND],
+  'crushing season':['The winter months when a factory makes sugar. At Huwei it lasts from December to the middle of March.',car(0,14,1.4,true),W_LAND],
+  'rollers':['Two big wheels turn close together. They squeeze the juice out as the cane passes between them.','<circle cy="-16" r="16" fill="#9A9A92" stroke="#5A5A54" stroke-width="2"/><circle cy="16" r="16" fill="#9A9A92" stroke="#5A5A54" stroke-width="2"/>'+caneStick(-26,0,40),W_GRAY],
+  'bagasse':['The dry bits of cane left after squeezing out the juice. They can be used as fuel.',caneStick(0,-8,70,true)+caneStick(4,0,64,true)+caneStick(-4,8,66,true),W_LAND],
+  'centrifuge':['A machine that spins fast to separate sugar crystals from dark molasses.','<rect x="-26" y="-24" width="52" height="48" rx="8" fill="#9A9A92" stroke="#5A5A54" stroke-width="2"/><circle r="16" fill="'+SUGAR+'" stroke="#5A5A54" stroke-width="1.6"/><path d="M-10 -10A14 14 0 0 1 10 -10" stroke="#5A5A54" stroke-width="3" fill="none"/>',W_GRAY],
+  'molasses':['The dark, sticky syrup left when sugar crystals are taken out.','<path d="M-20 -10H20L16 24H-16Z" fill="#C8C0B0" stroke="#7A7060" stroke-width="1.6"/><path d="M-18 4H18L16 24H-16Z" fill="'+MOL+'"/><path d="M-4 -24Q-4 -14 0 -10Q4 -14 4 -24Z" fill="'+MOL+'"/>',W_LAND],
+  'Soulangh’s 14 warehouses':['The 14 buildings left by the sugar factory now house exhibitions and other arts activities.',ware(-24,26,34,24,null)+ware(16,26,34,24,null)+ware(-4,10,30,20,null),W_SKY],
+  'covered walkway':['A long passage with a roof. The sugar railway links 14 warehouses along two walkways, one north and one south.','<path d="M-46 14H46" stroke="'+RAIL+'" stroke-width="6"/>'+ware(-26,6,30,22,null)+ware(8,6,30,22,null)+ware(42,6,30,22,null),W_SKY],
+  'artist residency':['A stay in one place where artists can focus on making art. Soulangh has a program like this.','<rect x="-24" y="-20" width="48" height="36" fill="#FFF8EC" stroke="#8A5A3A" stroke-width="3"/><path d="M-16 8L-4 -6L6 4L16 -6" stroke="#4A86B8" stroke-width="3" fill="none"/>',W_SKY],
+  'Siraya people':['An Indigenous people who have lived on the Tainan Plain for a long time. Soulangh was one of their villages.',person(-12,26,1,'#DB2E27',{hair:'#2A2020'})+person(12,26,1,'#2A2020',{hair:'#2A2020'}),W_SKY],
+  'Contract Land':['The meaning of the village name Soulangh. A contract is a promise people agree on and write down.','<rect x="-20" y="-26" width="40" height="50" fill="#FFF8EC" stroke="#8A7A70" stroke-width="1.6"/><path d="M-12 -14H12M-12 -6H12M-12 2H6" stroke="#8A7A70" stroke-width="2"/><circle cx="8" cy="14" r="6" fill="#DB2E27" opacity=".8"/>',W_LAND]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Soulangh Cultural Park","Soulangh Cultural Park"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-soulangh';
+var NOTE='For grown-ups: Soulangh Cultural Park is in Liu’an Village, Jiali District. Watch your step on the tracks between the warehouses. Check park notices for changes to exhibitions, the children’s playroom and opening hours.<br>Sources: Tainan’s Cultural Affairs Bureau on the factory, 14 warehouses, Siraya place name and 2027 artist residency. Yam Travel (2020) on the park’s opening in January 2005, tracks and play areas. Tainan Travel on the factory’s closure in 1998. CNA (December 9, 2016), PTS (January 2, 2026) and The News Lens on harvest season, making sugar and using bagasse. The train length, machinery, warehouse numbers, paintings and swing are game illustrations. The map is not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var art=ware(70,150,80,60,null)+ware(160,150,80,60,null)+ware(250,150,80,60,null)+'<rect x="-400" y="150" width="1200" height="20" fill="#D8CCB4"/><path d="M-400 167H720" stroke="'+RAIL+'" stroke-width="4"/>'+loco(146,166,1)+car(100,166,1,true)+car(60,166,1,true);
+    setScene(idCard('Soulangh Cultural Park','Once a sugar factory',art,[['14 sheds',250,58,250,80],['Train',200,120,160,138],['Rails',56,112,24,166]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：sugar train一cars一cars開過去，數裝sugarcane的車廂 */
+  count:function(area,i,l){
+    var N=8,P,X=0,run=false,asked=false,done=false,box=null,SP=100,GAP=58,SC=1.55;
+    function deal(){var n=5+Math.floor(Math.random()*3),a=[];for(var k=0;k<N;k++)a.push(k<n);for(k=N-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+    P=deal();
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0F2"><rect x="-400" y="108" width="1200" height="24" fill="'+GRASS+'"/>'+[0,1,2,3,4,5,6].map(function(k){return '<path d="M'+(14+k*48)+' 112V80M'+(6+k*48)+' 112L'+(14+k*48)+' 84L'+(22+k*48)+' 112" stroke="'+CANE+'" stroke-width="3" fill="none"/>'}).join('')+
+      '<rect x="236" y="30" width="80" height="80" fill="#D8CCB4" stroke="'+WARE2+'" stroke-width="1.6"/><path d="M230 32L276 6L322 32Z" fill="'+ROOF+'"/><rect x="254" y="62" width="44" height="48" fill="#5A4A3A"/><text x="276" y="54" font-size="15" font-weight="700" fill="#2A2020" text-anchor="middle">Mill</text>'+
+      '<rect x="-400" y="132" width="1200" height="70" fill="#C8B898"/><path d="M-400 134H720" stroke="'+RAIL+'" stroke-width="4"/><path d="M-400 134H720" stroke="#C8B898" stroke-width="2" stroke-dasharray="2 8"/><g id="tr"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tr=svg.querySelector('#tr'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var go2=el('<button class="big" type="button">Start</button>').firstChild;fastClick(go2);area.insertBefore(go2,msg);
+    function draw(){var h=loco(X,136,SC);for(var k=0;k<N;k++)h+=car(X-50-k*GAP,136,SC,P[k]);tr.innerHTML=h;
+      ct.innerHTML=run?'':'';bar.style.width=(done?100:asked?60:run?30:0)+'%'}
+    X=-30;draw();
+    function start(){if(run||done)return;if(box){box.remove();box=null}run=true;X=-30;go2.hidden=true;draw();say(msg,'Here comes the train! Count the cars <b>full of cane</b>.');
+      anim(function(dt){X+=dt*SP;draw();if(X-50-(N-1)*GAP>360){run=false;ask();return false}})}
+    function ask(){asked=true;draw();var n=P.filter(Boolean).length,o=[n-1,n,n+1];if(Math.random()<.5)o=[n,n+1,n-1];else if(Math.random()<.5)o=[n+1,n-1,n];
+      say(msg,'All the cars went into the factory. How many carried <b>sugarcane</b>?');
+      box=document.createElement('div');o.forEach(function(v){var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=v+' cars';fastClick(b);
+        b.addEventListener('click',function(){if(done)return;if(v===n){done=true;box.remove();box=null;draw();lvDone(area,i,l,msg,'Right!'+n+' cars carried sugarcane!')}else{say(msg,'Look again. Skip the <b>empty cars</b>.',1);b.disabled=true;b.classList.add('no');go2.hidden=false;go2.textContent='Replay'}});box.appendChild(b)});
+      area.insertBefore(box,msg.nextSibling);into(box)}
+    go2.addEventListener('click',start);
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to count all the train cars.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();done=true;if(box){box.remove();box=null}run=false;draw();lvDone(area,i,l,msg,'Right!'+P.filter(Boolean).length+' cars carried sugarcane!')}});
+    say(msg,'Tap Start. The train will come from the left.');
+  },
+
+  /* 第 2 關：sugarcane拖進三setrollers，一set一set壓 */
+  press:function(area,i,l){
+    var R=[{x:70},{x:160},{x:250}],ST=[0,0],cur=null,hold=null,busy=false,juice=0,done=false,rot=0,feed=null;
+    // ST[k]：第 k 根sugarcane壓了幾次（0 還沒壓）
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EDE6D6"><rect x="-400" y="160" width="1200" height="40" fill="#B8B0A0"/>'+
+      '<path d="M30 160H290V172H30Z" fill="#8A8A84"/><rect x="40" y="132" width="240" height="28" fill="#D8D4C8" stroke="#8A8A84" stroke-width="1.6"/><g id="jc"></g><text x="160" y="152" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">Juice</text>'+
+      '<g id="rl"></g><g id="cn"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rl=svg.querySelector('#rl'),cn=svg.querySelector('#cn'),jc=svg.querySelector('#jc');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    // sugarcane：在哪（pile 堆、或第幾setrollers後面）、x,y
+    var C=[{x:110,y:26,st:0},{x:210,y:26,st:0}];C.forEach(function(c){c.hx=c.x;c.hy=c.y});
+    function roller(r,k){var a=rot*(k%2?-1:1);return '<g transform="translate('+r.x+' 92)"><circle cy="-15" r="15" fill="#9A9A92" stroke="#5A5A54" stroke-width="2"/><circle cy="15" r="15" fill="#9A9A92" stroke="#5A5A54" stroke-width="2"/><path d="M0 -15L'+f1(Math.cos(a)*12)+' '+f1(-15+Math.sin(a)*12)+'M0 15L'+f1(Math.cos(-a)*12)+' '+f1(15+Math.sin(-a)*12)+'" stroke="#5A5A54" stroke-width="2.4"/>'+
+      '<text y="-36" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">Set '+(k+1)+'</text></g>'}
+    function draw(){rl.innerHTML=R.map(roller).join('')+(cur!==null&&!busy&&!done&&C[cur].st<3?'<rect x="'+(R[C[cur].st].x-48)+'" y="80" width="32" height="24" rx="4" fill="#FFF8EC" fill-opacity=".6" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>':'');
+      cn.innerHTML=C.map(function(c,k){if(c.st>=3&&!c.show)return '';return caneStick(c.x,c.y,c.st?44:54,c.st>0)}).join('');
+      jc.innerHTML='<rect x="41" y="'+f1(159-26*Math.min(1,juice))+'" width="238" height="'+f1(26*Math.min(1,juice))+'" fill="#D8C870" opacity=".85"/>';
+      var n=C[0].st+C[1].st;bar.style.width=(done?100:n/6*90)+'%'}
+    draw();
+    function next(){var k=C.findIndex(function(c){return c.st<3});cur=k<0?null:k;draw()}
+    next();
+    function k0x(c){return C.indexOf(c)?230:90}
+    function press(c){busy=true;var r=R[c.st],t=0;feed=c;c.y=92;
+      say(msg,'Crushing…');
+      anim(function(dt){t+=dt;rot+=dt*8;c.x=r.x-24+t*60;juice+=dt*[0,.28,.14,.06][c.st+1]/1.2;draw();if(t>=1.2){c.st++;busy=false;feed=null;
+        if(c.st<3){c.x=r.x+30;c.y=118;say(msg,'Press '+c.st+' done! Drag the flattened cane to set '+(c.st+1)+' and press it again.')}
+        else{c.x=k0x(c);c.y=176;c.show=true;var n=C.filter(function(q){return q.st>=3}).length;if(n>=2){done=true;draw();lvDone(area,i,l,msg,'Three presses per stalk. All the juice is out!');return false}say(msg,'One done! All that’s left is dry <b>bagasse</b>. Grab the second stalk.')}
+        next();draw();return false}})}
+    drag(svg,function(t,p){if(done||busy)return;
+      if(t==='down'){hold=null;if(cur===null)return;var c=C[cur];if(dist(p,c)<30){hold=c;return}say(msg,c.st?'Hold the flattened <b>cane</b> on the right.':'Hold the <b>cane</b> above.',1);return}
+      if(t==='move'&&hold){hold.x=p.x;hold.y=p.y;draw();return}
+      if(t==='up'&&hold){var c=hold;hold=null;var r=R[c.st];if(Math.abs(c.x-(r.x-20))<34&&Math.abs(c.y-92)<26){press(c);return}
+        var w=R.findIndex(function(q){return Math.abs(c.x-(q.x-20))<34&&Math.abs(c.y-92)<26});
+        if(w>=0)say(msg,'Do them in order. Use set '+(c.st+1)+' next.',1);else say(msg,'Drag the cane to the <b>red line left of the rollers</b> to feed it in.',1);
+        if(c.st){c.x=R[c.st-1].x+30;c.y=118}else{c.x=c.hx;c.y=c.hy}draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to finish pressing the cane.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!busy){e.preventDefault();C.forEach(function(c){c.st=3;c.show=true;c.x=k0x(c);c.y=176});juice=1;done=true;draw();lvDone(area,i,l,msg,'Three presses per stalk. All the juice is out!')}});
+    later(function(){if(!C[0].st)say(msg,'Drag the <b>cane</b> above to the red line left of the first rollers.')},6000);
+  },
+
+  /* 第 3 關：Hold讓centrifuge越轉越快，molasses甩出去，糖變白 */
+  spin:function(area,i,l){
+    var on=false,v=0,a=0,w=0,done=false,drops=[];
+    var BT={x:250,y:140};
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EDE6D6"><rect x="-400" y="168" width="1200" height="40" fill="#B8B0A0"/>'+
+      '<rect x="60" y="40" width="140" height="120" rx="12" fill="#9A9A92" stroke="#5A5A54" stroke-width="2"/><path d="M80 160V172M180 160V172" stroke="#5A5A54" stroke-width="6"/>'+
+      '<g id="dr"></g><g id="mo"></g><path d="M70 150H190" stroke="#5A5A54" stroke-width="2"/><g id="sp"></g>'+
+      '<g id="bt"></g><g id="gg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sp=svg.querySelector('#sp'),dr=svg.querySelector('#dr'),mo=svg.querySelector('#mo'),bt=svg.querySelector('#bt'),gg=svg.querySelector('#gg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function col(){var c1=[0x8A,0x5A,0x30],c2=[0xF8,0xF4,0xEC];return 'rgb('+c1.map(function(x,k){return Math.round(x+(c2[k]-x)*w)}).join(',')+')'}
+    function draw(){var r=46,h='<circle cx="130" cy="96" r="'+r+'" fill="#6A6A64" stroke="#3A3A34" stroke-width="2"/><circle cx="130" cy="96" r="'+(r-6)+'" fill="'+col()+'"/>';
+      for(var k=0;k<8;k++){var an=a+k*Math.PI/4;h+='<path d="M'+f1(130+Math.cos(an)*14)+' '+f1(96+Math.sin(an)*14)+'L'+f1(130+Math.cos(an)*38)+' '+f1(96+Math.sin(an)*38)+'" stroke="#5A5A54" stroke-width="2" opacity=".7"/>'}
+      sp.innerHTML=h+'<circle cx="130" cy="96" r="7" fill="#3A3A34"/>';
+      dr.innerHTML=drops.map(function(d){return '<circle cx="'+f1(d.x)+'" cy="'+f1(d.y)+'" r="3" fill="'+MOL+'"/>'}).join('');
+      mo.innerHTML='<rect x="72" y="'+f1(150-Math.min(10,w*12))+'" width="116" height="'+f1(Math.min(10,w*12))+'" fill="'+MOL+'"/>';
+      bt.innerHTML='<circle cx="'+BT.x+'" cy="'+BT.y+'" r="'+(on?24:26)+'" fill="'+(on?'#B8302A':'#DB2E27')+'" stroke="#FFF8EC" stroke-width="3"/><text x="'+BT.x+'" y="'+(BT.y+5)+'" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Hold</text>';
+      gg.innerHTML='<text x="250" y="56" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">Speed</text><rect x="226" y="64" width="48" height="12" rx="6" fill="#fff" stroke="#8A7A70"/><rect x="'+(226+48*.6)+'" y="64" width="'+(48*.4)+'" height="12" fill="#CFE6C0"/><rect x="226" y="64" width="'+f1(48*v)+'" height="12" rx="6" fill="'+(v>=.6?'#3F6B2E':'#E8A040')+'" opacity=".85"/>';
+      bar.style.width=(done?100:w*90)+'%'}
+    draw();
+    var sayFast=false;
+    anim(function(dt){if(done)return false;v=clamp(v+(on?dt*.5:-dt*.6),0,1);a+=dt*v*18;
+      if(v>=.6){w=Math.min(1,w+dt*.32);if(Math.random()<dt*20*v){var an=Math.random()*Math.PI*2;drops.push({x:130+Math.cos(an)*42,y:96+Math.sin(an)*42,vx:Math.cos(an)*60,vy:Math.sin(an)*60})}
+        if(!sayFast){sayFast=true;say(msg,'Fast enough! Dark <b>molasses</b> spins out. Keep holding!')}}
+      drops.forEach(function(d){d.vy+=dt*240;d.x+=d.vx*dt;d.y+=d.vy*dt;if(Math.hypot(d.x-130,d.y-96)>50){d.vx*=.2}});drops=drops.filter(function(d){return d.y<150});
+      draw();if(w>=1){done=true;on=false;drops=[];draw();lvDone(area,i,l,msg,'The sugar turned white!')}});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,BT)<34){on=true;draw();if(w<.05)say(msg,'Faster… Reach <b>green</b> to spin the molasses out.')}else say(msg,'Hold the red <b>button</b> on the right.',1);return}
+      if(t==='up'&&on){on=false;draw();if(w<1&&w>0)say(msg,'It slows down when you let go! <b>Hold</b> until the sugar turns white.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to separate the sugar.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();w=1}});
+    later(function(){if(!on&&w<.05)say(msg,'Keep holding the red <b>button</b> on the right.')},6000);
+  },
+
+  /* 第 4 關：照送糖單，沿鐵道把小車停在對的倉庫門口 */
+  deliver:function(area,i,l){
+    var D=[3,6,2],k=0,cx=30,hold=false,off=0,done=false,busy=false,X=function(n){return 22+(n-1)*46};
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0F2"><rect x="-400" y="150" width="1200" height="50" fill="#C8B898"/>'+
+      [1,2,3,4,5,6,7].map(function(n){return ware(X(n),132,42,52,n)}).join('')+
+      '<path d="M-400 152H720" stroke="'+RAIL+'" stroke-width="4"/><path d="M-400 162H720" stroke="'+RAIL+'" stroke-width="4"/>'+[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].map(function(n){return '<path d="M'+(n*20)+' 150V164" stroke="#8A6A4A" stroke-width="3"/>'}).join('')+
+      '<g id="cr"></g><g id="sl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cr=svg.querySelector('#cr'),sl=svg.querySelector('#sl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function bags(n){var h='';for(var q=0;q<n;q++)h+='<rect x="'+(-14+(q%3)*9.5)+'" y="'+(-28-Math.floor(q/3)*7)+'" width="9" height="7" rx="2" fill="'+SUGAR+'" stroke="#A8987A" stroke-width=".8"/>';return h}
+    function draw(){cr.innerHTML='<g transform="translate('+f1(cx)+' 158)"><rect x="-18" y="-14" width="36" height="8" fill="#6A5A4E" stroke="#3A2E28" stroke-width="1.2"/>'+(busy?'':bags(6))+'<circle cx="-10" cy="-3" r="4" fill="#2A2020"/><circle cx="10" cy="-3" r="4" fill="#2A2020"/><path d="M0 -14V-8" stroke="#DB2E27" stroke-width="2"/></g>';
+      sl.innerHTML=done?'':'<g transform="translate(160 30)"><rect x="-58" y="-18" width="116" height="30" rx="4" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.4"/><text y="2" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle">To shed '+D[k]+'</text></g>';
+      bar.style.width=(done?100:k/3*90)+'%'}
+    draw();
+    function check(){var n=Math.round((cx-22)/46)+1,ok=Math.abs(cx-X(D[k]))<12;
+      if(ok){busy=true;cx=X(D[k]);draw();say(msg,'Good stop! The sugar went into <b>shed '+D[k]+'</b>.');wait(function(){busy=false;k++;if(k>=3){done=true;draw();lvDone(area,i,l,msg,'All 3 deliveries made!');return}draw();say(msg,'Next delivery to <b>shed '+D[k]+'</b>.')},reduce?150:900);return}
+      if(n>=1&&n<=7&&Math.abs(cx-X(n))<12)say(msg,'This is <b>shed '+n+'</b>. The order says <b>shed '+D[k]+'</b>.',1);else say(msg,'Stop <b>right at the door</b>. Line the flag up with the center.',1)}
+    drag(svg,function(t,p){if(done||busy)return;
+      if(t==='down'){if(Math.abs(p.x-cx)<30&&p.y>110){hold=true;off=p.x-cx}else say(msg,'Drag the <b>cart</b> along the track.',1);return}
+      if(t==='move'&&hold){cx=clamp(p.x-off,14,306);draw();return}
+      if(t==='up'&&hold){hold=false;check()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to make a delivery by rail.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!busy){e.preventDefault();cx=X(D[k]);check()}});
+    later(function(){if(!k)say(msg,'Drag the <b>cart</b> to <b>shed '+D[0]+'</b> and let go right at its door.')},6000);
+  },
+
+  /* 第 5 關：把畫掛上牆，左右拖把它調到水平 */
+  hang:function(area,i,l){
+    var F=[{x:70,c:'#4A86B8'},{x:160,c:'#E8A040'},{x:250,c:'#3F6B2E'}],k=0,pic=null,mode='pick',ang=0,last=null,done=false;
+    var HOME={x:160,y:160};
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE0"><rect x="-400" y="-50" width="1200" height="190" fill="#E8DCC4"/>'+[0,1,2,3,4,5,6,7,8,9].map(function(n){return '<path d="M'+(n*36-4)+' -50V140" stroke="#D8CCB4" stroke-width="2"/>'}).join('')+
+      '<rect x="-400" y="140" width="1200" height="60" fill="#B8A88A"/><g id="fr"></g><g id="pc"></g><g id="lv"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fr=svg.querySelector('#fr'),pc=svg.querySelector('#pc'),lvG=svg.querySelector('#lv');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function art(c,x,y,a){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(a)+')"><path d="M0 -40L-16 -26M0 -40L16 -26" stroke="#5A4E48" stroke-width="1.2"/><rect x="-28" y="-26" width="56" height="44" fill="#FFF8EC" stroke="#8A5A3A" stroke-width="4"/><path d="M-20 10L-6 -8L4 4L12 -4L20 10Z" fill="'+c+'"/><circle cx="12" cy="-14" r="5" fill="#F5D060"/></g>'}
+    function draw(){fr.innerHTML=F.map(function(f,n){return n<k?art(f.c,f.x,70,0):'<circle cx="'+f.x+'" cy="30" r="3" fill="#5A4E48"/>'+(n===k&&mode==='pick'?'<rect x="'+(f.x-30)+'" y="42" width="60" height="48" fill="none" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="4 3"/>':'')}).join('');
+      pc.innerHTML=k<3&&pic?art(F[k].c,pic.x,pic.y,mode==='level'?ang:0):'';
+      lvG.innerHTML=mode==='level'&&k<3?'<g transform="translate('+F[k].x+' 112)"><rect x="-30" y="-7" width="60" height="14" rx="7" fill="#E8F4C8" stroke="#5A6A3A" stroke-width="1.4"/><path d="M-6 -7V7M6 -7V7" stroke="#5A6A3A" stroke-width="1.2"/><circle cx="'+f1(clamp(-ang*1.8,-25,25))+'" r="5" fill="#fff" stroke="#8AA040" stroke-width="1.4"/></g><text x="'+F[k].x+'" y="136" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">Level</text>':'';
+      bar.style.width=(done?100:(k+(mode==='level'?.5:0))/3*90)+'%'}
+    function newPic(){pic={x:HOME.x,y:HOME.y};mode='pick';draw()}
+    newPic();
+    drag(svg,function(t,p){if(done)return;
+      if(mode==='pick'){
+        if(t==='down'){if(dist(p,pic)<34){last={x:p.x-pic.x,y:p.y-pic.y}}else{last=null;say(msg,'Drag a <b>picture</b> to the red frame on the wall.',1)}return}
+        if(t==='move'&&last){pic.x=p.x-last.x;pic.y=p.y-last.y;draw();return}
+        if(t==='up'&&last){last=null;if(Math.abs(pic.x-F[k].x)<34&&Math.abs(pic.y-66)<34){pic={x:F[k].x,y:70};mode='level';ang=(Math.random()<.5?-1:1)*(9+Math.random()*5);draw();say(msg,'It’s <b>crooked</b>! Drag <b>sideways</b> to center the bubble.')}else{pic={x:HOME.x,y:HOME.y};draw();say(msg,'Drag it to the <b>red frame</b>.',1)}}
+        return}
+      if(t==='down'){last=Math.abs(p.x-F[k].x)<60&&p.y<140?p.x:null;if(last===null)say(msg,'Drag the <b>picture</b> sideways to straighten it.',1);return}
+      if(t==='move'&&last!==null){ang=clamp(ang+(p.x-last)*.35,-20,20);last=p.x;draw();return}
+      if(t==='up'&&last!==null){last=null;if(Math.abs(ang)<2){ang=0;k++;mode='pick';if(k>=3){done=true;pic=null;draw();lvDone(area,i,l,msg,'All 3 pictures hang straight!');return}newPic();say(msg,'Straight! Next picture.')}else say(msg,ang>0?'It tips <b>right</b>. Drag a little <b>left</b>.':'It tips <b>left</b>. Drag a little <b>right</b>.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to hang a picture.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();k++;if(k>=3){done=true;pic=null;draw();lvDone(area,i,l,msg,'All 3 pictures hang straight!');return}newPic()}});
+    later(function(){if(!k&&mode==='pick')say(msg,'Drag a <b>picture</b> to the red frame on the wall.')},6000);
+  },
+
+  /* 第 6 關：鞦韆盪到最後面時點一下推，越盪越高 */
+  swing:function(area,i,l){
+    var A=.15,th=-.15,om=0,done=false,pushed=false,G=9.8/1.6,TOP={x:160,y:30},L=100,GOAL=.85,best=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F2E0"><rect x="-400" y="160" width="1200" height="40" fill="'+GRASS+'"/>'+
+      '<path d="M90 162L110 24M230 162L210 24M100 26H220" stroke="#8A5A3A" stroke-width="6" stroke-linecap="round"/>'+
+      '<path id="gl" d="" stroke="#DB2E27" stroke-width="2" stroke-dasharray="5 4" fill="none"/><g id="sw"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sw=svg.querySelector('#sw'),gl=svg.querySelector('#gl'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var gx=TOP.x-Math.sin(GOAL)*L,gy=TOP.y+Math.cos(GOAL)*L;gl.setAttribute('d','M'+f1(gx-16)+' '+f1(gy-14)+'L'+f1(gx+10)+' '+f1(gy+16));
+    function draw(){var x=TOP.x+Math.sin(th)*L,y=TOP.y+Math.cos(th)*L;
+      sw.innerHTML='<path d="M'+(TOP.x-10)+' '+TOP.y+'L'+f1(x-10)+' '+f1(y)+'M'+(TOP.x+10)+' '+TOP.y+'L'+f1(x+10)+' '+f1(y)+'" stroke="#5A4E48" stroke-width="1.6"/><rect x="'+f1(x-14)+'" y="'+f1(y-2)+'" width="28" height="5" rx="2" fill="#DB2E27"/>'+person(x,y,.8,'#E8A040');
+      hd.innerHTML=pushed?'<text x="'+f1(x-30)+'" y="'+f1(y-30)+'" font-size="15" font-weight="700" fill="#6C2024">Push!</text>':'';
+      bar.style.width=(done?100:clamp(best/GOAL,0,1)*90)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;var a=-G/(L/100)*Math.sin(th);om+=a*dt;om*=(1-dt*.05);th+=om*dt;best=Math.max(best,-th);draw();
+      if(-th>=GOAL){done=true;om=0;draw();lvDone(area,i,l,msg,'Up to the red line! So high!')}});
+    function push(){if(done)return;
+      // 盪到最左邊（往回盪、速度很慢）才推得動
+      if(th<-.05&&Math.abs(om)<1){om+=.95;pushed=true;wait(function(){pushed=false},400);say(msg,'Great push! Wait until it’s <b>all the way left</b> again.');}
+      else if(th>0)say(msg,'It’s on the <b>right</b>. Wait for the <b>far left</b> to tap.',1);
+      else say(msg,'Too early! Tap when it <b>pauses on the far left</b>.',1)}
+    drag(svg,function(t,p){if(t==='down')push()});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to reach the top of the swing.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();th=-GOAL-.01;best=GOAL;done=true;draw();lvDone(area,i,l,msg,'Up to the red line! So high!')}});
+    say(msg,'Watch the swing. Tap when it’s at the <b>far left</b>, just before it swings back.');
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

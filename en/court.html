@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Court Mission · Judicial Museum (former Tainan District Court)</title>
+<meta name="description" content="Explore the 1914 courthouse with a master builder. Count eight columns, let light in through eight round windows and widen a catwalk. What happened to the tower plans? Try on a robe and peek inside the courtroom and holding cell.">
+<link rel="canonical" href="https://tainanyo.tw/en/court.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/court.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/court.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/court.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/court.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/court.html">
+<meta property="og:title" content="Court Mission · Judicial Museum (former Tainan District Court)">
+<meta property="og:description" content="Explore the 1914 courthouse with a master builder. Count eight columns, let light in through eight round windows and widen a catwalk. What happened to the tower plans? Try on a robe and peek inside the courtroom and holding cell.">
+<meta property="og:image" content="https://tainanyo.tw/img/court.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Court Mission · Judicial Museum (former Tainan District Court)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Court Mission","url":"https://tainanyo.tw/en/court.html","description":"Explore the 1914 courthouse with a master builder. Count eight columns, let light in through eight round windows and widen a catwalk. What happened to the tower plans? Try on a robe and peek inside the courtroom and holding cell.","inLanguage":"en","image":"https://tainanyo.tw/img/court.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/court.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"司法博物館（臺南市中西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"中西區"},"geo":{"@type":"GeoCoordinates","latitude":22.9898,"longitude":120.201}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Court Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map of Judicial Museum (former Tainan District Court)"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Then and Now"><button type="button" data-era="past" aria-pressed="false">Then</button><button type="button" data-era="now" aria-pressed="true">Now</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var SKY='#DCEAF0',WALL='#F4EEE2',WALL2='#B9AE9A',ROOF='#6F7A80',ROOF2='#4E585E',WIN='#7FA6B8',WIN2='#5A7E90',
+    PAVE='#DDD2BE',ROAD='#E6DDD0',WOOD='#B0814E',WOOD2='#7A5530',DARK='#4A3C34',LIGHT='#FFF1B8',ROBE='#2E2A2C';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 老court的北面（示意，從Fuqian Road看過來：左邊是東邊、右邊是西邊）。寬 34～286、地面 y=170。
+// o.tower：西邊的高塔還在（Then）；o.sign：中間的牌子
+function court(o){o=o||{};var g='';
+  // mansard roof（兩段斜坡）＋屋頂上的oxeye window
+  g+='<path d="M30 104L40 84L52 76H268L280 84L290 104Z" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="1.6"/><path d="M40 84H280" stroke="'+ROOF2+'" stroke-width="1.1"/>';
+  [150,190].forEach(function(x){g+='<circle cx="'+x+'" cy="94" r="4.5" fill="'+WIN+'" stroke="'+WALL+'" stroke-width="1.6"/>'});
+  // 牆和窗
+  g+='<rect x="34" y="104" width="252" height="66" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.6"/><path d="M34 112H286" stroke="'+WALL2+'" stroke-width="1"/>';
+  [140,160,180,200].forEach(function(x){[118,142].forEach(function(y){g+='<rect x="'+(x-5)+'" y="'+y+'" width="10" height="18" rx="5" fill="'+WIN+'" stroke="'+WIN2+'" stroke-width="1"/>'})});
+  [46,270].forEach(function(x){g+='<rect x="'+(x-5)+'" y="130" width="10" height="18" rx="5" fill="'+WIN+'" stroke="'+WIN2+'" stroke-width="1"/>'});
+  // 東邊（左）：Main gate的門廊＋上面的dome
+  g+='<rect x="80" y="56" width="28" height="22" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.4"/><circle cx="88" cy="67" r="3.5" fill="'+WIN+'"/><circle cx="100" cy="67" r="3.5" fill="'+WIN+'"/>'+
+     '<path d="M76 58A18 18 0 0 1 112 58Z" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="1.4"/><path d="M94 40V33" stroke="'+ROOF2+'" stroke-width="2"/><circle cx="94" cy="32" r="2.2" fill="'+ROOF2+'"/>';
+  g+='<path d="M60 108L94 92L128 108Z" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.5"/><rect x="62" y="108" width="64" height="5" fill="'+WALL2+'"/>';
+  for(var k=0;k<8;k++)g+='<rect x="'+(65.5+k*8)+'" y="113" width="3.4" height="57" fill="#fff" stroke="'+WALL2+'" stroke-width=".7"/>';
+  g+='<rect x="87" y="140" width="14" height="30" rx="2" fill="#5A4034"/>';
+  // 西邊（右）：次入口（簡單的門廊）
+  g+='<rect x="222" y="112" width="36" height="5" fill="'+WALL2+'"/><path d="M226 117V170M254 117V170" stroke="#fff" stroke-width="3.4"/><path d="M226 117V170M254 117V170" stroke="'+WALL2+'" stroke-width=".7" opacity=".6"/><rect x="233" y="144" width="14" height="26" rx="2" fill="#5A4034"/>';
+  if(o.tower)g+=tower(240);
+  if(o.sign)g+='<rect x="'+(172-o.sign.length*7.5-6)+'" y="77" width="'+(o.sign.length*15+12)+'" height="20" rx="3" fill="#FFF8EC" stroke="#6C2024" stroke-width="1.4"/><text x="172" y="92" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">'+o.sign+'</text>';
+  return g}
+// 西邊的高塔（示意，外形沒有查到）
+function tower(x){return '<rect x="'+(x-15)+'" y="30" width="30" height="76" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.5"/><path d="M'+(x-18)+' 30H'+(x+18)+'L'+(x+12)+' 20H'+(x-12)+'Z" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="1.2"/><path d="M'+x+' 20V12" stroke="'+ROOF2+'" stroke-width="2"/>'+
+  '<rect x="'+(x-4)+'" y="42" width="8" height="16" rx="4" fill="'+WIN+'"/><rect x="'+(x-4)+'" y="70" width="8" height="16" rx="4" fill="'+WIN+'"/>'}
+function ground(c){return '<rect x="-400" y="170" width="1200" height="60" fill="'+(c||PAVE)+'"/>'}
+// 小人（示意）：c 衣服顏色，cap 戴帽子
+function person(x,y,c,cap){return '<g transform="translate('+f1(x)+' '+f1(y)+')"><circle cx="0" cy="-30" r="6" fill="#F2D2B0" stroke="'+K+'" stroke-width="1"/>'+(cap?'<path d="M-7 -33H7L5 -38H-5Z" fill="'+c+'"/>':'')+
+  '<path d="M-7 -23H7L8 -6H-8Z" fill="'+c+'"/><path d="M-4 -6V0M4 -6V0" stroke="'+K+'" stroke-width="2.4" stroke-linecap="round"/></g>'}
+var ICON={
+  door:'<path d="M-10 -4L0 -10L10 -4Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M-8 -2V9M-3 -2V9M3 -2V9M8 -2V9M-11 9H11" stroke="#fff" stroke-width="1.8"/>',
+  dome:'<path d="M-10 4A10 10 0 0 1 10 4Z" fill="none" stroke="#fff" stroke-width="2"/><path d="M-11 4H11M-8 4V9H8V4M0 -6V-10" stroke="#fff" stroke-width="1.8"/><circle cx="0" cy="-1" r="2" fill="#fff"/>',
+  walk:'<path d="M-11 -6L0 -11L11 -6M-11 -6V2M11 -6V2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M-7 10L-3 -2H3L7 10Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>',
+  tower:'<rect x="-4" y="-7" width="8" height="17" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M-6 -7H6L3 -11H-3Z" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M-11 10H11" stroke="#fff" stroke-width="1.8"/><path d="M-1 -2L2 2L-1 5" stroke="#fff" stroke-width="1.3" fill="none"/>',
+  robe:'<path d="M-4 -10L0 -6L4 -10L10 -6L7 -1L5 -3V10H-5V-3L-7 -1L-10 -6Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M0 -6V10" stroke="#fff" stroke-width="1.3"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：從上面看，上面是北邊。北邊是Fuqian Road；老court前面一排是辦公的地方，東邊（右）是Main gate和Dome，
+// 西邊（左）是次入口，Then上面有一座高塔（「Then」才畫）；後面是法庭（形狀示意）
+var STOPS=[{lv:1,n:'Entrances',x:400,y:184,k:'door'},{lv:2,n:'Dome',x:492,y:262,k:'dome'},{lv:3,n:'Catwalk',x:400,y:316,k:'walk'},{lv:4,n:'West tower',x:308,y:262,k:'tower'},{lv:5,n:'Court',x:400,y:452,k:'robe'}];
+function marker(s){return '<g transform="translate('+s.x+' '+s.y+')"><circle r="19" fill="#DB2E27" stroke="#fff" stroke-width="3"/><g transform="scale(1.2)">'+ICON[s.k]+'</g></g>'}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#EFE8DC"/>';
+  // Fuqian Road（示意）和旁邊的街廓
+  h+='<rect x="-400" y="118" width="1600" height="58" fill="'+ROAD+'"/><path d="M-400 147H1200" stroke="#fff" stroke-width="3" stroke-dasharray="18 14"/>';
+  [[-200,-200,560,300],[420,-200,600,300],[-200,200,400,600],[640,200,500,600]].forEach(function(q){h+='<rect x="'+q[0]+'" y="'+q[1]+'" width="'+q[2]+'" height="'+q[3]+'" rx="10" fill="#E9E1D2" stroke="#D6CBBA" stroke-width="2" opacity=".7"/>'});
+  h+='<rect x="210" y="200" width="380" height="330" rx="8" fill="#E4EBD8" stroke="#C9D2B8" stroke-width="2"/>';
+  // 老court（從上面看）：前面一排＋後面的法庭（形狀示意）
+  h+='<path d="M250 228H550V298H436V420H364V298H250Z" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="3"/><path d="M262 242H538M376 300V408M424 300V408" stroke="#8C979C" stroke-width="2" opacity=".7"/>';
+  h+='<rect x="300" y="420" width="200" height="74" rx="4" fill="#8A949A" stroke="'+ROOF2+'" stroke-width="3"/>';
+  h+='<circle cx="492" cy="262" r="26" fill="'+ROOF+'" stroke="'+WALL+'" stroke-width="3"/>';
+  [[492,214],[308,214]].forEach(function(q){h+='<rect x="'+(q[0]-18)+'" y="'+(q[1]-2)+'" width="36" height="16" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="2"/>'});
+  h+='<g id="deco"></g>';
+  var T=function(t,x,y,sz,c,st){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="'+(st||'#FFF8EC')+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Fuqian Rd.',220,140,16,'#6A5A48');
+  h+='<text x="400" y="396" font-size="13" fill="#3E3A36" text-anchor="middle" stroke="#E4EBD8" stroke-width="3" paint-order="stroke">Picture map, not to scale</text>';
+  h+='<g transform="translate(482 392)"><circle r="12" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -8L4 3L0 1L-4 3Z" fill="#DB2E27"/></g><text x="502" y="396" font-size="12" fill="#3E3A36">N</text>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+26)+'" cy="'+(s.y-22)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+26)+'" y="'+(s.y-17.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text>'+T(s.n,s.x,s.y+40,16,'#6C2024')+'</g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  // Then：1914 年的Tainan District Court，西邊有高塔（示意）
+  var p='<rect x="292" y="210" width="32" height="32" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="3"/><rect x="300" y="218" width="16" height="16" fill="'+ROOF+'"/>'+T('District Court · 1914',400,560,17,'#6C2024');
+  // Now：Judicial Museum（塔已經拆掉）
+  var q=T('Judicial Museum',400,560,17,'#6C2024');
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'</g><g id="now">'+q+'</g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[100,40,600,600],kick:'Court Mission',h:'The old court on Fuqian Road',
+   html:'<p>Look for the round <b>dome</b> on an old building on <b>Fuqian Road</b> in central Tainan. The museum says the hall beneath it is the tallest space in the building.</p><p>Once the <b>Tainan District Court</b>, it’s now the <b>Judicial Museum</b>.</p><p class="task">Join a master builder who repairs old buildings. Visit the entrance, dome, roof space, west tower and courtroom. Earn a stamp for every level you finish!</p>',
+   after:'<p class="note">Switch between <b>Then</b> and <b>Now</b> at the top right of the map. Can you spot the old west tower?<br>Check the museum website for hours, tours of the catwalk and chances to try on a robe.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Two entrances',h:'Count the porch columns',
+   html:'<p>When this building was finished in <b>1914</b>, it was called the <b>Tainan District Court</b>. The Japanese architect <b>Matsunosuke Moriyama</b> designed it. He also designed Tainan’s prefectural hall.</p><p>The north side has two entrances. The museum says the <b>main entrance</b> is to the east. Eight columns hold up the porch roof in front of it.</p><p class="note">For grown-ups: The Judicial Museum’s history and Wikipedia identify the architect and the 1914 completion. See the prefectural hall game for his other building. The museum’s building guide describes the eastern entrance and eight columns. Wikipedia and William Chang describe who used each door. The columns, west porch and clothing are illustrations.</p>',
+   task:'Start on the column at either end. Slide your finger across the whole row and watch the columns light up as you go.',game:'cols',stamp:['door','Columns counted'],
+   win:'You counted eight columns at the main entrance! Accounts say court staff used this door. People coming on business or for a hearing used the <b>side entrance</b> to the west.',
+   why:['Why were there two entrances?','Records tell us who used each door. Court and government staff took the main entrance. Visitors and people coming for hearings took the west entrance. The records don’t say why.'],
+   q:{t:'Which door did visitors use for business or a court hearing?',o:['The main entrance to the east','The side entrance to the west'],a:1,hint:'Court staff took the main entrance. Think again.',
+      e:'That’s right! Visitors used the <b>side entrance</b> to the west.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Domed hall',h:'Let daylight into the hall',
+   html:'<p>Through the main entrance is a hall. Look straight up. That’s the <b>dome</b> above you!</p><p>The dome has eight sides. Each one has a round <b>oxeye window</b>. Accounts say daylight streams down from the dome and brightens the hall.</p><p class="note">For grown-ups: The museum’s building guide, Wikipedia and William Chang describe the eight faces and oxeye windows. The museum describes the openwork ceiling. Tainan Travel and a Vocus travel account mention daylight from the dome. The light and patterns here are illustrative.</p>',
+   task:'Hold the red dot in the middle and slide toward an <b>oxeye window</b>. Try all eight in the game!',game:'dome',stamp:['dome','Daylight in'],
+   win:'You lit up the game’s hall through all eight windows! Accounts say daylight pours through the real dome and lights up the hall, too.',
+   why:['How can I spot the dome from outside?','The museum says the dome is on the main entrance side. It’s the tallest part of the building and stands out the most. Try finding it from Fuqian Road.'],
+   q:{t:'How many sides does the dome have?',o:['Eight','Four','Twelve'],a:0,hint:'How many windows did you slide toward to let in the light?',
+      e:'That’s right! Eight sides, each with an <b>oxeye window</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Roof catwalk',h:'Widen the catwalk',
+   html:'<p>The building has a <b>mansard roof</b>. Inside, a sturdy wooden frame called a <b>truss</b> helps hold up the roof.</p><p>Below the trusses runs a narrow <b>catwalk</b>. Workers used it to repair the roof. The museum says they widened it and added handrails during repairs so visitors could look inside the roof, too.</p><p class="note">For grown-ups: The museum, Wikipedia and Tainan Travel identify the roof. Only the museum guide describes the five-sided cedar trusses and the path widened from about 20–30 cm to 120 cm with cables and handrails. William Chang and Rabbit Fun Around also mention its use for repairs. Ask about bookings and children’s access. The game simplifies widening.</p>',
+   task:'Put one finger on each side of the catwalk. Spread them apart. Let go when the edges reach the gold dashed lines.',game:'walk',stamp:['walk','Wider walkway'],
+   win:'The catwalk is wider and the handrails are on! Now visitors can walk under the roof and see the wooden trusses.',
+   why:['How wide was the catwalk at first?','The museum says it was just 20 to 30 centimeters wide. Workers had to step carefully. During repairs they widened it to 120 centimeters.'],
+   q:{t:'Who used the catwalk long ago?',o:['Cats','Judges','Workers repairing the roof'],a:2,hint:'Its name has “cat” in it. Was it really for cats? Think again!',
+      e:'That’s right! Roof repair workers used the <b>catwalk</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · West tower',h:'Why wasn’t the tower rebuilt?',
+   html:'<p>A tower once stood on the west side of the courthouse, across from the dome on the east.</p><p>In <b>1969</b>, cracks appeared in the tower walls. People feared it might fall, so they took it down the next year.</p><p>Later, when workers repaired the building, the tower’s plans were missing. They couldn’t rebuild it.</p><p class="note">For grown-ups: The museum places the tower on the west, records cracks in 1969 and removal the next year, and explains the lost plans. Some accounts say east. Wikipedia and William Chang confirm the plans were lost. Wikipedia, Tainan Travel, Vocus and Rabbit Fun Around mention the artwork. Only two travel accounts call it upside down. Its location varies by source. The tower, cracks and drawers are illustrations.</p>',
+   task:'First, tap the 3 cracks in the tower.',game:'tower',stamp:['tower','Plans checked'],
+   win:'No one could find the plans, so the tower was never rebuilt. Today a work of art at the museum called the <b>sky tower</b> helps us remember it.',
+   why:['Why didn’t they rebuild the tower?','The tower’s plans were lost. Without them, workers couldn’t build it exactly as it was when they repaired the courthouse.'],
+   q:{t:'Why did the west tower stay missing after repairs?',o:['The tower was too short','The tower’s plans were lost','People didn’t like it'],a:1,hint:'What couldn’t you find in any of the three drawers?',
+      e:'That’s right! The plans were missing, so the tower wasn’t rebuilt.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Court and holding cell',h:'Try on a court robe',
+   html:'<p>A <b>court</b> is a place where a judge listens to both sides, looks at the evidence and decides a case using the law. This old building has several courtrooms.</p><p>Some visitors say you can try on a <b>robe</b> and pretend to be a judge, a <b>prosecutor</b> or a lawyer. The museum also has four small rooms once used for waiting. Each is a <b>holding cell</b>.</p><p class="note">For grown-ups: The museum describes three main courtrooms under Japanese rule and six after the war. See the Taiwan High Prosecutors Office on judges and prosecutors. Rabbit Fun Around, Yam Travel and LinNote describe robe try-ons. Check availability with the museum. Wikipedia, Vocus and William Chang describe four holding cells. Seating was unconfirmed and omitted. Robe colors and cell interiors are illustrative.</p>',
+   task:'Tap a robe on the rack to dress the cutout. Find out what job goes with it. Try all three!',game:'robe',stamp:['robe','Robe on'],
+   win:'You tried on the robes and saw the holding cells!',
+   why:['What was a holding cell for?','People waited there for their court hearings. There are four small, narrow rooms. Some visitors say you can step inside for a look today.'],
+   q:{t:'Who usually investigates a case and decides whether to bring charges?',o:['A judge','A lawyer','A prosecutor'],a:2,hint:'What did the cutout say when it wore the prosecutor’s robe?',
+      e:'That’s right! A <b>prosecutor</b> investigates and decides whether to take the case to court.'}},
+  {cam:[100,40,600,600],kick:'Mission complete',h:'The dome remains, the tower is gone',
+   html:'<p>You counted eight columns, lit eight windows and widened the catwalk. You searched for the tower plans, tried on robes and saw the holding cells. The <b>1914</b> Tainan District Court became the Judicial Museum in <b>2016</b>. It’s a <b>national historic site</b>. Look up for the dome next time you’re on Fuqian Road!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6EFF2',W_PAPER='#F4ECD8',W_DIM='#E9E2D6';
+function wCourt(o){return '<g transform="translate(-112 -84) scale(.7)"><rect x="0" y="170" width="320" height="20" fill="'+PAVE+'"/>'+court(o)+'</g>'}
+function wDome(){return '<rect x="-30" y="0" width="60" height="40" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="2"/><circle cx="-14" cy="20" r="7" fill="'+WIN+'"/><circle cx="14" cy="20" r="7" fill="'+WIN+'"/><path d="M-38 2A38 34 0 0 1 38 2Z" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="2"/><path d="M0 -32V-44" stroke="'+ROOF2+'" stroke-width="3"/>'}
+function wTruss(){return '<path d="M-66 30V-6L0 -40L66 -6V30Z" fill="none" stroke="'+WOOD+'" stroke-width="7" stroke-linejoin="round"/><path d="M-66 -6H66M0 -40V30M-33 -23V30M33 -23V30" stroke="'+WOOD2+'" stroke-width="4"/>'}
+function wRobe(){return '<path d="M-12 -40L0 -30L12 -40L34 -28L26 -8L20 -14V44H-20V-14L-26 -8L-34 -28Z" fill="'+ROBE+'" stroke="#000" stroke-width="2" stroke-linejoin="round"/><path d="M-12 -40L0 -14L12 -40" fill="#fff" stroke="#999" stroke-width="1.5"/>'}
+var WORDS={
+  'Fuqian Road':['A street in central Tainan. You’ll find the Judicial Museum here.','<rect x="-80" y="-20" width="160" height="40" fill="'+ROAD+'"/><path d="M-80 0H80" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"/><rect x="-30" y="-56" width="60" height="30" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="2"/>',W_PAPER],
+  'dome':['The round roof over the hall. Each of its eight sides has an oxeye window.',wDome(),W_SKY],
+  'Tainan District Court':['The building’s name when it was completed in 1914.',wCourt({tower:true,sign:'Tainan District Court'}),W_SKY],
+  'Judicial Museum':['The old courthouse’s name today. It opened to visitors in 2016.',wCourt({sign:'Museum'}),W_SKY],
+  'Matsunosuke Moriyama':['The Japanese architect who designed this courthouse and Tainan’s prefectural hall.','<rect x="-70" y="-46" width="140" height="92" rx="4" fill="#fff" stroke="#BD9558" stroke-width="2"/><path d="M-50 20H50M-50 20L-40 -4H40L50 20M-14 -4A14 14 0 0 1 14 -4" stroke="#2E6AA8" stroke-width="2.4" fill="none"/><path d="M36 34L58 10" stroke="#6C2024" stroke-width="4" stroke-linecap="round"/>',W_PAPER],
+  'oxeye window':['A small round window. Look for them on the dome and roof of the old court.','<circle r="34" fill="'+WIN+'" stroke="'+WALL+'" stroke-width="12"/><circle r="40" fill="none" stroke="'+WALL2+'" stroke-width="2"/><path d="M-34 0H34M0 -34V34" stroke="'+WALL+'" stroke-width="4"/>',W_SKY],
+  'mansard roof':['A roof with two slopes on each side, one above the other. This one has oxeye windows.','<g transform="translate(-112 -60) scale(.7)">'+'<path d="M30 104L40 84L52 76H268L280 84L290 104Z" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="2"/><path d="M40 84H280" stroke="'+ROOF2+'" stroke-width="1.5"/><circle cx="130" cy="94" r="6" fill="'+WIN+'" stroke="'+WALL+'" stroke-width="2"/><circle cx="190" cy="94" r="6" fill="'+WIN+'" stroke="'+WALL+'" stroke-width="2"/><rect x="34" y="104" width="252" height="50" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="2"/></g>',W_SKY],
+  'truss':['A frame that supports the roof. The museum says these wooden frames have five sides and are made of cedar.',wTruss(),W_DIM],
+  'catwalk':['A narrow path under the roof, built for workers who repaired it.',wTruss()+'<rect x="-10" y="30" width="20" height="20" fill="'+WOOD+'"/><path d="M-80 40H80" stroke="'+WOOD+'" stroke-width="10"/>',W_DIM],
+  'sky tower':['A work of art recalling the west tower. Some visitors describe it as an upside-down tower.','<g transform="rotate(180)"><rect x="-16" y="-30" width="32" height="70" fill="#C9D9E2" stroke="#7FA6B8" stroke-width="2"/><path d="M-20 -30H20L13 -44H-13Z" fill="#9FB8C6" stroke="#7FA6B8" stroke-width="2"/><rect x="-5" y="-16" width="10" height="18" rx="5" fill="#fff"/></g>',W_SKY],
+  'court':['A place where a judge listens to both sides, checks the evidence and makes a decision based on the law.','<path d="M0 -44V30M-46 -24H46" stroke="#6C2024" stroke-width="4" stroke-linecap="round"/><path d="M-46 -24L-62 8H-30Z M46 -24L30 8H62Z" fill="#F3E8D6" stroke="#6C2024" stroke-width="3" stroke-linejoin="round"/><rect x="-24" y="30" width="48" height="10" rx="3" fill="#6C2024"/>',W_PAPER],
+  'robe':['A long garment worn in court. Some visitors say you can try one on at the museum.',wRobe(),W_PAPER],
+  'prosecutor':['A person who investigates a case and decides whether to bring it to court.',wRobe()+'<rect x="-22" y="48" width="44" height="18" rx="3" fill="#fff" stroke="#6C2024" stroke-width="2"/>',W_PAPER],
+  'holding cell':['A small room where people waited for court hearings. There are four here.','<rect x="-70" y="-40" width="140" height="80" fill="#E2DED6" stroke="#9A928A" stroke-width="2"/>'+[-48,-16,16,48].map(function(x){return '<rect x="'+(x-12)+'" y="-26" width="24" height="64" fill="#8E9AA4" stroke="#5E6870" stroke-width="2"/><circle cx="'+(x+7)+'" cy="8" r="2.5" fill="#fff"/>'}).join(''),W_DIM],
+  'national historic site':['A place the country has chosen to protect for its history. The old courthouse became one in 1997.',wCourt({}),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Judicial Museum","Judicial Museum, Tainan"]],"1":[["Judicial Museum","Judicial Museum, Tainan"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+// 點：找離手指最近、而且在 r 裡面的
+function nearest(list,p,r){var b=null,bd=r;list.forEach(function(o){var d=dist(o,p);if(d<=bd){bd=d;b=o}});return b}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-court';
+var NOTE='For grown-ups: The Judicial Museum, once Tainan District Court, is at 307, Section 1, Fuqian Road, West Central District, Tainan. Check the museum website or call ahead for hours, bookings, catwalk access, robe try-ons and exhibitions.<br>Sources: The museum’s history and building guides describe Matsunosuke Moriyama’s 1914 courthouse, the dome, the catwalk widened to 120 cm, the tower removed in 1970 and the museum opening on November 8, 2016. See also Wikipedia, Tainan Travel, the Taiwan High Prosecutors Office and Judicial Yuan, plus William Chang, Vocus, Rabbit Fun Around, Yam Travel and LinNote. Some details about entrances, artwork, holding cells and robes come from personal accounts. Sources differ on the tower location and artwork. The game follows the museum’s west side location for the former tower. Rooms and objects are illustrations. No real cases are used. The map is not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'" role="img" aria-label="North side of the Judicial Museum (illustration)">'+ground()+court({sign:'Museum'})+
+      '<text x="160" y="22" font-size="17" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="'+SKY+'" stroke-width="4" paint-order="stroke">Former Tainan District Court</text>'+
+      '<text x="160" y="186" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">Now the Judicial Museum</text></svg>';
+    setScene(s);
+    var b=el('<button class="big" type="button">Go</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：手指橫著滑過Main gate門廊的柱子，滑到的一根一根亮起來、出現數字，數出八根 */
+  cols:function(area,i,l){
+    var C=[];for(var k=0;k<8;k++)C.push({x:58+k*29.1,n:0});
+    var cnt=0,done=false,px=null,walk=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="166" width="1200" height="60" fill="'+PAVE+'"/>'+
+      '<path d="M36 66L160 26L284 66Z" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="2"/><text x="160" y="56" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle">Main gate</text>'+
+      '<rect x="36" y="66" width="248" height="10" fill="'+WALL2+'"/><rect x="40" y="76" width="240" height="90" fill="#E8DFCF"/><rect x="140" y="98" width="40" height="68" rx="3" fill="#5A4034"/>'+
+      '<g id="cg"></g><g id="pg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cg=svg.querySelector('#cg'),pg=svg.querySelector('#pg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';
+      C.forEach(function(c){var on=c.n>0;
+        h+='<rect x="'+f1(c.x-6)+'" y="84" width="12" height="76" fill="'+(on?LIGHT:'#fff')+'" stroke="'+(on?'#BD9558':WALL2)+'" stroke-width="1.4"/>'+
+          '<rect x="'+f1(c.x-9)+'" y="78" width="18" height="6" fill="'+(on?LIGHT:'#fff')+'" stroke="'+WALL2+'" stroke-width="1"/><circle cx="'+f1(c.x-8)+'" cy="81" r="3" fill="none" stroke="'+WALL2+'" stroke-width="1.2"/><circle cx="'+f1(c.x+8)+'" cy="81" r="3" fill="none" stroke="'+WALL2+'" stroke-width="1.2"/>'+
+          '<rect x="'+f1(c.x-8)+'" y="160" width="16" height="6" fill="#fff" stroke="'+WALL2+'" stroke-width="1"/>';
+        if(on)h+='<circle cx="'+f1(c.x)+'" cy="122" r="10" fill="#DB2E27" stroke="#fff" stroke-width="1.6"/><text x="'+f1(c.x)+'" y="127" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">'+c.n+'</text>'});
+      cg.innerHTML=h;
+      if(walk>0){var a=Math.min(1,walk);
+        pg.innerHTML='<g opacity="'+f1(1-Math.max(0,a-.8)*5)+'">'+person(30+a*130,184,'#2E3E6A',true)+'</g>'+person(70+a*230,184,'#C97A3A')+
+          '<text x="248" y="186" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="'+PAVE+'" stroke-width="3" paint-order="stroke">West door →</text>'}
+      bar.style.width=(done?100:cnt/8*90)+'%'}
+    draw();
+    function light(a,b){var lo=Math.min(a,b)-8,hi=Math.max(a,b)+8,any=false;
+      C.forEach(function(c){if(!c.n&&c.x>=lo&&c.x<=hi){cnt++;c.n=cnt;any=true}});
+      if(any){draw();if(cnt===8)end();else if(cnt>1)say(msg,'You counted '+cnt+' columns.')}}
+    function end(){done=true;px=null;say(msg,'You counted 8!');
+      wait(function(){anim(function(dt){walk+=dt/1.8;draw();if(walk>=1){walk=1;draw();lvDone(area,i,l,msg,'All 8 counted! Look, each person takes a different door.');return false}})},500)}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(p.y<70||p.y>172){say(msg,'Swipe across the porch columns.',1);return}px=p.x;light(p.x,p.x);return}
+      if(t==='move'&&px!==null){if(p.y>=60&&p.y<=180)light(px,p.x);px=p.x;return}
+      if(t==='up'){px=null;if(!done&&cnt>0&&cnt<8)say(msg,'Start again at a column that’s still dark.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to count the next column.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var c=C.filter(function(c){return !c.n})[0];if(c)light(c.x,c.x)}});
+    later(function(){if(cnt===0)say(msg,'Hold the far left column and slide all the way right.')},8000);
+  },
+
+  /* 第 2 關：在Dome正中間抬頭，從中間往八個方向滑，天光從那一面的oxeye window照進來（Eight） */
+  dome:function(area,i,l){
+    var O={x:160,y:95},R=88,Wn=[],start=false,done=false,lit=0;
+    for(var k=0;k<8;k++){var a=(-90+45*k)*Math.PI/180;Wn.push({k:k,a:a,x:O.x+68*Math.cos(a),y:O.y+68*Math.sin(a),on:false})}
+    function pt(a,r){return f1(O.x+r*Math.cos(a))+' '+f1(O.y+r*Math.sin(a))}
+    var oct='',ribs='';for(var k=0;k<8;k++){var a=(-90+22.5+45*k)*Math.PI/180;oct+=(k?'L':'M')+pt(a,R);ribs+='M'+pt(a,26)+'L'+pt(a,R)}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#CDBFA8"><path d="'+oct+'Z" fill="#E8DCC6" stroke="'+WALL2+'" stroke-width="2.4"/><path d="'+ribs+'" stroke="'+WALL2+'" stroke-width="1.6"/>'+
+      '<g id="lg"></g><circle cx="160" cy="95" r="26" fill="#F4ECDC" stroke="'+WALL2+'" stroke-width="2"/><g id="pt"></g><g id="wg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),lg=svg.querySelector('#lg'),wg=svg.querySelector('#wg'),ptg=svg.querySelector('#pt');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='',w='';
+      Wn.forEach(function(n){var pa=n.a+Math.PI/2,dx=Math.cos(pa),dy=Math.sin(pa);
+        if(n.on)h+='<path d="M'+f1(n.x+dx*11)+' '+f1(n.y+dy*11)+'L'+f1(O.x+dx*5)+' '+f1(O.y+dy*5)+'L'+f1(O.x-dx*5)+' '+f1(O.y-dy*5)+'L'+f1(n.x-dx*11)+' '+f1(n.y-dy*11)+'Z" fill="'+LIGHT+'" opacity=".75"/>';
+        w+='<circle cx="'+f1(n.x)+'" cy="'+f1(n.y)+'" r="11" fill="'+(n.on?LIGHT:'#6A5E54')+'" stroke="'+(n.on?'#BD9558':'#4A3C34')+'" stroke-width="2.4"/>'});
+      lg.innerHTML=h;wg.innerHTML=w;
+      ptg.innerHTML=done?[0,1,2,3,4,5,6,7].map(function(k){var a=(-90+45*k)*Math.PI/180;return '<circle cx="'+f1(O.x+17*Math.cos(a))+'" cy="'+f1(O.y+17*Math.sin(a))+'" r="5" fill="none" stroke="#BD9558" stroke-width="2"/>'}).join('')+'<circle cx="160" cy="95" r="6" fill="#BD9558"/>':
+        '<circle cx="160" cy="95" r="8" fill="#DB2E27" opacity=".5"/>';
+      bar.style.width=(done?100:lit/8*90)+'%'}
+    draw();
+    function open(n){if(n.on){say(msg,'That one is lit. Try another window.',1);return}
+      n.on=true;lit++;draw();
+      if(lit===8){done=true;draw();lvDone(area,i,l,msg,'All eight lit!');return}
+      say(msg,'Light shines through the <b>oxeye window</b>! '+(8-lit)+' left.')}
+    function dir(p){var a=Math.atan2(p.y-O.y,p.x-O.x)*180/Math.PI;return Wn[((Math.round((a+90)/45)%8)+8)%8]}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,O)<36)start=true;else{start=false;say(msg,'Start at the red dot in the center, then slide toward a window.',1)}return}
+      if(t==='move'&&start&&dist(p,O)>48){start=false;open(dir(p));return}
+      if(t==='up'){if(start)say(msg,'After pressing, slide outward toward a window.',1);start=false}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to let light in through another window.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var n=Wn.filter(function(n){return !n.on})[0];if(n)open(n)}});
+    later(function(){if(lit===0)say(msg,'Try sliding from the red dot toward the top window.')},8000);
+  },
+
+  /* 第 3 關：兩根手指一左一右Widen the catwalk，拉到金色虛線（步道的寬度）放開，裝上扶手 */
+  walk:function(area,i,l){
+    var w=20,W0=20,D0=0,pts={},done=false,warned=false,T=96,MAXW=120;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#5A4A3C"><g id="pl"></g>'+
+      '<rect x="88" y="-300" width="8" height="800" fill="'+WOOD+'"/><rect x="224" y="-300" width="8" height="800" fill="'+WOOD+'"/>'+
+      [30,95,160].map(function(y){return '<rect x="-400" y="'+(y-4)+'" width="1200" height="8" fill="'+WOOD2+'" opacity=".55"/>'}).join('')+
+      '<path d="M112 -300V500M208 -300V500" stroke="#FFD86B" stroke-width="3.5" stroke-dasharray="6 5"/>'+
+      '<defs><linearGradient id="fdT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A4A3C"/><stop offset="1" stop-color="#5A4A3C" stop-opacity="0"/></linearGradient><linearGradient id="fdB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5A4A3C"/><stop offset="1" stop-color="#5A4A3C" stop-opacity="0"/></linearGradient></defs><rect x="-400" y="0" width="1200" height="26" fill="url(#fdT)"/><rect x="-400" y="164" width="1200" height="26" fill="url(#fdB)"/>'+'<text x="160" y="184" font-size="13" font-weight="700" fill="#FFF1D6" text-anchor="middle" stroke="#5A4A3C" stroke-width="3" paint-order="stroke">Gold · Path width</text><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pl=svg.querySelector('#pl'),hd=svg.querySelector('#hd');
+    svg.style.touchAction='none';
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var L=160-w/2,R=160+w/2,h='<rect x="'+f1(L)+'" y="-300" width="'+f1(w)+'" height="800" fill="#D8B27A" stroke="#8A6238" stroke-width="1.5"/>';
+      for(var x=L+10;x<R-4;x+=10)h+='<path d="M'+f1(x)+' -300V500" stroke="#B8915C" stroke-width="1"/>';
+      if(done){h+='<path d="M'+f1(L+3)+' -300V500M'+f1(R-3)+' -300V500" stroke="#3A3A3A" stroke-width="3"/>';[20,60,120,150].forEach(function(y){h+='<circle cx="'+f1(L+3)+'" cy="'+y+'" r="3" fill="#3A3A3A"/><circle cx="'+f1(R-3)+'" cy="'+y+'" r="3" fill="#3A3A3A"/>'});
+        h+=person(144,130,'#C97A3A')+person(176,130,'#3F6B2E')}
+      else h+='<g transform="translate(160 62) scale(.8) translate(-160 -62)">'+person(160,74,'#6E6A60',true)+'</g>';
+      pl.innerHTML=h;
+      hd.innerHTML=done?'':[L,R].map(function(x,n){return '<g transform="translate('+f1(x)+' 110)"><circle r="14" fill="#fff" fill-opacity=".9" stroke="#DB2E27" stroke-width="2.4"/><path d="'+(n?'M-4 -5L3 0L-4 5':'M4 -5L-3 0L4 5')+'" stroke="#DB2E27" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>'}).join('');
+      bar.style.width=(done?100:Math.max(0,90-Math.abs(w-T)))+'%'}
+    draw();
+    function span(){var ids=Object.keys(pts);if(ids.length>=2)return Math.abs(pts[ids[0]].x-pts[ids[1]].x);return 2*Math.abs(pts[ids[0]].x-160)}
+    function reset(){W0=w;D0=Object.keys(pts).length?span():0}
+    function release(){
+      if(Math.abs(w-T)<=16){w=T;done=true;draw();lvDone(area,i,l,msg,'Just right! The workers add handrails.');return}
+      if(w<T)say(msg,'Too narrow for visitors. Pull out to the gold lines.',1);
+      else say(msg,'Too wide! You hit the wooden posts. Move back to the gold lines.',1)}
+    svg.addEventListener('pointerdown',function(e){if(done)return;try{svg.setPointerCapture(e.pointerId)}catch(_){}pts[e.pointerId]=toSvg(svg,e);reset()});
+    svg.addEventListener('pointermove',function(e){if(done||!pts[e.pointerId])return;pts[e.pointerId]=toSvg(svg,e);
+      w=clamp(Object.keys(pts).length>=2?span():W0+(span()-D0),14,MAXW);draw();
+      if(w>=MAXW-2&&!warned){warned=true;say(msg,'The wooden posts block the way. No wider!',1)}});
+    ['pointerup','pointercancel'].forEach(function(t){svg.addEventListener(t,function(e){if(done||!pts[e.pointerId])return;delete pts[e.pointerId];reset();warned=false;if(!Object.keys(pts).length)release()})});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Use Left and Right to adjust the catwalk’s width. Press Enter to let go.');
+    svg.addEventListener('keydown',function(e){if(done)return;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();w=clamp(w+(e.key==='ArrowRight'?6:-6),14,MAXW);draw()}
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();release()}});
+    later(function(){if(!done&&w<40)say(msg,'Put two fingers in the middle of the catwalk and spread them apart. Or drag out one side with one finger.')},8000);
+  },
+
+  /* 第 4 關：先點塔上的 3 道裂痕（1969），塔拆掉；再把 3 個抽屜往左拉開找塔的Plan（隨機一個有別的房間的圖、兩個Empty，都沒有塔的）；最後看藝術品sky tower */
+  tower:function(area,i,l){
+    var CR=[{x:88,y:58,d:'M82 50L90 56L86 62L94 68'},{x:106,y:96,d:'M100 88L108 94L104 100L112 106'},{x:90,y:134,d:'M84 126L92 132L88 138L96 144'}],
+        DR=[{y:56},{y:94},{y:132}],phase='crack',gone=0,hold=null,done=false,art=0,yr='';
+    DR.forEach(function(d){d.dx=0;d.open=false;d.has=false});DR[Math.floor(Math.random()*3)].has=true;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'">'+ground()+
+      '<path d="M-60 112L-50 92H60L74 92V112Z" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="1.4"/><rect x="-60" y="112" width="134" height="58" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.4"/>'+
+      [10,40].map(function(x){return '<rect x="'+(x-5)+'" y="128" width="10" height="18" rx="5" fill="'+WIN+'"/>'}).join('')+
+      '<g id="tw"></g><g id="cb"></g><text id="yr" x="160" y="22" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="'+SKY+'" stroke-width="4" paint-order="stroke"></text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tw=svg.querySelector('#tw'),cb=svg.querySelector('#cb'),yt=svg.querySelector('#yr');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';
+      if(phase==='crack'){h+='<rect x="74" y="30" width="44" height="140" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.6"/><path d="M70 30H122L114 18H78Z" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="1.4"/><path d="M96 18V8" stroke="'+ROOF2+'" stroke-width="2"/>'+
+          '<rect x="90" y="74" width="12" height="18" rx="6" fill="'+WIN+'"/><rect x="88" y="146" width="16" height="24" rx="2" fill="#5A4034"/>';
+        CR.forEach(function(c){h+='<path d="'+c.d+'" stroke="'+(c.on?'#DB2E27':'#7A6A5A')+'" stroke-width="'+(c.on?3:2)+'" fill="none" stroke-linejoin="round"/>';if(c.on)h+='<circle cx="'+c.x+'" cy="'+(c.y+4)+'" r="14" fill="none" stroke="#DB2E27" stroke-width="2"/>'})}
+      else h+='<path d="M74 170V30H118V170M70 30H122L114 18H78Z" fill="none" stroke="#8A7A70" stroke-width="1.6" stroke-dasharray="5 4"/><text x="96" y="104" font-size="13" font-weight="700" fill="#8A7A70" text-anchor="middle">Gone</text>';
+      tw.innerHTML=h;h='';
+      if(phase==='drawer'){h+='<rect x="196" y="48" width="96" height="122" rx="4" fill="#9A7448" stroke="#6E4A26" stroke-width="2"/>';
+        DR.forEach(function(d){var x=200+d.dx;
+          if(d.dx<-2){h+='<rect x="'+f1(x+88)+'" y="'+d.y+'" width="'+f1(-d.dx)+'" height="32" fill="#E8DCC6" stroke="#6E4A26" stroke-width="1.2"/>';
+            if(d.has&&d.dx<-40)h+='<rect x="'+f1(x+94)+'" y="'+(d.y+5)+'" width="36" height="22" fill="#fff" stroke="#7FA6B8" stroke-width="1.4"/><path d="M'+f1(x+99)+' '+(d.y+11)+'H'+f1(x+125)+'M'+f1(x+99)+' '+(d.y+16)+'H'+f1(x+125)+'M'+f1(x+99)+' '+(d.y+21)+'H'+f1(x+118)+'" stroke="#2E6AA8" stroke-width="1.4"/>'}
+          if(!d.open&&d.dx>-2)h+='<path d="M190 '+(d.y+16)+'H166M174 '+(d.y+9)+'L166 '+(d.y+16)+'L174 '+(d.y+23)+'" fill="none" stroke="#DB2E27" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+          h+='<rect x="'+f1(x)+'" y="'+d.y+'" width="88" height="32" rx="3" fill="#C49A66" stroke="#6E4A26" stroke-width="1.6"/><rect x="'+f1(x+8)+'" y="'+(d.y+12)+'" width="10" height="8" rx="2" fill="#6E4A26"/>'+
+            '<text x="'+f1(x+52)+'" y="'+(d.y+21)+'" font-size="13" font-weight="700" fill="#4A2E14" text-anchor="middle">'+(d.open?(d.has?'Courtroom':'Empty'):'Plan')+'</text>'})}
+      if(phase==='art'){var o=f1(Math.min(1,art));
+        h+='<g opacity="'+o+'"><g transform="translate(240 96) rotate(180)"><rect x="-18" y="-34" width="36" height="80" fill="#C9D9E2" stroke="#7FA6B8" stroke-width="2"/><path d="M-22 -34H22L14 -50H-14Z" fill="#9FB8C6" stroke="#7FA6B8" stroke-width="2"/><rect x="-5" y="-18" width="10" height="18" rx="5" fill="#fff"/><rect x="-5" y="12" width="10" height="18" rx="5" fill="#fff"/></g>'+
+          '<text x="240" y="166" font-size="14" font-weight="700" fill="#2E5A70" text-anchor="middle" stroke="'+SKY+'" stroke-width="3" paint-order="stroke">Sky Tower artwork</text></g>'}
+      cb.innerHTML=h;yt.textContent=yr;
+      var n=CR.filter(function(c){return c.on}).length+DR.filter(function(d){return d.open}).length;bar.style.width=(done?100:n/6*90)+'%'}
+    draw();
+    function crack(c){c.on=true;draw();var left=CR.filter(function(c){return !c.on}).length;
+      if(left){say(msg,'You found a crack! '+left+' to go.');return}
+      yr='1969';draw();say(msg,'In 1969, cracks in the tower walls put it at risk of collapse.');
+      wait(function(){phase='drawer';yr='Gone a year later';draw();
+        say(msg,'To rebuild the tower, we need its plan. Pull open all three drawers on the right and look inside.')},1800)}
+    function openD(d){d.dx=-60;d.open=true;hold=null;draw();var left=DR.filter(function(d){return !d.open}).length;
+      var got=d.has?'A courtroom plan! Keep looking for the tower. ':'This drawer is empty. ';
+      if(left){say(msg,got+' Still to check: '+left+' more.');return}
+      say(msg,got+'No tower plan in any drawer. The museum says the original plan was lost.');
+      wait(function(){phase='art';yr='Now';anim(function(dt){art+=dt/1.2;draw();if(art>=1){done=true;draw();lvDone(area,i,l,msg,'With no plan, the tower wasn’t rebuilt.');return false}})},1400)}
+    drag(svg,function(t,p){if(done)return;
+      if(phase==='crack'){if(t!=='down')return;var c=nearest(CR.filter(function(c){return !c.on}),{x:p.x,y:p.y-4},24);
+        if(c)crack(c);else if(nearest(CR,{x:p.x,y:p.y-4},24))say(msg,'You tapped this one already. Find another crack.',1);else say(msg,'Tap a crooked crack on the tower.',1);return}
+      if(phase!=='drawer')return;
+      if(t==='down'){var d=DR.filter(function(d){return !d.open&&p.x>186&&p.x<296&&p.y>d.y-6&&p.y<d.y+38})[0];
+        if(d)hold={d:d,x0:p.x};else if(p.x>186&&p.y>40)say(msg,'Already open! Try another drawer.',1);else say(msg,'Pull a drawer on the right to the left.',1);return}
+      if(t==='move'&&hold){hold.d.dx=clamp(p.x-hold.x0,-60,0);draw();return}
+      if(t==='up'&&hold){if(hold.d.dx<-36){openD(hold.d);return}hold.d.dx=0;hold=null;draw();say(msg,'Pull farther left to open it.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to take the next step in the tower search.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      if(phase==='crack'){var c=CR.filter(function(c){return !c.on})[0];if(c)crack(c)}else if(phase==='drawer'){var d=DR.filter(function(d){return !d.open})[0];if(d)openD(d)}}});
+  },
+
+  /* 第 5 關：點衣架上的robe幫人形的牌子You put on the robe of a ，聽他做什麼（三件都穿）；再考考你：牌子頭上出現一句工作，點對的robe（3 句）；最後點一扇門，四間holding cell一起打開 */
+  robe:function(area,i,l){
+    var RB=[{x:176,y:86,n:'Judge',t:'A judge hears both sides, looks at evidence and decides by law.',ask:['Who hears both sides','and applies the law?']},
+            {x:224,y:86,n:'Prosecutor',t:'A <b>prosecutor</b> investigates and decides whether to bring the case to court.',ask:['Who investigates','and decides to charge?']},
+            {x:272,y:86,n:'Lawyer',t:'A lawyer speaks for people in court.',ask:['Who speaks for','people in court?']}],
+        DO=[70,130,190,250].map(function(x){return {x:x,y:118,open:false}}),wear=null,phase='robe',done=false,Q=[],qi=0,busy=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EFE4D2"><rect x="-400" y="166" width="1200" height="60" fill="#B08A5E"/><g id="rg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rg=svg.querySelector('#rg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function robeArt(x,y,sc){return '<g transform="translate('+x+' '+y+') scale('+sc+')">'+wRobe()+'</g>'}
+    function draw(){var h='';
+      if(phase!=='door'){
+        // 人形的牌子（示意）
+        h+='<path d="M60 166L70 150M112 166L102 150" stroke="#9A7A50" stroke-width="4"/><circle cx="86" cy="54" r="15" fill="#E6D2AE" stroke="#9A7A50" stroke-width="2"/><path d="M64 150V88Q64 72 86 72Q108 72 108 88V150Z" fill="#E6D2AE" stroke="#9A7A50" stroke-width="2"/>';
+        if(wear)h+=robeArt(86,110,.95)+'<text x="86" y="30" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EFE4D2" stroke-width="3" paint-order="stroke">'+wear.n+'</text>';
+        if(phase==='quiz'&&!wear){var q=Q[qi];
+          h+='<path d="M76 1H254Q260 1 260 7V31Q260 37 254 37H112L102 44L104 37H76Q70 37 70 31V7Q70 1 76 1Z" fill="#fff" stroke="#BD9558" stroke-width="2"/>'+
+            '<text x="165" y="16" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">'+q.ask[0]+'</text><text x="165" y="32" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">'+q.ask[1]+'</text>'}
+        h+='<path d="M150 '+(phase==='quiz'?56:46)+'H294" stroke="#6E4A26" stroke-width="4" stroke-linecap="round"/>';
+        RB.forEach(function(r){var top=phase==='quiz'?56:46;h+='<path d="M'+r.x+' '+top+'V'+(top+8)+'" stroke="#6E4A26" stroke-width="2"/>';
+          if(wear!==r)h+=robeArt(r.x,r.y+(phase==='quiz'?6:0),.55);else h+='<path d="M'+(r.x-14)+' 70H'+(r.x+14)+'" stroke="#8A7A70" stroke-width="2" stroke-dasharray="3 3"/>';
+          var ok=phase==='quiz'?r.ok:r.tried;
+          h+='<text x="'+r.x+'" y="'+(r===RB[1]?131:148)+'" font-size="13" font-weight="700" fill="'+(ok?'#3F6B2E':'#5A4E48')+'" text-anchor="middle">'+r.n+'</text>'+(ok?'<text x="'+r.x+'" y="164" font-size="16" font-weight="700" fill="#3F6B2E" text-anchor="middle">✓</text>':'')})}
+      else{h+='<rect x="30" y="58" width="260" height="108" fill="#E2DED6" stroke="#9A928A" stroke-width="2"/><text x="160" y="46" font-size="15" font-weight="700" fill="#5A4E48" text-anchor="middle">Holding cell</text>';
+        DO.forEach(function(d){var x=d.x-20;
+          if(d.open)h+='<rect x="'+x+'" y="70" width="40" height="96" fill="#F6F2EA" stroke="#9A928A" stroke-width="1.6"/><rect x="'+(x+4)+'" y="140" width="32" height="8" rx="2" fill="#C8C2B8"/><path d="M'+(x+8)+' 148V160M'+(x+32)+' 148V160" stroke="#A8A298" stroke-width="3"/><path d="M'+x+' 70L'+(x-8)+' 76V160L'+x+' 166" fill="#8E9AA4" stroke="#5E6870" stroke-width="1.4"/>';
+          else h+='<rect x="'+x+'" y="70" width="40" height="96" fill="#8E9AA4" stroke="#5E6870" stroke-width="2"/><rect x="'+(x+12)+'" y="84" width="16" height="10" rx="2" fill="#5E6870"/><circle cx="'+(x+32)+'" cy="122" r="3" fill="#fff"/>'})}
+      rg.innerHTML=h;
+      var n=RB.filter(function(r){return r.tried}).length+RB.filter(function(r){return r.ok}).length+(done?1:0);bar.style.width=(done?100:n/7*90)+'%'}
+    draw();
+    function askNow(){wear=null;busy=false;draw();say(msg,'Whose job is described above? Tap that robe. ('+(qi+1)+'/3)')}
+    function put(r){wear=r;r.tried=true;draw();var left=RB.filter(function(r){return !r.tried}).length;
+      say(msg,'You put on the robe of a '+r.n+'. '+r.t+(left?' (Still to try: '+left+' more.)':''));
+      if(!left){busy=true;wait(function(){phase='quiz';Q=RB.slice().sort(function(){return Math.random()-.5});qi=0;askNow()},2600)}}
+    function answer(r){var q=Q[qi];
+      if(r!==q){say(msg,'Think back. Who said this?',1);return}
+      r.ok=true;wear=r;busy=true;draw();qi++;
+      if(qi<3){say(msg,'Yes, that’s what a '+r.n+' does.');wait(askNow,1600);return}
+      say(msg,'All three correct!');
+      wait(function(){wear=null;phase='door';busy=false;draw();say(msg,'Next, tap a door to see a holding cell.')},1600)}
+    function openDoor(){DO.forEach(function(d){d.open=true});done=true;draw();
+      lvDone(area,i,l,msg,'Four doors open onto four narrow rooms. People waited here for their hearings.')}
+    drag(svg,function(t,p){if(done||t!=='down'||busy)return;
+      if(phase==='robe'){var r=nearest(RB,p,30);if(!r){say(msg,'Tap a robe hanging on the right.',1);return}
+        if(r===wear){say(msg,'Already wearing that one! Try another robe.',1);return}put(r);return}
+      if(phase==='quiz'){var r=nearest(RB,{x:p.x,y:p.y-6},30);if(!r){say(msg,'Tap a robe hanging on the right.',1);return}answer(r);return}
+      if(nearest(DO,p,28))openDoor();else say(msg,'Tap a gray door.',1)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Choose a robe with 1, 2 or 3. Press Enter to continue.');
+    svg.addEventListener('keydown',function(e){if(done||busy)return;
+      if(phase==='quiz'&&/^[123]$/.test(e.key)){e.preventDefault();answer(RB[+e.key-1]);return}
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      if(phase==='robe'){var r=RB.filter(function(r){return !r.tried})[0];if(r)put(r)}else if(phase==='quiz')answer(Q[qi]);else openDoor()}});
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

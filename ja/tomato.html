@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>トマトミッション · 官田</title>
+<meta name="description" content="官田でナスの根にトマトを接ぎ木しよう。ネットを直し、ひもで支えてわき芽を取り、花に受粉して大きさで分けよう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/tomato.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/tomato.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/tomato.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/tomato.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/tomato.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/tomato.html">
+<meta property="og:title" content="トマトミッション · 官田">
+<meta property="og:description" content="官田でナスの根にトマトを接ぎ木しよう。ネットを直し、ひもで支えてわき芽を取り、花に受粉して大きさで分けよう。">
+<meta property="og:image" content="https://tainanyo.tw/img/tomato.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="トマトミッション · 官田">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"トマトミッション","url":"https://tainanyo.tw/ja/tomato.html","description":"官田でナスの根にトマトを接ぎ木しよう。ネットを直し、ひもで支えてわき芽を取り、花に受粉して大きさで分けよう。","inLanguage":"ja","image":"https://tainanyo.tw/img/tomato.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/tomato.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"官田（臺南市官田區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"官田區"},"geo":{"@type":"GeoCoordinates","latitude":23.1959,"longitude":120.3178}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>トマトミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="官田のイラスト地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="冬と夏を切り替える"><button type="button" data-era="now" aria-pressed="true">冬</button><button type="button" data-era="past" aria-pressed="false">夏</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var WATER='#8EC5E0',SOIL='#8A6E50',LEAF='#5E9A48',LEAF2='#3F7034',RED='#E0453A';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 大玉トマト：r 是半徑；c 是顏色（紅、半紅、綠）
+function tomato(x,y,r,c){c=c||RED;var d=c===RED?'#B8302A':c==='#7DB050'?'#5A8A38':'#C0602A';
+  return '<g transform="translate('+f1(x)+' '+f1(y)+')"><ellipse rx="'+f1(r*1.08)+'" ry="'+f1(r*.92)+'" fill="'+c+'" stroke="'+d+'" stroke-width="1.4"/>'+
+    '<path d="M'+f1(-r*.5)+' '+f1(-r*.7)+'Q'+f1(-r*.62)+' 0 '+f1(-r*.4)+' '+f1(r*.75)+'M'+f1(r*.5)+' '+f1(-r*.7)+'Q'+f1(r*.62)+' 0 '+f1(r*.4)+' '+f1(r*.75)+'" stroke="'+d+'" stroke-width="1" fill="none" opacity=".5"/>'+
+    '<ellipse cx="'+f1(-r*.38)+'" cy="'+f1(-r*.3)+'" rx="'+f1(r*.2)+'" ry="'+f1(r*.13)+'" fill="#fff" opacity=".45"/>'+
+    '<path d="M0 '+f1(-r*.92)+'l'+f1(-r*.5)+' '+f1(-r*.12)+'l'+f1(r*.32)+' '+f1(r*.22)+'l'+f1(-r*.12)+' '+f1(r*.34)+'l'+f1(r*.3)+' '+f1(-r*.26)+'l'+f1(r*.3)+' '+f1(r*.26)+'l'+f1(-r*.12)+' '+f1(-r*.34)+'l'+f1(r*.32)+' '+f1(-r*.22)+'Z" fill="#5E9A48" stroke="#3F7034" stroke-width=".8" stroke-linejoin="round"/>'+
+    '<path d="M0 '+f1(-r*.96)+'V'+f1(-r*1.24)+'" stroke="#3F7034" stroke-width="'+f1(Math.max(1.4,r*.1))+'" stroke-linecap="round"/></g>'}
+// 番茄的葉子（一片大葉，邊邊有缺口）：rot 是方向
+function tleaf(x,y,rot,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(rot||0)+') scale('+f1(s||1)+')"><path d="M0 0H34" stroke="'+LEAF2+'" stroke-width="2" stroke-linecap="round"/>'+
+  '<path d="M10 0Q12 -10 18 -9Q18 -2 10 0ZM10 0Q12 10 18 9Q18 2 10 0ZM22 0Q25 -11 31 -9Q31 -2 22 0ZM22 0Q25 11 31 9Q31 2 22 0ZM32 0Q38 -6 42 0Q38 6 32 0Z" fill="'+LEAF+'" stroke="'+LEAF2+'" stroke-width="1"/></g>'}
+// トマトの花：黃色的星星，中間一根黃色小管子（花藥），往下垂
+function tflower(x,y,s,done){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M0 -10V-2" stroke="'+LEAF2+'" stroke-width="1.6"/>'+
+  '<path d="M0 0L-9 3L-4 5L-8 11L0 7L8 11L4 5L9 3Z" fill="#F5D040" stroke="#C8A020" stroke-width="1" stroke-linejoin="round"/><path d="M-2 2H2L1 12H-1Z" fill="#E8B020"/>'+
+  (done?'<circle cy="-3" r="3.6" fill="#7DB050" stroke="#3F7034" stroke-width=".8"/>':'')+'</g>'}
+// マルハナバチ：圓滾滾、黑黃條紋
+function bee(x,y,s,wing){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><ellipse cx="-3" cy="-9" rx="7" ry="5" fill="#fff" opacity=".75" transform="rotate('+(wing?-30:-10)+' -3 -9)"/><ellipse cx="5" cy="-9" rx="7" ry="5" fill="#fff" opacity=".75" transform="rotate('+(wing?30:10)+' 5 -9)"/>'+
+  '<ellipse rx="12" ry="9" fill="#2A2020"/><path d="M-3 -8.6Q-1 0 -3 8.6M5 -7.8Q7 0 5 7.8" stroke="#F5C030" stroke-width="4"/><circle cx="11" cy="-1" r="5" fill="#2A2020"/><circle cx="13" cy="-2.4" r="1.3" fill="#fff"/><path d="M-12 0H-15" stroke="#2A2020" stroke-width="2"/></g>'}
+// コナジラミ：白色的小飛蟲
+function fly(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M0 0L-7 -4L-5 2ZM0 0L7 -4L5 2Z" fill="#FFFFFF" stroke="#9AA0A8" stroke-width=".8"/><ellipse rx="2" ry="3" fill="#E8E0A0" stroke="#9A9060" stroke-width=".6"/></g>'}
+// 防虫ネットハウス：骨架加網子（從外面看）
+function nethouse(x,y,w,h){var s='<g transform="translate('+x+' '+y+')"><rect width="'+w+'" height="'+h+'" fill="#E4EEE0" stroke="#8A9A88" stroke-width="2"/>';
+  for(var a=12;a<w;a+=12)s+='<path d="M'+a+' 0V'+h+'" stroke="#C4D0C0" stroke-width="1"/>';for(var b=12;b<h;b+=12)s+='<path d="M0 '+b+'H'+w+'" stroke="#C4D0C0" stroke-width="1"/>';
+  return s+'<path d="M0 0L'+(w/2)+' -18L'+w+' 0" fill="#EEF4EA" stroke="#8A9A88" stroke-width="2"/></g>'}
+// 從旁邊看的人
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hat?'<path d="M-12 -43H12L8 -47H-8Z" fill="#E8D8A8" stroke="#B8A070" stroke-width="1"/><path d="M-7 -47Q0 -55 7 -47" fill="#E8D8A8" stroke="#B8A070" stroke-width="1"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  return h+'</g>'}
+var ICON={
+  graft:'<path d="M0 -11V11" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M-6 -1H6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M0 -8Q-7 -12 -9 -6Q-4 -5 0 -8ZM0 -8Q7 -12 9 -6Q4 -5 0 -8Z" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M0 11L-5 7M0 11L5 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  net:'<rect x="-10" y="-9" width="20" height="18" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M-3 -9V9M4 -9V9M-10 -2H10M-10 4H10" stroke="#fff" stroke-width="1.4"/>',
+  vine:'<path d="M4 -12V12" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 2"/><path d="M-6 12Q-8 4 2 2Q-6 -2 -2 -10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="3" cy="2" r="2" fill="#fff"/>',
+  bud:'<path d="M0 12V-12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M0 2L10 -4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-9 -9L-2 -2M-2 -9L-9 -2" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+  bee:'<ellipse cx="-1" cy="2" rx="8" ry="6" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M-2 -4V8M3 -3V7" stroke="#fff" stroke-width="1.8"/><path d="M-4 -4Q-9 -12 -2 -10M4 -4Q9 -12 2 -10" fill="none" stroke="#fff" stroke-width="1.8"/>',
+  box:'<path d="M-11 -2H11L9 10H-9Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="-5" cy="-5" r="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="4" cy="-6" r="5" fill="none" stroke="#fff" stroke-width="1.8"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EFE4" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="170" width="1200" height="60" fill="'+SOIL+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F4EFE4" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#F4EFE4" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：官田的番茄園。育苗場接いだ苗，種進防虫ネットハウス；防虫ネットハウス裡一排一排番茄靠著つりひも長高；採下來送到集荷場分大小。旁邊是リョウコウタン。
+// 「冬」番茄紅了（地圖一開始的樣子）；「夏」太熱，番茄不容易結果
+var STOPS=[{lv:1,n:'育苗場',x:160,y:150,k:'nursery'},{lv:2,n:'ネット',x:390,y:120,k:'net'},{lv:3,n:'つりひも',x:600,y:200,k:'vine'},{lv:4,n:'わき芽',x:420,y:300,k:'bud'},{lv:5,n:'トマトの花',x:620,y:400,k:'flower'},{lv:6,n:'集荷場',x:200,y:440,k:'pack'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='nursery')return t+'<path d="M-34 14V-10L0 -28L34 -10V14Z" fill="#F4F0E4" stroke="#8A9A88" stroke-width="1.6"/><path d="M-34 -10L0 -28L34 -10" fill="none" stroke="#8A9A88" stroke-width="2"/>'+
+    [-20,-6,8,22].map(function(x){return '<path d="M'+x+' 8V0" stroke="'+LEAF2+'" stroke-width="1.6"/><path d="M'+x+' 0Q'+(x-5)+' -6 '+(x-7)+' -2M'+x+' 0Q'+(x+5)+' -6 '+(x+7)+' -2" stroke="'+LEAF+'" stroke-width="2.4" fill="none"/>'}).join('')+'<rect x="-28" y="8" width="56" height="6" fill="#5A7A9A"/></g>';
+  if(s.k==='net')return t+nethouse(-34,-16,68,34)+'<rect x="-8" y="2" width="16" height="16" fill="#C8D8C0" stroke="#8A9A88" stroke-width="1.4"/></g>';
+  if(s.k==='vine')return t+'<path d="M0 -30V20" stroke="#B8A888" stroke-width="1.6"/><path d="M-4 22Q-14 0 0 -6Q10 -14 0 -26" stroke="'+LEAF2+'" stroke-width="3" fill="none"/>'+tleaf(-2,4,200,.6)+tleaf(2,-12,-20,.6)+tomato(-12,12,7)+'</g>';
+  if(s.k==='bud')return t+'<path d="M0 26V-26" stroke="'+LEAF2+'" stroke-width="3.4"/>'+tleaf(0,4,-30,.8)+'<path d="M2 -2Q8 -10 12 -14" stroke="'+LEAF2+'" stroke-width="2"/><path d="M12 -14Q10 -22 16 -24Q18 -18 12 -14Z" fill="'+LEAF+'"/>'+tleaf(0,-16,200,.6)+'</g>';
+  if(s.k==='flower')return t+'<path d="M-24 -18Q0 -26 24 -18" stroke="'+LEAF2+'" stroke-width="2.4" fill="none"/>'+tflower(-14,-10,1.2)+tflower(4,-8,1.2)+tflower(20,-12,1.1)+bee(-6,16,.9)+'</g>';
+  return t+'<rect x="-38" y="-18" width="76" height="34" fill="#F2E8D4" stroke="#8A7A70" stroke-width="1.6"/><path d="M-44 -18L0 -34L44 -18Z" fill="#A86A4A" stroke="#7A4A3A" stroke-width="1.4"/>'+
+    '<rect x="-30" y="0" width="22" height="14" fill="#C8A070"/><rect x="8" y="0" width="22" height="14" fill="#C8A070"/>'+tomato(-24,-2,5)+tomato(-14,-2,5)+tomato(14,-2,5)+tomato(24,-2,5)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#D8D2A4"/>';
+  // リョウコウタン、稻田
+  [[-60,240,200,150],[-60,560,190,200],[740,-100,260,180],[740,500,260,240]].forEach(function(p){h+='<rect x="'+p[0]+'" y="'+p[1]+'" width="'+p[2]+'" height="'+p[3]+'" fill="#9CC8D4" stroke="#E2DCB4" stroke-width="6"/>'});
+  h+='<g opacity=".8">';for(var y=258;y<380;y+=22)for(var x=-40;x<130;x+=26)h+='<path d="M'+x+' '+y+'l6 -4l6 4l-6 4Z" fill="#6E9A50"/>';h+='</g>';
+  [[740,90,260,200],[440,560,280,200]].forEach(function(p){h+='<rect x="'+p[0]+'" y="'+p[1]+'" width="'+p[2]+'" height="'+p[3]+'" fill="#C4CE90" stroke="#E2DCB4" stroke-width="6"/>'});
+  // 防虫ネットハウス（大大的），裡面一排一排番茄
+  h+='<rect x="270" y="60" width="440" height="400" fill="#E8F0E4" stroke="#8A9A88" stroke-width="4"/>';
+  h+='<g opacity=".5">';for(var a=270;a<=710;a+=22)h+='<path d="M'+a+' 60V460" stroke="#B4C4B0" stroke-width="1"/>';for(var b=60;b<=460;b+=22)h+='<path d="M270 '+b+'H710" stroke="#B4C4B0" stroke-width="1"/>';h+='</g>';
+  h+='<g id="past"><g id="frPast"></g><text x="440" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="#D8D2A4" stroke-width="4" paint-order="stroke">夏・暑すぎて実がつきにくい</text></g>';
+  h+='<g id="now"><g id="frNow"></g><text x="440" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="#D8D2A4" stroke-width="4" paint-order="stroke">冬・涼しくなりトマトが赤くなる</text></g>';
+  // 路
+  h+='<path d="M-400 520H1200" stroke="#F8F2E4" stroke-width="26"/><path d="M230 520V60" stroke="#EDE4CC" stroke-width="16"/>';
+  // 走過的路
+  h+='<path d="M160 150Q280 140 390 120Q520 140 600 200Q520 270 420 300Q520 360 620 400Q420 500 200 440" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="#D8D2A4" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('官田',80,420,30,'#6C2024');
+  h+=T('官田区・トマト園',80,442,14,'#8A7A70');
+  h+=T('リョウコウタン',40,236,14,'#3A5A6A');
+  h+=T('防虫ネットハウス',490,52,15,'#4A5A48');
+  h+='<g transform="translate(780 330)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+=T('イメージ図です（実際の縮尺ではありません）',440,640,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){
+  var r=rnd(29),p='',q='';
+  function free(x,y){return STOPS.every(function(s){return Math.abs(s.x-x)>60||Math.abs(s.y-y)>64})}
+  for(var x=292;x<700;x+=36){
+    for(var y=90;y<450;y+=30){if(!free(x,y))continue;var x2=x+(r()-.5)*4;
+      var plant='<path d="M'+f1(x2)+' '+(y+12)+'V'+(y-14)+'" stroke="'+LEAF2+'" stroke-width="2"/>'+tleaf(x2,y,200,.42)+tleaf(x2,y-8,-20,.42);
+      p+=plant+(r()<.3?tflower(x2+4,y-2,.6):'');
+      q+=plant+tomato(x2-5,y+6,4.6,r()<.75?RED:'#E8903A')+(r()<.5?tomato(x2+5,y-2,4.2,r()<.6?RED:'#7DB050'):'')}}
+  map.querySelector('#frPast').innerHTML=p;
+  map.querySelector('#frNow').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'トマトミッション',h:'官田の大玉トマト',
+   html:'<p><b>官田</b>ではヒシの実のほかに、赤くて大きな<b>大玉トマト</b>も育てます。畑は約45ヘクタール。台湾でも有数の産地です。</p><p>大玉トマトは<b>暑さに弱い</b>ため、台湾では<b><ruby>冬<rt>ふゆ</rt></ruby></b>に最も多く栽培されます。秋に苗を植え、冬から春にかけて収穫されます。</p><p class="task">農家のおじさんと小さな苗からトマトを育てて、収穫までやってみよう。ステージをクリアするたびにスタンプがもらえるよ！</p>',
+   after:'<p class="note">地図の右上角で<b>冬／夏</b>を切り替えることができ、トマト園の二つの様子を見ることができます。<br>トマト園は農民の土地なので、入るには所有者の許可が必要です。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・育苗場',h:'ナスの根に接ぎ木しよう',
+   html:'<p>トマトの苗は<b>育苗場</b>で育つよ。農家のおじさんが「うちの苗の下は<b>ナスの根</b>なんだよ」と教えてくれたよ。</p><p>2本の植物をつないで1本にするのが<b><ruby>接ぎ木<rt>つぎき</rt></ruby></b>。上にはトマトが実るよ。下は<b>青枯病</b>や<b>水につかること</b>に強いナスの根だよ。</p><p class="note">おうちの方へ。農業知識入口網のトマトの接ぎ木苗の解説によると、水害に強く、青枯病、萎凋病、線虫にも抵抗性があります。病気に強いナスを台木にした苗には青枯病が出ませんでした。食力（2025年）は台南区農業改良場が8年かけて育成した、青枯病と暑さに強いナス台木の台南1号を紹介しています。切る位置とクリップは説明用です。</p>',
+   task:'苗の点線を横になぞって切り、上半分を右のナスの根に重ねよう。<b>3本</b>接ぎ木してね。',game:'graft',stamp:['graft','接ぎ木'],
+   win:'3本とも接げたよ！ 上はトマト、下はナスの根だね。',
+   why:['青枯病とは何ですか？','<b>青枯病</b>は細菌が引き起こす病気で、<b>土の中</b>に潜んでいて、根からトマトの中に侵入していきます。トマトは<b>葉がまだ緑色のまま</b>になっても、株全体がしおれて枯れてしまうため、このように呼ばれています。ナスの根はこの病気を防ぐのに比較的効果的です。'],
+   q:{t:'トマトの苗をナスの根につなぐのはなぜ？',o:['この方が見た目にも良いですね。','ナスの根は病気や水につかることに強いから','ナスが実るから'],a:1,hint:'ナスの根は何に強かったかな？',
+      e:'正解！ ナスの根は<b>青枯病</b>にも<b>水につかること</b>にも強いよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・ネット',h:'ネットを直そう',
+   html:'<p>秋になると、苗は<b>防虫ネットハウス</b>の中に入れられます。防虫ネットハウスとは、細い<b>網</b>で囲まれた建物のことです。</p><p>台湾は暑くて湿気が多いため、トマトは病気になりやすく、虫が発生しやすいです。ネットを使えば、小さな虫、例えば白い小さな飛ぶ虫である<b>コナジラミ</b>のようなものを外に防ぐことができます。このコナジラミはトマトの汁を吸い取ります。</p><p class="note">おうちの方へ：参考にしているのは、中興大学の研究（台湾では気温が高く湿度も高いため、トマトは病害虫に侵されやすい。そのため多くの農家が大玉トマトを防虫ネットハウスで栽培しており、品質と収量が安定している）および『台南区農業専訊』第79号2012年号の情報です（温室の周囲に防虫ネットを一枚追加することで、コナジラミの侵入を防げる）。コナジラミが穴から侵入してくるのは、ゲーム用のイメージに過ぎません。</p>',
+   task:'小さな白い虫はどこから入るかな？ネットの<b>3か所の穴</b>をタップしてふさごう。',game:'net',stamp:['net','ネット修理'],
+   win:'3つの穴もすべて塞がれたので、小さな虫はもう入ってこれなくなりました！',
+   why:['なぜ防虫ネットハウスの中で栽培するのでしょうか？','台湾は<b>暑くて湿気が多い</b>ため、トマトは病気になりやすく、虫も発生しやすい。防虫ネットハウスを使えば、<b>小さな虫</b>を外側に防ぐことができ、大雨にも強くなるので、トマトはより安定して育つ。'],
+   q:{t:'防虫ネットハウスの網で何を防ぐのかな？',o:['小さな虫を防ぐ','月を隠す','音を遮る'],a:0,hint:'さっき穴から飛び込んできたものが何だったのか、考えてみてください。',
+      e:'正解！網が<b>小さな虫</b>を防いでいる。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・つりひも',h:'ひもでトマトを支えよう',
+   html:'<p>トマトの苗は日に日に成長していきます。大玉トマトはずっと上に向かって成長し、その茎は<b>柔らかい</b>ため、自分で直立することができません。</p><p>防虫ネットハウスの中では、トマトの株のそばにはすべて、上から下に伸びている<b>つりひも</b>があった。おじさんはトマトの茎を少しずつ<b>つりひもに沿わせて</b>置くと、トマトはそのつりひもに沿って上に向かって成長していった。</p><p class="note">おうちの方へ：台南区農業改良場の資料「設備を活用した小果トマトの栽培管理」（2014年版）によると、整枝には直線的な誘導や斜めの誘導の方法があり、これらによって収量と品質が向上し、収穫も容易になる。また、株間を広げることで下の葉も日光を浴びることができる。ロープに寄りかかるような姿勢は、ゲーム用のイメージそのものである。</p>',
+   task:'たれた茎の先の<b>緑の点</b>をひもまで動かそう。伸びるたびに合わせて、全部で3回だよ。',game:'vine',stamp:['vine','ひもで支えた'],
+   win:'トマトはつりひもに沿って、まっすぐに高く育っています！',
+   why:['なぜトマトはロープに寄りかかって成長するのでしょうか？','トマトはロープに寄りかかっているため、<b><ruby>葉<rt>は</rt></ruby></b>が太陽の光をより多く浴びることができ、<b><ruby>風<rt>かぜ</rt></ruby></b>も通り抜けやすいので、病気になりにくいです。また、果実が上についているため、<b>収穫もしやすい</b>です。'],
+   q:{t:'トマトの茎をひもで支えるのはなぜ？',o:['鳥たちのためのステーション','ロープを緑色に変える','やわらかい茎がまっすぐ伸びるように'],a:2,hint:'トマトの茎は硬いのか、それとも柔らかいのか考えてみてください。',
+      e:'正解！茎は<b>柔らかい</b>ため、ロープに寄りかかってこそまっすぐに育つのです。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・わき芽',h:'わき芽をさがそう',
+   html:'<p>トマトが成長すると、葉と茎の<b>間</b>にこっそりと小さな芽が出てきます。これを<b>わき芽</b>と呼びます。</p><p>わき芽を摘まなければ、新しい枝に成長してしまい、トマトの<b>栄養分</b>を奪ってしまうため、トマトは大きくならなくなります。おじさんはわき芽を摘み取る必要がありますが、<b>葉</b>と<b><ruby>花<rt>はな</rt></ruby></b>は残しておく必要があります。</p><p class="note">おうちの方へ：台南区農業改良場の「設備を活用した小果トマトの栽培管理」（2014年版）を参考にしてください。わき芽を除去することで、植物が必要とする栄養分がわき芽に消耗されるのを防ぎ、通風や日光の取り入れも良くなります。十字マークをつけるのはゲーム用のイメージとしてのものです。</p>',
+   task:'<b>わき芽</b>に線を2本引いてバツ印をつけよう。農家の人が摘んでくれるよ。葉と黄色い花には書かないでね。',game:'bud',stamp:['bud','わき芽とり'],
+   win:'わき芽はすべて摘み取ってしまえば、栄養分をトマトに回すことができるのです！',
+   why:['わき芽はどこに生えるのでしょうか？','わき芽は、<b>葉</b>と<b>茎</b>の間の隙間、つまりV字型の部分に生えます。このわき芽は成長が非常に速いので、トマトを栽培する際には頻繁に様子を見て、適時に摘み取る必要があります。'],
+   q:{t:'わき芽を摘み取るのはなぜ？',o:['わき芽が栄養分を奪わないようにする','わき芽は人を刺すことがある','わき芽は虫だ'],a:0,hint:'わき芽が新しい枝として成長するとき、何が分け与えられるのでしょうか？',
+      e:'正解！わき芽がトマトの<b>栄養分</b>を奪わないようにする必要があります。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・トマトの花',h:'マルハナバチがブルブル',
+   html:'<p>黄色い<b>花</b>が咲きました。トマトの実ができるには<b><ruby>受粉<rt>じゅふん</rt></ruby></b>が必要です。</p><p>トマトの花粉は、花の中央にある<b>黄色い小さな管</b>の中に隠されており、<b>振動</b>を与えることでしか外に出てこない。防虫ネットハウスの中には<b>マルハナバチ</b>が入れられており、マルハナバチは花を抱えて体を振動させることで花粉を飛ばし出すのだ。</p><p>夏には防虫ネットハウスの中が暑すぎるため、トマトの花がうまく育たず、実をつけにくくなります。冬は比較的涼しいので、大玉トマトは<b>冬に最も多く収穫される</b>のです。</p><p class="note">おうちの方へ：参考：台湾大学昆虫学専攻の2024年の修士論文（トマトは振動による受粉が必要であり、マルハナバチは飛行筋肉を使って振動させて花粉を飛ばす。温室内ではよくマルハナバチが使用される）、台南地区農業改良場の2014年の資料（電子振動器は週に少なくとも3回使用し、1ヘクタールあたりに約5〜8つの巣を設置する）、中興大学の資料（夏には平地の温室内が非常に暑くなり、大玉トマトの花柱が長すぎるため受粉が妨げられ、実がなりにくくなる。そのため、冬に多く収穫される）。</p>',
+   task:'<b>マルハナバチ</b>を黄色い花に運び、左右か上下にすばやくゆらそう。5輪全部に花粉を落としてね！',game:'bee',stamp:['bee','受粉'],
+   win:'5つの花すべてに受粉が行われ、花の中央から小さな緑色のトマトが生えてきました。',
+   why:['マルハナバチがいなかったらどうしよう？','農民は電動の<b>振動器</b>を使って花を振らせることができ、1週間に少なくとも3回は行う。また、<b>トマト成長ホルモン</b>をスプレーして実をつけやすくする方法もある。台湾大学の研究では、<b>機械</b>を使ってマルハナバチの振動動作を模倣し、3回振らせると、マルハナバチが助けた場合とほぼ同じ結果が得られた。'],
+   q:{t:'冬に大玉トマトが多いのはなぜ？',o:['冬にはトマトが安くなります。','冬にはクリスマスがあります。','夏は暑すぎるので、花が実を結ぶのは容易ではありません。'],a:2,hint:'大玉トマトは暑さを嫌うのか、それとも寒さを嫌うのか？',
+      e:'正解！夏は暑すぎるため、トマトは<b>なかなか実をつけない</b>；冬は比較的涼しいので、トマトの量が多くなる。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・集荷場',h:'大きさで分けて出荷しよう',
+   html:'<p>冬、トマトが赤くなったよ！収穫したら<b>集荷場</b>へ運びます。</p><p>トマトはまず<b>大きさを分ける</b>必要があります。同じ大きさのものを一箱にまとめると、売りやすくなり、梱包もしやすくなります。分類した後、多くの官田産のトマトはトラックで<b>北に送られ</b>、台北の市場に運ばれます。</p><p class="note">おうちの方へ：参考：台南区農業専訊第79号 2012年（果実の大きさを選別するための分級機を使用し、適切に分級した後でオークション市場に出荷する）、公視2019年（台南産トマトの北への輸送）。分級板と穴の大きさはゲーム用のイメージとして使用されている。</p>',
+   task:'トマトを上の穴に運ぼう。小さいとつかえ、大きいとすき間ができるよ。6個ともぴったりの穴に入れてね。',game:'size',stamp:['box','大きさで分類'],
+   win:'6個のトマトをすべて分けて、箱に入れて出発だ！',
+   why:['トマトは野菜なのか、それとも果物なのか？','トマトは<b>花</b>から育ち、その中には<b>種子</b>が入っており、植物の<b>果実</b>です。しかし台湾の青果市場では、<b>大玉トマト</b>（大玉トマトのようなもの）は<b><ruby>野菜<rt>やさい</rt></ruby></b>として、<b>小玉トマト</b>は<b><ruby>果物<rt>くだもの</rt></ruby></b>として分類されています。'],
+   q:{t:'台湾の青果市場で大玉トマトはどの仲間かな？',o:['果物','野菜','花'],a:1,hint:'「なぜか」を考えてみてください。大きなトマトと小さなトマトは違います。',
+      e:'正解！大きなトマトは<b>野菜</b>に分類され、小さなトマトは果物に分類されます。'}},
+  {cam:[40,-40,740,740],kick:'ミッションクリア',h:'官田の大玉トマト',
+   html:'<p>トマトの苗にナスの根を接ぎつけてあげたり、防虫ネットハウスの穴を修理したり、つりひもを使ってトマトが伸びやすいようにしたり、わき芽を摘み取ったり、マルハナバチを使って花に受粉をさせたりします。そして最後に、赤くて大きな大玉トマトを大きさごとに分けておきます。冬になったら官田に行って、その大きくて赤い大玉トマトを味わってみてください！</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F2E0',W_LAND='#F1E6CC';
+var WORDS={
+  '大玉トマト':['大きくて赤いトマトです。大玉トマトは暑さに弱いので、臺南の冬に食べるのが最も美味しいです。官田は台湾で有数の産地です。',tomato(-10,0,14)+tomato(14,4,10,'#E8823A'),W_SKY],
+  '育苗場':['苗がまず成長する場所のことです。トマトの苗は、まず育苗場で育てられた後、畑に植えられます。','<rect x="-36" y="0" width="72" height="16" fill="#8A6A4A"/>'+[-24,-8,8,24].map(function(x){return '<path d="M'+x+' 2V-14M'+x+' -6Q'+(x-8)+' -12 '+(x-8)+' -18Q'+(x-2)+' -14 '+x+' -8M'+x+' -10Q'+(x+8)+' -16 '+(x+8)+' -22Q'+(x+2)+' -18 '+x+' -12" stroke="#5E9A48" stroke-width="2" fill="#7DB357"/>'}).join(''),W_SKY],
+  '接ぎ木':['トマトの苗の上半分をナスの根に接ぎ木すると、一本の植物として成長します。上にはトマトが実り、下にはナスの根があるため、病気になりにくく、水害にも強いです。','<path d="M0 34V0" stroke="#5A4A70" stroke-width="5"/><path d="M0 0V-30" stroke="#5E9A48" stroke-width="4"/>'+tleaf(-8,-20,-30,.5)+tleaf(8,-14,30,.5)+'<rect x="-5" y="-4" width="10" height="8" rx="2" fill="#E8D8B4" stroke="#B89A6A"/>',W_LAND],
+  '青枯病':['細菌が引き起こす病気は、土の中に潜んでおり、根から植物の中に侵入していきます。トマトの葉はまだ緑色のままなのに、植物全体が枯れてしまい、しおれて垂れ下がってしまいます。','<path d="M0 30V-6Q-2 -16 -14 -22" stroke="#7A9A48" stroke-width="3" fill="none"/>'+tleaf(-14,-10,60,.5)+tleaf(6,4,100,.5)+'<path d="M-30 30H30" stroke="#8A6A4A" stroke-width="3"/>',W_LAND],
+  '防虫ネットハウス':['細い網で囲まれた家の中にトマトを植えると、小さな虫は中に入ってこないのです。',nethouse(0,0,70,44),W_SKY],
+  'コナジラミ':['白い小さな虫が、トマトの汁を吸うのです。',fly(0,0,1),W_SKY],
+  'つりひも':['上から垂れ下がっているつりひも。トマトはこのつりひもに寄りかかって成長し、葉っぱが太陽の光を浴びることができるので、果実もより容易に収穫することができる。','<path d="M-30 -36H30" stroke="#8A8A84" stroke-width="3"/><path d="M0 -36V34" stroke="#C8B88A" stroke-width="1.6"/><path d="M0 34Q-4 10 2 -10Q4 -20 0 -30" stroke="#5E9A48" stroke-width="3" fill="none"/>'+tleaf(-6,-4,-40,.45)+tomato(6,10,6),W_SKY],
+  'わき芽':['葉と茎の間からこっそりと芽が出てきます。これを取り除かないと、栄養分が奪われてしまい、トマトは大きくならなくなってしまいます。','<path d="M0 34V-34" stroke="#5E9A48" stroke-width="4"/><path d="M0 4Q16 -4 28 -18" stroke="#5E9A48" stroke-width="3" fill="none"/>'+tleaf(28,-18,30,.4)+'<path d="M2 0Q8 -10 6 -18" stroke="#8ACB5A" stroke-width="2.4" fill="none"/><circle cx="7" cy="-12" r="9" fill="none" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="3 2"/>',W_SKY],
+  '受粉':['花粉が花の中央に到達することで、花は実を結ぶのです。トマトの花も受粉しなければ、トマトが実をつけることはありません。',tflower(0,0,1),W_SKY],
+  'マルハナバチ':['丸くて、黒と黄色の縞模様がある蜂です。この蜂はトマトの花を抱きしめ、体を震わせながら花粉を飛ばし出します。',bee(0,0,1,0),W_SKY],
+  '集荷場':['みんなで摘んだトマトを集めて、大きさに分けて箱に入れる場所です。','<rect x="-36" y="-6" width="72" height="30" fill="#C8B8A0" stroke="#8A7A64" stroke-width="1.4"/><path d="M-40 -6L0 -26L40 -6Z" fill="#8A6A4A"/>'+tomato(-16,8,6)+tomato(0,10,6)+tomato(16,8,6),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["官田区農会","官田区農会"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+// 點到線段的距離
+function segD(p,a,b){var dx=b.x-a.x,dy=b.y-a.y,L=dx*dx+dy*dy,t=L?clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/L,0,1):0;return Math.hypot(p.x-a.x-dx*t,p.y-a.y-dy*t)}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-tomato';
+var NOTE='おうちの方へ：官田で栽培されている大玉トマトのほとんどは冬から春にかけて収穫されます。毎年天候が異なるため、熟する時期も変わってきます。トマト園や防虫ネットハウスは農家の所有物なので、入るには所有者の許可が必要です。また、防虫ネットハウスの中にはマルハナバチがいるので、決して捕まえたり叩いたりしてはいけません。<br>出典：公視2019によると、官田では約45ヘクタールの面積で大玉トマトが栽培されており、これは国内でも有数の産地です。暖冬の影響で成熟が早まり、台南で栽培された大玉トマトが北部に輸送される。また、公視の2024年の番組では「大玉トマトの生産期間は11月から翌年の4月まで」とされている。中興大学では「大玉トマトは台湾の冬季に多く栽培される」と紹介されている。高温多湿で病害虫が発生しやすいため、多くの農家が防虫ネットハウスを利用しています。夏が暑すぎると花柱が長くなりすぎて果実がつきにくくなり、また「尻腐病」といった病気も発生しやすくなります。台南区農業改良場では2014年に小果トマトの栽培管理に関する取り組みを行いました。トマトの原産地は南米のアンデス山脈であり、別名では「柑仔蜜」とも呼ばれています。大きなトマトは野菜に、小さなトマトは果物に分類されます。わき芽の除去、整枝、電子振動器を用いた受粉、マルハナバチによる受粉、さらには農業知識に関する情報サイトで紹介されているトマトの接ぎ木苗、「食力2025（ナス台木を用いた台南1号）」、2024年に台湾大学の昆虫学部で提出された修士論文「トマトの振動を利用した受粉方法」、2012年に台南地区で発表された農業に関するニュース「防虫ネットを利用してコナジラミを防ぎ、受粉を段階的に行う方法」、そして中央社が2018年に報じた「官田で栽培されている温室内で育てられた小さなトマト」などが挙げられる。苗を切ること、コナジラミによる穴あけ、つりひもの使用、マルハナバチによる花の揺さぶり、分級板の使用——これらすべてがゲーム用のイメージなのだ。地図は概念図であり、実際の比率を表しているわけではありません。';
+
+
+var GAMES={
+  start:function(area){
+    var art=tomato(100,118,44)+tomato(248,154,11)+tomato(274,156,10,'#E8903A');
+    setScene(idCard('大玉トマト','南米生まれのトマト',art,[['へた',232,62,108,72],['大きく赤い',226,104,142,112],['ミニ',262,134,258,142]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：先橫著劃過トマト苗的虛線切開，再把上半截拖到茄子根上接起來（接ぎ木），接 3 棵 */
+  graft:function(area,i,l){
+    var TX=86,EX=236,CY=124,ph=0,n=0,P={x:TX,y:CY},grab=false,off={x:0,y:0},last=null,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF2E6"><rect x="-400" y="172" width="1200" height="60" fill="'+SOIL+'"/>'+
+      '<path d="M40 150H132L126 174H46Z" fill="#5A7A9A"/><path d="M190 150H282L276 174H196Z" fill="#5A7A9A"/><rect x="40" y="146" width="92" height="6" fill="#7A6048"/><rect x="190" y="146" width="92" height="6" fill="#7A6048"/>'+
+      '<text x="'+TX+'" y="188" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">トマト苗</text><text x="'+EX+'" y="188" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">ナスの根</text>'+
+      '<g id="st"></g><g id="tp"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),stg=svg.querySelector('#st'),tp=svg.querySelector('#tp'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    // 上半截トマト苗（原點在切口）
+    function top(){var h=CY-62;return '<path d="M0 0V'+(-h)+'" stroke="'+LEAF2+'" stroke-width="3.4" stroke-linecap="round"/>'+
+      '<ellipse cx="-9" cy="'+(-(CY-104))+'" rx="9" ry="4" fill="#7DB050" transform="rotate(-20 -9 '+(-(CY-104))+')"/><ellipse cx="9" cy="'+(-(CY-104))+'" rx="9" ry="4" fill="#7DB050" transform="rotate(20 9 '+(-(CY-104))+')"/>'+
+      tleaf(0,-(CY-76),200,.62)+tleaf(0,-(CY-70),-20,.62)+tleaf(0,-h+2,-90,.4)}
+    function draw(){var g='';
+      // 茄子根（紫紫的莖，頂端切平）
+      g+='<path d="M'+EX+' 148V'+CY+'" stroke="#6A4A7A" stroke-width="3.6"/><path d="M'+(EX-5)+' 148Q'+(EX-12)+' 140 '+(EX-16)+' 142M'+(EX+5)+' 148Q'+(EX+12)+' 140 '+(EX+16)+' 142" stroke="#6A4A7A" stroke-width="2" fill="none"/>';
+      if(ph<2)g+='<ellipse cx="'+EX+'" cy="'+CY+'" rx="5" ry="2" fill="#E8F0D8" stroke="#6A4A7A" stroke-width="1"/>';
+      // トマト苗的下半截（切開以後留在盆子裡）
+      g+='<path d="M'+TX+' 148V'+(ph?CY+4:CY)+'" stroke="'+LEAF2+'" stroke-width="3.4"/>';
+      if(!ph)g+='<path d="M'+(TX-30)+' '+CY+'H'+(TX+30)+'" stroke="#DB2E27" stroke-width="2" stroke-dasharray="5 4"/><text x="'+(TX+34)+'" y="'+(CY+5)+'" font-size="13" font-weight="700" fill="#DB2E27">ここで切る</text>';
+      if(ph===2)g+='<rect x="'+(EX-6)+'" y="'+(CY-6)+'" width="12" height="12" rx="3" fill="#F5D040" stroke="#B89020" stroke-width="1.2"/>';
+      stg.innerHTML=g;
+      var at=ph===0?{x:TX,y:CY}:P;
+      tp.innerHTML='<g transform="translate('+f1(at.x)+' '+f1(at.y)+')">'+top()+'</g>'+(ph===1&&!grab?'<circle cx="'+f1(P.x)+'" cy="'+f1(P.y-30)+'" r="26" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 4"/>':'');
+      ct.innerHTML='<rect x="122" y="6" width="76" height="24" rx="12" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="160" y="23" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">接いだ '+n+'／3</text>';
+      bar.style.width=(done?100:(n+ph*.4)/3*90)+'%'}
+    draw();
+    function cut(){ph=1;P={x:TX,y:CY-6};draw();say(msg,'切開しました！今、<b>上半分</b>を長押しして、右側の<b>ナスの根元の切り口</b>の上にドラッグして移動させてください。')}
+    function join(){ph=2;P={x:EX,y:CY};grab=false;n++;draw();
+      if(n>=3){done=true;draw();lvDone(area,i,l,msg,'3本とも無事に接続できました！');return}
+      say(msg,'取り付け完了です！小さなクリップで接続部を固定すれば、数日後にはしっかりとくっついてしまいます。もう一本取り付けましょう！');
+      wait(function(){if(done)return;ph=0;P={x:TX,y:CY};draw()},1300)}
+    drag(svg,function(t,p){if(done||ph===2)return;
+      if(t==='down'){last=p;if(ph===1&&dist(p,{x:P.x,y:P.y-30})<34){grab=true;off={x:P.x-p.x,y:P.y-p.y};draw()}return}
+      if(t==='move'){
+        if(ph===0&&last){if((last.x-TX)*(p.x-TX)<=0&&last.x!==p.x){var k=(TX-last.x)/(p.x-last.x),yy=last.y+(p.y-last.y)*k;
+            if(Math.abs(yy-CY)<=14){cut();last=null;return}
+            if(yy<148)say(msg,'<b>赤い破線</b>の上で切るようにしてください。高すぎたり低すぎたりしないでください。',1)}
+          else if((last.x-EX)*(p.x-EX)<=0&&last.x!==p.x)say(msg,'ナスの根はすでに切り準備ができています。まずは<b>左側にあるトマトの苗</b>を切りましょう。',1);
+          last=p;return}
+        if(ph===1&&grab){P={x:clamp(p.x+off.x,20,300),y:clamp(p.y+off.y,60,172)};draw()}return}
+      if(t==='up'){last=null;if(ph===1&&grab){grab=false;
+        if(dist(P,{x:EX,y:CY})<22)join();
+        else{draw();if(P.x>TX+20)say(msg,'もう少し近づけて、トマトの苗の切り口をナスの根の切り口と<b>正確に合わせて</b>ください。',1)}}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで苗を1本接ぐ。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&ph!==2){e.preventDefault();join()}});
+    later(function(){if(!done&&ph===0&&n===0)say(msg,'指を使って破線の<b>左側</b>を長押しし、<b>右側</b>まで横にスワイプすると、切り開くことができます。')},7000);
+  },
+
+  /* 第 2 關：看コナジラミ從哪個破洞飛進防虫ネットハウス，點破洞補起來（3 個） */
+  net:function(area,i,l){
+    var H=[{x:72,y:62,ok:false},{x:198,y:40,ok:false},{x:254,y:110,ok:false}],FL=[],sp=1.4,t0=0,done=false,n=0,inside=0,warned=0;
+    var r=rnd(5);
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEBF2"><rect x="-400" y="172" width="1200" height="60" fill="'+SOIL+'"/>';
+    s+='<path d="M-10 40Q40 30 80 44Q130 26 180 40Q240 28 330 44V150H-10Z" fill="#C4D8B0" opacity=".6"/><g opacity=".55">';
+    for(var a=-10;a<330;a+=10)s+='<path d="M'+a+' 0V176" stroke="#7A8A7A" stroke-width=".8"/>';for(var b=0;b<176;b+=10)s+='<path d="M-10 '+b+'H330" stroke="#7A8A7A" stroke-width=".8"/>';
+    s+='</g><path d="M-10 0V176M330 0V176" stroke="#8A9A88" stroke-width="4"/><g id="hl"></g>';
+    for(var k=0;k<7;k++){var x=22+k*46;s+='<path d="M'+x+' 174V132" stroke="'+LEAF2+'" stroke-width="2.4"/>'+tleaf(x,150,200,.55)+tleaf(x,140,-20,.55)+tleaf(x,132,-70,.4)}
+    s+='<g id="fl"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),hl=svg.querySelector('#hl'),flg=svg.querySelector('#fl'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function hole(h){if(h.ok)return '<rect x="'+(h.x-12)+'" y="'+(h.y-12)+'" width="24" height="24" rx="3" fill="#E8E4D0" stroke="#8A9A88" stroke-width="1.4"/><path d="M'+(h.x-12)+' '+(h.y-12)+'l4 4M'+(h.x+12)+' '+(h.y-12)+'l-4 4M'+(h.x-12)+' '+(h.y+12)+'l4 -4M'+(h.x+12)+' '+(h.y+12)+'l-4 -4" stroke="#6C2024" stroke-width="1.6"/>';
+      return '<path d="M'+(h.x-9)+' '+(h.y-4)+'L'+(h.x-4)+' '+(h.y-10)+'L'+(h.x+3)+' '+(h.y-8)+'L'+(h.x+10)+' '+(h.y-2)+'L'+(h.x+7)+' '+(h.y+7)+'L'+(h.x-2)+' '+(h.y+10)+'L'+(h.x-9)+' '+(h.y+5)+'Z" fill="#DCEBF2" stroke="#8A7A70" stroke-width="1"/>'}
+    function draw(){hl.innerHTML=H.map(hole).join('');
+      flg.innerHTML=FL.map(function(f){var x,y,sc2;if(f.t<1){x=f.ox+(f.hx-f.ox)*f.t;y=f.oy+(f.hy-f.oy)*f.t;sc2=.5+.5*f.t}else{var u=Math.min(1,f.t-1);x=f.hx+(f.tx-f.hx)*u;y=f.hy+(f.ty-f.hy)*u+Math.sin(f.t*9)*3;sc2=1}
+        return '<g opacity="'+(f.t<1?.55+.45*f.t:1)+'">'+fly(x,y,sc2*1.6)+'</g>'}).join('');
+      ct.innerHTML='<rect x="214" y="150" width="96" height="24" rx="12" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="262" y="167" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">直した '+n+'／3</text>';
+      bar.style.width=(done?100:n/3*90)+'%'}
+    draw();
+    function add(){var op=H.filter(function(h){return !h.ok});if(!op.length)return;var h=op[Math.floor(r()*op.length)];
+      FL.push({hx:h.x,hy:h.y,ox:h.x+(r()-.5)*50,oy:h.y-34,tx:30+r()*260,ty:128+r()*34,t:0,h:h})}
+    anim(function(dt){if(done)return false;t0+=dt;if(t0<1.2)return;
+      sp-=dt;if(sp<=0){add();sp=1.1}
+      FL.forEach(function(f){if(f.t<1&&f.h.ok){f.gone=true;return}f.t=Math.min(2.6,f.t+dt*(f.t<1?.9:.7));if(f.t>=2&&!f.in){f.in=true;inside++}});
+      FL=FL.filter(function(f){return !f.gone});
+      if(inside>=8&&!warned){warned=1;say(msg,'小さな虫がどんどん増えてきています！どこから這い込んでくるのか、あの穴を早く塞がないと…。',1)}
+      draw()});
+    function patch(h){h.ok=true;n++;draw();
+      if(n>=3){done=true;draw();lvDone(area,i,l,msg,'網を修理しました！');return}
+      say(msg,['一つの穴を塞いだぞ！他にも別の場所から小さな虫が入ってきているかもしれない、もう一度探してみよう。','2つは修理し終わりました！あとは最後の1つの穴だけです。'][n-1])}
+    drag(svg,function(t,p){if(done||t!=='down')return;var best=null,bd=26;H.forEach(function(h){var d=dist(p,h);if(d<bd){bd=d;best=h}});
+      if(!best){say(msg,'そこの網は良いものだ。小さな虫がどこから穴を開けて中に入ってきたのかを見てみよう。',1);return}
+      if(best.ok){say(msg,'この穴は修復したから、<b>他の穴を探そう</b>。');return}
+      patch(best)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで穴を一つふさぐ。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<3;k++)if(!H[k].ok){patch(H[k]);break}}});
+    later(function(){if(!done&&n===0)say(msg,'<b>小さな白い虫</b>を見てみましょう。それがどの部分の網を通って中に入ってきたのでしょうか？')},6000);
+  },
+
+  /* 第 3 關：拖番茄莖最上面的頭，靠到つりひも上；每長高一段再靠一次（3 次） */
+  vine:function(area,i,l){
+    var SX=176,A=[{x:150,y:176}],T={x:104,y:132},grab=false,grow=null,done=false,n=0,LM=74;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF1E4"><rect x="-400" y="172" width="1200" height="60" fill="'+SOIL+'"/>'+
+      '<path d="M-10 8H330" stroke="#8A9A88" stroke-width="3"/><path d="M'+SX+' 8V176" stroke="#C8B890" stroke-width="2"/><text x="'+(SX+8)+'" y="166" font-size="13" font-weight="700" fill="#8A6A3A">つりひも</text>'+
+      [52,292].map(function(x){return '<g opacity=".4"><path d="M'+x+' 8V176" stroke="#C8B890" stroke-width="2"/><path d="M'+(x-6)+' 176Q'+(x-10)+' 100 '+x+' 30" stroke="'+LEAF2+'" stroke-width="3" fill="none"/>'+tleaf(x-8,130,200,.8)+tleaf(x-4,90,-20,.8)+tleaf(x,54,200,.7)+'</g>'}).join('')+
+      '<g id="pl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pl=svg.querySelector('#pl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function seg(a,b,droop){var mx=(a.x+b.x)/2,my=(a.y+b.y)/2+(droop?14:0),side=b.x<a.x?200:-20;
+      return '<path d="M'+f1(a.x)+' '+f1(a.y)+'Q'+f1(mx)+' '+f1(my)+' '+f1(b.x)+' '+f1(b.y)+'" stroke="'+LEAF2+'" stroke-width="3.6" fill="none" stroke-linecap="round"/>'+
+        tleaf((a.x+mx)/2,(a.y+my)/2,side,.85)+tleaf((mx+b.x)/2,(my+b.y)/2,side===200?-20:200,.7)}
+    function draw(){var h='';
+      for(var k=0;k<A.length-1;k++)h+=seg(A[k],A[k+1],false);
+      h+=seg(A[A.length-1],T,!done);
+      if(done)h+=tflower(SX+14,T.y+14,1)+tflower(SX+26,T.y+18,.9)+tomato(SX-16,A[1].y+12,9)+tomato(SX+16,A[2].y+14,8);
+      for(var j=1;j<A.length;j++)h+='<circle cx="'+SX+'" cy="'+f1(A[j].y)+'" r="4" fill="#F5D040" stroke="#B89020" stroke-width="1"/>';
+      if(!done&&!grow)h+='<circle cx="'+f1(T.x)+'" cy="'+f1(T.y)+'" r="9" fill="#7DB050" stroke="#fff" stroke-width="3"/>';
+      pl.innerHTML=h;bar.style.width=(done?100:n/3*90)+'%'}
+    draw();
+    function tie(){var a=A[A.length-1];n++;A.push({x:SX,y:T.y});draw();
+      if(n>=3){var a3=A[A.length-1];grow={a:{x:SX,y:a3.y},b:{x:SX+8,y:Math.max(16,a3.y-28)},t:0,end:true}}
+      else{var y0=T.y;grow={a:{x:SX,y:y0},b:{x:n%2?SX+48:SX-50,y:Math.max(30,y0-40)},t:0}}
+      say(msg,n<3?'しっかりつかまって！小さなクリップをロープに取り付けておきなさい。待って、トマトがまた大きくなってきた⋯⋯':'もう3回もしっかりと支えているぞ！');
+      T={x:grow.a.x,y:grow.a.y};
+      anim(function(dt){grow.t=Math.min(1,grow.t+dt*1.2);T={x:grow.a.x+(grow.b.x-grow.a.x)*grow.t,y:grow.a.y+(grow.b.y-grow.a.y)*grow.t};draw();
+        if(grow.t>=1){var e=grow.end;grow=null;if(e){done=true;draw();lvDone(area,i,l,msg,'トマトが花を咲かせ、小さなトマトまで実らせました！')}else{draw();say(msg,'トマトの先端がまた<b>下に垂れ下がって</b>きたので、再びそれを<b>つりひもに寄せて</b>置きました。')}return false}})}
+    drag(svg,function(t,p){if(done||grow)return;var a=A[A.length-1];
+      if(t==='down'){if(dist(p,T)<28)grab=true;else say(msg,'トマトの上部にある<b>緑色の点</b>を長押ししてください。',1);return}
+      if(t==='move'&&grab){var dx=p.x-a.x,dy=p.y-a.y,d=Math.hypot(dx,dy)||1,m=Math.min(d,LM);T={x:a.x+dx/d*m,y:clamp(a.y+dy/d*m,10,176)};draw();return}
+      if(t==='up'&&grab){grab=false;
+        if(Math.abs(T.x-SX)<15&&T.y<a.y-18)tie();
+        else if(Math.abs(T.x-SX)<15)say(msg,'もう少し<b>上に</b>向かって伸ばせば、茎は上に向かって成長するはずです。',1);
+        else say(msg,'<b>つりひも</b>に寄りかかる必要があります。つまり、中央にあるそのまっすぐな線のことです。',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで茎をひもに寄せる。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!grow){e.preventDefault();var a=A[A.length-1];T={x:SX,y:Math.max(14,a.y-40)};tie()}});
+    later(function(){if(!done&&n===0&&!grab)say(msg,'<b>緑色の円点</b>を長押しし、右上に向かって中央にある<b>つりひも</b>までドラッグして移動させた後、手を離します。')},7000);
+  },
+
+  /* 第 4 關：在わき芽上畫叉叉（兩筆交叉）做記號，阿伯就摘掉；葉子和花不要畫 */
+  bud:function(area,i,l){
+    var SX=160,S=[{x:150,y:136,a:[],off:false},{x:171,y:99,a:[],off:false},{x:149,y:63,a:[],off:false},{x:171,y:28,a:[],off:false}];
+    var FL=[{x:216,y:72},{x:122,y:118}],LF=[{a:{x:160,y:150},b:{x:101,y:128}},{a:{x:160,y:112},b:{x:219,y:90}},{a:{x:160,y:76},b:{x:101,y:54}},{a:{x:160,y:40},b:{x:219,y:18}}];
+    var cur=null,done=false,n=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF1E4"><rect x="-400" y="172" width="1200" height="60" fill="'+SOIL+'"/><path d="M'+(SX+30)+' 0V176" stroke="#C8B890" stroke-width="1.6"/>'+
+      '<path d="M'+SX+' 176V12" stroke="'+LEAF2+'" stroke-width="5" stroke-linecap="round"/>'+
+      tleaf(SX,150,200,1.5)+tleaf(SX,112,-20,1.5)+tleaf(SX,76,200,1.5)+tleaf(SX,40,-20,1.5)+
+      '<path d="M'+SX+' 86Q190 64 214 64M'+SX+' 126Q140 112 120 110" stroke="'+LEAF2+'" stroke-width="2" fill="none"/>'+
+      tflower(210,68,1.1)+tflower(223,72,1)+tflower(116,116,1.1)+tflower(129,120,1)+
+      '<g id="bd"></g><g id="mk"></g><g id="ln"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bd=svg.querySelector('#bd'),mk=svg.querySelector('#mk'),ln=svg.querySelector('#ln'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function shoot(q){var dir=q.x<SX?-1:1;return '<g opacity="'+(q.off?0:1)+'" transform="translate('+q.x+' '+q.y+') scale(1.4) translate('+(-q.x)+' '+(-q.y)+')"><path d="M'+SX+' '+(q.y+10)+'Q'+(q.x)+' '+(q.y+6)+' '+(q.x+dir*4)+' '+(q.y-6)+'" stroke="'+LEAF2+'" stroke-width="2" fill="none"/>'+
+      '<path d="M'+(q.x+dir*4)+' '+(q.y-6)+'q'+(dir*-8)+' -6 '+(dir*-6)+' -12q'+(dir*6)+' 2 '+(dir*6)+' 12ZM'+(q.x+dir*4)+' '+(q.y-6)+'q'+(dir*8)+' -2 '+(dir*10)+' -8q'+(dir*-6)+' -2 '+(dir*-10)+' 8Z" fill="#C4E070" stroke="#6A9A30" stroke-width=".9"/><circle cx="'+(q.x+dir*4)+'" cy="'+(q.y-6)+'" r="2.2" fill="#C4E070" stroke="#6A9A30" stroke-width=".8"/></g>'}
+    function pl(a){return a.map(function(q){return f1(q.x)+' '+f1(q.y)}).join(' ')}
+    function draw(){bd.innerHTML=S.map(shoot).join('');
+      mk.innerHTML=S.map(function(q){if(q.off)return '<text x="'+q.x+'" y="'+(q.y+4)+'" font-size="15" font-weight="700" fill="#3F6B2E" text-anchor="middle">✓</text>';
+        return q.a.map(function(m){return '<polyline points="'+pl(m.p)+'" fill="none" stroke="#DB2E27" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>'}).join('')}).join('');
+      ln.innerHTML=cur?'<polyline points="'+pl(cur)+'" fill="none" stroke="#DB2E27" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>':'';
+      ct.innerHTML='<rect x="226" y="150" width="88" height="24" rx="12" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="270" y="167" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">摘んだ '+n+'／4</text>';
+      bar.style.width=(done?100:n/4*90)+'%'}
+    draw();
+    function md(pts,q){var m=1e9;for(var k=1;k<pts.length;k++)m=Math.min(m,segD(q,pts[k-1],pts[k]));return pts.length===1?dist(pts[0],q):m}
+    function pick(q){q.off=true;q.a=[];n++;draw();
+      if(n>=4){done=true;draw();lvDone(area,i,l,msg,'4つのわき芽をすべて摘み取りました！');return}
+      say(msg,['叉叉の線が引けたので、おじさんがわき芽の一つを取り除きました。まだ3つ残っています。','また一つ取り除いた！あと2つ残っている。葉と茎の中間を探してみて。','もう最後の一つだけが残っています！'][n-1])}
+    function stroke(pts){var a=pts[0],b=pts[pts.length-1],len=dist(a,b);
+      if(len<14){say(msg,'<b>線を引く</b>ようにしてください：指を長押しし、わき芽の上を通して引いてください。',1);return}
+      var best=null,bd2=17;S.forEach(function(q){if(q.off)return;var d=md(pts,q);if(d<bd2){bd2=d;best=q}});
+      var fd=Math.min.apply(null,FL.map(function(f){return md(pts,f)})),lf=Math.min.apply(null,LF.map(function(L){var m=1e9;pts.forEach(function(p){m=Math.min(m,segD(p,L.a,L.b))});return m}));
+      if(!best){if(fd<16)say(msg,'それは<b>花</b>なのです。大切にしておかないと、後でトマトが実をつけないでしょう！',1);else if(lf<10)say(msg,'それは<b>葉</b>で、残しておく必要があります。わき芽は葉と茎の<b>間</b>に生えています。',1);else say(msg,'<b>わき芽</b>の上に描く：葉と茎の間から出てくる小さな芽。',1);return}
+      var ang=(Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+180)%180;
+      if(best.a.some(function(m){var d=Math.abs(m.g-ang);d=Math.min(d,180-d);return d>35})){best.a.push({p:pts,g:ang});draw();pick(best);return}
+      if(best.a.length){say(msg,'2本の線を<b>交差</b>させて、✕のような形にします。方向を変えてもう1本線を引きます。',1);return}
+      best.a.push({p:pts,g:ang});draw();say(msg,'一筆描いたぞ！次に<b>もう一筆交差させて</b>、チェックマークの✕に変えよう。')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){cur=[p];draw();return}
+      if(t==='move'&&cur){var q=cur[cur.length-1];if(dist(q,p)>3){cur.push(p);draw()}return}
+      if(t==='up'&&cur){var pts=cur;cur=null;draw();stroke(pts)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーでわき芽を一つ取る。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<4;k++)if(!S[k].off){pick(S[k]);break}}});
+    later(function(){if(!done&&n===0)say(msg,'わき芽は、<b>葉と茎の間</b>にあるV字型の隙間に生えます。指で ╲のように一本線を引き、その後 ╱のようにもう一本線を引きます。')},8000);
+  },
+
+  /* 第 5 關：拖マルハナバチ飛到黃花上，在花上快快抖一抖（來回動），把花粉抖出來（5 朵） */
+  bee:function(area,i,l){
+    var F=[{x:70,y:74},{x:122,y:112},{x:176,y:66},{x:230,y:108},{x:270,y:60}].map(function(f){return {x:f.x,y:f.y,ok:false}});
+    var B={x:40,y:152},grab=false,on=null,rev=0,sx=0,sy=0,lp=null,still=0,done=false,n=0,flap=0,pol=[],hinted=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF1E4"><rect x="-400" y="172" width="1200" height="60" fill="'+SOIL+'"/>'+
+      '<path d="M120 176Q112 130 120 86M300 176Q306 110 296 46M24 176Q16 110 30 46" stroke="'+LEAF2+'" stroke-width="3.4" fill="none" opacity=".75"/>'+tleaf(118,140,200,.9)+tleaf(122,118,-20,.8)+tleaf(302,130,200,.8)+tleaf(20,128,-20,.8)+tomato(132,160,9,'#7DB050')+
+      '<path d="M-10 40Q60 54 120 86Q170 44 230 82Q262 46 330 44" stroke="'+LEAF2+'" stroke-width="3" fill="none"/>'+
+      tleaf(30,46,-160,.9)+tleaf(150,64,-60,.8)+tleaf(204,64,200,.8)+tleaf(296,46,-20,.8)+tleaf(100,74,110,.7)+
+      '<path d="M70 52V64M122 88V102M176 54V56M230 82V98M270 46V50" stroke="'+LEAF2+'" stroke-width="1.6"/><g id="fw"></g><g id="pp"></g><g id="bb"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fw=svg.querySelector('#fw'),pp=svg.querySelector('#pp'),bb=svg.querySelector('#bb'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var NEED=6;
+    function draw(){fw.innerHTML=F.map(function(f){return tflower(f.x,f.y,1.5,f.ok)+(f===on&&!f.ok?'<circle cx="'+f.x+'" cy="'+(f.y+8)+'" r="20" fill="none" stroke="#DB2E27" stroke-width="3" stroke-dasharray="'+f1(rev/NEED*126)+' 200" transform="rotate(-90 '+f.x+' '+(f.y+8)+')"/>':'')}).join('');
+      pp.innerHTML=pol.map(function(o){return '<circle cx="'+f1(o.x)+'" cy="'+f1(o.y)+'" r="1.8" fill="#F5C030" opacity="'+f1(1-o.t)+'"/>'}).join('');
+      bb.innerHTML=bee(B.x,B.y,1.1,flap>.5);
+      ct.innerHTML='<rect x="226" y="150" width="88" height="24" rx="12" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="270" y="167" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">受粉 '+n+'／5</text>';
+      bar.style.width=(done?100:(n+(on?rev/NEED:0))/5*90)+'%'}
+    draw();
+    anim(function(dt){flap=(flap+dt*8)%1;pol.forEach(function(o){o.t+=dt*1.4;o.y+=dt*40});pol=pol.filter(function(o){return o.t<1});
+      if(grab&&on&&!on.ok){still+=dt;if(still>.9&&!hinted){hinted=1;say(msg,'花の上で<b>すばやく振って</b>ください：指を左右に動かしてください！')}}
+      draw();if(done&&!pol.length)return false});
+    function pollinate(f){f.ok=true;n++;for(var k=0;k<14;k++)pol.push({x:f.x+(Math.random()-.5)*16,y:f.y+10+Math.random()*6,t:Math.random()*.3});on=null;rev=0;draw();
+      if(n>=5){done=true;grab=false;draw();lvDone(area,i,l,msg,'花粉がすべて振り落とされてしまった！');return}
+      say(msg,['花粉が飛び出してきました！花の中央から徐々にトマトが育ってきます。その後、別の花にマルハナバチを連れて行きます。','二輪も咲いたね！','もう3輪になりました！あと2輪で完了です。','最後の一輪だけが残っています！'][n-1])}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,B)<32){grab=true;lp=p}else say(msg,'まず<b>マルハナバチ</b>を長押しして、それを連れて行ってください。',1);return}
+      if(t==='move'&&grab){B={x:clamp(p.x,14,306),y:clamp(p.y-12,14,170)};
+        var f=null;F.forEach(function(q){if(!q.ok&&dist(B,{x:q.x,y:q.y+6})<24)f=q});
+        if(f!==on){on=f;rev=0;sx=0;sy=0;still=0}
+        if(on&&lp){var dx=p.x-lp.x,dy=p.y-lp.y;
+          if(Math.abs(dx)>1.5){var a=dx>0?1:-1;if(sx&&a!==sx){rev++;still=0}sx=a}
+          if(Math.abs(dy)>1.5){var c=dy>0?1:-1;if(sy&&c!==sy){rev++;still=0}sy=c}
+          if(rev>=NEED){pollinate(on);lp=p;return}}
+        lp=p;draw();return}
+      if(t==='up'){grab=false;if(on&&!on.ok&&rev<NEED)say(msg,'まだ十分に振っていないよ！マルハナバチを長押しし、花の上で<b>素早く前後に動かして</b>みてください。',1);on=null;rev=0;draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで花に受粉する。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<5;k++)if(!F[k].ok){B={x:F[k].x,y:F[k].y+6};pollinate(F[k]);break}}});
+    later(function(){if(!done&&n===0&&!grab)say(msg,'左下角にある<b>マルハナバチ</b>を長押しし、それを黄色い花の方へ飛ばしてください。')},7000);
+  },
+
+  /* 第 6 關：把番茄拖到分級板上剛剛好的洞（太小卡住、太大太鬆），6 個大きさで分類 */
+  size:function(area,i,l){
+    var HX=[70,160,250],HY=62,HR=[15,20,25],TR=[11,16,21],NM=['小','中','大'],cnt=[0,0,0];
+    var T=[1,2,0,2,0,1].map(function(z,k){return {s:z,hx:36+k*49.6,hy:150,x:36+k*49.6,y:150,ok:false}});
+    var cur=null,off={x:0,y:0},done=false,n=0,drop=null;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE2"><rect x="-400" y="172" width="1200" height="60" fill="#B8A888"/>'+
+      '<rect x="18" y="30" width="284" height="66" rx="8" fill="#C8A070" stroke="#8A6A4A" stroke-width="2"/>';
+    for(var k=0;k<3;k++)s+='<circle cx="'+HX[k]+'" cy="'+HY+'" r="'+HR[k]+'" fill="#4A3A2E" stroke="#7A5A3A" stroke-width="2"/>';
+    s+='<rect x="8" y="128" width="304" height="44" rx="6" fill="#9A7A58" opacity=".35"/><g id="lb"></g><g id="tm"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),lb=svg.querySelector('#lb'),tm=svg.querySelector('#tm');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){lb.innerHTML=HX.map(function(x,k){return '<text x="'+x+'" y="114" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle">'+NM[k]+'：'+cnt[k]+' 個</text>'}).join('');
+      var h='';T.forEach(function(q){if(q.ok||q===cur)return;h+=tomato(q.x,q.y,TR[q.s])});
+      if(drop)h+='<g opacity="'+f1(1-drop.t)+'">'+tomato(drop.x,drop.y+drop.t*10,TR[drop.q.s]*(1-drop.t*.4))+'</g>';
+      if(cur)h+=tomato(cur.x,cur.y,TR[cur.s]);
+      tm.innerHTML=h;bar.style.width=(done?100:n/6*90)+'%'}
+    draw();
+    function put(q,k){q.ok=true;cnt[k]++;n++;drop={q:q,x:HX[k],y:HY,t:0};
+      anim(function(dt){drop.t=Math.min(1,drop.t+dt*2.5);draw();if(drop.t>=1){drop=null;draw();return false}});
+      if(n>=6){done=true;draw();lvDone(area,i,l,msg,'6個全部分け終わりました！小さいものが2個、中くらいのサイズが2個、大きいものが2個です。');return}
+      say(msg,n===1?'ぴったり！ ポトンと'+NM[k]+'の箱に入ったよ。次の実も分けよう。':'ぴったり！'+NM[k]+'だね！')}
+    function back(q){q.x=q.hx;q.y=q.hy}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var best=null,bd=28;T.forEach(function(q){if(q.ok)return;var d=dist(p,q);if(d<bd){bd=d;best=q}});
+        if(!best){say(msg,'下にある<b>トマト</b>を長押しして、上の穴にドラッグして移動させてください。',1);return}cur=best;off={x:cur.x-p.x,y:cur.y-p.y};draw();return}
+      if(t==='move'&&cur){cur.x=clamp(p.x+off.x,16,304);cur.y=clamp(p.y+off.y,20,170);draw();return}
+      if(t==='up'&&cur){var q=cur;cur=null;var k=-1;HX.forEach(function(x,j){if(dist(q,{x:x,y:HY})<HR[j]+8)k=j});
+        if(k<0){if(q.y<110)say(msg,'<b>穴</b>の上に置く必要があります。',1);back(q);draw();return}
+        if(q.s>k){say(msg,'このトマトは<b>大きすぎて</b>、'+NM[k]+'の穴に入らないよ。',1);back(q);draw();return}
+        if(q.s<k){say(msg,'<b>小さすぎる</b>よ。'+NM[k]+'の穴で転がってしまうよ。ぴったりの穴を探そう。',1);back(q);draw();return}
+        put(q,k)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーでトマトを一つ分ける。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<6;k++)if(!T[k].ok){put(T[k],T[k].s);break}}});
+    later(function(){if(!done&&n===0)say(msg,'比べてみてください：トマトと穴のどちらが<b>同じ大きさ</b>でしょうか？')},7000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

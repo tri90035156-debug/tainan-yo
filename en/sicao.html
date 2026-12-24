@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tunnel Mission · Sicao, Annan</title>
+<meta name="description" content="Put on a life jacket for a boat trip through Sicao’s Green Tunnel. Find the Green Eye, plant a mangrove, watch fiddler crabs, count ducks and visit the fort.">
+<link rel="canonical" href="https://tainanyo.tw/en/sicao.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/sicao.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/sicao.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/sicao.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/sicao.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/sicao.html">
+<meta property="og:title" content="Tunnel Mission · Sicao, Annan">
+<meta property="og:description" content="Put on a life jacket for a boat trip through Sicao’s Green Tunnel. Find the Green Eye, plant a mangrove, watch fiddler crabs, count ducks and visit the fort.">
+<meta property="og:image" content="https://tainanyo.tw/img/sicao.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tunnel Mission · Sicao, Annan">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Tunnel Mission","url":"https://tainanyo.tw/en/sicao.html","description":"Put on a life jacket for a boat trip through Sicao’s Green Tunnel. Find the Green Eye, plant a mangrove, watch fiddler crabs, count ducks and visit the fort.","inLanguage":"en","image":"https://tainanyo.tw/img/sicao.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/sicao.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"四草（臺南市安南區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"安南區"},"geo":{"@type":"GeoCoordinates","latitude":23.0147,"longitude":120.1325}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Tunnel Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sicao, Annan illustrated map"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Winter and Summer"><button type="button" data-era="now" aria-pressed="true">Winter</button><button type="button" data-era="past" aria-pressed="false">Summer</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var WATER='#8EC5E0',MUD='#8A7458',MG='#4E8A4A',MG2='#33652F';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// mangroves：圓圓的樹冠，下面有一根一根的支持根
+function mangrove(x,y,s,roots){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  if(roots!==false)h+='<path d="M-14 0Q-12 -12 -4 -16M-6 0Q-6 -10 -2 -16M4 0Q4 -10 2 -16M14 0Q12 -12 4 -16" stroke="#7A5A3E" stroke-width="2" fill="none"/>';
+  h+='<path d="M0 -14V-22" stroke="#6A4A32" stroke-width="3.4"/><path d="M-22 -24Q-26 -42 -10 -46Q-4 -58 10 -52Q26 -54 24 -38Q30 -26 16 -22Q4 -16 -8 -20Q-20 -16 -22 -24Z" fill="'+MG+'" stroke="'+MG2+'" stroke-width="1.6"/>'+
+    '<path d="M-10 -34Q-2 -40 6 -34M4 -44Q12 -46 16 -40" stroke="'+MG2+'" stroke-width="1.2" fill="none" opacity=".6"/></g>';return h}
+// kandelia的propagule：像A pen，綠綠長長，尖端紅褐色
+function prop(x,y,s,rot){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(rot||0)+') scale('+f1(s||1)+')"><ellipse cy="-2" rx="4" ry="3" fill="#A88A50"/><path d="M-2.4 0H2.4L1.6 30Q0 34 -1.6 30Z" fill="#6E9A40" stroke="#4A7030" stroke-width=".8"/><path d="M-1.6 24L1.6 24L1.2 30Q0 34 -1.2 30Z" fill="#9A5A3A"/></g>'}
+// fiddler crab：一birds大大的白色螯（雄蟹）；up 是眼睛豎起來在看
+function crab(x,y,s,wave,up){var a=wave?-30:0;return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-8 2L-14 8M-5 3L-10 10M5 3L10 10M8 2L14 8" stroke="#5A3A2E" stroke-width="1.6" stroke-linecap="round"/>'+
+  '<rect x="-10" y="-6" width="20" height="10" rx="5" fill="#6A4A3A"/><path d="M-4 -6V'+(up?-14:-9)+'M4 -6V'+(up?-14:-9)+'" stroke="#6A4A3A" stroke-width="1.6"/><circle cx="-4" cy="'+(up?-15:-10)+'" r="1.8" fill="#2A2020"/><circle cx="4" cy="'+(up?-15:-10)+'" r="1.8" fill="#2A2020"/>'+
+  '<g transform="translate(10 -2) rotate('+a+')"><path d="M0 0L6 -4" stroke="#F2EEE4" stroke-width="3"/><path d="M5 -10Q16 -12 16 -4Q14 2 6 0Q2 -4 5 -10Z" fill="#F7F3EA" stroke="#C8C0B0" stroke-width="1"/></g><path d="M-10 -1L-14 -4" stroke="#C86A4A" stroke-width="2.4" stroke-linecap="round"/></g>'}
+// mudskipper
+function skipper(x,y,s,dir){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((dir||1)*(s||1))+' '+f1(s||1)+')"><path d="M-14 0Q-6 -7 6 -5Q12 -4 12 0Q12 3 6 3Q-6 4 -14 0Z" fill="#8A7A5A" stroke="#5A4A3A" stroke-width="1"/><circle cx="8" cy="-5" r="2" fill="#fff" stroke="#3A3028" stroke-width=".8"/><circle cx="8.4" cy="-5" r="1" fill="#2A2020"/><path d="M-4 -5Q0 -10 4 -5" fill="#6A9AC8"/><path d="M-14 0L-18 -4V4Z" fill="#8A7A5A"/></g>'}
+// ducks and geese（從旁邊看，浮在水上）
+function duck(x,y,s,dir,c){c=c||'#8A6A4E';return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((dir||1)*(s||1))+' '+f1(s||1)+')"><path d="M-11 -2L-17 -8L-11 -7Z" fill="#5A4A3A"/><path d="M-12 0Q-14 -9 -3 -10Q7 -11 9 -5Q10 -1 7 0Z" fill="'+c+'" stroke="#4A3A2E" stroke-width=".8"/>'+
+  '<ellipse cx="-2" cy="-5" rx="7" ry="3" fill="#6A4E3A"/><rect x="-5" y="-6" width="5" height="2" fill="#3E7EA8"/><path d="M5 -8Q6 -12 8 -14" stroke="#3E6A4A" stroke-width="4" stroke-linecap="round"/><circle cx="9" cy="-15" r="4.4" fill="#3E6A4A"/>'+
+  '<path d="M12.6 -15.6L18 -14.4Q18 -12.6 12.6 -12.8Z" fill="#E8C040" stroke="#B89020" stroke-width=".5"/><circle cx="10" cy="-16.2" r=".9" fill="#fff"/><path d="M-13 .6H10" stroke="#fff" stroke-width="1" opacity=".7"/></g>'}
+// black-faced spoonbill（小小的，站著）
+function spoon(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-2 0V-10M2 0V-10" stroke="#2A2020" stroke-width="1.4"/><ellipse cy="-14" rx="9" ry="6" fill="#fff" stroke="#9A9A98" stroke-width=".8"/><path d="M6 -16Q9 -24 12 -24" stroke="#fff" stroke-width="3.4"/><circle cx="12" cy="-24" r="3" fill="#2A2020"/><path d="M14 -24Q22 -22 24 -18Q22 -16 18 -19Z" fill="#2A2020"/></g>'}
+// 從旁邊看的人
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hat?'<path d="M-15 -42L0 -52L15 -42Z" fill="#E8D8A8" stroke="#B8A070" stroke-width="1"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  return h+'</g>'}
+// Sicao Dazhong Temple（小小的）
+function temple(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-30" y="-20" width="60" height="26" fill="#F2E6D0" stroke="#8A5A3A" stroke-width="1.4"/><path d="M-38 -20Q0 -32 38 -20L32 -28Q0 -38 -32 -28Z" fill="#C8402E" stroke="#8A2A20" stroke-width="1.2"/><path d="M-38 -20Q-42 -24 -40 -28M38 -20Q42 -24 40 -28" stroke="#C8402E" stroke-width="2" fill="none"/><rect x="-8" y="-12" width="16" height="18" fill="#B8402E"/><circle cx="-18" cy="-6" r="3" fill="#E8A040"/><circle cx="18" cy="-6" r="3" fill="#E8A040"/></g>'}
+var ICON={
+  vest:'<path d="M-8 -10L-3 -8Q0 -4 3 -8L8 -10L10 10H-10Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-9 0H9M-9 5H9" stroke="#fff" stroke-width="1.6"/>',
+  eye:'<path d="M-11 0Q0 -10 11 0Q0 10 -11 0Z" fill="none" stroke="#fff" stroke-width="2.2"/><circle r="3.4" fill="#fff"/>',
+  prop:'<path d="M-10 9H10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-1.6 -10H1.6L1 7H-1Z" fill="none" stroke="#fff" stroke-width="2"/><path d="M1 -4Q6 -8 8 -4M-1 -2Q-6 -6 -8 -2" stroke="#fff" stroke-width="1.6" fill="none"/>',
+  crab:'<rect x="-7" y="-3" width="14" height="8" rx="4" fill="none" stroke="#fff" stroke-width="2"/><path d="M-3 -3V-7M3 -3V-7M7 0Q12 -8 9 -11Q5 -10 6 -5M-6 6L-9 10M6 6L9 10" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+  duck:'<path d="M-10 4Q-11 -3 -2 -3Q4 -3 6 0L9 4Z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="6" cy="-6" r="3.4" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M9 -6L12 -5" stroke="#fff" stroke-width="1.8"/><path d="M-12 8H12" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2"/>',
+  fort:'<rect x="-11" y="-6" width="22" height="14" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="-5" cy="1" r="2.4" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="5" cy="1" r="2.4" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M-11 -6V-10H-6V-6M-2 -6V-10H2V-6M6 -6V-10H11V-6" stroke="#fff" stroke-width="1.8" fill="none"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0F2" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="150" width="1200" height="80" fill="'+WATER+'"/><path d="M-400 158H720" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="10 12"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#E6F0F2" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#E6F0F2" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="184" font-size="14" font-weight="700" fill="#1E4A64" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：安南區Sicao。大眾廟旁搭船進Green Tunnel（Zhufagang），兩邊是mangroves；東邊是Reserve的水池，Winter很多候鳥；南邊是mudflat和Yanshui Creek口；Sicao Fort在School旁。
+// 「Winter」水池裡很多候鳥（地圖一開始的樣子）；「Summer」高蹺鴴在這裡生寶寶
+var STOPS=[{lv:1,n:'Temple',x:140,y:130,k:'temple'},{lv:2,n:'Tunnel',x:330,y:200,k:'tunnel'},{lv:3,n:'Kandelia',x:540,y:150,k:'prop'},{lv:4,n:'Mudflat',x:600,y:340,k:'mud'},{lv:5,n:'Reserve',x:400,y:430,k:'pond'},{lv:6,n:'Fort',x:160,y:440,k:'fort'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='temple')return t+temple(0,6,1.1)+'</g>';
+  if(s.k==='tunnel')return t+'<path d="M-34 14Q-30 -26 0 -28Q30 -26 34 14" fill="none" stroke="'+MG+'" stroke-width="14" stroke-linecap="round"/><rect x="-26" y="8" width="52" height="10" rx="5" fill="#6EAFD0"/><path d="M-10 12H10L6 16H-6Z" fill="#B89060"/></g>';
+  if(s.k==='prop')return t+mangrove(0,22,1.1,false)+prop(-8,-2,.7)+prop(4,0,.7)+prop(14,-4,.6)+'</g>';
+  if(s.k==='mud')return t+'<ellipse cy="10" rx="36" ry="12" fill="#9A8466"/><circle cx="-14" cy="10" r="3" fill="#5A4A38"/><circle cx="16" cy="12" r="3" fill="#5A4A38"/>'+crab(-4,6,1)+skipper(20,0,.7,-1)+'</g>';
+  if(s.k==='pond')return t+'<ellipse cy="6" rx="38" ry="16" fill="#6EAFD0"/>'+duck(-16,6,.9)+duck(2,10,.9,-1)+duck(18,4,.8)+'</g>';
+  return t+'<rect x="-34" y="-12" width="68" height="26" fill="#B8AE9C" stroke="#7A6E5E" stroke-width="1.4"/><circle cx="-18" cy="0" r="5" fill="#4A4038"/><circle cx="0" cy="0" r="5" fill="#4A4038"/><circle cx="18" cy="0" r="5" fill="#4A4038"/>'+
+    '<path d="M-30 -12Q-26 4 -32 14M24 -12Q32 2 28 14" stroke="#7A5A3E" stroke-width="2.4" fill="none"/><circle cx="30" cy="-20" r="12" fill="'+MG+'"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#D8D2A4"/>';
+  // 海（西邊）、Yanshui Creek（南邊）
+  h+='<path d="M-400 -300H-20Q20 100 -10 300Q20 500 -30 900H-400Z" fill="'+WATER+'"/>';
+  h+='<path d="M-400 560Q200 520 400 560Q620 600 1200 540V900H-400Z" fill="'+WATER+'"/>';
+  // Reserve的水池
+  [[300,370,220,120],[560,410,200,110],[640,40,220,150]].forEach(function(p){h+='<rect x="'+p[0]+'" y="'+p[1]+'" width="'+p[2]+'" height="'+p[3]+'" rx="10" fill="#9CCCDE" stroke="#E2DCB4" stroke-width="6"/>'});
+  // mudflat
+  h+='<ellipse cx="610" cy="330" rx="110" ry="46" fill="#B8A07E"/>';
+  // Zhufagang（Green Tunnel）：從大眾廟往東南，兩邊mangroves
+  h+='<path d="M120 170Q240 170 330 210Q440 250 560 230Q700 210 860 250" stroke="#6EAFD0" stroke-width="22" fill="none" stroke-linecap="round"/>';
+  h+='<g id="mg"></g>';
+  // 路、School
+  h+='<path d="M40 -300V900" stroke="#F8F2E4" stroke-width="20"/><path d="M40 300H760" stroke="#F8F2E4" stroke-width="16"/>';
+  h+='<rect x="210" y="410" width="110" height="80" rx="6" fill="#E8DCC0" stroke="#B8A888" stroke-width="2"/><text x="265" y="476" font-size="13" fill="#6A5A4A" text-anchor="middle">School</text>';
+  // 走過的路
+  h+='<path d="M140 130Q240 160 330 200Q440 200 540 150Q640 240 600 340Q500 420 400 430Q280 460 160 440" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  h+='<g id="past"><g id="frPast"></g><text x="430" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="#9CCCDE" stroke-width="4" paint-order="stroke">Summer: stilts raise chicks</text></g>';
+  h+='<g id="now"><g id="frNow"></g><text x="430" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="#9CCCDE" stroke-width="4" paint-order="stroke">Winter: birds fly in from the north</text></g>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||'#D8D2A4')+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Sicao',110,300,30,'#6C2024');
+  h+=T('Sicao, Annan District',110,322,14,'#8A7A70');
+  h+=T('Zhufagang',450,268,14,'#2E5A74');
+  h+=T('Yanshui Creek',560,590,14,'#2E5A74',WATER);
+  h+=T('Taiwan Strait',-90,200,14,'#2E5A74',WATER);
+  h+='<g transform="translate(780 330)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',430,640,12,'#8A7A70',WATER);
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var r=rnd(43),m='',p='',q='';
+  function free(x,y){return STOPS.every(function(s){return Math.abs(s.x-x)>56||Math.abs(s.y-y)>60})}
+  // Zhufagang兩邊的mangroves
+  for(var k=0;k<34;k++){var t=k/33,x=120+t*740,y=t<.28?170+t/.28*40:t<.6?210+(t-.28)/.32*20:230+(t-.6)/.4*20;
+    [-24,24].forEach(function(o){var yy=y+o+(r()-.5)*6;if(free(x,yy))m+=mangrove(x+(r()-.5)*10,yy+16,.62+r()*.2)})}
+  map.querySelector('#mg').innerHTML=m;
+  // Winter：水池裡很多鴨子和黑琵；Summer：高蹺鴴（黑白、紅色長腳）
+  [[300,370,220,120],[560,410,200,110],[640,40,220,150]].forEach(function(P){
+    for(var n=0;n<14;n++){var x=P[0]+20+r()*(P[2]-40),y=P[1]+24+r()*(P[3]-36);if(!free(x,y))continue;
+      q+=r()<.85?duck(x,y,.8,r()<.5?1:-1):spoon(x,y+4,.7);
+      if(n%3===0)p+='<g transform="translate('+f1(x)+' '+f1(y)+')"><path d="M-2 0L-1 -10M2 0L1 -10" stroke="#E0506A" stroke-width="1.2"/><ellipse cy="-13" rx="7" ry="3.6" fill="#fff"/><path d="M-7 -13Q0 -17 6 -14" stroke="#2A2020" stroke-width="2.4" fill="none"/><circle cx="7" cy="-16" r="2.6" fill="#fff" stroke="#2A2020" stroke-width=".8"/><path d="M9 -16H15" stroke="#2A2020" stroke-width="1"/></g>'}});
+  map.querySelector('#frPast').innerHTML=p;
+  map.querySelector('#frNow').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'Tunnel Mission',h:'Winter in Sicao',
+   html:'<p><b>Sicao</b> in Annan has wetlands full of <b>mangroves</b>. Each winter, flocks of <b>ducks and geese</b> fly south to this wildlife refuge. Look for the <b>black-faced spoonbill</b> too!</p><p>Taking a boat near the <b>Sicao Dazhong Temple</b>, one can pass through the <b>Green Tunnel</b> formed by the mangroves.</p><p class="task">Ride through the Green Tunnel with your boat guide. Then visit the mudflats, wildlife refuge and old fort. Earn a stamp for each level!</p>',
+   after:'<p class="note">In the upper right corner of the map, you can switch between <b>winter/summer</b> to see the different birds in the reserve.<br>When observing birds, you should speak in a low voice and not get too close to them; do not feed them or throw anything at them.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Temple',h:'Buckle your life jacket',
+   html:'<p>The place where one can take the boat is next to the <b>Dazhong Temple of Sicao</b>. The Dazhong Temple is dedicated to the worship of the <b>Marshal Zhenhai</b>, who is commonly referred to as the <b>General Dajiangye</b> by locals.</p><p>Before boarding the ship, you must first put on a life jacket and wear a sun hat to protect yourself from the sun. Make sure to fasten the clips on the life jacket securely to prevent it from coming loose.</p><p class="note">In the temple, you should speak in a quiet voice and not disturb those who are praying.</p><p class="note">For grown-ups: See Tainan Tourism Network’s entry on “Sicao Dazhong Temple” (the main deity enshrined here is Marshal Zhenhai; it is said that his original name was Chen You. He made a living by transporting goods using ox carts and possessed immense strength—once, he single-handedly pushed a stranded government ship back into the sea. Dazhong Temple serves as the starting point for boat trips along the Sicao Green Tunnel), as well as the Tainan Tourism Network’s blog post (it is necessary to put on life jackets and straw hats before setting off; the round trip takes about 30 minutes). The shape of the buckle is based on the game illustration.</p>',
+   task:'Drag the left end of each strap into the buckle on the right. Fasten all three until they click!',game:'vest',stamp:['vest','Life jacket'],
+   win:'All 3 buckles are securely fastened; we can board the ship now!',
+   why:['Who was Marshal Zhenhai?','<b>According to legend,</b> his name was <b>Chen You.</b> In the past, he used an ox cart to help people transport goods in the prefecture city. <b>He was extremely strong,</b> and once single-handedly pushed an official ship that had gotten stuck on the beach <b>back into the sea.</b> Later, people built a temple to worship him and asked him to bless the people living in the Taijiang area.'],
+   q:{t:'What should you do before getting on the boat?',o:['Put your hand into the water.','Put on a life jacket and fasten the buckles','Stand by the edge of the boat'],a:1,hint:'Think about what I just did for that auntie.',
+      e:'That’s right! First, put on the <b>life jacket</b> and fasten all the buttons.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Tunnel',h:'Find the Green Eye',
+   html:'<p>The ship sailed into the <b>Zhufagang</b>. The <b>mangroves</b> on both sides extended towards the center, their branches and leaves interlacing to form a <b>Green Tunnel</b>.</p><p>When the water surface is calm, it reflects another patch of mangroves. Seen from a certain perspective, the trees and their reflections combine to form a shape that resembles either a <b>eye</b> or <b>lips</b>; some people call it the <b>Green Eye</b>, while others refer to it as the <b>Angel’s Kiss</b>.</p><p class="note">Do not stand up while on the boat, and do not extend your hands outside the boat.</p><p class="note">For grown-ups: See Tainan Tourism Network’s entry “Sicao Green Tunnel”: The mangroves on both sides grow towards the center, forming a semicircular green canopy; the water surface reflects another patch of mangroves, which some call the “Angel’s Kiss” while others refer to it as the Green Eye; mudskippers and fiddler crabs can be seen here. The two layers of trees must align perfectly to observe this phenomenon – this is a simplified game model.</p>',
+   task:'Drag left or right to move the boat. Stop when the near and distant trees line up to form the <b>Green Eye</b>.',game:'eye',stamp:['eye','Green Eye'],
+   win:'I see it! The trees and their reflections combine to form a huge green eye.',
+   why:['Why does the water surface reflect the trees?','Inside the Green Tunnel, there are <b>no big waves</b>; the water surface is completely flat, like a <b>mirror</b> that reflects the trees above upside down. When the wind is strong or the boat moves fast, the water surface shakes, and the reflections become distorted.'],
+   q:{t:'What grows to form the Green Tunnel?',o:['mangroves','bamboo','sugar cane'],a:0,hint:'Look at the first paragraph of the card.',
+      e:'That’s right! They are formed by the growth of <b>mangroves</b> on both sides.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Kandelia',h:'Plant a mangrove sprout',
+   html:'<p>Sicao consists of <b>four types of mangroves</b>: <b>kandelia</b>, <b>red mangrove</b>, <b>sea gooseberry</b>, and <b>leatherwood</b>.</p><p>The kandelia is quite unique: before the seeds fall to the ground, they first grow into long propagules, resembling a pen, measuring about 15 to 20 centimeters in length. In the southern regions, they mature around winter, and once ripe, they simply fall off when pulled.</p><p class="note">Both the mangroves and the propagules in the area are under protection; do not pick or pull them.</p><p class="note">For grown-ups: See Taiwan Forestry’s 2006 report by Fan Gui-zhu, “Mangrove Planting Techniques Suitable for Taiwan”: Along the western coast, there are four species of kandelia, red mangrove, sea gooseberry, and Aegiceras argenteum. The propagule of the kandelia is about 15 to 20 centimeters in length and can be easily detached by gentle pulling. It matures in the southern regions from December to January of the following year. During seedling raising, the insertion depth should be about one-third of the length of the propagule; lateral roots will emerge in about 1 week, and the leaves will unfold in 2 weeks. Helping with planting the seedlings is simply for the game illustration.</p>',
+   task:'Drag a <b>propagule</b> down from the tree and plant it upright in the mud. Plant three with room between them.',game:'prop',stamp:['prop','Sprout planted'],
+   win:'All three propagules have stood upright! In two weeks, leaves will begin to grow.',
+   why:['Why is it called a propagule?','For most seeds, they need to fall into the soil before they can germinate. However, the seeds of the kandelia germinate and grow into small sprouts while still remaining on the <b>mother plant</b>, just like a baby growing inside its mother’s womb. Therefore, this process is called <b>viviparity</b>. Once the seeds fall to the ground and take root in the mud, they can grow rapidly.'],
+   q:{t:'What does a young kandelia plant look like while it hangs from the tree?',o:['A ball','A single leaf','A pen'],a:2,hint:'Just think about its name: the “water pen” kid.',
+      e:'That’s right! Like a long <b>pen</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Mudflat',h:'One, two, three, freeze!',
+   html:'<p>At low tide, a <b>mudflat</b> appears beside the mangroves. Each little hole is a home for a <b>fiddler crab</b>. Can you spot a <b>mudskipper</b> hopping by?</p><p>Male fiddler crabs have a <b>particularly large white pincer</b> that they often raise and wave around. They are also very <b>timid</b> and will hide in their burrows at the slightest sign of movement.</p><p class="note">The mudflat is very soft, so don’t walk on it; just stand on the path or by the shore and watch quietly.</p><p class="note">For grown-ups: See Public Television Taiwan 2026 (National Chung Hsing University published a list of dry-season fiddler crab behaviors in Taiwan: Male crabs have large, white chelae, and waving them demonstrates their health; during courtship, they wave their chelae around the female crab; in fights, they raise their chelae high). Tainan Tourism Network also mentions that mudskippers and fiddler crabs can be seen along the Green Tunnel. It was not possible to determine which species of fiddler crabs are found in Sicao; crabs hide when they see movement, and the figures of one, two, or three people made of wood are used for the game illustration purposes.</p>',
+   task:'Hold to walk. Let go to freeze when the crab raises its eyes! Reach the flag to see the <b>fiddler crab</b> up close.',game:'crab',stamp:['crab','Crab spotted'],
+   win:'We’ve reached the area marked by the small flag! The fiddler crab isn’t scared at all and is still waving its pincers vigorously.',
+   why:['Why does the fiddler crab wave its pincers?','The male fiddler crab waves its large pincers, as if to say: “<b>This is my territory</b>!“ This action is also intended to <b>attract female crabs</b>, proving its strength and health. During fights, it will also raise its pincers high into the air.'],
+   q:{t:'What stands out about a male fiddler crab?',o:['Can fly','It has a shell on its back for protection','One claw is huge'],a:2,hint:'Take a look at what it says on the card about that white thing.',
+      e:'That’s right! The male crab has a particularly large <b>white claw</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Reserve',h:'How many ducks?',
+   html:'<p>We arrived at the pond in the <b>Sicao Wildlife Reserve</b>. In winter, many <b>migratory birds</b> fly from the north to Sicao for the winter. According to the survey in winter 2024, the number of <b>ducks and geese</b> in Sicao had increased.</p><p>There are too many birds; it’s impossible to count them one by one. You can first count how many are in <b>one small area</b>, and then figure out how many areas there are in total. This way, you can estimate <b>roughly</b> how many birds there are.</p><p class="note">When observing birds, you should speak in a low voice, not get too close to them, and certainly not feed them.</p><p class="note">For grown-ups: See the Tainan Tourism Website: The Sicao Wildlife Reserve, covering an area of 515.1 hectares, serves as an important wintering and migratory habitat for ducks and geese. According to a survey conducted in 2024 by the Wildlife Society commissioned by the Bureau of Quarantine, the population of ducks and geese in Sicao has increased. Migratory birds usually first arrive at wetlands such as Guandu, Gaogu, Sicao, and Yilan before spreading further. (CNA 2025) The black-faced spoonbill can also be found in the Sicao Nature Reserve. The number of ducks in the pond is merely a figure from the game’s graphics; it does not represent an actual survey result.</p>',
+   task:'Tap each duck in the <b>yellow box</b> to count it. Then estimate how many ducks are in the whole pond.',game:'count',stamp:['duck','Birds counted'],
+   win:'That’s right! There are 8 in one grid, so there are about 48 in 6 grids.',
+   why:['Why do migratory birds come to Sicao in winter?','Winters in the north are <b>very cold</b>; the water <b>freezes</b>, and birds have no food to find. In winter, Sicao is relatively warmer. Pools and mudflats are full of small fish, shrimps, and insects, so migratory birds come here to <b>overwinter</b> before flying back to the north in spring.'],
+   q:{t:'How can you estimate the number of birds when there are too many to count?',o:['Count birds in one square, then estimate the total','Just pick any random number.','Gather the birds together'],a:0,hint:'Think about how you just calculated it.',
+      e:'That’s right! First, count the <b>small squares</b>, and then count the entire area to get an approximate idea of how many there are.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Fort',h:'Look through a cannon port',
+   html:'<p>Finally, we arrived at the <b>Sicao Fort</b>. It was built during the <b>Opium Wars</b> of the Qing dynasty, around <b>1840</b>. Together with the <b>Anping Fort</b> on the opposite side, they served to monitor ships entering and leaving the <b>Taijiang</b>.</p><p>The exterior wall of the gun platform is made of <b>granite</b>, and there are <b>13 circular cannon ports</b> on the wall. Currently, the gun platform is located next to <b>Zhenhai Elementary School</b> and is surrounded by the <b>roots of banyan trees</b>, having become part of the school’s perimeter wall.</p><p class="note">The gun emplacement is located next to the school, so it is necessary to maintain silence during class hours; do not climb the walls.</p><p class="note">For grown-ups: See the Tainan Tourism Website: Sicao Artillery Fort. It was built during the Opium Wars in the Daoguang reign and, together with the Heping Fort, served to protect Heping and Taijiang from both sides. Later, granite was used for the exterior walls, while cobblestones were used for the interior walls. There are 13 circular cannon ports on the wall; Now it is covered by the roots of banyan trees and has become part of the wall surrounding Zhenhai Primary School. The view seen through the cannon port was simply a simplified game model. No government information could be found regarding the grading of this historic site, and this information is not mentioned in the game either.</p>',
+   task:'Tap a <b>cannon port</b> to look through it. Find the one facing the harbor entrance where ships sail in.',game:'fort',stamp:['fort','Harbor safe'],
+   win:'Found it! This cannon port faces the sea entrance, so it can be seen as soon as the ship enters.',
+   why:['Why build gun emplacements?','In the past, large ships had to sail from <b>Haikou</b> into Taijiang and then reach the prefectural city. During that period, the <b>Opium Wars</b> were taking place, and there was concern that foreign ships might invade. Therefore, gun batteries were built on both sides of Haikou, <b>one on the left and one on the right</b>, so that any incoming ships could be detected immediately.'],
+   q:{t:'Which fort guarded Taijiang from the other side, opposite Sicao Fort?',o:['An impregnable fortress','Anping Fort','Red Fort'],a:1,hint:'Look at the first paragraph of the card.',
+      e:'That’s right! One on the left and one on the right, together with the <b>Anping Fort</b>.'}},
+  {cam:[40,-40,740,740],kick:'Mission complete',h:'Winter in Sicao',
+   html:'<p>Put on your life jacket next to Dazhong Temple, find the Green Eye in the Green Tunnel, help the kandelia propagules take root in the mud, slowly approach the fiddler crab, count how many ducks are in the protected area, and finally view the sea from the cannon port. In winter, head to Sicao and take a boat to admire the mangroves and migratory birds!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#DFF3F8',W_SEA='#CFE6EC',W_LAND='#F1E6CC',W_MUD='#D8CCB0';
+var WORDS={
+  'mangroves':['Forests that grow in areas where mudflat, seawater, and freshwater meet. Sicao is home to a large expanse of mangroves.',mangrove(-14,0,1,true)+mangrove(14,2,.9,true)+'<path d="M-36 8H36" stroke="#6EA8BE" stroke-width="3"/>',W_SEA],
+  'ducks and geese':['They are wild ducks. In winter, flocks of them fly from the north to Sicao to spend the winter.',duck(-12,0,1,1)+duck(12,4,1,-1),W_SEA],
+  'black-faced spoonbill':['In winter, birds fly from the north; they have dark faces and beaks that resemble spoons.',spoon(0,0,1),W_SEA],
+  'Green Tunnel':['The mangroves on both sides grew together in the middle, and when a boat passed underneath, it was as if traveling through a green tunnel.','<path d="M-46 30V-4Q-46 -36 0 -36Q46 -36 46 -4V30H30V0Q30 -20 0 -20Q-30 -20 -30 0V30Z" fill="#4E8A44"/><rect x="-30" y="16" width="60" height="14" fill="#6EA8BE"/><path d="M-10 18H10L8 22H-8Z" fill="#C0583F"/>',W_SKY],
+  'General Dajiangye':['The Marshal Zhenhai worshipped at the Sicao Dazhong Temple, and everyone called him General Dajiangye.',temple(0,0,1),W_SKY],
+  'Marshal Zhenhai':['The deity worshipped at the Sicao Dazhong Temple is commonly referred to as <b>General Dajiangye</b>. According to legend, he possessed immense strength.',temple(0,0,1),W_SKY],
+  'Zhufagang':['A waterway in Sicao. By taking a boat into Zhufagang, one can pass through the Green Tunnel.','<rect x="-46" y="-6" width="92" height="20" fill="#6EA8BE"/>'+mangrove(-26,-6,.7)+mangrove(24,-6,.7)+'<path d="M-8 4H8L6 8H-6Z" fill="#C0583F"/>',W_SEA],
+  'Green Eye':['Inside the Green Tunnel, the reflections of trees and water form a shape that resembles an eye. Some people call it the Green Eye, while others refer to it as the Kiss of an Angel.','<path d="M-40 0Q0 -34 40 0Q0 34 -40 0Z" fill="#4E8A44"/><path d="M-26 0Q0 -18 26 0Q0 18 -26 0Z" fill="#BFE0EA"/><path d="M-40 0H40" stroke="#fff" stroke-opacity=".6"/>',W_SKY],
+  'kandelia':['A type of mangroves among the Sicao species. Before the seeds fall to the ground, they first develop into long <b>propagules</b>, resembling a pen in shape.',mangrove(0,0,1)+prop(-6,6,1,0)+prop(8,8,1,0),W_SEA],
+  'red mangrove':['A type of mangroves belonging to the Sicao genus, also known as red sea tamarisks, these plants have numerous roots that resemble feet.',mangrove(0,0,1,true),W_SEA],
+  'propagule':['The seeds of the kandelia first grow into sprouts on the tree, resembling a pen in shape and measuring about 15 to 20 centimeters in length. Once they fall to the ground, they take root in the mud and continue to grow.',prop(0,0,1.4,0),W_MUD],
+  'mudflat':['During low tide, the muddy areas that are exposed reveal the habitats of fiddler crabs and mudskippers.','<rect x="-46" y="0" width="92" height="30" fill="#9A8A6A"/>'+crab(-12,4,1,false,true)+skipper(16,6,1,1),W_SKY],
+  'fiddler crab':['Small crabs living on the mudflat. The males have a particularly large white pincer, which they often raise and wave around.',crab(0,0,1,true,true),W_MUD],
+  'mudskipper':['Fish living on the mudflat can jump around on the muddy surface.',skipper(0,0,1,1),W_MUD],
+  'Sicao Fort':['The fortresses built by the Qing dynasty around 1840, one on each side of the Anping Fortresses across Taijiang, served to guard the entrance and exit of Taijiang.','<path d="M-40 26V-6H40V26Z" fill="#B8B0A0" stroke="#7A7268" stroke-width="1.6"/><path d="M-40 -6H40" stroke="#8A8478" stroke-width="3"/>'+[-24,0,24].map(function(x){return '<circle cx="'+x+'" cy="8" r="6" fill="#3A3430"/>'}).join(''),W_SKY],
+  'Taijiang':['In the past, this vast inland sea to the west of Tainan served as the route for ships entering and leaving the city. Over time, due to sediment buildup, it gradually turned into land.','<rect x="-46" y="-20" width="92" height="40" fill="#7EB6CC"/><path d="M-46 -20H-20Q-30 0 -20 20H-46Z" fill="#E8D9A8"/><path d="M6 -2H22L18 4H10Z" fill="#8A5A3A"/><path d="M14 -2V-16L22 -4Z" fill="#F4ECD8"/>',W_SEA],
+  'granite':['It is a very hard type of stone, with small black and white spots on its surface. The exterior walls of the Sicao Fort are made of granite.','<path d="M-30 -18H30L36 18H-36Z" fill="#C8C4BC" stroke="#8A8680" stroke-width="1.6"/>'+(function(){var h='',r=[[-20,-8],[-6,-12],[10,-6],[22,4],[-14,6],[0,2],[14,12],[-24,12]];r.forEach(function(p,k){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2" fill="'+(k%2?'#3A3430':'#F4F0E8')+'"/>'});return h})(),W_LAND],
+  'cannon port':['The round holes on the walls of the Sicao Fort were used for firing large cannons. The Sicao Fort had a total of 13 cannon ports.','<rect x="-40" y="-30" width="80" height="60" fill="#B8B0A0"/><circle r="18" fill="#3A3430"/><circle r="12" fill="#BFE0EA"/>',W_LAND]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Sicao Green Tunnel","Sicao Green Tunnel"],["Sicao Wildlife Refuge","Sicao Wildlife Refuge"]],"1":[["Sicao Dazhong Temple","Sicao Dazhong Temple"]],"2":[["Sicao Green Tunnel","Sicao Green Tunnel"]],"5":[["Sicao Wildlife Refuge","Sicao Wildlife Refuge"]],"6":[["Sicao Fort","Sicao Fort"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-sicao';
+var NOTE='For grown-ups: To take the Sicao Green Tunnel, you need to take a boat near the Dazhong Temple in Sicao. The round-trip journey takes about 30 minutes. The boat schedules and ticket prices often change, so it is advisable to check the Tainan Tourism website before setting off. When taking the boat, make sure to wear a life jacket and a straw hat. Do not stand up or reach your hands outside the boat. When observing birds, speak in a low voice, do not get too close to them, and do not feed them. The wildlife in the mangroves and mudflat areas is under protection; therefore, do not pick or touch anything.<br>Sources: Tainan Tourism Website (Sicao Green Tunnel, Sicao Dazhong Temple, Sicao Wildlife Reserve, Sicao Fort); Columns such as “Boating in the Lagoon” and CNA reports in 2024 (increasing populations of ducks and geese in Sicao and other major wetlands, as well as migratory birds arriving first in Sicao); CNA reports in 2025 (black-faced spoonbills overwintering in the Sicao Nature Reserve); Taiwan Forestry Administration’s report by Fan Gui-zhu in 2006 (4 types of mangroves and the propagule of kandelia along Taiwan’s west coast); and CNA reports in 2026 (the catalog of tidal behaviors of ducks and geese in Taiwan by National Chung Hsing University). Whether to fasten the life jacket, align the Green Eye, insert the propagule, count the number of wooden figures one, two, three, and the number of ducks, as well as the view seen through the cannon port—all these are parts of the game illustration. Maps are schematic representations and do not reflect actual proportions.';
+
+
+var GAMES={
+  start:function(area){
+    setScene(idCard('Wild ducks','Winter visitors to Sicao',duck(146,158,4.2,1,'#8A6A4E'),[['Flat bill',266,78,214,100],['Round head',224,50,192,82],['Floats',70,104,112,140]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：把救生衣帶子的扣頭拖到扣座，喀一聲扣起來（3 條） */
+  vest:function(area,i,l){
+    var Y=[86,112,138],SK=176,C=Y.map(function(y,k){return {y:y,rx:128+k*4,ry:y+18,x:128+k*4,y2:y+18,ok:false}}),cur=null,off={x:0,y:0},done=false,n=0,pop=null;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0F2"><rect x="-400" y="168" width="1200" height="60" fill="'+WATER+'"/>'+temple(46,150,1.3)+
+      '<path d="M120 62Q100 70 98 120L94 160M200 62Q220 70 222 120L226 160" stroke="#E8B890" stroke-width="12" stroke-linecap="round" fill="none"/>'+
+      '<path d="M114 60Q160 74 206 60L214 168H106Z" fill="#F08A30" stroke="#C0601A" stroke-width="2" stroke-linejoin="round"/><path d="M146 62Q160 84 174 62" fill="#4A86B8"/>'+
+      '<path d="M110 100H210M108 126H212" stroke="#FFE070" stroke-width="3" opacity=".7"/><path d="M160 74V166" stroke="#C0601A" stroke-width="1.6"/>'+
+      '<circle cx="160" cy="36" r="20" fill="#E8B890"/><circle cx="153" cy="36" r="2" fill="#2A2020"/><circle cx="167" cy="36" r="2" fill="#2A2020"/><path d="M154 45Q160 49 166 45" stroke="#8A4A3A" stroke-width="1.6" fill="none"/>'+
+      '<path d="M118 24L160 0L202 24Z" fill="#E8D8A8" stroke="#B8A070" stroke-width="1.4"/><path d="M128 22L160 4L192 22" fill="none" stroke="#C8B080" stroke-width="1"/>';
+    Y.forEach(function(y){s+='<rect x="'+(SK-2)+'" y="'+(y-7)+'" width="20" height="14" rx="3" fill="#2A2A2A"/><rect x="'+(SK+1)+'" y="'+(y-4)+'" width="6" height="8" fill="#555"/>'});
+    s+='<g id="st"></g><g id="pp"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),stg=svg.querySelector('#st'),pp=svg.querySelector('#pp'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';C.forEach(function(c){var cx=c.ok?SK-6:c.x,cy=c.ok?c.y:c.y2;
+        h+='<path d="M112 '+c.y+'Q'+f1((112+cx)/2)+' '+f1(Math.max(c.y,cy)+(c.ok?0:10))+' '+f1(cx-8)+' '+f1(cy)+'" stroke="#2A2A2A" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+          '<path d="M'+f1(cx-10)+' '+f1(cy-6)+'H'+f1(cx+6)+'L'+f1(cx+12)+' '+f1(cy)+'L'+f1(cx+6)+' '+f1(cy+6)+'H'+f1(cx-10)+'Z" fill="#3A3A3A" stroke="#111" stroke-width="1"/>'+
+          (!c.ok&&c!==cur?'<circle cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="15" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>':'')});
+      stg.innerHTML=h;
+      pp.innerHTML=pop?'<text x="'+(SK+30)+'" y="'+(pop.y+5)+'" font-size="15" font-weight="700" fill="#DB2E27" opacity="'+f1(1-pop.t)+'">Click!</text>':'';
+      ct.innerHTML='<rect x="226" y="140" width="88" height="24" rx="12" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="270" y="157" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">Done '+n+'/3</text>';
+      bar.style.width=(done?100:n/3*90)+'%'}
+    draw();
+    function lock(c){c.ok=true;n++;pop={y:c.y,t:0};draw();
+      anim(function(dt){if(!pop)return false;pop.t+=dt*1.5;draw();if(pop.t>=1){pop=null;draw();return false}});
+      if(n>=3){done=true;draw();lvDone(area,i,l,msg,'Ka! Ka! Ka! They’re all fastened properly.');return}
+      say(msg,n===1?'Ka! One more button is fastened. Now, fasten another strap.':'Only the last one left!')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var best=null,bd=26;C.forEach(function(c){if(c.ok)return;var d=dist(p,{x:c.x,y:c.y2});if(d<bd){bd=d;best=c}});
+        if(!best){say(msg,'Hold down the <b>decrease button</b> (marked with a red dotted line) on the left.',1);return}cur=best;off={x:cur.x-p.x,y:cur.y2-p.y};draw();return}
+      if(t==='move'&&cur){cur.x=clamp(p.x+off.x,110,240);cur.y2=clamp(p.y+off.y,60,170);draw();return}
+      if(t==='up'&&cur){var c=cur;cur=null;
+        if(dist({x:c.x,y:c.y2},{x:SK-6,y:c.y})<18)lock(c);
+        else{var other=null;Y.forEach(function(y){if(y!==c.y&&dist({x:c.x,y:c.y2},{x:SK-6,y:y})<18)other=y});
+          c.x=c.rx;c.y2=c.ry;draw();if(other)say(msg,'The fasteners are misaligned! Each strap should be attached to a fastener in <b>the same row</b>.',1);else if(c.x>150)say(msg,'Align it again and drag it to the <b>black knob</b> on the right.',1)}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to fasten a buckle.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<3;k++)if(!C[k].ok){lock(C[k]);break}}});
+    later(function(){if(!done&&n===0)say(msg,'Hold down the button within the <b>red dotted circle</b> and drag it to the right until it reaches the black button socket in the same row.')},7000);
+  },
+
+  /* 第 2 關：左右拖讓船前後移一點，近的樹和遠的樹對齊，看到完整的Green Eye（停 0.8 秒） */
+  eye:function(area,i,l){
+    var B0=.62,b=.12,grab=false,x0=0,b0=0,ok=0,done=false,near=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#3E7A40"><rect x="-400" y="96" width="1200" height="140" fill="#5E8A66"/>'+
+      // 遠的樹：上面一大片，中間有一個像眼睛上半的開口；水裡是倒影
+      '<path d="M-400 -10H720V96H218Q160 30 102 96H-400Z" fill="#3E7A40"/><path d="M102 96Q160 30 218 96Z" fill="#F4F8EE"/>'+
+      '<path d="M102 96Q160 162 218 96Z" fill="#C8DCD4"/><circle cx="160" cy="96" r="13" fill="#3E7A40" opacity=".55"/><circle cx="160" cy="96" r="6" fill="#2A4A2A" opacity=".55"/>'+
+      '<path d="M-400 96H720" stroke="#fff" stroke-width="1.4" opacity=".6"/><g id="nr"></g>'+
+      '<path d="M128 190Q160 150 192 190Z" fill="#B89060" stroke="#7A5A3A" stroke-width="2"/><path d="M146 182H174" stroke="#7A5A3A" stroke-width="2"/><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),nr=svg.querySelector('#nr'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function gx(){return 160+(b-B0)*420}
+    function leafy(x1,x2,dir){var h='<path d="M'+x1+' -20H'+x2+'V210H'+x1+'Z" fill="#2E5A2E"/>',e=dir>0?x2:x1,r=rnd(dir>0?7:9);
+      for(var y=-10;y<200;y+=22)h+='<circle cx="'+f1(e+(r()-.5)*10)+'" cy="'+y+'" r="'+f1(14+r()*6)+'" fill="#2E5A2E"/>';
+      for(var y2=40;y2<180;y2+=30)h+='<path d="M'+f1(e-dir*6)+' '+y2+'Q'+f1(e+dir*10)+' '+(y2+10)+' '+f1(e+dir*4)+' '+(y2+24)+'" stroke="#6A4A32" stroke-width="2.4" fill="none"/>';
+      return h}
+    function draw(){var g=gx(),h=leafy(-400,g-70,1)+leafy(g+70,720,-1);nr.innerHTML=h;
+      var d=Math.abs(g-160),w=d<12?'It’s all sorted out now!':d<45?'It’s almost aligned…':'';
+      ct.innerHTML=w?'<rect x="110" y="6" width="100" height="24" rx="12" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="160" y="23" font-size="14" font-weight="700" fill="'+(d<12?'#3F6B2E':'#2A2020')+'" text-anchor="middle">'+w+'</text>':'';
+      bar.style.width=(done?100:clamp(1-d/260,0,1)*85)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;var d=Math.abs(gx()-160);
+      if(d<12){ok+=dt;if(ok>=.8){done=true;b=B0;draw();lvDone(area,i,l,msg,'It’s right here!');return false}}else ok=0;
+      if(d<45&&!near){near=1;say(msg,'We’re almost there! <b>Slowly</b> drag it so that the trees on both sides are exactly positioned on either side of your field of vision.')}});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){grab=true;x0=p.x;b0=b;return}
+      if(t==='move'&&grab){b=clamp(b0+(p.x-x0)/420,0,1);draw();return}
+      if(t==='up')grab=false});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Left or Right moves the boat. Press Enter to stop the boat in the right place.');
+    svg.addEventListener('keydown',function(e){if(done)return;
+      if(e.key==='ArrowLeft'){e.preventDefault();b=clamp(b-.03,0,1);draw()}else if(e.key==='ArrowRight'){e.preventDefault();b=clamp(b+.03,0,1);draw()}
+      else if(e.key==='Enter'||e.key===' '){e.preventDefault();b=B0;draw()}});
+    later(function(){if(!done&&!near)say(msg,'Hold down the finger on the screen and drag it <b>to the right</b>; the nearby trees will move accordingly.')},6000);
+  },
+
+  /* 第 3 關：從kandelia拖下propagule，直直地往下插進泥巴（歪了會倒），種 3 根、要隔開 */
+  prop:function(area,i,l){
+    var MUDY=140,H=[{x:46,y:64},{x:72,y:72},{x:98,y:62},{x:122,y:72}].map(function(q){return {x:q.x,y:q.y,used:false}});
+    var PL=[],cur=null,P={x:0,y:0},ent=null,rot=0,lx=0,done=false,n=0,fall=null;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E4EEEA"><rect x="-400" y="'+MUDY+'" width="1200" height="100" fill="'+MUD+'"/><path d="M-400 '+(MUDY+1)+'H720" stroke="#A89070" stroke-width="2"/>'+
+      '<g transform="translate(84 '+MUDY+') scale(2.3)">'+mangrove(0,0,1)+'</g>'+
+      '<path d="M150 '+(MUDY+6)+'H306" stroke="#C8B090" stroke-width="2" stroke-dasharray="5 5"/><text x="228" y="'+(MUDY+30)+'" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">Plant here</text>'+
+      '<g id="hg"></g><g id="pl"></g><g id="cu"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),hg=svg.querySelector('#hg'),pl=svg.querySelector('#pl'),cu=svg.querySelector('#cu'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var L=40;// propagule長度（遊戲圖單位）
+    function draw(){hg.innerHTML=H.map(function(q){return q.used||q===cur?'':prop(q.x,q.y,1.2)}).join('');
+      pl.innerHTML=PL.map(function(q){return prop(q.x,MUDY+12-L,1.2)+(q.leaf?'<path d="M'+q.x+' '+(MUDY-L+10)+'q-10 -8 -14 -2q6 6 14 2ZM'+q.x+' '+(MUDY-L+10)+'q10 -8 14 -2q-6 6 -14 2Z" fill="#7DB050" stroke="#4A7030" stroke-width=".8"/>':'')}).join('')+
+        (fall?'<g opacity="'+f1(1-fall.t)+'">'+prop(fall.x,fall.y,1.2,fall.t*80)+'</g>':'');
+      cu.innerHTML=cur?prop(P.x,P.y,1.2,rot):'';
+      ct.innerHTML='<rect x="226" y="6" width="88" height="24" rx="12" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="270" y="23" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">Planted '+n+'/3</text>';
+      bar.style.width=(done?100:n/3*90)+'%'}
+    draw();
+    function drop(msgT){fall={x:P.x,y:P.y,t:0};cur=null;ent=null;rot=0;draw();say(msg,msgT,1);
+      anim(function(dt){if(!fall)return false;fall.t+=dt*2;draw();if(fall.t>=1){fall=null;draw();return false}})}
+    function plant(x){var q=cur;q.used=true;PL.push({x:x});cur=null;ent=null;n++;draw();
+      if(n>=3){done=true;wait(function(){PL.forEach(function(p){p.leaf=true});draw()},500);lvDone(area,i,l,msg,'I’ve planted three of them already!');return}
+      say(msg,n===1?'Stand still! When a propagule is inserted into the mud, it will quickly develop roots. Plant another one, <b>keeping some distance</b> between them.':'Excellent! Now plant the last one.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var best=null,bd=24;H.forEach(function(q){if(q.used)return;var d=dist(p,{x:q.x,y:q.y+18});if(d<bd){bd=d;best=q}});
+        if(!best){say(msg,'Hold down a <b>propagule</b> that hangs down from the tree (it looks like a green pen).',1);return}
+        cur=best;P={x:best.x,y:best.y};lx=p.x;ent=null;rot=0;draw();say(msg,'It’s fallen down! Drag it to the mud on the right side, and then <b>push it straight down</b> to insert it.');return}
+      if(t==='move'&&cur){var tipY=p.y-6+L;
+        if(ent===null){rot=clamp((p.x-lx)*3,-30,30);lx=p.x;P={x:p.x,y:p.y-6};
+          if(tipY>=MUDY+2){if(p.x<146){drop('It needs to be planted next to the trees, in the <b>clay on the right side</b>.');return}
+            if(PL.some(function(q){return Math.abs(q.x-p.x)<30})){drop('It’s too crowded! They need to be <b>separated a bit</b> from other seedlings.');return}
+            ent={x:p.x,y:p.y};rot=0}}
+        else{var dx=p.x-ent.x,dy=Math.max(0,p.y-ent.y);rot=clamp(dx*4,-40,40);P={x:ent.x+dx,y:MUDY+2-L+Math.min(10,dy*.4)};
+          if(Math.abs(dx)>8){drop('It’s tilted; the seedling is falling down! You need to insert it <b>straight down</b>, not to the side.');return}
+          if(dy>=24){plant(ent.x);return}}
+        draw();return}
+      if(t==='up'&&cur){if(ent)drop('It hasn’t been inserted properly yet! You need to insert it <b>deeper</b>, about one-third of the way in.');else drop('It needs to be inserted into <b>the mud</b>.')}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to plant a mangrove sprout.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<4;k++)if(!H[k].used){cur=H[k];plant(170+n*50);break}}});
+    later(function(){if(!done&&n===0&&!cur)say(msg,'Hold down a <b>propagule</b> under the tree, drag it to the top of the mud on the right side, and then <b>pull it straight down</b>.')},7000);
+  },
+
+  /* 第 4 關：一二三木頭人：按住往前走，fiddler crab眼睛豎起來看的時候要放開 */
+  crab:function(area,i,l){
+    var X=34,GO=196,hold=false,watch=false,hide=0,t0=0,nx=2.6,wt=0,done=false,wave=0,caught=0,warn=0,jump=0;
+    var CR=[{x:228,y:136},{x:262,y:156},{x:292,y:132},{x:246,y:172}];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E2ECE4"><rect x="-400" y="92" width="1200" height="140" fill="#9A8466"/>';
+    for(var k=0;k<8;k++)s+=mangrove(k*44,96,.9);
+    s+='<path d="M-400 93H720" stroke="#B8A080" stroke-width="2"/>';
+    CR.forEach(function(c){s+='<ellipse cx="'+c.x+'" cy="'+(c.y+4)+'" rx="7" ry="3.4" fill="#4A3A2A"/>'});
+    s+='<path d="M'+GO+' 176V138" stroke="#8A6A3A" stroke-width="2"/><path d="M'+GO+' 138L'+(GO+18)+' 144L'+GO+' 150Z" fill="#DB2E27"/><g id="cr"></g><g id="me"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),crg=svg.querySelector('#cr'),me=svg.querySelector('#me'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';if(!hide)CR.forEach(function(c,k){h+=crab(c.x,c.y,1.25,!watch&&(Math.floor(wave*2+k)%2===0),watch)});
+      h+=skipper(150+Math.sin(wave)*8,150-Math.max(0,Math.sin(jump*3))*10,1,1);
+      if(watch&&!hide)h+='<rect x="226" y="98" width="72" height="22" rx="11" fill="#DB2E27"/><text x="262" y="114" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Freeze!</text>';
+      crg.innerHTML=h;
+      me.innerHTML=person(X,170,1.1,'#4A86B8',{hat:true})+(hold&&!watch?'<text x="'+X+'" y="104" font-size="13" font-weight="700" fill="#3F6B2E" text-anchor="middle">Go…</text>':'');
+      bar.style.width=(done?100:clamp((X-34)/(GO-30-34),0,1)*90)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;t0+=dt;wave+=dt*2;jump+=dt;if(t0<1.2){draw();return}
+      if(hide>0){hide-=dt;if(hide<=0){hide=0;say(msg,'The fiddler crabs slowly crawled out again. Let’s try one more time: when they <b>are looking</b>, the finger must be released.')}draw();return}
+      wt-=dt;if(watch&&wt<=0){watch=false;nx=1.6+Math.random()*1.8}
+      if(!watch){nx-=dt;if(nx<=0){watch=true;wt=1.4}}
+      if(hold){if(watch){if(wt<1.15){hide=1.8;watch=false;X=Math.max(34,X-36);caught++;nx=2.4;say(msg,'Oh no, the fiddler crabs saw you moving and <b>hid inside their holes</b>! Step back a bit and wait for them to come out.',1)}}
+        else X+=26*dt}
+      if(X>=GO-30){X=GO-30;done=true;hold=false;watch=false;draw();lvDone(area,i,l,msg,'We’re here! The fiddler crab is right in front of us, waving its pincers vigorously.');return false}
+      if(watch&&!warn&&!hold){warn=1;say(msg,'That’s great! You didn’t move at all while they were watching.')}
+      draw()});
+    drag(svg,function(t){if(done)return;if(t==='down')hold=true;if(t==='up')hold=false});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to walk to the flag.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'){e.preventDefault();X=GO-30}});
+    later(function(){if(!done&&X<40)say(msg,'If you <b>hold down</b> the finger on the screen, the image will move forward.')},6000);
+  },
+
+  /* 第 5 關：先點數黃色框框那一格的鴨子，再估算整個水池大約有幾birds */
+  count:function(area,i,l){
+    var CX=110,CY=20,CW=100,CH=78,D=[{x:126,y:36},{x:160,y:36},{x:194,y:36},{x:143,y:60},{x:177,y:60},{x:126,y:84},{x:160,y:84},{x:194,y:84}],seen=[],done=false,asked=false;
+    var r=rnd(17),OT='';
+    for(var cx=0;cx<3;cx++)for(var cy=0;cy<2;cy++){if(cx===1&&cy===0)continue;var x0=10+cx*CW,y0=20+cy*CH;
+      for(var k=0;k<8;k++){var px=x0+16+(k%3)*32+(r()-.5)*8+(k>5?16:0),py=y0+16+Math.floor(k/3)*24+(r()-.5)*6;OT+=duck(px,py,1.1,r()<.5?1:-1)}}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E2ECE4"><rect x="-400" y="176" width="1200" height="60" fill="#B8A888"/>'+
+      '<rect x="10" y="20" width="300" height="156" rx="10" fill="#9CCCDE" stroke="#E2DCB4" stroke-width="3"/>'+OT+
+      '<path d="M110 20V176M210 20V176M10 98H310" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 4"/>'+spoon(292,172,.8)+spoon(24,170,.8)+
+      '<rect x="'+CX+'" y="'+CY+'" width="'+CW+'" height="'+CH+'" fill="none" stroke="#F5C030" stroke-width="3.4"/><g id="dk"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),dk=svg.querySelector('#dk'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){dk.innerHTML=D.map(function(d,k){var j=seen.indexOf(k);return duck(d.x,d.y+6,1.1,k%2?-1:1)+(j>=0?'<circle cx="'+d.x+'" cy="'+(d.y-8)+'" r="8" fill="#DB2E27"/><text x="'+d.x+'" y="'+(d.y-3.6)+'" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">'+(j+1)+'</text>':'')}).join('');
+      ct.innerHTML='<rect x="214" y="150" width="96" height="24" rx="12" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="262" y="167" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">Count '+seen.length+' birds</text>';
+      bar.style.width=(done?100:(seen.length/8*60+(asked?20:0)))+'%'}
+    draw();
+    function ask(){asked=true;draw();say(msg,'There are <b>8 of them</b> in this grid. The entire pool is divided into <b>6 grids</b> by dotted lines, and each grid contains about the same number of creatures. So, how many creatures are there <b>roughly</b> in the entire pool?');
+      var box=document.createElement('div');[['About 8',0],['About 48',1],['About 800',0]].forEach(function(o){var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o[0];fastClick(b);
+        b.addEventListener('click',function(){if(done)return;if(o[1]){done=true;box.remove();draw();lvDone(area,i,l,msg,'8 individuals × 6 compartments per individual = 48 individuals in total!');}else say(msg,o[0]==='About 8'?'There are only 8 in total, and each one is just <b>one space</b> wide! The pool is divided into 6 such spaces.':'There are too many! If there are 8 in one grid, then how many are there in 6 grids?',1)});box.appendChild(b)});
+      area.insertBefore(box,msg.nextSibling);into(box)}
+    drag(svg,function(t,p){if(done||asked||t!=='down')return;
+      if(p.x<CX||p.x>CX+CW||p.y<CY||p.y>CY+CH){say(msg,'Just count the cell surrounded by the <b>yellow box</b>.',1);return}
+      var best=-1,bd=24;D.forEach(function(d,k){var dd=dist(p,d);if(dd<bd){bd=dd;best=k}});
+      if(best<0)return;if(seen.indexOf(best)>=0){say(msg,'This one has already been counted, but the <b>ones that don’t have numbers yet</b> haven’t been counted yet.');return}
+      seen.push(best);draw();if(seen.length>=8)ask();else if(seen.length===1)say(msg,'One! What should we do next? Count them one by one.')});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to count a duck.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!asked){e.preventDefault();for(var k=0;k<8;k++)if(seen.indexOf(k)<0){seen.push(k);break}draw();if(seen.length>=8)ask()}});
+    later(function(){if(!done&&!seen.length)say(msg,'Tap once on the duck inside the <b>yellow box</b>, and a number will appear on its head.')},7000);
+  },
+
+  /* 第 6 關：點cannon port從洞裡看出去，找到看得到Estuary的那一個 */
+  fort:function(area,i,l){
+    var HO=[40,100,160,220,280].map(function(x){return {x:x,y:96}}),RIGHT=3,view=-1,done=false,tried=[];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCE6E0"><rect x="-400" y="172" width="1200" height="60" fill="#A89878"/><rect x="-400" y="40" width="1200" height="136" fill="#B8B0A0"/>';
+    for(var y=40;y<176;y+=17)for(var x=-20+((y/17)%2)*14;x<330;x+=28)s+='<rect x="'+x+'" y="'+y+'" width="26" height="15" rx="2" fill="#C4BCAC" stroke="#9A9282" stroke-width="1"/>';
+    s+='<path d="M-10 40Q30 34 60 44Q110 30 170 42Q230 28 330 40" stroke="#5E8A4E" stroke-width="18" fill="none"/>';
+    HO.forEach(function(h){s+='<circle cx="'+h.x+'" cy="'+h.y+'" r="15" fill="#3A342E" stroke="#7A7262" stroke-width="3"/>'});
+    s+='<path d="M14 42Q4 100 18 176M70 44Q84 110 62 176M134 42Q120 70 128 120M262 40Q252 120 270 176M306 40Q318 100 300 150" stroke="#7A5A3E" stroke-width="4" fill="none"/>'+
+      '<path d="M190 42Q200 80 186 110" stroke="#7A5A3E" stroke-width="3" fill="none"/><g id="hl"></g><g id="vw"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),hl=svg.querySelector('#hl'),vw=svg.querySelector('#vw');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var NAME=['Banyan roots','Schoolyard','Fish pond','Estuary','mangroves'];
+    function scene(k){var g='';
+      if(k===0)g='<rect x="60" y="0" width="200" height="190" fill="#6A5A40"/><path d="M80 0Q100 90 70 190M130 0Q110 100 150 190M190 0Q210 80 180 190M240 0Q220 100 250 190" stroke="#8A6A48" stroke-width="12" fill="none"/>';
+      else if(k===1)g='<rect x="60" y="0" width="200" height="190" fill="#CFE6F2"/><rect x="60" y="110" width="200" height="80" fill="#C8A878"/><path d="M90 150H240" stroke="#fff" stroke-width="2"/>'+person(130,150,1,'#E8A040')+person(170,154,1,'#4A86B8',{dir:-1})+'<rect x="200" y="60" width="50" height="50" fill="#F2E6D0" stroke="#B8A888"/>';
+      else if(k===2)g='<rect x="60" y="0" width="200" height="190" fill="#DDEBF0"/><rect x="60" y="100" width="200" height="90" fill="#8EC5E0"/><path d="M60 100H260" stroke="#C8B890" stroke-width="5"/><path d="M110 130l8 -6l8 6M180 150l8 -6l8 6" stroke="#fff" stroke-width="2" fill="none"/>';
+      else if(k===3)g='<rect x="60" y="0" width="200" height="190" fill="#E2F0F6"/><rect x="60" y="96" width="200" height="94" fill="#6EAFD0"/><path d="M60 96Q100 92 130 96M200 96Q230 90 260 94" stroke="#C8B890" stroke-width="6"/>'+
+        '<path d="M150 120L176 120L170 128H156Z" fill="#8A5A3A"/><path d="M162 120V92L178 116Z" fill="#FFF8EC" stroke="#8A7A70"/><rect x="214" y="80" width="28" height="12" fill="#B8B0A0"/><text x="228" y="74" font-size="11" fill="#2A2020" text-anchor="middle">Anping</text>';
+      else g='<rect x="60" y="0" width="200" height="190" fill="#DDEDE4"/><rect x="60" y="120" width="200" height="70" fill="#6EAFD0"/>'+mangrove(110,124,1.4)+mangrove(170,126,1.6)+mangrove(230,124,1.3);
+      return '<defs><clipPath id="pc"><circle cx="160" cy="92" r="70"/></clipPath></defs><circle cx="160" cy="92" r="78" fill="#3A342E"/><g clip-path="url(#pc)">'+g+'</g>'+
+        '<rect x="104" y="158" width="112" height="26" rx="13" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="160" y="176" font-size="15" font-weight="700" fill="#2A2020" text-anchor="middle">View '+NAME[k]+'</text>'}
+    function draw(){hl.innerHTML=tried.map(function(k){return k===RIGHT?'':'<path d="M'+(HO[k].x-6)+' '+(HO[k].y-6)+'L'+(HO[k].x+6)+' '+(HO[k].y+6)+'M'+(HO[k].x+6)+' '+(HO[k].y-6)+'L'+(HO[k].x-6)+' '+(HO[k].y+6)+'" stroke="#DB2E27" stroke-width="3"/>'}).join('');
+      vw.innerHTML=view>=0?scene(view):'';bar.style.width=(done?100:tried.length/5*60)+'%'}
+    draw();
+    function look(k){view=k;if(tried.indexOf(k)<0)tried.push(k);draw();
+      if(k===RIGHT){done=true;lvDone(area,i,l,msg,'We can see Haikou now! And we can also make out Anping on the other side.');return}
+      say(msg,'You can see '+NAME[k]+'. Tap to go back and try another opening.',1)}
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      if(view>=0){view=-1;draw();return}
+      var best=-1,bd=26;HO.forEach(function(h,k){var d=dist(p,h);if(d<bd){bd=d;best=k}});
+      if(best<0){say(msg,'Point at the <b>round cannon port</b> on the wall and look through it.',1);return}
+      look(best)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to look through the next cannon port.');
+    var kk=0;svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();if(view>=0){view=-1;draw()}else look(kk++%5)}});
+    later(function(){if(!done&&!tried.length)say(msg,'Tap a <b>cannon port</b> and see what you can see through it.')},6000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

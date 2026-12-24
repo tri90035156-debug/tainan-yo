@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Strawberry Mission · Fruit of Tainan</title>
+<meta name="description" content="Join an aunt who grows strawberries in Shanhua. In summer, root the baby plants from the runners in pots. In September, plant them on high beds and lay down straw. Pull off the petals to watch a strawberry grow, snap ripe ones upward to pick them, pack them in boxes, and find “Dahu in the north, Shanhua in the south” on a map of Taiwan.">
+<link rel="canonical" href="https://tainanyo.tw/en/strawberry.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/strawberry.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/strawberry.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/strawberry.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/strawberry.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/strawberry.html">
+<meta property="og:title" content="Strawberry Mission · Fruit of Tainan">
+<meta property="og:description" content="Join an aunt who grows strawberries in Shanhua. In summer, root the baby plants from the runners in pots. In September, plant them on high beds and lay down straw. Pull off the petals to watch a strawberry grow, snap ripe ones upward to pick them, pack them in boxes, and find “Dahu in the north, Shanhua in the south” on a map of Taiwan.">
+<meta property="og:image" content="https://tainanyo.tw/img/strawberry.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Strawberry Mission · Fruit of Tainan">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Strawberry Mission","url":"https://tainanyo.tw/en/strawberry.html","description":"Join an aunt who grows strawberries in Shanhua. In summer, root the baby plants from the runners in pots. In September, plant them on high beds and lay down straw. Pull off the petals to watch a strawberry grow, snap ripe ones upward to pick them, pack them in boxes, and find “Dahu in the north, Shanhua in the south” on a map of Taiwan.","inLanguage":"en","image":"https://tainanyo.tw/img/strawberry.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/strawberry.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"善化（臺南市善化區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"善化區"},"geo":{"@type":"GeoCoordinates","latitude":23.1325,"longitude":120.2968}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Strawberry Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map of a strawberry farm in Shanhua"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between young plants and ripe berries"><button type="button" data-era="past" aria-pressed="false">Plants</button><button type="button" data-era="now" aria-pressed="true">Berries</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var SRED='#E0303A',SREDD='#A21E28',SWHT='#F1F0D8',LEAFC='#4E9A3A',LEAFD='#3A7A2C',SOIL='#8A6A4A';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 一顆Strawberry：st 0 白白的、1 半紅、2 紅了。(x,y) 是蒂頭；flip 蒂頭朝下
+function berry(x,y,s,st,rot){
+  var c=st===2?SRED:st===1?'#F0A0A0':SWHT,k=st===2?SREDD:st===1?'#C87070':'#C8C6A0';
+  var h='<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(rot||0)+') scale('+f1(s)+')"><path d="M0 2C-10 2 -12 10 -10 16C-7 25 -2 30 0 32C2 30 7 25 10 16C12 10 10 2 0 2Z" fill="'+c+'" stroke="'+k+'" stroke-width="1"/>';
+  if(st===1)h+='<path d="M-10 16C-7 25 -2 30 0 32C2 30 7 25 10 16Q0 20 -10 16Z" fill="'+SRED+'"/>';
+  [[-5,8],[0,7],[5,8],[-7,14],[-2,13],[3,13],[7,14],[-5,20],[0,19],[5,20],[-2,25],[2,25]].forEach(function(p){h+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx=".9" ry="1.3" fill="'+(st===0?'#C8B860':'#F4D35E')+'"/>'});
+  return h+'<path d="M0 3L-8 -1L-4 3L-9 6L-2 5L0 8L2 5L9 6L4 3L8 -1Z" fill="'+LEAFD+'"/><path d="M0 2V-6" stroke="'+LEAFD+'" stroke-width="1.6"/></g>';
+}
+// 一片三出葉
+function leaf3(x,y,s,a){var h='<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(a||0)+') scale('+f1(s||1)+')"><path d="M0 0V-14" stroke="'+LEAFD+'" stroke-width="1.4"/>';
+  [-35,0,35].forEach(function(r){h+='<ellipse cy="-21" rx="5.6" ry="8" fill="'+LEAFC+'" stroke="'+LEAFD+'" stroke-width=".6" transform="rotate('+r+' 0 -14)"/>'});return h+'</g>'}
+// 一株Strawberry（地圖上的小株）
+function splant(x,y,s,red){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">'+leaf3(-4,0,.5,-25)+leaf3(4,0,.5,25)+leaf3(0,0,.55,0);if(red)h+='<circle cx="-6" cy="2" r="2.4" fill="'+SRED+'"/><circle cx="6" cy="3" r="2.4" fill="'+SRED+'"/>';return h+'</g>'}
+function pot(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-12 -8H12L9 10H-9Z" fill="#3A3A3A"/><path d="M-13 -9H13" stroke="#2A2A2A" stroke-width="2.4"/></g>'}
+var ICON={
+  runner:'<path d="M-9 6Q-2 -8 8 2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-9" cy="6" r="3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="8" cy="2" r="2.6" fill="#fff"/>',
+  straw:'<path d="M-10 4H10M-10 8H10" stroke="#fff" stroke-width="2"/><path d="M-6 0Q-4 -8 0 -9Q4 -8 6 0" fill="none" stroke="#fff" stroke-width="2"/>',
+  flower:'<g fill="none" stroke="#fff" stroke-width="1.8"><circle cy="-6" r="3.6"/><circle cx="5.7" cy="-1.9" r="3.6"/><circle cx="3.5" cy="4.9" r="3.6"/><circle cx="-3.5" cy="4.9" r="3.6"/><circle cx="-5.7" cy="-1.9" r="3.6"/></g><circle r="2" fill="#fff"/>',
+  berry:'<path d="M0 -4C-8 -4 -9 2 -7 6C-5 10 -1 12 0 12C1 12 5 10 7 6C9 2 8 -4 0 -4Z" fill="none" stroke="#fff" stroke-width="2"/><path d="M-5 -6L0 -3L5 -6M0 -3V-10" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+  box:'<rect x="-10" y="-5" width="20" height="13" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M-3.3 -5V8M3.3 -5V8M-10 1.5H10" stroke="#fff" stroke-width="1.4"/>',
+  map:'<path d="M-2 -10Q6 -6 4 2Q2 8 -2 10Q-6 4 -5 -2Q-5 -8 -2 -10Z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="-2" cy="4" r="2" fill="#fff"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+// 開場的認Strawberry圖
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE8" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="170" width="1200" height="60" fill="#E2D2C2"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#2A2020"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F4EEE8" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="34" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#F4EEE8" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="188" font-size="14" font-weight="700" fill="#A21E28" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Shanhua的Strawberry園，北邊是Zengwen River，一raised beds一raised beds的Strawberry，還有高架的溫室；切到「Plants」看夏天的小盆苗
+var STOPS=[{lv:1,n:'New plants',x:180,y:200,k:'runner'},{lv:2,n:'Planting',x:400,y:180,k:'bed'},{lv:3,n:'Flowers',x:610,y:220,k:'flower'},{lv:4,n:'Picking',x:520,y:360,k:'pick'},{lv:5,n:'Packing',x:300,y:410,k:'box'},{lv:6,n:'Two towns',x:140,y:420,k:'map'}];
+var RIVER='M-300 60Q100 90 400 70Q700 50 1100 80';
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='runner')return t+splant(-12,4,1.4)+'<path d="M-6 6Q6 -6 16 6" stroke="'+LEAFD+'" stroke-width="1.4" fill="none"/>'+pot(18,12,.7)+splant(18,6,.8)+'</g>';
+  if(s.k==='bed')return t+'<path d="M-30 12Q0 -2 30 12Z" fill="'+SOIL+'"/><path d="M-30 12Q0 -2 30 12" stroke="#E6CF8A" stroke-width="4" fill="none"/>'+splant(-12,2,.9)+splant(10,2,.9)+'</g>';
+  if(s.k==='flower')return t+splant(0,10,1.4)+'<g transform="translate(10 -10)">'+[0,1,2,3,4].map(function(k){var a=k*1.257;return '<circle cx="'+f1(Math.cos(a)*4)+'" cy="'+f1(Math.sin(a)*4)+'" r="3.4" fill="#fff" stroke="#DDD" stroke-width=".4"/>'}).join('')+'<circle r="2.4" fill="#F4C842"/></g></g>';
+  if(s.k==='pick')return t+splant(-8,6,1.3)+berry(10,-2,.6,2)+berry(20,0,.55,2)+'</g>';
+  if(s.k==='box')return t+'<rect x="-22" y="-8" width="44" height="22" rx="3" fill="#fff" stroke="#BBB" stroke-width="1"/>'+[-14,0,14].map(function(x){return berry(x,-6,.45,2)}).join('')+'</g>';
+  return t+'<path d="M2 -24Q12 -18 10 -4Q8 8 2 16Q-6 6 -6 -6Q-6 -18 2 -24Z" fill="#9AC07A" stroke="#5E8A3A" stroke-width="1.2"/>'+berry(-2,4,.4,2)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#E8E0C4"/><g id="trees"></g>';
+  h+='<path d="'+RIVER+'" stroke="#E2D9B8" stroke-width="50" fill="none"/><path d="'+RIVER+'" stroke="#6BB7D6" stroke-width="24" fill="none"/>';
+  h+='<path d="M-400 300H1200M440 100V900" stroke="#F3EBD8" stroke-width="14"/>';
+  // Greenhouse
+  h+='<g transform="translate(680 420)"><path d="M-40 14V-6Q0 -26 40 -6V14Z" fill="#E8F4F4" fill-opacity=".85" stroke="#9AB0B8" stroke-width="1.4"/><path d="M-20 14V-14M0 14V-17M20 14V-14" stroke="#9AB0B8" stroke-width="1"/></g>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||'#E8E0C4')+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Shanhua',300,290,26,'#7A4A2E')+T('Zengwen River',620,44,17,'#2E7FA0')+T('Greenhouse',680,456,14,'#6A5E50');
+  h+='<g transform="translate(110 520)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+='<g id="past"><g id="frPast"></g>'+T('Summer: young strawberry plants grow in little pots.',420,575,15,'#6C2024')+'</g>';
+  h+='<g id="now"><g id="frNow"></g>'+T('Winter to spring: rows of red strawberries fill the farm.',420,575,15,'#6C2024')+'</g>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+24)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+24)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+34)+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function near(x,y,w,hh){return STOPS.some(function(s){return Math.abs(s.x-x)<w&&Math.abs(s.y-y)<hh})}
+function decorate(){
+  var t='',p='',q='';
+  for(var y=120;y<560;y+=30)for(var x=-20;x<840;x+=110){
+    var cx=x+50,cy=y;
+    if(near(cx,cy,90,52))continue;
+    if(Math.abs(cy-300)<24||Math.abs(cx-440)<64)continue;
+    if(Math.abs(cx-300)<60&&Math.abs(cy-284)<26)continue;
+    if(Math.abs(cx-680)<70&&Math.abs(cy-430)<44)continue;
+    if(Math.abs(cx-110)<40&&Math.abs(cy-520)<30)continue;
+    if(cy>540&&Math.abs(cx-420)<240)continue;
+    t+='<path d="M'+(cx-46)+' '+(cy+8)+'Q'+cx+' '+(cy-6)+' '+(cx+46)+' '+(cy+8)+'Z" fill="'+SOIL+'"/>';
+    for(var k=-3;k<=3;k++){q+=splant(cx+k*13,cy+3,.55,k%2===0);p+=pot(cx+k*13,cy+5,.35)+splant(cx+k*13,cy+1,.35)}
+  }
+  map.querySelector('#trees').innerHTML=t;
+  map.querySelector('#frPast').innerHTML=p;
+  map.querySelector('#frNow').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,20,680,680],kick:'Strawberry Mission',h:'Winter rubies',
+   html:'<p>As the days get cooler, <b>strawberries</b> turn red one by one in <b>Shanhua</b>, Tainan. This is Taiwan’s <b>southernmost</b> strawberry growing area. People say, “<b>Dahu in the north, Shanhua in the south.</b>”</p><p>The first berries turn red in <b>late November</b>. You can pick them until <b>April</b> of the next year.</p><p class="task">Join your <b>aunt</b> on her farm in Shanhua. Help a tiny summer plant grow a red berry you can hold. Earn a stamp at each stop!</p>',
+   after:'<p class="note">Tap <b>Plants or Berries</b> at the top right of the map to see the farm in summer or winter.<br>For grown-ups: These are working farms. Only pick berries at farms open to visitors and follow the grower’s rules.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Young plants (Apr–Aug)',h:'Guide the runners into pots',
+   html:'<p>Where do baby strawberry plants come from? In summer, a <b>mother plant</b> sends out long, thin stems called <b>runners</b>. A <b>baby plant</b> grows at the end of each one.</p><p>Your aunt puts each one in a <b>little pot</b> to grow roots. Summer heat and typhoons make this hard work.</p><p class="note">For grown-ups: At the Miaoli agricultural research station, mother plants go into pots in April. New plants form in 3 to 4 months and move to the field in September or October. Many growers raise their own plants. We’re still checking whether Shanhua growers raise or buy theirs.</p>',
+   task:'Hold the <b>baby plant</b> at the end of a runner. Drag it to an <b>empty pot</b> and let go. Plant all 4!',game:'runner',stamp:['runner','Runners in pots'],
+   win:'All 4 plants have a pot! Once they grow roots, they can move to the field.',
+   why:['Why not grow strawberries from seeds?','Plants that grow on runners are copies of the mother plant. They grow fast and give us berries that taste just as good.']},
+  {cam:[0,0,300,225],kick:'Level 2 · Planting (mid-September)',h:'Give the plants a blanket',
+   html:'<p>By mid-September, it’s cooler. Your aunt plants the young plants in <b>high rows</b> of soil called <b>raised beds</b>.</p><p>She covers each row with <b>rice straw</b>, like a blanket. Some growers use plastic sheets instead.</p><p class="note">For grown-ups: Dahu growers switched from straw on flat beds to silver-gray plastic on rounded beds. The Miaoli station also promotes straw. We’re still checking which cover is more common in Shanhua.</p>',
+   task:'Hold the <b>roll of straw</b> on the left. Drag it <b>all the way right</b>. Cover both rows!',game:'mulch',stamp:['straw','Straw in place'],
+   win:'Both rows are covered! The little plants peek out through holes in the straw.',
+   why:['Why pile the soil so high?','In heavy rain, water runs into the ditches beside each row. The roots <b>stay out of standing water</b>, so the plants are less likely to get sick.'],
+   q:{t:'Why grow strawberries on raised beds?',o:['Rain can drain away','It looks nice','They love climbing'],a:0,hint:'Where does water collect when it rains hard?',
+      e:'Right! Raised beds let water <b>drain away</b> so puddles don’t form.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Flowers (November)',h:'From flower to strawberry',
+   html:'<p>When it gets cold, <b>little white flowers</b> bloom. As the petals fall, the center of each flower, called the <b>receptacle</b>, grows big and red. That’s the part we eat!</p><p>What are those tiny dots on the outside?</p><p class="note">For grown-ups: Most strawberry varieties flower when days are short. In Taiwan’s lowlands, the growing season runs from mid-autumn to late spring.</p>',
+   task:'Hold a <b>petal</b> and <b>drag it away</b>. Remove all 5 to see a strawberry grow!',game:'petal',stamp:['flower','Watched a berry grow'],
+   win:'All the petals are gone! The center grows, turns from white to red and fills with tiny dots.',
+   why:['Where are the seeds?','The tiny dots are fruits called <b>achenes</b>. Each one holds <b>one seed</b>. The red part we eat is the flower’s enlarged <b>receptacle</b>.'],
+   q:{t:'What are the dots on a strawberry?',o:['Achenes with seeds','Sesame seeds','Tiny hairs'],a:0,hint:'Check the explanation under “Why?”',
+      e:'Right! They’re <b>achenes</b>. Each has one seed inside.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Picking (from late Nov)',h:'Snap ripe berries upward',
+   html:'<p>Picking time! Choose berries that are <b>red all over</b>. Leave the white ones to grow for a few more days.</p><p>Don’t tug. Pinch the stem and <b>bend it up</b> until it snaps. Leave a short bit of stem on the berry.</p><p class="note">For grown-ups: A common picking tip is to leave 0.5 to 1 cm of stem. Some Shanhua farms grow berries on high stands so visitors can pick them without bending over.</p>',
+   task:'Hold a <b>red berry</b> and <b>swipe up</b> to pick it. Pick <b>4 berries</b>!',game:'pick',stamp:['berry','Picked red berries'],
+   win:'You picked 4 bright red berries! The white ones are still growing. Come back in a few days.',
+   why:['Why leave the white ones?','Strawberries <b>don’t get much sweeter</b> after picking. Wait until they turn red all over on the plant for the sweetest, best-smelling berries.']},
+  {cam:[0,0,300,225],kick:'Level 5 · Packing',h:'Pack gently in one layer',
+   html:'<p>Strawberries have thin skin and bruise easily. <b>Handle them gently</b>, <b>don’t stack them</b> and move them somewhere <b>cool</b> right away.</p><p class="note">For grown-ups: University of California research shows that each extra hour outdoors after picking cuts the time strawberries stay fresh.</p>',
+   task:'Tap a <b>berry</b> in the basket on the left. Then tap an <b>empty space</b> in the box. Fill all 6 spaces, one berry in each!',game:'box',stamp:['box','Berries packed'],
+   win:'All 6 are in, with room between them. Your aunt puts the box straight in the fridge.',
+   why:['Why cool them so quickly?','Strawberries are <b>delicate</b>. In the heat, they soon go soft and spoil. Cooling them quickly keeps them fresh longer.'],
+   q:{t:'How should you pack fresh berries?',o:['One layer, then chill','Pile them up','Leave them in the sun'],a:0,hint:'Remember how thin the skin is.',
+      e:'Right! <b>Pack gently in one layer</b> and <b>cool them quickly</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Dahu and Shanhua',h:'Find Shanhua on the map',
+   html:'<p>Taiwan’s best-known strawberry town is <b>Dahu</b> in Miaoli, in the north. Shanhua is Taiwan’s <b>southernmost</b> strawberry growing area. It’s warmer there, so the berries ripen earlier.</p><p>That’s why people say, “<b>Dahu in the north, Shanhua in the south!</b>”</p><p class="note">For grown-ups: Shanhua and nearby Xinshi have a cluster of pick-your-own farms in southern Taiwan. Growers here have raised strawberries for decades.</p>',
+   task:'Drag the <b>strawberry</b> to <b>Shanhua</b> on the map of Taiwan. Look for the dotted circle in Tainan.',game:'map',stamp:['map','Found Shanhua'],
+   win:'That’s it! Shanhua in the south and Dahu in the north are both famous for strawberries.',
+   why:['Why do berries ripen earlier in Shanhua?','Shanhua is in the <b>south</b> of Taiwan. It’s <b>warmer</b> there, so strawberries grow faster and ripen sooner.'],
+   q:{t:'What are Dahu and Shanhua famous for?',o:['Growing strawberries','Two rivers','Two schools'],a:0,hint:'Which fruit was this level about?',
+      e:'Right! <b>Dahu</b> in the north and <b>Shanhua</b> in the south are both famous for <b>strawberries</b>.'}},
+  {cam:[40,20,680,680],kick:'Mission complete',h:'It all starts in summer',
+   html:'<p>You rooted runners in summer, covered raised beds with straw in September and watched a flower’s center grow into a berry. You snapped ripe berries upward, packed them gently and found Shanhua on the map. Think of your aunt in Shanhua next time you eat a strawberry!</p>',game:'end'}
+];
+
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F2E0',W_LAND='#F1E6CC';
+var WORDS={
+  'runners':['Long, thin stems that grow from the mother plant. A tiny new plant grows at the end of each one.',splant(-22,0,1)+'<path d="M-14 -2Q4 -16 22 -2" stroke="#7DA04A" stroke-width="1.4" fill="none"/>'+splant(24,0,.55),W_LAND],
+  'raised beds':['Long rows of soil piled up high. When it rains hard, water runs into the ditches beside them.','<path d="M-46 20H-34L-28 0H28L34 20H46V30H-46Z" fill="#9A7A56"/><path d="M-46 22H-34M34 22H46" stroke="#7EB8D6" stroke-width="3"/>'+splant(-12,0,.7)+splant(14,0,.7),W_SKY],
+  'rice straw':['Dry stems left after rice is harvested. They cover the soil like a blanket for the plants.','<path d="M-30 10L-26 -10M-20 10L-18 -12M-10 10L-12 -14M0 10L2 -14M10 10L12 -12M20 10L18 -10M28 10L30 -8" stroke="#D8B860" stroke-width="3" stroke-linecap="round"/><path d="M-32 2H32" stroke="#B8902E" stroke-width="3"/>',W_LAND],
+  'receptacle':['The part in the middle of a flower. After the petals fall, it grows into the part of the strawberry we eat.',berry(0,0,1,0),W_SKY],
+  'achenes':['The little dots on a strawberry. Each dot is a tiny fruit with one seed inside.',berry(0,0,1,2)+'<circle cx="0" cy="14" r="8" fill="none" stroke="#BD9558" stroke-width="1.4" stroke-dasharray="2 2"/>',W_SKY],
+  'delicate':['Soft and easy to bruise. Strawberries have very thin skin, so put them down gently.',berry(0,0,1,2),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0": [["Shanhua District", "Shanhua District, Tainan City, Taiwan"]]};
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-strawberry';
+var NOTE='For grown-ups: The illustrated map is not to scale. Visit farms open to the public and follow the grower’s rules.<br>Sources: Liberty Times (Dahu and Shanhua, southernmost growing area, mid-September planting, picking from late November to mid-April, Xiangshui strawberries and raised growing systems). National Taiwan University thesis (short days, mid-autumn to late spring production and farm-grown seedlings). Miaoli agricultural research station, Ministry of Agriculture (April potting, runners, September to October planting and the switch from straw on flat beds to plastic on rounded beds). Hong Kong Agriculture, Fisheries and Conservation Department (drainage). FoodNEXT (achenes and receptacles). UC ANR (rapid cooling after picking).';
+
+
+var GAMES={
+  start:function(area){
+    var art=leaf3(110,150,1.6,-30)+leaf3(130,150,1.7,10)+berry(160,52,3.4,2)+berry(250,118,1.4,0,-10);
+    setScene(idCard('Strawberry','Shanhua · Late Nov to Apr',art,[['Achenes',62,90,146,104],['Green cap',250,52,166,60],['Red and sweet',90,152,146,140]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：把runners尾巴的小苗拖到空盆子 */
+  runner:function(area,i,l){
+    var M={x:64,y:122},R=[{x:104,y:76},{x:112,y:100},{x:108,y:128},{x:116,y:152}],Pt=[{x:160,y:150},{x:204,y:150},{x:248,y:150},{x:226,y:96}],n=0,N=4,held=null,done=false;
+    R.forEach(function(r){r.hx=r.x;r.hy=r.y;r.in=null});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF4EC"><rect x="-400" y="166" width="1200" height="80" fill="#C9B89A"/>'+pot(M.x,M.y+18,1.6)+'<g id="mp"></g><g id="pt"></g><g id="rn"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),mp=svg.querySelector('#mp'),ptG=svg.querySelector('#pt'),rn=svg.querySelector('#rn');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    mp.innerHTML=leaf3(M.x-10,M.y+6,1.2,-30)+leaf3(M.x+8,M.y+6,1.2,25)+leaf3(M.x,M.y+6,1.3,0)+'<text x="'+M.x+'" y="'+(M.y+58)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#C9B89A" stroke-width="4" paint-order="stroke">Mother plant</text>';
+    function draw(){
+      ptG.innerHTML=Pt.map(function(p){return pot(p.x,p.y,1.1)}).join('');
+      rn.innerHTML=R.map(function(r){var mx=(M.x+r.x)/2,my=Math.min(M.y,r.y)-18;return '<path d="M'+M.x+' '+(M.y+4)+'Q'+f1(mx)+' '+f1(my)+' '+f1(r.x)+' '+f1(r.y)+'" stroke="#8A5A3A" stroke-width="1.6" fill="none"/>'+leaf3(r.x-4,r.y,.55,-25)+leaf3(r.x+4,r.y,.55,25)+leaf3(r.x,r.y,.6,0)}).join('');
+    }
+    draw();
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=null;var bd=24;R.forEach(function(r){if(r.in)return;var d=Math.hypot(p.x-r.x,p.y-(r.y-8));if(d<bd){bd=d;held=r}});if(!held)say(msg,'Hold the <b>baby plant</b> at the end of the runner.',1);return}
+      if(!held)return;
+      if(t==='move'){held.x=Math.max(20,Math.min(300,p.x));held.y=Math.max(30,Math.min(170,p.y+8));draw();return}
+      if(t==='up'){var r=held;held=null;var best=null,bd=26;Pt.forEach(function(q){if(R.some(function(o){return o.in===q}))return;var d=Math.hypot(r.x-q.x,r.y-q.y+6);if(d<bd){bd=d;best=q}});
+        if(best){r.in=best;r.x=best.x;r.y=best.y-6;n++;bar.style.width=(n/N*100)+'%';
+          if(n>=N){done=true;say(msg,'All planted!');later(function(){say(msg,l.win);finish(i)},1000)}else say(msg,'One in! '+(N-n)+' left.')}
+        else{r.x=r.hx;r.y=r.hy;say(msg,'Find an <b>empty</b> black pot.',1)}
+        draw()}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Young plants. Press Enter to put one plant in a pot.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var r=R.filter(function(o){return !o.in})[0],q=Pt.filter(function(q){return !R.some(function(o){return o.in===q})})[0];if(r&&q){r.x=q.x;r.y=q.y-6;held=r;var pp={x:q.x,y:q.y-14};held=null;r.in=q;n++;bar.style.width=(n/N*100)+'%';draw();if(n>=N){done=true;say(msg,l.win);finish(i)}}}});
+    later(function(){if(!n&&!done)say(msg,'See the baby plant at the tip of each thin <b>runner</b>? Drag it to a <b>pot</b> on the right.')},8000);
+  },
+
+  /* 第 2 關：沿著raised beds一路往右拖，把rice straw鋪滿 */
+  mulch:function(area,i,l){
+    var B=[{y:84,c:30},{y:146,c:30}],X0=30,X1=290,cur=null,done=false,n=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF2E6"><rect x="-400" y="172" width="1200" height="80" fill="#B8A07A"/>';
+    B.forEach(function(b){s+='<path d="M'+(X0-6)+' '+(b.y+18)+'Q'+(X0-6)+' '+(b.y-14)+' 160 '+(b.y-16)+'Q'+(X1+6)+' '+(b.y-14)+' '+(X1+6)+' '+(b.y+18)+'Z" fill="'+SOIL+'"/>'});
+    s+='<g id="mu"></g>';
+    B.forEach(function(b){for(var x=56;x<=270;x+=36)s+=splant(x,b.y-6,.9)});
+    s+='<g id="rl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),mu=svg.querySelector('#mu'),rl=svg.querySelector('#rl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function straw(b){if(b.c<=X0)return '';var h='<path d="M'+X0+' '+(b.y+14)+'Q'+X0+' '+(b.y-12)+' '+f1(Math.min(b.c,160))+' '+(b.y-14)+(b.c>160?'Q'+f1(b.c)+' '+(b.y-13)+' '+f1(b.c)+' '+(b.y+14):'V'+(b.y+14))+'Z" fill="#E6CF8A"/>';
+      for(var x=X0+4;x<b.c-2;x+=7)h+='<path d="M'+x+' '+(b.y+(x%14?-6:4))+'l6 '+(x%21?2:-2)+'" stroke="#C4A85E" stroke-width="1"/>';return h}
+    function draw(){mu.innerHTML=B.map(straw).join('');rl.innerHTML=B.map(function(b){if(b.c>=X1)return '';return '<g transform="translate('+f1(b.c)+' '+(b.y-2)+')"><ellipse rx="9" ry="14" fill="#D9BE70" stroke="#A88A40" stroke-width="1.2"/><ellipse rx="4" ry="6" fill="#C4A85E"/></g>'}).join('');
+      bar.style.width=f1(B.reduce(function(a,b){return a+(b.c-X0)/(X1-X0)},0)/2*100)+'%'}
+    draw();
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){cur=null;B.forEach(function(b){if(b.c<X1&&Math.abs(p.y-b.y)<26&&Math.abs(p.x-b.c)<34)cur=b});if(!cur)say(msg,'Hold the round yellow <b>roll of straw</b> and drag right.',1);return}
+      if(!cur)return;
+      if(t==='move'){if(Math.abs(p.y-cur.y)>40){say(msg,'Drag <b>straight</b> to the right along the row.',1);cur=null;return}
+        if(p.x>cur.c){cur.c=Math.min(X1,p.x);if(cur.c>=X1-16)cur.c=X1;draw();if(cur.c>=X1){cur=null;n++;if(n>=2){done=true;say(msg,'Covered!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1000)}else say(msg,'One row done! Now try the other.')}}return}
+      if(t==='up')cur=null;
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Straw. Press Enter to cover one row.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var b=B.filter(function(o){return o.c<X1})[0];if(b){b.c=X1;n++;draw();if(n>=2){done=true;say(msg,l.win);quiz(area,l,function(){finish(i)})}}}});
+    later(function(){if(!n&&!done)say(msg,'Hold the yellow <b>roll of straw</b> on the left. Drag all the way <b>right</b> without lifting your finger.')},8000);
+  },
+
+  /* 第 3 關：拖走花瓣，看receptacle長成Strawberry */
+  petal:function(area,i,l){
+    var C={x:160,y:92},P=[0,1,2,3,4].map(function(k){var a=-Math.PI/2+k*1.2566;return {a:a,x:C.x+Math.cos(a)*30,y:C.y+Math.sin(a)*30,on:1}}),n=0,held=null,done=false,grow=0,raf=0,last=performance.now();
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2F4EC"><rect x="-400" y="168" width="1200" height="80" fill="#B8A07A"/>'+leaf3(120,168,2,-35)+leaf3(200,168,2,35)+'<path d="M160 168Q150 140 160 120" stroke="'+LEAFD+'" stroke-width="3" fill="none"/><g id="ct"></g><g id="pt"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ct=svg.querySelector('#ct'),pt=svg.querySelector('#pt');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      if(done&&grow<1)grow=Math.min(1,grow+dt/2.2);
+      if(!done||grow<.05)ct.innerHTML='<circle cx="'+C.x+'" cy="'+C.y+'" r="13" fill="#F4C842"/>'+[0,1,2,3,4,5,6,7,8,9].map(function(k){var a=k*.628;return '<circle cx="'+f1(C.x+Math.cos(a)*9)+'" cy="'+f1(C.y+Math.sin(a)*9)+'" r="1.6" fill="#D9A520"/>'}).join('');
+      else{var st=grow<.4?0:grow<.75?1:2;ct.innerHTML=berry(C.x,C.y-22,1+grow*1.6,st)}
+      pt.innerHTML=P.filter(function(p){return p.on}).map(function(p){return '<ellipse cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" rx="17" ry="20" fill="#fff" stroke="#DDD6C8" stroke-width="1" transform="rotate('+f1(p.a*57.3+90)+' '+f1(p.x)+' '+f1(p.y)+')"/>'}).join('');
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function off(p){p.on=0;n++;bar.style.width=(n/5*100)+'%';
+      if(n>=5){done=true;say(msg,'All the petals are off! Watch the center grow…');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},2600)}
+      else say(msg,'One petal off! '+(5-n)+' left.')}
+    drag(svg,function(t,q){
+      if(done)return;
+      if(t==='down'){held=null;var bd=22;P.forEach(function(p){if(!p.on)return;var d=Math.hypot(q.x-p.x,q.y-p.y);if(d<bd){bd=d;held=p}});if(!held)say(msg,'Hold a white <b>petal</b>.',1);return}
+      if(!held)return;
+      if(t==='move'){held.x=q.x;held.y=q.y;if(Math.hypot(q.x-C.x,q.y-C.y)>70){var p=held;held=null;off(p)}return}
+      if(t==='up'){var p2=held;held=null;p2.x=C.x+Math.cos(p2.a)*30;p2.y=C.y+Math.sin(p2.a)*30;say(msg,'Drag it <b>a bit farther</b> to pull it off.',1)}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Strawberry flower. Press Enter to remove a petal.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var p=P.filter(function(o){return o.on})[0];if(p)off(p)}});
+    later(function(){if(!n&&!done)say(msg,'Hold a <b>white petal</b> and drag it away from the center.')},8000);
+  },
+
+  /* 第 4 關：按住紅Strawberry往上折，採下來 */
+  pick:function(area,i,l){
+    var F=[{x:70,y:104,st:2},{x:112,y:122,st:0},{x:150,y:106,st:2},{x:192,y:124,st:2},{x:230,y:104,st:1},{x:262,y:122,st:2},{x:132,y:140,st:0}],N=4,n=0,held=null,st0=null,done=false,raf=0,last=performance.now(),fly=[];
+    F.forEach(function(f){f.on=1;f.r=0});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EFF2E8"><rect x="-400" y="158" width="1200" height="100" fill="#E6CF8A"/>';
+    [[60,70,-20],[110,62,10],[160,66,-5],[210,60,15],[260,68,-10]].forEach(function(p){s+=leaf3(p[0],p[1]+30,1.5,p[2])});
+    s+='<g id="fr"></g><path d="M132 168H188L182 186H138Z" fill="#B88A55" stroke="#7A5530" stroke-width="1.2"/><g id="fl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),frG=svg.querySelector('#fr'),flG=svg.querySelector('#fl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      frG.innerHTML=F.filter(function(f){return f.on}).map(function(f){return '<path d="M'+f.x+' 84Q'+(f.x+4)+' '+(f.y-20)+' '+f.x+' '+(f.y-6)+'" stroke="'+LEAFD+'" stroke-width="1.6" fill="none"/>'+berry(f.x,f.y,1.25,f.st,f.r)}).join('');
+      fly=fly.filter(function(o){o.t+=dt/.5;return o.t<1});
+      flG.innerHTML=fly.map(function(o){var q=o.t;return berry(o.x+(160-o.x)*q,o.y+(166-o.y)*q-24*Math.sin(Math.PI*q),1.25*(1-q*.4),2)}).join('');
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function hit(p){var best=null,bd=24;F.forEach(function(f){if(!f.on)return;var d=Math.hypot(p.x-f.x,p.y-(f.y+18));if(d<bd){bd=d;best=f}});return best}
+    function take(f){f.on=0;fly.push({x:f.x,y:f.y,t:0});n++;bar.style.width=(n/N*100)+'%';
+      if(n>=N){done=true;say(msg,'All picked!');later(function(){say(msg,l.win);finish(i)},900)}else say(msg,'Snap! Got one! '+(N-n)+' left.')}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=hit(p);st0=p;if(!held)return;if(held.st<2){say(msg,held.st===0?'This one is still <b>white</b>. Give it a few more days.':'This one <b>isn’t red all over</b> yet. Give it time.',1);held=null}return}
+      if(!held)return;
+      if(t==='move'){var dy=p.y-st0.y;held.r=Math.max(-40,Math.min(0,dy*1.4));if(dy<-24){var f=held;held=null;take(f)}else if(dy>22&&!held.warn){held.warn=1;say(msg,'<b>Pulling down</b> can hurt the berry. <b>Snap it up</b>.',1)}return}
+      if(t==='up'){if(held){held.r=0;say(msg,'Bend it <b>a little farther up</b> to snap the stem.',1)}held=null}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Picking. Press Enter to pick one red strawberry.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var f=F.filter(function(o){return o.on&&o.st===2})[0];if(f)take(f)}});
+    later(function(){if(!n&&!done)say(msg,'Hold a <b>red berry</b>. Slide your finger <b>up</b> to snap it off.')},8000);
+  },
+
+  /* 第 5 關：先點一顆Strawberry，再點空格放進盒子 */
+  box:function(area,i,l){
+    var B=[{x:46,y:70},{x:72,y:78},{x:50,y:104},{x:78,y:108},{x:46,y:138},{x:74,y:140}],S=[],sel=null,n=0,N=6,done=false;
+    for(var r=0;r<2;r++)for(var c=0;c<3;c++)S.push({x:162+c*44,y:76+r*58,b:null});
+    B.forEach(function(b){b.in=null});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE8"><rect x="-400" y="168" width="1200" height="80" fill="#C9B29A"/>'+
+      '<path d="M22 54H104L96 160H30Z" fill="#B88A55" stroke="#7A5530" stroke-width="1.4"/><text x="63" y="182" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">Basket</text>'+
+      '<rect x="134" y="44" width="144" height="122" rx="6" fill="#fff" stroke="#BBB" stroke-width="1.6"/><g id="sl"></g><g id="bb"></g><text x="206" y="182" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">Berry box</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sl=svg.querySelector('#sl'),bb=svg.querySelector('#bb');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){
+      sl.innerHTML=S.map(function(q){return '<rect x="'+(q.x-19)+'" y="'+(q.y-24)+'" width="38" height="50" rx="5" fill="'+(sel&&!q.b?'#FCEAEA':'#F6F2EE')+'" stroke="'+(sel&&!q.b?'#DB2E27':'#DDD')+'" stroke-width="1.4" stroke-dasharray="'+(sel&&!q.b?'4 3':'0')+'"/>'}).join('');
+      bb.innerHTML=B.map(function(b){var x=b.in?b.in.x:b.x,y=b.in?b.in.y-16:b.y-14;return (sel===b?'<circle cx="'+x+'" cy="'+(y+16)+'" r="17" fill="none" stroke="#DB2E27" stroke-width="2.4"/>':'')+berry(x,y,1,2,b.in?0:(b.x%3-1)*20)}).join('');
+      bar.style.width=(n/N*100)+'%';
+    }
+    draw();
+    svg.addEventListener('pointerdown',function(e){if(done)return;var p=toSvg(svg,e);
+      var hb=null,bd=20;B.forEach(function(b){if(b.in)return;var d=Math.hypot(p.x-b.x,p.y-(b.y+2));if(d<bd){bd=d;hb=b}});
+      if(hb){sel=hb;draw();say(msg,'Got one! Tap an <b>empty space</b> in the box.');return}
+      var hs=null;S.forEach(function(q){if(Math.abs(p.x-q.x)<21&&Math.abs(p.y-q.y)<26)hs=q});
+      if(hs){if(!sel){say(msg,'First tap a <b>berry</b> in the basket on the left.',1);return}
+        if(hs.b){say(msg,'That spot is full! <b>Don’t stack</b> berries. Try an empty spot.',1);return}
+        hs.b=sel;sel.in=hs;sel=null;n++;draw();
+        if(n>=N){done=true;say(msg,'Box full!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},900)}else say(msg,'Nice and gentle! '+(N-n)+' left.');return}
+    });
+    svg.style.touchAction='manipulation';
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Packing. Press Enter to put one berry in the box.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var b=B.filter(function(o){return !o.in})[0],q=S.filter(function(o){return !o.b})[0];if(b&&q){q.b=b;b.in=q;n++;draw();if(n>=N){done=true;say(msg,l.win);quiz(area,l,function(){finish(i)})}}}});
+    later(function(){if(!n&&!done)say(msg,'<b>Tap a berry</b> in the basket. A red ring appears. Then <b>tap</b> an empty spot in the box.')},8000);
+  },
+
+  /* 第 6 關：把Strawberry拖到Taiwan地圖上Shanhua的位置 */
+  map:function(area,i,l){
+    var T={x:162,y:126},bx=262,by=120,held=false,done=false,off={x:0,y:0};
+    var tw='M188 14Q204 16 210 30Q214 54 210 86Q206 118 198 142Q190 164 180 180Q174 184 172 176Q164 158 156 134Q150 112 150 88Q152 60 162 40Q172 20 188 14Z';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEFF4"><rect x="-400" y="182" width="1200" height="60" fill="#DCEFF4"/>'+
+      '<path d="'+tw+'" fill="#B8D48A" stroke="#6E9A4A" stroke-width="1.6"/><path d="M196 40Q186 90 174 150" stroke="#8FB06A" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>'+
+      '<g transform="translate(176 46)">'+berry(0,-8,.5,2)+'</g><text x="136" y="46" font-size="14" font-weight="700" fill="#2E6A80" text-anchor="end">North: Dahu</text>'+
+      '<circle cx="'+T.x+'" cy="'+T.y+'" r="14" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/><text x="136" y="131" font-size="14" font-weight="700" fill="#DB2E27" text-anchor="end">Shanhua?</text>'+
+      '<text x="250" y="24" font-size="14" font-weight="700" fill="#2E6A80">Taiwan</text><g id="pin"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pin=svg.querySelector('#pin');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){pin.innerHTML=berry(bx,by-14,1.1,2)+(done?'':'<text x="'+bx+'" y="'+(by+34)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">Drag me</text>')}
+    draw();
+    function ok(){done=true;bx=T.x;by=T.y;draw();bar.style.width='100%';say(msg,'Found it!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},900)}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){if(Math.hypot(p.x-bx,p.y-(by+2))<26){held=true;off={x:p.x-bx,y:p.y-by}}else say(msg,'Hold the <b>berry</b> on the right and drag it onto the map.',1);return}
+      if(!held)return;
+      if(t==='move'){bx=p.x-off.x;by=p.y-off.y;draw();return}
+      if(t==='up'){held=false;if(Math.hypot(bx-T.x,by-T.y)<20)ok();else if(by<90&&bx>150&&bx<215)say(msg,'This is the <b>north</b>, near Dahu. Shanhua is in Tainan, in the <b>south</b>.',1);else say(msg,'Look for the red <b>dotted circle</b> in the <b>south</b>.',1)}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Map of Taiwan. Press Enter to place the strawberry in Shanhua.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();ok()}});
+    later(function(){if(!done)say(msg,'Drag the <b>berry</b> on the right into the red dotted circle in the <b>south</b> of Taiwan.')},8000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

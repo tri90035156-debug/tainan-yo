@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>塩づくりミッション · 北門・井仔脚</title>
+<meta name="description" content="井仔脚で職人と塩づくり。海水を濃くし、瓦を割って池の底を比べよう。塩をかき集めて山にしたら、塩づくりの季節を当てよう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/saltpan.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/saltpan.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/saltpan.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/saltpan.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/saltpan.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/saltpan.html">
+<meta property="og:title" content="塩づくりミッション · 北門・井仔脚">
+<meta property="og:description" content="井仔脚で職人と塩づくり。海水を濃くし、瓦を割って池の底を比べよう。塩をかき集めて山にしたら、塩づくりの季節を当てよう。">
+<meta property="og:image" content="https://tainanyo.tw/img/saltpan.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="塩づくりミッション · 北門・井仔脚">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"塩づくりミッション","url":"https://tainanyo.tw/ja/saltpan.html","description":"井仔脚で職人と塩づくり。海水を濃くし、瓦を割って池の底を比べよう。塩をかき集めて山にしたら、塩づくりの季節を当てよう。","inLanguage":"ja","image":"https://tainanyo.tw/img/saltpan.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/saltpan.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"北門（臺南市北門區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"北門區"},"geo":{"@type":"GeoCoordinates","latitude":23.272,"longitude":120.112}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>塩づくりミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="北門・井仔脚のイラスト地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="冬と夏を切り替える"><button type="button" data-era="now" aria-pressed="true">冬</button><button type="button" data-era="past" aria-pressed="false">夏</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var WATER='#8EC5E0',MUD='#7A6250',BANK='#C8B48C';
+var TILEC=['#B8704A','#C8865A','#A86040','#D49A70','#BC7A52'];
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 割れた瓦片拼成的池底（一小枚一小枚，顏色深深淺淺）
+function mosaic(x,y,w,h,seed,sz){var r=rnd(seed||3),s='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#5A4A3A"/>',d=sz||9;
+  for(var j=0;j<h;j+=d)for(var i=0;i<w;i+=d){var a=x+i+.8,b=y+j+.8,c=Math.min(d,w-i)-1.6,e=Math.min(d,h-j)-1.6;if(c<2||e<2)continue;
+    var o=function(){return f1((r()-.5)*d*.25)};
+    s+='<path d="M'+f1(a)+' '+f1(b)+'L'+f1(a+c)+' '+f1(b+(r()-.5)*2)+'L'+f1(a+c+(r()-.5)*1.6)+' '+f1(b+e)+'L'+f1(a+(r()-.5)*1.6)+' '+f1(b+e)+'Z" fill="'+TILEC[Math.floor(r()*TILEC.length)]+'"/>'}
+  return s}
+// 塩の山（白白尖尖）
+function saltpile(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-18 0Q-8 -24 0 -26Q8 -24 18 0Z" fill="#FBFBF6" stroke="#C8C8C0" stroke-width="1.2"/><path d="M-6 -16Q-2 -22 2 -20" stroke="#fff" stroke-width="2" fill="none"/></g>'}
+// 熊手（T 字形，從旁邊看）：x,y 是耙齒最下面
+function rake(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M0 -6L46 -58" stroke="#A8804E" stroke-width="4" stroke-linecap="round"/><rect x="-14" y="-10" width="28" height="6" rx="2" fill="#8A6A3E"/><path d="M-11 -4V0M-5 -4V0M1 -4V0M7 -4V0M12 -4V0" stroke="#6A4A2E" stroke-width="2"/></g>'}
+// 從旁邊看的人
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hat?'<path d="M-15 -42L0 -52L15 -42Z" fill="#E8D8A8" stroke="#B8A070" stroke-width="1"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  return h+'</g>'}
+var ICON={
+  gate:'<path d="M-11 6H-3V-2H3V-8H11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-9 10Q-5 7 -1 10T7 10" stroke="#fff" stroke-width="1.8" fill="none"/><path d="M0 -12V-4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',
+  tile:'<path d="M-10 -10L1 -9L-2 1L-11 -1ZM3 -9L10 -10L11 0L0 2ZM-11 2L-1 3L-3 10L-10 10ZM1 4L11 2L10 10L-1 10Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>',
+  salt:'<rect x="-8" y="-8" width="7" height="7" fill="none" stroke="#fff" stroke-width="1.8" transform="rotate(10 -4 -4)"/><rect x="2" y="-4" width="7" height="7" fill="none" stroke="#fff" stroke-width="1.8" transform="rotate(-12 5 0)"/><rect x="-6" y="3" width="6" height="6" fill="none" stroke="#fff" stroke-width="1.8"/>',
+  rake:'<path d="M-6 8L8 -10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-12 6H0M-11 6V10M-7 6V10M-3 6V10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  pile:'<path d="M-12 9Q-4 -10 0 -11Q4 -10 12 9Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-14 9H14" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  sun:'<circle cy="2" r="5" fill="none" stroke="#fff" stroke-width="2"/><path d="M-12 8H12M-8 11H8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M0 -10V-6M-8 -6L-5 -3M8 -6L5 -3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF2F2" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="168" width="1200" height="60" fill="'+BANK+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EEF2F2" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#EEF2F2" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="185" font-size="14" font-weight="700" fill="#5A4A3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：北門井仔腳。西邊是北門潟湖和海；東邊一格一格的瓦敷き塩田：北邊是大きい池，中間是結晶池，旁邊堆著塩の山。
+// 「冬」小汛期，塩田白白的、有塩山（地圖一開始的樣子）；「夏」雨季と台風，塩田積水休息
+var STOPS=[{lv:1,n:'蒸発池',x:560,y:110,k:'pond'},{lv:2,n:'瓦',x:420,y:200,k:'tile'},{lv:3,n:'結晶池',x:290,y:270,k:'crys'},{lv:4,n:'塩集め',x:520,y:310,k:'rake'},{lv:5,n:'塩の山',x:380,y:430,k:'pile'},{lv:6,n:'夕日',x:150,y:340,k:'sun'}];
+var PLOTS=[];(function(){for(var y=170;y<500;y+=52)for(var x=230;x<720;x+=60)PLOTS.push([x,y])})();
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='pond')return t+'<rect x="-36" y="-14" width="72" height="28" rx="4" fill="#9CC8DA" stroke="'+BANK+'" stroke-width="4"/><path d="M-26 0q6 -4 12 0t12 0t12 0t12 0" stroke="#fff" stroke-width="1.6" fill="none"/></g>';
+  if(s.k==='tile')return t+'<g transform="translate(-22 -16)">'+mosaic(0,0,44,32,5,8)+'</g></g>';
+  if(s.k==='crys')return t+'<g transform="translate(-24 -16)">'+mosaic(0,0,48,32,9,8)+'</g><rect x="-24" y="-16" width="48" height="32" fill="#FFFFFF" opacity=".55"/></g>';
+  if(s.k==='rake')return t+'<rect x="-30" y="-6" width="60" height="18" fill="#F4F4EE" stroke="'+BANK+'" stroke-width="3"/>'+rake(-6,8,.7)+person(18,10,.75,'#4A86B8',{hat:true,dir:-1})+'</g>';
+  if(s.k==='pile')return t+saltpile(-14,12,1)+saltpile(12,14,.8)+'</g>';
+  return t+'<circle cy="-6" r="16" fill="#F5A040"/><rect x="-34" y="-4" width="68" height="20" fill="#F0B070" opacity=".85"/><path d="M-30 6H30M-22 12H22" stroke="#fff" stroke-width="2" opacity=".7"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#D8D2A4"/>';
+  // 海和北門潟湖（西邊），中間一條沙洲
+  h+='<path d="M-400 -300H60Q30 100 50 300Q20 500 70 900H-400Z" fill="'+WATER+'"/>';
+  h+='<path d="M-40 -300Q-60 200 -30 900" stroke="#E8DCB0" stroke-width="18" fill="none"/>';
+  // 大きい池（北邊）
+  h+='<rect x="230" y="50" width="490" height="100" rx="6" fill="#9CC8DA" stroke="'+BANK+'" stroke-width="6"/><path d="M393 50V150M556 50V150" stroke="'+BANK+'" stroke-width="5"/>';
+  h+='<g id="plots"></g>';
+  // 路、走過的路
+  h+='<path d="M-400 520H1200" stroke="#F8F2E4" stroke-width="20"/><path d="M210 -300V900" stroke="#EDE4CC" stroke-width="10"/>';
+  h+='<path d="M560 110Q480 160 420 200Q340 230 290 270Q420 300 520 310Q470 380 380 430Q240 400 150 340" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||'#D8D2A4')+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('北門',120,470,30,'#6C2024');
+  h+=T('北門区・井仔脚',120,492,14,'#8A7A70');
+  h+=T('北門潟湖',-20,200,15,'#2E5A74',WATER);
+  h+=T('大きい池',475,44,14,'#2E5A74');
+  h+='<g transform="translate(780 330)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+=T('イメージ図です（実際の縮尺ではありません）',440,640,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){
+  var r=rnd(51),base='',p='',q='';
+  function free(x,y){return STOPS.every(function(s){return Math.abs(s.x-x)>62||Math.abs(s.y-y)>58})}
+  PLOTS.forEach(function(P,k){if(!free(P[0]+25,P[1]+20))return;
+    base+='<g>'+mosaic(P[0],P[1],50,40,k+7,10)+'</g><rect x="'+P[0]+'" y="'+P[1]+'" width="50" height="40" fill="none" stroke="'+BANK+'" stroke-width="5"/>';
+    p+='<rect x="'+P[0]+'" y="'+P[1]+'" width="50" height="40" fill="#9CC8DA" opacity=".85"/>';
+    q+='<rect x="'+P[0]+'" y="'+P[1]+'" width="50" height="40" fill="#FFFFFF" opacity=".5"/>'+(r()<.35?saltpile(P[0]+25,P[1]+36,.6):'')});
+  map.querySelector('#plots').innerHTML=base+'<g id="past">'+p+'<text x="440" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="#D8D2A4" stroke-width="4" paint-order="stroke">夏・雨季は塩田の修理</text></g><g id="now">'+q+'<text x="440" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="#D8D2A4" stroke-width="4" paint-order="stroke">冬・雨が減り塩づくり再開</text></g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'塩づくりミッション',h:'井仔脚の瓦敷き塩田',
+   html:'<p><b>北門</b>にある<b>井仔脚の瓦敷き塩田</b>では、<b>1818年</b>から塩の乾燥作業が始まりました。これは北門で最初にできた塩田であり、現在まで残っている中で<b>最も古い瓦敷き塩田</b>でもあります。</p><p>以前、台湾の海岸には多くの塩田があり、<b><ruby>太陽<rt>たいよう</rt></ruby></b>の力を借りて海水を塩に変えていました。2002年には、台湾の塩作りは終わりを迎えました。その後、井仔脚は整備され、今では誰でも訪れて塩作りの過程を見たり体験したりすることができるようになりました。</p><p class="task">ベテランの職人さんと、海水を日光に当てて塩の山を作ろう。ステージをクリアするたびにスタンプがもらえるよ！</p>',
+   after:'<p class="note">地図の右上角で<b>冬／夏</b>を切り替えることができ、塩田の二つの様子を見ることができます。<br>塩田の堤防はとても狭いので、歩くときは注意して、走らないでください。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・蒸発池',h:'池を移るごとに塩辛くなる',
+   html:'<p>海水はまず大きな<b>蒸発池</b>に流れ込みます。太陽の熱によって水分が徐々に蒸発し、残った海水はどんどん<b>塩分を含む</b>ようになります。</p><p>塩を作る人は<b>塩分の濃さ</b>を「度」で測るよ。大きな池の最後は<b>10～12度</b>。小さな池は棚田のような段になっているよ。最後の段で<b>20～22度</b>になったら、<b>結晶池</b>へ流すんだ。</p><p class="note">おうちの方へ。軽旅行によると、大きな蒸発池は5段で最後の塩分濃度が10～12度、小さな蒸発池は3段で最後が20～22度、結晶池は25～27.5度です。昔は水車、今はポンプを使います。池を三つに簡略化し、塩分濃度が上がる速さを変えています。</p>',
+   task:'池の塩分の数字が<b>緑</b>になったら、間の木の水門をタップして次の池に流そう。早すぎないようにね！',game:'gate',stamp:['gate','塩分アップ'],
+   win:'海水が段階的に塩分を含むようになり、結晶池に送られると、そこで塩が結晶し始めるのだ！',
+   why:['なぜいくつものプールに分ける必要があるのでしょうか？','海水をまず大きな池である程度乾燥させた後、次の池に移してさらに乾燥させます。<b>この過程を繰り返すほど塩分が濃くなります</b>。最終的には、非常に塩分の濃い水だけを<b>結晶池</b>に入れ、そこで塩を結晶化させます。'],
+   q:{t:'結晶池に流すとき、塩分の濃さはどれくらい？',o:['少しだけ塩を加えればいいのです','干す必要はなく、そのまま置いておいてください。','塩分がとても濃く、約20度以上'],a:2,hint:'小さい池の最後の段で<b>塩分の濃さ</b>は何度だったかな？',
+      e:'正解！ <b>塩分の濃さ</b>が約20度以上になるまで待つよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・瓦',h:'瓦を割ろう',
+   html:'<p>塩職人は瓦を割り、かけらを結晶池の底に一つずつ並べて<b>瓦の床</b>を作ります。だから<b>瓦敷き塩田</b>と呼ばれます。</p><p>伝えられるところによると、鄭の時代の陳永華は、塩の乾燥方法を改良しました。海辺に平らな塩田を作り、その上に<b>破片になった瓦</b>を敷き詰め、そこに海水を引き入れて塩を乾燥させたのです。</p><p class="note">おうちの方へ：参考輕旅行によると、塩作りには砕いた瓦の床を人工的に結晶池の中に敷き詰める。鄭氏は陳永華に相談し、塩作りの方法を改革するよう勧めた。具体的には、海辺に池を掘り、砕いた瓦片を敷いた上で水を引いて塩池に流し、太陽の光で乾燥させるというものだった。線を引いて瓦を砕くというのはゲーム用のイメージに過ぎず、どの種類の瓦を使用したのかについては資料には記載されていない。</p>',
+   task:'瓦の外から反対側まで線を引こう。ひびを交差させて<b>8枚以上</b>に割ってね。',game:'crack',stamp:['tile','瓦を割った'],
+   win:'たくさんの破片に割れてしまいました！塩工たちはその破片を一枚一枚結晶池に並べていきました。',
+   why:['陳永華は何をしたのでしょうか？','鄭氏の家臣、陳永華は塩づくりを改良しました。海辺に平らな<b><ruby>塩田<rt>えんでん</rt></ruby></b>を作り、割った瓦を敷いて海水を引き入れ、日光で塩を作ったのです。'],
+   q:{t:'結晶池の底には何が敷いてあるかな？',o:['割れた瓦片','砂','木板'],a:0,hint:'ここは瓦敷き塩田と呼ばれています。',
+      e:'正解！敷かれているのは<b>割れた瓦片</b>です。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・結晶池',h:'泥の底と瓦の底',
+   html:'<p>塩分の多い水を<b>結晶池</b>に入れ、太陽の光を<b>3日から5日</b>間当てると、池底に白い<b>塩</b>が層をなして生成されます。</p><p>なぜ池の底には瓦を敷くのでしょうか？なぜ直接土を使わないのでしょうか？それについて比較してみましょう！</p><p class="note">おうちの方へ：参考として、食尚玩家では「海水を結晶池に3日から5日間置いて乾燥させた後、製塩業者が塩を収穫する」とあり、軽旅行では「瓦片を使用することで粗塩が土に付着するのを防ぎ、より清潔な粗塩を収穫できる。また、瓦片が熱を吸収し放出するため、結晶化にかかる時間が短縮され、塩粒も小さく、表面も白くなる」と記載されています。Wikipediaでは「破片になった陶片を使用することで、塩が結晶化しても土に付着しない」とあります。これら2つの方法を比較すると、ゲーム用のイメージとして非常に分かりやすいです。</p>',
+   task:'左は泥、右は瓦。両方を横に1回ずつなぞって塩を集め、<b>白くてきれいな方</b>をタップしよう。',game:'compare',stamp:['salt','白い塩'],
+   win:'瓦片の下にある塩は、真っ白で、とてもきれいです！',
+   why:['瓦片には他にどのような利点があるのでしょうか？','瓦片は太陽の光を浴びると<b>熱を吸収</b>し、その後その熱を放出するため、塩の結晶化が速くなります。このようにして乾燥させた塩は、<b>粒子が小さく</b>、表面もより<b>白く</b>なります。'],
+   q:{t:'池の底に瓦を敷くいちばんの理由は？',o:['塩を甘くする','塩に土がつかず、きれいに取れるから','池をきれいにしてみましょう'],a:1,hint:'さっきの二つの塩の山をよく見て、どこが違うのか考えてみてください。',
+      e:'正解！塩は<b><ruby>土<rt>つち</rt></ruby></b>に付着することがなく、比較的清潔です。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・塩集め',h:'底をこすらずに集めよう',
+   html:'<p>塩が乾いたので、塩職人は長い<b>熊手</b>を使って、池底にある塩を片側に<b>かき集め</b>ました。</p><p>かき取るときは優しく行い、<b>上についた塩</b>だけを取り除いてください。下にある<b>瓦や土</b>までかき取ってはいけません。そうすれば塩が汚れることはありません。</p><p class="note">おうちの方へ：参考にしてください：軽旅行の情報によると（塩を集める際に熊手を使っても底の土はかき上げられない）、台南旅行網の情報によると（塩を干す作業、熊手でかき混ぜる作業、塩を集める作業を体験できる）。池の底から見ると、熊手の届く深さがゲーム用のイメージとして示されている。</p>',
+   task:'熊手を右から左へ3回引こう。歯は<b>白い塩の中</b>に。高すぎると届かず、低すぎると泥が混ざるよ。',game:'rake',stamp:['rake','かき集めた'],
+   win:'3回かき混ぜたら、塩がすべて池の周りに集まってしまいました！',
+   why:['塩を集めた後、その池はどうすればいいのでしょうか？','塩を収めた後、池を<b>軽く洗浄</b>すれば、再び海水を引き入れて次の塩を干すことができ、労力も時間も節約できます。'],
+   q:{t:'塩を熊手で集めるとき、何に気をつけるかな？',o:['力を入れれば入れるほど良いのだ。','手でつかんで取り上げる','下にある土を削り取らないでください。'],a:2,hint:'さっき、熊手を低くしすぎたらどうなるのでしょうか？',
+      e:'正解！下にある<b>土</b>まで削らないでください。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・塩の山',h:'小さな塩山を作ろう',
+   html:'<p>収めておいた塩は池のそばに積まれ、一つ一つが白く尖っており、まるで<b>小さな塩山</b>のようでした。</p><p>昔は<b>天びん棒</b>で塩を少しずつ運びました。今も井仔脚では、塩を集めたりかついだりする体験ができます。</p><p class="note">おうちの方へ：参考軽旅行（積み上げられた小さな塩山；観光客は伝統的な塩の乾燥作業や運搬、収集を体験できる；1年365日のうち約180日しか塩の収集ができない）。塩を注ぐ際には真ん中に注ぐ必要があり、ずれて注ぐと塩が滑り落ちてしまう。これもゲーム用のイメージの一つだ。</p>',
+   task:'山の<b>真ん中の上</b>の赤い輪をタップ。横にずれると塩がすべるよ。点線まで積み上げよう！',game:'pile',stamp:['pile','塩の山'],
+   win:'尖った小さな塩山ができ上がりました！',
+   why:['1年の間に、何日間塩を干すことができるでしょうか？','塩は太陽の光で乾燥させなければならないので、雨が降ると乾燥しません。そのため、1年365日のうち、実際に塩を収穫できるのは<b>180日</b>ほどだけです。'],
+   q:{t:'井仔脚で塩が取れるのは年に何日くらい？',o:['約180日間','毎日がそうできるのだ。','たった1日だけです。'],a:0,hint:'「なぜか」を考えてみてください。',
+      e:'正解！約<b>180日</b>です。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・夕日',h:'塩づくりは何月？',
+   html:'<p>夕方になると、太陽が<b>北門潟湖</b>の外の海に沈み、塩田の水面に空全体が映し出されます。ここは「台湾で最後に見られる夕日」と呼ばれています。</p><p>おじさんが言いました：<b>10月</b>以降は雨が少なくなり、再び塩田での作業が可能になります。それが翌年の3月まで続きます。塩業関係者はこの時期を<b>小汛期</b>と呼んでいます。<b>3月から5月</b>にかけては太陽が強く、雨もほとんど降らないため、<b>大汛期</b>と呼ばれ、最も忙しい時期です。<b>5月から9月</b>は雨季であり、台風も多いため、塩田では休憩や整備作業が行われます。</p><p class="note">おうちの方へ：参考軽旅行（大汛期は3月から5月で、この時期の収量は年間総量の半分に達する；5月から9月の雨季には台風の影響でほとんど生産が停止し、塩田の整備が行われる。10月から雨が少なくなり、翌年の3月まで日差しが降り注ぐ時期を小汛期と呼びます。「台湾で最後に見られる夕日」、台南観光網（「夕日時に塩田が空を映し出す光景」）。2025年7月にダナス台風の影響で大きな被害を受けましたが、2025年10月16日に修復が完了し、再開されました（TVBS）。利用する前に必ず開放時間を確認してください。</p>',
+   task:'円の12か月をなぞって、塩が作れる<b>10月から翌年4月</b>までをぬろう。雨季はぬらないでね。',game:'ring',stamp:['sun','塩の季節'],
+   win:'塗り終わりました！10月から翌年の4月までは塩を干すことができ、3月から5月が最も忙しい時期です。',
+   why:['なぜ2002年にはもう塩を干すことがなくなったのでしょうか？','塩の乾燥作業には多くの<b>人手</b>が必要で、非常に疲れる作業です。後に人件費が高騰するにつれて、<b>2002年</b>に台湾では<b>338年</b>にわたって続いた塩の乾燥事業が終わりを迎えました。その後、井仔脚は整備され、人々が見学したり体験したりできるようになりました。'],
+   q:{t:'5月から9月まで塩田がお休みなのはなぜ？',o:['塩工は夏休みを取りに行く','雨季と台風','海水がなくなってしまった'],a:1,hint:'夏にはよくどのような天気が起こるか考えてみてください。',
+      e:'正解！5月から9月にかけては、<b>雨季であり、台風も発生しやすい時期</b>です。'}},
+  {cam:[40,-40,740,740],kick:'ミッションクリア',h:'井仔脚の瓦敷き塩田',
+   html:'<p>海水が少しずつ塩分を含むようになる様子を見て、瓦の床を叩いて破片にし、瓦片の底に残る塩がより白く、軽くかき混ぜても泥が付かないようにし、尖った小さな塩山を作り上げた。そして、一年に一度の塩干しの季節を忘れなかった。秋から冬にかけては北門の井仔脚に行き、瓦敷き塩田と最後の夕日を眺めたのだ！</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#DFF3F8',W_LAND='#F1E6CC';
+var WORDS={
+  '井仔脚の瓦敷き塩田':['北門にあるこの古い塩田では、1818年から塩の乾燥作業が始まり、現在まで残っている最も古い<b>瓦敷き塩田</b>です。',mosaic(-40,-20,80,40,3,8)+saltpile(-14,-14,1)+saltpile(14,-12,.8),W_SKY],
+  '蒸発池':['海水が最初に流れ込んだ大きな池です。太陽の日差しをずっと受けているため、水が少なくなり、残った水はどんどん塩辛くなっていきます。','<rect x="-44" y="-20" width="40" height="18" fill="#7EB6CC" stroke="#C8B898" stroke-width="2"/><rect x="0" y="-8" width="40" height="18" fill="#9AC6D6" stroke="#C8B898" stroke-width="2"/><rect x="-24" y="12" width="40" height="18" fill="#BCD8E2" stroke="#C8B898" stroke-width="2"/><circle cx="34" cy="-26" r="8" fill="#F5C842"/>',W_LAND],
+  '塩分の濃さ':['水の塩分濃度は、塩業界では「度」で測られます。十分に塩分が濃い場合にのみ、それを結晶池に入れます。','<path d="M-20 -28H20V20Q20 30 0 30Q-20 30 -20 20Z" fill="#BCD8E2" stroke="#7E9DAA" stroke-width="2"/><text y="10" font-size="16" font-weight="900" fill="#2E5A88" text-anchor="middle">20°</text>',W_LAND],
+  '結晶池':['最後の池です。ここでは非常に塩分の濃い水が3日から5日間日光に当てられるため、池底には白い塩の層が形成されます。',mosaic(-40,-12,80,30,5,8)+'<rect x="-40" y="-12" width="80" height="30" fill="#fff" opacity=".45"/>',W_SKY],
+  '瓦の床':['結晶池の底面を覆うために使用される瓦片です。塩業者はまず瓦の床を割り、それから一枚一枚を丁寧に貼り付けていきます。',mosaic(-30,-20,60,40,7,10),W_LAND],
+  '瓦敷き塩田':['結晶池の底には砕けた瓦片が敷かれた塩田がある。この瓦片は熱を吸収するため、塩がより速く乾燥し、土が付着するのも防がれる。',mosaic(-40,-16,80,32,9,8)+saltpile(0,-14,.9),W_SKY],
+  '塩田':['海辺に平らに作られた、塩を乾燥させるための場所です。',mosaic(-44,-10,88,24,11,8)+'<path d="M-44 -10H44" stroke="#7EB6CC" stroke-width="3"/>',W_SKY],
+  '熊手':['長く、T字型をした工具です。塩業では、この工具を使って池底にある塩を片側にかき集めるのです。',rake(0,0,1),W_LAND],
+  '天びん棒':['物を運ぶための長い木の棒で、両端にはそれぞれ籠が掛けられている。昔、塩職人たちはこの天びん棒を使って塩を運んでいた。','<path d="M-40 -16Q0 -24 40 -16" stroke="#8A6A4A" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-34 -16V0M-26 -16V0M26 -16V0M34 -16V0" stroke="#8A7A64"/><path d="M-40 0H-20L-24 14H-36Z" fill="#C8A878"/><path d="M20 0H40L36 14H24Z" fill="#C8A878"/>'+saltpile(-30,0,.4)+saltpile(30,0,.4),W_LAND],
+  '小汛期':['秋になると雨が少なくなり、再び塩を干すことができる。この時期は翌年の3月まで続く。塩業者はこの時期を「小汛期」と呼んでいる。','<circle cx="0" cy="0" r="22" fill="#F5C842"/><path d="M-26 22Q-14 14 0 22T26 22" stroke="#7EB6CC" stroke-width="3" fill="none"/>',W_SKY],
+  '大汛期':['3月から5月にかけては、太陽が強く、雨もほとんど降らないため、塩を干すのに最も忙しい時期です。これを大汛期と呼びます。','<circle cx="0" cy="0" r="26" fill="#F5B02A"/>'+(function(){var h='';for(var k=0;k<8;k++){var a=k*Math.PI/4;h+='<path d="M'+(Math.cos(a)*32).toFixed(1)+' '+(Math.sin(a)*32).toFixed(1)+'L'+(Math.cos(a)*42).toFixed(1)+' '+(Math.sin(a)*42).toFixed(1)+'" stroke="#F5B02A" stroke-width="4" stroke-linecap="round"/>'}return h})(),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["井仔脚の瓦敷き塩田","井仔脚の瓦敷き塩田"]],"6":[["北門潟湖","北門潟湖"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-saltpan';
+var NOTE='おうちの方へ：井仔脚の瓦敷き塩田は北門区にあり、開放時間は9時から18時です。2025年7月にダナス台風の被害を受けましたが、10月16日に修復されて再開放されましたので、行く前に必ず確認してください。塩田の堤防は狭いので、子供の方は走らないでください。夕方には夕日を眺める人が多いので、安全に注意してください。<br>出典：軽旅行（1818年に建設され、北門で最初にできた塩田である；砕けた瓦の床を結晶池の上に貼り付けた。瓦片のおかげで塩が粘土に付着するのを防ぎ、結晶化が早く、塩の粒も小さくて白くなるのです。大小の蒸発池および結晶池における塩分の濃さ；1年間に約180日間、塩を採取している。熊手で底の土をかき取ることができない；小塩山；陳永華は土台を築き、瓦片を敷き詰めた。大汛期は3月から5月、5月から9月までが雨季で生産が停止し、10月から翌年の3月までが小汛期です。2002年に338年にわたって続いた塩の乾燥製造事業は終了した。台湾で最後に見られる夕日）、台南観光網（2002年に人件費の問題で運営を終了したが、塩を干す作業や塩の収穫を体験することができる、夕日が空に映り込む景色も見られる）、食尚玩家（結晶池で3日から5日間塩を干してから収穫する）、Wikipedia（1818年に建設された瀨東塩田では、破片が塩が土にくっつくのを防いでいた）、鉅亨網2025、TVBS2025（ダナス台風の被害で一時閉鎖されたが、10月16日に再開された）。塩分の濃さの上昇速度、瓦の床を叩くこと、二種類の池底の比較、熊手の使い方の深さ、塩を振りかけて塩山を作ること、円を描いて月日を記すこと——これらすべてがゲーム用のイメージなのだ。地図は概念図であり、実際の比率を表しているわけではありません。';
+
+
+var GAMES={
+  start:function(area){
+    var art='<g transform="translate(40 96)">'+mosaic(0,0,70,54,4,9)+'</g><rect x="40" y="96" width="70" height="54" fill="#fff" opacity=".45"/><rect x="40" y="96" width="70" height="54" fill="none" stroke="'+BANK+'" stroke-width="5"/>'+
+      '<g transform="translate(124 96)">'+mosaic(0,0,70,54,8,9)+'</g><rect x="124" y="96" width="70" height="54" fill="none" stroke="'+BANK+'" stroke-width="5"/>'+saltpile(250,166,1.6)+saltpile(286,168,1.1)+rake(214,148,.8);
+    setScene(idCard('瓦敷き塩田','井仔脚で1818年から',art,[['瓦の底',150,70,160,110],['白い塩',62,78,74,110],['塩の山',262,104,252,128]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：太陽曬，塩分の濃さ慢慢升高；數字變綠才點閘門，把水送到下一池（大きい池→小さい池→結晶池） */
+  gate:function(area,i,l){
+    var PO=[{x:12,w:96,top:84,s:3,lv:1,need:10,max:12,v:1.5,nm:'大きい池'},{x:112,w:96,top:100,s:0,lv:0,need:20,max:22,v:1.6,nm:'小さい池'},{x:212,w:96,top:116,s:0,lv:0,need:25,max:27,v:1.2,nm:'結晶池'}];
+    var at=0,flow=null,done=false,t0=0,early=0,crys=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF2F4"><rect x="-400" y="170" width="1200" height="60" fill="'+MUD+'"/><circle cx="284" cy="30" r="16" fill="#FFD66B"/>'+
+      '<path d="M284 6V0M300 14L305 9M268 14L263 9M306 30H312" stroke="#F5C040" stroke-width="2.4" stroke-linecap="round"/>';
+    PO.forEach(function(p){s+='<rect x="'+p.x+'" y="'+p.top+'" width="'+p.w+'" height="'+(170-p.top)+'" fill="'+BANK+'"/><rect x="'+(p.x+6)+'" y="'+(p.top+8)+'" width="'+(p.w-12)+'" height="'+(162-p.top)+'" fill="#9A8466"/>'});
+    s+='<g id="wt"></g><g id="gt"></g><g id="lb"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wt=svg.querySelector('#wt'),gt=svg.querySelector('#gt'),lb=svg.querySelector('#lb');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var G=[{x:110,y:112,open:false},{x:210,y:128,open:false}];
+    function draw(){var h='';PO.forEach(function(p,k){if(p.lv<=0)return;var hh=(162-p.top-6)*p.lv,y=162-hh;
+        h+='<rect x="'+(p.x+6)+'" y="'+f1(y)+'" width="'+(p.w-12)+'" height="'+f1(hh)+'" fill="'+(k===2&&crys?'#E8F2F6':'#7EB8D6')+'" opacity=".9"/>';
+        if(k===2&&crys)for(var c=0;c<crys*14;c++)h+='<rect x="'+f1(p.x+10+((c*37)%(p.w-24)))+'" y="'+f1(156-((c*13)%10))+'" width="4" height="4" fill="#fff" stroke="#C8D0D4" stroke-width=".5" transform="rotate('+(c*23%40)+' '+f1(p.x+12+((c*37)%(p.w-24)))+' '+f1(158-((c*13)%10))+')"/>'});
+      if(flow)h+='<path d="M'+flow.x+' '+flow.y+'q8 10 16 26" stroke="#7EB8D6" stroke-width="7" fill="none" stroke-linecap="round"/>';
+      wt.innerHTML=h;
+      gt.innerHTML=G.map(function(g,k){var ok=k===at&&PO[k].s>=PO[k].need;return '<rect x="'+(g.x-5)+'" y="'+(g.y-(g.open?40:18))+'" width="10" height="26" rx="2" fill="#8A6A3E" stroke="#5A4A2E" stroke-width="1.2"/>'+
+        (!g.open&&k===at&&!done?'<circle cx="'+g.x+'" cy="'+(g.y-6)+'" r="17" fill="none" stroke="'+(ok?'#3F6B2E':'#DB2E27')+'" stroke-width="2.4" stroke-dasharray="4 3"/>':'')}).join('');
+      lb.innerHTML=PO.map(function(p,k){var g=p.lv>0&&p.s>=p.need,txt=p.lv>0?Math.floor(p.s)+' 度':'—';
+        return '<text x="'+(p.x+p.w/2)+'" y="'+(p.top-22)+'" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle">'+p.nm+'</text>'+
+          '<rect x="'+(p.x+p.w/2-30)+'" y="'+(p.top-17)+'" width="60" height="22" rx="11" fill="'+(g?'#3F6B2E':'#FFF8EC')+'" stroke="#BD9558" stroke-width="1.2"/><text x="'+(p.x+p.w/2)+'" y="'+(p.top-1)+'" font-size="15" font-weight="700" fill="'+(g?'#fff':'#2A2020')+'" text-anchor="middle">'+txt+'</text>'}).join('');
+      bar.style.width=(done?100:(at+Math.min(1,PO[at].s/PO[at].need))/3*90)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;t0+=dt;if(t0<1.2){draw();return}
+      if(flow){flow.t+=dt;var a=PO[flow.k],b=PO[flow.k+1];a.lv=Math.max(0,a.lv-dt*1.2);b.lv=Math.min(.8,b.lv+dt*1.2);if(flow.t>.7){a.lv=0;b.lv=.8;flow=null;at++}draw();return}
+      var p=PO[at];p.s=Math.min(p.max,p.s+p.v*dt);p.lv=Math.max(.35,p.lv-dt*.04);
+      if(at===2){if(p.s>=p.need){crys=Math.min(1,crys+dt*.7);if(crys>=1){done=true;draw();lvDone(area,i,l,msg,'結晶池が '+Math.floor(p.s)+' 度になった！ 白い塩の結晶ができたよ。');return false}}}
+      draw()});
+    function open(k){var p=PO[k];G[k].open=true;PO[k+1].s=p.s;flow={k:k,t:0,x:G[k].x,y:G[k].y-4};draw();
+      say(msg,k===0?'水を流し出した！水は<b>小さな蒸発池</b>に流れ込み、太陽の光を浴びながら、どんどん塩分を含むようになっていくのを見ていよう。':'<b>結晶池</b>に入れました！もう少し日に当てれば、塩が結晶化して現れてきます。')}
+    drag(svg,function(t,p){if(done||t!=='down'||flow)return;var k=-1;G.forEach(function(g,j){if(dist(p,{x:g.x,y:g.y-6})<26)k=j});
+      if(k<0){say(msg,'2つの池の間にある<b><ruby>水門<rt>すいもん</rt></ruby></b>（コーヒー色の木板）をタップしてください。',1);return}
+      if(G[k].open){say(msg,'この閘門はすでに開いています。');return}
+      if(k!==at){say(msg,'まず'+PO[at].nm+'の水門から。池を一つずつ進もう。',1);return}
+      var pp=PO[at];if(pp.s<pp.need){early++;say(msg,'まだ'+Math.floor(pp.s)+' 度。塩分が足りないよ。目標は '+pp.need+' 度だよ。数字が緑になったら水を流そう。',1);return}
+      open(k)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで次の水門を開く。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!flow&&at<2){e.preventDefault();PO[at].s=PO[at].need;open(at)}});
+    later(function(){if(!done&&at===0&&!early)say(msg,'左の<b>大きな蒸発池</b>の数字を見よう。塩分の濃さが10度になって数字が緑に変わったら、赤い点線の丸の中の水門をタップ！')},6000);
+  },
+
+  /* 第 2 關：手指劃過整枚瓦の床，劃一條裂一條；交叉的線越多，碎枚越多（8 枚以上） */
+  crack:function(area,i,l){
+    var C={x:160,y:94},R=64,L=[],cur=null,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF2F2"><rect x="-400" y="170" width="1200" height="60" fill="'+BANK+'"/>'+
+      '<ellipse cx="160" cy="166" rx="70" ry="8" fill="#000" opacity=".12"/><circle cx="160" cy="94" r="'+R+'" fill="#B8704A" stroke="#8A4A2E" stroke-width="3"/><circle cx="160" cy="94" r="'+(R-10)+'" fill="none" stroke="#C8865A" stroke-width="2"/>'+
+      '<g id="ck"></g><g id="ln"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ck=svg.querySelector('#ck'),ln=svg.querySelector('#ln'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    // 線段和圓的交點（切出一條弦）
+    function chord(a,b){var dx=b.x-a.x,dy=b.y-a.y,fx=a.x-C.x,fy=a.y-C.y,A=dx*dx+dy*dy,B=2*(fx*dx+fy*dy),D=B*B-4*A*(fx*fx+fy*fy-R*R);if(D<=0||A===0)return null;
+      var q=Math.sqrt(D),t1=(-B-q)/(2*A),t2=(-B+q)/(2*A);if(t1<0||t2>1)return null;return [{x:a.x+dx*t1,y:a.y+dy*t1},{x:a.x+dx*t2,y:a.y+dy*t2}]}
+    function cross(p,q){function o(a,b,c){return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x)}return o(p[0],p[1],q[0])*o(p[0],p[1],q[1])<0&&o(q[0],q[1],p[0])*o(q[0],q[1],p[1])<0}
+    function pieces(){var n=1+L.length;for(var a=0;a<L.length;a++)for(var b=a+1;b<L.length;b++)if(cross(L[a],L[b]))n++;return n}
+    function draw(){var n=pieces();ck.innerHTML=L.map(function(c){var m={x:(c[0].x+c[1].x)/2+3,y:(c[0].y+c[1].y)/2-2};return '<path d="M'+f1(c[0].x)+' '+f1(c[0].y)+'L'+f1(m.x)+' '+f1(m.y)+'L'+f1(c[1].x)+' '+f1(c[1].y)+'" stroke="#3A2A20" stroke-width="2.6" fill="none" stroke-linejoin="round"/>'}).join('');
+      ln.innerHTML=cur&&cur.length>1?'<path d="M'+f1(cur[0].x)+' '+f1(cur[0].y)+'L'+f1(cur[cur.length-1].x)+' '+f1(cur[cur.length-1].y)+'" stroke="#DB2E27" stroke-width="2" stroke-dasharray="5 4" opacity=".8"/>':'';
+      ct.innerHTML='<rect x="226" y="6" width="88" height="24" rx="12" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="270" y="23" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">'+n+'枚</text>';
+      bar.style.width=(done?100:Math.min(1,(n-1)/7)*90)+'%'}
+    draw();
+    function add(a,b){var c=chord(a,b);
+      if(!c||dist(c[0],c[1])<R*.9){say(msg,'瓦の床の<b>外側</b>から始めて、<b>全体にわたって</b>反対側まで引いていく必要があります。',1);return}
+      L.push(c);var n=pieces();draw();
+      if(n>=8){done=true;draw();lvDone(area,i,l,msg,'瓦が '+n+' 枚に割れたよ！');return}
+      say(msg,L.length===1?'2つに割れてしまいました！もう一度線を引いて、最初の線と<b>交差</b>させましょう。':'瓦が '+n+' 枚に割れたよ！ 線が<b>交わる</b>所が多いほど、かけらも増えるね。')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){cur=[p];return}
+      if(t==='move'&&cur){cur.push(p);draw();return}
+      if(t==='up'&&cur){var a=cur[0],b=p;cur=null;draw();add(a,b)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーでひびを1本引く。');
+    var KS=[[[60,50],[260,140]],[[60,140],[260,50]],[[160,10],[160,180]],[[40,94],[280,94]]],kk=0;
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&kk<4){e.preventDefault();var q=KS[kk++];add({x:q[0][0],y:q[0][1]},{x:q[1][0],y:q[1][1]})}});
+    later(function(){if(!done&&!L.length)say(msg,'指を瓦の床の<b>左側の外側</b>から押し下げ、<b>右側の外側</b>まで滑らせた後、手を離します。')},7000);
+  },
+
+  /* 第 3 關：泥の底と瓦の底各刮一次塩，再點比較白、比較乾淨的那一堆 */
+  compare:function(area,i,l){
+    var PS=[{x:16,w:132,mud:true,done:false},{x:172,w:132,mud:false,done:false}],Y0=40,Y1=134,cur=null,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF2F2"><rect x="-400" y="170" width="1200" height="60" fill="'+BANK+'"/>'+
+      '<rect x="12" y="36" width="140" height="102" fill="'+BANK+'"/><rect x="16" y="40" width="132" height="94" fill="#7A5A3E"/>'+
+      '<rect x="168" y="36" width="140" height="102" fill="'+BANK+'"/><g transform="translate(172 40)">'+mosaic(0,0,132,94,21,11)+'</g>'+
+      '<text x="82" y="28" font-size="14" font-weight="700" fill="#5A4A3A" text-anchor="middle">泥の底</text><text x="238" y="28" font-size="14" font-weight="700" fill="#5A4A3A" text-anchor="middle">瓦の底</text>'+
+      '<g id="sl"></g><g id="pl"></g><g id="ln"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sl=svg.querySelector('#sl'),pl=svg.querySelector('#pl'),ln=svg.querySelector('#ln');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var r=rnd(13),SP=PS.map(function(P){var a=[];for(var k=0;k<60;k++)a.push({x:P.x+6+r()*(P.w-12),y:Y0+6+r()*(Y1-Y0-12),r:r()*360});return a});
+    function pile(P){var x=P.x+P.w/2;if(P.mud)return '<g transform="translate('+x+' 162)"><path d="M-24 0Q-10 -26 0 -28Q10 -26 24 0Z" fill="#C8B490" stroke="#8A7050" stroke-width="1.2"/><circle cx="-8" cy="-8" r="2.4" fill="#6A4A2E"/><circle cx="6" cy="-14" r="2" fill="#6A4A2E"/><circle cx="10" cy="-4" r="2.6" fill="#7A5A3E"/><circle cx="-2" cy="-20" r="1.8" fill="#6A4A2E"/></g>';
+      return saltpile(x,162,1.4)}
+    function draw(){sl.innerHTML=PS.map(function(P,k){return P.done?'':'<rect x="'+P.x+'" y="'+Y0+'" width="'+P.w+'" height="'+(Y1-Y0)+'" fill="#FFFFFF" opacity=".35"/>'+SP[k].map(function(c){return '<rect x="'+f1(c.x)+'" y="'+f1(c.y)+'" width="5" height="5" fill="#FFFFFF" stroke="#D0D4D4" stroke-width=".6" transform="rotate('+f1(c.r)+' '+f1(c.x+2.5)+' '+f1(c.y+2.5)+')"/>'}).join('')}).join('');
+      pl.innerHTML=PS.map(function(P){return P.done?pile(P):''}).join('')+(PS[0].done&&PS[1].done&&!done?PS.map(function(P){return '<circle cx="'+(P.x+P.w/2)+'" cy="148" r="30" fill="none" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="5 4"/>'}).join(''):'');
+      ln.innerHTML=cur&&cur.length>1?'<path d="M'+cur.map(function(q){return f1(q.x)+' '+f1(q.y)}).join('L')+'" stroke="#DB2E27" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>':'';
+      bar.style.width=(done?100:(PS.filter(function(P){return P.done}).length/2*70))+'%'}
+    draw();
+    drag(svg,function(t,p){if(done)return;
+      if(PS[0].done&&PS[1].done){if(t!=='down')return;var k=-1;PS.forEach(function(P,j){if(dist(p,{x:P.x+P.w/2,y:148})<36)k=j});
+        if(k<0){say(msg,'下の<b>その中の塩の山</b>をタップしてください。',1);return}
+        if(PS[k].mud){say(msg,'この山のように積もったものは<b>土にくっついて</b>しまっています。黄色くて、黒い土も付いており、全くきれいではありません。もう一方の山を見てみてください！',1);return}
+        done=true;draw();lvDone(area,i,l,msg,'そうです！瓦の下に敷いた塩は、土にくっついていませんでした。');return}
+      if(t==='down'){cur=[p];return}
+      if(t==='move'&&cur){cur.push(p);draw();return}
+      if(t==='up'&&cur){var a=cur[0],b=p,pts=cur;cur=null;draw();
+        var k2=-1;PS.forEach(function(P,j){if(a.x>=P.x-6&&a.x<=P.x+P.w+6&&b.x>=P.x-6&&b.x<=P.x+P.w+6&&a.y>Y0-8&&a.y<Y1+8)k2=j});
+        if(k2<0||Math.abs(b.x-a.x)<50){say(msg,'<b>一つの池</b>の中で、指を<b>横に</b>動かして滑らせると、少し長くなる。',1);return}
+        if(PS[k2].done){say(msg,'この池を通り過ぎたら、<b>別の池</b>に移る。');return}
+        PS[k2].done=true;draw();
+        if(PS[0].done&&PS[1].done)say(msg,'両方ともきれいに剃り終わりました！どの塩の山の方が<b>白く</b><b>きれい</b>でしょうか？その方を選んでください。');
+        else say(msg,PS[k2].mud?'土の底の掃除が終わりました。次に、<b>瓦の裏側</b>も掃除しましょう。':'瓦片の下地処理が終わりました。次に、<b>土の下地</b>を処理します。')}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで塩を集めて白い方を選ぶ。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();if(!PS[0].done||!PS[1].done){PS[0].done=PS[1].done=true;draw()}else{done=true;draw();lvDone(area,i,l,msg,'そうです！瓦の下に敷いた塩は、土にくっついていませんでした。')}}});
+    later(function(){if(!done&&!PS[0].done&&!PS[1].done)say(msg,'指を<b>左側の池</b>に置き、横に動かして反対側まで滑らせます。')},7000);
+  },
+
+  /* 第 4 關：從旁邊看結晶池，拖熊手往左把塩耙到池邊；耙齒要在塩層裡（太高刮不到、太低刮到泥） */
+  rake:function(area,i,l){
+    var TOP=112,BOT=131,T={x:276,y:100},grab=false,ok=0,start=0,bad=false,done=false,n=0,warned=0,hiMsg=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF2F4"><rect x="-400" y="136" width="1200" height="100" fill="'+MUD+'"/>'+
+      '<rect x="-400" y="130" width="1200" height="7" fill="#B8704A"/><path d="M-400 130H720" stroke="#8A4A2E" stroke-width="1"/>'+
+      '<rect x="-400" y="100" width="20" height="40" fill="'+BANK+'"/><rect x="0" y="96" width="14" height="44" fill="'+BANK+'"/><rect x="306" y="96" width="14" height="44" fill="'+BANK+'"/>'+
+      '<path d="M14 '+TOP+'V'+BOT+'M306 '+TOP+'V'+BOT+'" stroke="#3E7EA8" stroke-width="2" stroke-dasharray="3 3"/>'+
+      '<text x="296" y="'+(TOP+3)+'" font-size="12" font-weight="700" fill="#2E5A74" text-anchor="end">塩</text><text x="296" y="158" font-size="12" font-weight="700" fill="#FFF8EC" text-anchor="end">土</text>'+
+      '<g id="sl"></g><g id="pl"></g><g id="rk"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sl=svg.querySelector('#sl'),pl=svg.querySelector('#pl'),rk=svg.querySelector('#rk'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var scr=320;// 這一耙刮到哪裡（右邊的塩已經刮走）
+    function draw(){var h='<rect x="14" y="'+TOP+'" width="'+f1(Math.max(0,Math.min(scr,306)-14))+'" height="'+(BOT-TOP)+'" fill="#FBFBF6"/>';
+      for(var x=18;x<Math.min(scr,304);x+=9)h+='<path d="M'+x+' '+TOP+'l4 -3l4 3" fill="#FBFBF6" stroke="#D8DCDC" stroke-width=".6"/>';
+      if(bad)h+='<rect x="'+f1(T.x-14)+'" y="'+TOP+'" width="40" height="'+(BOT-TOP)+'" fill="#8A6A4E" opacity=".5"/>';
+      sl.innerHTML=h;
+      pl.innerHTML=n?saltpile(30,TOP+2,.6+n*.3):'';
+      rk.innerHTML=rake(T.x,T.y,1.1)+(!grab&&!done?'<circle cx="'+T.x+'" cy="'+(T.y+16)+'" r="20" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>':'');
+      ct.innerHTML='<rect x="122" y="6" width="76" height="24" rx="12" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="160" y="23" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">集めた '+n+'／3</text>';
+      bar.style.width=(done?100:(n+(grab?clamp((276-T.x)/220,0,1):0))/3*90)+'%'}
+    draw();
+    function reset(){grab=false;T={x:276,y:100};scr=320;bad=false;draw()}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,{x:T.x,y:T.y+16})<32){grab=true;start=T.x;bad=false}else say(msg,'右側の<b>熊手</b>（赤い点線で囲まれた部分）を長押ししてください。',1);return}
+      if(t==='move'&&grab){T={x:clamp(p.x,20,300),y:clamp(p.y-20,80,160)};
+        if(T.y>BOT){bad=true;draw();grab=false;say(msg,'低すぎます！熊手で瓦片や土をかき混ぜてしまい》、塩が汚れてしまいました。熊手をもう少し高くしてから、もう一度かき混ぜてください。',1);wait(reset,900);return}
+        if(T.y>=TOP-1){scr=Math.min(scr,T.x+10)}
+        else if(T.x<start-30&&!hiMsg){hiMsg=1;say(msg,'高すぎて、熊手では<b>塩に届かない</b>。熊手の歯は<b>白い塩</b>の中に置かなければならない。',1)}
+        if(scr<=48&&T.y>=TOP-1){n++;grab=false;scr=320;
+          if(n>=3){done=true;draw();lvDone(area,i,l,msg,'片付けました！塩は池のほとりに積んであります。');return}
+          say(msg,['もう一度かき混ぜて！塩分が左側に集中してしまった。もう一度かき混ぜよう。','いいですね！もう一度、最後にかき混ぜてください。'][n-1]);T={x:276,y:100};hiMsg=0}
+        draw();return}
+      if(t==='up'&&grab){grab=false;if(scr<320&&!done)say(msg,'まだ左側には到達していません。熊手を長押しし、<b>左側の塩の山</b>までドラッグして移動してください。',1);scr=320;T={x:276,y:100};draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで熊手を1回引く。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();n++;draw();if(n>=3){done=true;draw();lvDone(area,i,l,msg,'片付けました！塩は池のほとりに積んであります。')}}});
+    later(function(){if(!done&&!n&&!grab)say(msg,'熊手を長押しして、まず<b>下に</b>白い塩の中に入れ、その後<b>左に</b>引っ張ります。')},7000);
+  },
+
+  /* 第 5 關：點塩堆的正上方倒塩；倒在正中間塩山越堆越高，倒歪了會滑下來變扁 */
+  pile:function(area,i,l){
+    var CX=160,G=164,H=12,W=30,GOAL=70,fall=[],done=false,miss=0,n=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF2F2"><rect x="-400" y="'+G+'" width="1200" height="70" fill="'+BANK+'"/>'+
+      '<g transform="translate(20 120)">'+mosaic(0,0,70,44,31,10)+'</g><rect x="20" y="120" width="70" height="44" fill="#fff" opacity=".4"/>'+
+      '<path d="M40 '+(G-GOAL)+'H280" stroke="#3E7EA8" stroke-width="2" stroke-dasharray="6 4"/><text x="286" y="'+(G-GOAL+4)+'" font-size="12" font-weight="700" fill="#2E5A74">高さ</text>'+
+      person(270,G,1.1,'#4A86B8',{hat:true,dir:-1})+'<g id="pi"></g><g id="fa"></g><g id="tg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pi=svg.querySelector('#pi'),fa=svg.querySelector('#fa'),tg=svg.querySelector('#tg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){pi.innerHTML='<path d="M'+f1(CX-W)+' '+G+'Q'+f1(CX-W*.3)+' '+f1(G-H*.9)+' '+CX+' '+f1(G-H)+'Q'+f1(CX+W*.3)+' '+f1(G-H*.9)+' '+f1(CX+W)+' '+G+'Z" fill="#FBFBF6" stroke="#C8C8C0" stroke-width="1.4"/>';
+      fa.innerHTML=fall.map(function(f){return '<circle cx="'+f1(f.x+f.dx*f.t*20)+'" cy="'+f1(f.y+f.t*f.t*80)+'" r="2" fill="#fff" stroke="#C8C8C0" stroke-width=".5"/>'}).join('');
+      tg.innerHTML=done?'':'<circle cx="'+CX+'" cy="'+f1(G-H-18)+'" r="18" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/>';
+      bar.style.width=(done?100:clamp((H-12)/(GOAL-12),0,1)*90)+'%'}
+    draw();
+    anim(function(dt){fall.forEach(function(f){f.t+=dt*2.2});fall=fall.filter(function(f){return f.t<1});draw();if(done&&!fall.length)return false});
+    function pour(x){n++;for(var k=0;k<10;k++)fall.push({x:x+(Math.random()-.5)*8,y:G-H-40,dx:(Math.random()-.5),t:Math.random()*.2});
+      var d=Math.abs(x-CX);
+      if(d<=18){H=Math.min(GOAL+4,H+8);W=Math.max(W,H*.95+8);
+        if(H>=GOAL){done=true;draw();lvDone(area,i,l,msg,'点線まで積み上がっている、なんて尖った小さな塩山だろう！');return}
+        say(msg,n===1?'真ん中に注ぐと、塩山が高くなりました！もう一度注いでみましょう。':'どんどん積み上がってきていますね！')}
+      else{miss++;W=Math.min(130,W+10);H=Math.max(12,H-2);say(msg,'傾いてしまった！塩が横から<b>滑り落ちて</b>きて、塩山が平らになってしまった。<b>真上</b>にある赤い丸の中に落とさなければならない。',1)}
+      draw()}
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      if(p.y>G-4){say(msg,'塩山の〈上〉に点をつけるのです。地面には点をつけないでください。',1);return}
+      if(Math.abs(p.x-CX)>90){say(msg,'<b>塩山</b>の上に注いでくださいね。',1);return}
+      pour(p.x)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで真ん中に塩をひとすくい落とす。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();pour(CX)}});
+    later(function(){if(!done&&n===0)say(msg,'塩を入れる場所の真上にある<b>赤い点線で囲まれた部分</b>に塩を入れると、塩が落ちてきます。')},6000);
+  },
+
+  /* 第 6 關：1年 12 個月的圓圈，沿著圓圈拖，塗出可以曬塩的月份（10 月到隔年 4 月） */
+  ring:function(area,i,l){
+    var C={x:160,y:94},R0=40,R1=80,PAINT={},NEED=[10,11,12,1,2,3,4],BAD=[5,6,7,8,9],done=false,flash=null,warn=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6DCB8"><rect x="-400" y="132" width="1200" height="60" fill="#E8A070"/><circle cx="30" cy="132" r="16" fill="#F07840"/><path d="M14 140H46M20 148H40M24 156H36" stroke="#F8C080" stroke-width="3" stroke-linecap="round"/><rect x="-400" y="176" width="1200" height="60" fill="#C8B48C"/>'+
+      '<circle cx="'+C.x+'" cy="'+C.y+'" r="30" fill="#F5A040"/><text x="'+C.x+'" y="'+(C.y+6)+'" font-size="16" font-weight="900" fill="#fff" text-anchor="middle">1年</text><g id="sc"></g><g id="lb"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sg=svg.querySelector('#sc'),lb=svg.querySelector('#lb');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    // 月份像時鐘：12 月在最上面，3 月在右邊，6 月在下面，9 月在左邊
+    function ang(m){return (m%12)*30-90}
+    function pt(a,r){var t=a*Math.PI/180;return {x:C.x+Math.cos(t)*r,y:C.y+Math.sin(t)*r}}
+    function sector(m){var a0=ang(m)-15,a1=ang(m)+15,p0=pt(a0,R1),p1=pt(a1,R1),p2=pt(a1,R0),p3=pt(a0,R0);
+      return 'M'+f1(p0.x)+' '+f1(p0.y)+'A'+R1+' '+R1+' 0 0 1 '+f1(p1.x)+' '+f1(p1.y)+'L'+f1(p2.x)+' '+f1(p2.y)+'A'+R0+' '+R0+' 0 0 0 '+f1(p3.x)+' '+f1(p3.y)+'Z'}
+    function draw(){var h='',t='';for(var m=1;m<=12;m++){var on=PAINT[m],big=m>=3&&m<=5;
+        h+='<path d="'+sector(m)+'" fill="'+(on?(big?'#F5C030':'#FFFFFF'):flash===m?'#E89090':'#C8B8A0')+'" stroke="#8A6A4E" stroke-width="1.4"/>';
+        var c=pt(ang(m),(R0+R1)/2);t+='<text x="'+f1(c.x)+'" y="'+f1(c.y+5)+'" font-size="14" font-weight="700" fill="'+(on?'#6C2024':'#5A4A3A')+'" text-anchor="middle">'+m+'月</text>'}
+      sg.innerHTML=h;
+      if(done)t+='<text x="40" y="40" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">小汛期</text><text x="40" y="56" font-size="12" fill="#6C2024" text-anchor="middle">10～3月</text><text x="282" y="40" font-size="13" font-weight="700" fill="#8A5A10" text-anchor="middle">大汛期</text><text x="282" y="56" font-size="12" fill="#8A5A10" text-anchor="middle">3～5月</text><text x="160" y="190" font-size="13" font-weight="700" fill="#5A3A20" text-anchor="middle">5～9月は雨季でお休み</text>';
+      lb.innerHTML=t;bar.style.width=(done?100:NEED.filter(function(m){return PAINT[m]}).length/7*90)+'%'}
+    draw();
+    function at(p){var dx=p.x-C.x,dy=p.y-C.y,r=Math.hypot(dx,dy);if(r<R0-6||r>R1+8)return 0;var a=(Math.atan2(dy,dx)*180/Math.PI+90+15+360)%360;var m=Math.floor(a/30);return m===0?12:m}
+    function paint(m){if(!m||PAINT[m])return;
+      if(BAD.indexOf(m)>=0){flash=m;draw();if(warn!==m){warn=m;say(msg,'<b>'+m+'月</b>は雨や台風の季節。塩田はお休みだから<b>塗らないでね</b>。',1)}return}
+      PAINT[m]=1;draw();var c=NEED.filter(function(k){return PAINT[k]}).length;
+      if(c>=7){done=true;draw();lvDone(area,i,l,msg,'10月から翌年の4月まで、ずっと塗り続けました！');return}
+      if(c===1)say(msg,'<b>'+m+'月</b>を塗ったね！ 円に沿って指を動かして、ひと月ずつ塗ろう。')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){flash=null;var m=at(p);if(!m){say(msg,'指を<b>月の番号が書かれた円</b>の上に置き、その円に沿って動かしてください。',1);return}paint(m);return}
+      if(t==='move'){paint(at(p));return}
+      if(t==='up'){flash=null;draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで塩を作れる月を一つぬる。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<7;k++)if(!PAINT[NEED[k]]){paint(NEED[k]);break}}});
+    later(function(){if(!done&&!Object.keys(PAINT).length)say(msg,'左上にある〈b10月を見つけて、そこをタップし、時計回りに進んで12月を通り過ぎたら、〈b4月までドラッグして移動させてください。')},7000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

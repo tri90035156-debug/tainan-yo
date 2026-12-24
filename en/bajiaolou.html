@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Octagon House Mission · Tainan’s Old Streets</title>
+<meta name="description" content="Explore Yanshui’s Octagon House with a volunteer guide. Cut an eight-sided balcony and try loading a ship with ballast, as one story describes. Carve a snug tenon, a wooden tongue that joins two pieces. See what remains of the three-part mansion and how Yuejin Harbor grew shallow.">
+<link rel="canonical" href="https://tainanyo.tw/en/bajiaolou.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/bajiaolou.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/bajiaolou.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/bajiaolou.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/bajiaolou.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/bajiaolou.html">
+<meta property="og:title" content="Octagon House Mission · Tainan’s Old Streets">
+<meta property="og:description" content="Explore Yanshui’s Octagon House with a volunteer guide. Cut an eight-sided balcony and try loading a ship with ballast, as one story describes. Carve a snug tenon, a wooden tongue that joins two pieces. See what remains of the three-part mansion and how Yuejin Harbor grew shallow.">
+<meta property="og:image" content="https://tainanyo.tw/img/bajiaolou.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Octagon House Mission · Tainan’s Old Streets">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Octagon House Mission","url":"https://tainanyo.tw/en/bajiaolou.html","description":"Explore Yanshui’s Octagon House with a volunteer guide. Cut an eight-sided balcony and try loading a ship with ballast, as one story describes. Carve a snug tenon, a wooden tongue that joins two pieces. See what remains of the three-part mansion and how Yuejin Harbor grew shallow.","inLanguage":"en","image":"https://tainanyo.tw/img/bajiaolou.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/bajiaolou.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"鹽水（臺南市鹽水區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"鹽水區"},"geo":{"@type":"GeoCoordinates","latitude":23.3197,"longitude":120.2665}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Octagon House Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Picture map of Yanshui’s Octagon House and Yuejin Harbor"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between then and now"><button type="button" data-era="past" aria-pressed="false">Then</button><button type="button" data-era="now" aria-pressed="true">Now</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var SKY='#E3EEF2',BRICK='#B8573E',BRICK2='#8A3A28',WOOD='#A0703E',WOOD2='#6E4A26',WOODL='#C99A62',TILE='#8A4B3A',TILE2='#5E2E22',
+    SEA='#7FB3CC',SEA2='#5A93B0',SAND='#E3D2A8',SAND2='#C9B486',GROUND='#DDD2BE',PARK='#A9C985',PARK2='#86A866',ROAD='#E9E1D3',SILK='#E7C6D6',STONE='#9A928A',NAIL='#7A7A7A';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// Octagon House的正面（示意）：中心 x=160、地面 y=170。一樓紅磚、二樓木頭covered walkway、hip-and-gable roof屋頂（屋角微微翹起）
+function bajiao(o){o=o||{};var g='';
+  g+='<rect x="92" y="120" width="136" height="50" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="1.6"/>';
+  [130,140,150,160].forEach(function(y){g+='<path d="M92 '+y+'H228" stroke="'+BRICK2+'" stroke-width=".7" opacity=".55"/>'});
+  g+='<rect x="148" y="140" width="24" height="30" rx="2" fill="#5A4034"/><rect x="108" y="134" width="18" height="18" fill="#5A4034" opacity=".8"/><rect x="194" y="134" width="18" height="18" fill="#5A4034" opacity=".8"/>';
+  // 二樓：木頭covered walkway（一排柱子和欄杆）
+  g+='<rect x="96" y="84" width="128" height="36" fill="#E8D4B0" stroke="'+WOOD2+'" stroke-width="1.4"/><rect x="88" y="116" width="144" height="5" fill="'+WOOD2+'"/>';
+  [100,121,142,163,184,205,220].forEach(function(x){g+='<rect x="'+(x-2)+'" y="86" width="4" height="30" fill="'+WOOD+'"/>'});
+  g+='<path d="M96 106H224" stroke="'+WOOD2+'" stroke-width="2"/>';
+  for(var x=100;x<224;x+=7)g+='<path d="M'+x+' 106V116" stroke="'+WOOD+'" stroke-width="1.4"/>';
+  // hip-and-gable roof屋頂：下面四面斜坡＋上面兩面坡，屋角翹起
+  g+='<path d="M78 88Q84 84 92 80L112 62H208L228 80Q236 84 242 88Q236 87 230 86H90Q84 87 78 88Z" fill="'+TILE+'" stroke="'+TILE2+'" stroke-width="1.6" stroke-linejoin="round"/>';
+  g+='<path d="M124 62L160 40L196 62Z" fill="'+TILE+'" stroke="'+TILE2+'" stroke-width="1.6" stroke-linejoin="round"/><path d="M138 62L160 49L182 62" fill="#E8D4B0" stroke="'+TILE2+'" stroke-width="1"/>';
+  g+='<path d="M152 40H168" stroke="'+TILE2+'" stroke-width="3" stroke-linecap="round"/>';
+  for(var x2=118;x2<206;x2+=10)g+='<path d="M'+x2+' 66L'+(x2-6)+' 84" stroke="'+TILE2+'" stroke-width=".8" opacity=".6"/>';
+  return g}
+// 從上面看的大宅three halls（示意）：k=0 First、1 Second、2 Third（Octagon House）
+function house(k,x,o){o=o||{};var g='',w=k===2?78:62,h=k===2?96:k===1?64:56,y=150-h,op=o.ghost?' opacity=".9"':'';
+  if(o.ghost)return '<rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="#fff" fill-opacity=".35" stroke="#8A7A70" stroke-width="1.6" stroke-dasharray="5 4"/>';
+  if(k===2)return '<g transform="translate('+(x-160*.56)+' '+(150-170*.56)+') scale(.56)">'+bajiao()+'</g>';
+  g+='<rect x="'+(x-w/2)+'" y="'+(y+18)+'" width="'+w+'" height="'+(h-18)+'" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="1.4"/>';
+  g+='<path d="M'+(x-w/2-6)+' '+(y+20)+'L'+x+' '+y+'L'+(x+w/2+6)+' '+(y+20)+'Z" fill="'+TILE+'" stroke="'+TILE2+'" stroke-width="1.4" stroke-linejoin="round"/>';
+  g+='<rect x="'+(x-8)+'" y="'+(150-24)+'" width="16" height="24" fill="#5A4034"/>';
+  return g}
+// 船（側面，中心 x、水線 y）：n＝Loads in the hold —幾件重貨
+function ship(x,y,n,big){var s=big===false?.7:1,g='<g transform="translate('+x+' '+y+') scale('+s+')">';
+  g+='<path d="M-58 -14H58L48 12Q0 22 -48 12Z" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="1.8" stroke-linejoin="round"/>';
+  g+='<path d="M-44 -2H44L38 10Q0 16 -38 10Z" fill="#5A4034" opacity=".85"/>';
+  [-26,0,26].forEach(function(dx,j){if(j<n)g+=cargo(['log','brick','stone'][j],dx,5,.8)});
+  g+='<path d="M0 -14V-74" stroke="'+WOOD2+'" stroke-width="3"/><path d="M2 -70Q26 -50 4 -22Z" fill="#F4ECD8" stroke="#B8A88E" stroke-width="1.4"/>';
+  g+='<circle cx="-48" cy="-6" r="3.5" fill="#fff" stroke="'+K+'" stroke-width="1"/><circle cx="-48" cy="-6" r="1.6" fill="'+K+'"/>';
+  return g+'</g>'}
+function silk(x,y){return '<rect x="'+(x-10)+'" y="'+(y-7)+'" width="20" height="14" rx="5" fill="'+SILK+'" stroke="#B07A92" stroke-width="1.2"/><path d="M'+(x-4)+' '+(y-7)+'V'+(y+7)+'" stroke="#B07A92" stroke-width="1"/>'}
+// 重貨：Fuzhou fir、bricks and tiles、stone blocks
+function cargo(k,x,y,s){s=s||1;var g='<g transform="translate('+x+' '+y+') scale('+s+')">';
+  if(k==='log')g+='<rect x="-14" y="-6" width="28" height="12" rx="6" fill="'+WOODL+'" stroke="'+WOOD2+'" stroke-width="1.4"/><circle cx="-12" cy="0" r="5" fill="#E8C99A" stroke="'+WOOD2+'" stroke-width="1"/><circle cx="-12" cy="0" r="2" fill="none" stroke="'+WOOD2+'" stroke-width=".8"/>';
+  if(k==='brick')g+='<rect x="-13" y="-8" width="12" height="7" fill="'+BRICK+'" stroke="'+BRICK2+'"/><rect x="1" y="-8" width="12" height="7" fill="'+BRICK+'" stroke="'+BRICK2+'"/><rect x="-7" y="-1" width="12" height="7" fill="'+BRICK+'" stroke="'+BRICK2+'"/><path d="M-14 6H14" stroke="'+BRICK2+'" stroke-width="1"/>';
+  if(k==='stone')g+='<rect x="-15" y="-6" width="30" height="12" rx="2" fill="'+STONE+'" stroke="#6A625A" stroke-width="1.4"/><path d="M-6 -6V6M6 -6V6" stroke="#6A625A" stroke-width=".8"/>';
+  return g+'</g>'}
+// Octagon（從上面看）
+function octo(cx,cy,r,fill,stroke){var p=[];for(var k=0;k<8;k++){var a=Math.PI/8+k*Math.PI/4;p.push(f1(cx+r*Math.cos(a))+' '+f1(cy+r*Math.sin(a)))}
+  return '<path d="M'+p.join('L')+'Z" fill="'+(fill||'none')+'" stroke="'+(stroke||WOOD2)+'" stroke-width="2.4" stroke-linejoin="round"/>'}
+var ICON={
+  oct:'<path d="M-4 -10H4L10 -4V4L4 10H-4L-10 4V-4Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>',
+  ship:'<path d="M-11 2H11L8 8H-8Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M0 2V-10M1 -9L7 -2H1" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>',
+  joint:'<path d="M-11 -7H-2V-3H2V3H-2V7H-11Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M5 -7H11V7H5V3H3M5 -7V-3H3" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  house:'<path d="M-11 0L0 -9L11 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-8 0V9H8V0" fill="none" stroke="#fff" stroke-width="2"/><path d="M-2 9V3H2V9" stroke="#fff" stroke-width="1.6" fill="none"/>',
+  port:'<path d="M-11 3Q-7 0 -3 3T5 3T11 3M-11 8Q-7 5 -3 8T5 8T11 8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M-6 -1H6L4 -5H-4Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 -5V-11" stroke="#fff" stroke-width="1.6"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖，從上面看：上面是葉家大宅（three halls，左邊是The first, facing the street，右邊是ThirdOctagon House），下面是Yuejin Harbor。
+// 「Then」：three halls都在、港口有船；「Now」：只剩Octagon House、港口變成親水公園
+var STOPS=[{lv:1,n:'Octagon House',x:490,y:200,k:'oct'},{lv:4,n:'The mansion',x:340,y:200,k:'house'},{lv:5,n:'Yuejin Harbor',x:400,y:480,k:'port'}];
+function marker(s){return '<g transform="translate('+s.x+' '+s.y+')"><circle r="19" fill="#DB2E27" stroke="#fff" stroke-width="3"/><g transform="scale(1.2)">'+ICON[s.k]+'</g></g>'}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+ROAD+'"/>';
+  // 街廓（示意）
+  [[-200,-200,330,330],[640,-200,400,330],[-200,330,250,500]].forEach(function(q){h+='<rect x="'+q[0]+'" y="'+q[1]+'" width="'+q[2]+'" height="'+q[3]+'" rx="10" fill="#EFE8DC" stroke="#D6CBBA" stroke-width="2"/>'});
+  // 港口（水）
+  h+='<path d="M90 420Q240 380 400 400T720 410L760 700H60Z" fill="'+SEA+'" stroke="'+SEA2+'" stroke-width="3"/>';
+  h+='<g id="deco"></g>';
+  // Octagon House（從上面看是Octagon的二樓covered walkway）
+  h+='<rect x="410" y="160" width="160" height="80" rx="4" fill="'+BRICK+'" opacity=".25"/>'+octo(490,200,52,'#E8D4B0',WOOD2)+octo(490,200,34,TILE,TILE2);
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+='<text x="400" y="352" font-size="13" fill="#6A5A48" text-anchor="middle">Picture map, not to scale</text>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+26)+'" cy="'+(s.y-22)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+26)+'" y="'+(s.y-17.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text>'+T(s.n,s.x,s.y+40,16,'#6C2024')+'</g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  var big=function(x,y){return '<g transform="translate('+x+' '+y+')"><path d="M-30 -8H30L24 8H-24Z" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="2"/><path d="M0 -8V-40" stroke="'+WOOD2+'" stroke-width="3"/><path d="M2 -38Q18 -26 3 -12Z" fill="#F4ECD8" stroke="#B8A88E" stroke-width="1.5"/></g>'};
+  // Then：前面的First、Second還在，港口有大船
+  var p='<rect x="180" y="170" width="90" height="60" rx="4" fill="'+TILE+'" stroke="'+TILE2+'" stroke-width="2"/><rect x="292" y="166" width="100" height="68" rx="4" fill="'+TILE+'" stroke="'+TILE2+'" stroke-width="2"/>'+
+    big(560,460)+big(660,500)+T('The Ye family’s three halls',340,148,17,'#6C2024')+T('Yuejin Harbor',260,560,18,'#2E5A70');
+  // Now：只剩Octagon House，港口變成親水公園（示意）
+  var q='<path d="M90 420Q240 380 400 400T720 410L760 470Q560 440 400 450T70 480Z" fill="'+PARK+'" stroke="'+PARK2+'" stroke-width="2"/>'+
+    [[160,440],[300,425],[520,432],[640,438]].map(function(c){return '<circle cx="'+c[0]+'" cy="'+c[1]+'" r="13" fill="'+PARK2+'"/>'}).join('')+
+    T('Yuejin Park',260,560,18,'#2E5A70');
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'</g><g id="now">'+q+'</g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[70,40,600,600],kick:'Octagon House Mission',h:'Yanshui’s Octagon House',
+   html:'<p>In <b>Yanshui</b>, Tainan, there’s an old two-story home called <b>Octagon House</b>. It belonged to the family of Ye Kaihong, a wealthy sugar merchant in the Qing dynasty.</p><p>Work began in <b>1847</b>. It took about ten years to build.</p><p class="task">Join a volunteer guide. Explore outside and inside the house, then walk to the old harbor. Earn a stamp for each level you finish.</p>',
+   after:'<p class="note">Switch between <b>Then and Now</b> at the top right of the map to see the old Ye mansion and Octagon House today.<br>The Ye family still owns the house. Check visiting hours and whether you can go inside before your trip.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Octagon House',h:'How many corners from above?',
+   html:'<p>A wooden <b>covered walkway</b> runs around the second floor in an eight-sided shape. Above it is a <b>hip-and-gable roof</b>.</p><p>Why Octagon House? <b>One story says</b> it’s named for the eight corners of its roof.</p><p class="note">For grown-ups — The Wikipedia entry on Yanshui’s Octagon House, the local ILS site and Yanshui’s sightseeing site describe the eight-sided wooden walkway and hip-and-gable roof. The sightseeing site and a personal blog link the name to the eight roof corners. Wikipedia does not give that explanation, so we present it as one theory. Cutting a square into an octagon is a game activity. It does not show how the house was built.</p>',
+   task:'Look down on a model of the second floor. Cut off all four corners of the square. Tap each new corner to count them.',game:'cut',stamp:['oct','Count eight corners'],
+   win:'Cutting off four corners gave you an <b>octagon</b> with eight corners! That’s the shape of the second-floor <b>covered walkway</b>.',
+   why:['Why is it called Octagon House?','<b>One story says</b> the name comes from the roof’s eight corners. The <b>covered walkway</b> upstairs also forms an octagon. When you visit, look up and count the roof corners.'],
+   q:{t:'What shape does the upstairs walkway make?',o:['Circle','Triangle','Octagon'],a:2,hint:'After you cut off four corners, how many did you count?',
+      e:'Right! The wooden <b>covered walkway</b> forms an <b>octagon</b>.'}},
+  {cam:[0,0,300,225],pin:0,kick:'Level 2 · Fuzhou fir',h:'What went into the ship’s hold?',
+   html:'<p>The house was built with <b>Fuzhou fir</b>, a timber shipped from China.</p><p><b>One story says</b> the silk on the return trip was so light that traders put heavy cargo like fir logs, bricks, tiles and stone blocks low in the ship to steady it. That weight is called <b>ballast</b>. On shore the materials went into houses.</p><p class="note">For grown-ups — Wikipedia, National Cheng Kung University’s Exploring Tainan course and Yanshui’s sightseeing site mention Fuzhou fir. The Merit Times, the local ILS site and the sightseeing site describe fir, bricks, tiles and stones traveling as ballast and becoming building materials. These may draw on a single local history. Only The Merit Times mentions light silk. We present the story as a theory. The rocking is illustrative, with no measured values.</p>',
+   task:'Swipe up on the sea to make a wave. How does the ship move with only silk aboard? Tap the heavy goods on the dock one at a time to load them below. Make another wave and compare.',game:'ballast',stamp:['ship','Load the ballast'],
+   win:'With heavy <b>ballast</b> down low, the ship hardly rocked when the wave came. <b>One story says</b> that’s how the fir for Octagon House arrived.',
+   why:['Why put heavy cargo at the bottom?','Keeping weight low generally helps a ship stay upright. Using the wood for Octagon House as ballast is <b>one possible story</b>.'],
+   q:{t:'How did the fir travel in this story?',o:['As ballast in the bottom of a ship','By ox cart from the mountains','It grew in Yanshui'],a:0,hint:'Where did you put the fir in the ship?',
+      e:'Right! <b>One story says</b> the fir went into the ship as <b>ballast</b>.'}},
+  {cam:[0,0,300,225],pin:0,kick:'Level 3 · Beams and posts',h:'How does wood join without nails?',
+   html:'<p>Local sources say the beams, doors and windows use <b>mortise-and-tenon joints</b>. A wooden tab called a <b>tenon</b> sticks out of one piece and fits into a matching hole in another.</p><p><b>One story says</b> the builders never used a single nail.</p><p class="note">For grown-ups — The ILS and Yanshui sightseeing sites describe joints in beams, columns, doors and windows. Only ILS and a personal blog claim no nails were used, so we qualify that point. The definition of tenon follows the Mandarin dictionary. The game’s tabs and holes are examples, not copies of the actual joints.</p>',
+   task:'Look at the hole in the left post. Tap squares on the beam on the right to chip away extra wood. Match the shape of the hole and tap Fit. Join two beams.',game:'carve',stamp:['joint','Fit the tenons'],
+   win:'The <b>tenon</b> on each beam fits the post. You didn’t use a single nail!',
+   why:['Won’t the wood fall without nails?','Usually, a <b>tenon</b> and its hole fit snugly and hold the wood together. <b>Some say</b> no nails went into Octagon House. Ask a volunteer guide about it when you visit.'],
+   q:{t:'How many nails were used, according to the story?',o:['Hundreds','None at all','Exactly ten'],a:1,hint:'How many nails did you use from the pile?',
+      e:'Right! <b>One story says</b> the builders used no nails. The wood fits together with <b>mortise-and-tenon joints</b>.'}},
+  {cam:[0,0,300,225],era:'past',kick:'Level 4 · The old mansion',h:'One building left',
+   html:'<p>The Ye family mansion once had <b>three halls</b> in a row from front to back. Octagon House was the third, at the very back.</p><p>In <b>1935</b>, street changes in Yanshui led to the first hall being torn down. In <b>1942</b>, the Japanese government planned a memorial hall here. The second hall came down too. Only Octagon House remained.</p><p>In <b>2009</b>, Octagon House became a protected <b>historic site</b>.</p><p class="note">For grown-ups — Wikipedia, Yanshui’s sightseeing site and The Merit Times identify Octagon House as the third of the Ye mansion’s three halls. Wikipedia, the local ILS site and the sightseeing site date the first demolition to the street plan of 1935. These three and The Merit Times relate the second to Japan’s memorial plan in 1942. All four mention Prince Fushimi Sadanaru staying at the Ye residence in 1895 but differ on the building and dates of his stay, which we omit. Wikipedia, ILS and the sightseeing site list designations as a historical building in 2003 and a historic site in 2009. Year tags are illustrative.</p>',
+   task:'A year tag appears at the top. Drag it to the hall where something happened that year. Do the same for each new tag.',game:'years',stamp:['house','Meet the three halls'],
+   win:'The two halls in front came down. Only Octagon House at the back remained. Later it became a <b>historic site</b>.',
+   why:['What’s that stone monument?','Before the demolitions, in <b>1895</b>, a member of Japan’s <b>imperial family</b> stayed at the mansion. A stone monument was put up later in the Japanese period. After the war, cement covered the writing. When the cement flaked off, the words showed again. Ask a guide where the stone is and how much you can still read.'],
+   q:{t:'Which hall is still standing?',o:['The first, facing the street','The second, in the middle','The third, Octagon House'],a:2,hint:'Which two came down? Which stayed?',
+      e:'Right! Only the third hall, <b>Octagon House</b>, is still there.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Yuejin Harbor',h:'A harbor grows shallow',
+   html:'<p>Yanshui was also called <b>Yuejin</b>. Its port, <b>Yuejin Harbor</b>, was important in the Qing dynasty. An old saying ranks four ports, <b>Fu, Lu, Monga, Yuejin</b>. Yuejin was fourth.</p><p>Later, sand and mud piled up, making the water shallower. This is called <b>silting up</b>. Big ships could no longer enter, so the port grew quiet.</p><p class="note">For grown-ups — A Nan Jung Journal paper on short films and the Yuejin Harbor area and The Merit Times give the name Yuejin. The journal and Southern Taiwan University of Science and Technology discuss the Qing port. The journal and PeoPo Citizen Journalism give the saying. The game leaves the individual ports unidentified. The journal links silting to the former Daofeng Inland Sea becoming land. PeoPo reports that the channel filled with sediment, the shoreline shifted east and the port was no longer on the coast. Ship sizes and sediment are illustrative.</p>',
+   task:'Tap Years pass to let more mud and sand settle. Each time, drag the ship left toward the dock. How far can it go? Try three times in this model.',game:'port',stamp:['port','A shallower harbor'],
+   win:'Sand and mud filled the harbor until big ships couldn’t enter. Today the site is <b>Yuejin Harbor Waterfront Park</b>.',
+   why:['Why did the harbor grow shallow?','Two sources describe the port <b>silting up</b>. As sand and mud piled up, the water grew too shallow for big ships.'],
+   q:{t:'Why couldn’t big ships enter Yuejin Harbor anymore?',o:['The ships were too small','Mud and sand made it too shallow','Someone roofed over the harbor'],a:1,hint:'What built up when you tapped Years pass?',
+      e:'Right! The port was <b>silting up</b>. Sand and mud made the water too shallow for big ships.'}},
+  {cam:[70,40,600,600],kick:'Mission complete',h:'Octagon House and Yuejin Harbor',
+   html:'<p>You counted eight corners, loaded heavy fir, carved a snug tenon and saw how only Octagon House survived. Then you watched Yuejin Harbor grow shallow. Today it’s <b>Yuejin Harbor Waterfront Park</b>. Nearby, <b>Qiaonan Old Street</b> gets its name from lying south of <b>Xinglong Bridge</b> in Yanshui. When you visit, look up and count the corners on the roof!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6EFF2',W_PAPER='#F4ECD8',W_SEA='#DCEBF2';
+function wBj(){return '<g transform="translate(-100 -92) scale(.62)"><rect x="0" y="170" width="320" height="20" fill="'+GROUND+'"/>'+bajiao()+'</g>'}
+var WORDS={
+  'Yanshui':['A district of Tainan once also known as Yuejin.','<path d="M10 -40A40 40 0 1 0 10 40A30 30 0 1 1 10 -40Z" fill="#E9C46A" stroke="#8A6A3A" stroke-width="2"/><circle cx="-14" cy="0" r="6" fill="#DB2E27"/>',W_PAPER],
+  'Octagon House':['The third and last hall of the Ye mansion in Yanshui. A wooden walkway forms an octagon upstairs.',wBj(),W_SKY],
+  'covered walkway':['A path with a roof that runs around a building. At Octagon House it’s made of wood and forms an octagon upstairs.','<g transform="translate(-126 -62) scale(.8)"><rect x="96" y="84" width="128" height="36" fill="#E8D4B0" stroke="'+WOOD2+'" stroke-width="1.4"/>'+[100,121,142,163,184,205,220].map(function(x){return '<rect x="'+(x-2)+'" y="86" width="4" height="30" fill="'+WOOD+'"/>'}).join('')+'<path d="M96 106H224" stroke="'+WOOD2+'" stroke-width="2"/></g>',W_PAPER],
+  'hip-and-gable roof':['A roof with a triangular end above lower slopes. Octagon House has one.','<g transform="translate(-100 -60) scale(.62)"><path d="M78 88Q84 84 92 80L112 62H208L228 80Q236 84 242 88Q236 87 230 86H90Q84 87 78 88Z" fill="'+TILE+'" stroke="'+TILE2+'" stroke-width="2"/><path d="M124 62L160 40L196 62Z" fill="'+TILE+'" stroke="'+TILE2+'" stroke-width="2"/><path d="M138 62L160 49L182 62" fill="#E8D4B0" stroke="'+TILE2+'" stroke-width="1"/></g>',W_SKY],
+  'Fuzhou fir':['A kind of wood shipped from China, also called Fushan. Builders used it in Octagon House.',cargo('log',0,0,3),W_PAPER],
+  'ballast':['Heavy cargo kept low in a ship to steady it. One account says fir, bricks, tiles and stones for Octagon House came this way.',ship(0,8,3),W_SEA],
+  'mortise-and-tenon joints':['One piece of wood has a tab and another has a hole. They fit together. You’ll find these joints in the beams, doors and windows of Octagon House.','<rect x="-60" y="-14" width="44" height="28" fill="'+WOODL+'" stroke="'+WOOD2+'" stroke-width="2"/><path d="M-16 -6H0V6H-16" fill="'+WOODL+'" stroke="'+WOOD2+'" stroke-width="2"/><path d="M6 -40H30V40H6V6H18V-6H6Z" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="2"/>',W_PAPER],
+  'three halls':['Three rows of buildings, one behind another. Octagon House stood in the back row.','<g transform="translate(-160 -100)">'+house(0,80)+house(1,150)+house(2,232)+'</g>',W_SKY],
+  'imperial family':['The family of an emperor. A member of Japan’s imperial family stayed at the Ye mansion in 1895.','<path d="M-24 10L-30 -18L-12 -4L0 -24L12 -4L30 -18L24 10Z" fill="#E9C46A" stroke="#8A6A3A" stroke-width="2.4" stroke-linejoin="round"/><rect x="-24" y="10" width="48" height="10" fill="#E9C46A" stroke="#8A6A3A" stroke-width="2.4"/>',W_PAPER],
+  'historic site':['A place protected for its history. Octagon House gained this status in 2009 and can’t simply be torn down.',wBj(),W_SKY],
+  'Yuejin':['Another old name for Yanshui.','<path d="M10 -40A40 40 0 1 0 10 40A30 30 0 1 1 10 -40Z" fill="#E9C46A" stroke="#8A6A3A" stroke-width="2"/>',W_SEA],
+  'Yuejin Harbor':['Yanshui’s old harbor, an important port in the Qing dynasty.',ship(0,10,0),W_SEA],
+  'Fu, Lu, Monga, Yuejin':['An old saying lists Taiwan’s famous ports in order. Yuejin Harbor is fourth.','<g font-size="22" font-weight="900" text-anchor="middle" fill="#6C2024"><text x="0" y="-28">1. Fu</text><text x="0" y="-2">2. Lu</text><text x="0" y="24">3. Monga</text><text x="0" y="50" fill="#DB2E27">4. Yuejin</text></g>',W_PAPER],
+  'silting up':['Sand and mud settle on the bottom of a river or harbor, making the water shallower.','<rect x="-60" y="-40" width="120" height="80" fill="'+SEA+'"/><path d="M-60 40V6Q-20 -6 10 8T60 0V40Z" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="2"/>',W_SEA]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Yanshui Octagon House","Yanshui Octagon House"]],"1":[["Yanshui Octagon House","Yanshui Octagon House"]],"5":[["Yuejin Harbor Waterfront Park","Yuejin Harbor Waterfront Park"],["Qiaonan Old Street","Qiaonan Old Street, Yanshui"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+// 點：找離手指最近、而且在 r 裡面的
+function nearest(list,p,r){var b=null,bd=r;list.forEach(function(o){var d=dist(o,p);if(d<=bd){bd=d;b=o}});return b}
+// 提示出來就捲到看得到（手機上不要躲在底部列下面）
+function sayIn(box,t,again){say(box,t,again);into(box)}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-bajiaolou';
+var NOTE='For grown-ups — Octagon House in Yanshui District, Tainan, still belongs to the Ye family. Ask about admission and opening times before you go. Keep voices down around neighboring homes. The original notices from the Ministry of Culture and local cultural affairs bureau were not consulted for this game.<br>Sources include Wikipedia’s Yanshui Octagon House entry on wealthy sugar merchant Ye Kaihong, construction beginning in 1847 and taking artisans from mainland China about ten years, the three halls, street works in 1935, the memorial plan in 1942, the octagonal walkway, roof style, fir, Prince Fushimi Sadanaru in 1895, the inscription covered in cement after the war and later exposed again, and the designations in 2003 and 2009. Other accounts include the ILS local site, Yanshui’s sightseeing site, The Merit Times and National Cheng Kung University’s College of Liberal Arts course Exploring Tainan. A Nan Jung Journal paper on revitalizing the area through short films covers the name Yuejin, the four-port saying, silting and Qiaonan Old Street’s position south of Xinglong Bridge. Southern Taiwan University of Science and Technology describes the Yanshui area. PeoPo Citizen Journalism covers silting and the loss of the coastline at the port. The roof as the source of the name, fir as ballast and a building free of nails rely on limited local and blog accounts. We present these as theories. An English introduction gives 1841 for completion, conflicting with Chinese accounts. We use only the 1847 start date. Cutting corners, rocking the boat, carving tenons, matching years and filling the harbor are simplified for play. The map is not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'" role="img" aria-label="Front of Yanshui’s Octagon House (illustration)"><rect x="-400" y="170" width="1200" height="60" fill="'+GROUND+'"/>'+bajiao()+
+      '<text x="160" y="26" font-size="17" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="'+SKY+'" stroke-width="4" paint-order="stroke">Octagon House</text>'+
+      '<text x="160" y="186" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">Octagon House today</text></svg>';
+    setScene(s);
+    var b=el('<button class="big" type="button">Go</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：Upstairs from above，點正方形的四corners把角切掉，變成八corners的Octagon */
+  cut:function(area,i,l){
+    var C=[{x:100,y:42},{x:220,y:42},{x:220,y:148},{x:100,y:148}],D=32,done=false,counting=false,hint=false,seen=[],P8=[];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EFE8DC"><rect x="-400" y="176" width="1200" height="40" fill="#EFE8DC"/><g id="sh"></g><g id="dt"></g>'+
+      '<text id="cnt" x="160" y="18" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle"></text><text x="160" y="186" font-size="13" font-weight="700" fill="#8A7A70" text-anchor="middle">Upstairs from above</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sh=svg.querySelector('#sh'),dt=svg.querySelector('#dt'),cnt=svg.querySelector('#cnt');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function pts(){var p=[];C.forEach(function(c,k){var a=C[(k+3)%4],b=C[(k+1)%4];
+      if(!c.cut){p.push({x:c.x,y:c.y});return}
+      [a,b].forEach(function(o){var L=dist(o,c);p.push({x:c.x+(o.x-c.x)*D/L,y:c.y+(o.y-c.y)*D/L})})});return p}
+    function poly(p,s,cx,cy){return 'M'+p.map(function(q){return f1(cx+(q.x-cx)*s)+' '+f1(cy+(q.y-cy)*s)}).join('L')+'Z'}
+    function draw(){var p=pts(),h='';
+      h+='<path d="'+poly(p,1,160,95)+'" fill="#E8D4B0" stroke="'+WOOD2+'" stroke-width="3" stroke-linejoin="round"/>';
+      h+='<path d="'+poly(p,.86,160,95)+'" fill="none" stroke="'+WOOD+'" stroke-width="2" stroke-dasharray="3 4"/>';
+      h+='<path d="'+poly(p,.6,160,95)+'" fill="'+TILE+'" stroke="'+TILE2+'" stroke-width="2" stroke-linejoin="round"/>';
+      C.forEach(function(c,k){if(c.cut&&c.fall<1){var a=C[(k+3)%4],b=C[(k+1)%4],la=dist(a,c),lb=dist(b,c),f=c.fall||0,oy=f*30,op=1-f;
+        h+='<path d="M'+f1(c.x)+' '+f1(c.y+oy)+'L'+f1(c.x+(a.x-c.x)*D/la)+' '+f1(c.y+(a.y-c.y)*D/la+oy)+'L'+f1(c.x+(b.x-c.x)*D/lb)+' '+f1(c.y+(b.y-c.y)*D/lb+oy)+'Z" fill="#E8D4B0" stroke="'+WOOD2+'" stroke-width="1.5" opacity="'+f1(op)+'"/>'}});
+      sh.innerHTML=h;h='';
+      // 紅圈圈只在點錯（或很久沒點）以後當提示出現
+      if(!counting&&hint)C.forEach(function(c){if(!c.cut)h+='<circle cx="'+c.x+'" cy="'+c.y+'" r="16" fill="#fff" fill-opacity=".3" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>'});
+      if(counting)seen.forEach(function(k,n){var q=P8[k];h+='<circle cx="'+f1(q.x)+'" cy="'+f1(q.y)+'" r="7" fill="#DB2E27" stroke="#fff" stroke-width="2"/><text x="'+f1(160+(q.x-160)*1.22)+'" y="'+f1(95+(q.y-95)*1.22+5)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">'+(n+1)+'</text>'});
+      dt.innerHTML=h;cnt.textContent=counting?(done?'8 corners in all':'Corners counted — '+seen.length):'';
+      var n=C.filter(function(c){return c.cut}).length;bar.style.width=(done?100:counting?50+seen.length/8*45:n/4*50)+'%'}
+    draw();
+    function cut(c){c.cut=true;c.fall=0;hint=false;
+      var n=C.filter(function(x){return x.cut}).length;
+      if(n===4){counting=true;P8=pts()}
+      draw();anim(function(t){c.fall=Math.min(1,c.fall+t*2);draw();if(c.fall>=1)return false});
+      if(n<4){sayIn(msg,'One corner cut off. '+(n===1?'Try the others.':(4-n)+' left to cut.'));return}
+      sayIn(msg,'Four corners cut! Tap the corners of the new shape one at a time and count them.')}
+    function count(p){var k=null,bd=24;P8.forEach(function(q,j){var d=dist(q,p);if(d<=bd){bd=d;k=j}});
+      if(k===null){sayIn(msg,'Tap the corners around the edge to count them.',1);return}
+      if(seen.indexOf(k)>=0){sayIn(msg,'You’ve counted that one. Find a corner with no red dot.',1);return}
+      seen.push(k);draw();
+      if(seen.length<8){sayIn(msg,'Counted '+seen.length+' so far.');return}
+      done=true;draw();lvDone(area,i,l,msg,'All 8 corners! It’s an <b>octagon</b>.')}
+    function hit(p){if(done)return;if(counting){count(p);return}
+      var c=nearest(C.filter(function(x){return !x.cut}),p,30);
+      if(!c){hint=true;draw();sayIn(msg,'Tap the red circle on a corner of the square to cut it off.',1);return}cut(c)}
+    drag(svg,function(t,p){if(t==='down')hit(p)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Square seen from above. Press Enter to cut each corner, then again to count each new one.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      if(counting){var k=P8.findIndex(function(q,j){return seen.indexOf(j)<0});if(k>=0)count(P8[k]);return}
+      var c=C.filter(function(x){return !x.cut})[0];if(c)cut(c)}});
+    later(function(){if(!C.some(function(c){return c.cut})){hint=true;draw();sayIn(msg,'Try the red circle at the top left of the square.')}},8000);
+  },
+
+  /* 第 2 關：在海上往上滑做浪，看只載絲綢的船搖得很厲害；點Dock的重貨放進船底，再做浪，船只輕輕晃（示意） */
+  ballast:function(area,i,l){
+    var IT=[{k:'log',x:40,y:96,n:'Fuzhou fir'},{k:'brick',x:72,y:96,n:'bricks and tiles'},{k:'stone',x:104,y:96,n:'stone blocks'}],SX=222,SY=128,n=0,phase='w0',roll=0,busy=false,done=false,wx=-99,sw=null;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="'+SY+'" width="1200" height="80" fill="'+SEA+'"/>'+
+      '<rect x="-400" y="104" width="540" height="9" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="1.2"/>'+[20,60,100,132].map(function(x){return '<rect x="'+(x-3)+'" y="113" width="6" height="30" fill="'+WOOD2+'"/>'}).join('')+
+      '<text x="72" y="70" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">Heavy cargo</text><g id="it"></g><g id="wv"></g><g id="sp"></g>'+
+      '<text x="222" y="178" font-size="13" font-weight="700" fill="#2E5A70" text-anchor="middle" stroke="'+SEA+'" stroke-width="3" paint-order="stroke">Swipe up for a wave</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),itg=svg.querySelector('#it'),wv=svg.querySelector('#wv'),sp=svg.querySelector('#sp');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';IT.forEach(function(it){if(!it.on)h+=cargo(it.k,it.x,it.y,1)});itg.innerHTML=h;
+      wv.innerHTML=wx>-90?'<path d="M'+f1(wx-40)+' '+SY+'Q'+f1(wx)+' '+(SY-18)+' '+f1(wx+40)+' '+SY+'Z" fill="'+SEA+'" stroke="'+SEA2+'" stroke-width="2"/>':'';
+      sp.innerHTML='<g transform="rotate('+f1(roll)+' '+SX+' '+SY+')">'+ship(SX,SY-4,n)+silk(SX-28,SY-25)+silk(SX-8,SY-25)+silk(SX+22,SY-25)+'</g>';
+      bar.style.width=(done?100:(phase==='w0'?0:15)+n*22)+'%'}
+    draw();
+    function makeWave(){busy=true;var A=[26,17,10,4][n],t=0;
+      anim(function(dt){t+=dt;roll=A*Math.sin(t*5)*Math.exp(-t*.9);wx=330-t*120;draw();
+        if(t>2.4){roll=0;wx=-99;busy=false;draw();after(A);return false}})}
+    function after(A){
+      if(phase==='w0'){phase='load';draw();sayIn(msg,'Whoa! The ship rocks hard with only light silk aboard and nothing down low. Tap the heavy goods on the dock to load them in the hold.');return}
+      if(phase==='load'){sayIn(msg,'Loads in the hold — '+n+' so far. The ship rocks a little less now. Tap more cargo on the dock.');return}
+      done=true;draw();lvDone(area,i,l,msg,'This time the ship rocked just a little, then steadied itself!')}
+    function load(it){if(phase==='w0'){sayIn(msg,'First swipe up on the sea to see how a wave moves a ship carrying only silk.',1);return}
+      it.on=true;n++;draw();
+      if(n===3){phase='w1';sayIn(msg,'The fir, bricks, tiles and stone are down low. Swipe up on the sea to make another wave.');return}
+      sayIn(msg,'Loaded <b>'+it.n+'</b> into the hold. Still to load — '+(3-n)+' left.')}
+    drag(svg,function(t,p){if(done)return;
+      if(busy){if(t==='down')sayIn(msg,'Wait for this wave to pass.',1);return}
+      if(t==='down'){var it=nearest(IT.filter(function(x){return !x.on}),p,22);if(it){load(it);return}
+        if(p.y>SY-10&&p.x>120){sw={y0:p.y};return}
+        sayIn(msg,phase==='load'?'Tap the heavy cargo on the dock to load it below.':'Swipe up on the blue sea to make a wave.',1);return}
+      if(t==='up'&&sw){var ok=sw.y0-p.y>16;sw=null;
+        if(ok){if(phase==='load'&&n===0){sayIn(msg,'First tap the heavy goods on the dock to load the hold.',1);return}makeWave()}
+        else sayIn(msg,'Touch the sea and swipe up.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Ship at sea. Press Enter to make a wave or load the next item.');
+    svg.addEventListener('keydown',function(e){if(done||busy)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      if(phase==='load'){var it=IT.filter(function(x){return !x.on})[0];if(it)load(it)}else makeWave()}});
+    later(function(){if(phase==='w0'&&!busy)sayIn(msg,'Touch the water by the ship and swipe up.')},8000);
+  },
+
+  /* 第 3 關：看Hole in post是什麼形狀，點梁頭的格子鑿掉多的木頭，鑿成一樣的形狀再按「Fit」（兩根梁） */
+  carve:function(area,i,l){
+    var HOLE=[[0,1,0,1,1,1,0,1,0],[1,1,1,0,1,0,0,1,0]],GX=[198,224,250],GY=[69,95,121],PX=[58,84,110],r=0,cells,slide=0,busy=false,done=false,bad=[];
+    function reset(){cells=[1,1,1,1,1,1,1,1,1];slide=0;bad=[]}
+    reset();
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4ECD8"><rect x="-400" y="170" width="1200" height="40" fill="#D9C2A0"/>'+
+      '<g id="ps"></g><g id="bm"></g>'+
+      '<g transform="translate(160 162)">'+[-10,-4,2,8].map(function(x,k){return '<path d="M'+x+' -6L'+(x+(k%2?3:-3))+' 6" stroke="'+NAIL+'" stroke-width="2" stroke-linecap="round"/><circle cx="'+x+'" cy="-6" r="2" fill="'+NAIL+'"/>'}).join('')+'</g>'+
+      '<text x="160" y="151" font-size="13" font-weight="700" fill="#8A7A70" text-anchor="middle">Nails</text>'+
+      '<text x="84" y="22" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">Hole in post</text><text x="238" y="22" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">Tap to carve</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ps=svg.querySelector('#ps'),bm=svg.querySelector('#bm');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var btn=el('<button class="big" type="button">Fit</button>').firstChild;fastClick(btn);area.appendChild(btn);
+    function draw(){var H=HOLE[r],h='<rect x="38" y="32" width="92" height="138" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="2"/>';
+      H.forEach(function(v,k){if(v)h+='<rect x="'+(PX[k%3]-12)+'" y="'+(GY[(k/3)|0]-12)+'" width="24" height="24" fill="#3A2A1E"/>'});
+      ps.innerHTML=h;
+      h='<g transform="translate('+f1(slide)+' 0)"><rect x="'+(GX[2]+12)+'" y="'+(GY[0]-14)+'" width="120" height="80" fill="'+WOODL+'" stroke="'+WOOD2+'" stroke-width="2"/>';
+      cells.forEach(function(v,k){var x=GX[k%3],y=GY[(k/3)|0],red=bad.indexOf(k)>=0;
+        if(v)h+='<rect x="'+(x-12)+'" y="'+(y-12)+'" width="24" height="24" rx="2" fill="'+(red?'#F2B8B0':'#E8C99A')+'" stroke="'+(red?'#DB2E27':WOOD2)+'" stroke-width="1.6"/>';
+        else if(!slide)h+='<rect x="'+(x-11)+'" y="'+(y-11)+'" width="22" height="22" rx="2" fill="#fff" fill-opacity=".5" stroke="'+(red?'#DB2E27':'#8A7A70')+'" stroke-width="1.4" stroke-dasharray="3 3"/>'});
+      bm.innerHTML=h+'</g>';bar.style.width=(done?100:r*50+(slide?40:0))+'%'}
+    draw();
+    function tapCell(p){if(busy||done)return;var list=cells.map(function(v,k){return {k:k,x:GX[k%3],y:GY[(k/3)|0]}}),c=nearest(list,p,22);
+      if(!c){sayIn(msg,'Tap squares on the right to chip away the extra wood.',1);return}
+      cells[c.k]=cells[c.k]?0:1;bad=[];draw();
+      if(!cells[c.k])sayIn(msg,'One square off! Does the end match the hole on the left?');else sayIn(msg,'One square put back.')}
+    function fit(){if(busy||done)return;var H=HOLE[r],extra=[],over=[];
+      cells.forEach(function(v,k){if(v&&!H[k])extra.push(k);if(!v&&H[k])over.push(k)});
+      if(extra.length){bad=extra;draw();sayIn(msg,'It won’t fit yet. Remove '+extra.length+' more red squares. The hole is dark. Chip off anything outside its shape.',1);return}
+      if(over.length){bad=over;draw();sayIn(msg,'Too much came off! The joint will be loose. Tap the red dotted squares to put wood back.',1);return}
+      busy=true;bad=[];
+      anim(function(t){slide=Math.max(-(GX[0]-PX[0]),slide-t*180);draw();
+        if(slide<=-(GX[0]-PX[0])){
+          if(r===0){sayIn(msg,'It fits! The tenon matches the hole.');wait(function(){r=1;reset();busy=false;draw();sayIn(msg,'Time for the second beam. The hole is a different shape this time.')},1400)}
+          else{done=true;draw();lvDone(area,i,l,msg,'The second beam fits too. Not a single nail used!')}
+          return false}})}
+    btn.addEventListener('click',fit);
+    drag(svg,function(t,p){if(t==='down')tapCell(p)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Post and beam. Press Enter to carve and fit the joint.');
+    svg.addEventListener('keydown',function(e){if(busy||done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();cells=HOLE[r].slice();draw();fit()}});
+    later(function(){if(!busy&&r===0&&cells.every(function(v){return v}))sayIn(msg,'Look left. The dark hole is a cross. Chip away all four corners of the beam end on the right.')},9000);
+  },
+
+  /* 第 4 關：年份牌子一次出來一張，拖到那一年發生事情的房子上（1935 First、1942 Second、2009 Octagon House成為historic site） */
+  years:function(area,i,l){
+    var H=[{k:0,x:72,y:112},{k:1,x:150,y:112},{k:2,x:242,y:112}],TG=[{t:'1935',h:0,hint:'Try another hall. In 1935 the first hall by the street came down.'},{t:'1942',h:1,hint:'Try again. The middle hall came down in 1942.'},{t:'2009 · Listed',h:2,hint:'Try again. The hall that survived became a historic site in 2009.'}],
+      TP={x:160,y:30},step=0,hold=null,gone=[0,0],sign=false,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="150" width="1200" height="60" fill="'+GROUND+'"/><g id="hs"></g><g id="tg"></g>'+
+      '<text x="46" y="182" font-size="13" font-weight="700" fill="#8A7A70" text-anchor="middle">← Road</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),hs=svg.querySelector('#hs'),tg=svg.querySelector('#tg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function tag(t,x,y){return '<g transform="translate('+f1(x)+' '+f1(y)+')"><rect x="-62" y="-15" width="124" height="30" rx="15" fill="#FFF8EC" stroke="#6C2024" stroke-width="2"/><text y="5" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle">'+t+'</text></g>'}
+    function draw(){var h='';
+      H.forEach(function(o){if(o.k<2&&gone[o.k])h+=house(o.k,o.x,{ghost:true})+'<text x="'+o.x+'" y="122" font-size="13" font-weight="700" fill="#8A7A70" text-anchor="middle">'+(o.k?'1942':'1935')+'</text><text x="'+o.x+'" y="138" font-size="13" font-weight="700" fill="#8A7A70" text-anchor="middle">Gone</text>';else h+=house(o.k,o.x)});
+      if(sign)h+='<rect x="220" y="126" width="44" height="20" rx="3" fill="#FFF8EC" stroke="#DB2E27" stroke-width="1.6"/><text x="242" y="141" font-size="13" font-weight="700" fill="#DB2E27" text-anchor="middle">Site</text>';
+      ['First','Second','Third'].forEach(function(t,k){h+='<text x="'+H[k].x+'" y="166" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">'+t+'</text>'});
+      if(hold&&!done){var o=near(hold);if(o)h+='<rect x="'+(o.x-42)+'" y="56" width="84" height="98" rx="6" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="5 4"/>'}
+      hs.innerHTML=h;
+      tg.innerHTML=step<3&&!done?(hold?tag(TG[step].t,hold.x,hold.y-20):tag(TG[step].t,TP.x,TP.y)):'';
+      bar.style.width=(done?100:step/3*90)+'%'}
+    function near(p){var o=null,bd=44;H.forEach(function(h){var d=Math.abs(h.x-p.x);if(d<bd&&p.y-20>40&&p.y-20<170){bd=d;o=h}});return o}
+    draw();
+    function put(o){var g=TG[step];
+      if(o.k!==g.h){sayIn(msg,g.hint,1);return}
+      if(step===0){gone[0]=1;sayIn(msg,'In 1935 the street plan changed and the first hall came down.')}
+      else if(step===1){gone[1]=1;sayIn(msg,'In 1942 the second hall came down. Only Octagon House remained.')}
+      else sign=true;
+      step++;draw();
+      if(step===3){done=true;draw();lvDone(area,i,l,msg,'In 2009 Octagon House became a protected <b>historic site</b>!')}}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(Math.abs(p.x-TP.x)<64&&Math.abs(p.y-TP.y)<24){hold={x:p.x,y:p.y};draw()}else sayIn(msg,'Hold the year tag above and drag it to a hall.',1);return}
+      if(t==='move'&&hold){hold.x=clamp(p.x,10,310);hold.y=clamp(p.y,20,200);draw();return}
+      if(t==='up'&&hold){var o=near(hold);hold=null;draw();if(o)put(o);else sayIn(msg,'Drag the tag over a building below before letting go.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Three halls and year tags. Press Enter to match the year to the hall.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();put(H[TG[step].h])}});
+    later(function(){if(step===0&&!hold)sayIn(msg,'Drag the 1935 tag to the first building beside the street.')},9000);
+  },
+
+  /* 第 5 關：按 3 次「過了很多年」，泥沙一次比一次多；每次都把大船拖向Dock：第 1 次靠得到、第 2 次只到一半、第 3 次卡在Outside（示意） */
+  port:function(area,i,l){
+    var SX=[96,160,236],SAY=['A little silt','Silt halfway','Almost full'],HX=280,HY=98,SLOT={x:126,y:98},MOUTH=250,
+      round=0,phase='year',b={x:HX,y:HY},hold=null,sx=74,docked=false,done=false,trees=0,yearBtn=null;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SEA+';overflow:visible"><rect x="-400" y="-160" width="1200" height="510" fill="'+SEA+'"/>'+
+      '<path d="M-400 -160H74V350H-400Z" fill="'+GROUND+'"/><g id="sd"></g><rect x="74" y="56" width="20" height="84" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="1.6"/>'+
+      '<text x="40" y="40" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">Dock</text>'+
+      '<path d="M'+MOUTH+' 28V168" stroke="#fff" stroke-width="2" stroke-dasharray="6 5" opacity=".8"/>'+
+      '<text x="168" y="40" font-size="13" font-weight="700" fill="#2E5A70" text-anchor="middle" stroke="'+SEA+'" stroke-width="3" paint-order="stroke">Inside</text>'+
+      '<text x="284" y="40" font-size="13" font-weight="700" fill="#2E5A70" text-anchor="middle" stroke="'+SEA+'" stroke-width="3" paint-order="stroke">Outside</text>'+
+      '<g id="cr"></g><g id="bt"></g><text id="lb" x="160" y="182" font-size="13" font-weight="700" fill="#2E5A70" text-anchor="middle" stroke="'+SEA+'" stroke-width="3" paint-order="stroke"></text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sd=svg.querySelector('#sd'),bt=svg.querySelector('#bt'),cr=svg.querySelector('#cr'),lb=svg.querySelector('#lb');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function boat(b){return '<g transform="translate('+f1(b.x)+' '+f1(b.y)+')"><path d="M-30 0Q-22 -13 0 -13H24Q32 -8 32 0Q32 8 24 13H0Q-22 13 -30 0Z" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="2"/><path d="M-18 0Q-12 -7 0 -7H18Q22 0 18 7H0Q-12 7 -18 0Z" fill="#5A4034" opacity=".7"/><circle cx="6" cy="0" r="4" fill="'+WOOD2+'"/><circle cx="-24" cy="-4" r="2.4" fill="#fff"/></g>'}
+    function draw(){var h='';
+      if(sx>74){h+='<path d="M74 -160H'+f1(sx-8)+'V-50Q'+f1(sx+8)+' 20 '+f1(sx-4)+' 60Q'+f1(sx+10)+' 100 '+f1(sx-2)+' 140Q'+f1(sx+8)+' 190 '+f1(sx-6)+' 250V350H74Z" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="2"/>';
+        for(var k=0;k<trees;k++){var tx=110+k*36,ty=k%2?150:46;h+='<circle cx="'+tx+'" cy="'+ty+'" r="11" fill="'+PARK2+'"/>'}}
+      sd.innerHTML=h;
+      cr.innerHTML=round===0&&phase==='drag'&&!docked?'<rect x="'+(SLOT.x-30)+'" y="'+(SLOT.y-16)+'" width="64" height="32" rx="14" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>':(docked?cargo('log',48,SLOT.y,1):'');
+      bt.innerHTML=boat(b);
+      lb.textContent=phase==='year'?(round?'Try '+(round+1)+' — tap Years pass again':'Tap Years pass'):phase==='grow'?'Years go by…':phase==='drag'?SAY[round]+'. Drag left.':'';
+      bar.style.width=(done?100:round*30+(phase==='drag'?10:0))+'%'}
+    draw();
+    function showBtn(){phase='year';draw();
+      yearBtn=el('<button class="big" type="button">Years<br>pass</button>').firstChild;fastClick(yearBtn);area.appendChild(yearBtn);into(yearBtn);
+      yearBtn.addEventListener('click',press)}
+    function press(){if(phase!=='year')return;phase='grow';if(yearBtn){yearBtn.remove();yearBtn=null}
+      b={x:HX,y:HY};docked=false;draw();sayIn(msg,'Many years pass. More sand and mud settle in the harbor…');
+      var to=SX[round];anim(function(t){sx=Math.min(to,sx+t*80);draw();
+        if(sx>=to){phase='drag';draw();sayIn(msg,['A little silt has settled. Drag the ship left into the white dotted box at the dock.','More silt. Try dragging the ship left to the dock again.','The harbor is nearly full of silt. Drag the ship left one last time.'][round]);return false}})}
+    function result(){phase='wait';draw();
+      if(round===0){docked=true;b.x=SLOT.x;b.y=SLOT.y;draw();sayIn(msg,'You docked! The ship can still get in and unload its cargo.');
+        wait(function(){round=1;showBtn();sayIn(msg,'You docked! The ship can still get in. Tap Years pass again.')},1300);return}
+      if(round===1){sayIn(msg,'Stuck halfway! The dock is too far away to unload the ship.');
+        wait(function(){round=2;showBtn();sayIn(msg,'Stuck halfway. Tap Years pass again.')},1600);return}
+      done=true;sayIn(msg,'The ship ran aground outside the harbor. It can’t even get in!');
+      wait(function(){(function grow(){trees++;draw();if(trees<4)wait(grow,250);else lvDone(area,i,l,msg,'Each time more silt piled up, the harbor grew shallower. In the end, big ships couldn’t enter. Today there’s a park here.')})()},1200)}
+    drag(svg,function(t,p){if(done)return;
+      if(phase!=='drag'){if(t==='down')sayIn(msg,phase==='year'?'Tap Years pass below first.':phase==='grow'?'Wait for the silt to settle before you drag.':'Wait a moment.',1);return}
+      if(t==='down'){if(dist(b,p)<=34){hold={dx:b.x-p.x,dy:b.y-p.y};return}sayIn(msg,'Hold the ship and drag it left toward the dock.',1);return}
+      if(t==='move'&&hold){b.x=clamp(p.x+hold.dx,round===0?SLOT.x:sx+30,300);b.y=clamp(p.y+hold.dy,40,156);draw();return}
+      if(t==='up'&&hold){hold=null;
+        if(round===0?dist(SLOT,b)<36:b.x<=sx+34){result();return}
+        b.x=HX;b.y=HY;draw();sayIn(msg,round===0?'A bit closer. Move into the white dotted box by the dock.':'Keep dragging left until the ship stops.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Yuejin Harbor and ship. Press Enter to advance time or sail toward the dock.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      if(phase==='year')press();else if(phase==='drag'){b.x=round===0?SLOT.x:sx+30;result()}}});
+    showBtn();sayIn(msg,'Yuejin Harbor was once deep enough for big ships. Tap Years pass and watch the sand and mud build up.');
+    later(function(){if(round===0&&phase==='year')sayIn(msg,'Tap the round Years pass button below.')},8000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

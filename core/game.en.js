@@ -2,6 +2,9 @@
    遊戲檔要先定義：ICON、icon()、STOPS、buildMap()、decorate()、LV、MAPS、GAMES（start 和各關的小遊戲）、KEY；
    可以另外定義：ERA0（地圖一開始是 now 還是 past，預設 now）、LEARN（延伸閱讀的網址）、NOTE（完成頁的給大人和資料來源小字）。
    這支程式要放在遊戲自己的 <script> 後面載入。 */
+// 介面 v2（2026-12-23 試作，2026-12-24 變成預設）：手機、平板、電腦都是新版；網址加 ?v=1 才是原本的舊版。樣式都是 .v2 開頭
+var V2=!/[?&]v=1(&|$)/.test(location.search),v2D=0;
+if(V2)document.documentElement.classList.add('v2');
 var ERA0=typeof ERA0==='string'?ERA0:'now';
 var LEARN=typeof LEARN==='string'?LEARN:'';
 var NOTE=typeof NOTE==='string'?NOTE:'';
@@ -48,7 +51,7 @@ function setEra(e){
   document.querySelectorAll('.era button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.era===e)});
 }
 document.querySelectorAll('.era button').forEach(function(b){b.addEventListener('click',function(){setEra(b.dataset.era)})});
-map.querySelectorAll('.stop').forEach(function(g){g.addEventListener('click',function(){var lv=+g.dataset.lv;if(lv<=st.far)go(lv)})});
+map.querySelectorAll('.stop').forEach(function(g){g.addEventListener('click',function(){var lv=+g.dataset.lv;if(lv<=st.far&&lv!==cur)go(lv)})});  // 點到現在這一關的點不重來（2026-12-23：先答題的關，圓裡是地圖，點到自己的點整關被重設）
 
 /* ---------- 上方舞台：地圖或小遊戲畫面 ---------- */
 var sceneEl=document.getElementById('scene'),peek=document.getElementById('peek'),eraBox=document.querySelector('.era'),sceneTimer=0;
@@ -62,7 +65,7 @@ function fitStage(){
   // 圓的大小：手機上幾乎滿版寬、最多六成高（2026-10-25 放大）；寬螢幕填滿左欄
   var svg=sceneEl.hidden?null:sceneEl.querySelector('svg'),disc=stage.querySelector('.disc'),W=stage.clientWidth,D;
   if(wide.matches){stage.style.height='';D=Math.min(W,stage.clientHeight)-36}
-  else{if(innerWidth!==baseW){baseW=innerWidth;baseH=innerHeight}D=Math.min(W-10,Math.round(baseH*.6));stage.style.height=(D+32)+'px'}
+  else{if(innerWidth!==baseW){baseW=innerWidth;baseH=innerHeight}D=Math.min(W-10,Math.round(baseH*.6));if(V2&&v2D)D=Math.min(D,v2D);stage.style.height=(D+(V2?14:32))+'px'}
   D=Math.max(180,D);disc.style.width=disc.style.height=D+'px';stage.style.setProperty('--d',D+'px');
   if(!svg)return;
   // 長方形的遊戲圖剛好放進圓裡（四個角都不被切掉）
@@ -113,11 +116,11 @@ function tap(b,fn){var id=null,sx=0,sy=0,t=0;
   b.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;id=e.pointerId;sx=e.clientX;sy=e.clientY});
   b.addEventListener('pointerup',function(e){if(e.pointerId!==id)return;id=null;if(!b.disabled&&Math.hypot(e.clientX-sx,e.clientY-sy)<16){t=tapT=Date.now();fn()}});
   b.addEventListener('pointercancel',function(){id=null});
-  b.addEventListener('click',function(){if(Date.now()-t<700||b.disabled)return;fn()})}
+  b.addEventListener('click',function(){if(Date.now()-t<700||Date.now()-tapT<500||b.disabled)return;fn()})}  // tapT：剛按過別顆（例如詞卡的 ×）以後瀏覽器補送的 click 會落在下面這顆上，不算（2026-12-23：關詞卡時按到下面的「怎麼玩」）
 function onKey(node,fn){node.addEventListener('click',fn);node.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})}
 // 按鈕手指一放開就送出 click（遊戲自己綁的 click 照常會收到），之後瀏覽器自己的 click 不再重複
 function fastClick(b){var id=null,sx=0,sy=0,t=0;
-  b.addEventListener('click',function(e){if(e._fast)return;if(Date.now()-t<700){e.stopImmediatePropagation();e.preventDefault()}},true);
+  b.addEventListener('click',function(e){if(e._fast)return;if(Date.now()-t<700||Date.now()-tapT<500){e.stopImmediatePropagation();e.preventDefault()}},true);
   b.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;id=e.pointerId;sx=e.clientX;sy=e.clientY});
   b.addEventListener('pointerup',function(e){if(e.pointerId!==id)return;id=null;if(b.disabled||Math.hypot(e.clientX-sx,e.clientY-sy)>=16)return;t=tapT=Date.now();var ev=new MouseEvent('click',{bubbles:true,cancelable:true});ev._fast=1;b.dispatchEvent(ev)});
   b.addEventListener('pointercancel',function(){id=null});return b}
@@ -249,15 +252,19 @@ function openWord(b){
   // 放在詞的下面；下面放不下（會被上一關／下一關擋到）就放上面
   var r=b.getClientRects()[0]||b.getBoundingClientRect(),W=wpop.offsetWidth,H=wpop.offsetHeight,ft=document.querySelector('.foot'),bot=ft?ft.getBoundingClientRect().top:innerHeight;
   var x=Math.max(12,Math.min(innerWidth-W-12,r.left+r.width/2-W/2)),below=r.bottom+H+16<bot||r.top-H-16<0;
-  wpop.style.left=x+'px';wpop.style.top=(below?r.bottom+12:r.top-H-12)+'px';wpop.classList.add(below?'below':'above');
+  var top=below?r.bottom+12:r.top-H-12;
+  // 詞卡太高（外語版解釋比較長）：字的那一塊自己捲，整張卡留在畫面裡（2026-12-24）
+  if(top<8||top+H>innerHeight-8){var wtx=wpop.querySelector('.wtx');if(H>innerHeight-16){wtx.style.maxHeight=(innerHeight-16-28)+'px';wtx.style.overflowY='auto';H=wpop.offsetHeight}top=Math.max(8,Math.min(innerHeight-H-8,top));wpop.classList.add('free')}
+  wpop.style.left=x+'px';wpop.style.top=top+'px';wpop.classList.add(below?'below':'above');
   wpop.style.setProperty('--ax',Math.max(22,Math.min(W-22,r.left+r.width/2-x))+'px');
   tap(wpop.querySelector('.wx'),closeWord);
 }
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('b.w');
-  if(b&&!b.classList.contains('demo')){openWord(b);return}if(wpop&&!e.target.closest('.wpop'))closeWord()});
+  if(b&&!b.classList.contains('demo')&&(e._fast||Date.now()-tapT>=500)){openWord(b);return}if(wpop&&!e.target.closest('.wpop'))closeWord()});
 document.addEventListener('keydown',function(e){var b=e.target.closest&&e.target.closest('b.w');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openWord(b)}else if(e.key==='Escape')closeWord()});
 // 捲動超過一點點才關（手機網址列縮放、捲動的尾巴也會送出捲動，不能一捲就關）
 addEventListener('scroll',function(){if(wpop&&Math.abs(scrollY-wpop._y)>60)closeWord()},{passive:true});
+stage.addEventListener('pointerdown',closeWord);  // 詞卡開著時去拖圓裡的東西，不會有 click，詞卡要自己關（2026-12-24）
 if(WORDS){var zyObs=new MutationObserver(wordScan);
   zyObs.observe(document.getElementById('top'),{childList:true,subtree:true});zyObs.observe(card,{childList:true,subtree:true})}
 
@@ -285,4 +292,96 @@ function closeSheet(){sheet.hidden=true;document.getElementById('chips').focus()
 document.getElementById('sheetX').addEventListener('click',closeSheet);
 sheet.addEventListener('click',function(e){if(e.target===sheet)closeSheet()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
+
+/* ---------- 介面 v2：一次只做一件事（設計卡/介面v2-交辦單.md） ---------- */
+if(V2)(function(){
+  var hd=document.querySelector('header'),ft=document.querySelector('.foot'),chipsB=document.getElementById('chips'),disc=stage.querySelector('.disc');
+  var phase='',read=0,introT=0,areaN=null,fitT=0,endT=null;
+  // 最上面一條：小房子＋地名（一直都在）＋右邊「第幾關・地點」；6 個章搬到最底列
+  var nm=document.createElement('span');nm.className='v2-name';nm.textContent=LV[0].h;hd.appendChild(nm);
+  var kk=document.createElement('span');kk.className='v2-kick';hd.appendChild(kk);
+  ft.insertBefore(chipsB,document.getElementById('pos'));
+  var lockT=0;function lock(){card.classList.add('v2-lock');clearTimeout(lockT);lockT=setTimeout(function(){card.classList.remove('v2-lock')},400)}
+  function btn(t,fn){var b=document.createElement('button');b.type='button';b.textContent=t;tap(b,function(){lock();fn()});return b}
+  // 圓的大小：先放到最大；卡片放不下，就把圓縮到剛好放得下（玩的時候最小 300，看故事、答題、蓋章最小 190）
+  function fit(){var rc=endT&&card.querySelector('.recap');if(rc)endT.classList.toggle('v2-old',!!rc.firstChild);
+    var over=card.scrollHeight-card.clientHeight,t=card.querySelector('.v2-st-txt');
+    if(phase==='play'&&areaN&&areaN.querySelector('.opt:not(:disabled)'))phase='quiz';else if(phase==='quiz'&&areaN&&!areaN.querySelector('.opt:not(:disabled)')&&areaN.querySelector('.big')){phase='play';v2D=0;fitStage()}  // 出現選項＝在答題：圓可以縮到 190，答錯多一行提示，選項也不會被擠到圓後面（遊戲自己做的題目也算）；先答題再玩的關，答完圓放回玩的大小
+    // 小字（提醒、給大人、重新玩）在最下面、往下拉才看到，不算進去：只看「現在要按的東西」有沒有露出來
+    var bg=phase==='start'||phase==='end'?card.querySelector('.big'):phase==='pre'||phase==='stamp'||phase==='done'?card.querySelector(':scope>.v2-go'):null;if(!bg&&phase!=='end'&&!t)bg=areaN;
+    if(bg&&bg.isConnected){var q=bg.getBoundingClientRect();over=(q.height?q.bottom:q.top)+14+card.scrollTop-card.getBoundingClientRect().bottom}
+    if(t)over=Math.max(over,t.scrollHeight-t.clientHeight);
+    var min=phase==='play'?300:phase==='end'?200:phase==='start'?180:190,c=parseFloat(disc.style.width)||0,n=wide.matches?c:Math.max(min,Math.floor(c-over));  // 左右兩欄時圓縮了也沒用：放不下就直接把卡片捲到要按的東西（2026-12-24：英文版電腦上蓋過章的「下一關」沒露出來）
+    if(over>1?n<c-.5:bg&&v2D&&over<-1&&phase!=='end'){v2D=n;fitStage();if(over>1){clearTimeout(fitT);fitT=setTimeout(fit,30)}}  // 縮完再量一次：縮到最小還放不下，下一行才會把卡片往上捲
+    else if(bg&&!t&&over>1&&card.scrollTop<over&&phase!=='end'&&!(endT&&endT.isConnected&&endT.clientHeight>96))card.scrollTop=over;  // 完成頁：圓只縮不放大（回顧每段字數不同，圓才不會跳），放不下也不自動捲（開頭的字要先看得到）
+    else if(endT&&endT.isConnected&&over>1&&endT.clientHeight>96)endT.style.maxHeight=Math.max(96,Math.floor(endT.clientHeight-over))+'px';
+    else if(phase==='end'&&rc&&rc.firstChild&&over>1&&rc.clientHeight>96){rc.style.minHeight='0';rc.style.maxHeight=Math.max(96,Math.floor(rc.clientHeight-over))+'px'}  // 回顧這一段字太多（外語版）：字自己捲，「下一段」留在畫面上（2026-12-24）
+    if(phase==='end'&&rc)rc.classList.toggle('more',rc.scrollHeight-rc.scrollTop-rc.clientHeight>6);
+    if(endT)endT.classList.toggle('more',endT.scrollHeight-endT.scrollTop-endT.clientHeight>6);
+    if(t)t.classList.toggle('more',t.scrollHeight-t.scrollTop-t.clientHeight>6);
+}
+  addEventListener('resize',function(){setTimeout(refit,60)});
+  function refit(){v2D=0;if(endT)endT.style.maxHeight='';fitStage();fit()}
+  new MutationObserver(function(){clearTimeout(fitT);fitT=setTimeout(fit,0)}).observe(card,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open','class']});
+  card.addEventListener('toggle',function(){fit()},true);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+
+  // 遊戲出現提示、大按鈕時會叫 into()：新版不自己捲（會晚一步多捲，任務句被圓切掉），改成重新量一次版面（2026-12-24）
+  into=function(){if(phase==='end'){var rc=card.querySelector('.recap');if(rc){rc.style.maxHeight=rc.style.minHeight='';rc.scrollTop=0;if(!rc.v2s){rc.v2s=1;var mf=function(){rc.classList.toggle('more',rc.scrollHeight-rc.scrollTop-rc.clientHeight>6)};rc.addEventListener('scroll',mf);rc.addEventListener('animationend',mf)}}card.scrollTop=0}clearTimeout(fitT);fitT=setTimeout(fit,60)};  // 完成頁回顧：每換一段先回到最上面再量
+  var render0=render;render=function(i){clearTimeout(introT);read=0;v2D=0;card.classList.remove('v2-read','v2-in');stage.classList.remove('v2-wait');render0(i);after(i)};
+  function after(i){var l=LV[i],g=l.game;
+    wordScan();kk.textContent='';if(g!=='start'&&l.kick!==LV[0].h)l.kick.split(/(?=[\u30fb\u00b7])/).forEach(function(t){var sp=document.createElement('span');sp.textContent=t;kk.appendChild(sp)});kk.classList.remove('sm');if(hd.scrollWidth>hd.clientWidth+1||kk.scrollHeight>kk.clientHeight+1)kk.classList.add('sm');  // 右上角關卡名：一行放不下就在「・」換行（2026-12-24：390 寬被截成「…」）
+    endT=null;
+    if(g==='end'){phase='end';
+      // 完成頁最上面那幾段字包起來：字太多時這一塊自己捲，「開始回顧」留在畫面上；回顧時先收起來（2026-12-24）
+      var ep=[];[].some.call(card.children,function(n){if(n.tagName!=='P')return true;ep.push(n)});
+      if(ep.length){endT=document.createElement('div');endT.className='v2-end-txt';card.insertBefore(endT,ep[0]);ep.forEach(function(n){endT.appendChild(n)});
+        endT.addEventListener('scroll',function(){endT.classList.toggle('more',endT.scrollHeight-endT.scrollTop-endT.clientHeight>6)})}
+      refit();return}
+    var rb=card.querySelector(':scope>.redo'),done=g!=='start'&&!rb;
+    areaN=card.querySelector(':scope>div:not(.notes)');areaN.classList.add('v2-area');
+    var ps=[].filter.call(card.children,function(n){return n.tagName==='P'&&!n.classList.contains('whint')&&(g==='start'||!n.classList.contains('task'))});
+    if(g==='start'){var lr=card.querySelector('.learn-round');if(lr)lr.remove();var tk0=card.querySelector(':scope>.task');if(tk0)tk0.classList.add('v2-old');var wh=card.querySelector(':scope>.whint');if(wh)wh.innerHTML='Tap words with <b class="w demo">dots</b> to see a picture';
+      // 開場的圓裡是認識圖（認鳥圖、古蹟圖）：先讓圖放到最大看清楚，按「看故事」才出現故事和出發
+      // 開場故事太長：字的區塊自己捲（和完成頁一樣），「出發」留在畫面上，開頭不會被捲掉（2026-12-24）
+      var sp=[];[].some.call(card.children,function(n){if(n.tagName!=='P'||n.classList.contains('whint'))return true;sp.push(n)});
+      if(sp.length){endT=document.createElement('div');endT.className='v2-end-txt';card.insertBefore(endT,sp[0]);sp.forEach(function(n){endT.appendChild(n)});
+        endT.addEventListener('scroll',function(){endT.classList.toggle('more',endT.scrollHeight-endT.scrollTop-endT.clientHeight>6)})}
+      var idc=sceneEl.querySelector('svg.mini[aria-label$=": what it looks like"]');
+      if(idc){var all=[].slice.call(card.children);all.forEach(function(n){n.classList.add('v2-pre')});
+        var ip=el('<p class="v2-idp">First, take a look: <b></b></p>').firstChild;ip.lastChild.textContent=idc.getAttribute('aria-label').replace(/: what it looks like$/,'');
+        var ib=btn('Read the story ›',function(){ip.remove();ib.remove();all.forEach(function(n){n.classList.remove('v2-pre')});phase='start';card.scrollTop=0;refit()});ib.className='v2-go';
+        card.appendChild(ip);card.appendChild(ib);phase='pre';refit();return}
+      phase='start';refit();return}
+    if(done||!ps.length){phase=done?'done':'play';read=1;
+      if(done&&i<LV.length-1){var nb0=btn('Next ›',function(){go(i+1)});nb0.className='v2-go';card.insertBefore(nb0,card.querySelector(':scope>.notes'))}  // 回到蓋過章的關也有大顆「下一關」（2026-12-24）
+      refit();return}
+    // 進關：先看故事（整段），按「怎麼玩」才換成任務和遊戲的按鈕；小字（提醒、給大人、重新玩）照原本留在最下面，往下拉才看到
+    var nb=card.querySelector(':scope>.notes'),keep=ps.concat([nb,rb]),hid=[].filter.call(card.children,function(n){return keep.indexOf(n)<0});
+    hid.forEach(function(n){n.classList.add('v2-pre')});
+    if(nb&&sceneEl.firstChild){var wp=el('<p class="note v2-where"></p>').firstChild;wp.appendChild(btn('Where is this?',function(){card.scrollTop=0;showMap()}));nb.insertBefore(wp,nb.firstChild)}
+    stage.classList.add('v2-wait');
+    var gb=btn('How to play ›',function(){stage.classList.remove('v2-wait');gb.remove();hid.forEach(function(n){n.classList.remove('v2-pre')});ps.forEach(function(n){n.classList.add('v2-old')});phase='play';read=1;card.scrollTop=0;refit()});gb.className='v2-go';
+    ps[ps.length-1].parentNode.insertBefore(gb,ps[ps.length-1].nextSibling);phase='pre';
+    var it=el('<div class="v2-intro"><p class="kick">'+l.kick+'</p><h2>'+l.h+'</h2></div>').firstChild;card.insertBefore(it,card.firstChild);card.classList.add('v2-in');
+    introT=setTimeout(function(){it.remove();card.classList.remove('v2-in')},1100);
+    refit();
+  }
+  // 玩完：過關說明＋故事整段一次出來（2026-12-23 使用者選的，不要一句一句按），按一下才到題目或蓋章
+  function story(l,label,next){phase='read';
+    [].forEach.call(card.children,function(n){if(n!==areaN)n.classList.add('v2-old')});[].forEach.call(areaN.children,function(n){n.classList.add('v2-old')});
+    var box=el('<div class="v2-st"><div class="v2-st-txt"></div></div>').firstChild,tx=box.firstChild;
+    tx.insertAdjacentHTML('beforeend','<p class="say">'+l.win+'</p>');
+    var b=btn(label+' ›',function(){box.remove();card.classList.remove('v2-read');phase='quiz';next();refit()});b.className='v2-go';box.appendChild(b);
+    tx.addEventListener('scroll',function(){tx.classList.toggle('more',tx.scrollHeight-tx.scrollTop-tx.clientHeight>6)});
+    areaN.appendChild(box);card.classList.add('v2-read');card.scrollTop=0;refit()}
+  var quiz0=quiz;quiz=function(area,l,done){if(!read&&phase==='play'){read=1;if(l.win){story(l,'Quiz time',function(){quiz0(area,l,done)});return}}quiz0(area,l,done)};
+  var finish0=finish;finish=function(i){var l=LV[i];if(!read&&phase==='play'){read=1;if(l.win){story(l,replay===i?'Done':'Get the stamp',function(){finish0(i)});return}}finish0(i)};
+  var win0=win;win=function(i){var was=st.done[i];win0(i);if(was)return;phase='stamp';var l=LV[i];
+    [].forEach.call(card.querySelectorAll('.opt,:scope>.task,.v2-area>.task,.bar,.v2-area>.big'),function(o){o.classList.add('v2-old')});  // 蓋章後任務、進度線、遊戲按鈕收起來，章和「下一關」才放得進一頁
+    var got=card.querySelector('.got');if(got)got.querySelector('p').innerHTML='Stamp: '+l.stamp[1]+'!';
+    if(i<LV.length-1){var b=btn('Next ›',function(){go(i+1)});b.className='v2-go';card.insertBefore(b,card.querySelector(':scope>.redo')||card.querySelector(':scope>.notes'))}
+    refit();card.scrollTop=0;setTimeout(function(){if(phase==='stamp'){card.scrollTop=0;fit()}},120)};  // 原本的 into() 晚一點會把卡片往下捲，蓋章後再拉回最上面
+  var paint0=paint;paint=function(){paint0();if(cur<LV.length-1)nx.textContent='Next ›';var k=0;LV.forEach(function(l,i){if(l.stamp){var e=chipsB.children[k++];if(e)e.classList.toggle('cur',i===cur)}})};
+})();
 chips();go(Math.min(st.far,LV.length-1));

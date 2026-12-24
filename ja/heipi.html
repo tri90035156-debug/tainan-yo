@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>クロツラヘラサギの冬ミッション・台南の渡り鳥</title>
+<meta name="description" content="野鳥観察小屋の小さな解説員になって、秋から春までクロツラヘラサギとすごそう。しずかにおりてくるのを待ち、望遠鏡で足輪をさがし、水門をまわして水をぬき、さいごは北へ帰るのを見送ります。">
+<link rel="canonical" href="https://tainanyo.tw/ja/heipi.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/heipi.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/heipi.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/heipi.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/heipi.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/heipi.html">
+<meta property="og:title" content="クロツラヘラサギの冬ミッション・台南の渡り鳥">
+<meta property="og:description" content="野鳥観察小屋の小さな解説員になって、秋から春までクロツラヘラサギとすごそう。しずかにおりてくるのを待ち、望遠鏡で足輪をさがし、水門をまわして水をぬき、さいごは北へ帰るのを見送ります。">
+<meta property="og:image" content="https://tainanyo.tw/img/heipi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="クロツラヘラサギの冬ミッション・台南の渡り鳥">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"クロツラヘラサギの冬ミッション","url":"https://tainanyo.tw/ja/heipi.html","description":"野鳥観察小屋の小さな解説員になって、秋から春までクロツラヘラサギとすごそう。しずかにおりてくるのを待ち、望遠鏡で足輪をさがし、水門をまわして水をぬき、さいごは北へ帰るのを見送ります。","inLanguage":"ja","image":"https://tainanyo.tw/img/heipi.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/heipi.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"曾文溪口（臺南市七股區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"七股區"},"geo":{"@type":"GeoCoordinates","latitude":23.064,"longitude":120.078}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>クロツラヘラサギの冬ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="七股と曽文渓河口の絵地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="昼と夜を切りかえる"><button type="button" data-era="past" aria-pressed="true">昼</button><button type="button" data-era="now" aria-pressed="false">夜</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',OL='#B9AEA3',GOLD='#F2B632';
+function tree(x,y){return '<g transform="translate('+x+' '+y+')"><circle r="7" fill="#8CCB82"/><circle cx="-4" cy="2" r="5" fill="#7BC47F"/></g>'}
+function mangrove(x,y){return '<g transform="translate('+x+' '+y+')"><circle r="6" fill="#6FAE6A"/><circle cx="5" cy="2" r="4.5" fill="#7FBF73"/><circle cx="-5" cy="2" r="4" fill="#7FBF73"/></g>'}
+// クロツラヘラサギ（臉朝左）。o 可以放：sleep 睡覺、fly 飛、gold 金黃色夏羽、ring 足輪。站著時 (0,22) 是腳底
+function bird(x,y,s,o){
+  o=o||'';var h='<g transform="translate('+x+' '+y+') scale('+(s||1)+')">';
+  if(o.indexOf('fly')>=0){
+    h+='<path d="M-4 0Q6 -20 20 -26Q12 -10 10 0Z" fill="#fff" stroke="'+OL+'" stroke-width="1.5" stroke-linejoin="round"/>'+
+      '<path d="M12 2L28 5M12 4L28 8" stroke="'+K+'" stroke-width="1.8" stroke-linecap="round"/>'+
+      '<ellipse cx="2" cy="2" rx="14" ry="6" fill="#fff" stroke="'+OL+'" stroke-width="1.5"/>'+
+      '<path d="M-10 1H-19" stroke="'+OL+'" stroke-width="7" stroke-linecap="round"/><path d="M-10 1H-19" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/>'+
+      (o.indexOf('gold')>=0?'<path d="M-11 1H-17" stroke="'+GOLD+'" stroke-width="4" stroke-linecap="round"/>':'')+
+      '<circle cx="-21" cy="0" r="4.5" fill="#fff" stroke="'+OL+'" stroke-width="1.3"/><path d="M-21 -4.5A4.5 4.5 0 0 0 -21 4.5Q-24 3 -25.5 0Q-24 -3 -21 -4.5Z" fill="'+K+'"/>'+
+      (o.indexOf('gold')>=0?'<path d="M-18 -3Q-13 -8 -11 -2" stroke="'+GOLD+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>':'')+
+      '<path d="M-25 -1.5L-37 -0.5Q-41 0 -40.5 3Q-39 5 -35 3.5L-25 1.5Z" fill="'+K+'"/>'+
+      '<path d="M-2 3Q8 20 22 24Q14 10 12 3Z" fill="#fff" stroke="'+OL+'" stroke-width="1.5" stroke-linejoin="round"/>';
+    return h+'</g>';
+  }
+  if(o.indexOf('sleep')>=0){
+    h+='<path d="M2 8V22" stroke="'+K+'" stroke-width="2.2" stroke-linecap="round"/><path d="M-1 22H6" stroke="'+K+'" stroke-width="1.8" stroke-linecap="round"/>'+
+      '<ellipse cy="0" rx="16" ry="10" fill="#fff" stroke="'+OL+'" stroke-width="1.5"/>'+
+      '<circle cx="-9" cy="-7" r="6.5" fill="#fff" stroke="'+OL+'" stroke-width="1.5"/>'+
+      '<path d="M-14 -10Q-16 -5 -12 -2" stroke="'+K+'" stroke-width="3" fill="none" stroke-linecap="round"/>'+
+      '<path d="M-8 -10Q2 -12 11 -6" stroke="'+K+'" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="12" cy="-5.5" r="3" fill="'+K+'"/>';
+    return h+'</g>';
+  }
+  h+='<path d="M-2 7L-4 22M5 7L7 22" stroke="'+K+'" stroke-width="2.2" stroke-linecap="round"/><path d="M-8 22H-1M4 22H11" stroke="'+K+'" stroke-width="1.8" stroke-linecap="round"/>';
+  if(o.indexOf('ring')>=0)h+='<rect x="3.5" y="13" width="6" height="4.5" rx="1" fill="#3E9B5B"/>';
+  h+='<path d="M-6 -4Q-13 -12 -11 -20" stroke="'+OL+'" stroke-width="8.6" fill="none" stroke-linecap="round"/>'+
+    '<ellipse cx="3" cy="0" rx="15" ry="9" fill="#fff" stroke="'+OL+'" stroke-width="1.5"/><path d="M10 -3Q14 0 17 -1" stroke="'+OL+'" stroke-width="1.2" fill="none"/>'+
+    '<path d="M-6 -4Q-13 -12 -11 -20" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>'+
+    '<circle cx="-11" cy="-22" r="6" fill="#fff" stroke="'+OL+'" stroke-width="1.5"/>'+
+    '<path d="M-11 -28A6 6 0 0 0 -11 -16Q-14.5 -18 -16.5 -22Q-14.5 -26 -11 -28Z" fill="'+K+'"/><circle cx="-13" cy="-23" r="1" fill="#fff"/>'+
+    '<path d="M-16 -24.5L-30 -21Q-36 -20 -35 -16Q-34 -13 -29 -15L-16 -20Z" fill="'+K+'"/>';
+  if(o.indexOf('gold')>=0)h+='<g fill="'+GOLD+'" stroke="'+GOLD+'">'+GOLDSHAPE+'</g>';
+  return h+'</g>';
+}
+// 夏羽：頭後面和脖子的金黃色羽毛（站著的ヘイピー座標）
+var GOLDSHAPE='<path d="M-6 -25Q0 -32 6 -21Q0 -23 -6 -19Z" stroke-width="1"/><path d="M-10 -15Q-10 -8 -3 -5" stroke-width="5.5" stroke-linecap="round" fill="none"/><ellipse cx="-3" cy="-3" rx="5.5" ry="3.5" stroke-width="1"/>';
+function fishSvg(kind){return kind?'<path d="M-6 3Q-3 -6 6 -2" stroke="#F09A8A" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M-6 3L-9 0M-6 3L-9 5" stroke="#F09A8A" stroke-width="1.5"/>':'<path d="M-7 0Q0 -5 6 0Q0 5 -7 0Z" fill="#E8C27A"/><path d="M6 0L11 -4V4Z" fill="#E8C27A"/><circle cx="-4" cy="-1" r=".9" fill="#5A3E2B"/>'}
+var ICON={
+  quiet:'<ellipse cx="2" cy="3" rx="9" ry="6" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="-5" cy="-3" r="3.6" fill="none" stroke="#fff" stroke-width="2"/><path d="M4 -9H9L4 -4H9" stroke="#fff" stroke-width="1.6" fill="none" stroke-linejoin="round"/>',
+  ring:'<path d="M-2 -11V11M4 -11V11" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="-6" y="-2" width="14" height="7" rx="2" fill="#fff"/>',
+  fish:'<path d="M-10 0Q-1 -8 7 0Q-1 8 -10 0Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 0L11 -5V5Z" fill="#fff"/><circle cx="-5" cy="-1" r="1.4" fill="#fff"/>',
+  gate:'<path d="M-10 -2Q-5 -6 0 -2T10 -2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M0 2V10M-4 6L0 10L4 6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -8H10" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 3"/>',
+  count:'<path d="M-8 -9V9M-4 -9V9M0 -9V9M4 -9V9M-10 6L7 -6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  fly:'<path d="M-11 2Q-5 -6 0 1Q5 -6 11 2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -4V-11M-3 -8L0 -11L3 -8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+
+// 開場的認鳥圖：大大的鳥，加上幾個認得出牠的特徵
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF5F8" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="172" width="1200" height="60" fill="#E9DDBF"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EAF5F8" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="34" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#EAF5F8" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="190" font-size="14" font-weight="700" fill="#7A5A3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：左邊是海，曽文渓由東往西流進海；北岸是七股（保護區、観察小屋、養殖池），南岸是安南
+var RIVER='M830 322C740 300 680 334 600 314S470 290 400 302S280 306 192 305';
+var STOPS=[{lv:1,n:'河口',x:262,y:262,k:'mud'},{lv:2,n:'観察小屋',x:376,y:226,k:'hut'},{lv:3,n:'浅い池',x:524,y:136,k:'pond'},{lv:4,n:'鳥の池',x:652,y:206,k:'gate'},{lv:5,n:'数える',x:282,y:362,k:'count'},{lv:6,n:'北へ',x:258,y:100,k:'north'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='mud')return t+'<ellipse cy="10" rx="30" ry="7" fill="#CDB892"/>'+bird(-12,-6,.4,'sleep')+bird(12,-4,.4)+bird(0,-14,.36,'sleep')+'</g>';
+  if(s.k==='hut')return t+'<path d="M-13 6V16M13 6V16" stroke="#7A4A2E" stroke-width="3"/><rect x="-16" y="-8" width="32" height="15" rx="2" fill="#E9C98F" stroke="#7A4A2E" stroke-width="2"/><rect x="-10" y="-3" width="20" height="5" rx="1" fill="#5A3E2B"/><path d="M-21 -6L0 -19L21 -6Z" fill="#6C2024" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/></g>';
+  if(s.k==='pond')return t+'<rect x="-24" y="-6" width="48" height="22" rx="4" fill="#7CC3DB" stroke="#F7EEDA" stroke-width="3"/>'+bird(-4,-8,.42)+'</g>';
+  if(s.k==='gate')return t+'<rect x="-3" y="-6" width="6" height="22" fill="#7A6A5A"/><circle cy="-10" r="10" fill="#FFF8EC" stroke="#6C2024" stroke-width="3"/><path d="M-10 -10H10M0 -20V0M-7 -17L7 -3M7 -17L-7 -3" stroke="#6C2024" stroke-width="1.6"/></g>';
+  if(s.k==='count')return t+'<rect x="-14" y="-16" width="28" height="32" rx="3" fill="#FFF8EC" stroke="#7A4A2E" stroke-width="2"/><path d="M-8 -9H8M0 -9V9M0 0H6M-6 2V9M-9 9H9" stroke="#DB2E27" stroke-width="2.4" stroke-linecap="round"/></g>';
+  return t+'<path d="M0 14V-14M-9 -5L0 -14L9 -5" stroke="#DB2E27" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+bird(18,6,.36,'fly gold')+'</g>';
+}
+function buildMap(){
+  var h='<defs><pattern id="wave" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M4 12q6 -6 12 0t12 0" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/></pattern></defs>';
+  h+='<rect x="-400" y="-300" width="1600" height="1200" fill="#9ED9EC"/><rect x="-400" y="-300" width="1600" height="1200" fill="url(#wave)"/>';
+  // 外海的沙洲
+  h+='<path d="M122 -60Q138 80 128 230Q120 242 115 230Q122 80 108 -56Z" fill="#F3E2BC"/><path d="M130 380Q144 480 134 640Q126 648 121 636Q130 480 116 384Z" fill="#F3E2BC"/>';
+  // 陸地
+  h+='<path d="M205 -300H1200V900H205C215 700 190 560 214 440C226 380 216 350 200 334L200 282C214 252 222 200 210 120C200 40 214 -100 205 -300Z" fill="#EFE3C4"/>';
+  h+='<g id="ponds"></g>';
+  // 河口的干潟
+  h+='<ellipse cx="246" cy="268" rx="62" ry="24" fill="#DCC9A3"/><ellipse cx="256" cy="342" rx="58" ry="22" fill="#DCC9A3"/>';
+  h+='<path d="'+RIVER+'" stroke="#7CC7E0" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M200 305H120" stroke="#7CC7E0" stroke-width="44" stroke-linecap="round" opacity=".7"/>';
+  h+='<g id="mang"></g>';
+  // 展示館
+  h+='<g transform="translate(452 182)"><rect x="-16" y="-8" width="32" height="14" rx="2" fill="#FFF8EC" stroke="#7A4A2E" stroke-width="1.6"/><path d="M-19 -7Q0 -18 19 -7Z" fill="#7BAF6E" stroke="#7A4A2E" stroke-width="1.6"/><text y="20" font-size="11" fill="#7A4A2E" text-anchor="middle" stroke="#EFE3C4" stroke-width="3" paint-order="stroke">展示館</text></g>';
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="#EFE3C4" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('七股',640,66,24,'#7A4A2E')+T('安南',640,476,24,'#7A4A2E')+'<text x="700" y="296" font-size="15" fill="#2E7FA0" text-anchor="middle">曽文渓</text><text x="72" y="470" font-size="17" fill="#2E7FA0" text-anchor="middle">台湾海峡</text>';
+  h+='<g transform="translate(700 510)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  // 昼：ヘイピー在干潟睡覺
+  h+='<g id="past"><circle cx="430" cy="-6" r="24" fill="#FFD66B" opacity=".9"/>';
+  [[222,258],[238,270],[284,272],[300,260],[232,346],[300,350]].forEach(function(p,k){h+=bird(p[0],p[1],.3,k%3?'sleep':'')});
+  h+=T('昼は干潟でひと休み',480,404,14,'#6C2024')+'</g>';
+  // 夜：天黑了，ヘイピー到養殖池吃東西
+  h+='<g id="now"><rect x="-400" y="-300" width="1600" height="1200" fill="#152447" opacity=".5"/><g transform="translate(430 -6)"><circle r="20" fill="#FFF4C8"/><circle cx="8" cy="-6" r="17" fill="#5F6F8A"/></g>';
+  var r=rnd(7);for(var k=0;k<40;k++)h+='<circle cx="'+Math.round(r()*900-60)+'" cy="'+Math.round(r()*640-60)+'" r="1.6" fill="#fff" opacity=".7"/>';
+  [[500,120],[548,150],[612,92],[676,228],[600,170],[470,420]].forEach(function(p,k){h+=bird(p[0],p[1],.32)});
+  h+='<text x="480" y="404" font-size="14" fill="#FFF4C8" text-anchor="middle" stroke="#152447" stroke-width="4" paint-order="stroke">夜は養殖池で食事</text></g>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+22)+'" cy="'+(s.y-24)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+22)+'" y="'+(s.y-19.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+30)+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){
+  // 一格一格的養殖池（避開河、干潟和關卡）
+  var r=rnd(23),h='',m='';
+  for(var x=316;x<860;x+=60)for(var y=-60;y<660;y+=46){
+    var px=x+(r()<.5?0:6),py=y;
+    if(py>262&&py<350)continue;
+    if(px<420&&py>180&&py<400)continue;
+    if(STOPS.some(function(s){return Math.abs(s.x-px-24)<44&&Math.abs(s.y-py-14)<40}))continue;
+    if(Math.abs(px+24-452)<40&&Math.abs(py+14-182)<30)continue;
+    if(Math.abs(px+24-480)<70&&Math.abs(py+14-400)<20)continue;
+    if(r()<.18)continue;
+    h+='<rect x="'+px+'" y="'+py+'" width="50" height="36" rx="4" fill="#A9DCEA" stroke="#F7EEDA" stroke-width="3"/>';
+  }
+  map.querySelector('#ponds').innerHTML=h;
+  for(var mx=330;mx<800;mx+=34){if(Math.abs(mx-400)<20)continue;m+=mangrove(mx,286+r()*4)+mangrove(mx+16,336+r()*4)}
+  map.querySelector('#mang').innerHTML=m;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[170,-52,560,560],kick:'クロツラヘラサギの冬ミッション',h:'冬のお客さんが来たよ！',
+   html:'<p>毎年秋に北から<b>台南（タイナン）</b>に来て冬をすごす鳥、<b>クロツラヘラサギ</b>。地元でのあだ名は<b>ヘイピー</b>だよ。</p><p>顔は黒く、くちばしの先は平たく丸い<b>スプーン</b>形。世界の半分以上が台湾で冬をすごすよ。</p><p class="task">秋から春まで<b>ヘイピー</b>を見守ろう。クリアするたびにスタンプがもらえるよ！</p>',
+   after:'<p class="note">地図右上の<b>昼と夜</b>を切りかえて、いつねむるか、いつ食べるか見よう。<br>おうちの方へ：10月ごろに来て3〜5月に帰ります。台江国家公園の七股の観察小屋と生態展示館の開館時間をご確認ください。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・曽文渓河口の10月',h:'もうすぐ着くよ',
+   html:'<p>10月、北東の風にのって海をわたる<b>ヘイピー</b>。<b>曽文渓の河口</b>に、潮が引くと見える泥の地面、<b><ruby>干潟<rt>ひがた</rt></ruby></b>が見えたよ。</p><p>つかれて休みたいのに、大声や走る音におどろくと、また飛び立ってしまうよ。</p><p class="note">道や観察小屋から静かに見よう。干潟には入らないでね。</p>',
+   task:'<b>待つ</b>を押して、画面にさわらず5秒間静かに待とう。',game:'quiet',stamp:['quiet','静かに待つ'],
+   win:'<b>ヘイピー</b>が安心しておりたよ。よく待てたね！',
+   why:['なぜ静かにするの？','昼の<b>ヘイピー</b>は広く静かな<b>干潟</b>でみんなで休むよ。おどろいて飛ぶと力を使うから、遠くから静かにゆっくり歩いて見よう。']},
+  {cam:[0,0,300,225],kick:'ステージ2・観察小屋',h:'足輪をさがそう',
+   html:'<p><b><ruby>観察小屋<rt>かんさつごや</rt></ruby></b>は中にかくれて鳥を見る場所。人が見えないと鳥も安心だよ。</p><p><b>ヘイピー</b>の足に番号つきの<b><ruby>足輪<rt>あしわ</rt></ruby></b>があることも。番号からどこでつけたかわかるよ。</p><p class="note">おうちの方へ：A07は架空の番号です。小屋は七股の保護区のそばです。</p>',
+   task:'<b>双眼鏡</b>を動かして、足輪のある鳥をさがそう。',game:'scope',stamp:['ring','足輪発見'],
+   win:'<b>A07</b>だ！記録では<b>韓国</b>でつけた足輪だよ。',
+   why:['足輪は何のため？','研究者は番号つきの<b>足輪</b>や小さな<b><ruby>衛星発信機<rt>えいせいはっしんき</rt></ruby></b>をつけるよ。各地で番号を見つけると旅の道がわかるんだ。<b>韓国</b>で足輪をつけたひなが台湾まで来たこともあるよ。'],
+   q:{t:'春と夏にどこで子育てする？',o:['台南の養殖池','韓国など北の海辺','オーストラリア'],a:1,hint:'足輪をつけたのはどこかな？',
+      e:'<b>韓国</b>など北の海辺だよ。冬に台湾に来るんだ。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・夜の七股',h:'夜のごはん',era:'now',
+   html:'<p>昼に休んだ<b>ヘイピー</b>は、夜に浅い<b><ruby>養殖池<rt>ようしょくいけ</rt></ruby></b>へごはんを食べに行くよ。</p><p>くちばしを水に入れて<b>左右にふる</b>よ。小魚やエビにさわったらパクッ！</p>',
+   task:'<b>左右にこすって</b>小魚とエビを合わせて6匹つかまえよう。',game:'sweep',stamp:['fish','おなかいっぱい'],
+   win:'6匹とれたよ。おなかいっぱい！',
+   why:['なぜ夜に食べるの？','<b>ヘイピー</b>は夜に食べ物をさがし、昼は広くて静かな場所で休むよ。昼に<b>干潟</b>で見かけたら、ねむっているかもね。']},
+  {cam:[0,0,300,225],kick:'ステージ4・冬の池',h:'水を少し抜こう',
+   html:'<p>冬、<b>養殖池</b>で<b>サバヒー</b>という魚をとったあと、深い水に小魚とエビが残っているよ。</p><p>深すぎて<b>ヘイピー</b>は足がとどかず食べられないよ。<b><ruby>水門<rt>すいもん</rt></ruby></b>を開けてあげよう。</p><p class="note">おうちの方へ：台南市と林業・自然保育署は七股と安南で鳥にやさしい池づくりに協力する養殖業者を支援しています。</p>',
+   task:'<b>輪を回して</b>水を抜こう。目もりの<b>緑のところ</b>で手をはなしてね。',game:'gate',stamp:['gate','水抜き'],
+   win:'ぴったり！浅い水におりて、おいしそうに食べているよ。',
+   why:['どのくらいの深さがいい？','<b>ヘイピー</b>が立って食べられる深さはだいたい<b>20センチ</b>まで。昔の<b>浅い養殖池</b>は冬に養殖を休んで鳥の食堂になったよ。今も魚をとったあと水を減らす人がいるんだ。']},
+  {cam:[0,0,300,225],kick:'ステージ5・1月の調査',h:'みんなで数えよう',
+   html:'<p>毎年<b>1月</b>、世界の人が同じ週末に<b>ヘイピー</b>を数えるよ。同じ鳥を二度数えないための<b><ruby>一斉調査<rt>いっせいちょうさ</rt></ruby></b>だよ。</p><p><b>正の字</b>で記録しよう。1羽につき1画だよ。</p><p class="note">おうちの方へ：数値は香港観鳥会がまとめた2026年の世界一斉調査より。台湾では林業・自然保育署と中華民国野鳥学会が実施。</p>',
+   task:'1羽ずつタップして1画ずつ書こう。1羽に1回だけだよ！',game:'count',stamp:['count','数えた'],
+   win:'全部で<b>12</b>羽だね！',
+   why:['なぜ数えるの？','<b>ヘイピー</b>の数の変化がわかるよ。<b>2026年</b>は世界で過去最多の<b>7,746</b>羽。保護の成果が出ているね。'],
+   q:{t:'2026年に台湾で冬をすごしたのは？',o:['ほんの少し','半分より多い','全部'],a:1,hint:'7,746羽のうち4,719羽。半分より多いかな？',
+      e:'半分以上！世界の<b>7,746</b>羽のうち<b>4,719</b>羽だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・春の3〜5月',h:'金色の羽で北へ',
+   html:'<p>春、<b>ヘイピー</b>は子育てのため北に帰るよ。</p><p>出発前に<b>頭</b>と<b>首</b>に<b>金色</b>の羽が生えるよ。子育ての季節の<b>夏羽</b>だよ。台湾で見られるのはほんの少しの間だけ。</p>',
+   task:'<b>頭</b>と<b>首</b>をこすって金色の羽にしよう。',game:'molt',stamp:['fly','北へ帰る'],
+   win:'つばさを広げて北へ！次の秋にまたね！',
+   why:['どの道で帰る？','背中の小さな<b>衛星発信機</b>で、<b>2026年3月30日</b>に<b>七股</b>から飛び立ち、西海岸を北に進んで<b>台湾海峡</b>をわたった鳥の道がわかったよ。'],
+   q:{t:'春に北へ帰るのはなぜ？',o:['子育て','台風をさける','池をさがす'],a:0,hint:'金色の羽は何のためかな？',
+      e:'子育てだね！秋に寒くなると台南に帰ってくるよ。'}},
+  {cam:[170,-52,560,560],kick:'ミッションクリア',h:'冬をいっしょにすごしたね！',
+   html:'<p>秋から春まで<b>ヘイピー</b>が休み、食べ、羽が変わるのを見守ったね。数え方や静かな見方も覚えたよ。秋にまた<b>台南</b>で会おう！</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#DFF3F8',W_MUD='#E3D3B0',W_POND='#CFE6EC';
+var WORDS={
+  'クロツラヘラサギ':['北から冬に来る、顔が黒くてくちばしが<b>スプーン</b>形の鳥。',bird(0,0,1),W_SKY],
+  'ヘイピー':['<b>クロツラヘラサギ</b>のあだ名。顔は黒く、くちばしはスプーンの形だよ。',bird(0,0,1),W_SKY],
+  '干潟':['潮が引くと出てくる泥の地面。鳥の休み場所だよ。','<path d="M-46 22Q-20 12 0 18T46 16V30H-46Z" fill="#B49A70"/>'+bird(-14,8,.8,'sleep')+bird(16,6,.8),W_MUD],
+  '観察小屋':['鳥をおどろかせずに観察できる小屋。','<path d="M-34 -6L0 -28L34 -6Z" fill="#8A6A4A"/><rect x="-28" y="-6" width="56" height="34" fill="#C8A878"/><rect x="-20" y="2" width="40" height="7" rx="2" fill="#3A2E28"/><rect x="-6" y="14" width="12" height="14" fill="#8A6A4A"/>',W_SKY],
+  '足輪':['足につける番号入りの輪。どこから来たかわかるよ。','<path d="M-4 -30V30M6 -30V30" stroke="#5A5048" stroke-width="3" stroke-linecap="round"/><rect x="-10" y="-6" width="22" height="14" rx="3" fill="#F2B632" stroke="#B88A1E" stroke-width="1.4"/><text x="1" y="5" font-size="8" font-weight="900" fill="#2A2020" text-anchor="middle">A07</text>',W_SKY],
+  '衛星発信機':['鳥の背中から信号を送り、飛んだ道を知らせる小さな機械。','<rect x="-14" y="-6" width="28" height="16" rx="4" fill="#6A7A86"/><path d="M8 -6L18 -26" stroke="#5A5048" stroke-width="2" stroke-linecap="round"/><path d="M22 -34Q28 -30 26 -24M26 -40Q36 -32 32 -20" stroke="#DB2E27" stroke-width="2" fill="none" stroke-linecap="round"/>',W_SKY],
+  '養殖池':['魚を育てる池。冬はヘイピーが小魚やエビをさがすよ。','<rect x="-40" y="-26" width="80" height="52" rx="4" fill="#A9CFD8" stroke="#B49A70" stroke-width="5"/><g transform="translate(-14 -6)">'+fishSvg(0)+'</g><g transform="translate(14 10)">'+fishSvg(0)+'</g><g transform="translate(10 -12)">'+fishSvg(1)+'</g>',W_MUD],
+  '水門':['開けると池の水が外へ流れて浅くなるよ。','<rect x="-40" y="-8" width="80" height="34" fill="#A9CFD8"/><rect x="-12" y="-30" width="24" height="44" fill="#8A8A84" stroke="#5A5A54" stroke-width="2"/><circle cy="-34" r="10" fill="none" stroke="#5A5A54" stroke-width="3"/><path d="M-10 -34H10M0 -44V-24" stroke="#5A5A54" stroke-width="2"/>',W_MUD],
+  '浅い養殖池':['冬に水を浅くした池。渡り鳥が食べに来るよ。','<rect x="-46" y="4" width="92" height="22" fill="#A9CFD8"/>'+bird(-16,8,.7)+bird(16,10,.7),W_MUD],
+  '一斉調査':['同じ鳥を二度数えないように世界中で同じ週末に数えるよ。',bird(-22,0,.7)+bird(0,4,.7)+bird(22,0,.7)+'<text x="0" y="-26" font-size="14" font-weight="900" fill="#DB2E27" text-anchor="middle">1、2、3…</text>',W_SKY],
+  '正の字':['1羽に1画。正の字は<b>5画</b>だから、ひとつ書けば5羽だよ。','<text x="-16" y="12" font-size="34" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,serif">正</text><text x="18" y="12" font-size="34" font-weight="900" fill="#BD9558" text-anchor="middle" font-family="Noto Serif JP,serif">丅</text>','#FFF8EC'],
+  '夏羽':['子育ての季節の羽。春に頭と首が金色になるよ。',bird(0,0,1,'gold'),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"1": [["河口", "台南 七股 曽文渓河口"]], "2": [["クロツラヘラサギ観察小屋", "七股 クロツラヘラサギ観察小屋"], ["クロツラヘラサギ生態展示館", "クロツラヘラサギ生態展示館"]]};
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-heipi';
+var ERA0='past';  // 地圖一開始是哪一邊
+var NOTE='おうちの方へ：地図は略図、A07は架空の番号です。七股の展示館と観察小屋の開館時間をご確認ください。第3小屋は長期閉鎖の報道があります。<br>出典　香港観鳥会、林業・自然保育署、中華民国野鳥学会、公視、Yahooニュース（2026年調査）、NOWnews、中央社（1月）、台湾英文新聞、公視、関鍵評論網（採食、水深、養殖池）、聯合新聞網（給付）、工商時報、新頭殻（夏羽、北帰、2026年追跡）、公視（足輪と発信機）、微笑台湾、TVBS（観察小屋）。';
+
+
+var GAMES={
+  start:function(area){setScene(idCard('クロツラヘラサギ','ヘイピーだよ',bird(176,116,2.4,''),[['黒い顔',92,62,150,63],['へら形',60,116,97,73],['白い羽',268,92,192,110],['黒い長い足',262,150,182,152]]));var b=el('<button class="big" type="button">スタート</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：静かに待つ 5 秒，碰到螢幕ヘイピー就會嚇飛 */
+  quiet:function(area,i,l){
+    var SPOT=[[86,146],[130,160],[172,144],[214,160],[250,142]],N=5,n=0,tm=0,on=false;
+    function away(k){return 'translate('+(380+k*40)+'px,'+(-40-k*16)+'px)'}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#FBE9D0"><circle cx="232" cy="40" r="15" fill="#FFD66B" opacity=".85"/><rect x="-400" y="98" width="1200" height="24" fill="#A9D8E6"/><path d="M-400 104H720" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="10 12"/><rect x="-400" y="118" width="1200" height="100" fill="#DCC9A3"/>'+
+      '<ellipse cx="60" cy="176" rx="30" ry="5" fill="#CDB892"/><ellipse cx="196" cy="182" rx="40" ry="5" fill="#CDB892"/><ellipse cx="270" cy="126" rx="26" ry="4" fill="#CDB892"/>';
+    SPOT.forEach(function(p,k){s+='<g class="qb" style="transform:'+away(k)+(reduce?'':';transition:transform 1.1s ease-out')+'"><g class="f">'+bird(0,-6,.85,'fly')+'</g><g class="d" style="display:none">'+bird(0,-19,.85,k%2?'sleep':'')+'</g></g>'});
+    var sc=setScene(s+'</svg>',1100),svg=sc.querySelector('svg'),gs=svg.querySelectorAll('.qb');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var b=bigBtn(area,'待つ'),msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function pose(g,fly){g.querySelector('.f').style.display=fly?'':'none';g.querySelector('.d').style.display=fly?'none':''}
+    function land(k){var g=gs[k];g.style.transform='translate('+SPOT[k][0]+'px,'+SPOT[k][1]+'px)';setTimeout(function(){if(on||n>=N)pose(g,false)},reduce?0:1050)}
+    function off(){document.removeEventListener('click',scare,true);document.removeEventListener('keydown',scare,true)}
+    function scare(){
+      if(!on)return;on=false;clearTimeout(tm);off();
+      gs.forEach(function(g,k){pose(g,true);g.style.transform=away(k)});
+      n=0;bar.style.width='0';b.disabled=false;b.textContent='もう一度';
+      say(msg,'おどろいて飛んだよ。今度は画面にさわらず待とう。',1);
+    }
+    loops.push(function(){clearTimeout(tm);off()});
+    b.addEventListener('click',function(){
+      if(on)return;on=true;n=0;b.disabled=true;b.textContent='5';msg.hidden=true;
+      setTimeout(function(){if(on){document.addEventListener('click',scare,true);document.addEventListener('keydown',scare,true)}},0);
+      tm=setTimeout(function step(){
+        if(!on)return;land(n);n++;bar.style.width=(n/N*100)+'%';
+        if(n<N){b.textContent=String(N-n);tm=setTimeout(step,1000);return}
+        b.textContent='しーっ';
+        tm=setTimeout(function(){if(!on)return;on=false;off();b.textContent='着地';say(msg,l.win);finish(i)},1300);
+      },1000);
+    });
+  },
+
+  /* 第 2 關：拖望遠鏡，找腳上有足輪的ヘイピー */
+  scope:function(area,i,l){
+    var P=[[64,132,''],[104,152,'sleep'],[146,128,''],[188,150,''],[228,128,'sleep'],[262,152,''],[126,176,'sleep'],[208,178,'']];
+    var R=[2,3,5][Math.floor(Math.random()*3)],rx=0,ry=0,fl='',Z=2.5,found=false;
+    P.forEach(function(p,k){fl+=bird(p[0],p[1]-12.1,.55,p[2]+(k===R?' ring':''));if(k===R){rx=p[0]+3.6;ry=p[1]-3.7;fl+='<text x="'+(p[0]+6.5)+'" y="'+(p[1]-1)+'" font-size="4.4" font-weight="700" fill="#2F7A47">A07</text>'}});
+    function land(hz){return '<rect x="-400" y="0" width="1200" height="100" fill="#E4F0EE"/><path d="M-400 72Q60 62 160 74T720 70V104H-400Z" fill="'+(hz?'#D3E8EC':'#B9DDE6')+'"/><rect x="-400" y="100" width="1200" height="120" fill="'+(hz?'#E8DFCB':'#DCC9A3')+'"/><ellipse cx="90" cy="168" rx="26" ry="4" fill="'+(hz?'#DDD1B6':'#CDB892')+'"/><ellipse cx="244" cy="112" rx="30" ry="4" fill="'+(hz?'#DDD1B6':'#CDB892')+'"/>'}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E4F0EE"><defs><clipPath id="lensC"><circle id="lc" r="44"/></clipPath></defs>'+land(1)+'<g opacity=".42">'+fl+'</g>'+
+      '<g clip-path="url(#lensC)"><g id="zoom">'+land(0)+fl+'</g></g><circle id="lr2" r="50" fill="none" stroke="#F3E8D6" stroke-width="4"/><circle id="lr" r="45" fill="none" stroke="#2A2020" stroke-width="6"/></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),zoom=svg.querySelector('#zoom'),lx=160,ly=56,ox=0,oy=0;
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function put(x,y){
+      lx=Math.max(44,Math.min(276,x));ly=Math.max(44,Math.min(160,y));
+      ['#lc','#lr','#lr2'].forEach(function(q){var c=svg.querySelector(q);c.setAttribute('cx',lx);c.setAttribute('cy',ly)});
+      zoom.setAttribute('transform','translate('+lx+' '+ly+') scale('+Z+') translate('+(-lx)+' '+(-ly)+')');
+      if(!found&&Math.hypot(lx-rx,ly-ry)<14){found=true;clearTimeout(ht);say(msg,l.win);quiz(area,l,function(){finish(i)})}
+    }
+    // 手指放在哪裡都可以拖，望遠鏡跟著手指一起移動（不會被手指蓋住）
+    drag(svg,function(t,p){if(t==='down'){ox=lx-p.x;oy=ly-p.y}else if(t==='move')put(p.x+ox,p.y+oy)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','矢印キーで双眼鏡を動かす');
+    svg.addEventListener('keydown',function(e){var d={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];if(d){e.preventDefault();put(lx+d[0],ly+d[1])}});
+    var ht=setTimeout(function(){if(!found)say(msg,'<b>足</b>を見て<b>足輪</b>をさがそう！')},15000);loops.push(function(){clearTimeout(ht)});
+    put(160,56);
+  },
+
+  /* 第 3 關：左右刷，ヘイピー的嘴巴在水裡掃，抓小魚エビ */
+  sweep:function(area,i,l){
+    var PX=170,PY=88,L=62,MAX=55*Math.PI/180,N=6,n=0,th=0,fish=[],done=false,raf=0,last=0,anim=0,kind=0,mv=-1e9;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#1E2B4A"><g transform="translate(70 34)"><circle r="14" fill="#FFF4C8"/><circle cx="7" cy="-5" r="12" fill="#1E2B4A"/></g>';
+    [[112,22],[150,44],[204,16],[256,34],[284,64],[36,74],[90,62]].forEach(function(p){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.4" fill="#fff" opacity=".8"/>'});
+    s+='<rect x="-400" y="96" width="1200" height="120" fill="#2D5876"/><g id="fish"></g>'+
+      '<path d="M224 86L220 150M242 86L246 150" stroke="#2A2020" stroke-width="3.4" stroke-linecap="round"/>'+
+      '<path d="M200 70Q182 66 172 84" stroke="'+OL+'" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M262 72Q276 70 284 76Q274 82 260 80Z" fill="#fff" stroke="'+OL+'" stroke-width="2"/><ellipse cx="230" cy="74" rx="36" ry="18" fill="#fff" stroke="'+OL+'" stroke-width="2"/><path d="M214 70Q236 62 258 72" stroke="'+OL+'" stroke-width="1.6" fill="none"/><path d="M200 70Q182 66 172 84" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/>'+
+      '<g id="bill"><path d="M166 92L165 136Q157 149 170 151Q183 149 175 136L174 92Z" fill="#2A2020"/><circle cx="170" cy="86" r="9" fill="#fff" stroke="'+OL+'" stroke-width="2"/><path d="M161 86A9 9 0 0 0 179 86Q176 96 170 97Q164 96 161 86Z" fill="#2A2020"/><circle cx="166" cy="88" r="1.3" fill="#fff"/><circle cx="174" cy="88" r="1.3" fill="#fff"/></g>'+
+      '<rect x="-400" y="96" width="1200" height="120" fill="#6FA3C4" opacity=".3"/><path d="M-400 96H720" stroke="#9CC6DE" stroke-width="2"/><ellipse cx="170" cy="97" rx="14" ry="3" fill="none" stroke="#CFE6F2" stroke-width="1.5"/><g id="pop"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bill=svg.querySelector('#bill'),fg=svg.querySelector('#fish'),pop=svg.querySelector('#pop');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var row=el('<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="big blue" type="button">← 左</button><button class="big blue" type="button">右 →</button></div>').firstChild;area.appendChild(row);into(row);
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function tip(){return {x:PX-L*Math.sin(th),y:PY+L*Math.cos(th)}}
+    function setTh(v){v=Math.max(-MAX,Math.min(MAX,v));if(Math.abs(v-th)>.002)mv=performance.now();th=v;bill.setAttribute('transform','rotate('+(th*180/Math.PI)+' '+PX+' '+PY+')')}
+    function arcY(x){var d=Math.max(-1,Math.min(1,(PX-x)/L));return PY+L*Math.cos(Math.asin(d))}
+    function spawn(){var t=tip(),x;do{x=PX-L*Math.sin(MAX)*(Math.random()*1.8-.9)}while(Math.abs(x-t.x)<28);var f={x:x,d:Math.random()<.5?-1:1,k:kind++%2,el:document.createElementNS('http://www.w3.org/2000/svg','g')};f.el.innerHTML=fishSvg(f.k);fg.appendChild(f.el);fish.push(f)}
+    spawn();spawn();
+    function step(now){
+      var dt=Math.min(100,now-last);last=now;var t=tip(),lo=PX-L*Math.sin(MAX)+4,hi=PX+L*Math.sin(MAX)-4;
+      fish.forEach(function(f){
+        if(f.gone)return;f.x+=f.d*14*dt/1000;if(f.x<lo){f.x=lo;f.d=1}if(f.x>hi){f.x=hi;f.d=-1}
+        var y=arcY(f.x)+2;f.el.setAttribute('transform','translate('+f.x+' '+y+') scale('+(-f.d)+' 1)');
+        if(!done&&now-mv<300&&Math.abs(f.x-t.x)<10){
+          f.gone=true;f.el.remove();n++;bar.style.width=(n/N*100)+'%';
+          pop.innerHTML='<text x="'+t.x+'" y="'+(t.y-18)+'" font-size="17" fill="#FFF4C8" text-anchor="middle">パクッ！</text>';later(function(){pop.innerHTML=''},700);
+          if(n>=N){done=true;say(msg,l.win);row.querySelectorAll('button').forEach(function(x){x.disabled=true});finish(i)}
+          else{say(msg,'とれたよ'+(f.k?'エビ':'小魚')+'！あと '+(N-n)+' 匹。');later(spawn,500)}
+        }
+      });
+      fish=fish.filter(function(f){return !f.gone});
+      if(!done)raf=requestAnimationFrame(step);
+    }
+    last=performance.now();raf=requestAnimationFrame(step);loops.push(function(){cancelAnimationFrame(raf);cancelAnimationFrame(anim)});
+    // 手指往左，嘴巴就往左掃
+    drag(svg,function(t,p){if(t!=='up'&&!done){cancelAnimationFrame(anim);setTh((PX-p.x)/60*MAX)}});
+    function swing(to){cancelAnimationFrame(anim);var a=th,t0=performance.now(),D=reduce?120:420;(function go(now){var q=Math.min(1,(now-t0)/D);setTh(a+(to-a)*q);if(q<1)anim=requestAnimationFrame(go)})(t0)}
+    row.children[0].addEventListener('click',function(){swing(MAX)});row.children[1].addEventListener('click',function(){swing(-MAX)});
+  },
+
+  /* 第 4 關：回す的輪子放水，深さ降到綠色範圍 */
+  gate:function(area,i,l){
+    var cm=50,BOT=166,U=1.4,TOP=BOT-60*U,WX=262,WY=60,ang=0,a0=0,turning=false,done=false;
+    function yOf(c){return BOT-c*U}
+    var pond='M50 '+TOP+'L62 '+BOT+'H240L252 '+TOP+'Z';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF3F6"><defs><clipPath id="pondC"><path d="'+pond+'"/></clipPath></defs>'+
+      '<rect x="-400" y="'+TOP+'" width="1200" height="200" fill="#C9A979"/><path d="'+pond+'" fill="#E6D3AA"/>'+
+      '<g clip-path="url(#pondC)"><rect id="wtr" x="40" y="'+yOf(cm)+'" width="230" height="200" fill="#7CC3DB"/>'+
+      '<g transform="translate(110 158)">'+fishSvg(0)+'</g><g transform="translate(176 156) scale(-1 1)">'+fishSvg(1)+'</g><g transform="translate(206 160)">'+fishSvg(0)+'</g></g>'+
+      '<path d="M252 '+(BOT-4)+'H340" stroke="#9CD0E2" stroke-width="10" id="out" opacity="0"/>';
+    for(var c=0;c<=60;c+=10)s+='<path d="M226 '+yOf(c)+'H236" stroke="#fff" stroke-width="2"/>'+(c%20===0?'<text x="222" y="'+(yOf(c)+3.5)+'" font-size="13" fill="#2A2020" text-anchor="end">'+c+'</text>':'');
+    s+='<path d="M234 '+TOP+'V'+BOT+'" stroke="#fff" stroke-width="2"/><rect x="229" y="'+yOf(20)+'" width="10" height="'+(12*U)+'" rx="2" fill="#4E9B3A"/>'+
+      '<text x="222" y="'+(TOP-13)+'" font-size="12.2" fill="#5A4E48" text-anchor="middle">cm</text>'+
+      '<rect x="'+(WX-4)+'" y="'+WY+'" width="8" height="'+(BOT-WY)+'" fill="#7A6A5A"/>'+
+      '<g id="wh" class="tap" role="slider" tabindex="0" aria-label="右に回して水を抜く" aria-valuemin="0" aria-valuemax="60" transform="translate('+WX+' '+WY+')"><circle r="34" fill="transparent"/><g class="spin"><circle r="24" fill="none" stroke="#6C2024" stroke-width="5"/><path d="M-24 0H24M0 -24V24M-17 -17L17 17M17 -17L-17 17" stroke="#6C2024" stroke-width="2.6"/><circle cy="-24" r="5.5" fill="#DB2E27"/></g><circle r="5" fill="#6C2024"/></g>'+
+      '<path d="M'+(WX-26)+' '+(WY-24)+'A36 36 0 0 1 '+(WX+26)+' '+(WY-24)+'" stroke="#DB2E27" stroke-width="2" fill="none" stroke-dasharray="3 4"/><path d="M'+(WX+26)+' '+(WY-24)+'l-7 -2l3 -6" stroke="#DB2E27" stroke-width="2" fill="none"/>'+
+      '<g id="bd" style="transform:translate(30px,'+TOP+'px)'+(reduce?'':';transition:transform 1s ease-in-out')+'">'+bird(0,-17.6,.8)+'</g><g id="more" opacity="0"'+(reduce?'':' style="transition:opacity .8s"')+'>'+bird(96,BOT-17.6,.7)+bird(170,BOT-17.6,.7,'')+'</g>'+
+      '<text id="dep" x="140" y="30" font-size="16" font-weight="700" fill="#2A2020" text-anchor="middle">深さ50cm</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wtr=svg.querySelector('#wtr'),dep=svg.querySelector('#dep'),spin=svg.querySelector('.spin'),wh=svg.querySelector('#wh');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var b=bigBtn(area,'回す',true);
+    function show(){wtr.setAttribute('y',yOf(cm));dep.textContent='深さ '+Math.round(cm)+' cm';spin.setAttribute('transform','rotate('+(ang*180/Math.PI)+')');wh.setAttribute('aria-valuenow',Math.round(cm));svg.querySelector('#out').setAttribute('opacity',turning?'1':'0')}
+    function lower(d){
+      if(done)return;ang+=d;if(d>0)cm=Math.max(0,cm-d/(2*Math.PI)*16);show();
+      if(cm<8){turning=false;done=true;say(msg,'水が少なすぎるよ。少し戻したからもう一度！',1);
+        var t0=performance.now();(function up(now){var q=Math.min(1,(now-t0)/(reduce?1:900));cm=8+(30-8)*q;show();if(q<1)requestAnimationFrame(up);else done=false})(t0)}
+    }
+    function check(){
+      if(done)return;show();
+      if(cm<=20&&cm>=8){done=true;dep.textContent='深さ '+Math.round(cm)+' cm、ぴったり！';svg.querySelector('#bd').style.transform='translate(130px,'+BOT+'px)';svg.querySelector('#more').setAttribute('opacity','1');b.disabled=true;say(msg,l.win);finish(i)}
+      else if(cm<50)say(msg,'深さ '+Math.round(cm)+' cm、まだ深いよ。もっと回そう！',1);
+    }
+    drag(svg,function(t,p){
+      if(t==='down'){turning=Math.hypot(p.x-WX,p.y-WY)<46;a0=Math.atan2(p.y-WY,p.x-WX);return}
+      if(!turning)return;
+      if(t==='up'){turning=false;check();return}
+      if(t==='move'){var a=Math.atan2(p.y-WY,p.x-WX),d=a-a0;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;a0=a;lower(d)}
+    });
+    wh.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key==='Enter'||e.key===' '){e.preventDefault();lower(Math.PI/2);check()}});
+    b.addEventListener('click',function(){lower(Math.PI/2);check()});
+  },
+
+  /* 第 5 關：一羽一羽點ヘイピー，正の字數數 */
+  count:function(area,i,l){
+    var P=[[72,106],[116,102],[160,108],[204,102],[248,106],[94,140],[138,144],[182,138],[226,144],[116,174],[160,170],[204,174]],N=P.length,got=[],n=0;
+    // 正字的五筆
+    function stroke(j){var b=Math.floor(j/5),k=j%5,x=110+b*36,y=12,d=['M'+(x+2)+' '+(y+2)+'H'+(x+28),'M'+(x+15)+' '+(y+2)+'V'+(y+28),'M'+(x+15)+' '+(y+15)+'H'+(x+25),'M'+(x+6)+' '+(y+16)+'V'+(y+28),'M'+x+' '+(y+28)+'H'+(x+30)][k];return '<path d="'+d+'" stroke="#DB2E27" stroke-width="3.4" stroke-linecap="round"/>'}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF4F0"><rect x="-400" y="58" width="1200" height="22" fill="#B9DDE6"/><rect x="-400" y="76" width="1200" height="140" fill="#DCC9A3"/>'+
+      '<rect x="104" y="6" width="112" height="40" rx="6" fill="#fff" opacity=".8"/><g id="tally"></g><text id="cnt" x="232" y="34" font-size="15" font-weight="700" fill="#2A2020">0羽</text>';
+    P.forEach(function(p,k){s+='<g class="cb" data-k="'+k+'" role="button" tabindex="0" aria-label="クロツラヘラサギ'+(k+1)+'羽目">'+bird(p[0],p[1]-13.2,.6,k%3===1?'sleep':'')+'<g class="ck"></g></g>'});
+    var sc=setScene(s+'</svg>',1100),svg=sc.querySelector('svg'),tally=svg.querySelector('#tally'),cnt=svg.querySelector('#cnt'),gs=svg.querySelectorAll('.cb');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function mark(k){
+      if(n>=N)return;
+      if(got[k]){say(msg,'もう数えたよ。1羽に1回だよ。',1);return}
+      got[k]=1;tally.insertAdjacentHTML('beforeend',stroke(n));n++;cnt.textContent=n+' 羽';bar.style.width=(n/N*100)+'%';
+      var p=P[k];gs[k].querySelector('.ck').innerHTML='<circle cx="'+(p[0]+11)+'" cy="'+(p[1]-30)+'" r="7.5" fill="#DB2E27"/><text x="'+(p[0]+11)+'" y="'+(p[1]-26.5)+'" font-size="13" fill="#fff" text-anchor="middle">'+n+'</text>';
+      if(n>=N){say(msg,l.win);quiz(area,l,function(){finish(i)})}
+      else say(msg,n%5===0?'正の字ひとつで5羽！続けよう。':'今 '+n+' 羽だよ。');
+    }
+    // 點到哪一羽：找離手指最近的ヘイピー
+    svg.addEventListener('pointerdown',function(e){var p=toSvg(svg,e),best=-1,bd=30;P.forEach(function(q,k){var d=Math.hypot(q[0]-p.x,q[1]-14-p.y);if(d<bd){bd=d;best=k}});if(best>=0)mark(best)});
+    gs.forEach(function(g){g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();mark(+g.dataset.k)}})});
+  },
+
+  /* 第 6 關：擦一擦，換上金黃色的夏羽，再北へ */
+  molt:function(area,i,l){
+    var BX=180,BY=128,S=2.6,BR=11,dots=[],done=false,lastP=null;
+    var SAMP=[[-4,-25],[0,-26],[3,-22],[-10,-15],[-9.5,-11],[-7.5,-8],[-4,-6],[-7,-3],[-3,-3],[1,-3.5]].map(function(q){return {x:BX+q[0]*S,y:BY+q[1]*S,on:false}});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6EEDC"><defs><mask id="gm" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1200" height="1200"><g id="gmk"></g></mask></defs>'+
+      '<circle cx="62" cy="44" r="14" fill="#FFD66B" opacity=".8"/>'+tree(36,150)+tree(286,146)+'<rect x="-400" y="160" width="1200" height="60" fill="#DCC9A3"/>'+
+      '<g id="me" style="transform:translate(0px,0px)'+(reduce?'':';transition:transform 1.6s ease-in')+'"><g id="stand">'+bird(BX,BY,S)+
+      '<g id="gold" mask="url(#gm)"><g transform="translate('+BX+' '+BY+') scale('+S+')" fill="'+GOLD+'" stroke="'+GOLD+'">'+GOLDSHAPE+'</g></g>'+
+      '<g id="hint" transform="translate('+BX+' '+BY+') scale('+S+')" fill="none" stroke="#BD9558" stroke-width=".7" stroke-dasharray="1.6 1.6">'+GOLDSHAPE.replace(/stroke-width="[^"]*"/g,'')+'</g></g>'+
+      '<g id="flyer" style="display:none">'+bird(BX,BY-40,2,'fly gold')+'</g></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),mk=svg.querySelector('#gmk');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function dab(x,y){
+      mk.insertAdjacentHTML('beforeend','<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+BR+'" fill="#fff"/>');
+      SAMP.forEach(function(q){if(!q.on&&Math.hypot(q.x-x,q.y-y)<BR+2)q.on=true});
+    }
+    function paintTo(p){
+      if(done)return;
+      if(lastP){var d=Math.hypot(p.x-lastP.x,p.y-lastP.y),k=Math.ceil(d/5);for(var j=1;j<=k;j++)dab(lastP.x+(p.x-lastP.x)*j/k,lastP.y+(p.y-lastP.y)*j/k)}else dab(p.x,p.y);
+      lastP=p;var c=SAMP.filter(function(q){return q.on}).length;bar.style.width=(c/SAMP.length*100)+'%';
+      if(c>=SAMP.length-1)fly();
+    }
+    function fly(){
+      done=true;svg.querySelector('#gold').removeAttribute('mask');svg.querySelector('#hint').remove();say(msg,'きれいな金色！出発だよ…');
+      later(function(){svg.querySelector('#stand').style.display='none';svg.querySelector('#flyer').style.display='';svg.querySelector('#me').style.transform='translate(29px,0px) scale(.45)';
+        say(msg,l.win);quiz(area,l,function(){finish(i)})},900);
+    }
+    drag(svg,function(t,p){if(t==='down'){lastP=null;paintTo(p)}else if(t==='move')paintTo(p);else lastP=null});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterで羽を変える');
+    svg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();var q=SAMP.filter(function(q){return !q.on})[0];if(q){lastP=null;paintTo({x:q.x,y:q.y})}}});
+    later(function(){if(!done&&!SAMP.some(function(q){return q.on}))say(msg,'金色の点線の中をこすろう。')},9000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

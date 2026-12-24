@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mud Spring Mission · Tainan hot springs</title>
+<meta name="description" content="Join a cousin who grew up on Guanziling’s hot spring street. Take the water’s temperature at Baoquan Bridge, push hot water up through mudstone, see the fire at the Water and Fire Cave that rain can’t put out, climb the Brave Man’s Slope one foot at a time, mix a bath that is just right, and snap a night photo at the hot spring food festival.">
+<link rel="canonical" href="https://tainanyo.tw/en/guanziling.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/guanziling.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/guanziling.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/guanziling.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/guanziling.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/guanziling.html">
+<meta property="og:title" content="Mud Spring Mission · Tainan hot springs">
+<meta property="og:description" content="Join a cousin who grew up on Guanziling’s hot spring street. Take the water’s temperature at Baoquan Bridge, push hot water up through mudstone, see the fire at the Water and Fire Cave that rain can’t put out, climb the Brave Man’s Slope one foot at a time, mix a bath that is just right, and snap a night photo at the hot spring food festival.">
+<meta property="og:image" content="https://tainanyo.tw/img/guanziling.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mud Spring Mission · Tainan hot springs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Mud Spring Mission","url":"https://tainanyo.tw/en/guanziling.html","description":"Join a cousin who grew up on Guanziling’s hot spring street. Take the water’s temperature at Baoquan Bridge, push hot water up through mudstone, see the fire at the Water and Fire Cave that rain can’t put out, climb the Brave Man’s Slope one foot at a time, mix a bath that is just right, and snap a night photo at the hot spring food festival.","inLanguage":"en","image":"https://tainanyo.tw/img/guanziling.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/guanziling.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"關子嶺（臺南市白河區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"白河區"},"geo":{"@type":"GeoCoordinates","latitude":23.3363,"longitude":120.505}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Mud Spring Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Guanziling hot springs map"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between the Japanese period and today"><button type="button" data-era="past" aria-pressed="false">Then</button><button type="button" data-era="now" aria-pressed="true">Now</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var MUD='#8E8A80',MUDD='#6E6A62',ROCK='#A89C88',ROCKD='#7E7262',STEAM='#FFFFFF';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 一縷熱氣（t 讓它飄動）
+function steam(x,y,s,t){t=t||0;return '<path d="M'+f1(x)+' '+f1(y)+'q'+f1(-6*s+Math.sin(t)*2)+' '+f1(-8*s)+' 0 '+f1(-16*s)+'t0 '+f1(-16*s)+'" stroke="'+STEAM+'" stroke-opacity=".75" stroke-width="'+f1(3*s)+'" fill="none" stroke-linecap="round"/>'}
+// 一朵火焰
+function flame(x,y,s,t){t=t||0;var h=1+Math.sin(t)*.12;return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+' '+f1(s*h)+')"><path d="M-7 0Q-9 -10 -2 -18Q0 -12 3 -14Q9 -8 7 0Z" fill="#F29A3A"/><path d="M-3 0Q-4 -6 0 -10Q3 -6 3 0Z" fill="#F7D35A"/></g>'}
+// 日式木造旅館
+function inn(x,y,s,lit){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-20" y="-14" width="40" height="22" fill="#E9DCC0" stroke="#7A5A3A" stroke-width="1.2"/><path d="M-26 -13L0 -28L26 -13Z" fill="#5E5A66"/><path d="M-12 -10V6M0 -10V6M12 -10V6" stroke="#7A5A3A" stroke-width="1"/>'+(lit?'<circle cx="-24" cy="-6" r="3.6" fill="#F2C94C"/><circle cx="24" cy="-6" r="3.6" fill="#F2C94C"/>':'')+'</g>'}
+// Lights
+function lantern(x,y,s,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M0 -12V-8" stroke="#5A3E2B" stroke-width="1.2"/><ellipse rx="6" ry="8" fill="'+(c||'#DB2E27')+'"/><path d="M-6 0H6M-5 -4H5M-5 4H5" stroke="#fff" stroke-opacity=".4" stroke-width=".8"/><rect x="-3" y="-9" width="6" height="2" fill="#5A3E2B"/><rect x="-3" y="7" width="6" height="2" fill="#5A3E2B"/></g>'}
+var ICON={
+  thermo:'<path d="M-2 4V-9A2 2 0 0 1 2 -9V4" fill="none" stroke="#fff" stroke-width="2"/><circle cy="7" r="4" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 7V-4" stroke="#fff" stroke-width="2"/><path d="M5 -6H8M5 -2H8" stroke="#fff" stroke-width="1.5"/>',
+  mud:'<path d="M-10 2Q-5 -2 0 2T10 2V9H-10Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-4 -3q-2 -3 0 -6M2 -3q-2 -3 0 -6" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+  fire:'<path d="M-6 6Q-8 -4 0 -10Q1 -4 4 -6Q8 0 6 6Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-10 9Q-5 6 0 9T10 9" stroke="#fff" stroke-width="1.8" fill="none"/>',
+  stairs:'<path d="M-10 9H-5V4H0V-1H5V-6H10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>',
+  bath:'<path d="M-10 0H10V4Q10 9 0 9Q-10 9 -10 4Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-5 -3q-2 -3 0 -6M0 -3q-2 -3 0 -6M5 -3q-2 -3 0 -6" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+  camera:'<rect x="-10" y="-5" width="20" height="13" rx="2" fill="none" stroke="#fff" stroke-width="2"/><circle cy="1.5" r="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M-4 -5L-2 -8H2L4 -5" fill="none" stroke="#fff" stroke-width="1.8"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+// 開場的認溫泉圖：一池灰黑色的mud hot spring，加上幾個認得出它的特徵
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF0EC" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="170" width="1200" height="60" fill="#C9C2B0"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EEF0EC" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="34" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#EEF0EC" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="188" font-size="14" font-weight="700" fill="#5A4E48" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Guanziling Hot Springs區，溪谷中間有Baoquan Bridge，東南邊是Mt. Zhentou、Biyun Temple和Fire and Water；切到「Then」看吉田屋和public bath
+var STOPS=[{lv:1,n:'Baoquan Bridge',x:400,y:300,k:'bridge'},{lv:2,n:'Why mud?',x:250,y:390,k:'mud'},{lv:3,n:'Fire and Water',x:640,y:420,k:'fire'},{lv:4,n:'Hero Steps',x:300,y:190,k:'stairs'},{lv:5,n:'Spring inn',x:150,y:290,k:'inn'},{lv:6,n:'Food Festival',x:530,y:200,k:'fest'}];
+var CREEK='M-300 340Q100 360 400 310Q600 270 1100 300';
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='bridge')return t+'<path d="M-28 6Q0 -12 28 6" stroke="#C0583F" stroke-width="5" fill="none"/><path d="M-22 2V8M-8 -3V8M8 -3V8M22 2V8" stroke="#8A3A2A" stroke-width="2"/>'+steam(-14,-6,.6)+steam(14,-6,.6,1)+'</g>';
+  if(s.k==='mud')return t+'<ellipse cx="0" cy="4" rx="24" ry="10" fill="'+MUD+'" stroke="'+MUDD+'" stroke-width="1.2"/>'+steam(-8,-2,.6)+steam(8,-2,.6,2)+'</g>';
+  if(s.k==='fire')return t+'<path d="M-26 10Q-28 -6 -12 -10Q0 -16 14 -10Q28 -4 26 10Z" fill="'+ROCK+'" stroke="'+ROCKD+'" stroke-width="1.2"/><ellipse cx="0" cy="6" rx="14" ry="5" fill="#7FB0C0"/>'+flame(-4,4,1)+flame(6,4,.8,1)+'</g>';
+  if(s.k==='stairs')return t+'<path d="M-24 14H-14V6H-4V-2H6V-10H16V-18H24" fill="none" stroke="#8A6A3A" stroke-width="3" stroke-linejoin="round"/></g>';
+  if(s.k==='inn')return t+inn(0,6,.9,1)+steam(22,-18,.5)+'</g>';
+  return t+'<path d="M-30 -14Q0 -4 30 -14" stroke="#5A3E2B" stroke-width="1.2" fill="none"/>'+lantern(-18,-4,.9)+lantern(0,0,.9,'#F2A23A')+lantern(18,-4,.9)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#D8DDB8"/><path d="M-400 120Q0 40 300 90Q600 0 1200 60V-300H-400Z" fill="#B8C890"/><path d="M520 600Q600 380 700 360Q820 360 1200 420V900H520Z" fill="#B8C890"/><g id="trees"></g>';
+  h+='<path d="'+CREEK+'" stroke="#E2D9B8" stroke-width="40" fill="none"/><path d="'+CREEK+'" stroke="#6BB7D6" stroke-width="14" fill="none"/>';
+  h+='<path d="M90 300Q200 260 330 250Q450 240 560 210" stroke="#F3EBD8" stroke-width="12" fill="none"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||'#D8DDB8')+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  // Biyun Temple
+  h+='<g transform="translate(540 520)"><rect x="-18" y="-8" width="36" height="18" fill="#F3E6CC" stroke="#9A7A55" stroke-width="1.2"/><path d="M-24 -7Q0 -22 24 -7Z" fill="#C0583F"/></g>';
+  h+=T('Guanziling',400,110,26,'#7A4A2E','#B8C890')+T('Mt. Zhentou',700,520,16,'#4E6E34','#B8C890')+T('Biyun Temple',540,558,14,'#6A5E50','#B8C890');
+  h+='<g transform="translate(110 470)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+='<g id="past">'+inn(240,250,1.1)+'<text x="240" y="276" font-size="13" fill="#5A3E2B" text-anchor="middle" stroke="#D8DDB8" stroke-width="3" paint-order="stroke">Yoshidaya (1904)</text>'+
+    '<g transform="translate(470 250)"><rect x="-20" y="-10" width="40" height="18" fill="#E9DCC0" stroke="#7A5A3A" stroke-width="1.2"/><path d="M-24 -9L0 -22L24 -9Z" fill="#5E5A66"/></g><text x="470" y="276" font-size="13" fill="#5A3E2B" text-anchor="middle" stroke="#D8DDB8" stroke-width="3" paint-order="stroke">Baths (1913)</text>'+
+    T('Then · Japanese visitors found springs and opened inns and baths',420,575,15,'#6C2024')+'</g>';
+  h+='<g id="now"><g id="frNow"></g>'+T('Now · Inns, an old street and a fall food festival',420,575,15,'#6C2024')+'</g>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+24)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+24)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+34)+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function near(x,y,w,hh){return STOPS.some(function(s){return Math.abs(s.x-x)<w&&Math.abs(s.y-y)<hh})}
+function decorate(){
+  var r=rnd(23),t='',q='';
+  for(var x=10;x<820;x+=40)for(var y=20;y<560;y+=36){
+    var cx=x+(r()-.5)*12,cy=y+(r()-.5)*10;
+    if(near(cx,cy,60,60))continue;
+    if(Math.abs(cy-(330-cx*.03))<34)continue; // 溪
+    if(Math.abs(cx-400)<70&&Math.abs(cy-104)<24)continue;
+    if(Math.abs(cx-540)<44&&Math.abs(cy-530)<40)continue;
+    if(Math.abs(cx-700)<40&&Math.abs(cy-514)<18)continue;
+    if(Math.abs(cx-110)<30&&Math.abs(cy-470)<30)continue;
+    if((Math.abs(cx-240)<50&&Math.abs(cy-258)<30)||(Math.abs(cx-470)<56&&Math.abs(cy-258)<30))continue;
+    if(cy>550&&Math.abs(cx-420)<230)continue;
+    if(r()<.35)continue;
+    t+='<g transform="translate('+f1(cx)+' '+f1(cy)+')"><ellipse rx="13" ry="10" fill="#4E7A3A"/><ellipse cx="-3" cy="-3" rx="8" ry="5" fill="#5E9A46"/></g>';
+    if(r()<.15)q+=lantern(cx+10,cy-6,.6,r()<.5?'#DB2E27':'#F2A23A');
+  }
+  map.querySelector('#trees').innerHTML=t;
+  map.querySelector('#frNow').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[60,20,640,640],kick:'Mud Spring Mission',h:'A dark gray hot spring',
+   html:'<p>In the hills of northeast Tainan lies <b>Guanziling</b>. Its water is <b>dark gray</b> and silky, with a hint of <b>sulfur</b>. People call it a <b>mud hot spring</b>.</p><p>As the air cools each fall, the <b>Food Festival</b> begins.</p><p class="task">Your <b>cousin</b> grew up on the old hot spring street. Join her to find out where the mud comes from. Collect a stamp at each stop!</p>',
+   after:'<p class="note">Switch between <b>Then and Now</b> at the top right to see the town long ago.<br>Stay away from the hot source. Always bathe with an adult.<br>For grown-ups: During the Japanese period, Guanziling, Beitou, Yangmingshan (Caoshan) and Sichongxi were named Taiwan’s four great hot springs.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Baoquan Bridge long ago',h:'How hot is the spring?',
+   html:'<p>In <b>1898</b>, Japanese people found hot springs in the valley. The first hot spring inn opened here later.</p><p>Hot water still bubbles up by <b>Baoquan Bridge</b>. Watch the steam rise!</p><p class="note">Don’t touch the hot spring at its source.<br>For grown-ups: A Chia Nan University of Pharmacy and Science thesis dates the discovery to 1898 and describes a military and police retreat. CNA also reports a local account of 1889. Yoshidaya, the first inn, opened in 1904.</p>',
+   task:'Drag the <b>thermometer</b> into the steaming <b>water</b>. <b>Hold still</b> and watch the red line rise.',game:'thermo',stamp:['thermo','Temperature taken'],
+   win:'About 75°C! Much hotter than bathwater. Let it cool before anyone gets in.',
+   why:['What happened after the discovery?','Soldiers and police came to rest here. The first inn opened in 1904. A <b>public bath</b> followed and the town became famous.'],
+   q:{t:'How hot is the water at the source?',o:['About 75°C','About 20°C','0°C, freezing'],a:0,hint:'Where did the red line stop?',
+      e:'Yes, about <b>75°C</b>! Far too hot to touch.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Where the mud comes from',h:'Push the water up',
+   html:'<p>Why is the spring dark gray?</p><p>People say hot water rises through <b>mudstone</b>, rock made of hardened mud. It picks up tiny bits of mud and becomes a <b>mud hot spring</b>.</p><p class="note">For grown-ups: CNA reports the mudstone explanation as hearsay. No academic source was found. The water is mildly alkaline and rich in sodium bicarbonate.</p>',
+   task:'Touch the <b>water</b> underground and <b>swipe up</b> to the surface. Watch its color as it passes through <b>mudstone</b>!',game:'push',stamp:['mud','Up it bubbles'],
+   win:'Clear hot water picked up fine mud on its way through the rock. Now it’s gray and silky!',
+   why:['Why does it feel silky?','The water holds very fine <b>mud</b> and minerals.'],
+   q:{t:'What gives the water its dark color?',o:['Fine mud from mudstone','Someone poured in ink','It’s dark at night'],a:0,hint:'What did the water pass through?',
+      e:'Yes! People say the water carries fine mud up through <b>mudstone</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Fire and Water · Mt. Zhentou',h:'Fire in the water!',
+   html:'<p>At the foot of the hill southeast of <b>Biyun Temple</b>, <b>natural gas</b> burns as it seeps through cracks in rock. <b>Spring water</b> pools beside it. This spot is called <b>Fire and Water</b>.</p><p class="note">Gas can catch fire. Stay back and never light a flame.<br>For grown-ups: Legend credits Zen master Canche of Daxian Temple in 1701. Online accounts describe more flames after the 1964 Baihe earthquake. Biyun Temple dates to 1808. Its incense flame is also said to use natural gas.</p>',
+   task:'Drag the <b>cloud</b> over the fire. Can rain put it out? Try <b>3 times</b>!',game:'rain',stamp:['fire','Fire meets water'],
+   win:'Still burning after all that rain! Gas keeps coming through the rock.',
+   why:['Why can’t rain put it out?','A steady flow of <b>natural gas</b> feeds the flame. It keeps burning after the rain, so wind and rain rarely put it out.'],
+   q:{t:'What burns at Fire and Water?',o:['Natural gas from underground','Wood people keep throwing in','Sunlight'],a:0,hint:'The flame comes through cracks in the rock.',
+      e:'Yes! <b>Natural gas</b> comes up through cracks and burns.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Hero Steps',h:'Left, right, up we go!',
+   html:'<p>This long stone stairway is called the <b>Hero Steps</b>. People say soldiers built it for training during the Japanese period.</p><p>See the whole town from the top.</p><p class="note">Steep steps! Go slowly and hold the rail. Wet stones are slippery.</p>',
+   task:'Tap <b>Left</b> and <b>Right</b> in <b>turns</b>. Climb step by step!',game:'climb',stamp:['stairs','Up the steps'],
+   win:'You made it! Look down at white steam rising over the rooftops.',
+   why:['Why the name Hero Steps?','It takes a strong <b>hero</b> who won’t give up to climb such long, steep stairs.']},
+  {cam:[0,0,300,225],kick:'Level 5 · Hot spring inn',h:'Get the water just right',
+   html:'<p>Your cousin’s inn needs a bath filled. The spring is about 75°C. Mix in <b>cold water</b> to cool it.</p><p><b>Wash first</b>, ease into warm water and remember to <b>drink water</b>.</p><p class="note">Always bathe with an adult. Keep it short. Get out if you feel dizzy. Skip baths with wounds or skin conditions.</p>',
+   task:'Hold <b>Hot</b> or <b>Cold</b>, or use two fingers for both. Fill to the <b>line</b> and keep the temperature in the <b>green</b>!',game:'mix',stamp:['bath','Bath ready'],
+   win:'Full and just right! Rinse first and ease in. Ahh!',
+   why:['Why wash first?','It keeps the shared bath clean. It also helps you get used to the heat so you’re less likely to feel dizzy.'],
+   q:{t:'Which is a good bathing habit?',o:['Wash first and drink water','Soak for ages right away','Go in alone'],a:0,hint:'Remember the bathing tips above.',
+      e:'Yes! <b>Wash first</b>, ease in and <b>drink water</b>. Always go with an adult.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Food Festival · Oct–Nov',h:'Catch the night lights',
+   html:'<p>Each fall, from around late October to November, Guanziling holds a hot spring <b>Food Festival</b>. Baoquan Bridge and the old street light up. There’s a night parade and local <b>jar-roasted chicken</b>.</p><p>“Take a picture for us!” says your cousin.</p><p class="note">For grown-ups: The 2025 festival ran Oct 25–Nov 24. The night parade started at Baoquan Bridge. Dates vary, so check ahead.</p>',
+   task:'Drag the scene to fit <b>Baoquan Bridge</b>, the <b>lanterns</b> and your <b>cousin</b> in the <b>frame</b>. The camera does the rest!',game:'photo',stamp:['camera','Night photo'],
+   win:'Click! Bright lights, white steam and a big smile on Baoquan Bridge.',
+   why:['Why hold the festival in fall?','Cooler days make a hot bath tempting. That’s why the festival runs from October into November.'],
+   q:{t:'When is the hot spring food festival?',o:['Fall, October to November','The hottest days of summer','Just New Year’s Day'],a:0,hint:'Think of when the air starts to cool.',
+      e:'Yes! In <b>fall, October to November</b>.'}},
+  {cam:[60,20,640,640],kick:'Mission complete',h:'Secrets of the mud spring',
+   html:'<p>You took the temperature, pushed water through rock, saw fire in the rain, climbed the steps, filled a bath and snapped the festival lights. Think of mudstone and gas next time you soak!</p>',game:'end'}
+];
+
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F2E0',W_LAND='#F1E6CC',W_SPRING='#D8D6CE';
+var WORDS={
+  'mud hot spring':['Guanziling’s spring has silky dark gray water with a faint smell of <b>sulfur</b>.','<ellipse cx="0" cy="10" rx="40" ry="14" fill="#7A766C"/><ellipse cx="0" cy="8" rx="34" ry="9" fill="#8E897E"/>'+steam(-14,-4,1,0)+steam(4,-8,1,1)+steam(20,-4,1,2),W_SPRING],
+  'sulfur':['A yellow substance. Many springs have a sulfur smell a bit like rotten eggs.','<path d="M-22 10L-14 -10L0 -4L12 -14L24 8Z" fill="#E8D040" stroke="#B8A020" stroke-width="1.4"/><path d="M-6 -20Q-10 -26 -6 -32M4 -22Q0 -28 4 -34" stroke="#B8A020" stroke-width="1.6" fill="none"/>',W_LAND],
+  'public bath':['A bath anyone can visit. One opened here during the Japanese period and helped make the town famous.',inn(0,0,1,true),W_SKY],
+  'mudstone':['Hardened mud. People say rising water picks up fine mud as it passes through.','<rect x="-40" y="-20" width="80" height="14" fill="#8A8478"/><rect x="-40" y="-6" width="80" height="14" fill="#7A7468"/><rect x="-40" y="8" width="80" height="14" fill="#8E887C"/><path d="M0 22V-30" stroke="#E8823A" stroke-width="3" stroke-dasharray="4 3"/><path d="M-5 -24L0 -32L5 -24" stroke="#E8823A" stroke-width="3" fill="none"/>',W_LAND],
+  'natural gas':['Gas underground that can burn. Here it escapes through rock and feeds the flame.',flame(0,0,1,0),W_LAND],
+  'Fire and Water':['A spot in Guanziling where gas burns in the rocks beside a pool of spring water.','<path d="M-40 20Q-30 0 -10 4Q10 -6 40 18V30H-40Z" fill="#8A8478"/><ellipse cx="18" cy="16" rx="14" ry="5" fill="#8E897E"/>'+flame(-12,6,1,0),W_LAND],
+  'Hero Steps':['Long stone steps in Guanziling. It takes a hero’s strength to climb them.',(function(){var h='';for(var k=0;k<7;k++)h+='<rect x="'+(-36+k*10)+'" y="'+(24-k*8)+'" width="'+(72-k*10)+'" height="8" fill="'+(k%2?'#B8B0A0':'#C8C0B0')+'" stroke="#8A8478" stroke-width=".8"/>';return h})(),W_SKY],
+  'jar-roasted chicken':['A local favorite. A chicken hangs inside a big jar to roast.','<path d="M-22 -18H22Q32 0 26 22Q0 30 -26 22Q-32 0 -22 -18Z" fill="#8A5A3A" stroke="#5A3A20" stroke-width="1.6"/><ellipse cx="0" cy="-18" rx="22" ry="5" fill="#5A3A20"/>'+steam(-8,-26,.8,0)+steam(8,-28,.8,1),W_LAND]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0": [["Guanziling Hot Springs", "Guanziling Hot Springs"]], "1": [["Baoquan Bridge", "Baoquan Bridge Guanziling"]], "3": [["Fire and Water", "Fire and Water Spring Baihe Tainan"], ["Biyun Temple", "Huoshan Biyun Temple"]], "4": [["Hero Steps", "Haohanpo Guanziling"]]};
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-guanziling';
+var NOTE='For grown-ups: Map not to scale. Keep children away from the 75°C source and natural gas flames. Accompany them in the baths.<br>Sources: Chia Nan University thesis (1898 and retreat). CNA 2017 (1889 account). Smile Taiwan (Yoshidaya 1904, public bath 1913, steps and bridge). Taiwan scenic sites guide 1916 (four springs). Tainan Tourism via Newtalk and CNA (alkaline sodium bicarbonate spring, 75°C). CNA (mudstone account). Baihe District Office (gas and sulfur). Travel sites and Yang Ying-feng artwork notes (Fire and Water, Biyun Temple 1808). Business Weekly (bathing). Yam 2025, NOWnews and Newtalk 2023 (festival dates, parade and chicken).';
+
+
+var GAMES={
+  start:function(area){
+    var art='<path d="M40 150Q30 120 70 110Q160 96 250 110Q292 118 282 150Q270 168 160 170Q50 168 40 150Z" fill="'+ROCK+'" stroke="'+ROCKD+'" stroke-width="2"/><ellipse cx="160" cy="138" rx="104" ry="22" fill="'+MUD+'"/><ellipse cx="140" cy="134" rx="30" ry="5" fill="#A8A498"/>'+
+      steam(120,118,1.4)+steam(160,112,1.6,1)+steam(200,118,1.4,2);
+    setScene(idCard('mud hot spring','Guanziling · 75°C',art,[['Gray and silky',96,168,120,140],['Sulfur smell',258,70,214,96],['Steam rises',62,70,118,88]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：把溫°C計拖進泉水，不要動，等紅線升上去 */
+  thermo:function(area,i,l){
+    var tx=70,ty=100,held=false,off={x:0,y:0},temp=27,still=0,lastP=null,done=false,raf=0,last=performance.now(),t=0,P={x:200,y:142,rx:72,ry:22};
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E9EEEA"><rect x="-400" y="160" width="1200" height="100" fill="#B8AE98"/>'+
+      '<path d="M110 30Q200 10 300 30" stroke="#C0583F" stroke-width="6" fill="none"/><path d="M130 24V40M170 18V40M210 18V40M250 22V40" stroke="#8A3A2A" stroke-width="2"/><text x="210" y="56" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">Baoquan Bridge</text>'+
+      '<path d="M118 160Q110 130 140 124Q200 112 262 124Q292 130 284 160Z" fill="'+ROCK+'" stroke="'+ROCKD+'" stroke-width="1.6"/><ellipse cx="'+P.x+'" cy="'+P.y+'" rx="'+P.rx+'" ry="'+P.ry+'" fill="'+MUD+'"/><g id="st"></g><g id="th"></g>'+
+      '<text id="rd" x="60" y="40" font-size="22" font-weight="900" fill="#DB2E27" text-anchor="middle"></text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),stG=svg.querySelector('#st'),th=svg.querySelector('#th'),rd=svg.querySelector('#rd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function inPool(){var dx=(tx-P.x)/P.rx,dy=(ty-P.y)/P.ry;return dx*dx+dy*dy<1}
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;t+=dt;
+      stG.innerHTML=steam(170,128,1.1,t*3)+steam(205,124,1.3,t*3+1)+steam(240,128,1.1,t*3+2);
+      if(!done){var goal=inPool()?(still>.25?75:Math.min(75,temp+6)):27;temp+=(goal-temp)*Math.min(1,dt*(goal>temp?1.6:.8));still+=dt;
+        bar.style.width=f1(Math.max(0,(temp-27)/48)*100)+'%';
+        if(inPool()&&temp>74.3){done=true;temp=75;say(msg,'It stopped at 75°C!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1000)}}
+      rd.textContent=Math.round(temp)+' °C';
+      var h=Math.max(4,(temp-20)/70*62);
+      th.innerHTML='<g transform="translate('+f1(tx)+' '+f1(ty)+')"><rect x="-6" y="-84" width="12" height="78" rx="6" fill="#fff" stroke="#6E777D" stroke-width="1.6"/><rect x="-2.6" y="'+f1(-10-h)+'" width="5.2" height="'+f1(h)+'" fill="#DB2E27"/><circle r="9" fill="#DB2E27" stroke="#6E777D" stroke-width="1.6"/>'+[0,1,2,3].map(function(k){return '<path d="M6 '+(-24-k*16)+'H10" stroke="#6E777D" stroke-width="1.2"/>'}).join('')+'</g>';
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(t2,p){
+      if(done)return;
+      if(t2==='down'){if(Math.abs(p.x-tx)<26&&p.y>ty-96&&p.y<ty+18){held=true;off={x:p.x-tx,y:p.y-ty}}else say(msg,'Drag the <b>thermometer</b> on the left into the water.',1);return}
+      if(!held)return;
+      if(t2==='move'){var nx=Math.max(30,Math.min(290,p.x-off.x)),ny=Math.max(100,Math.min(160,p.y-off.y));if(Math.hypot(nx-tx,ny-ty)>1.5)still=0;tx=nx;ty=ny;return}
+      if(t2==='up'){held=false;if(!inPool()&&!done)say(msg,'Dip the <b>red bulb</b> into the gray water.',1)}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Thermometer. Press Enter to dip it in.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();tx=P.x;ty=P.y;still=1}});
+    later(function(){if(temp<30&&!done)say(msg,'Drag the <b>thermometer</b> into the steaming water on the right. Let go and wait.')},8000);
+  },
+
+  /* 第 2 關：一直往上滑，把地底的Hot推過mudstone */
+  push:function(area,i,l){
+    var by=176,done=false,raf=0,last=performance.now(),t=0,lp=null,said=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E9F2F4"><rect x="-400" y="48" width="1200" height="44" fill="#B88A55"/><rect x="-400" y="92" width="1200" height="40" fill="#8E8A80"/><rect x="-400" y="132" width="1200" height="130" fill="#6E5A50"/>'+
+      '<rect x="-400" y="40" width="1200" height="10" fill="#8FB25A"/><path d="M-400 180H700" stroke="#C0583F" stroke-width="10" opacity=".5"/>'+
+      '<text x="40" y="76" font-size="14" font-weight="700" fill="#fff">Soil</text><text x="40" y="117" font-size="15" font-weight="900" fill="#fff">mudstone</text><text x="40" y="158" font-size="14" font-weight="700" fill="#fff">Hot underground</text>'+
+      '<g id="pl"></g><g id="ch"></g><g id="bl"></g><g id="st"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pl=svg.querySelector('#pl'),ch=svg.querySelector('#ch'),bl=svg.querySelector('#bl'),stG=svg.querySelector('#st');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function mudQ(y){return Math.max(0,Math.min(1,(132-y)/40))}
+    function col(q){var a=[159,211,230],b=[142,138,128];return 'rgb('+a.map(function(v,k){return Math.round(v+(b[k]-v)*q)}).join(',')+')'}
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;t+=dt;
+      if(!done)by=Math.min(176,by+dt*6);
+      var q=mudQ(by),c=col(q);
+      ch.innerHTML='<path d="M160 186V'+f1(by)+'" stroke="'+c+'" stroke-width="10" stroke-linecap="round" opacity=".7"/>';
+      bl.innerHTML=done?'':'<ellipse cx="160" cy="'+f1(by)+'" rx="14" ry="10" fill="'+c+'" stroke="#fff" stroke-width="1.6"/>'+steam(160,by-10,.5,t*4);
+      pl.innerHTML='<ellipse cx="160" cy="46" rx="'+(done?44:20)+'" ry="'+(done?8:4)+'" fill="'+(done?'#8E8A80':'#C9C2B0')+'"/>';
+      stG.innerHTML=done?steam(140,40,1,t*3)+steam(160,36,1.2,t*3+1)+steam(180,40,1,t*3+2):'';
+      if(!done){bar.style.width=f1((176-by)/126*100)+'%';
+        if(by<128&&!said){said=1;say(msg,'Through the <b>mudstone</b>! It’s turning gray. Keep pushing up!')}
+        if(by<=54){done=true;by=50;say(msg,'It reached the surface!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1000)}}
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(tp,p){
+      if(done)return;
+      if(tp==='down'){lp=p;return}
+      if(tp==='up'){lp=null;return}
+      if(tp!=='move'||!lp)return;
+      var dy=p.y-lp.y;lp=p;
+      if(dy<0)by=Math.max(50,by+dy*.7);
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Underground. Press Enter to push water up.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();by=Math.max(50,by-30)}});
+    later(function(){if(by>150&&!done)say(msg,'Keep <b>swiping up</b> to raise the water.')},7000);
+  },
+
+  /* 第 3 關：把雲拖到火上面下雨，火還是澆不熄 */
+  rain:function(area,i,l){
+    var cx=60,cy=40,held=false,off={x:0,y:0},tries=0,N=3,rainT=0,fl=1,done=false,raf=0,last=performance.now(),t=0,drops=[];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E4ECEE"><rect x="-400" y="156" width="1200" height="100" fill="#9A9080"/>'+
+      '<path d="M60 160Q50 120 100 104Q160 86 222 104Q272 120 262 160Z" fill="'+ROCK+'" stroke="'+ROCKD+'" stroke-width="1.6"/><path d="M134 116L140 104M162 110L164 98M190 118L196 106" stroke="'+ROCKD+'" stroke-width="2"/>'+
+      '<ellipse cx="164" cy="144" rx="60" ry="12" fill="#7FB0C0"/><g id="fl"></g><g id="dr"></g><g id="cl"></g>'+
+      '<text x="164" y="182" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Gas seeps out</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),flG=svg.querySelector('#fl'),dr=svg.querySelector('#dr'),cl=svg.querySelector('#cl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function over(){return Math.abs(cx-164)<50&&cy<90}
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;t+=dt;
+      var raining=over()&&!done;
+      if(raining){fl=Math.max(.55,fl-dt*.5);rainT+=dt;for(var k=0;k<3;k++)drops.push({x:cx-30+Math.random()*60,y:cy+14,v:120+Math.random()*60});
+        if(rainT>=1.6){rainT=0;tries++;bar.style.width=(tries/N*100)+'%';
+          if(tries>=N){done=true;say(msg,'Still burning after 3 tries!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1200)}
+          else say(msg,['Rain made it smaller, but it’s still burning! Try again.','Still burning! Make it rain again.'][tries-1])}}
+      else fl=Math.min(1,fl+dt*.6);
+      drops=drops.filter(function(d){d.y+=d.v*dt;return d.y<150});
+      dr.innerHTML=drops.map(function(d){return '<path d="M'+f1(d.x)+' '+f1(d.y)+'l-1.5 6" stroke="#5E8EB4" stroke-width="1.6"/>'}).join('');
+      flG.innerHTML=flame(140,112,1.5*fl,t*9)+flame(164,106,1.8*fl,t*9+1)+flame(193,114,1.4*fl,t*9+2);
+      cl.innerHTML='<g transform="translate('+f1(cx)+' '+f1(cy)+')"><ellipse rx="34" ry="14" fill="#9AA6B0"/><ellipse cx="-16" cy="4" rx="18" ry="11" fill="#8C98A2"/><ellipse cx="16" cy="5" rx="18" ry="11" fill="#8C98A2"/></g>';
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(tp,p){
+      if(done)return;
+      if(tp==='down'){if(Math.abs(p.x-cx)<44&&Math.abs(p.y-cy)<26){held=true;off={x:p.x-cx,y:p.y-cy}}else say(msg,'Drag the <b>cloud</b> at top left above the fire.',1);return}
+      if(!held)return;
+      if(tp==='move'){cx=Math.max(40,Math.min(280,p.x-off.x));cy=Math.max(26,Math.min(80,p.y-off.y));return}
+      if(tp==='up')held=false;
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Fire and Water. Press Enter to bring rain.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();cx=164;cy=40}});
+    later(function(){if(!tries&&!done)say(msg,'Hold the <b>cloud</b> right over the three flames to make it rain.')},8000);
+  },
+
+  /* 第 4 關：Left、Right輪流點，Up the steps */
+  climb:function(area,i,l){
+    var n=0,N=12,want='L',done=false,raf=0,last=performance.now(),bob=0,shake=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E9F0E4"><rect x="-400" y="176" width="1200" height="80" fill="#B8C890"/><g id="sp"></g><g id="kid"></g>'+
+      '<g id="bL"></g><g id="bR"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sp=svg.querySelector('#sp'),kid=svg.querySelector('#kid'),bL=svg.querySelector('#bL'),bR=svg.querySelector('#bR');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function stepXY(k){return {x:78+k*14,y:150-k*9.5}}
+    var h='<path d="M60 176';for(var k=0;k<=N;k++){var q=stepXY(k);h+='L'+f1(q.x-7)+' '+f1(q.y+9.5)+'L'+f1(q.x-7)+' '+f1(q.y)}h+='L300 '+f1(stepXY(N).y)+'V176Z" fill="#C9BBA0" stroke="#8A7A62" stroke-width="1.2"/>';
+    h+='<path d="M64 150L'+f1(stepXY(N).x)+' '+f1(stepXY(N).y-24)+'" stroke="#8A6A3A" stroke-width="2.4"/>'+steam(270,40,.8)+steam(290,44,.7,2);
+    sp.innerHTML=h;
+    function btn(x,lab,on){return '<g transform="translate('+x+' 160)"><circle r="23" fill="'+(on?'#DB2E27':'#6C2024')+'" stroke="#fff" stroke-width="3"/><text y="6" font-size="16" font-weight="900" fill="#fff" text-anchor="middle">'+lab+'</text></g>'}
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;bob=Math.max(0,bob-dt*4);shake=Math.max(0,shake-dt*3);
+      var q=stepXY(n),x=q.x+(shake?Math.sin(now/30)*3:0),y=q.y-bob*6;
+      kid.innerHTML='<g transform="translate('+f1(x)+' '+f1(y)+')"><path d="M-3 0L-4 -10M3 0L4 -10" stroke="#5A3E2B" stroke-width="2.6" stroke-linecap="round"/><rect x="-6" y="-24" width="12" height="15" rx="4" fill="#DB2E27"/><circle cy="-30" r="6.5" fill="#F1C9A5" stroke="#C8946A" stroke-width="1"/><path d="M-6 -33Q0 -40 6 -33" fill="#3A2A20"/></g>';
+      bL.innerHTML=btn(98,'Left',want==='L'&&!done);bR.innerHTML=btn(222,'Right',want==='R'&&!done);
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function foot(f){
+      if(done)return;
+      if(f!==want){shake=1;say(msg,'<b>Switch feet</b>! Left, right, left, right.',1);return}
+      want=f==='L'?'R':'L';n++;bob=1;bar.style.width=(n/N*100)+'%';
+      if(n>=N){done=true;say(msg,'At the top!');later(function(){say(msg,l.win);finish(i)},1000)}
+      else if(n===N/2)say(msg,'Halfway! Keep going!');
+    }
+    svg.style.touchAction='manipulation';
+    svg.addEventListener('pointerdown',function(e){var p=toSvg(svg,e);if(Math.hypot(p.x-98,p.y-160)<30)foot('L');else if(Math.hypot(p.x-222,p.y-160)<30)foot('R');else say(msg,'Tap the red <b>Left</b> and <b>Right</b> buttons below.',1)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Steps. Press Enter to climb one.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();foot(want)}});
+    later(function(){if(!n&&!done)say(msg,'Tap the bright <b>Left</b> button, then <b>Right</b>. Left, right…')},7000);
+  },
+
+  /* 第 5 關：按住Hot、Cold開關，把水放滿又剛剛好 */
+  mix:function(area,i,l){
+    var L=0,T=0,hot=0,cold=0,done=false,P={},raf=0,last=performance.now(),okT=0,LO=38,HI=42;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F1ECE2"><rect x="-400" y="170" width="1200" height="100" fill="#C9B89A"/>'+
+      '<path d="M76 70H206V158Q206 170 194 170H88Q76 170 76 158Z" fill="#E9DCC0" stroke="#7A5A3A" stroke-width="2"/><path d="M78 96H204" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="5 4"/><text x="141" y="91" font-size="13" font-weight="700" fill="#DB2E27" text-anchor="middle">Fill to here</text>'+
+      '<g id="wt"></g><path d="M100 40V64M182 40V64" stroke="#8A949A" stroke-width="5"/><g id="fw"></g><g id="vh"></g><g id="vc"></g>'+
+      '<rect x="262" y="110" width="22" height="58" rx="6" fill="#EFE6D8" stroke="#BD9558" stroke-width="1.2"/><rect id="gz" x="262" width="22" fill="#CFE3B5"/><rect id="gt" x="266" width="14" rx="3"/><text id="tt" x="273" y="104" font-size="15" font-weight="900" fill="#6C2024" text-anchor="middle"></text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wt=svg.querySelector('#wt'),fw=svg.querySelector('#fw'),vh=svg.querySelector('#vh'),vc=svg.querySelector('#vc'),gz=svg.querySelector('#gz'),gt=svg.querySelector('#gt'),tt=svg.querySelector('#tt');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function ty(v){return 168-Math.max(0,Math.min(60,v-20))/60*56}
+    gz.setAttribute('y',f1(ty(HI)));gz.setAttribute('height',f1(ty(LO)-ty(HI)));
+    function valve(x,c,lab,on){return '<g transform="translate('+x+' 34)"><circle r="22" fill="'+c+'" stroke="#fff" stroke-width="3" opacity="'+(on?1:.85)+'"/><text y="6" font-size="15" font-weight="900" fill="#fff" text-anchor="middle">'+lab+'</text></g>'}
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      if(!done){var dv=0,heat=0;if(hot){dv+=dt*.11;heat+=dt*.11*75}if(cold){dv+=dt*.11;heat+=dt*.11*20}
+        if(dv>0){T=(T*L+heat)/(L+dv);L+=dv}
+        if(L>=1){var wrong=T<LO||T>HI;L=wrong?.55:.98;say(msg,wrong?'Overflow! The water is '+(T>HI?'<b>too hot</b>':'<b>too cold</b>')+'! Drain half and try again.':'Careful, it’s spilling over!',1)}
+        var full=L>=.8,good=T>=LO&&T<=HI;
+        if(full&&good&&!hot&&!cold){okT+=dt;if(okT>.4){done=true;say(msg,'Just right!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1000)}}else okT=0;
+        if(full&&!good&&!hot&&!cold&&!P.warn){P.warn=1;say(msg,T>HI?'Full but <b>too hot</b>! Add some <b>Cold</b> water.':'Full but <b>too cold</b>! Add some <b>Hot</b> water.',1)}
+        if(hot||cold)P.warn=0;
+        bar.style.width=f1(Math.min(1,L/.8)*(good?100:70))+'%';}
+      var wy=168-L*98;
+      wt.innerHTML=L>0?'<path d="M78 '+f1(wy)+'H204V158Q204 168 194 168H88Q78 168 78 158Z" fill="'+(T>HI?'#E8A08C':T<LO?'#9FC6DA':'#A9D6C8')+'" opacity=".85"/>'+(T>30?steam(120,wy-2,.6,now/300)+steam(160,wy-2,.6,now/300+2):''):'';
+      fw.innerHTML=(hot?'<path d="M100 64V'+f1(wy)+'" stroke="#E8A08C" stroke-width="5" opacity=".8"/>':'')+(cold?'<path d="M182 64V'+f1(wy)+'" stroke="#9FC6DA" stroke-width="5" opacity=".8"/>':'');
+      vh.innerHTML=valve(100,'#DB2E27','Hot',hot);vc.innerHTML=valve(182,'#2E7FA0','Cold',cold);
+      var tv=L>0?T:20;gt.setAttribute('y',f1(ty(tv)));gt.setAttribute('height',f1(168-ty(tv)));gt.setAttribute('fill',tv>HI?'#DB2E27':tv<LO?'#4FA3C7':'#3F6B2E');tt.textContent=L>0?Math.round(T)+' °C':'';
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    svg.style.touchAction='none';
+    svg.addEventListener('pointerdown',function(e){if(done)return;var p=toSvg(svg,e);try{svg.setPointerCapture(e.pointerId)}catch(_){}
+      if(Math.hypot(p.x-100,p.y-34)<30){P[e.pointerId]='h';hot=1}else if(Math.hypot(p.x-182,p.y-34)<30){P[e.pointerId]='c';cold=1}else say(msg,'Hold <b>Hot</b> or <b>Cold</b> above.',1)});
+    ['pointerup','pointercancel'].forEach(function(tp){svg.addEventListener(tp,function(e){var v=P[e.pointerId];delete P[e.pointerId];if(v==='h')hot=Object.keys(P).some(function(k){return P[k]==='h'})?1:0;if(v==='c')cold=Object.keys(P).some(function(k){return P[k]==='c'})?1:0})});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Bath. Press Enter to fill it.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();L=.9;T=40}});
+    later(function(){if(L<.05&&!done)say(msg,'<b>Hold</b> Hot to run water. Let go to stop. Too hot? Hold <b>Cold</b>.')},7000);
+  },
+
+  /* 第 6 關：拖動畫面，把Baoquan Bridge、Lights和Cousin都放進相機框 */
+  photo:function(area,i,l){
+    var ox=-260,oy=-60,done=false,lp=null,raf=0,last=performance.now(),flash=0,t=0,F={x:96,y:40,w:128,h:110};
+    var TG=[{x:330,y:206,n:'Baoquan Bridge'},{x:350,y:140,n:'Lights'},{x:372,y:214,n:'Cousin'}];
+    var w='<rect x="0" y="0" width="700" height="320" fill="#1E2A44"/>';
+    for(var k=0;k<24;k++){var r=rnd(k+3);w+='<circle cx="'+f1(r()*700)+'" cy="'+f1(r()*120)+'" r="1.2" fill="#fff" opacity=".7"/>'}
+    w+='<path d="M0 150Q150 110 300 140Q450 100 700 130V320H0Z" fill="#2E3A52"/><path d="M0 250Q350 230 700 250V320H0Z" fill="#3A4A62"/>';
+    [[80,200],[150,190],[520,196],[600,204]].forEach(function(p){w+=inn(p[0],p[1],1.2,1)});
+    w+='<path d="M260 140Q350 160 440 140" stroke="#C9B89A" stroke-width="1.2" fill="none"/>';
+    [282,316,350,384,418].forEach(function(x,k){w+=lantern(x,148+Math.sin(k)*3,1,k%2?'#F2A23A':'#DB2E27')});
+    w+='<path d="M290 214Q330 194 370 214" stroke="#C0583F" stroke-width="6" fill="none"/><path d="M296 210V220M316 202V220M344 202V220M364 210V220" stroke="#8A3A2A" stroke-width="2"/>';
+    w+='<g transform="translate(372 226)"><rect x="-6" y="-24" width="12" height="16" rx="4" fill="#F2A23A"/><circle cy="-30" r="6.5" fill="#F1C9A5"/><path d="M-6 -33Q0 -40 6 -33" fill="#3A2A20"/><path d="M-3 -8L-4 0M3 -8L4 0" stroke="#3A2A20" stroke-width="2.4"/><path d="M6 -20L12 -26" stroke="#F1C9A5" stroke-width="2.4" stroke-linecap="round"/></g>';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#1E2A44"><rect x="-400" y="176" width="1200" height="80" fill="#3A4A62"/><g id="wd">'+w+'<g id="sm"></g></g>'+
+      '<path d="M0 0H320V190H0Z M'+F.x+' '+F.y+'V'+(F.y+F.h)+'H'+(F.x+F.w)+'V'+F.y+'Z" fill="#000" opacity=".28" fill-rule="evenodd"/>'+
+      '<g stroke="#fff" stroke-width="3" fill="none"><path d="M'+F.x+' '+(F.y+18)+'V'+F.y+'H'+(F.x+18)+'M'+(F.x+F.w-18)+' '+F.y+'H'+(F.x+F.w)+'V'+(F.y+18)+'M'+(F.x+F.w)+' '+(F.y+F.h-18)+'V'+(F.y+F.h)+'H'+(F.x+F.w-18)+'M'+(F.x+18)+' '+(F.y+F.h)+'H'+F.x+'V'+(F.y+F.h-18)+'"/></g>'+
+      '<g id="ck"></g><rect id="fl" x="-400" y="-100" width="1200" height="400" fill="#fff" opacity="0"/></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wd=svg.querySelector('#wd'),sm=svg.querySelector('#sm'),ck=svg.querySelector('#ck'),flR=svg.querySelector('#fl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function inF(g){var x=g.x+ox,y=g.y+oy;return x>F.x+4&&x<F.x+F.w-4&&y>F.y+4&&y<F.y+F.h-4}
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;t+=dt;
+      wd.setAttribute('transform','translate('+f1(ox)+' '+f1(oy)+')');
+      sm.innerHTML=steam(310,214,.8,t*3)+steam(345,208,.9,t*3+1);
+      var c=TG.filter(inF).length;
+      ck.innerHTML=TG.map(function(g,k){var on=inF(g);return '<g transform="translate('+(20+k*0)+' '+(30+k*24)+')"><circle r="8" fill="'+(on?'#3F6B2E':'#fff')+'" stroke="#fff" stroke-width="1.6"/>'+(on?'<path d="M-4 0L-1 3L4 -3" stroke="#fff" stroke-width="2" fill="none"/>':'')+'<text x="14" y="5" font-size="14" font-weight="700" fill="#fff">'+g.n+'</text></g>'}).join('');
+      if(!done){bar.style.width=f1(c/3*100)+'%';
+        if(c===3){done=true;flash=1;say(msg,'Click!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1100)}}
+      if(flash>0){flash=Math.max(0,flash-dt*2.5);flR.setAttribute('opacity',f1(flash*.9))}
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(tp,p){
+      if(done)return;
+      if(tp==='down'){lp=p;return}
+      if(tp==='up'){lp=null;return}
+      if(tp!=='move'||!lp)return;
+      ox=Math.max(320-700,Math.min(0,ox+p.x-lp.x));oy=Math.max(190-320,Math.min(0,oy+p.y-lp.y));lp=p;
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Camera. Press Enter to photograph Baoquan Bridge.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();ox=F.x+F.w/2-350;oy=F.y+F.h/2-185}});
+    later(function(){if(!done&&TG.filter(inF).length<2)say(msg,'<b>Drag</b> the whole scene. Move the bridge into the white frame in the middle.')},8000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

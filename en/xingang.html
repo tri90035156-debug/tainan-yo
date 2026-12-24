@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Town Gate Mission · Xingangqian Canal</title>
+<meta name="description" content="Dig a new canal, carry night soil (poop used to feed the crops), follow a red light to Mazu Tower (a temple of Mazu, goddess of the sea), and pass through Duiyue Gate, an old city gate you can still walk through.">
+<link rel="canonical" href="https://tainanyo.tw/en/xingang.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/xingang.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/xingang.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/xingang.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/xingang.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/xingang.html">
+<meta property="og:title" content="Town Gate Mission · Xingangqian Canal">
+<meta property="og:description" content="Dig a new canal, carry night soil (poop used to feed the crops), follow a red light to Mazu Tower (a temple of Mazu, goddess of the sea), and pass through Duiyue Gate, an old city gate you can still walk through.">
+<meta property="og:image" content="https://tainanyo.tw/img/xingang.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Town Gate Mission · Xingangqian Canal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Town Gate Mission","url":"https://tainanyo.tw/en/xingang.html","description":"Dig a new canal, carry night soil (poop used to feed the crops), follow a red light to Mazu Tower (a temple of Mazu, goddess of the sea), and pass through Duiyue Gate, an old city gate you can still walk through.","inLanguage":"en","image":"https://tainanyo.tw/img/xingang.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/xingang.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"府城（臺南市中西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"中西區"},"geo":{"@type":"GeoCoordinates","latitude":22.996,"longitude":120.197}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Town Gate Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Picture map of Xingangqian Canal"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch eras"><button type="button" data-era="past" aria-pressed="true">Then</button><button type="button" data-era="now" aria-pressed="false">Now</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Duiyue Gate Pass"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close pass</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+function boat(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><path d="M-34 -4H34L26 8H-26Z" fill="#B5794A" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><path d="M-32 0H32" stroke="#E2574C" stroke-width="2"/></g>'}
+function temple(x,y,s){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-15" y="-6" width="30" height="16" rx="2" fill="#FFF6E6" stroke="#7A4A2E" stroke-width="2"/><rect x="-5" y="0" width="10" height="10" rx="1" fill="#C0392B"/><path d="M-22 -4Q-15 -6 -13 -14H13Q15 -6 22 -4Z" fill="#E2574C" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><path d="M-15 -14Q0 -17 15 -14M-17 -16L-13 -14M17 -16L13 -14" stroke="#7A4A2E" stroke-width="2" fill="none" stroke-linecap="round"/></g>'}
+// Mazu Tower：廟上面多一層小閣樓
+function tower(x,y,s,glow){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-9" y="-29" width="18" height="15" fill="#FFF6E6" stroke="#7A4A2E" stroke-width="2"/><rect class="loft" x="-4" y="-25" width="8" height="7" fill="'+(glow?'#FFD54F':'#F3D3A0')+'"/><path d="M-14 -28Q-9 -30 -8 -35H8Q9 -30 14 -28Z" fill="#E2574C" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/></g>'+temple(x,y,s)}
+function house(x,y,c){return '<g transform="translate('+x+' '+y+')"><rect x="-7" y="-3" width="14" height="9" fill="#FFF6E6" stroke="#C99A6B" stroke-width="1.2"/><path d="M-9 -2L0 -9L9 -2Z" fill="'+c+'" stroke="#9C6B48" stroke-width="1.2" stroke-linejoin="round"/></g>'}
+function tree(x,y){return '<g transform="translate('+x+' '+y+')"><circle r="7" fill="#8CCB82"/><circle cx="-4" cy="2" r="5" fill="#7BC47F"/></g>'}
+function person(x,y,hat){return '<g transform="translate('+x+' '+y+')"><path d="M-4 -16L-5 0M4 -16L5 0" stroke="#5A3E2B" stroke-width="3.5" stroke-linecap="round"/><rect x="-7" y="-34" width="14" height="20" rx="6" fill="#F3E3C6" stroke="#9C6B48" stroke-width="1.5"/><circle cy="-40" r="7" fill="#F5CFA8"/><circle cx="-2.5" cy="-40" r="1.1" fill="#5A3E2B"/><circle cx="2.5" cy="-40" r="1.1" fill="#5A3E2B"/><path d="M-12 -45L0 -54L12 -45Z" fill="'+hat+'" stroke="#7A4A2E" stroke-width="1.5" stroke-linejoin="round"/></g>'}
+// Night soil bucket：有蓋子，上面飄著綠綠的臭味線
+function bucket(x,y,id){return '<g class="item"'+(id!=null?' data-c="'+id+'" role="button" tabindex="0" aria-label="Night soil bucket"':'')+' style="transform:translate('+x+'px,'+y+'px)"><path d="M-4 -14q-2 -3 0 -6t0 -6M4 -14q-2 -3 0 -6t0 -6" stroke="#9BBF6A" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M-9 -8H9L7 9H-7Z" fill="#B5794A" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><path d="M-8.4 -2H8.4M-7.6 4H7.6" stroke="#7A4A2E" stroke-width="1.4"/><rect x="-10.5" y="-11" width="21" height="4" rx="2" fill="#8C5A2E" stroke="#7A4A2E" stroke-width="1.2"/></g>'}
+// Duiyue Gate：底座是Coral（有小洞），上面Brick、刷Lime，牆上有Plaque
+var CORAL_DOTS=[[-50,-38],[-40,-20],[-52,-8],[-30,-34],[-28,-10],[34,-36],[46,-22],[28,-12],[50,-6],[40,-40],[-6,-40],[8,-38]];
+function gateBase(){return '<path d="M-60 0V-46H60V0H18V-24A18 18 0 0 0 -18 -24V0Z" fill="#ECE5D2" stroke="#7A6A55" stroke-width="2" stroke-linejoin="round"/>'+CORAL_DOTS.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2" fill="#CFC6AE"/>'}).join('')}
+function crenels(fill){var s='';for(var j=0;j<8;j++)s+='<rect x="'+(-60+j*109/7)+'" y="-89" width="11" height="10" fill="'+fill+'" stroke="#7A4A2E" stroke-width="1.6"/>';return s}
+function gateUpper(){return crenels('#C9533F')+'<path d="M-60 -46V-80H60V-46Z" fill="#C9533F" stroke="#7A4A2E" stroke-width="2"/><path d="M-60 -57H60M-60 -68H60M-30 -46V-57M10 -46V-57M-10 -57V-68M30 -57V-68M-40 -68V-80M20 -68V-80" stroke="#9C3F30" stroke-width="1.2"/>'}
+function gatePlaster(){return crenels('#F5EFE4')+'<path d="M-60 -46V-80H60V-46Z" fill="#F5EFE4" stroke="#7A4A2E" stroke-width="2"/>'}
+function gatePlaque(){return '<rect x="-18" y="-74" width="36" height="15" rx="2" fill="#D8D2C4" stroke="#7A6A55" stroke-width="1.5"/><path d="M-11 -66.5H11" stroke="#9A8B76" stroke-width="1.6" stroke-linecap="round"/>'}
+function gateFull(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')">'+gatePlaster()+gatePlaque()+gateBase()+'</g>'}
+var ICON={
+  shovel:'<path d="M0 -11V2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M-4.5 -11H4.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M-6 1H6L5 7Q0 12 -5 7Z" fill="#fff"/>',
+  sprout:'<path d="M0 10V-2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -1C-2 -8 -8 -9 -10 -7C-8 -2 -3 -1 0 -1Z" fill="#fff"/><path d="M0 2C2 -5 8 -6 10 -4C8 1 3 2 0 2Z" fill="#fff"/>',
+  light:'<path d="M0 -11V-8" stroke="#fff" stroke-width="2"/><rect x="-6" y="-8" width="12" height="15" rx="5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M-6 -0.5H6" stroke="#fff" stroke-width="1.6"/><path d="M-3 7V10H3V7" stroke="#fff" stroke-width="2" fill="none"/>',
+  stone:'<path d="M-9 4C-11 -3 -6 -9 1 -9C8 -9 11 -3 9 4C7 9 -6 10 -9 4Z" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="-3" cy="-3" r="1.7" fill="#fff"/><circle cx="3" cy="0" r="1.7" fill="#fff"/><circle cx="-1" cy="4" r="1.5" fill="#fff"/>',
+  gate:'<path d="M-10 9V-5H10V9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-4 9V3A4 4 0 0 1 4 3V9" fill="#fff"/><path d="M-10 -5V-10M-3.5 -5V-10M3.5 -5V-10M10 -5V-10" stroke="#fff" stroke-width="2.2"/>',
+  pass:'<rect x="-10" y="-7" width="20" height="14" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="-4" cy="-1" r="2.6" fill="#fff"/><path d="M2 -2H6.5M2 2H6.5M-7.5 4.5H-0.5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+
+/* ---------- 地圖 ---------- */
+// Five Canals由北到南；Xingangqian在最北邊，沿著Now的Wenxian Rd.通到Duiyue Gate
+var CANALS=[['Xingangqian','M190 318C240 280 262 222 320 200S470 186 560 182S660 176 712 172'],['Fotou','M190 324C250 310 300 290 380 284S520 286 600 290'],['Nanshi','M190 330C260 340 330 360 420 360S560 362 610 372'],['Nanhe','M190 336C250 380 320 410 420 415S540 420 600 432'],['Anhai','M190 340C240 410 300 470 400 480S520 488 580 500']];
+var ROUTE='M96 318L190 318C240 280 262 222 320 200S470 186 560 182S660 176 712 172';
+var STOPS=[{lv:1,n:'Dig a canal',x:205,y:252,k:'shovel'},{lv:2,n:'Farm',x:300,y:140,k:'bucket'},{lv:3,n:'Mazu Tower',x:640,y:150,k:'tower'},{lv:4,n:'Coral St.',x:530,y:156,k:'stone'},{lv:5,n:'Duiyue Gate',x:420,y:168,k:'gate'},{lv:6,n:'Exit',x:356,y:146,k:'sign'}];
+function marker(s){
+  if(s.k==='tower')return tower(s.x,s.y,1.15);
+  if(s.k==='gate')return gateFull(s.x,s.y,.36);
+  if(s.k==='bucket')return '<g transform="translate('+s.x+' '+s.y+') scale(1.3)">'+bucket(0,0).replace(' class="item"','')+'</g>';
+  if(s.k==='shovel')return '<g transform="translate('+s.x+' '+s.y+')"><path d="M0 -26V2" stroke="#7A4A2E" stroke-width="3.5" stroke-linecap="round"/><path d="M-6 -26H6" stroke="#7A4A2E" stroke-width="3.5" stroke-linecap="round"/><path d="M-9 0H9L7 9Q0 15 -7 9Z" fill="#B8C2C8" stroke="#6B7A86" stroke-width="2" stroke-linejoin="round"/></g>';
+  if(s.k==='stone')return '<g transform="translate('+s.x+' '+s.y+')"><path d="M-14 5C-17 -5 -9 -13 2 -13C13 -13 17 -4 14 5C11 13 -9 14 -14 5Z" fill="#ECE5D2" stroke="#7A6A55" stroke-width="2"/><circle cx="-5" cy="-4" r="2.2" fill="#CFC6AE"/><circle cx="4" cy="0" r="2.2" fill="#CFC6AE"/><circle cx="-2" cy="6" r="2" fill="#CFC6AE"/><circle cx="8" cy="-6" r="1.8" fill="#CFC6AE"/></g>';
+  return '<g transform="translate('+s.x+' '+s.y+')"><path d="M0 14V-18" stroke="#7A4A2E" stroke-width="3" stroke-linecap="round"/><path d="M0 -18H-20L-26 -12L-20 -6H0Z" fill="#FFF6E6" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/></g>';
+}
+function buildMap(){
+  var h='<defs><pattern id="wave" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M4 12q6 -6 12 0t12 0" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/></pattern></defs>';
+  h+='<rect x="-400" y="-300" width="1600" height="1200" fill="#9ED9EC"/><rect x="-400" y="-300" width="1600" height="1200" fill="url(#wave)"/>';
+  // Then
+  h+='<g id="past"><path d="M178 -300H1200V900H178C162 520 188 420 172 330C160 250 186 120 178 -300Z" fill="#F8E7C2"/>';
+  // New fields
+  [[220,70],[262,70],[304,70],[220,104],[262,104],[304,104],[244,170],[286,170]].forEach(function(p){h+='<rect x="'+p[0]+'" y="'+p[1]+'" width="36" height="26" rx="5" fill="#CDE6B5" stroke="#A9CC8C" stroke-width="1.5"/><path d="M'+(p[0]+6)+' '+(p[1]+9)+'H'+(p[0]+30)+'M'+(p[0]+6)+' '+(p[1]+17)+'H'+(p[0]+30)+'" stroke="#8FBE6E" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>'});
+  h+='<path d="M60 318H190" stroke="#6EC3DD" stroke-width="16" fill="none" stroke-linecap="round"/>';
+  CANALS.forEach(function(c,k){h+='<path class="cn" d="'+c[1]+'" stroke="'+(k?'#8FD3E8':'#3FA9CC')+'" stroke-width="'+(k?9:15)+'" fill="none" stroke-linecap="round"/>'});
+  // Outer wall（1835 年蓋），Duiyue Gate在Xinyi St.出城的地方
+  h+='<path d="M420 26V136M420 206V330" stroke="#B5794A" stroke-width="7" stroke-dasharray="14 6" stroke-linecap="round"/>';
+  h+='<g id="houses"></g>';
+  h+=temple(484,102,1)+'<text x="484" y="125" font-size="12" fill="#5A3E2B" text-anchor="middle" stroke="#F8E7C2" stroke-width="3" paint-order="stroke">Jifu Temple</text>';
+  h+='<text x="560" y="214" font-size="24" fill="#1F6F8C" text-anchor="middle" stroke="#F8E7C2" stroke-width="4" paint-order="stroke">Xingangqian</text>';
+  [['Fotou',560,306],['Nanshi',560,384],['Nanhe',560,442],['Anhai',540,512]].forEach(function(t){h+='<text x="'+t[1]+'" y="'+t[2]+'" font-size="12" fill="#5B9DB5" text-anchor="middle">'+t[0]+'</text>'});
+  h+='<text x="290" y="58" font-size="15" fill="#5E8F45" text-anchor="middle">New fields</text><text x="430" y="20" font-size="12" fill="#9C6B48">Outer wall</text>';
+  h+='<text x="232" y="440" font-size="18" fill="#1F6F8C" text-anchor="middle">Five Canals</text><text x="92" y="300" font-size="15" fill="#2E7FA0" text-anchor="middle">To Anping</text><text x="690" y="96" font-size="24" fill="#7A4A2E" text-anchor="middle">Fucheng</text>';
+  h+='</g>';
+  // Now
+  h+='<g id="now"><rect x="-400" y="-300" width="1600" height="1200" fill="#F3E3C6"/><g id="blocks"></g>';
+  h+='<path d="M-400 236H1200M-400 330H1200M250 -300V900M560 -300V900" stroke="#fff" stroke-width="12"/><path d="M190 330L330 214L420 176L470 -300" stroke="#fff" stroke-width="12" fill="none" stroke-linejoin="round"/><path d="M420 168H800M610 -300V236" stroke="#fff" stroke-width="7"/>';
+  h+='<path d="'+CANALS[0][1]+'" stroke="#6EC3DD" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none" opacity=".9"/>';
+  h+=temple(484,102,1)+'<text x="484" y="125" font-size="12" fill="#5A3E2B" text-anchor="middle" stroke="#F3E3C6" stroke-width="3" paint-order="stroke">Jifu Temple</text>';
+  var L=function(t,x,y,rot){return '<text x="'+x+'" y="'+y+'" font-size="14" fill="#9A7B62"'+(rot?' transform="rotate('+rot+' '+x+' '+y+')"':'')+'>'+t+'</text>'};
+  h+=L('Xinyi St.',480,211)+L('Chenggong Rd.',365,252)+L('Minzu Rd.',300,346)+L('Wenxian Rd.',268,262,-40)+L('Jinhua Rd.',244,520,-90)+L('Haian Rd.',554,520,-90)+L('Zhongxiao St.',604,90,-90);
+  h+='<text x="150" y="372" font-size="14" fill="#7A4A2E" text-anchor="middle">Xiejin School</text>';
+  h+='<text x="620" y="214" font-size="14" fill="#2E7FA0" text-anchor="middle" stroke="#F3E3C6" stroke-width="4" paint-order="stroke">Old Xingangqian Canal</text><text x="620" y="230" font-size="11" fill="#2E7FA0" text-anchor="middle" stroke="#F3E3C6" stroke-width="4" paint-order="stroke">(now under the road)</text>';
+  h+='</g>';
+  // 走路路線、關卡、Boat
+  h+='<path d="M640 150L530 156L420 168L356 146" stroke="#E2574C" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round" fill="none"/>';
+  h+='<path id="route" d="'+ROUTE+'" fill="none" stroke="none"/>';
+  STOPS.forEach(function(s){var big=s.k==='tower'||s.k==='gate';h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+(big?24:19))+'" cy="'+(s.y-(big?32:24))+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+(big?24:19))+'" y="'+(s.y-(big?27.5:19.5))+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+(s.k==='shovel'?28:22))+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="boat">'+boat(0,0,.8)+'</g>';
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+// 地圖畫好以後，再把房子撒在水道之間；「Now」的街廓避開馬路
+function decorate(){
+  var pts=[];map.querySelectorAll('.cn').forEach(function(p){var n=p.getTotalLength();for(var d=0;d<n;d+=8){var q=p.getPointAtLength(d);pts.push([q.x,q.y])}});
+  var avoid=STOPS.map(function(s){return [s.x,s.y]}).concat([[484,102]]);
+  var r=rnd(23),h='';
+  for(var y=50;y<580;y+=30)for(var x=200;x<800;x+=32){
+    var px=x+r()*10,py=y+r()*8;
+    if(px<345&&py<200)continue; // 田
+    if(Math.abs(px-420)<14&&py<340)continue; // 城牆
+    if(pts.some(function(p){return Math.abs(p[0]-px)<16&&Math.abs(p[1]-py)<16}))continue;
+    if(avoid.some(function(a){return Math.abs(a[0]-px)<40&&Math.abs(a[1]-py)<38}))continue;
+    if(py>400&&px<260)continue;
+    h+=r()<.16?tree(px,py):house(px,py,r()<.5?'#E2574C':'#C98A5B');
+  }
+  map.querySelector('#houses').innerHTML=h;
+  function nearSeg(x,y,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)}
+  var W=[[[190,330],[330,214]],[[330,214],[420,176]],[[420,176],[470,-300]]];
+  var b='',cs=['#F7D9B9','#EED7C3','#FBE5CF','#E9DCC9'];
+  for(var bx=-120;bx<900;bx+=36)for(var by=-60;by<660;by+=30){
+    var cx=bx+14,cy=by+10;
+    if([236,330].some(function(v){return Math.abs(cy-v)<17}))continue;
+    if([250,560].some(function(v){return Math.abs(cx-v)<22}))continue;
+    if(cx>410&&Math.abs(cy-168)<15)continue;
+    if(cy<236&&Math.abs(cx-610)<18)continue;
+    if(W.some(function(s){return nearSeg(cx,cy,s[0],s[1])<24}))continue;
+    b+='<rect x="'+bx+'" y="'+by+'" width="28" height="20" rx="5" fill="'+cs[Math.floor(r()*4)]+'"/>';
+  }
+  map.querySelector('#blocks').innerHTML=b;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[125,-105,600,600],kick:'Town Gate Mission',h:'Row into the new canal with a young boatman!',
+   html:'<p>During the Qing dynasty, five waterways ran west of <b>Fucheng</b>, the old walled city. Boats could row up these <b>Five Canals</b> from the sea into town.</p><p>The last canal dug was the one farthest north, <b>Xingangqian Canal</b>.</p><p class="task">Help dig a canal, carry supplies and pass through the <b>town gate</b>. Earn a stamp at each stop!</p>',
+   after:'<p class="note">Switch between <b>Then and Now</b> at the top right of the map.<br>For grown-ups: Play levels 1 and 2 at home. From level 3, explore <b>Xinyi Street</b>. Start at <b>Mazu Tower</b> on Zhongxiao Street, follow Xinyi Street to <b>Duiyue Gate</b> at Wenxian Road.</p>',
+   game:'start'},
+  {cam:[90,160,300,225],kick:'Level 1 · Jinhua & Wenxian Roads',h:'Dig a new canal',
+   html:'<p>Your boat reaches the <b>Five Canals</b> from the sea. Sand blocks the way at the northern end!</p><p>Merchants used to dig channels through the sand so boats could reach town.</p>',
+   task:'Trace the dotted line to dig out the sand. You can also tap each pile.',game:'dig',stamp:['shovel','Dig a canal'],
+   win:'You dug <b>Xingangqian</b>, the newest and northernmost of the <b>Five Canals</b>!',
+   why:['What does <b>Xin</b> in Xingangqian mean?','The last of the <b>Five Canals</b> was called <b>Xingang</b>, or new canal. In Taiwanese, <b>qian</b> means <b>beside</b>. So <b>Xingangqian</b> means beside the new canal.']},
+  {cam:[180,50,300,225],kick:'Level 2 · Fields outside town',h:'A smelly job',
+   html:'<p>Before flush toilets, people collected poop in buckets. They called it <b>night soil</b>.</p><p>Boats on <b>Xingangqian Canal</b> took <b>night soil</b> to new fields outside town.</p>',
+   task:'Tap the buckets of <b>night soil</b> to load them. Hold your nose!',game:'manure',stamp:['sprout','Feed crops'],
+   win:'Look at those veggies grow! The boats carried so much <b>night soil</b> that people nicknamed the canal <b>Poop Ditch Canal</b>.',
+   why:['Why take poop out of town?','Before factories made fertilizer, people let poop break down into food for plants. The new fields needed it, and the town stayed cleaner. Two jobs in one!']},
+  {cam:[470,50,300,225],kick:'Level 3 · Mazu Tower, Zhongxiao St.',h:'Follow the red light',pin:2,
+   html:'<p>Legend says sailors once rested in a hut here. Someone left sacred incense for <b>Mazu</b>, goddess of the sea, in the loft by mistake.</p><p>After that, sailors often saw a little red light guiding them at night. People said <b>Mazu</b> was helping.</p><p class="note">Please speak softly in the temple so people can pray in peace.</p>',
+   task:'It’s dark! Tap the red light on the water to guide your boat to <b>Mazu Tower</b>.',game:'night',stamp:['light','Follow the light'],
+   win:'You made it! Legend says people pooled their money to build this temple in <b>1755</b>. They named it <b>Mazu Tower</b> after the loft where the incense was left.',
+   why:['Why call it Mazu <b>Tower</b>?','The word <b>lou</b> means a building with an upper floor. The story says <b>Mazu’s</b> incense was upstairs in a sailors’ hut. That’s how <b>Mazu Tower</b> got its name.'],
+   q:{field:1,t:'Look under the corners of the temple roof. Who are the little figures holding it up?',o:['People from abroad','Mazu','Puppies'],a:0,hint:'Look for tall noses and clothes different from ours.',
+      e:'People from abroad! Many old temples in Taiwan have little <b>foreign roof bearers</b> that look as if they’re holding up the roof.'}},
+  {cam:[380,60,300,225],kick:'Level 4 · Xinyi Street',h:'Coral St.',pin:3,
+   html:'<p>Walk west from <b>Mazu Tower</b> to <b>Xinyi Street</b>. Once called <b>Coral Stone Street</b>, it led through the <b>town gate</b>.</p><p><b>Laogushi</b> means <b>coral stone</b>, a pale rock full of tiny holes.</p><p class="note">On <b>Xinyi Street</b>, <b>Laogushi Jifu Temple</b> honors <b>Xuantian Shangdi</b>. Dockworkers named Huang used to worship here. Look at the walls of the old houses as you walk.</p>',
+   task:'Find all 6 pieces of <b>coral stone</b> hidden in this wall!',game:'coral',stamp:['stone','Find coral stone'],
+   win:'You found them all! <b>Coral stone</b> has tiny holes but is very hard. People built houses and <b>town gates</b> with it.',
+   why:['Why <b>Coral Stone Street</b>?','People wrote <b>laogushi</b> two ways. Both sound alike and mean coral stone. This street led to <b>Duiyue Gate</b>. The <b>gate’s</b> base was coral stone, so people called the road <b>Coral Stone Street</b>. Today it’s <b>Xinyi Street</b>.'],
+   q:{t:'What was coral stone once?',o:['Coral in the sea','Big mountain trees','Fired bricks'],a:0,hint:'It’s full of tiny holes. Think of the sea.',
+      e:'Sea coral! After coral dies, its hard parts build up in layers, forming rock with tiny holes.'}},
+  {cam:[290,60,300,225],kick:'Level 5 · Duiyue Gate',h:'Build a town gate',pin:4,
+   html:'<p>After an uprising in Taiwan in 1832, officials built an <b>outer wall</b> west of <b>Fucheng</b> to help people feel safe.</p><p>In 1835, workers built a <b>gate</b> in the <b>outer wall</b> beside <b>Xingangqian Canal</b>. They called it <b>Duiyue Gate</b>.</p>',
+   task:'Tap the materials on the right in order. Build the <b>gate</b> from the ground up.',game:'build',stamp:['gate','Build the gate'],
+   win:'Done! First <b>coral stone</b>, then red bricks, then a coat of whitewash. Last comes the plaque with the <b>gate’s</b> name.',
+   why:['Why <b>Duiyue Gate</b>?','People once used eight symbols called the <b>bagua</b> for directions. <b>Dui</b> meant west. This gate stood west of <b>Fucheng</b>, so they named it <b>Duiyue Gate</b>.']},
+  {cam:[250,50,300,225],kick:'Level 6 · Through the gate',h:'Then and now',pin:5,
+   html:'<p><b>Duiyue Gate</b> is the only Qing dynasty <b>town gate</b> in Tainan you can still walk through!</p>',
+   task:'Tap <b>See now</b> to compare. Tap what stayed the same.',game:'era',stamp:['pass','Exit'],
+   win:'The <b>gate</b> is still here! Porters once carried goods through it. Now people walk or ride scooters through.',
+   why:['Why is there a stone lion by the gate?','Legend says the arch looked like a bow and the long stone path like an arrow. People feared bad luck, so they asked a lion called <b>Lord Stone Lion</b> to guard the gate.'],
+   q:{field:1,t:'Who’s the little guard by the gate?',o:['A little stone lion','A stone turtle','A bronze statue'],a:0,hint:'It’s carved from stone. This animal roars!',
+      e:'A little stone lion! People call him <b>Lord Stone Lion</b>. He stands guard by the <b>gate</b>.'}},
+  {cam:[125,-105,600,600],kick:'Mission complete',h:'You made it through the gate!',
+   html:'<p>You dug a canal, carried <b>night soil</b>, followed a red light and helped build a <b>gate</b>. That’s the story of <b>Xingangqian Canal</b>!</p>',game:'end'}
+];
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"1": [["Jinhua & Wenxian Roads", "Jinhua Road and Wenxian Road Tainan"]], "3": [["Mazu Tower", "Mazulou Temple Zhongxiao Street Tainan"]], "4": [["Xinyi St.", "Xinyi Street West Central District Tainan"]], "5": [["Duiyue Gate", "Duiyue Gate Tainan"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function billHTML(){
+  var h='<div class="doc"><h3>Duiyue Gate Pass</h3><dl><dt>Port</dt><dd>Xingangqian</dd><dt>Gate</dt><dd>Duiyue Gate, west of Fucheng</dd><dt>Valid for</dt><dd>Entry to and exit from Fucheng</dd><dt>Name</dt><dd class="who"></dd></dl><ol>';
+  LV.forEach(function(l,i){if(l.stamp)h+='<li><div class="seal'+(st.done[i]?'':' empty')+'">'+(st.done[i]?icon(l.stamp[0]):'')+'</div>'+l.stamp[1]+'</li>'});
+  return h+'</ol></div>';
+}
+function fillWho(root){root.querySelectorAll('.who').forEach(function(d){d.textContent=st.name||'______'})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var KEY='tainan-xingang';
+var ERA0='past';  // 地圖一開始是哪一邊
+var NOTE='For grown-ups: Map not to scale. Only one source was found for Mazu Tower’s 1755 date and the loft and red light legend. Please check these locally, along with the roof figures, the stone lion by Duiyue Gate and coral stone in Xinyi Street walls. The claim that boats brought coral stone from mainland China as ballast lacks reliable support, so it is omitted from play. The 1832 uprising was the Zhang Bing Incident.<br>Sources: Wikipedia on Tainan’s Five Canals (citing Zhang Yunshu, 2017, Hong Minlin, 1979, and Fu Chaoching, 2001) and Duiyue Gate. Southern Taiwan University of Science and Technology, General Education Center on Mazulou near Xingangqian, and Chen Wenyi on the Five Canals in its newsletter. Spectral Codex, Tainan Mazulou Temple. Map reference: 1875 map of Fucheng and Anping Harbor, Academia Sinica’s historical maps of Tainan.';
+
+var GAMES={
+  start:function(area){var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：手指沿著虛線畫過去，把沙挖開 */
+  dig:function(area,i,l){
+    var N=8,k=0,drawing=false,D='M36 128C90 128 120 92 170 86S260 70 306 56';
+    var s='<svg class="mini" viewBox="0 0 320 180" style="background:#F8E7C2;touch-action:none"><rect x="-400" y="-400" width="440" height="580" fill="#9ED9EC"/><path d="M0 128H44" stroke="#6EC3DD" stroke-width="16"/>'+
+      house(270,28,'#E2574C')+house(292,36,'#C98A5B')+house(250,40,'#C98A5B')+tree(304,18)+tree(232,30)+tree(120,160)+tree(250,150)+house(200,150,'#E2574C')+
+      '<text x="282" y="14" font-size="14" fill="#7A4A2E" text-anchor="middle">Fucheng</text><text x="20" y="170" font-size="14" fill="#2E7FA0" text-anchor="middle">Sea</text>'+
+      '<path id="guide" d="'+D+'" stroke="#C9A06B" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>'+
+      '<path id="water" d="'+D+'" pathLength="100" stroke="#6EC3DD" stroke-width="16" stroke-dasharray="0 100" stroke-linecap="round" fill="none"/><g id="piles"></g>'+
+      '<g id="db" transform="translate(22 128)">'+boat(0,0,.5)+'</g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),P=svg.querySelector('#guide'),L=P.getTotalLength(),pts=[];
+    for(var j=1;j<=N;j++){var q=P.getPointAtLength(L*(j-.3)/N);pts.push(q)}
+    svg.querySelector('#piles').innerHTML=pts.map(function(q,j){return '<g class="pile tap" data-k="'+j+'" role="button" tabindex="0" aria-label="Sand pile '+(j+1)+'" transform="translate('+q.x+' '+q.y+')"><ellipse class="ring" rx="15" ry="9" fill="#E2C590" stroke="#C9A06B" stroke-width="2"/><path d="M-7 -2Q0 -9 7 -2" stroke="#D2AE6E" stroke-width="2" fill="none" stroke-linecap="round"/><path class="hint" d="M0 -26V-14M-4 -18L0 -13L4 -18" stroke="#E2574C" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0"/></g>'}).join('');
+    var piles=svg.querySelectorAll('.pile'),water=svg.querySelector('#water');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function mark(){piles.forEach(function(g,j){g.querySelector('.hint').setAttribute('opacity',j===k?'1':'0')})}
+    function dig(){
+      if(k>=N)return;piles[k].style.display='none';k++;
+      water.setAttribute('stroke-dasharray',(k===N?100:(k-.3)/N*100)+' 100');bar.style.width=(k/N*100)+'%';mark();
+      if(k<N)return;drawing=false;
+      var db=svg.querySelector('#db'),t0=performance.now(),T=reduce?1:1200;
+      (function step(now){var q=Math.min(1,(now-t0)/T),p=P.getPointAtLength(q*L);db.setAttribute('transform','translate('+p.x+' '+p.y+')');if(q<1)requestAnimationFrame(step)})(t0);
+      say(msg,l.win);moveBoat(T1);finish(i);
+    }
+    function test(e){if(k>=N)return;var p=toSvg(svg,e),q=pts[k];if(Math.hypot(p.x-q.x,p.y-q.y)<24)dig()}
+    svg.addEventListener('pointerdown',function(e){drawing=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}test(e)});
+    svg.addEventListener('pointermove',function(e){if(drawing)test(e)});
+    ['pointerup','pointercancel'].forEach(function(t){svg.addEventListener(t,function(){drawing=false})});
+    piles.forEach(function(g,j){g.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();if(j===k){dig();if(piles[k])piles[k].focus()}else say(msg,'Dig the pile with the red arrow first!',1)})});
+    mark();
+  },
+
+  /* 第 2 關：水肥搬上Boat，載到FarmFeed crops */
+  manure:function(area,i,l){
+    var SLOT=[[112,116],[128,116],[144,116]],n=0;
+    var s='<svg class="mini" viewBox="0 0 320 180" style="background:#F8E7C2"><rect y="122" width="320" height="58" fill="#7CCBE2"/>'+
+      house(22,52,'#E2574C')+house(46,60,'#C98A5B')+house(70,50,'#E2574C')+house(34,80,'#C98A5B')+house(62,84,'#E2574C')+
+      '<rect x="6" y="104" width="94" height="18" fill="#C9A06B" stroke="#9C6B48" stroke-width="1.5"/><text x="53" y="117" font-size="15" fill="#FFF6E6" text-anchor="middle">Town dock</text><text x="258" y="22" font-size="15" fill="#5E8F45" text-anchor="middle">New fields</text>';
+    [0,1,2].forEach(function(r){s+='<g class="row tap" data-k="'+r+'" role="button" tabindex="0" aria-label="Row '+(r+1)+'"><rect class="ring" x="200" y="'+(28+r*22)+'" width="112" height="18" rx="8" fill="#B98A5B" stroke="#8C6440" stroke-width="1.5"/><g class="veg"></g></g>'});
+    s+='<g id="mb" style="transform:translate(0px,0px)'+(reduce?'':';transition:transform 1s ease-in-out')+'">'+boat(128,134,.9)+'<g id="mbLoad" style="display:none">'+bucket(112,116)+bucket(128,116)+bucket(144,116)+'</g></g>'+
+      bucket(30,96,0)+bucket(52,96,1)+bucket(74,96,2)+'</svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),mb=svg.querySelector('#mb'),rows=svg.querySelectorAll('.row'),fed=[0,0,0],sailed=false;
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    svg.querySelectorAll('.item[data-c]').forEach(function(g){var moved=false;onKey(g,function(){
+      if(moved)return;moved=true;g.style.transform='translate('+SLOT[n][0]+'px,'+SLOT[n][1]+'px)';n++;
+      if(n<3)return;
+      later(function(){svg.querySelectorAll('.item[data-c]').forEach(function(x){x.style.display='none'});svg.querySelector('#mbLoad').style.display='';
+        say(msg,'All loaded!');
+        var b=bigBtn(area,'Row',1);
+        b.addEventListener('click',function(){b.remove();sailed=true;mb.style.transform='translate(110px,0px)';
+          area.appendChild(el('<p class="task">You’re here! Tap the three rows to feed the crops.</p>'));area.appendChild(msg);msg.hidden=true;into(area.lastChild.previousSibling)});
+      },560);
+    })});
+    rows.forEach(function(g,r){onKey(g,function(){
+      if(!sailed){say(msg,'Bring the night soil here first!',1);return}
+      if(fed[r])return;fed[r]=1;var y=37+r*22,v='';
+      for(var x=212;x<306;x+=18)v+='<g transform="translate('+x+' '+y+')"><circle r="7" fill="#7BC47F" stroke="#5A9E5E" stroke-width="1.5"/><path d="M-3 -1Q0 -6 3 -1" stroke="#A6D96A" stroke-width="2" fill="none"/></g>';
+      g.querySelector('.veg').innerHTML=v;
+      if(fed.indexOf(0)>=0){say(msg,'They’re growing! Just '+fed.filter(function(f){return !f}).length+' to go.');return}
+      say(msg,l.win);finish(i);
+    })});
+  },
+
+  /* 第 3 關：晚上Follow the light划到Mazu Tower */
+  night:function(area,i,l){
+    var X=[86,134,182,226,262],Y=[96,118,92,116,100],k=0,BX=30,BY=106;
+    var s='<svg class="mini" viewBox="0 0 320 180" style="background:#2E3B5E"><g fill="#fff">'+[[40,20],[90,34],[150,14],[200,30],[250,12],[300,28],[120,48],[230,50]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.4" opacity=".8"/>'}).join('')+'</g>'+
+      '<rect y="64" width="320" height="20" fill="#3F4E73"/><rect y="84" width="320" height="56" fill="#35607E"/><rect y="140" width="320" height="40" fill="#3F4E73"/>'+
+      [30,70,110,150,190,230].map(function(x){return '<path d="M'+(x-10)+' 64V54L'+x+' 46L'+(x+10)+' 54V64Z" fill="#2A3555"/>'}).join('')+
+      [20,60,100,140,180,220,260,300].map(function(x){return '<path d="M'+(x-9)+' 180V160L'+x+' 152L'+(x+9)+' 160V180Z" fill="#2A3555"/>'}).join('')+
+      '<g id="mz" opacity=".55">'+tower(290,70,1.3)+'</g><circle id="mzGlow" cx="290" cy="38" r="20" fill="#FFD54F" opacity="0"/>'+
+      '<g id="nb" style="transform:translate('+BX+'px,'+BY+'px)'+(reduce?'':';transition:transform .7s ease-in-out')+'">'+boat(0,0,.55)+'<circle cx="0" cy="-8" r="3.5" fill="#F5CFA8"/></g>'+
+      '<g id="lt" class="tap" role="button" tabindex="0" aria-label="Red light" transform="translate('+X[0]+' '+Y[0]+')"><circle r="24" fill="transparent"/><circle class="halo" r="16" fill="#FF6B5B" opacity=".3"/><circle class="ring" r="7" fill="#FF8A73" stroke="#FFD2C8" stroke-width="2"/></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),lt=svg.querySelector('#lt'),nb=svg.querySelector('#nb'),halo=lt.querySelector('.halo');
+    if(!reduce){var a=0,id=setInterval(function(){a=1-a;halo.setAttribute('r',a?19:14)},500);loops.push(function(){clearInterval(id)})}
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);var done=false;
+    onKey(lt,function(){
+      if(done)return;nb.style.transform='translate('+(X[k]-12)+'px,'+(Y[k]+8)+'px)';k++;bar.style.width=(k/X.length*100)+'%';
+      if(k<X.length){lt.setAttribute('transform','translate('+X[k]+' '+Y[k]+')');say(msg,['The light moved ahead!','Keep following!','Almost there!','Can you see the temple?'][k-1]);return}
+      done=true;lt.style.display='none';svg.querySelector('#mz').setAttribute('opacity','1');svg.querySelector('#mzGlow').setAttribute('opacity','.5');
+      svg.querySelector('#mz .loft').setAttribute('fill','#FFD54F');
+      say(msg,l.win);quiz(area,l,function(){finish(i)});
+    });
+    svg.addEventListener('click',function(e){if(!done&&!e.target.closest('#lt'))say(msg,'Where’s the red light?',1)});
+  },
+
+  /* 第 4 關：在老牆裡找出Coral */
+  coral:function(area,i,l){
+    var C=[[52,58,16,11,-10],[130,104,18,12,8],[214,46,15,10,0],[272,118,17,12,-6],[88,146,16,10,12],[190,150,15,10,-4]],got=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#FBEBD3"><g id="bricks"><rect x="8" y="20" width="304" height="152" fill="#E9D9C0"/>';
+    for(var r=0;r<11;r++)for(var x=8-(r%2?15:0);x<312;x+=30){var x0=Math.max(8,x),x1=Math.min(312,x+28);if(x1<=x0)continue;s+='<rect x="'+x0+'" y="'+(21+r*14)+'" width="'+(x1-x0)+'" height="12" rx="1.5" fill="'+((r+Math.round(x/30))%3?'#C9533F':'#B94A38')+'"/>'}
+    s+='</g>';
+    C.forEach(function(c,k){var h='';for(var j=0;j<4;j++)h+='<circle cx="'+((j-1.5)*c[2]*.42)+'" cy="'+((j%2?.3:-.3)*c[3])+'" r="'+(1.6+(j%2))+'" fill="#C8BEA4"/>';
+      s+='<g class="cs tap" data-k="'+k+'" role="button" tabindex="0" aria-label="Stone" transform="translate('+c[0]+' '+c[1]+') rotate('+c[4]+')"><ellipse rx="'+(c[2]+2)+'" ry="'+(c[3]+2)+'" fill="#E9D9C0"/><ellipse class="ring" rx="'+c[2]+'" ry="'+c[3]+'" fill="#EDE6D3" stroke="#A89F88" stroke-width="1.5"/>'+h+'<ellipse class="ok" rx="'+(c[2]+5)+'" ry="'+(c[3]+5)+'" fill="none" stroke="#7BC47F" stroke-width="3" opacity="0"/></g>'});
+    s+='<rect y="172" width="320" height="18" fill="#E8D5B8"/></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    svg.querySelector('#bricks').addEventListener('click',function(){if(got<6)say(msg,'That’s red brick. Look for pale stone with tiny holes.',1)});
+    svg.querySelectorAll('.cs').forEach(function(g){var found=false;onKey(g,function(){
+      if(found)return;found=true;got++;g.querySelector('.ok').setAttribute('opacity','1');bar.style.width=(got/6*100)+'%';
+      if(got<6){say(msg,'Found one! Just '+(6-got)+' to go.');return}
+      say(msg,l.win);quiz(area,l,function(){finish(i)});
+    })});
+  },
+
+  /* 第 5 關：照順序把Gate蓋起來 */
+  build:function(area,i,l){
+    var ORDER=['coral','brick','plaster','plaque'],NAME={coral:'Coral',brick:'Brick',plaster:'Lime',plaque:'Plaque'},SHOW=['brick','plaque','coral','plaster'],k=0;
+    var SW={coral:'<rect x="-14" y="-9" width="28" height="18" rx="4" fill="#ECE5D2" stroke="#7A6A55" stroke-width="1.5"/><circle cx="-6" cy="-2" r="2" fill="#CFC6AE"/><circle cx="4" cy="3" r="2" fill="#CFC6AE"/><circle cx="7" cy="-4" r="1.6" fill="#CFC6AE"/>',
+      brick:'<rect x="-14" y="-9" width="28" height="8" rx="1" fill="#C9533F" stroke="#7A4A2E" stroke-width="1.2"/><rect x="-14" y="1" width="13" height="8" rx="1" fill="#C9533F" stroke="#7A4A2E" stroke-width="1.2"/><rect x="1" y="1" width="13" height="8" rx="1" fill="#C9533F" stroke="#7A4A2E" stroke-width="1.2"/>',
+      plaster:'<path d="M-12 8H12L10 -4H-10Z" fill="#B5794A" stroke="#7A4A2E" stroke-width="1.5"/><path d="M-11 -4Q0 -12 11 -4Z" fill="#F5EFE4" stroke="#7A4A2E" stroke-width="1.5"/>',
+      plaque:'<rect x="-14" y="-7" width="28" height="14" rx="2" fill="#D8D2C4" stroke="#7A6A55" stroke-width="1.5"/><path d="M-8 0H8" stroke="#9A8B76" stroke-width="1.6" stroke-linecap="round"/>'};
+    var s='<svg class="mini" viewBox="0 0 320 200" style="background:#DFF3F8"><rect y="176" width="320" height="24" fill="#E8D5B8"/>'+
+      '<g transform="translate(112 176)"><path d="M-60 0V-80H60V0" fill="none" stroke="#C9A06B" stroke-width="2" stroke-dasharray="5 5"/><g id="gL"></g></g>';
+    SHOW.forEach(function(m,j){var y=20+j*40;s+='<g class="mat tap" data-m="'+m+'" role="button" tabindex="0" aria-label="'+NAME[m]+'"><rect class="ring" x="228" y="'+y+'" width="86" height="34" rx="10" fill="#fff" stroke="#EBD9BF" stroke-width="2"/><g transform="translate(250 '+(y+17)+')">'+SW[m]+'</g><text x="292" y="'+(y+22)+'" font-size="16" fill="#5A3E2B" text-anchor="middle">'+NAME[m]+'</text></g>'});
+    var sc=setScene(s+'</svg>',1100),svg=sc.querySelector('svg'),gL=svg.querySelector('#gL');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var LAYER={coral:gateBase(),brick:gateUpper(),plaster:gatePlaster(),plaque:gatePlaque()};
+    svg.querySelectorAll('.mat').forEach(function(g){onKey(g,function(){
+      var m=g.dataset.m;if(k>=4||ORDER.indexOf(m)<k)return;
+      if(m!==ORDER[k]){say(msg,k===0?'Start at the bottom with the hardest stone from the sea.':(k===1?'The base is ready. Stack the wall next.':(k===2?'The wall is up! Paint it white before hanging the plaque.':'')),1);return}
+      gL.insertAdjacentHTML('beforeend',LAYER[m]);
+      g.querySelector('.ring').setAttribute('fill','#EEF8EC');g.querySelector('.ring').setAttribute('stroke','#7BC47F');g.style.opacity='.6';k++;
+      if(k<4){say(msg,['The coral stone base is ready!','The red brick wall is up!','Whitewash turned the wall white!'][k-1]);return}
+      say(msg,l.win);finish(i);
+    })});
+  },
+
+  /* 第 6 關：切換Then／Now，找出沒有變的東西 */
+  era:function(area,i,l){
+    var now=false,ok=false;
+    var past='<g id="p6"><rect width="320" height="150" fill="#DFF3F8"/>'+tree(30,120)+tree(290,112)+tree(250,126)+
+      '<path d="M140 150H180L204 190H116Z" fill="#E2C590"/><rect x="220" y="152" width="100" height="38" fill="#7CCBE2"/>'+
+      '<g class="tap thing" data-n="Boats once sailed outside the gate. The canal was filled in, so there are no boats now." role="button" tabindex="0" aria-label="Boat">'+boat(272,164,.55)+'<rect class="ring" x="248" y="152" width="48" height="20" fill="transparent"/></g>'+
+      '<g class="tap thing" data-n="Porters used to balance goods on a pole and walk through the gate. You won’t see them today." role="button" tabindex="0" aria-label="Porter">'+person(70,168,'#D9B26B')+'<path d="M50 136H90" stroke="#8C5A2E" stroke-width="3" stroke-linecap="round"/><path d="M50 136V146M90 136V146" stroke="#8C5A2E" stroke-width="1.5"/><path d="M44 146H56L54 156H46Z M84 146H96L94 156H86Z" fill="#D9B26B" stroke="#8C5A2E" stroke-width="1.5"/></g></g>';
+    var nowg='<g id="n6" style="display:none"><rect width="320" height="150" fill="#E6F2F7"/>'+
+      '<rect x="6" y="70" width="70" height="80" fill="#F7D9B9" stroke="#C99A6B" stroke-width="1.5"/><rect x="240" y="60" width="74" height="90" fill="#EED7C3" stroke="#C99A6B" stroke-width="1.5"/>'+
+      [[18,84],[48,84],[18,112],[48,112],[252,74],[284,74],[252,104],[284,104]].map(function(p){return '<rect x="'+p[0]+'" y="'+p[1]+'" width="16" height="14" rx="2" fill="#9ED9EC" stroke="#C99A6B" stroke-width="1"/>'}).join('')+
+      '<path d="M138 150H182L214 190H106Z" fill="#9AA3A8"/><path d="M160 156V164M160 172V182" stroke="#fff" stroke-width="2"/>'+
+      '<g class="tap thing" data-n="The pole is only in today’s picture!" role="button" tabindex="0" aria-label="Utility pole"><path d="M94 40V150" stroke="#8C7F68" stroke-width="5"/><path d="M84 50H104" stroke="#8C7F68" stroke-width="3"/><path d="M104 52Q160 70 230 60" stroke="#5A3E2B" stroke-width="1" fill="none"/></g>'+
+      '<g class="tap thing" data-n="The scooter is only in today’s picture!" role="button" tabindex="0" aria-label="Scooter" transform="translate(236 158)"><rect x="-24" y="-32" width="48" height="48" fill="transparent"/><circle cx="-12" cy="8" r="7" fill="#5A3E2B"/><circle cx="14" cy="8" r="7" fill="#5A3E2B"/><path d="M-16 2H14L18 -6H6L2 -14" stroke="#2E93B8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+'<circle cx="-2" cy="-22" r="6" fill="#F5CFA8"/><path d="M-8 -26Q-2 -34 4 -26Z" fill="#E2574C"/><path d="M-2 -16L-6 -2" stroke="#5A3E2B" stroke-width="4" stroke-linecap="round"/></g></g>';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DFF3F8"><rect y="150" width="320" height="40" fill="#E8D5B8"/>'+past+nowg+
+      '<g id="g6" class="tap" role="button" tabindex="0" aria-label="Duiyue Gate"><rect x="103" y="64" width="114" height="86" fill="transparent"/>'+gateFull(160,150,.95)+'</g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg');
+    var b=bigBtn(area,'See now',1),msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    b.addEventListener('click',function(){now=!now;svg.querySelector('#p6').style.display=now?'none':'';svg.querySelector('#n6').style.display=now?'':'none';b.textContent=now?'See then':'See now';sceneEl.style.background=now?'#E6F2F7':'#DFF3F8'});
+    svg.querySelectorAll('.thing').forEach(function(g){onKey(g,function(){if(!ok)say(msg,g.dataset.n,1)})});
+    onKey(svg.querySelector('#g6'),function(){
+      if(ok)return;ok=true;say(msg,l.win);quiz(area,l,function(){finish(i)});
+    });
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+<script>
+/* ---------- Five Canals自己的：Boat沿著港道走（要等共用核心畫好地圖才能接上） ---------- */
+var routeEl=document.getElementById('route'),RL=routeEl.getTotalLength(),boatEl=document.getElementById('boat');
+function tAtX(x){var a=0,b=1;for(var k=0;k<24;k++){var m=(a+b)/2;if(routeEl.getPointAtLength(m*RL).x<x)a=m;else b=m}return a}
+var T1=tAtX(262),T2=tAtX(600);
+var boatT=0,boatRaf=0;
+function placeBoat(t){var p=routeEl.getPointAtLength(t*RL);boatEl.setAttribute('transform','translate('+p.x+' '+(p.y+1)+')');boatT=t}
+function moveBoat(t){
+  cancelAnimationFrame(boatRaf);var a=boatT,t0=performance.now(),D=reduce?1:900;
+  (function step(now){var q=Math.max(0,Math.min(1,(now-t0)/D));placeBoat(a+(t-a)*(1-Math.pow(1-q,3)));if(q<1)boatRaf=requestAnimationFrame(step)})(t0);
+}
+// 換關（或重新玩這一關）的時候，Boat放到這一關開始的位置；定位針的高度照這張地圖
+function atLevel(i){var l=LV[i];
+  cancelAnimationFrame(boatRaf);placeBoat(i===0?0:i===1?(st.done[1]?T1:0):i===2?T1:i===3?(st.done[3]?T2:T1):T2);
+  if(l.pin!==undefined){var s=STOPS[l.pin];pinEl.setAttribute('transform','translate('+s.x+' '+(s.y-(s.k==='tower'||s.k==='gate'?30:18))+')')}
+}
+var setUp=-1,go0=go,restart0=restart,render0=render;
+go=function(i){setUp=i;go0(i)};
+restart=function(i){setUp=i;restart0(i)};
+render=function(i){if(setUp===i){setUp=-1;atLevel(i)}render0(i)};
+atLevel(cur);
+</script>
+</body>
+</html>

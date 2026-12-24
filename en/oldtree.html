@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Old Tree Mission · Tainan Park</title>
+<meta name="description" content="Meet Tainan Park’s old trees with a tree doctor. Water the young trees in one line without lifting your finger, hold hands around a 100-year-old bodhi tree, guide birds back to their nests in the rain tree, find out who is singing in the orchid trees, tap trunks to find hollow spots, and tie ropes to hold up young trees after a typhoon.">
+<link rel="canonical" href="https://tainanyo.tw/en/oldtree.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/oldtree.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/oldtree.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/oldtree.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/oldtree.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/oldtree.html">
+<meta property="og:title" content="Old Tree Mission · Tainan Park">
+<meta property="og:description" content="Meet Tainan Park’s old trees with a tree doctor. Water the young trees in one line without lifting your finger, hold hands around a 100-year-old bodhi tree, guide birds back to their nests in the rain tree, find out who is singing in the orchid trees, tap trunks to find hollow spots, and tie ropes to hold up young trees after a typhoon.">
+<meta property="og:image" content="https://tainanyo.tw/img/oldtree.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Old Tree Mission · Tainan Park">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Old Tree Mission","url":"https://tainanyo.tw/en/oldtree.html","description":"Meet Tainan Park’s old trees with a tree doctor. Water the young trees in one line without lifting your finger, hold hands around a 100-year-old bodhi tree, guide birds back to their nests in the rain tree, find out who is singing in the orchid trees, tap trunks to find hollow spots, and tie ropes to hold up young trees after a typhoon.","inLanguage":"en","image":"https://tainanyo.tw/img/oldtree.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/oldtree.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"臺南公園（臺南市北區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"北區"},"geo":{"@type":"GeoCoordinates","latitude":23.0025,"longitude":120.2105}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Old Tree Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tainan Park map"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Compare opening day and today"><button type="button" data-era="past" aria-pressed="false">Opening</button><button type="button" data-era="now" aria-pressed="true">Now</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var GRASS='#CFE3B0',LEAF='#5E9A44',LEAFD='#3F7A34',BARK='#7A5638',BARKD='#5A3E28';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 一團一團的樹冠
+function crown(cx,cy,rx,ry,c,c2,seed){var r=rnd(seed||3),h='<ellipse cx="'+f1(cx)+'" cy="'+f1(cy)+'" rx="'+f1(rx)+'" ry="'+f1(ry)+'" fill="'+c+'"/>';
+  for(var k=0;k<7;k++){var a=k/7*6.283+r(),d=.62;h+='<circle cx="'+f1(cx+Math.cos(a)*rx*d)+'" cy="'+f1(cy+Math.sin(a)*ry*d)+'" r="'+f1(Math.min(rx,ry)*(.42+r()*.16))+'" fill="'+(k%2?c:c2)+'"/>'}
+  return h}
+// 從旁邊看的樹：bodhi bodhi tree（圓圓的大樹冠）、rain Rain tree（又寬又平像大傘）、bau 羊蹄甲（有粉Red色的花）、young 小樹
+function treeSide(x,y,s,kind,seed){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')">';
+  if(kind==='young')return h+'<path d="M0 0V-26" stroke="'+BARK+'" stroke-width="3" stroke-linecap="round"/><circle cy="-30" r="9" fill="#7EB85A"/><circle cx="-6" cy="-25" r="6" fill="#8CC46A"/><circle cx="6" cy="-26" r="6" fill="#6EA84C"/></g>';
+  if(kind==='rain')return h+'<path d="M-6 0Q-4 -22 -2 -30L-22 -44M2 -30L24 -46M0 -30Q4 -20 6 0Z" stroke="'+BARK+'" stroke-width="5" fill="'+BARK+'" stroke-linecap="round" stroke-linejoin="round"/>'+crown(0,-52,58,18,'#6EA850','#5A9440',seed)+'</g>';
+  if(kind==='bau'){var r=rnd(seed||5),f='';for(var k=0;k<9;k++)f+='<circle cx="'+f1((r()-.5)*44)+'" cy="'+f1(-44+(r()-.5)*24)+'" r="3.4" fill="#F2A6C8" stroke="#D8709C" stroke-width=".8"/>';
+    return h+'<path d="M-4 0Q-3 -18 0 -28Q3 -18 4 0Z" fill="'+BARK+'"/>'+crown(0,-44,28,20,'#78AE58','#649A48',seed)+f+'</g>'}
+  return h+'<path d="M-12 0Q-8 -10 -7 -30L-18 -44M7 -30L18 -46M7 -30Q8 -10 12 0Z" stroke="'+BARKD+'" stroke-width="4" fill="'+BARK+'" stroke-linejoin="round"/>'+crown(0,-58,40,30,LEAF,LEAFD,seed)+'</g>'}
+// Bodhi leaf：像愛心，尾巴尖尖長長（尾巴朝下）
+function bodhiLeaf(x,y,s,rot,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+(rot||0)+') scale('+f1(s)+')"><path d="M0 -13C7 -21 17 -12 12 0C9 6 3 10 0 22C-3 10 -9 6 -12 0C-17 -12 -7 -21 0 -13Z" fill="'+(c||'#6EA850')+'" stroke="#3F7A34" stroke-width="1"/><path d="M0 -13V20M0 -4L7 -9M0 -4L-7 -9M0 4L6 0M0 4L-6 0" stroke="#3F7A34" stroke-width=".8" fill="none"/><path d="M0 -13V-19" stroke="#3F7A34" stroke-width="1.4"/></g>'}
+// Split leaf：Split in two at the tip，像羊的hoof（葉柄朝下）
+function bauLeaf(x,y,s,rot,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+(rot||0)+') scale('+f1(s)+')"><path d="M0 12C-10 12 -17 4 -16 -5C-15 -13 -7 -14 -2 -7L0 2L2 -7C7 -14 15 -13 16 -5C17 4 10 12 0 12Z" fill="'+(c||'#78AE58')+'" stroke="#3F7A34" stroke-width="1"/><path d="M0 12V2M0 7L-9 -4M0 7L9 -4" stroke="#3F7A34" stroke-width=".8" fill="none"/><path d="M0 12V17" stroke="#3F7A34" stroke-width="1.4"/></g>'}
+// 從上面往下看的小朋友：肩膀＋頭
+function kidTop(x,y,rot,c,hair,sc){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(rot||0)+') scale('+(sc||1)+')"><ellipse rx="11" ry="6.5" fill="'+c+'" stroke="#5A4E48" stroke-width="1"/><circle r="6.4" fill="'+(hair||'#3A2E28')+'"/><circle cy="-3.4" r="2.6" fill="#E8B890"/></g>'}
+// 從旁邊看的小鳥（dir=-1 頭朝左）
+function birdSide(x,y,s,c,dir,belly){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((dir||1)*s)+' '+f1(s)+')"><path d="M-14 2L-22 -2L-20 6Z" fill="'+c+'"/><ellipse rx="13" ry="9" fill="'+c+'"/><ellipse cx="2" cy="3" rx="8" ry="5" fill="'+(belly||'#F4EEE0')+'"/><circle cx="9" cy="-6" r="6.5" fill="'+c+'"/><circle cx="11" cy="-7" r="1.6" fill="#1A1A1A"/><path d="M15 -6L21 -4L15 -3Z" fill="#E8A030"/><path d="M-2 8V13M3 8V13" stroke="#8A6A4A" stroke-width="1.4"/></g>'}
+var ICON={
+  water:'<path d="M-9 -3H4V9H-9Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M4 0L10 -6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-9 0Q-14 2 -11 7" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="11" cy="-1" r="1.3" fill="#fff"/><circle cx="12" cy="3.5" r="1.3" fill="#fff"/><circle cx="10" cy="8" r="1.3" fill="#fff"/>',
+  ring:'<circle r="4.2" fill="#fff"/><circle r="9" fill="none" stroke="#fff" stroke-width="1.4"/><circle cy="-9" r="2.6" fill="#fff"/><circle cx="7.8" cy="4.5" r="2.6" fill="#fff"/><circle cx="-7.8" cy="4.5" r="2.6" fill="#fff"/>',
+  nest:'<path d="M-11 0Q0 13 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M-9 3H9M-7 6H7" stroke="#fff" stroke-width="1.1"/><ellipse cx="-3.4" cy="-2" rx="3.4" ry="2.6" fill="#fff"/><ellipse cx="3.4" cy="-2" rx="3.4" ry="2.6" fill="#fff"/>',
+  bird:'<path d="M-4 6V-8L8 -10V4" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="-6.5" cy="6" r="3.2" fill="#fff"/><circle cx="5.5" cy="4" r="3.2" fill="#fff"/>',
+  mallet:'<path d="M-1 -1L9 10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><rect x="-11" y="-6" width="14" height="8" rx="2" transform="rotate(42 -4 -2)" fill="#fff"/>',
+  stake:'<path d="M0 -12L7 0H-7Z" fill="#fff"/><path d="M0 0V9" stroke="#fff" stroke-width="2.4"/><path d="M0 -3L-10 9M0 -3L10 9" stroke="#fff" stroke-width="1.4"/><rect x="-12" y="8" width="4" height="4" fill="#fff"/><rect x="8" y="8" width="4" height="4" fill="#fff"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF4E2" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="170" width="1200" height="60" fill="#8CB46A"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EEF4E2" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#EEF4E2" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="188" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Tainan Park（北區）。「Opening」是 1917剛種下的小樹林；「Now」是長大的old trees、Yan Pond和Honor Arch
+var STOPS=[{lv:1,n:'Park gate',x:180,y:480,k:'gate'},{lv:2,n:'Bodhi tree',x:280,y:220,k:'bodhi'},{lv:3,n:'Rain tree',x:610,y:190,k:'rain'},{lv:4,n:'Orchid grove',x:650,y:410,k:'bau'},{lv:5,n:'Tree check',x:440,y:470,k:'doctor'},{lv:6,n:'New tree',x:250,y:360,k:'young'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='gate')return t+'<rect x="-30" y="-26" width="9" height="34" fill="#E8DCC4" stroke="#8A7A60" stroke-width="1.2"/><rect x="21" y="-26" width="9" height="34" fill="#E8DCC4" stroke="#8A7A60" stroke-width="1.2"/><rect x="-34" y="-32" width="17" height="7" fill="#C8B898"/><rect x="17" y="-32" width="17" height="7" fill="#C8B898"/><path d="M-21 -18Q0 -30 21 -18" stroke="#6A5A40" stroke-width="2.4" fill="none"/></g>';
+  if(s.k==='bodhi')return t+treeSide(0,14,.62,'bodhi',11)+bodhiLeaf(22,-30,.7,20,'#8CC46A')+'</g>';
+  if(s.k==='rain')return t+treeSide(0,14,.56,'rain',12)+'</g>';
+  if(s.k==='bau')return t+treeSide(-16,14,.5,'bau',13)+treeSide(16,16,.5,'bau',14)+'</g>';
+  if(s.k==='doctor')return t+'<path d="M-14 16Q-10 -4 -10 -20H10Q10 -4 14 16Z" fill="'+BARK+'" stroke="'+BARKD+'" stroke-width="1.4"/><ellipse cx="0" cy="-2" rx="4" ry="6" fill="'+BARKD+'"/>'+crown(0,-28,24,12,LEAF,LEAFD,15)+'<path d="M18 4L28 -8" stroke="#8A6A3A" stroke-width="3" stroke-linecap="round"/><rect x="22" y="-16" width="14" height="8" rx="2" transform="rotate(40 29 -12)" fill="#C89A5A" stroke="#7A5A30" stroke-width="1"/></g>';
+  return t+treeSide(0,10,.85,'young')+'<path d="M0 -14L-22 12M0 -14L22 12M0 -14L0 16" stroke="#E8D8A8" stroke-width="1.4"/><rect x="-25" y="9" width="5" height="7" fill="#8A6A3A"/><rect x="20" y="9" width="5" height="7" fill="#8A6A3A"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#E4DCC8"/>';
+  // 公園四周的馬路
+  var road='<path d="M60 90H740V560H60Z" fill="none" stroke="#F8F4EA" stroke-width="22" stroke-linejoin="round"/>';
+  h+='<g id="past"><rect x="-400" y="-300" width="1600" height="1200" fill="#E8E0C8"/>'+road+'<rect x="72" y="102" width="656" height="446" rx="18" fill="#DCE6B8"/><path d="M180 480Q240 400 300 330Q400 260 520 250Q620 260 650 400" stroke="#EADFC0" stroke-width="12" fill="none" stroke-linecap="round"/><g id="frPast"></g><text x="400" y="534" font-size="15" fill="#6C2024" text-anchor="middle" stroke="#DCE6B8" stroke-width="4" paint-order="stroke">1917 · Many kinds of trees planted</text></g>';
+  h+='<g id="now"><rect x="-400" y="-300" width="1600" height="1200" fill="#E4DCC8"/>'+road+'<rect x="72" y="102" width="656" height="446" rx="18" fill="'+GRASS+'"/>'+
+    '<path d="M180 480Q240 400 300 330Q400 260 520 250Q620 260 650 400M440 470Q450 400 450 360" stroke="#F0E6CC" stroke-width="12" fill="none" stroke-linecap="round"/>'+
+    '<ellipse cx="450" cy="315" rx="92" ry="44" fill="#8EC6DC" stroke="#6AA8C0" stroke-width="2"/><path d="M380 318Q410 300 430 322T470 316T520 320" stroke="#C89A6A" stroke-width="5" fill="none"/><g transform="translate(450 312)"><rect x="-10" y="-6" width="20" height="10" fill="#E8DCC4"/><path d="M-15 -6L0 -18L15 -6Z" fill="#B8573E"/></g>'+
+    '<text x="450" y="378" font-size="15" font-weight="700" fill="#3A7A9A" text-anchor="middle" stroke="'+GRASS+'" stroke-width="4" paint-order="stroke">Yan Pond</text>'+
+    '<g transform="translate(450 232)"><rect x="-26" y="-4" width="5" height="26" fill="#B8B0A0"/><rect x="21" y="-4" width="5" height="26" fill="#B8B0A0"/><rect x="-7" y="-4" width="4" height="26" fill="#B8B0A0"/><rect x="3" y="-4" width="4" height="26" fill="#B8B0A0"/><rect x="-32" y="-12" width="64" height="9" fill="#A8A090"/><path d="M-36 -12L0 -22L36 -12Z" fill="#8A8278"/></g>'+
+    '<text x="450" y="274" font-size="14" fill="#5A4E48" text-anchor="middle" stroke="'+GRASS+'" stroke-width="4" paint-order="stroke">Honor Arch</text>'+
+    '<g id="frNow"></g><text x="400" y="534" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+GRASS+'" stroke-width="4" paint-order="stroke">Now · Tall trees a century old</text></g>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||'#E4DCC8')+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Tainan Park',400,60,28,'#3F6B2E');
+  h+=T('To Tainan Station',640,594,13,'#8A7A70');
+  h+='<g transform="translate(120 150)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',260,594,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+30)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+30)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+36)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function near(x,y,w,hh){return STOPS.some(function(s){return Math.abs(s.x-x)<w&&Math.abs(s.y-y)<hh})}
+function decorate(){
+  var r=rnd(29),p='',q='';
+  for(var x=100;x<720;x+=50)for(var y=130;y<520;y+=46){
+    var cx=x+(r()-.5)*14,cy=y+(r()-.5)*10,a=r(),b=r();
+    if(near(cx,cy,64,70))continue;
+    if(Math.abs(cx-400)<120&&cy>505)continue;
+    if(Math.abs(cx-120)<36&&Math.abs(cy-150)<36)continue;
+    // Opening：排得整整齊齊的小樹（實驗林）
+    if(a<.7)p+=treeSide(x,y+10,.6,'young');
+    // Now：長大的樹（避開Yan Pond和牌坊）
+    if(Math.abs(cx-450)<120&&cy>190&&cy<390)continue;
+    if(b<.5)q+=treeSide(cx,cy+18,.36+r()*.12,b<.2?'rain':(b<.32?'bau':'bodhi'),Math.floor(r()*99));
+    else if(b<.62)q+='<circle cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="7" fill="#9CC878"/>';
+  }
+  map.querySelector('#frPast').innerHTML=p;
+  map.querySelector('#frNow').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[60,0,660,660],kick:'Old Tree Mission',h:'Old trees of Tainan Park',
+   html:'<p>North of Tainan Station is <b>Tainan Park</b>. It opened in <b>1917</b> and is the city’s <b>oldest and largest</b> park.</p><p>Many <b>old trees</b> here are <b>100 years old</b>. They can get sick or fall in typhoons. They need care too.</p><p class="task">Meet the <b>tree doctor</b> who looks after them. Walk with her and collect a stamp at each stop!</p>',
+   after:'<p class="note">Switch between <b>Opening and Now</b> at the top right. See how little trees grew over 100 years.<br>For grown-ups: The park is in North District, north of Tainan Station. Climbing and picking leaves hurt the trees. Look or give them a gentle hug.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Park gate · 1917',h:'One line through the trees',era:'past',
+   html:'<p>In <b>1917</b>, during the Japanese period, the government opened <b>Tainan Park</b>.</p><p>It was also a <b>tropical test forest</b>. People planted trees from many places to see which grew well here.</p><p class="note">For grown-ups: The Storm Media 2017 (opening, forest and an early count of about 2,600 trees of 114 kinds). Paths and trees are arranged for the game.</p>',
+   task:'Help water <b>6 trees</b>. Start at the <b>gate</b>. <b>Keep your finger down</b> and trace <b>one line</b> along the paths. Visit each tree <b>once</b>!',game:'oneline',stamp:['water','All watered'],
+   win:'All 6 got water! A century later, some are the park’s <b>old trees</b>.',
+   why:['Why so many kinds?','The park began as a <b>tropical test forest</b> with trees from far and wide. In 2017 people counted about <b>2,600 trees</b> of <b>114 kinds</b>!'],
+   q:{t:'When did Tainan Park open?',o:['1917','2017','1624'],a:0,hint:'It was over 100 years ago during the Japanese period.',
+      e:'Yes! It opened in <b>1917</b> and turned <b>100</b> in 2017.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · A century-old bodhi tree',h:'Join hands around the trunk',
+   html:'<p>This <b>100-year-old</b> <b>bodhi tree</b> has a thick trunk. Its leaves look like <b>hearts</b> with long, pointed tips.</p><p>Tainan lists <b>342 trees</b> for special care. They’re called <b>protected trees</b>.</p><p class="note">For grown-ups: Yam 2024 (Tainan 400 tour under the bodhi tree and 342 trees). CNA 2019 (Tree Protection Committee review before moving trees). The number of children is for the game. Try measuring on site.</p>',
+   task:'Look <b>down from above</b>. Drag children <b>beside the trunk</b>. Make sure they <b>hold hands</b> in a <b>full circle</b> around the tree.',game:'ring',stamp:['ring','One big hug'],
+   win:'A full circle! It takes lots of kids to hug this 100-year-old tree.',
+   why:['Why list old trees?','They take ages to grow and are hard to replace. The city <b>checks them every year</b>. Moving one needs approval from the <b>Tree Protection Committee</b>.'],
+   q:{t:'About how many protected trees are in Tainan?',o:['342','3','30,000'],a:0,hint:'A little over 300.',
+      e:'Yes! About <b>342</b>, each with someone to care for it.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Rain tree',h:'Leaves fold at dusk',
+   html:'<p>The <b>Rain tree</b> spreads its branches like a <b>huge umbrella</b>.</p><p>Its little leaves <b>fold up</b> on <b>cloudy days</b>, <b>before rain</b> and <b>at dusk</b>. The sun is setting. Leaves are folding and birds are going home.</p><p class="note">For grown-ups: Singapore NParks (leaves fold on cloudy days, before rain and from about 1½ hours before sunset). CommonWealth (shade). Birds and nests are placed for the game.</p>',
+   task:'Guide 4 birds to nests of the <b>same color</b>. Draw from each bird <b>one square at a time</b>. <b>Don’t cross paths</b> or share squares.',game:'flow',stamp:['nest','Birds home'],
+   win:'All 4 are home. Leaves closed, the tree is ready for bed too.',
+   why:['Why call it a rain tree?','Before rain, little leaves <b>fold</b>. Drops <b>fall through</b> to water the roots. That’s how the <b>Rain Tree</b> got its name.'],
+   q:{t:'When do the little leaves fold?',o:['At dusk and before rain','In bright noon sun','Never'],a:0,hint:'Think of the rain in its name.',
+      e:'Yes! <b>At dusk</b>, on <b>cloudy days</b> and <b>before rain</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Orchid tree grove',h:'Who’s singing?',
+   html:'<p>In the <b>Orchid grove</b>, look for leaves <b>split in two</b> like a sheep’s <b>hoof</b>.</p><p>Birds hide in the trees. Can’t see them? <b>Listen</b>!</p><p class="note">For grown-ups: Taiwan Forestry describes the split leaves. Bulbuls, white-eyes and doves are common city birds. No park survey was found. Calls are imitations. Follow the dots to play without sound.</p>',
+   task:'Tap <b>each bird</b>. Hear its call and see the <b>dots</b>. Tap the middle <b>speaker</b> and pick the singer. Get <b>4 right</b>!',game:'listen',stamp:['bird','Bird calls'],
+   win:'You got all 4! Next time, close your eyes in the park. Who can you hear?',
+   why:['Why the name sheep’s hoof tree in Chinese?','The tip <b>splits in two</b> like a <b>sheep’s hoof</b>. Pick up a fallen leaf and see!'],
+   q:{t:'What do orchid tree leaves look like?',o:['Split in two at the tip','Thin like needles','Round with no notch'],a:0,hint:'Picture a sheep’s hoof.',
+      e:'Yes! They <b>split in two</b> like a sheep’s hoof.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Tree checkup',h:'Tap and listen',
+   html:'<p>A tree may look fine but rot <b>inside the trunk</b> and become <b>hollow</b>. It can fall in a typhoon.</p><p>The doctor taps with a <b>wooden mallet</b>. Healthy wood sounds <b>clear and firm</b>. Hollow spots sound <b>low and empty</b>.</p><p class="note">For grown-ups: Shimane Mountainous Region Research Center (hidden rot and sound checks). CNA 2019 (annual city checks and root rot detection dogs). Hollow spots are examples.</p>',
+   task:'<b>Tap the trunk</b> with the mallet. Listen and read the sounds to find <b>2 hollow spots</b>.',game:'knock',stamp:['mallet','Tree checked'],
+   win:'Two hollows! The doctor will use tools to check more closely and help the tree stand firm.',
+   why:['Do trees see doctors too?','Yes! Tainan’s <b>Agriculture Bureau</b> gives protected trees yearly <b>checkups</b>. Before moving a 300-year-old banyan in Xinying, a <b>dog</b> sniffed for a disease called <b>brown root rot</b>.'],
+   q:{t:'What does a hollow spot sound like?',o:['Low and empty','Clear and firm','No sound at all'],a:0,hint:'Some wood is missing inside.',
+      e:'Right! It sounds <b>low and empty</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · After a typhoon',h:'Tie up a young tree',
+   html:'<p>After a typhoon, the park planted a <b>new tree</b>. Short roots <b>can’t grip the soil</b> yet. Wind could blow it over.</p><p>The doctor ties <b>ropes</b> to <b>stakes</b> in the ground. She removes them when roots take hold.</p><p class="note">For grown-ups: UC Master Gardeners (new trees in windy sites usually need only three supports until rooted. Allow the crown to sway and avoid prolonged ties). Stake positions are for the game.</p>',
+   task:'Seen <b>from above</b>, drag from the <b>trunk</b> to the <b>stakes</b> to tie <b>3 ropes</b>. Wind blows from <b>all sides</b>, so <b>spread them out</b>. Tap a stake to undo.',game:'rope',stamp:['stake','Tree supported'],
+   win:'Three ropes in three directions. The tree stands firm in any wind!',
+   why:['Why three directions?','Wind can blow from <b>any side</b>. Spread the ropes out so one can always <b>hold</b> the tree.'],
+   q:{t:'What should happen once roots take hold?',o:['Remove ropes so the tree stands alone','Keep them forever','Tie them tighter'],a:0,hint:'Tie it too long and it won’t grow well.',
+      e:'Yes! <b>Take them off</b>. Swaying in the wind helps the young tree grow.'}},
+  {cam:[60,0,660,660],kick:'Mission complete',h:'Old trees of Tainan Park',
+   html:'<p>You watered young trees, hugged a bodhi tree, helped birds home, matched their calls, found hollows and tied up a new tree. Visit Tainan Park, hug an old tree and listen to the birds.</p>',game:'end'}
+];
+
+
+/* ---------- 詞卡：點粗體字看小圖（共用核心會讀） ---------- */
+var W_GRASS='#E6F0D6',W_SKY='#E8F0F4',W_WARM='#F6EEDC';
+function wStake(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')"><path d="M-5 -14H5V12L0 18L-5 12Z" fill="#B8884A" stroke="#7A5530" stroke-width="1.6"/></g>'}
+var WORDS={
+  'Tainan Park':['Tainan’s oldest and biggest park. It opened in 1917 in North District, north of Tainan Station.','<ellipse cy="44" rx="100" ry="14" fill="'+GRASS+'"/>'+treeSide(-50,44,1,'bodhi',3)+treeSide(52,44,.75,'rain',5)+treeSide(8,46,.55,'bau',4),W_SKY],
+  'old trees':['Trees that have lived a very long time. Many in Tainan Park are 100 years old.',treeSide(0,50,1.8,'bodhi',4),W_SKY],
+  'tropical test forest':['Trees from many places grow together to see which do well here. The park began as one.','<ellipse cy="40" rx="100" ry="12" fill="'+GRASS+'"/>'+treeSide(-62,40,.75,'bodhi',2)+treeSide(-12,40,.9,'bau',6)+treeSide(54,40,.7,'rain',8)+treeSide(-36,46,1,'young')+treeSide(22,48,1,'young')+treeSide(82,46,.9,'young'),W_GRASS],
+  'bodhi tree':['Heart-shaped leaves have long, pointed tips. One here is a century old.',bodhiLeaf(0,0,4),W_GRASS],
+  'protected trees':['Trees listed for special care. Tainan checks about 342 each year.',treeSide(-14,52,1.6,'bodhi',4)+'<path d="M40 52V-4" stroke="#7A5530" stroke-width="4"/><rect x="14" y="-36" width="76" height="40" rx="6" fill="#fff" stroke="#3F6B2E" stroke-width="3"/><text x="52" y="-8" font-size="24" font-weight="900" fill="#3F6B2E" text-anchor="middle">old trees</text>',W_SKY],
+  'Rain tree':['Its umbrella of little leaves folds up on cloudy days, before rain and at dusk.',treeSide(0,40,1.6,'rain',5),W_SKY],
+  'Orchid grove':['Orchid trees grow together here. Their leaves look like sheep’s hooves.',treeSide(-44,44,1.3,'bau',5)+treeSide(44,44,1.3,'bau',9),W_GRASS],
+  'hoof':['The hard part of a sheep’s foot. It splits in two like an orchid tree leaf.',bauLeaf(-46,0,3.4)+'<g transform="translate(48 0)"><path d="M-18 -50V-6H18V-50Z" fill="#F2EEE4" stroke="#8A7A70" stroke-width="2"/><path d="M-20 -8H-2V28Q-2 34 -10 34Q-22 34 -22 22Z" fill="#5A4E48"/><path d="M2 -8H20L22 22Q22 34 10 34Q2 34 2 28Z" fill="#5A4E48"/></g>',W_GRASS],
+  'hollow':['Rot leaves empty spaces inside a trunk. A tree may look fine but fall in a typhoon.','<circle r="56" fill="#C89A68" stroke="'+BARKD+'" stroke-width="8"/><circle r="40" fill="none" stroke="#A87A4A" stroke-width="2"/><circle r="24" fill="none" stroke="#A87A4A" stroke-width="2"/><path d="M-4 -30Q22 -28 26 -4Q28 22 0 26Q-26 24 -24 0Q-26 -26 -4 -30Z" fill="#3A2A1E"/>',W_WARM],
+  'wooden mallet':['A small hammer for tapping trunks. Clear sounds mean solid wood. Dull sounds suggest hollows.','<g transform="rotate(-30)"><rect x="-6" y="-10" width="12" height="80" rx="5" fill="#C89A68" stroke="#7A5530" stroke-width="2"/><rect x="-34" y="-36" width="68" height="30" rx="8" fill="#9A6A3A" stroke="#5A3E28" stroke-width="2.4"/></g><text x="56" y="-40" font-size="30" font-weight="900" fill="#6C2024" text-anchor="middle">Tap tap</text>',W_WARM],
+  'brown root rot':['A disease that rots roots and trunks. Leaves turn small and yellow. Trees may fall. Some call it tree cancer.','<path d="M-12 50Q-8 10 -6 -20H6Q8 10 12 50Z" fill="'+BARK+'"/><path d="M-12 50Q-10 34 -8 26Q0 30 8 24Q10 36 12 50Z" fill="#4A2E1A"/><path d="M-12 50Q-30 52 -40 58M12 50Q30 52 42 58M0 50V60" stroke="#4A2E1A" stroke-width="5" stroke-linecap="round"/>'+crown(0,-40,46,32,'#C8B848','#A8A040',6),W_WARM],
+  'stakes':['Wooden posts in the ground. Ropes link them to a young tree to keep it upright.','<ellipse cy="40" rx="96" ry="12" fill="'+GRASS+'"/>'+treeSide(0,42,2.4,'young')+'<path d="M-2 -20L-64 26M2 -20L66 26" stroke="#BD9558" stroke-width="2.6"/>'+wStake(-66,30,1.6)+wStake(68,30,1.6),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+/* ---------- 延伸閱讀：給大人的頁面（製作.py 會改成正式網址） ---------- */
+var LEARN='';
+
+var MAPS={"0": [["Tainan Park", "Tainan Park"]], "2": [["Tainan Park", "Tainan Park"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+// 聲音：用瀏覽器自己做出來的簡單聲音（手機沒開聲音也能玩，畫面上都有字和點點）
+var AC=null;
+function actx(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function beep(f,t0,d,type,vol,f2){var a=actx();if(!a)return;try{var o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.2,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.03)}catch(e){}}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var KEY='tainan-oldtree';
+var NOTE='For grown-ups: The park is north of Tainan Station in North District. Look and hug gently. Climbing, picking leaves and carving hurt trees.<br>Sources: The Storm Media 2017 and Taiwan News (1917 opening, test forest, 2,600 trees, 114 kinds and name restored in 2001). Yam 2024 (Tainan 400 tour, bodhi, copperpod, orchid trees, 342 trees and forest city nickname). CNA 2019 (checkups, dog and tree committee). NParks Singapore and CommonWealth (rain tree). Taiwan Forestry (leaf shape). Shimane Mountainous Region Research Center (tapping). UC Master Gardeners (staking). Calls and positions are illustrative. Map not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var art=bodhiLeaf(64,100,2.2,0)+treeSide(160,152,.95,'rain',8)+bauLeaf(256,104,2.4,0);
+    setScene(idCard('Old trees of Tainan Park','Many trees here are 100 years old',art,[['Bodhi leaf',64,58,64,68],['Big umbrella',160,76,160,88],['Split leaf',256,58,256,70]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：一筆畫走過 6 棵小樹，每棵只能走一次 */
+  oneline:function(area,i,l){
+    var N=[{x:40,y:150},{x:84,y:62},{x:160,y:40},{x:246,y:60},{x:282,y:130},{x:180,y:152},{x:140,y:102}],
+      E=[[0,1],[0,5],[1,2],[1,6],[2,3],[2,6],[3,4],[3,6],[4,5],[5,6]],seq=[],on=false,done=false,warned=-1,dead=false,fp=null;
+    function adj(a,b){return E.some(function(e){return (e[0]===a&&e[1]===b)||(e[0]===b&&e[1]===a)})}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E9EED6"><rect x="-400" y="180" width="1200" height="80" fill="#C8D89C"/>';
+    E.forEach(function(e){var a=N[e[0]],b=N[e[1]];s+='<path d="M'+a.x+' '+a.y+'L'+b.x+' '+b.y+'" stroke="#E2D2A8" stroke-width="16" stroke-linecap="round"/>'});
+    E.forEach(function(e){var a=N[e[0]],b=N[e[1]];s+='<path d="M'+a.x+' '+a.y+'L'+b.x+' '+b.y+'" stroke="#C8B488" stroke-width="1.4" stroke-dasharray="3 5"/>'});
+    s+='<g transform="translate(40 150)"><rect x="-22" y="-26" width="7" height="30" fill="#E8DCC4" stroke="#8A7A60" stroke-width="1.2"/><rect x="15" y="-26" width="7" height="30" fill="#E8DCC4" stroke="#8A7A60" stroke-width="1.2"/><path d="M-15 -18Q0 -28 15 -18" stroke="#6A5A40" stroke-width="2.4" fill="none"/></g><text x="40" y="178" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">Gate</text>';
+    s+='<g id="tr"></g><g id="ln"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tr=svg.querySelector('#tr'),ln=svg.querySelector('#ln');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){
+      var pts=seq.map(function(k){return N[k]});if(on&&fp)pts=pts.concat([fp]);
+      ln.innerHTML=pts.length>1?'<path d="M'+pts.map(function(p){return f1(p.x)+' '+f1(p.y)}).join('L')+'" stroke="'+(dead?'#DB2E27':'#3E8ED0')+'" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>':'';
+      tr.innerHTML=treesHTML();
+      bar.style.width=(done?100:Math.max(0,seq.length-1)/6*100)+'%'}
+    function treesHTML(){var h='';for(var k=1;k<N.length;k++){var n=N[k],w=seq.indexOf(k)>=0||done;
+      h+=w?treeSide(n.x,n.y+16,1.35,'young')+'<path d="M'+(n.x+16)+' '+(n.y-30)+'q4 5 0 8q-4 -3 0 -8Z" fill="#3E9AC0"/>':'<g transform="translate('+n.x+' '+(n.y+16)+') scale(1.35)"><path d="M0 0V-18" stroke="'+BARK+'" stroke-width="2.6" stroke-linecap="round"/><circle cy="-22" r="7" fill="#C8B070"/><circle cx="-5" cy="-18" r="4.5" fill="#D4BC7C"/><circle cx="5" cy="-19" r="4.5" fill="#BCA460"/></g>'}
+      if(on||seq.length){var c=N[seq.length?seq[seq.length-1]:0];h+='<g transform="translate('+f1(c.x-14)+' '+f1(c.y-6)+')"><path d="M-8 -4H4V8H-8Z" fill="#9AA6B0" stroke="#5A6670" stroke-width="1"/><path d="M4 -1L10 -7" stroke="#5A6670" stroke-width="2.2" stroke-linecap="round"/></g>'}
+      return h}
+    draw();
+    function hitNode(p){var best=-1,bd=24;N.forEach(function(n,k){var d=dist(p,n);if(d<bd){bd=d;best=k}});return best}
+    function reset(t){on=false;seq=[];fp=null;dead=false;draw();if(t)say(msg,t,1)}
+    function win(){done=true;on=false;fp=null;draw();lvDone(area,i,l,msg,'All 6 watered!')}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){if(dist(p,N[0])<30){on=true;dead=false;seq=[0];fp=p;draw();say(msg,'Go! <b>Keep touching</b> and follow the path.')}else say(msg,'Start at the <b>gate</b> at bottom left.',1);return}
+      if(t==='move'&&on){fp=p;var k=hitNode(p),last=seq[seq.length-1];
+        if(k>=0&&k!==last){
+          if(seq.indexOf(k)>=0){reset('Already here! <b>No going back</b>. Try again from the gate.');return}
+          if(!adj(last,k)){if(warned!==k){warned=k;say(msg,'<b>No path</b> here. Follow the paths.',1)}}
+          else{seq.push(k);warned=-1;
+            if(seq.length===N.length){win();return}
+            var more=E.some(function(e){return (e[0]===k&&seq.indexOf(e[1])<0)||(e[1]===k&&seq.indexOf(e[0])<0)});
+            if(!more){on=false;fp=null;dead=true;draw();say(msg,'Dead end! You can’t reach another dry tree. Try a new order from the gate.',1);later(function(){if(!on&&!done)reset()},1400);return}
+            say(msg,'Watered: <b>'+(seq.length-1)+'</b>. Just '+(N.length-seq.length)+' left.')}}
+        draw();return}
+      if(t==='up'&&on)reset('Keep going <b>in one stroke</b>. Try again from the gate.');
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Paths. Enter waters all trees.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();seq=[0,1,2,3,4,5,6];win()}});
+    later(function(){if(!done&&!on&&!seq.length)say(msg,'Hold the <b>gate</b> at bottom left and slide slowly along the paths to every tree.')},9000);
+  },
+
+  /* 第 2 關：把小朋友拖到Trunk旁，手牽手圍成一圈 */
+  ring:function(area,i,l){
+    var CX=160,CY=95,R=54,MIN=28,MAX=62,hold=-1,done=false;
+    var cols=['#E2574C','#3E8ED0','#E8B020','#6AAE50','#9A62C0','#F08A3C','#4AB0B0','#D8709C'],hair=['#3A2E28','#5A3E28','#2A2020','#6A4A30'];
+    var KD=cols.map(function(c,k){var hx=k<4?30:290,hy=46+(k%4)*33;return {c:c,h:hair[k%4],hx:hx,hy:hy,x:hx,y:hy,a:null}});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#D8E8C0"><rect x="-400" y="184" width="1200" height="80" fill="#C8DCA8"/><circle cx="'+CX+'" cy="'+CY+'" r="92" fill="#5E9A44" opacity=".2"/>';
+    var r0=rnd(9);for(var q=0;q<14;q++){var a=q/14*6.283,d=78+r0()*10;s+=bodhiLeaf(CX+Math.cos(a)*d,CY+Math.sin(a)*d*.95,.55,a*57.3+90,'#7EB060')}
+    s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+R+'" fill="none" stroke="#BD9558" stroke-width="2" stroke-dasharray="5 6"/>';
+    for(var q2=0;q2<6;q2++){var a2=q2/6*6.283+.3;s+='<path d="M'+f1(CX+Math.cos(a2)*20)+' '+f1(CY+Math.sin(a2)*20)+'Q'+f1(CX+Math.cos(a2+.2)*32)+' '+f1(CY+Math.sin(a2+.2)*32)+' '+f1(CX+Math.cos(a2)*40)+' '+f1(CY+Math.sin(a2)*40)+'" stroke="'+BARK+'" stroke-width="5" fill="none" stroke-linecap="round"/>'}
+    s+='<circle cx="'+CX+'" cy="'+CY+'" r="25" fill="'+BARK+'" stroke="'+BARKD+'" stroke-width="2"/><circle cx="'+CX+'" cy="'+CY+'" r="16" fill="none" stroke="'+BARKD+'" stroke-width="1" opacity=".6"/><circle cx="'+CX+'" cy="'+CY+'" r="8" fill="none" stroke="'+BARKD+'" stroke-width="1" opacity=".6"/>';
+    s+='<text x="'+CX+'" y="'+(CY+5)+'" font-size="13" font-weight="700" fill="#FFF8EC" text-anchor="middle">Trunk</text><g id="arm"></g><g id="kid"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),arm=svg.querySelector('#arm'),kid=svg.querySelector('#kid');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function placed(){return KD.filter(function(o){return o.a!==null}).sort(function(a,b){return a.a-b.a})}
+    function gaps(P){return P.map(function(o,k){var n=P[(k+1)%P.length];var g=n.a-o.a;if(g<=0)g+=360;return {o:o,n:n,g:g}})}
+    function draw(){var P=placed(),h='',links=0;
+      if(P.length>=2)gaps(P).forEach(function(g){if(P.length===2&&g.g>180)return;
+        if(g.g<=MAX){links++;h+='<path d="M'+f1(g.o.x)+' '+f1(g.o.y)+'L'+f1(g.n.x)+' '+f1(g.n.y)+'" stroke="#E8B890" stroke-width="5" stroke-linecap="round"/><path d="M'+f1(g.o.x)+' '+f1(g.o.y)+'L'+f1(g.n.x)+' '+f1(g.n.y)+'" stroke="#C89070" stroke-width="1" stroke-linecap="round"/>'}
+        else{var m=(g.o.a+g.g/2)*Math.PI/180;h+='<text x="'+f1(CX+Math.cos(m)*(R+2))+'" y="'+f1(CY+Math.sin(m)*(R+2)+5)+'" font-size="15" font-weight="900" fill="#DB2E27" text-anchor="middle" stroke="#FFF8EC" stroke-width="3" paint-order="stroke">?</text>'}});
+      arm.innerHTML=h;
+      kid.innerHTML=KD.map(function(o,k){return kidTop(o.x,o.y,o.a===null?0:o.a-90,o.c,o.h,1.45)+(k===hold?'<circle cx="'+f1(o.x)+'" cy="'+f1(o.y)+'" r="20" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>':'')}).join('');
+      var ok=P.length>=3&&gaps(P).every(function(g){return g.g<=MAX});
+      bar.style.width=(ok?100:Math.min(95,links/7*100))+'%';return ok}
+    draw();
+    function snap(o,a){o.a=(a+360)%360;var r=o.a*Math.PI/180;o.x=CX+Math.cos(r)*R;o.y=CY+Math.sin(r)*R}
+    function home(o){o.a=null;o.x=o.hx;o.y=o.hy}
+    function check(){var P=placed();if(draw()){done=true;lvDone(area,i,l,msg,'Full circle!')}
+      else if(P.length){var miss=P.length>=2?gaps(P).filter(function(g){return g.g>MAX}).length:1;
+        say(msg,'Kids: <b>'+P.length+'</b>. Gaps: <b>'+miss+'</b>. Move the children to fill the red question marks.')}}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){var best=-1,bd=26;KD.forEach(function(o,k){var d=dist(p,o);if(d<bd){bd=d;best=k}});hold=best;
+        if(best<0){say(msg,'Drag a <b>child</b> onto the dotted line beside the trunk.',1);return}
+        KD[best].a=null;KD[best].x=p.x;KD[best].y=p.y;draw();return}
+      if(t==='move'&&hold>=0){KD[hold].x=p.x;KD[hold].y=p.y;draw();return}
+      if(t==='up'&&hold>=0){var o=KD[hold],d=Math.hypot(p.x-CX,p.y-CY);hold=-1;
+        if(d<30||d>84){home(o);draw();say(msg,'Aim for the <b>dotted line</b> by the trunk.',1);return}
+        var a=Math.atan2(p.y-CY,p.x-CX)*180/Math.PI;a=(a+360)%360;
+        var crowd=KD.some(function(q){if(q===o||q.a===null)return false;var g=Math.abs(q.a-a);g=Math.min(g,360-g);return g<MIN});
+        if(crowd){home(o);draw();say(msg,'Too close! <b>Leave room</b> to reach out.',1);return}
+        snap(o,a);check()}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Tree. Enter forms a circle.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();KD.forEach(function(o,k){snap(o,k*45)});check()}});
+    later(function(){if(!done&&!placed().length)say(msg,'Drag a <b>child</b> from either side to the <b>dotted circle</b>.')},8000);
+  },
+
+  /* 第 3 關：畫路讓小鳥回到同顏色的巢，路不能交叉 */
+  flow:function(area,i,l){
+    var C=48,H=44,OX=40,OY=20,NC=5,NR=4,cur=-1,done=false;
+    var PR=[{c:'#E2574C',n:'Red',a:[0,0],b:[3,2]},{c:'#3E8ED0',n:'Blue',a:[4,0],b:[3,3]},{c:'#E8B020',n:'Yellow',a:[0,1],b:[1,3]},{c:'#9A62C0',n:'Purple',a:[1,2],b:[0,3]}];
+    var path=PR.map(function(){return []}),fin=PR.map(function(){return false});
+    function same(u,v){return u&&v&&u[0]===v[0]&&u[1]===v[1]}
+    function cen(u){return {x:OX+u[0]*C+C/2,y:OY+u[1]*H+H/2}}
+    function owner(u){for(var k=0;k<PR.length;k++){if(same(u,PR[k].a)||same(u,PR[k].b))return {k:k,end:true};for(var j=0;j<path[k].length;j++)if(same(u,path[k][j]))return {k:k,idx:j}}return null}
+    var s='<svg class="mini" viewBox="0 0 320 216" style="background:#F2D4A8"><rect x="-400" y="206" width="1200" height="80" fill="#8CB46A"/><circle cx="270" cy="200" r="26" fill="#F5A04A" opacity=".8"/>'+
+      '<path d="M150 216Q152 150 156 120L120 96M160 120L206 92M156 120Q166 160 172 216Z" stroke="'+BARK+'" stroke-width="10" fill="'+BARK+'" stroke-linejoin="round"/>'+crown(160,80,168,64,'#5E8A44','#4E7A3A',4);
+    var r0=rnd(6);for(var q=0;q<26;q++){var x=20+r0()*280,y=24+r0()*110;s+='<path d="M'+f1(x)+' '+f1(y)+'l7 -3M'+f1(x)+' '+f1(y)+'l7 3" stroke="#8AB060" stroke-width="2" stroke-linecap="round"/>'}
+    for(var c=0;c<NC;c++)for(var r=0;r<NR;r++)s+='<rect x="'+(OX+c*C+2)+'" y="'+(OY+r*H+2)+'" width="'+(C-4)+'" height="'+(H-4)+'" rx="8" fill="#FFF8EC" fill-opacity=".62" stroke="#BD9558" stroke-width="1"/>';
+    s+='<g id="pl"></g><g id="en"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pl=svg.querySelector('#pl'),en=svg.querySelector('#en');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='',e='';
+      PR.forEach(function(p,k){var P=path[k];if(P.length>1)h+='<path d="M'+P.map(function(u){var q=cen(u);return q.x+' '+q.y}).join('L')+'" stroke="'+p.c+'" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="'+(fin[k]?.9:.6)+'"/>';
+        var A=cen(p.a),B=cen(p.b);
+        e+=birdSide(A.x,A.y+3,.78,p.c,1,'#FFF4E0');
+        e+='<g transform="translate('+B.x+' '+(B.y+4)+')"><circle r="17" fill="none" stroke="'+p.c+'" stroke-width="3"/><path d="M-13 -2Q0 14 13 -2Z" fill="#9A7044" stroke="#6A4A2A" stroke-width="1.2"/><path d="M-11 0H11" stroke="#C89A60" stroke-width="1.2"/>'+(fin[k]?birdSide(0,-8,.5,p.c,1,'#FFF4E0'):'<ellipse cx="-3" cy="-3" rx="3" ry="2.4" fill="#F4EEE0"/><ellipse cx="3" cy="-3" rx="3" ry="2.4" fill="#F4EEE0"/>')+'</g>'});
+      pl.innerHTML=h;en.innerHTML=e;bar.style.width=(fin.filter(Boolean).length/4*100)+'%'}
+    draw();
+    function cellAt(p){var c=Math.floor((p.x-OX)/C),r=Math.floor((p.y-OY)/H);if(c<0||c>=NC||r<0||r>=NR)return null;return [c,r]}
+    function target(k){return same(path[k][0],PR[k].a)?PR[k].b:PR[k].a}
+    var warnT=0;
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='up'){cur=-1;return}
+      var u=cellAt(p);if(!u)return;
+      if(t==='down'){var o=owner(u);
+        if(!o){say(msg,'Start at a <b>bird</b>. Draw to its matching <b>nest</b> one square at a time.',1);return}
+        cur=o.k;fin[cur]=false;
+        if(o.end)path[cur]=[u];else path[cur]=path[cur].slice(0,o.idx+1);
+        draw();return}
+      if(t!=='move'||cur<0)return;
+      var P=path[cur],last=P[P.length-1];if(same(u,last))return;
+      if(Math.abs(u[0]-last[0])+Math.abs(u[1]-last[1])!==1)return;
+      if(P.length>1&&same(u,P[P.length-2])){P.pop();draw();return}
+      var o=owner(u);
+      if(o&&o.k===cur&&!o.end){path[cur]=P.slice(0,o.idx+1);draw();return}
+      if(o&&o.k!==cur){var now=performance.now();if(now-warnT>900){warnT=now;say(msg,'This square belongs to the <b>'+PR[o.k].n+'</b> bird! <b>Don’t cross paths</b>. Go around.',1)}return}
+      if(o&&o.end&&o.k===cur){if(same(u,target(cur))){P.push(u);fin[cur]=true;var k=cur;cur=-1;draw();
+          if(fin.every(Boolean)){done=true;lvDone(area,i,l,msg,'All 4 home!')}
+          else say(msg,'<b>'+PR[k].n+'</b> is home! Just '+fin.filter(function(f){return !f}).length+' left.')}
+        return}
+      P.push(u);draw();
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Birds. Enter sends all birds home.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();
+      path=[[[0,0],[1,0],[2,0],[3,0],[3,1],[3,2]],[[4,0],[4,1],[4,2],[4,3],[3,3]],[[0,1],[1,1],[2,1],[2,2],[2,3],[1,3]],[[1,2],[0,2],[0,3]]];fin=[true,true,true,true];done=true;draw();lvDone(area,i,l,msg,'All 4 home!')}});
+    later(function(){if(!done&&!path.some(function(P){return P.length>1}))say(msg,'Start at the <b>red bird</b> and slide right to the <b>red nest</b>.')},8000);
+  },
+
+  /* 第 4 關：聽鳥叫（也看點點），點出是哪一隻鳥在叫 */
+  listen:function(area,i,l){
+    var B=[{n:'Bulbul',x:70,y:94,c:'#7A8A50',bl:'#ECE8D4',d:'up and down like talking',s:[[1500,.12],[2000,.1],[1600,.12],[2100,.2]],g:.05},
+           {n:'White-eye',x:160,y:52,c:'#A8C040',bl:'#F2F0C4',d:'a fast high trill',s:[[2700,.05],[3000,.05],[2700,.05],[3000,.05],[2700,.05],[3000,.05],[2800,.07]],g:.03},
+           {n:'Dove',x:250,y:94,c:'#A89080',bl:'#DCCCBC',d:'low and slow',s:[[520,.35],[440,.25],[480,.45]],g:.12}];
+    var RD=[2,0,1,0],ok=0,mys=-1,heard={},done=false,SP={x:160,y:140},flash=-1;
+    function play(b){var t=0;b.s.forEach(function(n){beep(n[0],t,n[1],'sine',.22,n[0]*1.06);t+=n[1]+b.g})}
+    function pat(b,x,y,w,c){var T=0;b.s.forEach(function(n){T+=n[1]+b.g});var t=0,h='';
+      b.s.forEach(function(n){var nx=x-w/2+t/T*w,nw=Math.max(5,n[1]/T*w-2),ny=y-(n[0]-400)/2600*16;h+='<rect x="'+f1(nx)+'" y="'+f1(ny-3)+'" width="'+f1(nw)+'" height="6" rx="3" fill="'+(c||'#6C2024')+'"/>';t+=n[1]+b.g});return h}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF2DC"><rect x="-400" y="180" width="1200" height="80" fill="#B8D49A"/>'+
+      '<path d="M-10 112Q60 100 110 112M330 112Q260 100 210 112M110 70Q140 64 200 70" stroke="'+BARK+'" stroke-width="6" fill="none" stroke-linecap="round"/>';
+    var r0=rnd(12);for(var q=0;q<18;q++){var x=14+r0()*292,y=18+r0()*118;if(Math.abs(x-160)<40&&y>96)continue;s+=bauLeaf(x,y,.95,(r0()-.5)*80,r0()<.5?'#78AE58':'#8CBE68')}
+    for(var q2=0;q2<7;q2++)s+='<circle cx="'+f1(20+r0()*280)+'" cy="'+f1(20+r0()*80)+'" r="4" fill="#F2A6C8" stroke="#D8709C" stroke-width=".8"/>';
+    s+='<g id="bd"></g><g id="spk"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bd=svg.querySelector('#bd'),spk=svg.querySelector('#spk');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function all(){return heard[0]&&heard[1]&&heard[2]}
+    function draw(){var h='';
+      B.forEach(function(b,k){var e='';
+        if(k===0)e='<circle cx="'+(b.x+6)+'" cy="'+(b.y-9)+'" r="3" fill="#fff"/>';
+        if(k===1)e='<circle cx="'+(b.x+11)+'" cy="'+(b.y-7)+'" r="3" fill="none" stroke="#fff" stroke-width="1.6"/>';
+        if(k===2)e='<circle cx="'+(b.x+4)+'" cy="'+(b.y-1)+'" r="1.4" fill="#fff"/><circle cx="'+(b.x+7)+'" cy="'+(b.y+1)+'" r="1.4" fill="#fff"/><circle cx="'+(b.x+4)+'" cy="'+(b.y+3)+'" r="1.4" fill="#fff"/>';
+        h+=(flash===k?'<circle cx="'+b.x+'" cy="'+(b.y-2)+'" r="24" fill="#FFF8EC" opacity=".8"/>':'')+birdSide(b.x,b.y,1.15,b.c,1,b.bl)+e+
+          '<text x="'+b.x+'" y="'+(b.y+30)+'" font-size="15" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#EAF2DC" stroke-width="4" paint-order="stroke">'+b.n+'</text>'+(heard[k]?pat(b,b.x,b.y+46,62,'#8A6A3A'):'')});
+      bd.innerHTML=h;
+      var on=all();spk.innerHTML='<circle cx="'+SP.x+'" cy="'+SP.y+'" r="22" fill="'+(on?'#6C2024':'#C8BCB0')+'"/><path d="M'+(SP.x-9)+' '+(SP.y-5)+'H'+(SP.x-3)+'L'+(SP.x+4)+' '+(SP.y-11)+'V'+(SP.y+11)+'L'+(SP.x-3)+' '+(SP.y+5)+'H'+(SP.x-9)+'Z" fill="#fff"/><path d="M'+(SP.x+8)+' '+(SP.y-6)+'Q'+(SP.x+12)+' '+SP.y+' '+(SP.x+8)+' '+(SP.y+6)+'" stroke="#fff" stroke-width="2" fill="none"/>'+
+        (mys>=0?'<rect x="'+(SP.x-44)+'" y="'+(SP.y-58)+'" width="88" height="30" rx="8" fill="#FFF8EC" stroke="#DB2E27" stroke-width="1.5"/>'+pat(B[mys],SP.x,SP.y-38,70,'#DB2E27')+'<text x="'+SP.x+'" y="'+(SP.y-62)+'" font-size="13" font-weight="700" fill="#DB2E27" text-anchor="middle">Who?</text>':'');
+      bar.style.width=(ok/4*100)+'%'}
+    draw();
+    function nextHint(){say(msg,'Heard all 3! Tap the <b>speaker</b> and guess who.')}
+    function tapBird(k){var b=B[k];play(b);flash=k;draw();later(function(){flash=-1;draw()},500);
+      if(mys<0){heard[k]=1;draw();if(all()&&!ok)nextHint();else say(msg,'This is the <b>'+b.n+'</b>. Its call goes <b>'+b.d+'</b>. '+(all()?'Tap the <b>speaker</b> to continue.':'Try another bird.'));return}
+      if(k===mys){ok++;mys=-1;draw();
+        if(ok>=4){done=true;lvDone(area,i,l,msg,'Yes! It’s the <b>'+b.n+'</b>! All 4 right!');return}
+        say(msg,'Yes! It’s the <b>'+b.n+'</b>! Tap the <b>speaker</b> for the next call.')}
+      else say(msg,'It isn’t the <b>'+b.n+'</b>. Listen again. Compare dot <b>heights</b> and <b>lengths</b>.',1)}
+    function tapSpk(){if(!all()){say(msg,'Tap <b>each bird</b> first to hear its call.',1);return}
+      if(mys<0)mys=RD[ok];play(B[mys]);draw();say(msg,'Who’s calling? Check the dots and tap the bird.')}
+    drag(svg,function(t,p){
+      if(done||t!=='down')return;
+      if(dist(p,SP)<28){tapSpk();return}
+      var best=-1,bd2=30;B.forEach(function(b,k){var d=dist(p,{x:b.x,y:b.y});if(d<bd2){bd2=d;best=k}});
+      if(best>=0)tapBird(best);
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Three birds. Enter completes the quiz.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();heard={0:1,1:1,2:1};ok=4;mys=-1;done=true;draw();lvDone(area,i,l,msg,'All 4 right!')}});
+    later(function(){if(!done&&!heard[0]&&!heard[1]&&!heard[2])say(msg,'Tap a <b>bird</b> to hear it and see the <b>dots</b> below.')},8000);
+  },
+
+  /* 第 5 關：用wooden mallet敲Trunk，找出 2 個hollow的地方 */
+  knock:function(area,i,l){
+    var HO=[{x:138,y:58,f:0},{x:190,y:128,f:0}],marks=[],miss=0,done=false,tms=[];
+    loops.push(function(){tms.forEach(clearTimeout)});
+    function inTrunk(p){if(p.y<4||p.y>176)return false;var w=60+(p.y>140?(p.y-140)*.7:0);return Math.abs(p.x-160)<w}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E4EED8"><rect x="-400" y="176" width="1200" height="80" fill="#9CBC78"/>'+crown(40,20,60,30,'#6EA850','#5A9440',3)+crown(280,24,60,30,'#6EA850','#5A9440',4)+
+      '<path d="M100 -10L100 140Q96 166 72 178H248Q224 166 220 140L220 -10Z" fill="'+BARK+'" stroke="'+BARKD+'" stroke-width="2"/>';
+    var r0=rnd(15);for(var q=0;q<9;q++){var x=110+q*12+(r0()-.5)*4;s+='<path d="M'+f1(x)+' 0Q'+f1(x+(r0()-.5)*10)+' 70 '+f1(x+(r0()-.5)*6)+' 170" stroke="'+BARKD+'" stroke-width="1.6" fill="none" opacity=".7"/>'}
+    s+='<ellipse cx="178" cy="40" rx="5" ry="8" fill="'+BARKD+'"/><ellipse cx="124" cy="150" rx="6" ry="4" fill="'+BARKD+'"/><g id="mk"></g><g id="fx"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),mk=svg.querySelector('#mk'),fx=svg.querySelector('#fx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';marks.slice(-40).forEach(function(m){h+='<circle cx="'+f1(m.x)+'" cy="'+f1(m.y)+'" r="3" fill="#E8D8B8" opacity=".75"/>'});
+      HO.forEach(function(o){if(o.f)h+='<circle cx="'+o.x+'" cy="'+o.y+'" r="20" fill="#3A2818" fill-opacity=".35" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="5 4"/><text x="'+o.x+'" y="'+(o.y+5)+'" font-size="14" font-weight="900" fill="#FFF8EC" text-anchor="middle">hollow</text>';
+        else if(o.hint)h+='<circle cx="'+o.x+'" cy="'+o.y+'" r="26" fill="none" stroke="#FFF8EC" stroke-width="1.6" stroke-dasharray="3 5" opacity=".8"/>'});
+      mk.innerHTML=h;bar.style.width=(HO.filter(function(o){return o.f}).length/2*100)+'%'}
+    draw();
+    function pop(p,t,c,big){var g=document.createElementNS(NS,'g');
+      g.innerHTML='<g transform="translate('+f1(p.x+16)+' '+f1(p.y-14)+') rotate(-30)"><path d="M0 0L14 16" stroke="#8A6A3A" stroke-width="3" stroke-linecap="round"/><rect x="-9" y="-6" width="16" height="9" rx="2" fill="#C89A5A" stroke="#7A5A30" stroke-width="1"/></g><text x="'+f1(p.x)+'" y="'+f1(p.y-22)+'" font-size="'+(big?17:15)+'" font-weight="900" fill="'+c+'" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+t+'</text>';
+      fx.appendChild(g);tms.push(setTimeout(function(){g.remove()},700))}
+    drag(svg,function(t,p){
+      if(done||t!=='down')return;
+      if(!inTrunk(p)){say(msg,'Tap the <b>trunk</b>.',1);return}
+      var o=null;HO.forEach(function(h){if(dist(p,h)<22)o=h});
+      if(o&&o.f){pop(p,'Thump','#DB2E27');say(msg,'You found this one. Try another spot.');return}
+      if(o){o.f=1;o.hint=0;pop(p,'Thump','#DB2E27',1);beep(170,0,.5,'sine',.4,110);beep(260,0,.3,'sine',.15,180);draw();
+        var n=HO.filter(function(h){return h.f}).length;
+        if(n>=2){done=true;lvDone(area,i,l,msg,'<b>Thump!</b> Both hollow spots found!');return}
+        say(msg,'<b>Thump!</b> Low and <b>hollow</b>. One left.');return}
+      marks.push(p);miss++;pop(p,'Tap tap!','#5A3E28');beep(950,0,.05,'triangle',.3);beep(1400,.05,.04,'triangle',.2);draw();
+      if(miss===10)say(msg,'<b>Tap tap!</b> Solid wood. Try <b>row by row</b> from top to bottom.');
+      else if(miss>=18&&!HO.some(function(h){return h.hint})){var h=HO.filter(function(q){return !q.f})[0];h.hint=1;draw();say(msg,'Try inside the white dotted circle, says the doctor.')}
+      else say(msg,'<b>Tap tap!</b> Clear and firm. Healthy wood.')
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Trunk. Enter finds the hollows.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();HO.forEach(function(h){h.f=1});done=true;draw();lvDone(area,i,l,msg,'Found both hollows!')}});
+    later(function(){if(!done&&!miss&&!HO.some(function(h){return h.f}))say(msg,'<b>Tap the trunk</b>. Listen or read. <b>Tap tap</b> means solid wood. <b>Thump</b> means hollow.')},8000);
+  },
+
+  /* 第 6 關：從Trunk拉 3 條繩子到stakes，要往三個方向分開 */
+  rope:function(area,i,l){
+    var CX=160,CY=95,on=false,fp=null,done=false,busy=false,tilt={x:0,y:0},wind='',tms=[];
+    loops.push(function(){tms.forEach(clearTimeout)});
+    var ST=[270,320,20,100,160,215].map(function(a){var r=a*Math.PI/180;return {x:CX+108*Math.cos(r),y:CY+68*Math.sin(r),u:false}});
+    ST.forEach(function(s){s.a=(Math.atan2(s.y-CY,s.x-CX)*180/Math.PI+360)%360});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#D8E8C0"><rect x="-400" y="184" width="1200" height="80" fill="#C8DCA8"/>';
+    var r0=rnd(21);for(var q=0;q<30;q++)s+='<path d="M'+f1(r0()*320)+' '+f1(r0()*180)+'l2 -5l2 5" stroke="#A8C890" stroke-width="1.4" fill="none"/>';
+    s+='<g id="rp"></g><g id="tree"></g><g id="stk"></g><g id="wd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rp=svg.querySelector('#rp'),wd=svg.querySelector('#wd'),tree=svg.querySelector('#tree'),stk=svg.querySelector('#stk');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function used(){return ST.filter(function(s){return s.u})}
+    function draw(){var h='',T={x:CX+tilt.x,y:CY+tilt.y};
+      used().forEach(function(s){h+='<path d="M'+f1(T.x)+' '+f1(T.y)+'L'+f1(s.x)+' '+f1(s.y)+'" stroke="#8A7040" stroke-width="5" stroke-linecap="round"/><path d="M'+f1(T.x)+' '+f1(T.y)+'L'+f1(s.x)+' '+f1(s.y)+'" stroke="#E8D8A8" stroke-width="2.6" stroke-linecap="round"/>'});
+      if(on&&fp)h+='<path d="M'+CX+' '+CY+'L'+f1(fp.x)+' '+f1(fp.y)+'" stroke="#E8D8A8" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"/>';
+      rp.innerHTML=h;
+      tree.innerHTML='<circle cx="'+f1(T.x)+'" cy="'+f1(T.y)+'" r="34" fill="#7EB85A" opacity=".55"/>'+[0,1,2,3,4,5].map(function(k){var a=k/6*6.283;return '<circle cx="'+f1(T.x+Math.cos(a)*20)+'" cy="'+f1(T.y+Math.sin(a)*20)+'" r="12" fill="#6EA84C" opacity=".6"/>'}).join('')+'<circle cx="'+CX+'" cy="'+CY+'" r="8" fill="'+BARK+'" stroke="'+BARKD+'" stroke-width="1.6"/>';
+      stk.innerHTML=ST.map(function(s){return '<g transform="translate('+f1(s.x)+' '+f1(s.y)+')"><rect x="-11" y="-11" width="22" height="22" rx="3" fill="#A8804A" stroke="'+(s.u?'#DB2E27':'#6A4A2A')+'" stroke-width="'+(s.u?2.4:1.4)+'"/><circle r="5" fill="#C8A06A"/></g>'}).join('');
+      wd.innerHTML=wind;bar.style.width=(done?100:used().length/3*95)+'%'}
+    draw();
+    function arrowFrom(a){var r=a*Math.PI/180,x1=CX+Math.cos(r)*150,y1=CY+Math.sin(r)*96,x2=CX+Math.cos(r)*56,y2=CY+Math.sin(r)*40,ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI;
+      return '<g opacity=".85"><path d="M'+f1(x1)+' '+f1(y1)+'L'+f1(x2)+' '+f1(y2)+'" stroke="#6EC3DD" stroke-width="6" stroke-linecap="round"/><path d="M0 -9L14 0L0 9Z" fill="#6EC3DD" transform="translate('+f1(x2)+' '+f1(y2)+') rotate('+f1(ang)+')"/><text x="'+f1(x1+(x2-x1)*.35)+'" y="'+f1(y1+(y2-y1)*.35-8)+'" font-size="14" font-weight="700" fill="#2E7A98" text-anchor="middle" stroke="#FFF8EC" stroke-width="3" paint-order="stroke">Wind</text></g>'}
+    function later2(fn,ms){tms.push(setTimeout(fn,reduce?0:ms))}
+    function test(){var A=used().map(function(s){return s.a}).sort(function(a,b){return a-b}),best=0,mid=0;
+      A.forEach(function(a,k){var n=A[(k+1)%A.length],g=n-a;if(g<=0)g+=360;if(g>best){best=g;mid=(a+g/2)%360}});
+      busy=true;
+      if(best>170){var from=(mid+180)%360,r=mid*Math.PI/180;wind=arrowFrom(from);tilt={x:Math.cos(r)*26,y:Math.sin(r)*18};draw();
+        say(msg,'It leans where there’s <b>no rope</b>! Tap one of the <b>stakes</b> and tie in a new direction.',1);
+        later2(function(){tilt={x:0,y:0};wind='';busy=false;draw()},1500);return}
+      var D=A.map(function(a){return (a+180)%360}),k=0;
+      (function blow(){if(k>=D.length){wind='';tilt={x:0,y:0};done=true;busy=false;draw();lvDone(area,i,l,msg,'Three winds and the tree <b>stands firm</b>!');return}
+        var r=(D[k]+180)*Math.PI/180;wind=arrowFrom(D[k]);tilt={x:Math.cos(r)*3,y:Math.sin(r)*2};draw();say(msg,'Here comes the wind… It holds!');k++;later2(blow,700)})();
+    }
+    drag(svg,function(t,p){
+      if(done||busy)return;
+      if(t==='down'){
+        if(Math.hypot(p.x-CX,p.y-CY)<28){if(used().length>=3){say(msg,'Already 3 ropes. Tap one of the <b>stakes</b> to undo.',1);return}on=true;fp=p;draw();return}
+        var s0=null;ST.forEach(function(s){if(s.u&&dist(p,s)<24)s0=s});
+        if(s0){s0.u=false;draw();say(msg,'One rope off. Drag from the <b>trunk</b> to another stake.');return}
+        say(msg,'Start at the <b>trunk</b> in the middle and drag to a stake.',1);return}
+      if(t==='move'&&on){fp=p;draw();return}
+      if(t==='up'&&on){on=false;fp=null;var s1=null,bd=26;ST.forEach(function(s){var d=dist(p,s);if(!s.u&&d<bd){bd=d;s1=s}});
+        if(!s1){draw();say(msg,'Let go on one of the <b>stakes</b>.',1);return}
+        s1.u=true;draw();var n=used().length;
+        if(n<3)say(msg,'Tied: <b>'+n+'</b>. Just '+(3-n)+' left.');else test()}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Young tree. Enter ties the ropes.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!busy){e.preventDefault();ST.forEach(function(s,k){s.u=k%2===0});draw();test()}});
+    later(function(){if(!done&&!used().length)say(msg,'Hold the <b>trunk</b> and drag to one of the <b>stakes</b>. Let go to tie a rope.')},8000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

@@ -221,10 +221,34 @@ b{font-weight:700;color:var(--ink)}
 .filters .sub[hidden]{display:none}
 .filters .sub button{min-height:38px;padding:0 14px;border-width:1.5px;border-color:#E2D3BA;font-size:14px;color:var(--ink2,#5A4E48)}
 .filters .sub button[aria-pressed="true"]{background:#F3E8D6;border-color:var(--maroon);color:var(--maroon)}
-.ghead{margin-top:40px}
-.ghead h2{margin:0;font:900 26px/1.25 'Noto Serif JP',serif;color:var(--maroon)}
-.ghead p{margin:4px 0 0;font-size:14px;font-weight:700;color:var(--muted)}
-.ghead+.theme{border-top:0;margin-top:0;padding-top:12px}
+.acc{margin-top:28px;padding-top:26px;border-top:1px solid var(--line)}
+.acc .head h2{margin:6px 0 8px;font:900 24px/1.3 'Noto Serif JP',serif}
+.ghead{display:flex;align-items:center;gap:10px;width:100%;min-height:68px;padding:10px 2px;border:0;border-bottom:1.5px solid var(--line);background:none;color:var(--ink,#2A2020);font:700 20px var(--f);text-align:left;cursor:pointer;scroll-margin-top:118px;-webkit-tap-highlight-color:transparent}
+.ghead span{margin-left:auto;font-size:14px;font-weight:400;color:var(--muted)}
+.ghead i{flex:none;width:11px;height:11px;margin:0 8px 0 4px;border-right:2.5px solid var(--red,#DB2E27);border-bottom:2.5px solid var(--red,#DB2E27);transform:rotate(-45deg);transition:transform .2s}
+.ghead[aria-expanded="true"]{color:var(--red,#DB2E27);border-bottom-color:transparent}
+.ghead[aria-expanded="true"] i{transform:translateY(-3px) rotate(45deg)}
+.ghead:focus-visible,.tiles button:focus-visible,.found button:focus-visible{outline:3px solid var(--maroon);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:2px 0 18px;border-bottom:1.5px solid var(--line);scroll-margin-top:118px}
+.tiles button{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:112px;padding:12px 4px 10px;border-radius:22px;border:1.5px solid var(--line);background:#FFFDF8;color:var(--ink,#2A2020);font:700 16px var(--f);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tiles .pic{width:60px;height:60px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #F3E8D6}
+.tiles .pic svg,.found .pic svg{display:block;width:100%;height:100%}
+.tiles small{position:absolute;top:7px;right:11px;font-size:13px;font-weight:400;color:var(--muted)}
+.tiles button[aria-pressed="true"]{border:2.5px solid var(--red,#DB2E27);background:#FFF3F0;color:var(--red,#DB2E27)}
+.slot{padding:4px 0 14px;border-bottom:1.5px solid var(--line)}
+.app .slot .theme{margin-top:0;padding-top:14px;border-top:0}
+.app .slot .theme .by,.app .slot .theme h2,.app .slot .arrows{display:none}
+.app .slot .theme .lead,.app .slot .theme .small-map,.app .slot .theme .mapnote{display:block}
+.app .slot .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible;scroll-snap-type:none;margin:0;padding:6px 0 10px}
+.app .slot .games .game{width:auto}
+.find{margin-top:26px}
+.find input{width:100%;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#FFFDF8;font:400 16px var(--f);color:var(--ink,#2A2020)}
+.find input::placeholder{color:var(--muted)}
+.found{margin-top:10px}.found p{margin:8px 4px;color:var(--muted);font-size:15px}
+.found button{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 6px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font:900 18px 'Noto Serif JP',serif;color:var(--ink,#2A2020);cursor:pointer}
+.found .pic{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden}
+.found small{display:block;font:700 12px var(--f);color:var(--red,#DB2E27)}
+@media (min-width:700px){.tiles{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.app .slot .games{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.find input{max-width:420px}}
 .filters button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--gold);background:#FFFDF8;color:var(--maroon);font:700 15px var(--f);cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--maroon);border-color:var(--maroon);color:#fff}
 .app .theme{margin-top:6px;padding-top:22px}
@@ -352,15 +376,530 @@ rt{font-size:.5em;font-weight:400;letter-spacing:0}
   <!-- 推薦路線那一排（由 工具/更新遊戲清單.py 從 遊戲清單.json 的 routes 產生，不要手改；「全部」時放在「○ 月推薦」下面） -->
   <!--自動產生:路線卡:開始-->
   <!--自動產生:路線卡:結束-->
+  <section class="theme" id="wutiaogang" aria-label="五条港">
+    <div class="themehead">
+      <div class="head">
+        <p class="by">テーマ・五条港</p>
+        <!--自動產生:主題:wutiaogang:開始-->
+        <h2>運河をえらんで、<br>むかしの町へこぎだそう</h2>
+        <p class="lead">清の時代（日本の江戸時代ごろ）、台南の古い町<b>府城</b>の西がわには、小さな川のような5本の水路がありました。これを<b>五条港</b>といいます。船は海から町の中までこいで入り、<b>布や薬、杉の木、さとう</b>を運びました。</p>
+        <!--自動產生:主題:wutiaogang:結束-->
+      </div>
+      <div>
+        <div class="mapbox small-map">
+        <svg viewBox="0 0 300 300" role="img" aria-label="五条港のイメージ図：北から新港墘港、佛頭港、南勢港、南河港、安海港。港の名前をタップするとゲームにとびます">
+          <rect width="300" height="300" fill="#A9D8E6"/>
+          <path d="M118 0H300V300H110C118 262 104 230 114 196C122 166 106 140 116 110C122 80 106 40 118 0Z" fill="#F6E9D4"/>
+          <text x="40" y="118" font-size="12" fill="#3E7F95" font-family="Noto Sans JP,Hiragino Sans,sans-serif">台江</text>
+          <text x="34" y="134" font-size="11" fill="#3E7F95" font-family="Noto Sans JP,Hiragino Sans,sans-serif">安平へ</text>
+          <text x="214" y="54" font-size="14" fill="#6C2024" font-family="Noto Serif JP,serif" font-weight="900">府城</text>
+          <path d="M20 150H114" stroke="#6EC3DD" stroke-width="10" stroke-linecap="round"/>
+          <g font-family="Noto Sans JP,Hiragino Sans,sans-serif" font-size="13" fill="#2A2020">
+            <a href="#xingang" aria-label="新港墘港：城門ミッション"><path d="M114 150C150 110 168 86 196 80" fill="none" stroke="#6EC3DD" stroke-width="7" stroke-linecap="round"/><circle cx="198" cy="80" r="7" fill="#DB2E27"/><text x="211" y="85">新港墘港</text></a>
+            <a href="#fotou" aria-label="佛頭港：杉の木はこびミッション"><path d="M114 150C150 126 170 116 196 115" fill="none" stroke="#6EC3DD" stroke-width="7" stroke-linecap="round"/><circle cx="198" cy="115" r="7" fill="#DB2E27"/><text x="211" y="120">佛頭港</text></a>
+            <a href="#nanshi" aria-label="南勢港：荷物はこびミッション"><path d="M114 150H196" fill="none" stroke="#6EC3DD" stroke-width="7" stroke-linecap="round"/><circle cx="198" cy="150" r="7" fill="#DB2E27"/><text x="211" y="155">南勢港</text></a>
+            <a href="#nanhe" aria-label="南河港：お役人おむかえミッション"><path d="M114 150C150 174 170 184 196 185" fill="none" stroke="#6EC3DD" stroke-width="7" stroke-linecap="round"/><circle cx="198" cy="185" r="7" fill="#DB2E27"/><text x="211" y="190">南河港</text></a>
+            <a href="#anhai" aria-label="安海港：さとう船ミッション"><path d="M114 150C150 190 168 214 196 220" fill="none" stroke="#6EC3DD" stroke-width="7" stroke-linecap="round"/><circle cx="198" cy="220" r="7" fill="#DB2E27"/><text x="211" y="225">安海港</text></a>
+          </g>
+          <g transform="translate(66 190)"><path d="M-18 8H18L12 18H-12Z" fill="#6C2024"/><path d="M0 8V-16L14 4Z" fill="#FFFFFF"/></g>
+        </svg>
+        </div>
+        <p class="mapnote" style="margin-top:18px">港の名前をタップすると、ゲームにとべます。</p>
+      </div>
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:wutiaogang:開始-->
+  <section class="games" aria-label="五条港のゲーム（北から南へ）">
+    <article class="game" id="xingang" data-months="" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEFF3"/><rect y="66" width="88" height="22" fill="#E9D7B8"/><path d="M18 66V46H70V66H52V56A8 8 0 0 0 36 56V66Z" fill="#E6DFCC"/><circle cx="26" cy="58" r="1.6" fill="#C9BFA6"/><circle cx="62" cy="52" r="1.6" fill="#C9BFA6"/><path d="M18 46V30H70V46Z" fill="#FFFFFF"/><g fill="#FFFFFF"><rect x="18" y="24" width="7" height="6"/><rect x="29" y="24" width="7" height="6"/><rect x="40" y="24" width="7" height="6"/><rect x="52" y="24" width="7" height="6"/><rect x="63" y="24" width="7" height="6"/></g><rect x="36" y="34" width="16" height="6" fill="#BD9558"/></svg></div>
+      <p class="kick">五条港・新港墘港</p>
+      <h3>城門ミッション</h3>
+      <a class="play" href="xingang.html">あそぶ</a>
+      <p class="about"><b>新しい水路</b>をほったり、<b>下肥</b>（人のうんちのこやし）を運んだり、<b>赤い光</b>について<b>媽祖楼</b>（海の女神・媽祖のお宮）までこいだり。さいごは、いまも通れる清の時代の城門<b>兌悦門</b>をくぐります。</p>
+<p class="meta"><span class="chip" data-progress="tainan-xingang" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="fotou" data-months="" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEFF3"/><rect y="62" width="88" height="26" fill="#9ED3E3"/><path d="M12 56H76L68 70H20Z" fill="#6C2024"/><rect x="18" y="44" width="52" height="12" rx="6" fill="#D9A066"/><rect x="24" y="32" width="46" height="12" rx="6" fill="#D9A066"/><rect x="30" y="20" width="34" height="12" rx="6" fill="#D9A066"/><g fill="#F3D3A0"><circle cx="64" cy="50" r="4"/><circle cx="64" cy="38" r="4"/><circle cx="58" cy="26" r="4"/></g></svg></div>
+      <p class="kick">五条港・佛頭港</p>
+      <h3>杉の木はこびミッション</h3>
+      <a class="play" href="fotou.html">あそぶ</a>
+      <p class="about">中国の<b>福州</b>から来た<b>杉の木</b>を小船にのせて、佛頭港へ。<b>ドラゴンボート</b>のようにこいだり、みんなで<b>公平に分けたり</b>して、材木屋さんの木を正しい場所へとどけよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-fotou" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="nanshi" data-months="" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEFF3"/><rect y="62" width="88" height="26" fill="#9ED3E3"/><path d="M14 56H74L66 70H22Z" fill="#DB2E27"/><circle cx="24" cy="62" r="2.5" fill="#FFFFFF"/><rect x="28" y="34" width="26" height="22" rx="4" fill="#E9B872"/><path d="M60 56V18L76 50Z" fill="#FFFFFF"/></svg></div>
+      <p class="kick">五条港・南勢港</p>
+      <h3>荷物はこびミッション</h3>
+      <a class="play" href="nanshi.html">あそぶ</a>
+      <p class="about">大きな帆船が海の向こうから来たよ！<b>布と薬</b>を小船につみかえて、<b>水仙宮</b>（水の神さまのお宮）までこいでいこう。</p>
+<p class="meta"><span class="chip" data-progress="wtg-nanshi-cute" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="nanhe" data-months="" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEFF3"/><rect y="62" width="88" height="26" fill="#9ED3E3"/><path d="M12 56H76L68 70H20Z" fill="#B5794A"/><path d="M30 56V18H52L56 56Z" fill="#FFFFFF"/><path d="M40 18V8H56V16H40" fill="#DB2E27"/><path d="M16 30Q26 24 22 18M12 40Q22 36 20 30" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+      <p class="kick">五条港・南河港</p>
+      <h3>お役人おむかえミッション</h3>
+      <a class="play" href="nanhe.html">あそぶ</a>
+      <p class="about">新しいお役人が船でやって来た！風をふかせて岸につけ、<b>接官亭石坊</b>（お役人をむかえる石の門）へ道案内。台南の<b>16歳の成人式</b>「做十六歳」も知って、さいごは<b>大井頭</b>（大きな井戸）で水をくもう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-nanhe" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="anhai" data-months="" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEFF3"/><rect y="62" width="88" height="26" fill="#9ED3E3"/><path d="M12 56H76L68 70H20Z" fill="#6C2024"/><path d="M22 56Q19 42 26 38L28 34H38L40 38Q47 42 44 56Z" fill="#EFDDB8"/><path d="M44 56Q41 42 48 38L50 34H60L62 38Q69 42 66 56Z" fill="#EFDDB8"/><path d="M33 36Q30 24 36 20L38 16H48L50 20Q56 24 53 36Z" fill="#E4CC9C"/></svg></div>
+      <p class="kick">五条港・安海港</p>
+      <h3>さとう船ミッション</h3>
+      <a class="play" href="anhai.html">あそぶ</a>
+      <p class="about">ふくろづめの<b>さとう</b>を船につみこみ、<b>3本の小さな水路</b>をつなぎ、<b>ポエ</b>（神さまに聞く三日月形の木）をなげて、<b>砂州</b>をよけながら<b>安平</b>までとどけよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-anhai" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:wutiaogang:結束-->
 
+  <section class="theme" id="guji" aria-label="史跡">
+    <div class="head">
+      <p class="by">テーマ・史跡</p>
+      <!--自動產生:主題:guji:開始-->
+      <h2>史跡に入って、<br>ずっとむかしへ</h2>
+      <p class="lead">台南には<b>史跡</b>がいっぱい。約400年前、<b>オランダ人</b>が安平の砂州に建てた<b>ゼーランディア城</b>が今の<b>安平古堡</b>だよ。案内人と一年中楽しめるよ。</p>
+      <!--自動產生:主題:guji:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:guji:開始-->
+  <section class="games" aria-label="史跡のゲーム">
+    <article class="game" id="anping" data-months="" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EAF2F4"/><rect y="66" width="88" height="22" fill="#D8CDB4"/><path d="M8 50H80V68H8Z" fill="#F4EFE6" stroke="#B8A890" stroke-width="1"/><path d="M8 50V45H14V50M20 50V45H26V50M32 50V45H38V50M50 50V45H56V50M62 50V45H68V50M74 50V45H80V50" fill="#F4EFE6" stroke="#B8A890" stroke-width="1"/><rect x="36" y="22" width="16" height="30" fill="#F4EFE6" stroke="#B8A890" stroke-width="1"/><rect x="41" y="30" width="6" height="8" fill="#8AA6B8"/><path d="M33 22L44 6L55 22Z" fill="#C8483A" stroke="#8A2A20" stroke-width="1"/><rect x="58" y="58" width="26" height="10" fill="#B8573E"/><path d="M58 63H84M64 58V63M72 58V63M80 58V63M68 63V68M76 63V68" stroke="#E8C8A8" stroke-width=".7"/><path d="M62 58Q60 64 63 68M74 58Q72 64 75 68" stroke="#6E5A3A" stroke-width="1.6" fill="none"/></svg></div>
+      <p class="kick">史跡・安平古堡</p>
+      <h3>古堡ミッション</h3>
+      <a class="play" href="anping.html">あそぶ</a>
+      <p class="about">古堡のボランティアのおじさんと、400年前へ。<b>砂州</b>の上にゼーランディア城のかたちをかこみ、材料をキャッチして<b>しっくい</b>をつくり、倉庫で箱をおそう。清の兵士がレンガを運んで<b>億載金城</b>をたてるのを見て、ガジュマルの根を<b>南の城壁</b>にのばし、さいごは<b>剣獅</b>（剣をくわえた、シーサーのような魔よけ）を自分の門にもどします。</p>
+<p class="meta"><span class="chip" data-progress="tainan-anping" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="chihkan" data-months="" data-added="2026-10-25">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F2EADA"/><rect y="70" width="88" height="18" fill="#C8B898"/><rect x="8" y="56" width="72" height="16" fill="#C0603A" stroke="#8A3E24" stroke-width="1.2"/><path d="M36 72V64Q44 56 52 64V72" fill="#5A3020"/><g stroke="#9A2A1E" stroke-width="3"><path d="M24 56V34M36 56V34M52 56V34M64 56V34"/></g><rect x="20" y="30" width="48" height="5" fill="#D8A040"/><path d="M6 30Q16 29 22 20H66Q72 29 82 30L84 26Q72 25 66 14H22Q16 25 4 26Z" fill="#B8402E" stroke="#7A2418" stroke-width="1"/><circle cx="74" cy="12" r="6" fill="#F08A40"/></svg></div>
+      <p class="kick">史跡・中西区の赤崁楼</p>
+      <h3>赤崁楼ミッション</h3>
+      <a class="play" href="chihkan.html">あそぶ</a>
+      <p class="about">案内人と<b>赤崁楼</b>へ。布15反と土地を交換し、台江の夕日を見よう。楼閣を建てて、9匹の石の亀に石碑をのせ、ひびを直そう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-chihkan" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="confucius" data-months="" data-added="2026-10-25">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F4EEE0"/><rect y="72" width="88" height="16" fill="#C8B898"/><rect x="14" y="44" width="60" height="28" fill="#C8402E" stroke="#8A2A1E" stroke-width="1.2"/><path d="M4 46Q14 44 18 34H70Q74 44 84 46L86 40Q74 38 70 26H18Q14 38 2 40Z" fill="#7A6A5A" stroke="#4A3A2E" stroke-width="1"/><rect x="38" y="56" width="12" height="16" fill="#5A2A1E"/><rect x="24" y="12" width="40" height="14" fill="#2A2020" stroke="#D8A040" stroke-width="1.6"/><text x="44" y="23" font-size="9" font-weight="700" fill="#D8A040" text-anchor="middle">全台首学</text></svg></div>
+      <p class="kick">史跡・中西区の台南孔子廟</p>
+      <h3>孔子廟ミッション</h3>
+      <a class="play" href="confucius.html">あそぶ</a>
+      <p class="about">先生と<b>全台首学</b>へ。学校と廟を分け、大成殿の柱を移し、皇帝の扁額を読もう。朝5時の祭典や朱砂の印、そろばんにも挑戦！</p>
+<p class="meta"><span class="chip" data-progress="tainan-confucius" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="wumiao" data-months="" data-added="2026-10-26">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F4EEE0"/><rect y="72" width="88" height="16" fill="#C8B898"/><path d="M4 72V44Q12 34 20 42Q28 32 36 42Q44 32 52 42Q60 32 68 42Q76 34 84 44V72Z" fill="#C8402E" stroke="#8A2A1E" stroke-width="1.2"/><rect x="30" y="46" width="28" height="26" fill="#B8302A" stroke="#6A1A12" stroke-width="1.2"/><path d="M44 46V72" stroke="#6A1A12" stroke-width="1.2"/><g fill="#D8A040"><circle cx="34" cy="51" r="1.3"/><circle cx="39" cy="51" r="1.3"/><circle cx="49" cy="51" r="1.3"/><circle cx="54" cy="51" r="1.3"/><circle cx="34" cy="57" r="1.3"/><circle cx="39" cy="57" r="1.3"/><circle cx="49" cy="57" r="1.3"/><circle cx="54" cy="57" r="1.3"/><circle cx="34" cy="63" r="1.3"/><circle cx="39" cy="63" r="1.3"/><circle cx="49" cy="63" r="1.3"/><circle cx="54" cy="63" r="1.3"/></g><circle cx="44" cy="22" r="12" fill="#8A8A84" stroke="#5A5A54" stroke-width="1.6"/><text x="44" y="21" font-size="8" font-weight="900" fill="#fff" text-anchor="middle">武</text><text x="44" y="30" font-size="8" font-weight="900" fill="#fff" text-anchor="middle">廟</text></svg></div>
+      <p class="kick">史跡・中西区の祀典武廟</p>
+      <h3>武廟ミッション</h3>
+      <a class="play" href="wumiao.html">あそぶ</a>
+      <p class="about">ボランティアさんと<b>祀典武廟</b>へ。<b>長さ66メートルの赤い壁</b>はバス何台分かな？瓦の文字を見つけ、赤兎馬に草をあげよう。梅の古木に花を咲かせ、お供えも並べよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-wumiao" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="eternal" data-months="" data-added="2026-10-25">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#7EB8D6"/><circle cx="44" cy="44" r="38" fill="#EED9A4"/><path d="M30 26L44 10L58 26L74 30L62 44L74 58L58 62L44 78L30 62L14 58L26 44L14 30Z" fill="#9CB878" stroke="#8A3E24" stroke-width="2.4" stroke-linejoin="round"/><path d="M36 44L54 38V42L36 48Z" fill="#3A3A40"/><circle cx="38" cy="48" r="3" fill="#8A5A3A"/><circle cx="44" cy="44" r="38" fill="none" stroke="#5A9AC0" stroke-width="5"/></svg></div>
+      <p class="kick">史跡・安平の億載金城</p>
+      <h3>砲台ミッション</h3>
+      <a class="play" href="eternal.html">あそぶ</a>
+      <p class="about"><b>億載金城</b>の四すみをとがらせ、堀に木の橋をかけよう。海に向けた5門の大砲、砲口からの装填、古い砲の内側に残る溝。砲台を建てたのは何番目の島かな？</p>
+<p class="meta"><span class="chip" data-progress="tainan-eternal" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="feiyan" data-months="" data-added="2026-10-31">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E4E8CC"/><rect y="70" width="88" height="18" fill="#C8BC98"/><rect x="66" y="38" width="6" height="32" fill="#8A6A4A"/><circle cx="72" cy="32" r="14" fill="#5E8A4E"/><circle cx="68" cy="28" r="13" fill="#7FA866"/><rect x="14" y="44" width="52" height="26" fill="#B8866A" stroke="#946450" stroke-width="1.4"/><path d="M14 52H66M14 60H66" stroke="#946450" stroke-width=".7"/><rect x="10" y="36" width="60" height="9" rx="2" fill="#8E8C88" stroke="#6A6864" stroke-width="1.4"/><rect x="22" y="50" width="9" height="8" fill="#5A5450"/><rect x="50" y="50" width="9" height="8" fill="#5A5450"/><rect x="36" y="54" width="9" height="16" fill="#4A4644"/><g transform="translate(30 18) rotate(-30)"><path d="M0 -12Q2 -10 2 -6V-2L13 2V5L2 3V8L5 10V12L0 11L-5 12V10L-2 8V3L-13 5V2L-2 -2V-6Q-2 -10 0 -12Z" fill="#fff" stroke="#5A6A78" stroke-width="1.2" stroke-linejoin="round"/></g></svg></div>
+      <p class="kick">歴史的建造物・永康の飛雁新村</p>
+      <h3>飛雁新村ミッション</h3>
+      <a class="play" href="feiyan.html">あそぶ</a>
+      <p class="about"><b>飛雁新村</b>の<b>ループアンテナ</b>を回し、飛行機に電波の来る方向を教えよう。厚い壁と防爆扉や窓を取り付け、昔のかけらを見つけたら工事を止めて専門家に知らせよう。大きな木をよけて囲いも作ろう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-feiyan" data-levels="4" hidden></span></p>
+    </article>
+    <article class="game" id="zhouting" data-months="" data-added="2026-11-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEAF0"/><rect y="68" width="88" height="20" fill="#DDD2BE"/><path d="M8 47L13 36L22 31H66L75 36L80 47Z" fill="#C47A44" stroke="#8E5228" stroke-width="1.4"/><path d="M13 36H75" stroke="#8E5228" stroke-width="1"/><rect x="10" y="47" width="68" height="21" fill="#F1E8D8" stroke="#B8A88E" stroke-width="1.2"/><path d="M10 57H78" stroke="#B8A88E" stroke-width=".8"/><g fill="#7FA6B8"><rect x="14" y="49" width="4" height="6" rx="2"/><rect x="21" y="49" width="4" height="6" rx="2"/><rect x="14" y="59" width="4" height="7" rx="2"/><rect x="21" y="59" width="4" height="7" rx="2"/><rect x="63" y="49" width="4" height="6" rx="2"/><rect x="70" y="49" width="4" height="6" rx="2"/><rect x="63" y="59" width="4" height="7" rx="2"/><rect x="70" y="59" width="4" height="7" rx="2"/><rect x="41" y="49" width="6" height="6" rx="3"/></g><rect x="37" y="58" width="14" height="2" fill="#B8A88E"/><rect x="41" y="61" width="6" height="7" fill="#5A4034"/><rect x="29" y="30" width="7" height="38" fill="#F1E8D8" stroke="#B8A88E" stroke-width="1.2"/><rect x="52" y="30" width="7" height="38" fill="#F1E8D8" stroke="#B8A88E" stroke-width="1.2"/><path d="M28 31A4.5 4.5 0 0 1 37 31Z" fill="#C47A44" stroke="#8E5228" stroke-width="1"/><path d="M51 31A4.5 4.5 0 0 1 60 31Z" fill="#C47A44" stroke="#8E5228" stroke-width="1"/><path d="M32.5 26.5V23M55.5 26.5V23" stroke="#8E5228" stroke-width="1.2"/></svg></div>
+      <p class="kick">史跡・国立台湾文学館</p>
+      <h3>州庁ミッション</h3>
+      <a class="play" href="zhouting.html">あそぶ</a>
+      <p class="about"><b>台南州庁</b>はどうやって<b>国立台湾文学館</b>になったのかな？森山松之助の図面を重ね、屋根に銅瓦を敷こう。空襲で残った外壁に戦後の屋根をかけ、最後はマンサード屋根を元の位置へ。</p>
+<p class="meta"><span class="chip" data-progress="tainan-zhouting" data-levels="5" hidden></span></p>
+    </article>
+    <article class="game" id="hayashi" data-months="" data-added="2026-11-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F3ECE0"/><rect y="76" width="88" height="12" fill="#CFC6B8"/><rect x="18" y="26" width="52" height="50" fill="#EAD6B6" stroke="#9A7C58" stroke-width="1.4"/><rect x="15" y="23" width="58" height="4" fill="#C9AE88"/><rect x="30" y="13" width="28" height="11" fill="#EAD6B6" stroke="#9A7C58" stroke-width="1.2"/><g fill="#5E6E78"><rect x="23" y="31" width="7" height="7"/><rect x="34" y="31" width="7" height="7"/><rect x="47" y="31" width="7" height="7"/><rect x="58" y="31" width="7" height="7"/><rect x="23" y="42" width="7" height="7"/><rect x="34" y="42" width="7" height="7"/><rect x="47" y="42" width="7" height="7"/><rect x="58" y="42" width="7" height="7"/><rect x="23" y="53" width="7" height="7"/><rect x="34" y="53" width="7" height="7"/><rect x="47" y="53" width="7" height="7"/><rect x="58" y="53" width="7" height="7"/><rect x="35" y="16" width="6" height="5"/><rect x="47" y="16" width="6" height="5"/></g><rect x="37" y="64" width="14" height="12" fill="#6A4A34"/><rect x="31" y="58" width="26" height="5" rx="1" fill="#2A2020"/><g stroke="#B8B0A4"><path d="M63 23V13M69 23V13" stroke-width="2"/><path d="M60 12H72" stroke-width="2.4"/><path d="M62 15.5H70" stroke-width="1.4"/></g></svg></div>
+      <p class="kick">史跡・中西区の林百貨店</p>
+      <h3>林百貨ミッション</h3>
+      <a class="play" href="hayashi.html">あそぶ</a>
+      <p class="about">おじいちゃんと<b>林百貨店</b>の隠れた6階をさがそう。エレベーターでお客さんを案内し、屋上に鳥居を立てよう。弾痕に目印をつけ、看板を替え、足場を外したら再び開店！</p>
+<p class="meta"><span class="chip" data-progress="tainan-hayashi" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="tait" data-months="" data-added="2026-11-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEAF0"/><rect y="70" width="88" height="18" fill="#DCCFB4"/><path d="M8 34L16 25H64L72 34Z" fill="#8E8A84" stroke="#6A665F" stroke-width="1.2" stroke-linejoin="round"/><rect x="11" y="34" width="58" height="36" fill="#FBF9F4" stroke="#C9C0B0" stroke-width="1.2"/><path d="M11 52H69" stroke="#C9C0B0" stroke-width="1"/><g fill="#D8D0C2"><rect x="15" y="37" width="8" height="12"/><rect x="26" y="37" width="8" height="12"/><rect x="37" y="37" width="8" height="12"/><rect x="48" y="37" width="8" height="12"/><rect x="59" y="37" width="7" height="12"/></g><path d="M12 46H68" stroke="#5FA58A" stroke-width="3"/><g fill="#B9AF9E"><path d="M15 70V60A4 4 0 0 1 23 60V70Z"/><path d="M26 70V60A4 4 0 0 1 34 60V70Z"/><path d="M37 70V60A4 4 0 0 1 45 60V70Z"/><path d="M48 70V60A4 4 0 0 1 56 60V70Z"/><path d="M59 70V60A4 4 0 0 1 67 60V70Z"/></g><rect x="66" y="50" width="20" height="20" fill="#B8664A" stroke="#8A4A34" stroke-width="1"/><path d="M70 50Q68 60 71 70M80 50Q83 60 79 70" stroke="#8A6A4A" stroke-width="1.6" fill="none"/><ellipse cx="76" cy="44" rx="16" ry="10" fill="#5E8C4A"/><ellipse cx="70" cy="40" rx="8" ry="5" fill="#7BA85E"/></svg></div>
+      <p class="kick">史跡・安平の徳記洋行</p>
+      <h3>洋行ミッション</h3>
+      <a class="play" href="tait.html">あそぶ</a>
+      <p class="about"><b>徳記洋行</b>で砂糖、<b>樟脳</b>、お茶を小舟に積もう。白い洋館に半円アーチを作り、びんの手すりを直そう。裏の樹屋でガジュマルの種が壁に入る様子を見て、木道で木の上へ。</p>
+<p class="meta"><span class="chip" data-progress="tainan-tait" data-levels="5" hidden></span></p>
+    </article>
+    <article class="game" id="court" data-months="" data-added="2026-11-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEAF0"/><rect y="68" width="88" height="20" fill="#DDD2BE"/><path d="M6 48L10 40L15 37H73L78 40L82 48Z" fill="#6F7A80" stroke="#4E585E" stroke-width="1.2"/><rect x="8" y="48" width="72" height="20" fill="#F4EEE2" stroke="#B9AE9A" stroke-width="1.2"/><g fill="#7FA6B8"><rect x="44" y="51" width="4" height="7" rx="2"/><rect x="52" y="51" width="4" height="7" rx="2"/><rect x="60" y="51" width="4" height="7" rx="2"/><rect x="44" y="60" width="4" height="7" rx="2"/><rect x="52" y="60" width="4" height="7" rx="2"/><rect x="60" y="60" width="4" height="7" rx="2"/></g><rect x="21" y="25" width="14" height="12" fill="#F4EEE2" stroke="#B9AE9A" stroke-width="1.2"/><circle cx="25" cy="31" r="1.8" fill="#7FA6B8"/><circle cx="31" cy="31" r="1.8" fill="#7FA6B8"/><path d="M19 26A9 9 0 0 1 37 26Z" fill="#6F7A80" stroke="#4E585E" stroke-width="1.1"/><path d="M28 17V13" stroke="#4E585E" stroke-width="1.4"/><path d="M14 50L28 43L42 50Z" fill="#F4EEE2" stroke="#B9AE9A" stroke-width="1.1"/><g fill="#fff" stroke="#B9AE9A" stroke-width=".5"><rect x="16" y="50" width="2" height="18"/><rect x="19.5" y="50" width="2" height="18"/><rect x="23" y="50" width="2" height="18"/><rect x="26.5" y="50" width="2" height="18"/><rect x="30" y="50" width="2" height="18"/><rect x="33.5" y="50" width="2" height="18"/><rect x="37" y="50" width="2" height="18"/><rect x="40.5" y="50" width="2" height="18"/></g><rect x="68" y="56" width="8" height="12" rx="1" fill="#5A4034"/></svg></div>
+      <p class="kick">史跡・司法博物館</p>
+      <h3>裁判所ミッション</h3>
+      <a class="play" href="court.html">あそぶ</a>
+      <p class="about">職人さんと<b>1914年に完成した台南地方法院</b>へ。8本の柱を数え、ドームの8つの丸窓から光を入れ、キャットウォークを広げよう。塔の設計図はどこ？法服を着て法廷や拘置室ものぞこう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-court" data-levels="5" hidden></span></p>
+    </article>
+    <article class="game" id="koxinga" data-months="" data-added="2026-11-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EFE6D6"/><rect y="74" width="88" height="14" fill="#D8CCB8"/><rect x="18" y="44" width="52" height="30" fill="#F1E4CC" stroke="#9A7C58" stroke-width="1.4"/><path d="M10 44Q20 40 24 32H64Q68 40 78 44Z" fill="#C46A3A" stroke="#8A3A24" stroke-width="1.4"/><rect x="38" y="56" width="12" height="18" fill="#7A3A2A"/><rect x="24" y="44" width="4" height="30" fill="#B23A2E"/><rect x="60" y="44" width="4" height="30" fill="#B23A2E"/><rect x="33" y="47" width="22" height="6" fill="#2A2020" stroke="#BD9558" stroke-width="1"/><g fill="#B8B0A4" stroke="#7E766C" stroke-width=".8"><rect x="6" y="52" width="4" height="22"/><rect x="20" y="52" width="4" height="22" opacity="0"/><rect x="78" y="52" width="4" height="22"/></g><path d="M4 58H12M76 58H84" stroke="#7E766C" stroke-width="2"/></svg></div>
+      <p class="kick">祠・中西区の延平郡王祠</p>
+      <h3>郡王祠ミッション</h3>
+      <a class="play" href="koxinga.html">あそぶ</a>
+      <p class="about"><b>延平郡王祠</b>は何度も姿を変えたよ。鳥居を石の門に変え、文字の表から扁額の文字をさがそう。鉄筋を組んでコンクリートを流したら、そっと<b>太妃祠</b>へ。隣の博物館の看板も替えよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-koxinga" data-levels="5" hidden></span></p>
+    </article>
+    <article class="game" id="danammen" data-months="" data-added="2026-11-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEAF0"/><rect y="68" width="88" height="20" fill="#B7D08F"/><rect x="14" y="46" width="60" height="22" fill="#CFC6B6" stroke="#8E857A" stroke-width="1.2"/><path d="M14 53H74M14 60H74" stroke="#B5AA98" stroke-width=".8"/><path d="M39 68V58A5 5 0 0 1 49 58V68Z" fill="#4A3E36"/><rect x="23" y="38" width="42" height="8" fill="#F4EEE4" stroke="#B8A88E" stroke-width="1"/><path d="M26 39V46M33 39V46M40 39V46M48 39V46M55 39V46M62 39V46" stroke="#8E3E22" stroke-width="1.2"/><path d="M16 40Q22 39 25 34H63Q66 39 72 40Q68 38 65 38H23Q20 38 16 40Z" fill="#C8643A" stroke="#8E3E22" stroke-width="1"/><rect x="31" y="27" width="26" height="7" fill="#F4EEE4" stroke="#B8A88E" stroke-width="1"/><path d="M24 29Q29 28 32 22H56Q59 28 64 29Q61 27 58 27H30Q27 27 24 29Z" fill="#C8643A" stroke="#8E3E22" stroke-width="1"/><path d="M34 22H54" stroke="#8E3E22" stroke-width="1.4"/></svg></div>
+      <p class="kick">史跡・中西区の大南門</p>
+      <h3>城門ミッション</h3>
+      <a class="play" href="danammen.html">あそぶ</a>
+      <p class="about">台湾でただ一つ残る<b>大南門の甕城</b>へ。三和土を固め、半月形の壁に外門を開け、東郭門の石で城門を直そう。碑林に石碑を立てたら、昔の写真を見て2階建ての門楼を建て直そう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-danammen" data-levels="5" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:guji:結束-->
 
+  <section class="theme" id="miaoyu" aria-label="お宮">
+    <div class="head">
+      <p class="by">テーマ・お宮</p>
+      <!--自動產生:主題:miaoyu:開始-->
+      <h2>廟に入って<br>台南の神さまに会おう</h2>
+      <p class="lead">古い廟には屋根の<b>剪黏</b>、はりの<b>絵</b>、高い所の<b>額</b>に昔の物語がかくれているよ。地元の人と神さまの誕生日や<b>お参りの旅</b>を知ろう。お参りする人のそばでは静かにね。</p>
+      <!--自動產生:主題:miaoyu:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:miaoyu:開始-->
+  <section class="games" aria-label="お宮のゲーム">
+    <article class="game" id="taizigong" data-months="10" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F6EEDF"/><rect y="74" width="88" height="14" fill="#E4D2B0"/><g transform="translate(46 84) scale(0.47)"><path d="M-18 -76Q-58 -74 -52 -46Q-46 -20 -72 -8" stroke="#E0453A" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M18 -76Q50 -98 68 -86" stroke="#E0453A" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M31 -150V-4" stroke="#8A6A3A" stroke-width="3.4" stroke-linecap="round"/><path d="M31 -166L25 -148H37Z" fill="#C9CED6" stroke="#8A6A3A" stroke-width="1"/><path d="M27 -146Q22 -138 27 -132M35 -146Q40 -138 35 -132" stroke="#E0453A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-22 -2Q-31 2 -29 8Q-23 4 -18 3ZM-4 -2Q5 2 3 8Q-3 4 -8 3Z" fill="#F5A623"/><circle cx="-13" cy="-8" r="9" fill="none" stroke="#C9402F" stroke-width="4"/><circle cx="-13" cy="-8" r="2.6" fill="#C9402F"/><path d="M4 -2Q-5 2 -3 8Q3 4 8 3ZM22 -2Q31 2 29 8Q23 4 18 3Z" fill="#F5A623"/><circle cx="13" cy="-8" r="9" fill="none" stroke="#C9402F" stroke-width="4"/><circle cx="13" cy="-8" r="2.6" fill="#C9402F"/><rect x="-11" y="-38" width="9" height="22" rx="3" fill="#D8372C"/><rect x="2" y="-38" width="9" height="22" rx="3" fill="#D8372C"/><ellipse cx="-7" cy="-16" rx="6" ry="3" fill="#A97A1E"/><ellipse cx="7" cy="-16" rx="6" ry="3" fill="#A97A1E"/><path d="M-17 -78H17L21 -34H-21Z" fill="#E8B84A" stroke="#A97A1E" stroke-width="1.4"/><rect x="-21" y="-48" width="42" height="6" rx="2" fill="#A97A1E"/><circle cx="0" cy="-62" r="6" fill="none" stroke="#A97A1E" stroke-width="1.6"/><path d="M-15 -72L-34 -66" stroke="#E8B84A" stroke-width="8" stroke-linecap="round"/><circle cx="-35" cy="-66" r="4.5" fill="#F6D3B2"/><circle cx="-46" cy="-68" r="11" fill="none" stroke="#F2C14C" stroke-width="4.5"/><path d="M15 -72L29 -60" stroke="#E8B84A" stroke-width="8" stroke-linecap="round"/><circle cx="31" cy="-59" r="4.5" fill="#F6D3B2"/><path d="M-17 -75Q0 -62 17 -75" stroke="#E0453A" stroke-width="5" fill="none"/><circle cx="-13" cy="-117" r="7" fill="#2A2020"/><circle cx="13" cy="-117" r="7" fill="#2A2020"/><circle cx="0" cy="-97" r="19" fill="#F6D3B2"/><path d="M-19 -99A19 19 0 0 1 19 -99Q9 -109 0 -104Q-9 -109 -19 -99Z" fill="#2A2020"/><circle cx="-7" cy="-95" r="2.2" fill="#2A2020"/><circle cx="7" cy="-95" r="2.2" fill="#2A2020"/><path d="M-4 -88Q0 -84.5 4 -88" stroke="#2A2020" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="-12" cy="-89" r="3.4" fill="#F2A3A0" opacity=".7"/><circle cx="12" cy="-89" r="3.4" fill="#F2A3A0" opacity=".7"/></g></svg></div>
+      <p class="kick">お宮・新営太子宮</p>
+      <h3>ナタの誕生日ミッション</h3>
+      <a class="play" href="taizigong.html">あそぶ</a>
+      <p class="about"><b>太子宮</b>のとなりにすむおばあちゃんと、太子爺のお誕生日のお祝いへ。屋根の上の銅像がもつ4つの<b>神さまの道具</b>を写真にとり、<b>コイの池</b>の草を丸でかこんでぬき、本殿ではしずかに歩こう。カードめくりで<b>古いお宮</b>のお話を知り、<b>天公炉</b>（大きな香炉）のコウモリを数え、さいごは<b>みこし</b>といっしょに里帰りします。</p>
+<p class="meta"><span class="chip" data-progress="tainan-taizigong" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="matsu" data-months="4,5" data-added="2026-11-01">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F4EEE0"/><rect y="72" width="88" height="16" fill="#C8B898"/><path d="M6 72V44H82V72Z" fill="#C8402E" stroke="#8A2A1E" stroke-width="1.2"/><path d="M0 44L10 32H78L88 44Z" fill="#6A5A4E" stroke="#3A2E28" stroke-width="1.2"/><path d="M12 32Q4 31 2 24M76 32Q84 31 86 24" stroke="#3A2E28" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="33" y="52" width="22" height="20" fill="#B8302A" stroke="#6A1A12" stroke-width="1.2"/><path d="M44 52V72" stroke="#6A1A12" stroke-width="1.2"/><rect x="24" y="12" width="40" height="16" rx="2" fill="#D8A040" stroke="#3A2E28" stroke-width="1.2"/><rect x="27" y="15" width="34" height="10" fill="#2A2020"/><path d="M34 20H54" stroke="#D8A040" stroke-width="2.4" stroke-dasharray="5 3"/><path d="M14 72V50M74 72V50" stroke="#8A2A1E" stroke-width="3"/></svg></div>
+      <p class="kick">廟・中西区の祀典大天后宮</p>
+      <h3>媽祖ミッション</h3>
+      <a class="play" href="matsu.html">あそぶ</a>
+      <p class="about"><b>祀典大天后宮</b>で施琅の手紙を開き、王の屋敷が媽祖廟に変わる様子を見よう。4つの殿と古い石碑を調べ、記録どおりに扁額を作ったら、<b>媽祖の神輿</b>を担いで町を一周しよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-matsu" data-levels="4" hidden></span></p>
+    </article>
+    <article class="game" id="nankunshen" data-months="" data-added="2026-10-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F4EEE0"/><rect y="72" width="88" height="16" fill="#E2D4B8"/><rect x="10" y="68" width="68" height="5" fill="#B8A88A"/><rect x="16" y="44" width="56" height="24" fill="#F2E2C8"/><g fill="#C8402E"><rect x="17" y="44" width="5" height="24"/><rect x="30" y="44" width="5" height="24"/><rect x="53" y="44" width="5" height="24"/><rect x="66" y="44" width="5" height="24"/></g><rect x="37" y="49" width="14" height="19" fill="#8A2A1E"/><path d="M44 49V68" stroke="#D8A040" stroke-width="1"/><path d="M6 45Q44 50 82 45L74 34Q44 39 14 34Z" fill="#7A5A4A" stroke="#4A3A30" stroke-width="1"/><path d="M15 33Q44 37 73 33" stroke="#8A2A1E" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M15 33Q9 31 6 23M73 33Q79 31 82 23" stroke="#8A2A1E" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="29" r="2.6" fill="#C8402E"/><circle cx="34" cy="28" r="2.6" fill="#2A2A2A"/><circle cx="44" cy="27.5" r="2.8" fill="#3E7EA8"/><circle cx="54" cy="28" r="2.6" fill="#5E9A48"/><circle cx="64" cy="29" r="2.6" fill="#E0A030"/><path d="M28 78H60L56 84H32Z" fill="#C8402E" stroke="#8A2A1E" stroke-width="1"/><path d="M44 78V64" stroke="#5E3A22" stroke-width="1.4"/><path d="M45 65Q52 71 45 77Z" fill="#F4E4B0"/><circle cx="33" cy="81" r="1.4" fill="#fff"/></svg></div>
+      <p class="kick">廟・北門の南鯤鯓代天府</p>
+      <h3>王爺ミッション</h3>
+      <a class="play" href="nankunshen.html">あそぶ</a>
+      <p class="about">おじいちゃんと<b>南鯤鯓代天府</b>へ。牌楼をくぐり、屋根の剪黏を直したら、順番に正殿に入って<b>五府千歳</b>に会おう。絵の続きを描き、王船を折り、里帰りする神さまを迎えよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-nankunshen" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:miaoyu:結束-->
 
+  <section class="theme" id="jieqing" aria-label="お祭り">
+    <div class="head">
+      <p class="by">テーマ・お祭り</p>
+      <!--自動產生:主題:jieqing:開始-->
+      <h2>旧暦にあわせて、<br>台南のお祭りへ</h2>
+      <p class="lead">台南には一年中お祭りがあるよ。旧暦に合わせて神さまをまつることも多いよ。地元の人に由来や準備、自分を守る方法を聞こう。<b>蜂炮</b>は危険だから子どもは近づかないでね。</p>
+      <!--自動產生:主題:jieqing:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:jieqing:開始-->
+  <section class="games" aria-label="お祭りのゲーム">
+    <article class="game" id="fengpao" data-months="1,2,3" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#2E3450"/><rect y="70" width="88" height="18" fill="#5A4E48"/><path d="M18 70V30H58V70" fill="none" stroke="#8A6A3A" stroke-width="3"/><path d="M14 27H62" stroke="#8A6A3A" stroke-width="4" stroke-linecap="round"/><rect x="21" y="32" width="34" height="34" fill="#5A3E2B"/><g fill="#E8D8B0" stroke="#5A3E2B" stroke-width=".6"><path d="M27 34l4 2.3v4.6l-4 2.3-4-2.3v-4.6z"/><path d="M36 34l4 2.3v4.6l-4 2.3-4-2.3v-4.6z"/><path d="M45 34l4 2.3v4.6l-4 2.3-4-2.3v-4.6z"/><path d="M31.5 42l4 2.3v4.6l-4 2.3-4-2.3v-4.6z"/><path d="M40.5 42l4 2.3v4.6l-4 2.3-4-2.3v-4.6z"/><path d="M27 50l4 2.3v4.6l-4 2.3-4-2.3v-4.6z"/><path d="M36 50l4 2.3v4.6l-4 2.3-4-2.3v-4.6z"/><path d="M45 50l4 2.3v4.6l-4 2.3-4-2.3v-4.6z"/></g><g fill="#DB2E27"><circle cx="27" cy="38.6" r="1.6"/><circle cx="36" cy="38.6" r="1.6"/><circle cx="45" cy="38.6" r="1.6"/><circle cx="31.5" cy="46.6" r="1.6"/><circle cx="40.5" cy="46.6" r="1.6"/><circle cx="27" cy="54.6" r="1.6"/><circle cx="36" cy="54.6" r="1.6"/><circle cx="45" cy="54.6" r="1.6"/></g><g stroke="#FFD86A" stroke-width="1.6" stroke-linecap="round"><path d="M62 30l8 -8M66 40l10 -6M60 20l4 -10"/></g><g transform="translate(74 16)"><path d="M0 -6V-3" stroke="#5A3E2B"/><ellipse rx="5" ry="6" fill="#F04A3A"/></g></svg></div>
+      <p class="kick">お祭り・塩水の蜂炮</p>
+      <h3>蜂炮安全ミッション</h3>
+      <a class="play" href="fengpao.html">あそぶ</a>
+      <p class="about"><b>塩水</b>にすむ大おじさんと。<b>塩水武廟</b>（関羽のお宮）でいい伝えを聞き、大おじさんに<b>防護服</b>を着せ、メジャーで安全なきょりをはかり、紙に<b>ハチの巣</b>の設計図をかこう。<b>検査合格マーク</b>のある花火の台をさがして、さいごに花火のくずをそうじします。蜂炮はとてもあぶないので、子どもは近づいてはいけません。</p>
+<p class="meta"><span class="chip" data-progress="tainan-fengpao" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="pujidian" data-months="1" data-added="2026-12-20">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#2B3558"/><circle cx="20" cy="12" r="1" fill="#fff"/><circle cx="70" cy="10" r="1" fill="#fff"/><g transform="translate(44 80)"><rect x="-26" y="-18" width="52" height="18" fill="#8E3B34"/><rect x="-8" y="-14" width="16" height="14" fill="#F2C879"/><path d="M0 -14V0" stroke="#8E3B34"/><path d="M-34 -19Q-24 -21 -18 -28H18Q24 -21 34 -19L30 -16H-30Z" fill="#C96A3C"/><path d="M-20 -28Q-12 -32 0 -32T20 -28" stroke="#E7A25C" stroke-width="2" fill="none"/></g><rect y="80" width="88" height="8" fill="#1F2742"/><path d="M0 8Q44 20 88 8" stroke="#E9C77A" fill="none"/><g transform="translate(18 26)"><path d="M0 -16V-8" stroke="#E9C77A"/><circle r="10.8" fill="#FFE2A0" opacity=".22"/><circle r="8" fill="#FFF4DC"/><path d="M-6.4 -4.8Q0 -2.4 6.4 -4.8L7.6 -2.4Q0 0 -7.6 -2.4Z" fill="#3E8E7E"/><path d="M-8 0Q0 2.4 8 0L7.7 2.2Q0 4.8 -7.7 2.2Z" fill="#E9A13B"/><path d="M-6.6 4.6Q0 6.8 6.6 4.6L4.8 6.4Q0 8.4 -4.8 6.4Z" fill="#DB2E27"/><rect x="-2.8" y="-10" width="5.6" height="4" rx="1" fill="#B8862E"/><rect x="-2.8" y="6" width="5.6" height="4" rx="1" fill="#B8862E"/><path d="M0 10v6" stroke="#DB2E27" stroke-width="2"/></g><g transform="translate(70 26)"><path d="M0 -16V-8" stroke="#E9C77A"/><circle r="10.8" fill="#FFE2A0" opacity=".22"/><circle r="8" fill="#FFF4DC"/><path d="M-6.4 -4.8Q0 -2.4 6.4 -4.8L7.6 -2.4Q0 0 -7.6 -2.4Z" fill="#E9A13B"/><path d="M-8 0Q0 2.4 8 0L7.7 2.2Q0 4.8 -7.7 2.2Z" fill="#4A78B5"/><path d="M-6.6 4.6Q0 6.8 6.6 4.6L4.8 6.4Q0 8.4 -4.8 6.4Z" fill="#3E8E7E"/><rect x="-2.8" y="-10" width="5.6" height="4" rx="1" fill="#B8862E"/><rect x="-2.8" y="6" width="5.6" height="4" rx="1" fill="#B8862E"/><path d="M0 10v6" stroke="#DB2E27" stroke-width="2"/></g><g transform="translate(44 31)"><path d="M0 -22V-14" stroke="#E9C77A"/><circle r="18.9" fill="#FFE2A0" opacity=".22"/><circle r="14" fill="#FFF4DC"/><path d="M-11.2 -8.4Q0 -4.2 11.2 -8.4L13.3 -4.2Q0 0 -13.3 -4.2Z" fill="#DB2E27"/><path d="M-14 0Q0 4.2 14 0L13.4 3.9Q0 8.4 -13.4 3.9Z" fill="#E9A13B"/><path d="M-11.5 8.0Q0 11.9 11.5 8.0L8.4 11.2Q0 14.7 -8.4 11.2Z" fill="#4A78B5"/><rect x="-4.9" y="-16" width="9.8" height="4" rx="1" fill="#B8862E"/><rect x="-4.9" y="12" width="9.8" height="4" rx="1" fill="#B8862E"/><path d="M0 16v6" stroke="#DB2E27" stroke-width="2"/></g></svg></div>
+      <p class="kick">お祭り・府城普済灯会</p>
+      <h3>ランタンミッション</h3>
+      <a class="play" href="pujidian.html">あそぶ</a>
+      <p class="about"><b>普済殿</b>のそばで育ったボランティアのおじさんと、<b>ランタン</b>に絵をかこう。近所のみんなで仕事を分けて、国華街に<b>ランタンのトンネル</b>を作るよ。大雨の夜にはテープで直し、王爺さまが帰ってきたら<b>廟の門</b>を開けよう。いっぱいの灯りの中から、自分の絵を見つけられるかな？</p>
+<p class="meta"><span class="chip" data-progress="tainan-pujidian" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:jieqing:結束-->
 
+  <section class="theme" id="shuiguo" aria-label="くだもの">
+    <div class="head">
+      <p class="by">テーマ・くだもの</p>
+      <!--自動產生:主題:shuiguo:開始-->
+      <h2>台南のくだもの、<br>畑から知ろう</h2>
+      <p class="lead">台南には一年中くだものがあるよ。まずは<b>産地</b>へ。なぜここで育つのかな？ どうやって大きくなるのかな？ 農家の一年の仕事や、おいしい食べ方も見てみよう。</p>
+      <!--自動產生:主題:shuiguo:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:shuiguo:開始-->
+  <section class="games" aria-label="くだもののゲーム">
+    <article class="game" id="lingjiao" data-months="9,10,11" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E4F1F4"/><rect y="58" width="88" height="30" fill="#8FC3CF"/><g fill="#5C9A3E" stroke="#3F7A2C" stroke-width=".6"><path d="M14 62L18 56L22 62L18 66Z"/><path d="M22 62L28 58L32 63L26 66Z"/><path d="M6 63L11 59L15 63L10 67Z"/><path d="M62 70L67 65L72 70L67 74Z"/><path d="M71 70L77 66L82 71L76 74Z"/></g><g transform="translate(44 38) scale(2.3)"><path d="M-6 -4Q-12 -7 -17 0Q-12 -2 -6 1ZM6 -4Q12 -7 17 0Q12 -2 6 1Z" fill="#8E3346"/><path d="M-7 -3Q-8 6 0 8Q8 6 7 -3Q4 -7 0 -7Q-4 -7 -7 -3Z" fill="#8E3346"/><rect x="-1.6" y="-10" width="3.2" height="3.6" rx="1" fill="#5A4030"/><path d="M-4 -3Q-4.5 2 -1.5 4.5" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" fill="none" stroke-linecap="round"/></g></svg></div>
+      <p class="kick">くだもの・官田のヒシの実</p>
+      <h3>ヒシの実ミッション</h3>
+      <a class="play" href="lingjiao.html">あそぶ</a>
+      <p class="about"><b>官田</b>でヒシを育てるおばあちゃんと、6月から10月まで。<b>烏山頭ダム</b>の水が田んぼに流れこむのを拡大して見て、葉っぱをめくって<b>ヒシの実</b>をさがし、<b>レンカク</b>（水草の上を歩く鳥）のお父さんとひなの雨やどりを手伝おう。さいごは角をおして、水に入れて<b>かたい実</b>と<b>やわらかい実</b>に分けます。</p>
+<p class="meta"><span class="chip" data-progress="tainan-lingjiao" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="avocado" data-months="6,7,8,9,10,11,12,1,2" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EEF4EC"/><rect y="66" width="88" height="22" fill="#DCE7D2"/><g transform="translate(29 46) scale(2)"><path d="M0 -12V-17" stroke="#5E8A3A" stroke-width="2" stroke-linecap="round"/><path d="M0 -13C4 -13 5.5 -8 6.5 -3C10 3 10.5 14 0 14C-10.5 14 -10 3 -6.5 -3C-5.5 -8 -4 -13 0 -13Z" fill="#4F7A2E" stroke="#2C461B" stroke-width=".8"/><circle cx="2" cy="1" r=".9" fill="#EDE27E"/><circle cx="-3" cy="6" r=".9" fill="#EDE27E"/><circle cx="4" cy="8" r=".9" fill="#EDE27E"/><circle cx="-1" cy="-5" r=".9" fill="#EDE27E"/><path d="M-4 -4Q-6 2 -4 8" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" fill="none" stroke-linecap="round"/></g><g transform="translate(61 50) scale(1.75)"><path d="M0 -13C4 -13 5.5 -8 6.5 -3C10 3 10.5 14 0 14C-10.5 14 -10 3 -6.5 -3C-5.5 -8 -4 -13 0 -13Z" fill="#33521F"/><path d="M0 -13C4 -13 5.5 -8 6.5 -3C10 3 10.5 14 0 14C-10.5 14 -10 3 -6.5 -3C-5.5 -8 -4 -13 0 -13Z" transform="translate(0 .8) scale(.86)" fill="#BFD46A"/><path d="M0 -13C4 -13 5.5 -8 6.5 -3C10 3 10.5 14 0 14C-10.5 14 -10 3 -6.5 -3C-5.5 -8 -4 -13 0 -13Z" transform="translate(0 1.4) scale(.7)" fill="#ECE8A8"/><circle cy="5" r="4.8" fill="#8A5A36"/></g></svg></div>
+      <p class="kick">くだもの・大内のアボカド</p>
+      <h3>アボカドミッション</h3>
+      <a class="play" href="avocado.html">あそぶ</a>
+      <p class="about"><b>大内</b>でアボカドを育てるおじさんと、1月から10月まで。おいしい品種を<b>つぎ木</b>し、<b>ミツバチ</b>が花粉を運ぶ道をかき、多すぎる小さな実をとり、土をほって浅い<b>根</b>を見よう。熟した実を枝から切ったら、アボカドが<b>やわらかくなる</b>場所をさがします。</p>
+<p class="meta"><span class="chip" data-progress="tainan-avocado" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="pomelo" data-months="10,11" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EEF4EC"/><rect y="66" width="88" height="22" fill="#DCE7D2"/><g transform="translate(30 50) scale(1.25)"><ellipse rx="18" ry="15.5" fill="#F0DC72" stroke="#B7A24A" stroke-width=".8"/><path d="M-2 -15Q0 -17 2 -15" stroke="#7A8A3A" stroke-width="1.6" fill="none"/><path d="M-11 -6Q-13 0 -10 6" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(64 50)"><circle r="18" fill="#F0DC72" stroke="#B7A24A" stroke-width=".8"/><circle r="15.6" fill="#FBF7EA"/><circle r="11" fill="#F4EEDB" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L11.0 0.0" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L9.9 4.8" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L6.9 8.6" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L2.4 10.7" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L-2.4 10.7" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L-6.9 8.6" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L-9.9 4.8" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L-11.0 0.0" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L-9.9 -4.8" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L-6.9 -8.6" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L-2.4 -10.7" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L2.4 -10.7" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L6.9 -8.6" stroke="#E2D7BA" stroke-width=".6"/><path d="M0 0L9.9 -4.8" stroke="#E2D7BA" stroke-width=".6"/></g></svg></div>
+      <p class="kick">くだもの・麻豆のザボン</p>
+      <h3>白柚ミッション</h3>
+      <a class="play" href="pomelo.html">あそぶ</a>
+      <p class="about"><b>麻豆</b>で大きなザボン（大白柚）を育てるおばさんと、冬から秋まで。はさみで枝を<b>せんてい</b>し、においをたよりに<b>花</b>をさがし、実に<b>紙ぶくろ</b>をかけ、土の水がふえすぎたりへりすぎたりしないようにしよう。<b>霜降</b>のころ、実をささえて2回切ってとり、さいごに厚い皮をむきます。</p>
+<p class="meta"><span class="chip" data-progress="tainan-pomelo" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="coffee" data-months="9,10,11,12,1,2,3" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F1F0E2"/><rect y="66" width="88" height="22" fill="#D8DDB8"/><path d="M6 30Q44 22 82 32" stroke="#7A5A3A" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="18" cy="22" rx="12" ry="5" fill="#4E8A3A" transform="rotate(-20 18 22)"/><ellipse cx="70" cy="22" rx="12" ry="5" fill="#3C6E2C" transform="rotate(20 70 22)"/><g fill="#C8323A" stroke="#8E1F26" stroke-width="1"><ellipse cx="30" cy="46" rx="9" ry="10"/><ellipse cx="46" cy="50" rx="9" ry="10"/><ellipse cx="62" cy="46" rx="9" ry="10"/></g><ellipse cx="46" cy="66" rx="8" ry="9" fill="#8DB24E" stroke="#5E7A30" stroke-width="1"/><path d="M27 42Q26 46 28 50M43 46Q42 50 44 54M59 42Q58 46 60 50" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+      <p class="kick">くだもの・東山のコーヒー</p>
+      <h3>コーヒーミッション</h3>
+      <a class="play" href="coffee.html">あそぶ</a>
+      <p class="about"><b>東山</b>でコーヒーを育てるお兄さんと。パズルで<b>崁頭山</b>の最初のコーヒーの木をつくり、葉っぱをかきわけて<b>赤い実</b>だけをつみ、実をひねって2つの<b>種</b>を見つけ、お日さまでほし、あみをゆすって<b>豆をいる</b>。さいごは<b>175号線</b>を通ってコーヒーまつりへ。</p>
+<p class="meta"><span class="chip" data-progress="tainan-coffee" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="strawberry" data-months="11,12,1,2,3,4" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F4EEE8"/><rect y="66" width="88" height="22" fill="#E6CF8A"/><g transform="translate(44 18) scale(1.7)"><path d="M0 2C-10 2 -12 10 -10 16C-7 25 -2 30 0 32C2 30 7 25 10 16C12 10 10 2 0 2Z" fill="#E0303A" stroke="#A21E28" stroke-width="1"/><g fill="#F4D35E"><ellipse cx="-5" cy="8" rx=".9" ry="1.3"/><ellipse cx="0" cy="7" rx=".9" ry="1.3"/><ellipse cx="5" cy="8" rx=".9" ry="1.3"/><ellipse cx="-7" cy="14" rx=".9" ry="1.3"/><ellipse cx="-2" cy="13" rx=".9" ry="1.3"/><ellipse cx="3" cy="13" rx=".9" ry="1.3"/><ellipse cx="7" cy="14" rx=".9" ry="1.3"/><ellipse cx="-5" cy="20" rx=".9" ry="1.3"/><ellipse cx="0" cy="19" rx=".9" ry="1.3"/><ellipse cx="5" cy="20" rx=".9" ry="1.3"/><ellipse cx="0" cy="25" rx=".9" ry="1.3"/></g><path d="M0 3L-8 -1L-4 3L-9 6L-2 5L0 8L2 5L9 6L4 3L8 -1Z" fill="#3A7A2C"/></g></svg></div>
+      <p class="kick">くだもの・善化のイチゴ</p>
+      <h3>イチゴミッション</h3>
+      <a class="play" href="strawberry.html">あそぶ</a>
+      <p class="about"><b>善化</b>でイチゴを育てるおばさんと。夏は<b>ランナー</b>（のびたくき）の先の苗をポットへ、9月に高いうねに植えて<b>わら</b>をしこう。花びらをとってイチゴが育つのを見て、赤くなったら<b>上へおって</b>つみ、1つずつパックへ。さいごは台湾の地図で「<b>北は大湖、南は善化</b>」をさがします。</p>
+<p class="meta"><span class="chip" data-progress="tainan-strawberry" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="ume" data-months="12,1,2,3,4" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F0F2EA"/><rect y="68" width="88" height="20" fill="#D2D8BE"/><path d="M6 56Q30 44 52 46Q66 40 80 26" stroke="#6E4A3A" stroke-width="3.4" fill="none" stroke-linecap="round"/><g fill="#fff" stroke="#E2CDD2" stroke-width=".6"><circle cx="22" cy="42" r="3.6"/><circle cx="28" cy="46" r="3.6"/><circle cx="25" cy="52" r="3.6"/><circle cx="19" cy="52" r="3.6"/><circle cx="16" cy="46" r="3.6"/></g><circle cx="22" cy="48" r="2" fill="#E8B830"/><g fill="#fff" stroke="#E2CDD2" stroke-width=".6"><circle cx="64" cy="30" r="3"/><circle cx="69" cy="33" r="3"/><circle cx="67" cy="38" r="3"/><circle cx="61" cy="38" r="3"/><circle cx="59" cy="33" r="3"/></g><circle cx="64" cy="35" r="1.6" fill="#E8B830"/><circle cx="50" cy="66" r="9" fill="#9CC25A" stroke="#6E8A30" stroke-width="1"/><circle cx="66" cy="68" r="8" fill="#B8C65A" stroke="#6E8A30" stroke-width="1"/></svg></div>
+      <p class="kick">くだもの・楠西梅嶺のウメ</p>
+      <h3>梅ミッション</h3>
+      <a class="play" href="ume.html">あそぶ</a>
+      <p class="about"><b>梅嶺</b>でウメを育てるおじさんと。「バナナ山」のかんばんを<b>梅嶺</b>にかえ、<b>冷たい空気</b>を運んで山いっぱいの梅の花をさかせ、雨から花をかさで守り、枝をおらずに<b>青梅</b>をそっとつもう。熟し方でカリカリ梅やジャムにして、さいごは<b>ウメのチキンスープ</b>をつくります。</p>
+<p class="meta"><span class="chip" data-progress="tainan-ume" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="ponkan" data-months="10,11,12,1" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F2F1E4"/><rect y="66" width="88" height="22" fill="#D8DDB8"/><path d="M4 22Q44 12 84 24" stroke="#6E4A3A" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="16" rx="12" ry="5" fill="#4E8A3A" transform="rotate(-15 20 16)"/><ellipse cx="68" cy="16" rx="12" ry="5" fill="#3C6E2C" transform="rotate(15 68 16)"/><g stroke="rgba(60,50,20,.45)" stroke-width="1"><path d="M14 52C14 40 22 37 27 36Q30 33 33 36C38 37 46 40 46 52C46 62 38 66 30 66C22 66 14 62 14 52Z" fill="#7AA446"/><path d="M42 54C42 42 50 39 55 38Q58 35 61 38C66 39 74 42 74 54C74 64 66 68 58 68C50 68 42 64 42 54Z" fill="#9AA43E"/></g><path d="M30 35L27 32M30 35L33 32M58 37L55 34M58 37L61 34" stroke="#3C6E2C" stroke-width="1.6" stroke-linecap="round"/><path d="M21 46Q19 52 22 58M49 48Q47 54 50 60" stroke="#fff" stroke-opacity=".45" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div>
+      <p class="kick">くだもの・東山のポンカン</p>
+      <h3>ポンカンミッション</h3>
+      <a class="play" href="ponkan.html">あそぶ</a>
+      <p class="about"><b>東山</b>でポンカンを育てるおじさんと。台風の前に<b>竹の棒</b>で枝をささえ、お日さまを動かして<b>皮が緑のポンカン</b>も熟していることをたしかめよう。ななめの板で<b>大きさ</b>を分け、うらがえして悪い実をよけ、くだもの屋さんで<b>1斤</b>（600グラム）をはかって、さいごはひとふさずつみんなに分けます。</p>
+<p class="meta"><span class="chip" data-progress="tainan-ponkan" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="pineapple" data-months="4,5,6" data-added="2026-10-21">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F3EED8"/><rect y="68" width="88" height="20" fill="#C8794E" opacity=".55"/><g fill="#5E8E4A"><path d="M44 72L14 54L42 68Z"/><path d="M44 72L74 54L46 68Z"/><path d="M44 72L22 46L44 66Z" fill="#3F6E34"/><path d="M44 72L66 46L44 66Z" fill="#3F6E34"/></g><path d="M44 24L34 6L40 18L39 2L44 17L49 2L48 18L54 6Z" fill="#4E8A3A" stroke="#2F6A2A" stroke-width="1" stroke-linejoin="round"/><ellipse cx="44" cy="44" rx="15" ry="21" fill="#E8B83A" stroke="#9A6A20" stroke-width="1.4"/><g stroke="#9A6A20" stroke-width="1.2" fill="none"><path d="M36 33l3 3 3-3M46 33l3 3 3-3M31 41l3 3 3-3M41 41l3 3 3-3M51 41l3 3 3-3M36 49l3 3 3-3M46 49l3 3 3-3M41 57l3 3 3-3"/></g><path d="M36 36Q33 44 36 54" stroke="#fff" stroke-opacity=".45" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div>
+      <p class="kick">くだもの・関廟のパイナップル</p>
+      <h3>パインミッション</h3>
+      <a class="play" href="pineapple.html">あそぶ</a>
+      <p class="about"><b>関廟</b>のおばあちゃんと<b>山西宮</b>の敷居をまたごう。光を引いて<b>日当たりのよい坂</b>を探し、春にとれるよう秋に<b>花をさかせよう</b>。トラックに積んで<b>関廟区農会</b>で割れた実をよけ、箱につめよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-pineapple" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="sugarapple" data-months="7,8,9" data-added="2026-10-31">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EEF2DE"/><rect y="70" width="88" height="18" fill="#D8BE88" opacity=".7"/><path d="M14 14Q44 6 76 16" stroke="#8A6446" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="66" cy="14" rx="9" ry="4" transform="rotate(-15 66 14)" fill="#5E9A44" stroke="#3E7030" stroke-width="1"/><ellipse cx="22" cy="12" rx="9" ry="4" transform="rotate(20 22 12)" fill="#5E9A44" stroke="#3E7030" stroke-width="1"/><path d="M44 10V22" stroke="#8A6446" stroke-width="3" stroke-linecap="round"/><path d="M44 21C62 20 68 40 60 54C55 62 48 70 44 70C40 70 33 62 28 54C20 40 26 20 44 21Z" fill="#F2E0A6" stroke="#9AAE5E" stroke-width="1.6"/><g fill="#C8D88A" stroke="#9AAE5E" stroke-width="1"><circle cx="36" cy="30" r="5.4"/><circle cx="47" cy="29" r="5.4"/><circle cx="56" cy="34" r="5"/><circle cx="31" cy="40" r="5.4"/><circle cx="42" cy="39" r="5.4"/><circle cx="53" cy="44" r="5.4"/><circle cx="35" cy="50" r="5.4"/><circle cx="46" cy="50" r="5.4"/><circle cx="56" cy="54" r="4.4"/><circle cx="40" cy="60" r="5"/><circle cx="50" cy="61" r="4.6"/><circle cx="31" cy="58" r="3.6"/><circle cx="27" cy="46" r="3.2"/><circle cx="60" cy="44" r="3.4"/></g><path d="M33 28Q29 36 31 44" stroke="#fff" stroke-opacity=".5" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></div>
+      <p class="kick">くだもの・帰仁の釈迦頭</p>
+      <h3>釈迦頭ミッション</h3>
+      <a class="play" href="sugarapple.html">あそぶ</a>
+      <p class="about"><b>帰仁</b>のおじさんと水を注いで<b>崙頂里</b>の砂地を見つけよう。太い枝を切り、<b>細い筆</b>で受粉。実を減らす日、袋をかける日、収穫日を決め、<b>うろこ</b>の間の色を見て収穫。温度を選び2日でやわらかくしよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-sugarapple" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="starfruit" data-months="10,11,12,1,2,3" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F2F4E6"/><rect y="68" width="88" height="20" fill="#CFE0A8"/><path d="M8 47Q10 31 34 31Q54 30 62 41Q65 46 62 51Q54 62 34 61Q10 61 8 47Z" fill="#F4CC3E" stroke="#C89A1E" stroke-width="1.6"/><path d="M10 46Q36 43 63 46M12 38Q36 33 61 41M12 55Q36 59 61 51" stroke="#C89A1E" stroke-width="1.3" fill="none" opacity=".8"/><path d="M8 47H3" stroke="#7A5A30" stroke-width="2.4" stroke-linecap="round"/><path d="M70 50L73 57.5L81 58L75 63L77 71L70 67L63 71L65 63L59 58L67 57.5Z" fill="#F8DC60" stroke="#C89A1E" stroke-width="1.4" stroke-linejoin="round"/><circle cx="70" cy="62" r="1.4" fill="#E8B830"/><rect x="66" y="12" width="12" height="17" rx="2" fill="#FFFDF4" stroke="#BFB49A" stroke-width="1.2"/><path d="M72 6V12" stroke="#7A5A30" stroke-width="1.6"/></svg></div>
+      <p class="kick">果物・楠西のスターフルーツ</p>
+      <h3>星の実ミッション</h3>
+      <a class="play" href="starfruit.html">あそぶ</a>
+      <p class="about">農家の人と楠西の<b>スターフルーツ街道</b>へ。星の形に切り、虫とり箱をつるして袋かけ。落ちた実を拾い、毎日の見回りや出荷前の検査をしよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-starfruit" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="jujube" data-months="1" data-added="2026-12-10">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EEF2DE"/><rect y="72" width="88" height="16" fill="#D8BE88" opacity=".7"/><path d="M8 18Q40 8 80 20" stroke="#7A5236" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="12" rx="10" ry="4.5" transform="rotate(-12 22 12)" fill="#5E8E4A"/><ellipse cx="68" cy="13" rx="10" ry="4.5" transform="rotate(16 68 13)" fill="#76A55C"/><path d="M34 14V26M58 15V30" stroke="#4E3424" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="34" cy="46" rx="17" ry="20" fill="#BFDC8C" stroke="#4E6A32" stroke-width="1.6"/><ellipse cx="27" cy="38" rx="4" ry="6.5" fill="#fff" opacity=".55"/><ellipse cx="60" cy="52" rx="14" ry="17" fill="#A8CC74" stroke="#4E6A32" stroke-width="1.6"/><ellipse cx="55" cy="45" rx="3.4" ry="5.5" fill="#fff" opacity=".5"/></svg></div>
+      <p class="kick">くだもの・南化のナツメ</p>
+      <h3>ナツメミッション</h3>
+      <a class="play" href="jujube.html">あそぶ</a>
+      <p class="about"><b>南化</b>で<b>ナツメ</b>を育てるおばさんと、畑の一年を過ごそう。色見本でうす緑の実を選び、てんびんで重さを分けるよ。地面から30センチの所で幹を切り、夏の夜には明かりをつけよう。午前と午後にさく花を組み合わせて、台風が来る前にネットをかけよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-jujube" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:shuiguo:結束-->
+
+  <section class="theme" id="daomi" aria-label="お米">
+    <div class="head">
+      <p class="by">テーマ・お米</p>
+      <!--自動產生:主題:daomi:開始-->
+      <h2>1つぶのお米、<br>田んぼからお茶わんまで</h2>
+      <p class="lead">暖かい台南では年に2回稲を育てられるよ。秋の<b>二期稲</b>は10月に金色の穂が垂れ、11月中旬に収穫。稲刈りから乾燥、精米までひと粒の旅をたどろう。</p>
+      <!--自動產生:主題:daomi:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:daomi:開始-->
+  <section class="games" aria-label="お米のゲーム">
+    <article class="game" id="rice" data-months="6,10,11" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F2F1E4"/><rect y="64" width="88" height="24" fill="#E8C55A"/><path d="M0 64H88" stroke="#C4952C" stroke-width="1.4"/><path d="M30 86Q32 50 40 24" stroke="#A89A3A" stroke-width="2.4" fill="none"/><path d="M33 70Q18 54 14 40Q26 54 35 62Z" fill="#5E9A46"/><g transform="translate(40 24)"><path d="M0 0L30 20" stroke="#A89A3A" stroke-width="1.4"/><g fill="#E2B23C" stroke="#B98A24" stroke-width=".5"><ellipse cx="6" cy="0" rx="4.4" ry="2.5" transform="rotate(60 6 0)"/><ellipse cx="7" cy="8" rx="4.4" ry="2.5" transform="rotate(10 7 8)"/><ellipse cx="14" cy="5" rx="4.4" ry="2.5" transform="rotate(60 14 5)"/><ellipse cx="15" cy="13" rx="4.4" ry="2.5" transform="rotate(10 15 13)"/><ellipse cx="22" cy="11" rx="4.4" ry="2.5" transform="rotate(60 22 11)"/><ellipse cx="23" cy="19" rx="4.4" ry="2.5" transform="rotate(10 23 19)"/><ellipse cx="30" cy="17" rx="4.4" ry="2.5" transform="rotate(60 30 17)"/></g></g><g transform="translate(70 70)"><path d="M-12 0H12A12 10 0 0 1 -12 0Z" fill="#FBF8F0" stroke="#C9A774" stroke-width="1.2"/><path d="M-9 0Q-5 -6 0 -2Q5 -7 9 0" fill="#FBF8F0" stroke="#CFC6B2" stroke-width="1"/></g></svg></div>
+      <p class="kick">お米・後壁菁寮</p>
+      <h3>稲刈りミッション</h3>
+      <a class="play" href="rice.html">あそぶ</a>
+      <p class="about"><b>菁寮</b>でお米をつくるおじいちゃんと、古い町なみから田んぼへ。白い布を<b>藍のかめ</b>にひたして菁寮の名前のひみつを知り、穂をもち上げて実のつまった<b>稲穂</b>をさがし、<b>コンバイン</b>で田んぼをかろう。<b>脱穀おけ</b>でもみを落とし、<b>もみほし場</b>でならしてほして、さいごは<b>白いお米</b>になるまでこすります。</p>
+<p class="meta"><span class="chip" data-progress="tainan-rice" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:daomi:結束-->
+
+  <section class="theme" id="yangzhi" aria-label="魚の養殖">
+    <div class="head">
+      <p class="by">テーマ・魚の養殖</p>
+      <!--自動產生:主題:yangzhi:開始-->
+      <h2>台南の海ぞいに、<br>四角い養殖池</h2>
+      <p class="lead">台南の海辺には<b>養殖池</b>がいっぱい。台湾の<b>サバヒー</b>の約半分がここで育つよ。<b>潟湖</b>には<b>カキのいかだ</b>も。魚やカキが育って食卓に届くまでを見よう。</p>
+      <!--自動產生:主題:yangzhi:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:yangzhi:開始-->
+  <section class="games" aria-label="魚の養殖のゲーム">
+    <article class="game" id="milkfish" data-months="8,9,10,11,12" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E8F3F6"/><rect y="58" width="88" height="30" fill="#8CCBDA"/><path d="M0 64Q11 60 22 64T44 64T66 64T88 64" stroke="#B9E2EA" stroke-width="1.6" fill="none"/><g transform="translate(44 44) scale(1.15)"><path d="M-28 0L-40 -11L-35 0L-40 11Z" fill="#8EA2AE" stroke="#5E7684" stroke-width=".6"/><path d="M-30 0Q-10 -12 16 -7Q27 -4 31 0Q27 4 16 7Q-10 12 -30 0Z" fill="#E6EEF2" stroke="#5E7684" stroke-width=".8"/><path d="M-30 0Q-10 -12 16 -7Q27 -4 31 0Q14 -2 -30 0Z" fill="#8EA6B4"/><path d="M-6 -9L0 -15L6 -8Z" fill="#8EA6B4"/><circle cx="23" cy="-1.6" r="2.6" fill="#fff" stroke="#5E7684" stroke-width=".5"/><circle cx="23.4" cy="-1.6" r="1.5" fill="#2A2020"/></g></svg></div>
+      <p class="kick">魚の養殖・学甲のサバヒー</p>
+      <h3>サバヒーミッション</h3>
+      <a class="play" href="milkfish.html">あそぶ</a>
+      <p class="about"><b>学甲</b>でサバヒーを育てるおじさんと。下からすくって<b>稚魚</b>をとり、まるくかこんで魚に<b>藻</b>を食べさせ、両がわからあみを引いて魚をとろう。寒波の日は小さな魚を<b>冬ごしのみぞ</b>へおいこみ、魚屋さんでうろこをとって、朝ごはんにはサバヒーの<b>小骨</b>をぬきます。</p>
+<p class="meta"><span class="chip" data-progress="tainan-milkfish" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="oyster" data-months="3,4,5,6" data-added="2026-11-01">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EEF6F8"/><rect y="30" width="88" height="58" fill="#A8D4E4"/><path d="M0 36Q11 32 22 36T44 36T66 36T88 36" stroke="#D6ECF4" stroke-width="1.6" fill="none"/><rect y="78" width="88" height="10" fill="#9A7A58"/><rect x="14" y="25" width="60" height="8" rx="4" fill="#C8A868" stroke="#8A6A3A" stroke-width="1.4"/><path d="M14 29H74" stroke="#8A6A3A" stroke-width=".7"/><g stroke="#6A5A48" stroke-width="1.4"><path d="M26 33V72"/><path d="M44 33V72"/><path d="M62 33V72"/></g><g fill="#E6DED0" stroke="#8A8070" stroke-width="1"><path d="M20 42Q20 36 26 35Q32 36 32 42Q26 47 20 42Z"/><path d="M38 42Q38 36 44 35Q50 36 50 42Q44 47 38 42Z"/><path d="M56 42Q56 36 62 35Q68 36 68 42Q62 47 56 42Z"/><path d="M22 54Q22 48 28 47Q34 48 34 54Q28 59 22 54Z"/><path d="M40 54Q40 48 46 47Q52 48 52 54Q46 59 40 54Z"/><path d="M58 54Q58 48 64 47Q70 48 70 54Q64 59 58 54Z"/><path d="M20 66Q20 60 26 59Q32 60 32 66Q26 71 20 66Z"/><path d="M38 66Q38 60 44 59Q50 60 50 66Q44 71 38 66Z"/><path d="M56 66Q56 60 62 59Q68 60 68 66Q62 71 56 66Z"/></g></svg></div>
+      <p class="kick">養殖漁業・七股潟湖</p>
+      <h3>カキ棚ミッション</h3>
+      <a class="play" href="oyster.html">あそぶ</a>
+      <p class="about">船長さんと台湾最大の<b>七股潟湖</b>へ。浅瀬にさおを立て、カキが好きな<b>クロダイ</b>になって網の穴をさがそう。カキが海水をろ過する様子を見て、殻をひもに通してカキ棚につるそう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-oyster" data-levels="4" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:yangzhi:結束-->
+
+  <section class="theme" id="houniao" aria-label="渡り鳥">
+    <div class="head">
+      <p class="by">テーマ・渡り鳥</p>
+      <!--自動產生:主題:houniao:開始-->
+      <h2>冬も夏も、<br>渡り鳥が台南へ</h2>
+      <p class="lead">秋には北から渡り鳥が来て、台南の河口や潟湖、湿地でえさをさがすよ。世界の<b>クロツラヘラサギ</b>の半分以上が台湾で冬を過ごすんだ。夏には南から卵を産みに来る鳥も。じゃまをせず静かに観察しよう。</p>
+      <!--自動產生:主題:houniao:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:houniao:開始-->
+  <section class="games" aria-label="渡り鳥のゲーム">
+    <article class="game" id="heipi" data-months="10,11,12,1,2,3" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEFF3"/><circle cx="68" cy="20" r="8" fill="#F3D38A"/><rect y="64" width="88" height="24" fill="#DCC9A3"/><path d="M48 54L46 70M56 54L58 70" stroke="#2A2020" stroke-width="2.6" stroke-linecap="round"/><path d="M40 46Q32 38 34 28" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="52" cy="48" rx="17" ry="10" fill="#FFFFFF"/><circle cx="34" cy="26" r="7" fill="#FFFFFF"/><path d="M34 19A7 7 0 0 0 34 33Q30 31 28 26Q30 21 34 19Z" fill="#2A2020"/><path d="M29 24L14 28Q8 30 9 34Q11 37 16 34L29 29Z" fill="#2A2020"/></svg></div>
+      <p class="kick">渡り鳥・クロツラヘラサギ</p>
+      <h3>クロツラヘラサギの冬ミッション</h3>
+      <a class="play" href="heipi.html">あそぶ</a>
+      <p class="about"><b>野鳥観察小屋</b>の小さな解説員になって、秋から春までクロツラヘラサギとすごそう。しずかにおりてくるのを待ち、望遠鏡で<b>足輪</b>をさがし、<b>水門</b>をまわして水をぬき、さいごは<b>北へ帰る</b>のを見送ります。</p>
+<p class="meta"><span class="chip" data-progress="tainan-heipi" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="tern" data-months="10,11,12,1,2" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F1C3A8"/><circle cx="66" cy="54" r="9" fill="#F47B4A"/><rect y="56" width="88" height="32" fill="#9DB3C9"/><path d="M8 60H40M50 60H82" stroke="#6E5236" stroke-width="2.2"/><path d="M12 60V70M24 60V70M36 60V70M54 60V70M66 60V70M78 60V70" stroke="#6E5236" stroke-width="1.6"/><g fill="none" stroke="#3B2A35" stroke-width="1.8" stroke-linecap="round"><path d="M22 18Q25 15 28 18Q31 15 34 18"/><path d="M44 12Q47 9 50 12Q53 9 56 12"/><path d="M58 24Q61 21 64 24Q67 21 70 24"/><path d="M34 30Q37 27 40 30Q43 27 46 30"/><path d="M48 38Q50 36 52 38Q54 36 56 38"/><path d="M38 44Q40 42 42 44Q44 42 46 44"/><path d="M16 32Q19 29 22 32Q25 29 28 32"/></g></svg></div>
+      <p class="kick">渡り鳥・クロハラアジサシ</p>
+      <h3>鳥の竜巻ミッション</h3>
+      <a class="play" href="tern.html">あそぶ</a>
+      <p class="about">おじいちゃんと<b>北門のラグーン</b>で「おなかの黒い鳥」を記録しよう。<b>クロハラアジサシ</b>を見分け、水面で魚をとるところを見て、指で<b>鳥のたつまき</b>をつくり、小船でしずかに港へもどります。</p>
+<p class="meta"><span class="chip" data-progress="tainan-tern" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="littletern" data-months="4,5,6,7,8" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEFF3"/><circle cx="18" cy="20" r="8" fill="#F3D38A"/><rect y="54" width="88" height="34" fill="#E6D6B0"/><ellipse cx="34" cy="68" rx="18" ry="7" fill="#CFBB90"/><ellipse cx="28" cy="66" rx="5" ry="6.5" fill="#D9C79F"/><ellipse cx="39" cy="67" rx="5" ry="6.5" fill="#D9C79F"/><g fill="#7A6A55"><circle cx="27" cy="63" r="1"/><circle cx="30" cy="68" r="1"/><circle cx="38" cy="64" r="1"/><circle cx="41" cy="69" r="1"/></g><path d="M62 56V64M68 56V64" stroke="#EBA43C" stroke-width="2.4" stroke-linecap="round"/><path d="M76 46L86 42L83 47L86 51Z" fill="#FFFFFF"/><ellipse cx="66" cy="50" rx="13" ry="7" fill="#FFFFFF"/><path d="M57 46Q68 41 84 47Q70 52 58 51Z" fill="#C9D0D6"/><circle cx="55" cy="38" r="6.5" fill="#FFFFFF"/><path d="M49 37.5L53 36L54 32Q58 31 61 35Q61 40 57 39Q54 38.5 49 39Z" fill="#2A2020"/><path d="M49 37L38 39L49 40.5Z" fill="#F2C230"/></svg></div>
+      <p class="kick">渡り鳥・コアジサシ</p>
+      <h3>砂の巣ミッション</h3>
+      <a class="play" href="littletern.html">あそぶ</a>
+      <p class="about">夏の<b>七股の塩田</b>で、小さなパトロール隊員に。パチンコで<b>コアジサシ</b>をオーストラリアから島づたいにとばし、卵に<b>保護色</b>をつけ、<b>ブロック</b>をつんで雨やどりの場所をつくり、<b>うかぶ観察台</b>の360度カメラをまわそう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-littletern" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="sicao" data-months="10,11,12,1,2,3" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#3E7A40"/><path d="M0 50H88V88H0Z" fill="#5E8A66"/><path d="M22 50Q44 22 66 50Z" fill="#F4F8EE"/><path d="M22 50Q44 78 66 50Z" fill="#C8DCD4"/><circle cx="44" cy="50" r="7" fill="#3E7A40" opacity=".6"/><path d="M0 -4H18V92H0Z" fill="#2E5A2E"/><path d="M70 -4H88V92H70Z" fill="#2E5A2E"/><circle cx="18" cy="14" r="8" fill="#2E5A2E"/><circle cx="19" cy="36" r="8" fill="#2E5A2E"/><circle cx="70" cy="20" r="8" fill="#2E5A2E"/><circle cx="69" cy="40" r="8" fill="#2E5A2E"/><path d="M34 88Q44 74 54 88Z" fill="#B89060" stroke="#7A5A3A" stroke-width="1.6"/></svg></div>
+      <p class="kick">渡り鳥・四草</p>
+      <h3>緑の道ミッション</h3>
+      <a class="play" href="sicao.html">あそぶ</a>
+      <p class="about">救命胴衣を着て、船で四草の<b>緑のトンネル</b>へ。緑の目を見つけ、苗を植え、シオマネキを観察。カモを数えて砲台にも行こう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-sicao" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="jacana" data-months="1" data-added="2026-12-10">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E8EEF0"/><rect y="60" width="88" height="28" fill="#9CC6CC"/><ellipse cx="22" cy="72" rx="9" ry="3.4" fill="#8E9466"/><ellipse cx="70" cy="78" rx="8" ry="3" fill="#8E9466"/><g transform="translate(46 74) scale(1.8)"><path d="M-1 -16L-2 0M3 -16L4 0" stroke="#6E7F86" stroke-width="1.3" stroke-linecap="round"/><path d="M-13 0H8M-2 0L-6 2.6M-9 0L-11 2M4 0H17M4 0L8 2.6" stroke="#6E7F86" stroke-width="1" stroke-linecap="round"/><path d="M10 -21L17 -18.5L10 -16.5Z" fill="#6A4A32"/><ellipse cx="2" cy="-20" rx="10" ry="6" fill="#8A6648"/><ellipse cx="0" cy="-17.2" rx="7.6" ry="3" fill="#F4F1EA"/><path d="M-4 -23Q4 -27 11 -22Q4 -21 -3 -21.6Z" fill="#A88A6A"/><path d="M-5 -24Q-8 -30 -8 -34" stroke="#F4F1EA" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M-3.4 -26Q-5 -30 -4.6 -33" stroke="#D9B34A" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M-6 -35Q-7 -30 -5.6 -26Q-3 -22.6 3 -23.6" stroke="#3A2A22" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="-8.5" cy="-36" r="3.8" fill="#F4F1EA" stroke="#BDB3A8" stroke-width=".6"/><path d="M-12.3 -36.4A3.8 3.8 0 0 1 -4.7 -36.4Z" fill="#8A6648"/><path d="M-12 -35.4H-5" stroke="#3A2A22" stroke-width="1"/><circle cx="-9.6" cy="-35.6" r=".8" fill="#2A2020"/><path d="M-12 -35.8L-16.5 -34.8L-12 -34Z" fill="#8A98A8"/></g></svg></div>
+      <p class="kick">渡り鳥・官田のレンカク</p>
+      <h3>レンカクの冬ミッション</h3>
+      <a class="play" href="jacana.html">あそぶ</a>
+      <p class="about">野鳥にくわしい<b>鳥の親分</b>と<b>官田</b>で冬を過ごそう。はぐれた<b>レンカク</b>を群れにもどし、群れの場所を地図にしるして、決まりにそって数えるよ。鳥が来る前に種もみを<b>鉄粉</b>で包み、鳥よけの風船を動かして、<b>レンカク生態教育園区</b>の池が干上がらないようにしよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-jacana" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:houniao:結束-->
+
+  <section class="theme" id="wenquan" aria-label="温泉">
+    <div class="head">
+      <p class="by">テーマ・温泉</p>
+      <!--自動產生:主題:wenquan:開始-->
+      <h2>山の温泉に、<br>地下のひみつ</h2>
+      <p class="lead">台南の北東の山に<b>関子嶺温泉</b>があります。お湯は灰色の<b>どろの温泉</b>で、日本統治時代には台湾の四大温泉の1つでした。近くには、水の中から火がもえる<b>水火同源</b>もあります。秋になってすずしくなると、温泉グルメまつりの季節です。</p>
+      <!--自動產生:主題:wenquan:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:wenquan:開始-->
+  <section class="games" aria-label="温泉のゲーム">
+    <article class="game" id="guanziling" data-months="10,11,12,1,2" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EEF0EC"/><path d="M8 66Q6 50 26 46Q44 42 62 46Q82 50 80 66Q74 76 44 76Q14 76 8 66Z" fill="#A89C88" stroke="#7E7262" stroke-width="1.2"/><ellipse cx="44" cy="60" rx="30" ry="9" fill="#8E8A80"/><g stroke="#fff" stroke-opacity=".9" stroke-width="3" fill="none" stroke-linecap="round"><path d="M32 52q-4 -6 0 -12t0 -12"/><path d="M44 50q-4 -6 0 -12t0 -12"/><path d="M56 52q-4 -6 0 -12t0 -12"/></g></svg></div>
+      <p class="kick">温泉・関子嶺</p>
+      <h3>泥湯ミッション</h3>
+      <a class="play" href="guanziling.html">あそぶ</a>
+      <p class="about"><b>関子嶺</b>の温泉街で育ったいとこのお姉さんと。<b>宝泉橋</b>で温泉の温度をはかり、地下の熱いお湯を<b>泥岩</b>の中におし上げ、雨がふってもきえない<b>水火同源</b>の火を見よう。右足・左足で<b>好漢坡</b>の階段をのぼり、ちょうどいい温度のお風呂をつくって、<b>温泉グルメまつり</b>の夜景を写真にとります。</p>
+<p class="meta"><span class="chip" data-progress="tainan-guanziling" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:wenquan:結束-->
+
+  <section class="theme" id="laoshu" aria-label="古い木">
+    <div class="head">
+      <p class="by">テーマ・古い木</p>
+      <!--自動產生:主題:laoshu:開始-->
+      <h2>古い木をだっこして、<br>100年のお話を聞こう</h2>
+      <p class="lead">台南の公園や学校には大切に守られている<b>老木</b>がたくさん。病気や台風からみんなで守ろう。一年中会いに行けるよ。</p>
+      <!--自動產生:主題:laoshu:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:laoshu:開始-->
+  <section class="games" aria-label="古い木のゲーム">
+    <article class="game" id="oldtree" data-months="" data-added="2026-10-19">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EEF4E2"/><rect y="68" width="88" height="20" fill="#8CB46A"/><path d="M36 70Q40 56 40 40L28 30M48 40L60 28M48 40Q48 56 52 70Z" stroke="#5A3E28" stroke-width="3" fill="#7A5638" stroke-linejoin="round"/><ellipse cx="44" cy="28" rx="30" ry="18" fill="#5E9A44"/><circle cx="26" cy="26" r="11" fill="#3F7A34"/><circle cx="60" cy="24" r="12" fill="#3F7A34"/><circle cx="44" cy="16" r="11" fill="#6EA850"/><path d="M72 46C76 42 82 46 80 52C79 55 76 57 74 63C72 57 69 55 68 52C66 46 70 42 72 46Z" fill="#8CC46A" stroke="#3F7A34" stroke-width=".8"/><circle cx="20" cy="66" r="4" fill="#E2574C"/><circle cx="20" cy="60" r="3" fill="#3A2E28"/><circle cx="66" cy="66" r="4" fill="#3E8ED0"/><circle cx="66" cy="60" r="3" fill="#3A2E28"/></svg></div>
+      <p class="kick">古い木・台南公園</p>
+      <h3>老木ミッション</h3>
+      <a class="play" href="oldtree.html">あそぶ</a>
+      <p class="about">樹木のお医者さんのおばさんと、台南公園の古い木を知ろう。一筆がきで小さな木に水をやり、手をつないで<b>100年のボダイジュ</b>をかこみ、小鳥を<b>レインツリー</b>（雨豆樹）の巣へもどそう。<b>バウヒニア</b>（羊蹄甲）の林で鳴き声の主をあて、木をたたいて<b>空洞</b>を見つけ、台風のあとに植えた小さな木をロープでささえます。</p>
+<p class="meta"><span class="chip" data-progress="tainan-oldtree" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="banyan" data-months="" data-added="2026-10-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E2EEF2"/><rect y="70" width="88" height="18" fill="#A8C47E"/><ellipse cx="44" cy="71" rx="36" ry="5" fill="#8CAE66"/><path d="M36 72Q41 62 40 42L30 36M48 42L58 35M48 42Q47 62 52 72Z" stroke="#5A3E28" stroke-width="2.4" fill="#8A6A4A" stroke-linejoin="round"/><path d="M17 72V40M71 72V40" stroke="#8A6A4A" stroke-width="3.4"/><g stroke="#9A7A58" stroke-width="1.1" fill="none"><path d="M24 40V54M30 40V50M60 40V52M65 40V48M12 40V47M76 40V49"/></g><path d="M4 40Q4 14 44 12Q84 14 84 40Q44 44 4 40Z" fill="#5E9A48"/><circle cx="18" cy="28" r="9" fill="#78B05A"/><circle cx="34" cy="19" r="10" fill="#4A8438"/><circle cx="54" cy="19" r="10" fill="#78B05A"/><circle cx="70" cy="28" r="9" fill="#4A8438"/><path d="M4 40Q44 44 84 40" stroke="#4A8438" stroke-width="2" fill="none"/><circle cx="78" cy="66" r="3.6" fill="#E2574C"/><circle cx="78" cy="60.5" r="2.8" fill="#3A2E28"/></svg></div>
+      <p class="kick">老木・成功大学の榕園</p>
+      <h3>榕園ミッション</h3>
+      <a class="play" href="banyan.html">あそぶ</a>
+      <p class="about">成功大学の学生さんと<b>1923年に植えたガジュマル</b>の木かげへ。気根をほぐし、別の2本を植えた年をさがそう。礼賢楼の柱を左右対称に並べ、台風の前に枝を支えたら、寝転んで雲を数えよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-banyan" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:laoshu:結束-->
 
   <section class="theme" id="kaogu" aria-label="考古学">
     <div class="head">
@@ -385,19 +924,493 @@ rt{font-size:.5em;font-weight:400;letter-spacing:0}
   </section>
   <!--自動產生:遊戲卡:kaogu:結束-->
 
+  <section class="theme" id="yugang" aria-label="漁港">
+    <div class="head">
+      <p class="by">テーマ・漁港</p>
+      <!--自動產生:主題:yugang:開始-->
+      <h2>海辺の漁港と<br>漁村</h2>
+      <p class="lead">台南の海辺には<b>漁港</b>や<b>漁村</b>がたくさん。漁師さんと魚が海から競りを通って料理になるまでを見よう。</p>
+      <!--自動產生:主題:yugang:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:yugang:開始-->
+  <section class="games" aria-label="漁港のゲーム">
+    <article class="game" id="mullet" data-months="11,12,1" data-added="2026-10-21">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E8F3F6"/><rect y="62" width="88" height="26" fill="#C8A070"/><path d="M8 62V50M80 62V50" stroke="#8A6A4A" stroke-width="3"/><rect x="4" y="47" width="80" height="5" rx="1.5" fill="#C8A070" stroke="#8A6A4A" stroke-width="1"/><g transform="translate(46 30) scale(1.02)"><path d="M-25 0L-36 -8L-33 1L-36 9Z" fill="#56636C"/><path d="M-2 -8.5L2 -15L6 -8.2ZM-16 -6L-13 -11.5L-10 -6.8Z" fill="#56636C"/><path d="M-26 1Q-14 -10 8 -9Q22 -8 28 -1Q22 7 8 8Q-14 10 -26 1Z" fill="#D5DCE0" stroke="#4E5A62" stroke-width="1"/><path d="M-25 0Q-12 -9.4 8 -8.8Q21 -7.6 27.6 -1.6Q12 -3 -25 0Z" fill="#56636C"/><circle cx="20.5" cy="-2.2" r="2.4" fill="#fff"/><circle cx="21" cy="-2.2" r="1.3" fill="#2A2020"/></g><g transform="translate(26 44) rotate(-6) scale(.62)"><path d="M-23 0Q-21 -10 0 -10Q21 -10 25 0Q21 10 0 10Q-21 10 -23 0Z" fill="#E0922E" stroke="#A05A18" stroke-width="1.3"/><path d="M-20 0H22" stroke="#A05A18" stroke-width="1" opacity=".55"/></g><g transform="translate(62 44) rotate(5) scale(.62)"><path d="M-23 0Q-21 -10 0 -10Q21 -10 25 0Q21 10 0 10Q-21 10 -23 0Z" fill="#E0922E" stroke="#A05A18" stroke-width="1.3"/><path d="M-20 0H22" stroke="#A05A18" stroke-width="1" opacity=".55"/></g></svg></div>
+      <p class="kick">漁港・冬至のボラ</p>
+      <h3>ボラミッション</h3>
+      <a class="play" href="mullet.html">あそぶ</a>
+      <p class="about"><b>将軍区青鯤鯓</b>の人と暦をめくり、<b>冬至</b>に来るボラを待とう。<b>青山漁港</b>の競りで指で値を示し、2本指で卵を支えて洗おう。<b>カラスミ</b>を干し、<b>扇形の塩田</b>をかき、スマホを逆さにして<b>サカサクラゲ</b>を見よう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-mullet" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:yugang:結束-->
 
+  <section class="theme" id="zaliang" aria-label="畑の作物">
+    <div class="head">
+      <p class="by">テーマ・畑の作物</p>
+      <!--自動產生:主題:zaliang:開始-->
+      <h2>畑で育つ<br>作物</h2>
+      <p class="lead">台南では米のほかに<b>畑の作物</b>もたくさん育つよ。<b>ゴマ</b>や豆を農家の人と育て、収穫して食べものにしよう。</p>
+      <!--自動產生:主題:zaliang:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:zaliang:開始-->
+  <section class="games" aria-label="畑のゲーム">
+    <article class="game" id="sesame" data-months="11,12" data-added="2026-10-23">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EEF4E4"/><rect y="64" width="88" height="24" fill="#D8C49A"/><path d="M0 72H88M0 80H88" stroke="#C4AE80" stroke-width="1.5"/><g transform="translate(34 68) scale(0.9)"><g transform="translate(8 -6) rotate(-98.7)" opacity="0.8"><path d="M0 -2L52.6 -6.4" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><path d="M0 -0.75L52.6 -2.4000000000000004" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><path d="M0 0.75L52.6 2.4000000000000004" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><path d="M0 2L52.6 6.4" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="22.1" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="26.3" cy="5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="30.5" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="34.7" cy="5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="38.9" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="43.1" cy="5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="47.4" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><rect x="14.7" y="-6" width="5" height="12" rx="1.5" fill="#D8B878" stroke="#A88A48" stroke-width=".8"/></g><g transform="translate(-24 0) rotate(-67.5)"><path d="M0 -2L62.8 -6.4" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><path d="M0 -0.75L62.8 -2.4000000000000004" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><path d="M0 0.75L62.8 2.4000000000000004" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><path d="M0 2L62.8 6.4" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="26.4" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="31.4" cy="5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="36.4" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="41.4" cy="5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="46.4" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="51.5" cy="5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="56.5" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><rect x="17.6" y="-6" width="5" height="12" rx="1.5" fill="#D8B878" stroke="#A88A48" stroke-width=".8"/></g><g transform="translate(24 0) rotate(-112.5)"><path d="M0 -2L62.8 -6.4" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><path d="M0 -0.75L62.8 -2.4000000000000004" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><path d="M0 0.75L62.8 2.4000000000000004" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><path d="M0 2L62.8 6.4" stroke="#8A6438" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="26.4" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="31.4" cy="5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="36.4" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="41.4" cy="5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="46.4" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="51.5" cy="5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><ellipse cx="56.5" cy="-5.5" rx="5.5" ry="2.6" fill="#C49A5E" stroke="#8A6438" stroke-width=".7"/><rect x="17.6" y="-6" width="5" height="12" rx="1.5" fill="#D8B878" stroke="#A88A48" stroke-width=".8"/></g><path d="M-5 -50H5" stroke="#A88A48" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(70 66) scale(0.6)"><defs><clipPath id="bt70"><path d="M-6 -48H6V-40L14 -30V10H-14V-30L-6 -40Z"/></clipPath></defs><g clip-path="url(#bt70)"><rect x="-16" y="-50" width="32" height="62" fill="#FFF8EC" opacity=".6"/><rect x="-16" y="-38" width="32" height="60" fill="#B8741C"/></g><path d="M-6 -48H6V-40L14 -30V10H-14V-30L-6 -40Z" fill="none" stroke="#8A5A20" stroke-width="2" stroke-linejoin="round"/><rect x="-7" y="-54" width="14" height="7" rx="2" fill="#DB2E27"/><rect x="-10" y="-16" width="20" height="14" fill="#FFF8EC" stroke="#BD9558" stroke-width="1"/><text y="-5.5" font-size="8" font-weight="700" fill="#6C2024" text-anchor="middle">ゴマ油</text></g></svg></div>
+      <p class="kick">畑・西港のゴマ</p>
+      <h3>ゴマミッション</h3>
+      <a class="play" href="sesame.html">あそぶ</a>
+      <p class="about"><b>西港</b>の農家と<b>白露</b>のころに種をまこう。片手で<b>ゴマ</b>を持ち、もう片方で刈ろう。3束を立てて<b>ゴマのやぐら</b>を組み、実をたたき出してふるいにかけ、<b>油しぼりの工房</b>でゴマ油を作ろう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-sesame" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="blackbean" data-months="10,11,12,1" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F4F0E4"/><rect y="68" width="88" height="20" fill="#D8C8A0"/><path d="M14 64Q14 54 26 54Q38 53 50 54Q62 54 62 64Q62 72 50 72Q38 73 26 72Q14 72 14 64Z" fill="#9A7A4A" stroke="#5A4A2E" stroke-width="1.2" transform="rotate(-8 38 63)"/><ellipse cx="34" cy="36" rx="17" ry="13" fill="#2A2424"/><ellipse cx="28" cy="31" rx="5.6" ry="3" fill="#fff" opacity=".35"/><ellipse cx="34" cy="44" rx="5" ry="1.8" fill="#F4EEDC" opacity=".85"/><ellipse cx="64" cy="40" rx="13" ry="10" fill="#3A3434" opacity=".55"/><ellipse cx="64" cy="40" rx="11" ry="8" fill="#F0D070"/><path d="M64 32V48" stroke="#2A2020" stroke-width=".9" opacity=".5"/><ellipse cx="64" cy="40" rx="13" ry="10" fill="none" stroke="#2A2020" stroke-width="1.6"/></svg></div>
+      <p class="kick">畑の作物・下営の黒豆</p>
+      <h3>黒豆ミッション</h3>
+      <a class="play" href="blackbean.html">あそぶ</a>
+      <p class="about"><b>黒豆</b>の中身は何色かな？下営で畑に水を張り、水やりの時期を見きわめよう。収穫した豆を干して、かめで黒豆しょうゆを作ろう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-blackbean" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="edamame" data-months="11,12" data-added="2026-10-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EAF4EE"/><rect y="70" width="88" height="18" fill="#C8A878"/><path d="M44 72V18M44 34L30 24M44 48L58 38" stroke="#4E8A34" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse cx="27" cy="22" rx="9" ry="5.4" transform="rotate(-25 27 22)" fill="#6FA84A" stroke="#4E8A34"/><ellipse cx="61" cy="36" rx="9" ry="5.4" transform="rotate(25 61 36)" fill="#6FA84A" stroke="#4E8A34"/><ellipse cx="50" cy="15" rx="8" ry="5" transform="rotate(30 50 15)" fill="#6FA84A" stroke="#4E8A34"/><g transform="translate(44 58) rotate(-14)"><path d="M-30 0Q-30 -10 -21 -10H22Q31 -10 33 0Q31 10 22 10H-21Q-30 10 -30 0Z" fill="#8CC45A" stroke="#5E9A3A" stroke-width="1.4"/><ellipse cx="-14" cy="0" rx="8.6" ry="8" fill="#8CC45A" stroke="#5E9A3A" stroke-width="1.1"/><ellipse cx="2" cy="0" rx="8.6" ry="8" fill="#8CC45A" stroke="#5E9A3A" stroke-width="1.1"/><ellipse cx="18" cy="0" rx="8.6" ry="8" fill="#8CC45A" stroke="#5E9A3A" stroke-width="1.1"/><ellipse cx="-16" cy="-3" rx="3" ry="1.6" fill="#fff" opacity=".4"/><ellipse cx="0" cy="-3" rx="3" ry="1.6" fill="#fff" opacity=".4"/><ellipse cx="16" cy="-3" rx="3" ry="1.6" fill="#fff" opacity=".4"/><path d="M-30 -1Q-36 -2 -39 -8" stroke="#5E9A3A" stroke-width="2.4" fill="none" stroke-linecap="round"/><g stroke="#5E9A3A" stroke-width=".8" opacity=".7"><path d="M-22 -11l-1 -3M-14 -11l-1 -3M-6 -11l-1 -3M2 -11l-1 -3M10 -11l-1 -3M18 -11l-1 -3M-22 11l-1 3M-14 11l-1 3M-6 11l-1 3M2 11l-1 3M10 11l-1 3M18 11l-1 3"/></g></g></svg></div>
+      <p class="kick">畑の作物・新市の枝豆</p>
+      <h3>枝豆ミッション</h3>
+      <a class="play" href="edamame.html">あそぶ</a>
+      <p class="about">さやから<b>枝豆</b>を押し出そう。天気で種まきの日を決め、溝の水を調整。ふくらんださやを数えて収穫し、豆の選別と円グラフ作りに挑戦。</p>
+<p class="meta"><span class="chip" data-progress="tainan-edamame" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:zaliang:結束-->
 
+  <section class="theme" id="lianhua" aria-label="ハス">
+    <div class="head">
+      <p class="by">テーマ・ハス</p>
+      <!--自動產生:主題:lianhua:開始-->
+      <h2>白河のハスと<br>レンコン</h2>
+      <p class="lead"><b>白河</b>はハスの実とレンコンの生産量が台湾一。夏は花を見て、冬はレンコンを掘ろう。</p>
+      <!--自動產生:主題:lianhua:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:lianhua:開始-->
+  <section class="games" aria-label="ハスのゲーム">
+    <article class="game" id="oufen" data-months="11,12,1" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F4ECE4"/><rect y="58" width="88" height="30" fill="#8A6A4E"/><g transform="translate(20 58) scale(1.1)"><path d="M0 0Q-2 -14 4 -22L10 -16" stroke="#7A5A3A" stroke-width="1.8" fill="none" stroke-linecap="round"/></g><g transform="translate(62 58) scale(1)"><path d="M0 0Q-2 -14 4 -22L10 -16" stroke="#7A5A3A" stroke-width="1.8" fill="none" stroke-linecap="round"/></g><g transform="translate(8 48) rotate(0) scale(0.8)"><path d="M-2 0Q-1 -9 15 -10Q31 -9 32 0Q31 9 15 10Q-1 9 -2 0Z" fill="#EBCFC0" stroke="#B8846C" stroke-width="1.3"/><ellipse cx="13" cy="-4" rx="8" ry="2" fill="#fff" opacity=".4"/><circle cx="9" cy="3" r=".9" fill="#B8846C"/><circle cx="20" cy="5" r=".9" fill="#B8846C"/><path d="M31 0Q32 -9 48 -10Q64 -9 65 0Q64 9 48 10Q32 9 31 0Z" fill="#EBCFC0" stroke="#B8846C" stroke-width="1.3"/><ellipse cx="46" cy="-4" rx="8" ry="2" fill="#fff" opacity=".4"/><circle cx="42" cy="3" r=".9" fill="#B8846C"/><circle cx="53" cy="5" r=".9" fill="#B8846C"/><path d="M30.5 -5V5" stroke="#B8846C" stroke-width="2.2" stroke-linecap="round"/><path d="M64 0Q65 -9 81 -10Q97 -9 98 0Q97 9 81 10Q65 9 64 0Z" fill="#EBCFC0" stroke="#B8846C" stroke-width="1.3"/><ellipse cx="79" cy="-4" rx="8" ry="2" fill="#fff" opacity=".4"/><circle cx="75" cy="3" r=".9" fill="#B8846C"/><circle cx="86" cy="5" r=".9" fill="#B8846C"/><path d="M63.5 -5V5" stroke="#B8846C" stroke-width="2.2" stroke-linecap="round"/></g><g transform="translate(66 72)"><circle r="12" fill="#FBF0EA" stroke="#B8846C" stroke-width="1.6"/><circle r="2.2" fill="#D8B8A8"/><circle cx="7" cy="0" r="2" fill="#D8B8A8"/><circle cx="4.3" cy="5.4" r="2" fill="#D8B8A8"/><circle cx="-1.5" cy="6.8" r="2" fill="#D8B8A8"/><circle cx="-6.3" cy="3" r="2" fill="#D8B8A8"/><circle cx="-6.3" cy="-3" r="2" fill="#D8B8A8"/><circle cx="-1.5" cy="-6.8" r="2" fill="#D8B8A8"/><circle cx="4.3" cy="-5.4" r="2" fill="#D8B8A8"/></g></svg></div>
+      <p class="kick">ハス・白河のレンコン粉</p>
+      <h3>レンコンミッション</h3>
+      <a class="play" href="oufen.html">あそぶ</a>
+      <p class="about"><b>白河</b>のおばあちゃんと田の水をぬき、泥の中のレンコンをさがそう。布でこして粉を沈め、薄くけずって干したら、お湯でといてふうふう冷まそう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-oufen" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:lianhua:結束-->
 
+  <section class="theme" id="shulin" aria-label="林">
+    <div class="head">
+      <p class="by">テーマ・林</p>
+      <!--自動產生:主題:shulin:開始-->
+      <h2>冬に赤くなる<br>ラクウショウ</h2>
+      <p class="lead">寒くなると<b>ラクウショウ</b>の葉は緑から黄色、オレンジ、赤に変わるよ。冬の色を見つけよう。</p>
+      <!--自動產生:主題:shulin:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:shulin:開始-->
+  <section class="games" aria-label="林のゲーム">
+    <article class="game" id="cypress" data-months="12,1,2" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EEF2EA"/><rect y="66" width="88" height="22" fill="#7A6A4E"/><g transform="translate(30 68) scale(.9)"><path d="M0 0V-12" stroke="#6A4E36" stroke-width="5"/><path d="M0 -64Q5 -52 9 -42Q6 -42 13 -28Q8 -28 17 -11Q0 -6 -17 -11Q-8 -28 -13 -28Q-6 -42 -9 -42Q-5 -52 0 -64Z" fill="#B8452E" stroke="#82301E" stroke-width="1.6" stroke-linejoin="round"/></g><g transform="translate(60 70) scale(.72)"><path d="M0 0V-12" stroke="#6A4E36" stroke-width="5"/><path d="M0 -64Q5 -52 9 -42Q6 -42 13 -28Q8 -28 17 -11Q0 -6 -17 -11Q-8 -28 -13 -28Q-6 -42 -9 -42Q-5 -52 0 -64Z" fill="#E0893A" stroke="#B0602A" stroke-width="1.6" stroke-linejoin="round"/></g><g transform="translate(46 77)"><path d="M-7 1Q-6 -12 0 -14Q6 -12 7 1Z" fill="#A0805E" stroke="#6A4E36" stroke-width="1.4"/></g><g transform="translate(74 78) scale(.8)"><path d="M-7 1Q-6 -12 0 -14Q6 -12 7 1Z" fill="#A0805E" stroke="#6A4E36" stroke-width="1.4"/></g></svg></div>
+      <p class="kick">林・六甲のラクウショウ</p>
+      <h3>紅葉ミッション</h3>
+      <a class="play" href="cypress.html">あそぶ</a>
+      <p class="about">列車で六甲の<b>林鳳営</b>へ。白線で止まり、寒さで葉を赤くしよう。根をよけ、羽のような葉をつかみ、牛を守って、水面に映る木を撮ろう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-cypress" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:shulin:結束-->
 
+  <section class="theme" id="shucai" aria-label="野菜">
+    <div class="head">
+      <p class="by">テーマ・野菜</p>
+      <!--自動產生:主題:shucai:開始-->
+      <h2>畑で育つ<br>野菜</h2>
+      <p class="lead">台南の畑や防虫ネットの中で育つ<b>野菜</b>。農家の人と育て方や収穫を見てみよう。</p>
+      <!--自動產生:主題:shucai:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:shucai:開始-->
+  <section class="games" aria-label="野菜のゲーム">
+    <article class="game" id="tomato" data-months="11,12,1,2,3,4" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F4EFE4"/><rect y="68" width="88" height="20" fill="#8A6E50"/><g transform="translate(42 50)"><ellipse rx="27" ry="23" fill="#E0453A" stroke="#B8302A" stroke-width="1.6"/><path d="M-12 -16Q-15 0 -10 17M12 -16Q15 0 10 17" stroke="#B8302A" stroke-width="1.2" fill="none" opacity=".5"/><ellipse cx="-10" cy="-8" rx="5" ry="3.4" fill="#fff" opacity=".45"/><path d="M0 -23l-12 -3l8 5l-3 8l7 -6l7 6l-3 -8l8 -5l-12 3Z" fill="#5E9A48" stroke="#3F7034" stroke-width="1" stroke-linejoin="round"/><path d="M0 -24V-31" stroke="#3F7034" stroke-width="2.6" stroke-linecap="round"/></g><g transform="translate(72 70)"><ellipse rx="9" ry="8" fill="#E0453A" stroke="#B8302A" stroke-width="1.2"/><path d="M0 -8l-4 -1l3 2l-1 3l2 -2l2 2l-1 -3l3 -2l-4 1Z" fill="#5E9A48"/></g></svg></div>
+      <p class="kick">野菜・官田の大玉トマト</p>
+      <h3>トマトミッション</h3>
+      <a class="play" href="tomato.html">あそぶ</a>
+      <p class="about"><b>官田</b>でナスの根にトマトを接ぎ木しよう。ネットを直し、ひもで支えてわき芽を取り、花に受粉して大きさで分けよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-tomato" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:shucai:結束-->
 
+  <section class="theme" id="yantian" aria-label="塩田">
+    <div class="head">
+      <p class="by">テーマ・塩田</p>
+      <!--自動產生:主題:yantian:開始-->
+      <h2>太陽で塩を作る<br>塩田</h2>
+      <p class="lead"><b>北門</b>と<b>七股</b>の海辺には広い塩田があったよ。太陽と風で海水から白い塩を作ったんだ。</p>
+      <!--自動產生:主題:yantian:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:yantian:開始-->
+  <section class="games" aria-label="塩田のゲーム">
+    <article class="game" id="saltpan" data-months="10,11,12,1,2,3,4" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F6DCB8"/><circle cx="66" cy="30" r="12" fill="#F07840"/><rect y="40" width="88" height="48" fill="#C8B48C"/><g fill="#B8704A"><path d="M8 46h10v8H8zM20 46h9v8h-9zM31 46h10v8H31zM8 56h9v8H8zM19 56h10v8H19zM31 56h10v8H31zM8 66h10v8H8zM20 66h9v8h-9zM31 66h10v8H31z"/></g><g fill="#D49A70"><path d="M13 50h4v3h-4zM24 58h4v4h-4zM35 68h4v4h-4z"/></g><rect x="6" y="44" width="37" height="32" fill="#fff" opacity=".4"/><path d="M50 78Q60 50 66 48Q72 50 82 78Z" fill="#FBFBF6" stroke="#C8C8C0" stroke-width="1.6"/><path d="M60 64Q64 56 68 56" stroke="#fff" stroke-width="2.4" fill="none"/></svg></div>
+      <p class="kick">塩田・北門の井仔脚</p>
+      <h3>塩づくりミッション</h3>
+      <a class="play" href="saltpan.html">あそぶ</a>
+      <p class="about"><b>井仔脚</b>で職人と塩づくり。海水を濃くし、瓦を割って池の底を比べよう。塩をかき集めて山にしたら、塩づくりの季節を当てよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-saltpan" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="saltmountain" data-months="10,11,12,1,2,3,4" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EAF2F6"/><rect y="66" width="88" height="22" fill="#E4D8B8"/><path d="M4 66Q16 40 30 24Q34 20 38 24Q52 40 70 66Z" fill="#FBFBF6" stroke="#D8DCDC" stroke-width="1.6"/><path d="M18 50Q24 40 30 32M44 44Q50 50 56 58" stroke="#E8ECEC" stroke-width="3" fill="none"/><path d="M60 66L72 46L84 66Z" fill="#FBFBF6" stroke="#C8C8C0" stroke-width="1.4"/><path d="M72 46L76 66" stroke="#E0E2E2" stroke-width="1.6"/><path d="M33 22V10" stroke="#5A4E48" stroke-width="1.6"/><path d="M33 10H43L40 13L43 16H33" fill="#DB2E27"/></svg></div>
+      <p class="kick">塩田・七股塩山</p>
+      <h3>塩山ミッション</h3>
+      <a class="play" href="saltmountain.html">あそぶ</a>
+      <p class="about">元塩職人と<b>七股塩山</b>へ。高さを予想し、ぐるりと一周。雨季を見つけてひびを直し、山頂まで登ったら白いピラミッドを作ろう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-saltmountain" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:yantian:結束-->
 
+  <section class="theme" id="haian" aria-label="海岸">
+    <div class="head">
+      <p class="by">テーマ・海岸</p>
+      <!--自動產生:主題:haian:開始-->
+      <h2>台南の<br>海岸</h2>
+      <p class="lead">台南の西には長い海岸があるよ。昔は海に<b>鯤鯓</b>と呼ばれる砂の島が並んでいたんだ。</p>
+      <!--自動產生:主題:haian:結束-->
+    </div>
+  </section>
 
+  <!--自動產生:遊戲卡:haian:開始-->
+  <section class="games" aria-label="海岸のゲーム">
+    <article class="game" id="goldcoast" data-months="" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F6E8D0"/><rect width="88" height="56" fill="#7EB8D6"/><circle cx="44" cy="40" r="15" fill="#F5A040"/><rect y="46" width="88" height="10" fill="#F5B860" opacity=".6"/><path d="M8 34q5 -5 10 0t10 0M60 30q5 -5 10 0t10 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="14" y="48" width="18" height="6" rx="2" fill="#B8B8B0" stroke="#7A7A74" stroke-width="1"/><rect x="56" y="48" width="18" height="6" rx="2" fill="#B8B8B0" stroke="#7A7A74" stroke-width="1"/><path d="M0 60Q44 54 88 60V88H0Z" fill="#EED9A4"/><path d="M0 60Q44 54 88 60" stroke="#fff" stroke-width="2.4" fill="none"/></svg></div>
+      <p class="kick">海岸・南区の黄金海岸</p>
+      <h3>砂浜ミッション</h3>
+      <a class="play" href="goldcoast.html">あそぶ</a>
+      <p class="about">おばあちゃんと<b>黄金海岸</b>へ。砂の島を陸につなぎ、紅亀粿に葉を敷こう。川をきれいにし、浜の長さを比べ、大波を防いで砂を戻そう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-goldcoast" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:haian:結束-->
+
+  <section class="theme" id="dadi" aria-label="山と大地">
+    <div class="head">
+      <p class="by">テーマ・山と大地</p>
+      <!--自動產生:主題:dadi:開始-->
+      <h2>台南の<br>山と大地</h2>
+      <p class="lead">台南の東にはむき出しの<b>泥岩</b>の丘や、<b>化石</b>がかくれた川があるよ。大地の昔をさぐろう。</p>
+      <!--自動產生:主題:dadi:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:dadi:開始-->
+  <section class="games" aria-label="山と大地のゲーム">
+    <article class="game" id="longci" data-months="11,12,1,2,3" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCE4EA"/><path d="M0 70L10 48L20 56L32 28L44 40L56 20L68 38L78 30L88 52V88H0Z" fill="#C9C3B5" stroke="#A8A091" stroke-width="1.4"/><path d="M32 30V70M56 22V70M68 40V70M20 58V70" stroke="#A8A091" stroke-width="1.6"/><rect y="68" width="88" height="20" fill="#A8A091"/><path d="M74 70V40M80 70V34" stroke="#7FAE4E" stroke-width="2.6" stroke-linecap="round"/><path d="M74 42q6 1 9 6M80 36q-7 0 -10 5" stroke="#5E9A48" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="18" cy="18" r="7" fill="#F5D060"/></svg></div>
+      <p class="kick">山と大地・龍崎の牛埔</p>
+      <h3>月世界ミッション</h3>
+      <a class="play" href="longci.html">あそぶ</a>
+      <p class="about"><b>龍崎</b>を歩いて、雨で泥岩に溝を作り、土のダムを築こう。いすを編み、竹炭を作り、地名の由来をさぐって山を照らそう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-longci" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="fossil" data-months="" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EFE8DA"/><rect y="30" width="88" height="18" fill="#D8C49C"/><rect y="48" width="88" height="18" fill="#C0A87C"/><rect y="66" width="88" height="22" fill="#A88E64"/><g stroke="#5A4430" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M18 52Q40 46 62 52"/><path d="M24 50V60M32 49V60M40 48V60M48 49V60M56 50V60"/></g><path d="M60 46L76 48Q80 52 77 57L62 57Z" fill="#8A6A48" stroke="#5A4430" stroke-width="1.4"/><circle cx="68" cy="51" r="2" fill="#5A4430"/><circle cx="64" cy="20" r="11" fill="none" stroke="#5A4A3A" stroke-width="3"/><path d="M72 28L80 36" stroke="#5A4A3A" stroke-width="4" stroke-linecap="round"/></svg></div>
+      <p class="kick">山と大地・左鎮の化石</p>
+      <h3>化石ミッション</h3>
+      <a class="play" href="fossil.html">あそぶ</a>
+      <p class="about">解説員と<b>菜寮渓</b>で化石を発見。そのでき方を調べ、歯をみがき、サイの頭骨をスキャン。頭骨の復元と標本さがしにも挑戦。</p>
+<p class="meta"><span class="chip" data-progress="tainan-fossil" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="erliao" data-months="4,5,6,7,8,9,12,1" data-added="2026-11-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F6D49A"/><rect width="88" height="40" fill="#E8A27A" opacity=".55"/><circle cx="56" cy="40" r="15" fill="#FFE6A0" opacity=".5"/><circle cx="56" cy="40" r="8" fill="#FFC64A" stroke="#F0A030" stroke-width="1.4"/><path d="M0 44L14 36L26 44L40 32L56 42L70 34L88 42V88H0Z" fill="#46557A"/><rect x="0" y="46" width="88" height="14" rx="7" fill="#F4F6F8"/><circle cx="10" cy="48" r="6" fill="#F4F6F8"/><circle cx="30" cy="47" r="7" fill="#F4F6F8"/><circle cx="52" cy="48" r="6" fill="#F4F6F8"/><circle cx="74" cy="47" r="7" fill="#F4F6F8"/><path d="M-2 72Q30 62 50 66Q70 70 90 62V88H-2Z" fill="#5E7A52"/><rect y="78" width="88" height="10" fill="#5E7A52"/><rect x="16" y="66" width="26" height="5" rx="1" fill="#C8B898" stroke="#8A7A62" stroke-width="1"/><path d="M18 66V60M24 66V60M30 66V60M36 66V60M40 66V60M17 60H41" stroke="#8A6A4A" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M64 72Q65 62 67 56M70 72Q70 60 73 54" stroke="#4E7A38" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="70" cy="56" rx="7" ry="6" fill="#6E9A4E"/></svg></div>
+      <p class="kick">山と大地・左鎮の二寮</p>
+      <h3>日の出ミッション</h3>
+      <a class="play" href="erliao.html">あそぶ</a>
+      <p class="about">写真家と<b>二寮</b>へ。山道を照らし、許可を得て草木を切ろう。雲海を作り、天気を読んで朝日と雲海を一緒に撮ろう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-erliao" data-levels="5" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:dadi:結束-->
+
+  <section class="theme" id="xumu" aria-label="畜産">
+    <div class="head">
+      <p class="by">テーマ・畜産</p>
+      <!--自動產生:主題:xumu:開始-->
+      <h2>台南の<br>畜産</h2>
+      <p class="lead">柳営の<b>八翁</b>には乳牛を飼う牧場がたくさんあるよ。牛乳が届くまでを見てみよう。</p>
+      <!--自動產生:主題:xumu:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:xumu:開始-->
+  <section class="games" aria-label="畜産のゲーム">
+    <article class="game" id="dairy" data-months="12,1,2,3" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E6F0E0"/><rect y="62" width="88" height="26" fill="#7FA858"/><path d="M60 64Q66 52 70 62M66 64Q70 50 76 60" stroke="#5E9A48" stroke-width="2.4" fill="none" stroke-linecap="round"/><g stroke="#3A3434" stroke-width="4" stroke-linecap="round"><path d="M22 56V66M30 56V66M46 56V66M52 56V66"/></g><ellipse cx="36" cy="46" rx="22" ry="12" fill="#FBFBF6" stroke="#3A3434" stroke-width="1.4"/><path d="M24 36Q34 38 32 46Q26 52 18 46Q18 38 24 36Z" fill="#2A2626"/><path d="M42 36Q50 36 50 44Q44 46 40 42Z" fill="#2A2626"/><ellipse cx="30" cy="57" rx="6" ry="3.5" fill="#F2A8B0"/><path d="M56 38L68 32Q74 38 72 46L62 50Z" fill="#FBFBF6" stroke="#3A3434" stroke-width="1.4"/><ellipse cx="72" cy="46" rx="4.5" ry="3.5" fill="#F2B8BE"/><circle cx="65" cy="39" r="1.5" fill="#2A2020"/><rect x="8" y="14" width="14" height="22" rx="4" fill="#fff" stroke="#8A9AA4" stroke-width="1.4"/><rect x="11" y="9" width="8" height="6" fill="#5AA0D0"/></svg></div>
+      <p class="kick">畜産・柳営の八翁</p>
+      <h3>牛乳ミッション</h3>
+      <a class="play" href="dairy.html">あそぶ</a>
+      <p class="about"><b>八翁</b>の牧場で一日体験。乳牛を集めて草を寄せ、暑さをやわらげよう。乳牛の一年やふんの再利用を学び、子牛にミルクをあげよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-dairy" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:xumu:結束-->
+
+  <section class="theme" id="shuili" aria-label="水とくらし">
+    <div class="head">
+      <p class="by">テーマ・水とくらし</p>
+      <!--自動產生:主題:shuili:開始-->
+      <h2>台南の<br>水とくらし</h2>
+      <p class="lead">飲み水や田畑の水はどこから来るのかな？100年前の<b>山上水道</b>からダムや用水路まで、水の旅をたどろう。</p>
+      <!--自動產生:主題:shuili:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:shuili:開始-->
+  <section class="games" aria-label="水とくらしのゲーム">
+    <article class="game" id="waterworks" data-months="" data-added="2026-10-24">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E8F0F4"/><path d="M48 88L62 40Q70 24 88 22V88Z" fill="#B8C890"/><rect x="62" y="22" width="22" height="10" fill="#C8C4BC" stroke="#8A8680" stroke-width="1.2"/><rect x="8" y="46" width="40" height="26" fill="#C8704A" stroke="#9A4E30" stroke-width="1.2"/><path d="M4 46L28 32L52 46Z" fill="#7A6A5A"/><rect x="14" y="52" width="8" height="12" rx="4" fill="#F4E8D0"/><rect x="26" y="52" width="8" height="12" rx="4" fill="#F4E8D0"/><rect x="38" y="52" width="6" height="12" rx="3" fill="#F4E8D0"/><rect y="72" width="88" height="16" fill="#A8B888"/><path d="M48 66H58Q64 66 66 54L72 32" stroke="#5A9AC0" stroke-width="3.4" fill="none"/></svg></div>
+      <p class="kick">水とくらし・山上水道</p>
+      <h3>水道ミッション</h3>
+      <a class="play" href="waterworks.html">あそぶ</a>
+      <p class="about"><b>曽文渓</b>の水の一滴と100年前の水道へ。顕微鏡で水を調べ、泥を沈め、ろ過室の熱を逃がし、ポンプで水を送り、5階まで届けよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-waterworks" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="hutoupi" data-months="" data-added="2026-10-25">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E6F0EE"/><path d="M0 52L12 52L22 30L30 38L44 24L58 38L66 30L76 52L88 52V60H0Z" fill="#9CB878" stroke="#7A9A58" stroke-width="1.2"/><path d="M22 30L26 22L30 38Z" fill="#F0A0A8"/><path d="M66 30L62 22L58 38Z" fill="#F0A0A8"/><circle cx="38" cy="40" r="2.4" fill="#2A2020"/><circle cx="50" cy="40" r="2.4" fill="#2A2020"/><rect y="52" width="88" height="36" fill="#7EB8D6"/><path d="M10 66q6 -3 12 0t12 0M50 76q6 -3 12 0t12 0" stroke="#fff" stroke-width="2" fill="none"/><g transform="translate(66 56)"><path d="M-10 -12L0 -18L10 -12Z" fill="#B85A3A"/><path d="M-8 -12V0M8 -12V0M0 -12V0" stroke="#8A6A4A" stroke-width="2"/></g></svg></div>
+      <p class="kick">水とくらし・新化の虎頭埤</p>
+      <h3>ため池ミッション</h3>
+      <a class="play" href="hutoupi.html">あそぶ</a>
+      <p class="about"><b>虎頭埤</b>の山に虎の顔を見つけよう。土手を築き、田畑に水を送り、道しるべをたどってお月見。ゲームで湖を泳いで渡ろう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-hutoupi" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="wushantou" data-months="" data-added="2026-10-25">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#9CB878"/><g transform="translate(-14 -6) scale(.58)"><path d="M160 96C150 70 128 66 116 46C108 30 92 34 96 48C100 62 118 74 112 86C100 84 78 72 64 78C52 84 58 98 72 98C88 98 104 100 108 110C96 120 76 126 70 142C66 154 80 160 90 150C100 140 114 126 128 124C132 140 126 158 140 166C152 172 160 160 156 146C152 132 156 118 168 116C182 128 196 150 214 154C228 156 232 142 220 134C206 126 190 116 186 104C200 98 220 104 236 96C250 88 246 74 232 74C216 74 202 86 188 84C188 70 198 54 192 40C186 28 172 32 172 46C172 62 170 80 160 96Z" fill="#7EB8D6" stroke="#5A9AC0" stroke-width="2"/></g><rect y="70" width="88" height="18" fill="#9CC860"/><path d="M0 70H88" stroke="#5A9AC0" stroke-width="3"/><path d="M22 70V88M44 70V88M66 70V88" stroke="#7FA858" stroke-width="1.4"/></svg></div>
+      <p class="kick">水とくらし・官田の烏山頭ダム</p>
+      <h3>用水路ミッション</h3>
+      <a class="play" href="wushantou.html">あそぶ</a>
+      <p class="about">技師と<b>烏山頭ダム</b>と嘉南大圳へ。トンネルを掘り、ダムを築き、サンゴの形を発見。輪作を決め、水門を開け、八田邸を復元しよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-wushantou" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="zengwen" data-months="12,1,2,3" data-added="2026-10-31">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCE6C4"/><path d="M-4 56Q14 26 30 34Q44 18 60 30Q74 22 92 40V88H-4Z" fill="#93B074"/><path d="M-4 48H50L40 74H-4Z" fill="#8EC6E0"/><path d="M38 76L52 44H60L80 76Z" fill="#C8B490" stroke="#8A7A5A" stroke-width="1.6"/><circle cx="56" cy="62" r="1.8" fill="#A8946C"/><circle cx="64" cy="68" r="2.2" fill="#A8946C"/><circle cx="52" cy="70" r="1.6" fill="#A8946C"/><rect y="76" width="88" height="12" fill="#B5CC95"/><path d="M80 78Q86 82 92 80" stroke="#9ECFE0" stroke-width="4" fill="none"/><path d="M20 22Q18 14 26 14Q30 6 38 10Q46 8 46 16Q50 18 46 22Z" fill="#fff" stroke="#B8C4CC" stroke-width="1.2"/></svg></div>
+      <p class="kick">水とくらし・曽文ダム</p>
+      <h3>ダムミッション</h3>
+      <a class="play" href="zengwen.html">あそぶ</a>
+      <p class="about">台南と嘉義の境にある<b>曽文ダム</b>へ。雨水を追い、強いダムを選んで発電。大雨に備え、泥を流し、山をぬけて水を届けよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-zengwen" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="nanhua" data-months="11,12,1,2,3,4" data-added="2026-10-31">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#DCEBF0"/><path d="M-6 52Q14 18 34 40Q50 14 70 34Q82 24 96 40V88H-6Z" fill="#9CB878"/><path d="M-6 58Q20 30 44 50Q64 30 96 50V88H-6Z" fill="#7FA858"/><path d="M14 60Q40 48 82 56V74H14Z" fill="#D8C08A"/><path d="M20 63Q44 54 80 61V74H20Z" fill="#7EB8D6"/><path d="M22 64Q44 56 78 62" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M6 76L12 56H24L30 76Z" fill="#C9B68C" stroke="#8E7A56" stroke-width="1.4"/><rect y="74" width="88" height="14" fill="#B6CB92"/><path d="M62 12Q55 22 55 27A7 7 0 0 0 69 27Q69 22 62 12Z" fill="#5E9EC4" stroke="#fff" stroke-width="1.6"/></svg></div>
+      <p class="kick">水とくらし・南化ダム</p>
+      <h3>水道水ミッション</h3>
+      <a class="play" href="nanhua.html">あそぶ</a>
+      <p class="about">水道の水はどこから？<b>南化ダム</b>で水位を読み、山を越えて水を送り、3つのダムをつなごう。2024年4月と6月の水位を比べ、蛇口から水源までさかのぼろう。シャワーで節水にも挑戦！</p>
+<p class="meta"><span class="chip" data-progress="tainan-nanhua" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:shuili:結束-->
+
+  <section class="theme" id="tangchang" aria-label="製糖工場">
+    <div class="head">
+      <p class="by">テーマ・製糖工場</p>
+      <!--自動產生:主題:tangchang:開始-->
+      <h2>台南の<br>製糖工場</h2>
+      <p class="lead">かつて台南には<b>サトウキビ</b>畑が広がり、冬になると小さな<b>五分車</b>が製糖工場へサトウキビを運んだよ。今は倉庫や線路、列車が残り、遊んだり、展示を見たりできるよ。</p>
+      <!--自動產生:主題:tangchang:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:tangchang:開始-->
+  <section class="games" aria-label="製糖工場のゲーム">
+    <article class="game" id="soulangh" data-months="" data-added="2026-10-26">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E6F0F2"/><rect y="62" width="88" height="26" fill="#C8B898"/><path d="M8 62V38L28 26L48 38V62Z" fill="#C8B898" stroke="#8A7A60" stroke-width="1.2"/><path d="M4 40L28 22L52 40" fill="none" stroke="#7A6A5A" stroke-width="4"/><rect x="20" y="44" width="16" height="18" fill="#6A5240"/><path d="M48 62V42L64 32L80 42V62Z" fill="#D8CCB4" stroke="#8A7A60" stroke-width="1.2"/><path d="M45 44L64 29L83 44" fill="none" stroke="#7A6A5A" stroke-width="3.4"/><path d="M0 72H88" stroke="#5A4E48" stroke-width="3"/><rect x="44" y="56" width="22" height="10" rx="2" fill="#B8402E" stroke="#6A1A12" stroke-width="1"/><rect x="44" y="48" width="9" height="9" rx="1" fill="#B8402E" stroke="#6A1A12" stroke-width="1"/><circle cx="49" cy="68" r="3" fill="#2A2020"/><circle cx="61" cy="68" r="3" fill="#2A2020"/><rect x="18" y="58" width="22" height="5" fill="#6A5A4E"/><path d="M18 58Q29 48 40 58Z" fill="#7A9A48"/><circle cx="23" cy="68" r="3" fill="#2A2020"/><circle cx="35" cy="68" r="3" fill="#2A2020"/></svg></div>
+      <p class="kick">製糖工場・佳里区の蕭壠文化園区</p>
+      <h3>製糖ミッション</h3>
+      <a class="play" href="soulangh.html">あそぶ</a>
+      <p class="about">工場で働いていたおじいちゃんと<b>蕭壠文化園区</b>へ。五分車の車両を数え、ローラーでサトウキビをしぼり、分蜜機で砂糖を取り出そう。<b>14棟の倉庫</b>に砂糖を運び、絵を飾ったらブランコへ！</p>
+<p class="meta"><span class="chip" data-progress="tainan-soulangh" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="tendrum" data-months="" data-added="2026-10-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E6F0F2"/><rect y="72" width="88" height="16" fill="#E2D4B8"/><circle cx="66" cy="12" r="5" fill="#E2DCD4"/><circle cx="74" cy="6" r="4" fill="#ECE8E2"/><path d="M52 72L56 14H66L70 72Z" fill="#C9BBA8" stroke="#9A8A78" stroke-width="1.2"/><path d="M54.6 30H67.4M53.5 46H68.5M52.4 62H69.6" stroke="#9A8A78" stroke-width="1"/><rect x="54" y="10" width="14" height="5" rx="1" fill="#9A8A78"/><path d="M57 72V64Q61 59 65 64V72Z" fill="#4A3A30"/><path d="M8 52Q5 62 8 72H44Q47 62 44 52Z" fill="#A0522D" stroke="#5E3A22" stroke-width="1.4"/><path d="M6 62H46" stroke="#D8A040" stroke-width="2"/><g fill="#D8A040"><circle cx="13" cy="55" r="1.4"/><circle cx="21" cy="56" r="1.4"/><circle cx="31" cy="56" r="1.4"/><circle cx="39" cy="55" r="1.4"/></g><ellipse cx="26" cy="52" rx="18" ry="5.4" fill="#F6ECD4" stroke="#5E3A22" stroke-width="1.4"/><path d="M14 24L38 46M38 24L14 46" stroke="#8A5A3A" stroke-width="3.6" stroke-linecap="round"/><circle cx="14" cy="24" r="3" fill="#8A5A3A"/><circle cx="38" cy="24" r="3" fill="#8A5A3A"/></svg></div>
+      <p class="kick">製糖工場・仁徳区の十鼓文創園区</p>
+      <h3>太鼓ミッション</h3>
+      <a class="play" href="tendrum.html">あそぶ</a>
+      <p class="about">いとこと<b>十鼓文創園区</b>の高い煙突を見上げよう。五分車の車両をつなぎ、昔の糖蜜タンクを発見。同じ音の太鼓をさがし、十字に並ぶ太鼓でリレーをして、煙突の中で天灯を上げよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-tendrum" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="sugartrain" data-months="" data-added="2026-10-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E6F0F2"/><rect y="66" width="88" height="22" fill="#D8CDB4"/><g fill="#B8946A"><rect x="4" y="68" width="5" height="10"/><rect x="18" y="68" width="5" height="10"/><rect x="32" y="68" width="5" height="10"/><rect x="46" y="68" width="5" height="10"/><rect x="60" y="68" width="5" height="10"/><rect x="74" y="68" width="5" height="10"/></g><path d="M0 70H88M0 76H88" stroke="#7A6A5A" stroke-width="2"/><rect x="8" y="34" width="72" height="30" rx="7" fill="#86D2C8" stroke="#4E9E94" stroke-width="1.6"/><rect x="10" y="30" width="68" height="6" rx="3" fill="#F4F0E4" stroke="#C8C0B0" stroke-width="1"/><rect x="11" y="39" width="9" height="10" rx="2.5" fill="#E8F6FA" stroke="#4E9E94"/><rect x="68" y="39" width="9" height="10" rx="2.5" fill="#E8F6FA" stroke="#4E9E94"/><g fill="#E8F6FA" stroke="#4E9E94" stroke-width=".9"><rect x="24" y="39" width="8" height="8" rx="1.5"/><rect x="36" y="39" width="8" height="8" rx="1.5"/><rect x="48" y="39" width="8" height="8" rx="1.5"/></g><path d="M8 53H80" stroke="#F4F0E4" stroke-width="2"/><text x="44" y="61" font-size="7" font-weight="900" fill="#2A4E4A" text-anchor="middle" font-family="sans-serif">538</text><g fill="#4A4040"><circle cx="20" cy="66" r="4"/><circle cx="30" cy="66" r="4"/><circle cx="58" cy="66" r="4"/><circle cx="68" cy="66" r="4"/></g><rect x="38" y="10" width="12" height="16" rx="2" fill="#fff" stroke="#6C2024" stroke-width="1.2"/><path d="M44 26V30" stroke="#6C2024" stroke-width="1.4"/><path d="M41 15H47M41 19H47" stroke="#6C2024" stroke-width="1.4"/></svg></div>
+      <p class="kick">製糖工場・新営鉄道文化園区</p>
+      <h3>五分車ミッション</h3>
+      <a class="play" href="sugartrain.html">あそぶ</a>
+      <p class="about"><b>新営鉄道文化園区</b>で貨車の重さを測ろう。勝利号の運転士さんを反対側の運転台へ案内し、席を空け、火焼店駅への線をなぞろう。鏡文字の活字で工場の年を印刷し、3本のレールを敷こう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-sugartrain" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:tangchang:結束-->
+
+  <section class="theme" id="minsu" aria-label="民俗">
+    <div class="head">
+      <p class="by">テーマ・民俗</p>
+      <!--自動產生:主題:minsu:開始-->
+      <h2>台南の<br>民俗</h2>
+      <p class="lead">古い家の門の<b>剣獅</b>や屋根の<b>風獅爺</b>、<b>シラヤ族</b>が公廨で行う<b>夜祭</b>。どれも台南の人たちが代々伝えてきた物語や願いがこもっているよ。地元の人と一緒に、静かに見学しよう。</p>
+      <!--自動產生:主題:minsu:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:minsu:開始-->
+  <section class="games" aria-label="民俗のゲーム">
+    <article class="game" id="swordlion" data-months="" data-added="2026-10-26">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E8D8BC"/><circle cx="44" cy="44" r="38" fill="#F1E6CC"/><g transform="translate(44 42)"><g fill="#8A2A1E"><circle cx="22" cy="0" r="8.5"/><circle cx="19.1" cy="11" r="8.5"/><circle cx="11" cy="19.1" r="8.5"/><circle cx="0" cy="22" r="8.5"/><circle cx="-11" cy="19.1" r="8.5"/><circle cx="-19.1" cy="11" r="8.5"/><circle cx="-22" cy="0" r="8.5"/><circle cx="-19.1" cy="-11" r="8.5"/><circle cx="-11" cy="-19.1" r="8.5"/><circle cx="0" cy="-22" r="8.5"/><circle cx="11" cy="-19.1" r="8.5"/><circle cx="19.1" cy="-11" r="8.5"/></g><circle r="22" fill="#C8402E" stroke="#8A2A1E" stroke-width="1.6"/><path d="M-6 -18H6M-5 -13.5H5M-6.5 -9H6.5M0 -18V-9" stroke="#FFE6A0" stroke-width="2" stroke-linecap="round"/><path d="M-15 -5Q-9 -9 -3 -5M3 -5Q9 -9 15 -5" stroke="#2A2020" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="-8.5" cy="0" r="5" fill="#fff" stroke="#2A2020" stroke-width="1.2"/><circle cx="8.5" cy="0" r="5" fill="#fff" stroke="#2A2020" stroke-width="1.2"/><circle cx="-8.5" cy=".6" r="2.4" fill="#2A2020"/><circle cx="8.5" cy=".6" r="2.4" fill="#2A2020"/><ellipse cy="7" rx="4.6" ry="3.2" fill="#8A2A1E"/><rect x="-12" y="10.5" width="24" height="8.5" rx="3.5" fill="#5A1A14"/><path d="M-17 11.8H25L32 14.6L25 17.4H-17Z" fill="#D8DCE0" stroke="#7A8088" stroke-width="1"/><rect x="-19" y="8.1" width="3.4" height="13" rx="1.2" fill="#BD9558"/><rect x="-32" y="12" width="14" height="5.2" rx="2.2" fill="#7A4A2A"/><path d="M-11 10.5L-8.5 14L-6 10.5M6 10.5L8.5 14L11 10.5" fill="#fff"/></g><circle cx="44" cy="44" r="38" fill="none" stroke="#B8503A" stroke-width="5"/></svg></div>
+      <p class="kick">民俗・安平老街の剣獅</p>
+      <h3>剣獅ミッション</h3>
+      <a class="play" href="swordlion.html">あそぶ</a>
+      <p class="about">おばあちゃんと安平の門の上にいる<b>剣獅</b>と屋根の風獅爺をさがそう。伝説の盾でどろぼうを追い払い、願いに合わせて剣をくわえさせよう。手紙を配り、海山館でびょうぶを置いて、自分だけの番地札も作ろう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-swordlion" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="toushe" data-months="11,12" data-added="2026-10-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#2E3550"/><circle cx="20" cy="18" r="9" fill="#FFF4C8"/><rect y="66" width="88" height="22" fill="#4A4A5A"/><rect x="12" y="62" width="64" height="6" fill="#C8B890"/><rect x="18" y="40" width="52" height="22" fill="#6A5444"/><rect x="18" y="40" width="5" height="22" fill="#EFE2C4"/><rect x="65" y="40" width="5" height="22" fill="#EFE2C4"/><path d="M31 61H39Q42 56 41 52Q40 48 37 47V44H33V47Q30 48 29 52Q28 56 31 61Z" fill="#B8734A" stroke="#8A5234" stroke-width="1"/><path d="M45 61H59Q61 56 60 52Q59 48 57 47H47Q45 48 44 52Q43 56 45 61Z" fill="#B8734A" stroke="#8A5234" stroke-width="1"/><g fill="#A8B870" stroke="#7A8A48" stroke-width=".6"><rect x="26" y="40" width="3" height="22"/><rect x="59" y="40" width="3" height="22"/></g><path d="M6 42Q22 40 30 31Q44 23 58 31Q66 40 82 42Q44 37 6 42Z" fill="#B8925A" stroke="#8A6A3A" stroke-width="1"/><g fill="#FBFBF6" stroke="#C8C4B8" stroke-width=".6"><circle cx="14" cy="75" r="3"/><circle cx="26" cy="78" r="3"/><circle cx="38" cy="79" r="3"/><circle cx="50" cy="79" r="3"/><circle cx="62" cy="78" r="3"/><circle cx="74" cy="75" r="3"/></g><path d="M14 75Q44 84 74 75" stroke="#E8B890" stroke-width="1.2" fill="none"/></svg></div>
+      <p class="kick">民俗・大内の頭社夜祭</p>
+      <h3>夜祭ミッション</h3>
+      <a class="play" href="toushe.html">あそぶ</a>
+      <p class="about">おばあちゃんと孫娘に案内してもらい、頭社の<b>シラヤ族の公廨</b>へ。旧暦10月14日と15日をさがそう。なぜ村の北にあるの？どうして廟として登録したの？外からつぼとかめを見て、<b>夜祭</b>では輪の外で静かに見守ろう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-toushe" data-levels="6" hidden></span></p>
+    </article>
+    <article class="game" id="yingfozu" data-months="1" data-added="2026-12-10">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F3ECE0"/><path d="M0 50L30 26L52 40L70 22L88 34V88H0Z" fill="#DCE8CC"/><rect y="66" width="88" height="22" fill="#E8DCC4"/><path d="M8 52H80" stroke="#8A5A3A" stroke-width="3.2" stroke-linecap="round"/><rect x="28" y="34" width="32" height="24" rx="2" fill="#FFF3D6" stroke="#B8372E" stroke-width="2"/><rect x="32" y="39" width="24" height="14" rx="2" fill="#7A2A22"/><path d="M38.5 52Q37.5 43 44 42Q50.5 43 49.5 52Z" fill="#F6F0E2"/><circle cx="44" cy="39.5" r="3.3" fill="#F7E2C8"/><path d="M40.5 37.5L41.5 33.5L42.8 36L44 32.5L45.2 36L46.5 33.5L47.5 37.5Z" fill="#E8B83A"/><path d="M22 35Q44 22 66 35Z" fill="#B8372E" stroke="#7A2A22" stroke-width="1.2"/><circle cx="44" cy="27" r="2.4" fill="#E8B83A"/><g transform="translate(14 74)"><path d="M-4 0V-12M4 0V-12" stroke="#4A3A30" stroke-width="3" stroke-linecap="round"/><path d="M-7 -12Q-8 -28 0 -29Q8 -28 7 -12Z" fill="#5E8AB4"/><circle cy="-35" r="6.5" fill="#F2D2B4" stroke="#8A6A50" stroke-width=".8"/><path d="M-6.5 -36Q-6 -43 0 -43Q6 -43 6.5 -36Q3 -39 0 -39Q-3 -39 -6.5 -36Z" fill="#3A2A22"/></g><g transform="translate(74 74)"><path d="M-4 0V-12M4 0V-12" stroke="#4A3A30" stroke-width="3" stroke-linecap="round"/><path d="M-7 -12Q-8 -28 0 -29Q8 -28 7 -12Z" fill="#6C2024"/><circle cy="-35" r="6.5" fill="#F2D2B4" stroke="#8A6A50" stroke-width=".8"/><path d="M-6.5 -36Q-6 -43 0 -43Q6 -43 6.5 -36Q3 -39 0 -39Q-3 -39 -6.5 -36Z" fill="#3A2A22"/></g></svg></div>
+      <p class="kick">民俗・東山の碧軒寺</p>
+      <h3>観音様のお迎え</h3>
+      <a class="play" href="yingfozu.html">あそぶ</a>
+      <p class="about">おじいちゃんと<b>東山</b>で<b>観音さま</b>をお見送り。<b>碧軒寺</b>の前でおみこしの下をくぐり、山の上の<b>火山碧雲寺</b>まで歩くよ。お正月がすんだら、真夜中に<b>たいまつ</b>をかかげて、お香と花とおみこしを取りかえ、観音さまをおむかえしよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-yingfozu" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:minsu:結束-->
+
+  <section class="theme" id="tianwen" aria-label="天文">
+    <div class="head">
+      <p class="by">テーマ・天文</p>
+      <!--自動產生:主題:tianwen:開始-->
+      <h2>星を<br>見よう</h2>
+      <p class="lead">夜空を見上げると、星のほかに<b>流れ星</b>が見えることもあるよ。どこから来るのかな？どうして毎年同じころに見えるの？天文館の案内人と夜空を見てみよう。</p>
+      <!--自動產生:主題:tianwen:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:tianwen:開始-->
+  <section class="games" aria-label="天文のゲーム">
+    <article class="game" id="meteor" data-months="12" data-added="2026-10-31">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#1E2846"/><g fill="#FFF4C8"><circle cx="12" cy="14" r="1.4"/><circle cx="30" cy="8" r="1.1"/><circle cx="70" cy="12" r="1.6"/><circle cx="80" cy="30" r="1.1"/><circle cx="10" cy="36" r="1.1"/><circle cx="48" cy="22" r="1.2"/><circle cx="62" cy="36" r="1"/></g><path d="M20 20L48 38" stroke="#FFF4C8" stroke-width="2.4" stroke-linecap="round" opacity=".9"/><circle cx="48" cy="38" r="2.6" fill="#fff"/><path d="M58 10L70 18" stroke="#FFF4C8" stroke-width="1.6" stroke-linecap="round" opacity=".8"/><path d="M-4 66Q30 54 50 58Q70 52 92 60V88H-4Z" fill="#2E4636"/><rect x="24" y="48" width="32" height="16" fill="#C8C0B0" stroke="#8A8070" stroke-width="1"/><path d="M26 48A14 14 0 0 1 54 48Z" fill="#E4E0D6" stroke="#8A8070" stroke-width="1"/><path d="M38 34V42" stroke="#6A6458" stroke-width="2.4"/><rect x="36" y="55" width="8" height="9" fill="#5A5048"/><rect y="76" width="88" height="12" fill="#3A5A44"/></svg></div>
+      <p class="kick">天文・南瀛天文館</p>
+      <h3>流星群ミッション</h3>
+      <a class="play" href="meteor.html">あそぶ</a>
+      <p class="about">大内の南瀛天文館で<b>ふたご座流星群</b>を見よう。明かりを消し、宇宙のちりを流星に変え、地球を<b>ファエトン</b>のちりの帯に通そう。光の筋を逆になぞり、暗さに目を慣らして、荷物をまとめたら館内へ。</p>
+<p class="meta"><span class="chip" data-progress="tainan-meteor" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:tianwen:結束-->
+
+  <section class="theme" id="yeshi" aria-label="夜市">
+    <div class="head">
+      <p class="by">テーマ・夜市</p>
+      <!--自動產生:主題:yeshi:開始-->
+      <h2>夜市を歩こう。<br>今日はどんなお店が出るかな？</h2>
+      <p class="lead">台南の<b>夜市</b>は、曜日ごとに<b>交代で</b>開くよ。ひとつの夜市が開くのは週に何日かだけ。高いのぼりを目印に、何百もの屋台を歩こう。好きな具を自分で選ぶ煮込み料理、<b>滷味（ルーウェイ）</b>もあるよ。</p>
+      <!--自動產生:主題:yeshi:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:yeshi:開始-->
+  <section class="games" aria-label="夜市のゲーム">
+    <article class="game" id="huayuan" data-months="" data-added="2026-11-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#2E2A48"/><rect y="68" width="88" height="20" fill="#4A4658"/><path d="M0 14Q22 22 44 16T88 14" stroke="#5A5660" stroke-width="1" fill="none"/><g fill="#FFD36A"><circle cx="8" cy="17" r="2"/><circle cx="20" cy="19" r="2"/><circle cx="32" cy="18" r="2"/><circle cx="56" cy="16" r="2"/><circle cx="68" cy="15" r="2"/><circle cx="80" cy="14" r="2"/></g><g stroke="#7E848C" stroke-width="2" stroke-linecap="round"><path d="M18 46V24"/><path d="M44 46V20"/><path d="M66 46V26"/></g><rect x="18" y="24" width="18" height="12" rx="2" fill="#DB2E27" stroke="#fff" stroke-width="1.2"/><rect x="44" y="20" width="18" height="12" rx="2" fill="#2E7AB0" stroke="#fff" stroke-width="1.2"/><rect x="66" y="26" width="16" height="12" rx="2" fill="#E8A33A" stroke="#fff" stroke-width="1.2"/><rect x="14" y="52" width="60" height="18" fill="#FFF4D8" stroke="#7A5638" stroke-width="1.4"/><rect x="12" y="62" width="64" height="10" fill="#B88A5A" stroke="#7A5638" stroke-width="1.4"/><g stroke="#7A5638" stroke-width="1"><path d="M10 44H22V50Q16 55 10 50Z" fill="#DB2E27"/><path d="M22 44H34V50Q28 55 22 50Z" fill="#F4EDE0"/><path d="M34 44H46V50Q40 55 34 50Z" fill="#DB2E27"/><path d="M46 44H58V50Q52 55 46 50Z" fill="#F4EDE0"/><path d="M58 44H70V50Q64 55 58 50Z" fill="#DB2E27"/><path d="M70 44H78V50Q74 54 70 50Z" fill="#F4EDE0"/></g><circle cx="44" cy="58" r="3" fill="#FFD36A"/><circle cx="44" cy="58" r="7" fill="#FFD36A" opacity=".35"/></svg></div>
+      <p class="kick">夜市・北区の花園夜市</p>
+      <h3>夜市ミッション</h3>
+      <a class="play" href="huayuan.html">あそぶ</a>
+      <p class="about">屋台のおじさんと、昔の覚え歌<b>大大武花大武花</b>に合わせて一週間、屋台を押そう。<b>花園夜市</b>で4つのエリアを探し、<b>滷味</b>の具を選び、<b>炭火焼きチキン</b>にたれをぬるよ。最後にのぼりを高く上げて、<b>旗の海</b>を見わたそう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-huayuan" data-levels="5" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:yeshi:結束-->
+
+  <section class="theme" id="laojie" aria-label="老街">
+    <div class="head">
+      <p class="by">テーマ・老街</p>
+      <!--自動產生:主題:laojie:開始-->
+      <h2>老街を歩いて、<br>古い家の物語を聞こう</h2>
+      <p class="lead">台南には<b>老街</b>とよばれる古い通りがいくつもあるよ。道の両側には、古い家がずらり。一軒ずつ、むかしの姿を思いうかべながら、通りの物語を聞いてみよう。</p>
+      <!--自動產生:主題:laojie:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:laojie:開始-->
+  <section class="games" aria-label="老街のゲーム">
+    <article class="game" id="shennong" data-months="" data-added="2026-11-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#F3ECE0"/><rect y="74" width="88" height="14" fill="#CFC6B8"/><g stroke="#4E3424" stroke-width="1.2"><rect x="10" y="30" width="22" height="44" fill="#D9BC94"/><rect x="33" y="30" width="22" height="44" fill="#E6CFAE"/><rect x="56" y="30" width="22" height="44" fill="#D9BC94"/></g><g fill="#8A5A48"><rect x="8" y="26" width="26" height="5" rx="1"/><rect x="31" y="26" width="26" height="5" rx="1"/><rect x="54" y="26" width="26" height="5" rx="1"/></g><g fill="#7A5236" stroke="#4E3424" stroke-width=".8"><rect x="15" y="35" width="12" height="10"/><rect x="38" y="35" width="12" height="10"/><rect x="61" y="35" width="12" height="10"/><rect x="14" y="56" width="14" height="18"/><rect x="37" y="56" width="14" height="18"/><rect x="60" y="56" width="14" height="18"/></g><path d="M10 52H78" stroke="#C9AE88" stroke-width="1.6"/><ellipse cx="44" cy="50" rx="4" ry="5" fill="#DB2E27"/><rect x="8" y="12" width="40" height="13" rx="2" fill="#2E6A4E" stroke="#2A2020" stroke-width="1"/><text x="28" y="22" font-size="9" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">神農街</text></svg></div>
+      <p class="kick">老街・中西区の神農街</p>
+      <h3>老街ミッション</h3>
+      <a class="play" href="shennong.html">あそぶ</a>
+      <p class="about">おばあちゃんと<b>神農街</b>を歩こう。通りの名前をつけかえ、同じ長さの<b>木のはり</b>をかけて、間口がせまく奥に長い<b>町家</b>の中へ。許さんという職人を<b>金華府</b>に案内して、古い家が新しいお店に変わる様子を見よう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-shennong" data-levels="5" hidden></span></p>
+    </article>
+    <article class="game" id="bajiaolou" data-months="" data-added="2026-11-29">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E3EEF2"/><rect y="70" width="88" height="18" fill="#DDD2BE"/><rect x="18" y="50" width="52" height="20" fill="#B8573E" stroke="#8A3A28" stroke-width="1.2"/><path d="M18 56H70M18 62H70" stroke="#8A3A28" stroke-width=".5" opacity=".6"/><rect x="39" y="58" width="10" height="12" fill="#5A4034"/><rect x="20" y="35" width="48" height="15" fill="#E8D4B0" stroke="#6E4A26" stroke-width="1"/><g fill="#A0703E"><rect x="22" y="36" width="2" height="13"/><rect x="31" y="36" width="2" height="13"/><rect x="40" y="36" width="2" height="13"/><rect x="49" y="36" width="2" height="13"/><rect x="58" y="36" width="2" height="13"/><rect x="65" y="36" width="2" height="13"/></g><path d="M20 44H68" stroke="#6E4A26" stroke-width="1"/><rect x="16" y="49" width="56" height="2.4" fill="#6E4A26"/><path d="M11 38Q14 36 17 34L25 26H63L71 34Q74 36 77 38Q74 37.5 72 37H16Q14 37.5 11 38Z" fill="#8A4B3A" stroke="#5E2E22" stroke-width="1.2" stroke-linejoin="round"/><path d="M31 26L44 17L57 26Z" fill="#8A4B3A" stroke="#5E2E22" stroke-width="1.2" stroke-linejoin="round"/><path d="M36 26L44 21L52 26" fill="#E8D4B0" stroke="#5E2E22" stroke-width=".8"/></svg></div>
+      <p class="kick">老街・塩水の八角楼</p>
+      <h3>八角楼ミッション</h3>
+      <a class="play" href="bajiaolou.html">あそぶ</a>
+      <p class="about">ガイドさんと塩水の<b>八角楼</b>へ。2階の回廊を八角形に切り出し、一説にならって船底に<b>重しの荷物</b>を積もう。木と木をぴったりつなぐ<b>ほぞ</b>をけずるよ。3棟が連なった屋敷に八角楼だけが残り、<b>月津港</b>が浅くなる様子も見てみよう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-bajiaolou" data-levels="5" hidden></span></p>
+    </article>
+    <article class="game" id="nianhuo" data-months="1" data-added="2026-12-10">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#EEE8DC"/><rect y="70" width="88" height="18" fill="#C9C2B4"/><g transform="translate(6 70)"><rect y="-46" width="34" height="46" fill="#D9D2C4" stroke="#9A8A70"/><path d="M0 -46Q4 -52 10 -51Q14 -58 17 -58Q20 -58 24 -51Q30 -52 34 -46Z" fill="#D9D2C4" stroke="#9A8A70"/><path d="M14 -54H20V-50Q20 -47 17 -46Q14 -47 14 -50Z" fill="#C8463A" opacity=".8"/><rect x="6" y="-38" width="7" height="11" rx="3" fill="#7A9AAA"/><rect x="21" y="-38" width="7" height="11" rx="3" fill="#7A9AAA"/><path d="M4 0V-12A13 13 0 0 1 30 -12V0Z" fill="#8A6A50" opacity=".55"/></g><g transform="translate(62 70)"><path d="M-20 0V-20M20 0V-20" stroke="#7A6A5A" stroke-width="2"/><rect x="-22" y="-11" width="44" height="11" fill="#F1E6D0" stroke="#9A8A70"/><path d="M-26 -20H26L20 -31H-20Z" fill="#C8463A"/><path d="M-26 -20q4.3 5 8.7 0q4.3 5 8.7 0q4.3 5 8.7 0q4.3 5 8.7 0q4.3 5 8.7 0q4.3 5 8.7 0" fill="#fff" opacity=".85"/><rect x="-14" y="-24" width="6" height="13" fill="#C8463A"/><rect x="8" y="-24" width="6" height="13" fill="#C8463A"/></g><g transform="translate(66 16)"><rect x="-9" y="-9" width="18" height="18" fill="#C8463A" transform="rotate(45)"/><text y="5" font-size="13" font-weight="700" fill="#F2D27A" text-anchor="middle" font-family="serif">春</text></g></svg></div>
+      <p class="kick">老街・新化のお正月市</p>
+      <h3>年の市ミッション</h3>
+      <a class="play" href="nianhuo.html">あそぶ</a>
+      <p class="about"><b>新化老街</b>に住むおじいちゃんとお正月の買い物へ。道を広げて西側に<b>洋館</b>を建て、東側の家には<b>3つの間</b>をかこう。4種類の屋台に品物を届けて、ぴったりの金額でお買い物。家に帰って<b>神さまをお送り</b>し、大そうじのあとは<b>家族の年越しごはん</b>で丸テーブルを回そう。</p>
+<p class="meta"><span class="chip" data-progress="tainan-nianhuo" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:laojie:結束-->
+
+  <section class="theme" id="shanghua" aria-label="花めぐり">
+    <div class="head">
+      <p class="by">テーマ・花めぐり</p>
+      <!--自動產生:主題:shanghua:開始-->
+      <h2>季節を追って、<br>台南の花を見に行こう</h2>
+      <p class="lead">冬は楠西の<b>梅嶺</b>が白い<b>梅の花</b>でいっぱいに。3月には白河の<b>キワタ並木</b>が赤い道になるよ。卒業が近づく5月と6月には、<b>台南運河</b>のほとりで<b>ホウオウボク</b>が真っ赤な花をさかせるんだ。地元の人と歩いて、花のさき方や、お花見の約束を学ぼう。</p>
+      <!--自動產生:主題:shanghua:結束-->
+    </div>
+  </section>
+
+  <!--自動產生:遊戲卡:shanghua:開始-->
+  <section class="games" aria-label="花めぐりのゲーム">
+    <article class="game" id="meihua" data-months="1" data-added="2026-12-10">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" fill="#E6ECEE"/><path d="M-4 30Q30 36 50 52Q62 62 70 92" stroke="#5E4636" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 38Q34 22 46 14" stroke="#5E4636" stroke-width="2.6" fill="none" stroke-linecap="round"/><g transform="translate(52 50)"><g fill="#fff" stroke="#D6CCC2" stroke-width="1"><ellipse cy="-12.3" rx="9.2" ry="11" transform="rotate(0)"/><ellipse cy="-12.3" rx="9.2" ry="11" transform="rotate(72)"/><ellipse cy="-12.3" rx="9.2" ry="11" transform="rotate(144)"/><ellipse cy="-12.3" rx="9.2" ry="11" transform="rotate(216)"/><ellipse cy="-12.3" rx="9.2" ry="11" transform="rotate(288)"/></g><g stroke="#C8B88A" stroke-width=".8"><path d="M0 0V-10M0 0L7 -7M0 0L10 0M0 0L7 7M0 0V10M0 0L-7 7M0 0H-10M0 0L-7 -7"/></g><g fill="#E2B84A"><circle cy="-10" r="1.4"/><circle cx="7" cy="-7" r="1.4"/><circle cx="10" r="1.4"/><circle cx="7" cy="7" r="1.4"/><circle cy="10" r="1.4"/><circle cx="-7" cy="7" r="1.4"/><circle cx="-10" r="1.4"/><circle cx="-7" cy="-7" r="1.4"/></g><circle r="3.4" fill="#B9C46A"/></g><g transform="translate(46 14) scale(.5)"><g fill="#fff" stroke="#D6CCC2" stroke-width="1.4"><ellipse cy="-12.3" rx="9.2" ry="11"/><ellipse cy="-12.3" rx="9.2" ry="11" transform="rotate(72)"/><ellipse cy="-12.3" rx="9.2" ry="11" transform="rotate(144)"/><ellipse cy="-12.3" rx="9.2" ry="11" transform="rotate(216)"/><ellipse cy="-12.3" rx="9.2" ry="11" transform="rotate(288)"/></g><circle r="4" fill="#E2B84A"/></g><circle cx="16" cy="32" r="2.6" fill="#E7C6C0"/><circle cx="66" cy="74" r="2.6" fill="#E7C6C0"/></svg></div>
+      <p class="kick">花めぐり・楠西の梅嶺</p>
+      <h3>梅の花ミッション</h3>
+      <a class="play" href="meihua.html">あそぶ</a>
+      <p class="about"><b>梅嶺</b>に住むおばあちゃんと<b>梅の花</b>を見に行こう。花びらが5枚の白い花をさかせて、山の上から下へさく様子を記録しよう。雲を動かして<b>ミツバチ</b>を送り出し、2か月と少し待って<b>青梅</b>をつもう。歩きやすい道を選んで、お花見の約束も守ってね。</p>
+<p class="meta"><span class="chip" data-progress="tainan-meihua" data-levels="6" hidden></span></p>
+    </article>
+  </section>
+  <!--自動產生:遊戲卡:shanghua:結束-->
 
 
   <p class="small">これはおためし版です。あそんだら、おもしろかったところ、わからなかったところ、つまずいたところを教えてね。ゲームはひらくたびに、さいしょから始まります。お宮であそぶときは小さな声で、お参りの人のじゃまをしないでね。鳥を見に行くときも、しずかに、近づきすぎないようにね。<br>この日本語版は、台南の子ども向けの中国語版を、日本の子どもと家族のために書きなおしたものです。ほかのゲームは、まだ中国語だけです。</p>
@@ -432,7 +1445,57 @@ function tgSetQ(o){try{var q=new URLSearchParams(location.search);Object.keys(o)
 (function(){
   /*自動產生:點:開始*/
   var P=[
-    {id:'nanke',name:'南科考古館',sub:'新市・考古学',x:457.5,y:619,dist:'新市'}
+    {ids:['tern','saltpan'],pic:'tern',name:'北門',sub:'クロハラアジサシ・塩田',pick:'北門・ゲームを選ぼう',more:['#yantian','塩田の紹介を見る'],x:206.3,y:336.6,dist:'北門'},
+    {ids:['littletern','saltmountain'],pic:'littletern',name:'七股塩山',sub:'コアジサシ・塩山',pick:'七股塩山・ゲームを選ぼう',more:['#yantian','塩田の紹介を見る'],x:193.8,y:521.9,dist:'七股'},
+    {id:'heipi',name:'曽文渓河口',sub:'クロツラヘラサギ',x:153.2,y:690.2,dist:'七股'},
+    {ids:['lingjiao','tomato','jacana'],pic:'lingjiao',name:'官田',sub:'ヒシ・トマト・レンカク',pick:'官田・ゲームを選ぼう',more:['#shucai','野菜の紹介を見る'],x:528,y:466,dist:'官田'},
+    {name:'大内・山上',sub:'アボカド・水道',ids:['avocado','waterworks'],pic:'avocado',pick:'大内・山上・ゲームを選ぼう',more:['#shuili','水とくらしの紹介を見る'],x:576,y:595,dist:'大内'},
+    {id:'pomelo',name:'麻豆',sub:'大白柚と文旦',x:378,y:497,dist:'麻豆'},
+    {id:'rice',name:'菁寮',sub:'後壁・お米とメロン',x:596.3,y:161.8,dist:'後壁'},
+    {id:'taizigong',name:'新営',sub:'太子宮・廟',x:459.6,y:297.5,dist:'新営'},
+    {id:'milkfish',name:'学甲',sub:'サバヒーと上白礁',x:313.9,y:403.8,dist:'学甲'},
+    {ids:['coffee','ponkan','yingfozu'],pic:'coffee',name:'東山',sub:'コーヒー・ポンカン・迎仏祖',pick:'東山・ゲームを選ぼう',more:['#shuiguo','くだものを見よう'],x:662.1,y:244.5,left:1,dist:'東山'},
+    {id:'guanziling',name:'関子嶺',sub:'白河・泥湯',x:820.6,y:227.3,dist:'白河'},
+    {id:'strawberry',name:'善化',sub:'イチゴ',x:495.2,y:573.8,left:1,dist:'善化'},
+    {ids:['ume','starfruit','meihua'],pic:'ume',name:'楠西',sub:'梅・スターフルーツ・梅の花',pick:'楠西・ゲームを選ぼう',more:['#shuiguo','くだものを見よう'],x:790.5,y:503.9,left:1,dist:'楠西'},
+    {ids:['fengpao','bajiaolou'],pic:'fengpao',name:'塩水',sub:'塩水・蜂炮・八角楼・光の祭り',pick:'塩水・ゲームを選ぼう',more:['#jieqing','お祭りの紹介を見る'],x:447.8,y:255.5,dist:'塩水'},
+    {ids:['anping','eternal','swordlion','tait'],pic:'anping',name:'安平',sub:'古堡・砲台・剣獅・洋館・ドラゴンボート',pick:'安平・ゲームを選ぼう',more:['#guji','史跡の紹介を見る'],x:282.2,y:796.3,left:1,dist:'安平'},
+    {id:'nanke',name:'南科考古館',sub:'新市・考古学',x:457.5,y:619,dist:'新市'},
+    {id:'edamame',name:'新市',sub:'新市・枝豆',x:492.8,y:663.9,dist:'新市'},
+    {ids:['xingang','fotou','nanshi','nanhe','anhai','shennong'],pic:'anhai',name:'府城',sub:'中西区・五条港・神農街',pick:'府城・ゲームを選ぼう',more:['#wutiaogang','五条港の紹介'],x:339.2,y:805.8,dist:'中西'},
+    {id:'oldtree',name:'台南公園',sub:'北区・老木',x:360.3,y:794.8,dist:'北区'},
+    {id:'pineapple',name:'関廟区農会',sub:'パイナップル',x:544.0,y:863.6,dist:'関廟'},
+    {id:'mullet',name:'青鯤鯓',sub:'将軍・ボラ',x:170.2,y:477.5,dist:'将軍'},
+    {id:'sesame',name:'西港',sub:'ゴマと刈香',x:347.9,y:588.9,dist:'西港'},
+    {id:'oufen',name:'白河',sub:'れんこん粉・ハス・キワタ',x:672.2,y:170.0,dist:'白河'},
+    {id:'cypress',name:'六甲',sub:'ラクウショウ',x:534.6,y:394.4,dist:'六甲'},
+    {id:'sicao',name:'四草',sub:'安南・渡り鳥',x:238.4,y:774.0,dist:'安南'},
+    {id:'blackbean',name:'下営',sub:'黒豆・畑の作物',x:444.4,y:398.0,dist:'下営'},
+    {id:'goldcoast',name:'黄金海岸',sub:'南区・海岸',x:306.8,y:915.0,dist:'南区'},
+    {id:'longci',name:'龍崎',sub:'牛埔・月世界',x:673.4,y:920.7,dist:'龍崎'},
+    {id:'dairy',name:'柳営',sub:'八翁・乳牛',x:503.0,y:338.0,dist:'柳営'},
+    {id:'fossil',name:'左鎮',sub:'菜寮・化石',x:640.0,y:690.0,dist:'左鎮'},
+    {id:'erliao',name:'二寮',sub:'左鎮・朝日と雲海',x:671.7,y:811.2,dist:'左鎮'},
+    {ids:['hutoupi','nianhuo'],pic:'hutoupi',name:'新化',sub:'虎頭埤・年末市',pick:'新化・ゲームを選ぼう',x:564.2,y:748.5,dist:'新化'},
+    {id:'wushantou',name:'烏山頭',sub:'官田・ダム',x:595.5,y:450.4,dist:'官田'},
+    {id:'zengwen',name:'曽文ダム',sub:'楠西・ダム',x:868.9,y:376.4,dist:'楠西'},
+    {ids:['chihkan','wumiao','matsu','pujidian'],pic:'chihkan',name:'赤崁楼・武廟',sub:'中西区・史跡・天后宮・普済殿',pick:'赤崁楼・武廟・天后宮・普済殿・ゲームを選ぼう',more:['#guji','史跡の紹介を見る'],x:348.1,y:803.6,dist:'中西'},
+    {ids:['confucius','hayashi','zhouting'],pic:'confucius',name:'孔子廟・林百貨',sub:'中西区・史跡・文学館・天壇・開隆宮',pick:'孔子廟・林百貨店・文学館・天壇・開隆宮からゲームを選ぼう',more:['#guji','史跡の紹介を見る'],x:350.6,y:815.1,dist:'中西'},
+    {id:'soulangh',name:'佳里',sub:'蕭壠・製糖工場',x:307.8,y:502.6,dist:'佳里'},
+    {id:'nankunshen',name:'南鯤鯓',sub:'北門・王爺廟',x:239.2,y:311.4,dist:'北門'},
+    {id:'tendrum',name:'十鼓',sub:'仁徳・製糖工場',x:421.3,y:917.5,dist:'仁徳'},
+    {id:'sugartrain',name:'新営製糖工場',sub:'新営・五分車',x:543.5,y:282.5,dist:'柳営'},
+    {id:'toushe',name:'頭社',sub:'大内・夜祭',x:631.2,y:547.5,dist:'大内'},
+    {id:'banyan',name:'成功大学榕園',sub:'東区・老木',x:371.2,y:803.3,dist:'東区'},
+    {ids:['nanhua','jujube'],pic:'nanhua',name:'南化',sub:'南化ダム・ナツメ',pick:'南化・ゲームを選ぼう',x:871.9,y:647.0,dist:'南化'},
+    {id:'feiyan',name:'飛雁新村',sub:'永康・歴史的建造物',x:375.2,y:762.0,dist:'永康'},
+    {id:'meteor',name:'南瀛天文館',sub:'大内・天文',x:643.6,y:599.4,dist:'大内'},
+    {id:'sugarapple',name:'帰仁',sub:'帰仁・釈迦頭',x:491.0,y:881.6,dist:'帰仁'},
+    {id:'oyster',name:'七股潟湖',sub:'七股・カキ棚',x:164.1,y:578.0,dist:'七股'},
+    {id:'huayuan',name:'花園夜市',sub:'北区・夜市',x:343.2,y:781.3,dist:'北区'},
+    {id:'court',name:'司法博物館',sub:'中西区・旧裁判所',x:345.5,y:816.4,dist:'中西'},
+    {id:'koxinga',name:'延平郡王祠',sub:'中西区・郡王祠',x:356.0,y:819.8,dist:'中西'},
+    {id:'danammen',name:'大南門',sub:'中西区・城門',x:349.4,y:821.2,dist:'中西'}
   ];
   /*自動產生:點:結束*/
   var g=document.getElementById('pts'),h='';
@@ -679,7 +1742,7 @@ function tgSetQ(o){try{var q=new URLSearchParams(location.search);Object.keys(o)
   var qm=TGQ.get('m');if(qm&&/^(1[0-2]|[1-9])$/.test(qm))M=+qm;
   // 大類（由 工具/更新遊戲清單.py 從 遊戲清單.json 的 groups 產生，不要手改）
   /*自動產生:大類:開始*/
-  var G=[{id:'jianshe',name:'建造物と博物館',themes:['kaogu']}];
+  var G=[{id:'lishi',name:'史跡とお寺',themes:['wutiaogang','guji','miaoyu','jieqing','minsu','laojie']},{id:'wuchan',name:'農産物と水産物',themes:['shuiguo','daomi','zaliang','lianhua','shucai','yantian','yangzhi','yugang','xumu']},{id:'ziran',name:'自然',themes:['houniao','wenquan','laoshu','shulin','haian','dadi','shanghua']},{id:'jianshe',name:'建造物と博物館',themes:['kaogu','shuili','tangchang','tianwen']},{id:'yeshi',name:'夜市と屋台グルメ',themes:['yeshi']}];
   /*自動產生:大類:結束*/
   // 主題和它的遊戲（.theme 後面緊接著 .games）
   var T=[].slice.call(app.querySelectorAll('section.theme:not(.rhead)')).map(function(t){var g=t.nextElementSibling;return {id:t.id,name:t.getAttribute('aria-label'),t:t,g:g}});
@@ -739,7 +1802,27 @@ function tgSetQ(o){try{var q=new URLSearchParams(location.search);Object.keys(o)
   var byId={};T.forEach(function(o){byId[o.id]=o});
   G=G.map(function(g){return {id:g.id,name:g.name,themes:g.themes.filter(function(t){return byId[t]})}}).filter(function(g){return g.themes.length});
   var gOf={};G.forEach(function(g){var n=0;g.themes.forEach(function(t){gOf[t]=g;n+=byId[t].g.querySelectorAll('.game').length});
-    g.h=document.createElement('div');g.h.className='ghead';g.h.innerHTML='<h2>'+g.name+'</h2><p>ゲーム '+n+' こ</p>';byId[g.themes[0]].t.insertAdjacentElement('beforebegin',g.h)});
+    g.n=n;
+    // 一層一層點開（使用者 2026-12-23 定的）：大類一列 → 點開是主題的圓圖 → 點主題才出現那個主題的遊戲
+    g.h=document.createElement('button');g.h.type='button';g.h.className='ghead';g.h.dataset.v=g.id;g.h.setAttribute('aria-expanded','false');
+    g.h.innerHTML='<b>'+g.name+'</b><span>ゲーム '+n+' こ</span><i aria-hidden="true"></i>';
+    g.tiles=document.createElement('div');g.tiles.className='tiles';g.tiles.hidden=true;
+    g.tiles.innerHTML=g.themes.map(function(t){var c=byId[t].g.querySelector('.game .pic'),m=byId[t].g.querySelectorAll('.game').length;
+      return '<button type="button" data-v="'+t+'" aria-pressed="false"><span class="pic" aria-hidden="true">'+(c?c.innerHTML:'')+'</span><b>'+byId[t].name+'</b><small>'+m+'</small></button>'}).join('');
+    g.slot=document.createElement('div');g.slot.className='slot'});
+  var acc=document.createElement('section');acc.className='acc';acc.id='suoyou';acc.setAttribute('aria-label','すべてのゲーム');
+  acc.innerHTML='<div class="head"><p class="by">すべてのゲーム</p><h2>ゲーム '+G.reduce(function(a,g){return a+g.n},0)+' こ タップしてえらぼう</h2></div>';
+  G.forEach(function(g){acc.appendChild(g.h);acc.appendChild(g.tiles);acc.appendChild(g.slot)});
+  app.appendChild(acc);
+  // 打字找（縮小放在最下面，給已經知道名字的人用）
+  acc.insertAdjacentHTML('beforeend','<div class="find"><input type="search" id="findq" placeholder="なまえで さがす" aria-label="ゲームを さがす" autocomplete="off" enterkeyhint="search"><div class="found" hidden></div></div>');
+  (function(){var q=acc.querySelector('#findq'),out=acc.querySelector('.found');
+    var L=[];T.forEach(function(o){if(o.id==='tuijian')return;[].forEach.call(o.g.querySelectorAll('.game'),function(a){L.push({a:a,s:(a.textContent+o.name).toLowerCase()})})});
+    q.addEventListener('input',function(){var k=q.value.trim().toLowerCase();if(!k){out.hidden=true;out.innerHTML='';return}
+      var hit=L.filter(function(x){return x.s.indexOf(k)>=0}).slice(0,12);out.hidden=false;
+      out.innerHTML=hit.length?hit.map(function(x){var a=x.a;return '<button type="button" data-g="'+a.id+'"><span class="pic" aria-hidden="true">'+a.querySelector('.pic').innerHTML+'</span><span><small>'+a.querySelector('.kick').textContent+'</small><b>'+a.querySelector('h3').textContent+'</b></span></button>'}).join(''):'<p>みつからないよ ほかのことばで さがそう</p>'});
+    out.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&window.tgOpen)tgOpen(b.dataset.g,b)});
+  })();
   // 篩選按鈕：上排是全部／○ 月推薦／大類；選了大類，下排出現那個大類的主題（小類）
   var F=[{v:'all',n:'ぜんぶ'},{v:'tuijian',n:M+'月のおすすめ'}].concat(G.map(function(g){return {v:g.id,n:g.name}}));
   function btns(L){return L.map(function(f){return '<button type="button" data-v="'+f.v+'" aria-pressed="false">'+f.n+'</button>'}).join('')}
@@ -756,18 +1839,25 @@ function tgSetQ(o){try{var q=new URLSearchParams(location.search);Object.keys(o)
     if(g&&g.themes.length>1){r2.innerHTML=btns([{v:g.id,n:'ぜんぶ'}].concat(g.themes.map(function(t){return {v:t,n:byId[t].name}})));r2.hidden=false;
       [].forEach.call(r2.children,function(b){b.setAttribute('aria-pressed',b.dataset.v===(theme||g.id)?'true':'false')})}
     else{r2.hidden=true;r2.innerHTML=''}
-    T.forEach(function(o){var show=v==='all'||(v==='tuijian'?o.id==='tuijian':theme?o.id===theme:(g&&gOf[o.id]===g));o.t.hidden=!show;o.g.hidden=!show});
-    G.forEach(function(x){x.h.hidden=!(v==='all'||(g===x&&!theme))});
-    if(window.tgRtShow)tgRtShow(v==='all');
-    app.classList.toggle('one',v==='tuijian'||!!theme);
-    T.forEach(function(o){var c=o.t.querySelector('.cnt');if(c)c.textContent='ゲーム '+o.g.querySelectorAll('.game').length+' こ'+(app.classList.contains('one')?'':'・横にスワイプ')});
+    var only=v==='tuijian';
+    if(theme){g.slot.appendChild(byId[theme].t);g.slot.appendChild(byId[theme].g)}
+    T.forEach(function(o){var show=o.id==='tuijian'||(!only&&o.id===theme);o.t.hidden=!show;o.g.hidden=!show});
+    acc.hidden=only;
+    G.forEach(function(x){var on=g===x;x.h.setAttribute('aria-expanded',on?'true':'false');x.tiles.hidden=!(on&&x.themes.length>1);x.slot.hidden=!(on&&theme);
+      [].forEach.call(x.tiles.children,function(b){b.setAttribute('aria-pressed',on&&b.dataset.v===theme?'true':'false')})});
+    if(window.tgRtShow)tgRtShow(!only);
+    app.classList.toggle('one',only);
+    T.forEach(function(o){var c=o.t.querySelector('.cnt');if(c)c.textContent='ゲーム '+o.g.querySelectorAll('.game').length+' こ'+(only||o.id!=='tuijian'?'':'・横にスワイプ')});
     T.forEach(function(o){if(o.upd)setTimeout(o.upd,50)});
     [].forEach.call(bar.querySelectorAll('[aria-pressed="true"]'),function(on){var row=on.parentNode;row.scrollLeft=Math.max(0,on.offsetLeft-(row.clientWidth-on.offsetWidth)/2)});
-    if(scroll)bar.scrollIntoView({behavior:'smooth',block:'start'});
+    if(scroll){var to=only||v==='all'?bar:theme&&g.themes.length>1?g.tiles:g.h;if(scroll!=='stay'||to!==bar)to.scrollIntoView({behavior:'smooth',block:'start'})}
     // 網址跟著改（不多出上一頁）：主題 ?t=、大類 ?c=、全部就拿掉；○ 月推薦是 ?t=tuijian
     if(user)tgSetQ(v==='all'?{t:null,c:null}:G.some(function(x){return x.id===v})?{t:null,c:v}:{t:v,c:null});
   }
   bar.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setF(b.dataset.v,true,true)});
+  // 點大類那一列：打開／再點一次收起來；點主題圓圖：出現那個主題的遊戲／再點一次收起來
+  acc.addEventListener('click',function(e){var b=e.target.closest('.ghead,.tiles button');if(!b)return;var v=b.dataset.v,open=b.getAttribute(b.classList.contains('ghead')?'aria-expanded':'aria-pressed')==='true';
+    setF(open?(b.classList.contains('ghead')?'all':gOf[v].id):v,'stay',true)});
   // 最上面的主題按鈕、地圖卡片裡「看○○的介紹」：改成切到那個主題
   document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);
     if(byId[id]||G.some(function(g){return g.id===id})){e.preventDefault();setF(id,true,true);return}

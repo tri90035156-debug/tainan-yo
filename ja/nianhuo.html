@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>年の市ミッション・台南の老街</title>
+<meta name="description" content="新化老街に住むおじいちゃんとお正月の買い物へ。道を広げて西側に洋館を建て、東側の家には3つの間をかこう。4種類の屋台に品物を届けて、ぴったりの金額でお買い物。家に帰って神さまをお送りし、大そうじのあとは家族の年越しごはんで丸テーブルを回そう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/nianhuo.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/nianhuo.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/nianhuo.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/nianhuo.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/nianhuo.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/nianhuo.html">
+<meta property="og:title" content="年の市ミッション・台南の老街">
+<meta property="og:description" content="新化老街に住むおじいちゃんとお正月の買い物へ。道を広げて西側に洋館を建て、東側の家には3つの間をかこう。4種類の屋台に品物を届けて、ぴったりの金額でお買い物。家に帰って神さまをお送りし、大そうじのあとは家族の年越しごはんで丸テーブルを回そう。">
+<meta property="og:image" content="https://tainanyo.tw/img/nianhuo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="年の市ミッション・台南の老街">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"年の市ミッション","url":"https://tainanyo.tw/ja/nianhuo.html","description":"新化老街に住むおじいちゃんとお正月の買い物へ。道を広げて西側に洋館を建て、東側の家には3つの間をかこう。4種類の屋台に品物を届けて、ぴったりの金額でお買い物。家に帰って神さまをお送りし、大そうじのあとは家族の年越しごはんで丸テーブルを回そう。","inLanguage":"ja","image":"https://tainanyo.tw/img/nianhuo.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/nianhuo.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"新化（臺南市新化區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"新化區"},"geo":{"@type":"GeoCoordinates","latitude":23.0297,"longitude":120.3409}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>年の市ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="新化老街のイラスト地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="お正月市とふだんの日を切り替える"><button type="button" data-era="now" aria-pressed="true">お正月市</button><button type="button" data-era="past" aria-pressed="false">ふだん</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var SKY='#EEE8DC',ROAD='#C9C2B4',ROAD2='#B5AD9E',WALL='#F1E6D0',WALL2='#E4D4B4',STONE='#D9D2C4',ROOF='#A8584A',ARCH='#8A6A50',
+    GREEN='#7DAE4A',WOOD='#8A6648',RED='#C8463A',GOLD='#D9A93A',FLOOR='#D8C8A8';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 西の洋館（從正面看，1920年代）：x 左邊，y 地面，w 寬；屋根つきの歩道的拱、花花的飾り壁、盾牌、花草
+function westHouse(x,y,w){var h=w*1.25,g='<g transform="translate('+f1(x)+' '+f1(y)+')">';
+  g+='<rect x="0" y="'+f1(-h)+'" width="'+f1(w)+'" height="'+f1(h)+'" fill="'+STONE+'" stroke="#9A8A70" stroke-width=".8"/>';
+  // 飾り壁：中間高、兩邊捲起來
+  g+='<path d="M0 '+f1(-h)+'Q'+f1(w*.1)+' '+f1(-h-w*.16)+' '+f1(w*.28)+' '+f1(-h-w*.12)+'Q'+f1(w*.4)+' '+f1(-h-w*.34)+' '+f1(w*.5)+' '+f1(-h-w*.36)+'Q'+f1(w*.6)+' '+f1(-h-w*.34)+' '+f1(w*.72)+' '+f1(-h-w*.12)+'Q'+f1(w*.9)+' '+f1(-h-w*.16)+' '+f1(w)+' '+f1(-h)+'Z" fill="'+STONE+'" stroke="#9A8A70" stroke-width=".8"/>';
+  // 盾牌
+  g+='<path d="M'+f1(w*.43)+' '+f1(-h-w*.22)+'H'+f1(w*.57)+'V'+f1(-h-w*.12)+'Q'+f1(w*.57)+' '+f1(-h-w*.03)+' '+f1(w*.5)+' '+f1(-h)+'Q'+f1(w*.43)+' '+f1(-h-w*.03)+' '+f1(w*.43)+' '+f1(-h-w*.12)+'Z" fill="'+RED+'" opacity=".75"/>';
+  // 花草
+  g+='<path d="M'+f1(w*.14)+' '+f1(-h+w*.08)+'q'+f1(w*.08)+' '+f1(-w*.08)+' '+f1(w*.16)+' 0q'+f1(w*.08)+' '+f1(w*.08)+' '+f1(w*.16)+' 0M'+f1(w*.54)+' '+f1(-h+w*.08)+'q'+f1(w*.08)+' '+f1(-w*.08)+' '+f1(w*.16)+' 0q'+f1(w*.08)+' '+f1(w*.08)+' '+f1(w*.16)+' 0" stroke="#6A8A4A" stroke-width="'+f1(Math.max(.8,w*.03))+'" fill="none"/>';
+  // 二樓窗
+  g+='<rect x="'+f1(w*.18)+'" y="'+f1(-h+w*.22)+'" width="'+f1(w*.22)+'" height="'+f1(w*.34)+'" rx="'+f1(w*.1)+'" fill="#7A9AAA"/><rect x="'+f1(w*.6)+'" y="'+f1(-h+w*.22)+'" width="'+f1(w*.22)+'" height="'+f1(w*.34)+'" rx="'+f1(w*.1)+'" fill="#7A9AAA"/>';
+  // 屋根つきの歩道的拱
+  g+='<path d="M'+f1(w*.12)+' 0V'+f1(-w*.38)+'A'+f1(w*.38)+' '+f1(w*.38)+' 0 0 1 '+f1(w*.88)+' '+f1(-w*.38)+'V0Z" fill="'+ARCH+'" opacity=".55"/>';
+  return g+'</g>'}
+// 東の店（從正面看，1937 年）：三開間、陽台、幾何的鐵欄杆，裝飾少
+function eastHouse(x,y,w){var h=w*1.2,g='<g transform="translate('+f1(x)+' '+f1(y)+')"><rect x="0" y="'+f1(-h-w*.06)+'" width="'+f1(w)+'" height="'+f1(h+w*.06)+'" fill="'+WALL+'" stroke="#9A8A70" stroke-width=".8"/>';
+  for(var k=1;k<3;k++)g+='<path d="M'+f1(w*k/3)+' '+f1(-h-w*.06)+'V0" stroke="#9A8A70" stroke-width=".8"/>';
+  for(var k=0;k<3;k++){g+='<rect x="'+f1(w*k/3+w*.06)+'" y="'+f1(-h+w*.12)+'" width="'+f1(w/3-w*.12)+'" height="'+f1(w*.3)+'" fill="#7A9AAA"/>';
+    g+='<rect x="'+f1(w*k/3+w*.05)+'" y="'+f1(-w*.5)+'" width="'+f1(w/3-w*.1)+'" height="'+f1(w*.5)+'" fill="'+ARCH+'" opacity=".5"/>'}
+  g+=railing(0,-h+w*.62,w,w*.14);
+  return g+'</g>'}
+// 幾何的鐵欄杆（陽台）
+function railing(x,y,w,h){var g='<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(w)+'" height="'+f1(h*.2)+'" fill="#5A5A5A"/><rect x="'+f1(x)+'" y="'+f1(y+h)+'" width="'+f1(w)+'" height="'+f1(h*.16)+'" fill="#5A5A5A"/>',n=Math.max(3,Math.round(w/(h*1.1)));
+  for(var k=0;k<n;k++){var a=x+w*k/n,b=x+w*(k+1)/n;g+='<path d="M'+f1(a)+' '+f1(y+h)+'L'+f1((a+b)/2)+' '+f1(y)+'L'+f1(b)+' '+f1(y+h)+'" stroke="#5A5A5A" stroke-width="'+f1(Math.max(.6,h*.1))+'" fill="none"/>'}
+  return g}
+// 以前的矮房子（拓寬前）
+function oldHouse(x,y,w){var h=w*.8;return '<g transform="translate('+f1(x)+' '+f1(y)+')"><rect x="0" y="'+f1(-h)+'" width="'+f1(w)+'" height="'+f1(h)+'" fill="'+WALL2+'" stroke="#9A8A70" stroke-width=".8"/><path d="M'+f1(-w*.06)+' '+f1(-h)+'L'+f1(w*.5)+' '+f1(-h-w*.3)+'L'+f1(w*1.06)+' '+f1(-h)+'Z" fill="'+ROOF+'"/><rect x="'+f1(w*.3)+'" y="'+f1(-h*.6)+'" width="'+f1(w*.4)+'" height="'+f1(h*.6)+'" fill="'+WOOD+'"/></g>'}
+// 屋台（棚子）：x 中間，y 地面，c 棚子顏色，t 招牌字
+function stall(x,y,c,t,s){s=s||1;var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><path d="M-22 0V-22M22 0V-22" stroke="#7A6A5A" stroke-width="2"/><rect x="-24" y="-12" width="48" height="12" fill="'+WALL+'" stroke="#9A8A70" stroke-width=".8"/>';
+  g+='<path d="M-28 -22H28L22 -34H-22Z" fill="'+(c||RED)+'"/><path d="M-28 -22q4.7 5 9.3 0q4.7 5 9.3 0q4.7 5 9.3 0q4.7 5 9.3 0q4.7 5 9.3 0q4.7 5 9.3 0" fill="#fff" opacity=".85"/>';
+  if(t)g+='<text y="-25" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">'+t+'</text>';
+  return g+'</g>'}
+// 一個人（從旁邊看）：x 腳的中間，y 腳底，s 大小，c 衣服；o.gray 白頭髮
+function person(x,y,s,c,o){o=o||{};var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  g+='<path d="M-4 0V-12M4 0V-12" stroke="#4A3A30" stroke-width="3" stroke-linecap="round"/><path d="M-7 -12Q-8 -28 0 -29Q8 -28 7 -12Z" fill="'+(c||'#6C2024')+'"/>';
+  g+='<circle cy="-35" r="6.5" fill="#F2D2B4" stroke="#8A6A50" stroke-width=".8"/><path d="M-6.5 -36Q-6 -43 0 -43Q6 -43 6.5 -36Q3 -39 0 -39Q-3 -39 -6.5 -36Z" fill="'+(o.gray?'#D8D2CA':'#3A2A22')+'"/>';
+  return g+'</g>'}
+// 硬幣
+function coin(x,y,v,r){r=r||20;var c=v===100?'#C8C8C0':v===50?'#E0B84A':'#D89A5A';
+  return '<g transform="translate('+f1(x)+' '+f1(y)+')"><circle r="'+r+'" fill="'+c+'" stroke="#7A6A4A" stroke-width="1.4"/><circle r="'+f1(r*.78)+'" fill="none" stroke="#fff" stroke-width="1" opacity=".6"/><text y="'+f1(r*.32)+'" font-size="'+f1(r*.8)+'" font-weight="700" fill="#4A3A20" text-anchor="middle">'+v+'</text></g>'}
+// 香炉（插著幾根香腳）
+function burner(x,y,n,s){s=s||1;var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')">';
+  for(var k=0;k<n;k++)g+='<path d="M'+(k*6-(n-1)*3)+' -14V-36" stroke="#B0402A" stroke-width="2"/>';
+  g+='<path d="M-16 -16H16Q16 0 0 0Q-16 0 -16 -16Z" fill="#B88A3A" stroke="#7A5A2A" stroke-width="1.2"/><path d="M-12 0L-14 5M12 0L14 5" stroke="#7A5A2A" stroke-width="2.4" stroke-linecap="round"/><path d="M-18 -16H18" stroke="#7A5A2A" stroke-width="2.4" stroke-linecap="round"/>';
+  return g+'</g>'}
+// 年菜（從上面看，裝在盤子裡）：k＝cai 長年菜、fish 魚、gui 発粿、tou 大根、gan ポンカン
+function dish(k,x,y,s){s=s||1;var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><circle r="14" fill="#fff" stroke="#B8AEA4" stroke-width="1.2"/>';
+  if(k==='cai')g+='<path d="M-9 4Q0 -12 9 -4M-9 -2Q0 10 9 2M-7 8Q2 -4 8 6" stroke="#4E8A3A" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
+  if(k==='fish')g+='<path d="M-10 0Q-2 -8 6 0Q-2 8 -10 0Z" fill="#C88A5A"/><path d="M6 0L12 -5V5Z" fill="#C88A5A"/><circle cx="-6" cy="-1" r="1.2" fill="#3A2A1E"/>';
+  if(k==='gui')g+='<circle r="9" fill="#E89AA0"/><path d="M-6 -2L-1 2L3 -3L7 1" stroke="#fff" stroke-width="1.8" fill="none"/>';
+  if(k==='tou')g+='<circle cx="-4" cy="-3" r="5.5" fill="#F4F0E6" stroke="#C8C0B0"/><circle cx="4" cy="2" r="5.5" fill="#F4F0E6" stroke="#C8C0B0"/><circle cx="-2" cy="6" r="4" fill="#F4F0E6" stroke="#C8C0B0"/>';
+  if(k==='gan')g+='<circle cx="-4" cy="2" r="6" fill="#F0A030"/><circle cx="5" cy="-2" r="6" fill="#F0A030"/><path d="M5 -8l2 -2M-4 -4l-1 -3" stroke="#4E8A3A" stroke-width="1.6"/>';
+  return g+'</g>'}
+var ICON={
+  widen:'<path d="M-10 -9H10M-10 9H10" stroke="#fff" stroke-width="2"/><path d="M0 -6V6M-3 -3L0 -6L3 -3M-3 3L0 6L3 3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+  bays:'<rect x="-10" y="-9" width="20" height="18" fill="none" stroke="#fff" stroke-width="2"/><path d="M-3.3 -9V9M3.3 -9V9M-10 1H10" stroke="#fff" stroke-width="1.6"/>',
+  stall:'<path d="M-11 -2H11L8 -9H-8Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-9 -2V9M9 -2V9M-9 4H9" stroke="#fff" stroke-width="2"/>',
+  coin:'<circle r="9" fill="none" stroke="#fff" stroke-width="2"/><circle r="5" fill="none" stroke="#fff" stroke-width="1.4"/>',
+  duster:'<path d="M6 -10L-2 2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M-2 2L-10 6M-2 2L-8 10M-2 2L-3 11M-2 2L2 10" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+  table:'<circle r="10" fill="none" stroke="#fff" stroke-width="2"/><circle r="4.5" fill="none" stroke="#fff" stroke-width="1.6"/><circle cy="-7" r="1.6" fill="#fff"/><circle cx="6.5" cy="3" r="1.6" fill="#fff"/><circle cx="-6.5" cy="3" r="1.6" fill="#fff"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖（不是真實比例）：新化老街。中間直直的是中正路（老街），下面橫的是中山路；左邊（西側）是 1920年代的洋館，右邊（東側）是 1937 年重蓋的街屋。
+// 右邊是武徳殿和大目降広場；左邊是おじいちゃんの家（示意）。
+// 「お正月市」（一開始的樣子）：路上擺滿攤子、好多人；「ふだん」：路上有車子。
+var STOPS=[{lv:1,n:'西の洋館',x:290,y:200,k:'widen'},{lv:2,n:'東の店',x:520,y:390,k:'bays'},{lv:3,n:'大目降広場',x:670,y:250,k:'stall'},{lv:4,n:'屋台',x:400,y:300,k:'coin'},{lv:5,n:'おじいちゃんの家',x:130,y:320,k:'duster'},{lv:6,n:'年越し',x:150,y:470,k:'table'}];
+function marker(s){return '<g transform="translate('+s.x+' '+s.y+')"><circle r="21" fill="#DB2E27" stroke="#fff" stroke-width="3"/><g transform="scale(1.3)">'+ICON[s.k]+'</g></g>'}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+SKY+'"/>';
+  // 中正路（老街）和中山路
+  h+='<rect x="355" y="-300" width="90" height="830" fill="'+ROAD+'"/><rect x="-400" y="530" width="1600" height="60" fill="'+ROAD+'"/><rect x="-400" y="590" width="1600" height="400" fill="#D8D0BE"/>';
+  h+='<path d="M400 -300V520" stroke="#fff" stroke-width="2" stroke-dasharray="14 12" opacity=".7"/>';
+  // 兩邊的房子
+  for(var y=70;y<520;y+=62){h+=westHouse(296,y+50,52);h+=eastHouse(452,y+50,50)}
+  // 大目降広場、武徳殿
+  h+='<rect x="580" y="170" width="200" height="200" rx="10" fill="#E4DCC8"/><g transform="translate(700 210)"><path d="M-40 0H40L28 -22H-28Z" fill="#5A5A5A"/><rect x="-34" y="0" width="68" height="28" fill="#F2E8D2" stroke="#8A7A60"/><rect x="-8" y="8" width="16" height="20" fill="'+WOOD+'"/></g>';
+  // おじいちゃんの家（示意）
+  h+='<g transform="translate(140 420)"><path d="M-46 -40H46L34 -60H-34Z" fill="'+ROOF+'"/><rect x="-40" y="-40" width="80" height="44" fill="'+WALL+'" stroke="#8A7A60"/><rect x="-10" y="-24" width="20" height="28" fill="'+WOOD+'"/></g>';
+  h+='<g id="deco"></g>';
+  var T=function(t,x,y,s,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+s+'" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="'+(bg||SKY)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('新化老街',150,110,28,'#6C2024')+T('中正路',400,60,15,'#4A3A30',ROAD)+T('中山路',620,566,15,'#4A3A30',ROAD)+T('武徳殿',700,262,14,'#4A3A30','#E4DCC8');
+  h+='<text x="400" y="620" font-size="13" fill="#5A4E48" text-anchor="middle" stroke="#D8D0BE" stroke-width="4" paint-order="stroke">イメージ図です（実際の縮尺ではありません）</text>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+30)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+30)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+40)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function car(x,y,c,r){return '<g transform="translate('+x+' '+y+') rotate('+(r||0)+')"><rect x="-11" y="-20" width="22" height="40" rx="7" fill="'+c+'"/><rect x="-8" y="-11" width="16" height="10" rx="2" fill="#AFC6D2"/></g>'}
+function decorate(){
+  var lab=function(t){return '<text x="400" y="30" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="'+SKY+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  var q='',p='',C=[RED,'#3F7A9A',GOLD,'#6C2024'];
+  for(var y=100,k=0;y<500;y+=70,k++){q+=stall(372,y,C[k%4],'',.7)+stall(428,y+32,C[(k+2)%4],'',.7)}
+  [[386,150,'#4E6B8A'],[412,200,'#E2A23A'],[394,262,'#6A8A4A'],[408,350,'#C86A3A'],[390,410,'#4E6B8A'],[414,470,'#E2A23A'],[640,330,'#6A8A4A'],[660,340,'#C86A3A']].forEach(function(a){q+=person(a[0],a[1],.8,a[2])});
+  q+=lab('お正月前は屋台がずらり');
+  p+=car(382,180,'#5A7A9A')+car(418,380,'#C8A04A',180)+lab('ふだんは車が通るよ');
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'</g><g id="now">'+q+'</g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[0,-50,760,760],kick:'年の市ミッション',h:'新化のお正月市',
+   html:'<p>もうすぐ旧正月！毎年、旧暦12月の終わりごろ、<b><ruby>新化老街<rt>しんかろうがい</rt></ruby></b>に屋台がずらりと並んで<b>お正月市</b>になるよ。みんなお正月に使う物を買いに来るんだ。</p><p>今日は老街に住むおじいちゃんと買い物だよ。「まずはこの通りの家を見せよう。もうすぐ100歳なんだよ」</p><p class="task">「スタート」を押そう。ステージをクリアするたびにスタンプが1つもらえるよ。</p>',
+   after:'<p class="note">地図の右上で<b>お正月市</b>と<b>ふだん</b>を切り替えて、年末の通りの変化を見てみよう。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・中正路の西側',h:'道を広げよう',
+   html:'<p>この通りは新化の<b>中正路</b>。1920年ごろ、道のはばを6メートルから12メートルに広げることになったよ。両側の家を奥に下げる必要があったんだ。</p><p>1921年、布を売る<b>林茂己</b>さんが<b><ruby>洋館<rt>ようかん</rt></ruby></b>を建てると、近くのお店もまねをしたよ。西の洋館は屋上に<b>飾り壁</b>があって、1階には雨やどりできる<b>屋根つきの歩道</b>があるんだ。</p><p class="note">おとなの方へ。1920年ごろの市区改正で中正路が幅6mから12mに拡張され、1921年に布商の林茂己が現435号に洋館を建てさせ、1926年ごろには西側が洋館に建て替わりました。バロック風の屋上の壁、盾や草花の装飾、小石の洗い出し仕上げが特徴です。『歩佈台湾』とウィキペディア「新化老街」（張渓南『南瀛老街誌』2007年ほか）より。西側の建築年は1920年と1921年の説があり、ゲームでは1920年代としました。家の移動はイメージです。</p>',
+   do:'家を押して後ろにドラッグしよう。上と下の列を<b>点線</b>まで下げよう。',
+   task:'空から見た老街だよ。家を1つ押して後ろにドラッグすると、同じ列の家も動くよ。上と下の列を<b>点線</b>まで動かそう。',game:'widen',stamp:['widen','道を拡張'],
+   win:'道が12メートルに広がった！西には洋館が並び、壁には<b>盾</b>や<b>草花</b>の飾りがあるよ。石みたいに見えるのは<b>小石の洗い出し</b>という仕上げだよ。',
+   why:['どうして老街が残ったの？','1999年、古い建物を残すかどうか話し合ったよ。賛成が22軒、反対が5軒で、老街は残ることになったんだ。'],
+   q:{t:'道が広がったあと、西側に建ったのはどんな家？',o:['飾り壁のある洋館','竹の小屋','とても高いビル'],a:0,hint:'家が後ろに下がると、どんな形になったかな？',
+      e:'正解！西側は<b>洋館</b>。屋上にきれいな飾り壁があるよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・中正路の東側',h:'東側の家',
+   html:'<p>約17年後の<b>1937年</b>、道を広げて水を流すみぞを作るために、東側の家を取りこわして建て直したよ。</p><p>新しい家は西側とちがって、まっすぐな線が多くて飾りは少なめ。正面が3つに分かれた形を<b><ruby>三開間<rt>さんかいけん</rt></ruby></b>というよ。2階にはバルコニーと鉄の手すりがあるよ。</p><p class="note">おとなの方へ。東側は1937年の道路拡張と排水溝の建設時に建て替えられました。近代建築の2階建て店舗住宅で、正面は三開間。バルコニーと幾何学模様の鋳鉄製手すりがあり、西側より装飾が少なめです。ウィキペディア「新化老街」、『歩佈台湾』、蕃新聞転載『旅食楽』2023-06-10より。中山路の交差点から北へ歩くと東西が左右どちらに来るかは、現地で確かめてください。</p>',
+   do:'<b>たて線を2本</b>引いて3つに分けよう。次に<b>横線を1本</b>引いてバルコニーを作ろう。',
+   task:'東の新しい家の正面をかこう。<b>たて線を2本</b>引いて同じくらいのはばに3つに分けよう。次に2階の床の高さに<b>横線を1本</b>引いて、バルコニーを作ろう。',game:'bays',stamp:['bays','三開間'],
+   win:'東側の家の完成！三開間、バルコニー、ます目の鉄の手すり。西の洋館とはずいぶんちがうね。',
+   why:['同じ通りでどうしてちがうの？','建てた時期が約17年ちがうんだ。西側は1920年代で飾りがいっぱい。1937年に建て直した東側は、線がまっすぐで飾りは少ないよ。'],
+   q:{t:'東側の家の正面はいくつに分かれている？',o:['3つ','1つ','10こ'],a:0,hint:'たて線を2本引いたらいくつに分かれたかな？',
+      e:'正解！東側の家は<b>三開間</b>だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・大目降広場',h:'お正月市の始まり',
+   html:'<p>新化の昔の名前は<b>大目降</b>（タボカン）。シラヤ族のことばで「山と森のある土地」という意味だといわれているよ。</p><p>お正月市は毎日<b>お昼の12時</b>に開くよ。2016年の屋台は4種類。<b>乾物</b>、お正月用品、おみやげ、食べ物があったよ。</p><p class="note">おとなの方へ。『今周刊』2016-02-15によると台南市が2012年から主催し、2016年は乾物、おみやげ、食べ物、お正月用品の4種類で146店、12時開店でした。『聯合報』2026-02-10とTVBS 2026年によると、2026年は毎日12時から夜9時まで150店がドライフルーツ、瓜の種、あめ、からすみ、春聯、掛け絵などを販売。大目降はシラヤ語Tavocanの音写で、ウィキペディア「新化区」より。品物の振り分けはゲーム用です。</p>',
+   do:'<b>上・下・左・右</b>にスワイプして、ぴったりの屋台に送ろう。',
+   task:'品物が1つずつ出てくるよ。<b>上・下・左・右</b>にスワイプして、ぴったりの屋台に送ろう。',game:'sort4',stamp:['stall','店の準備'],
+   win:'6つとも並んだ！干ししいたけや干しえびは<b><ruby>乾物<rt>かんぶつ</rt></ruby></b>だね。',
+   why:['どうしてお昼の12時に開くの？','2016年の記事によると、みんながいつもどおりに食材を買えるように、午前中は新化の昔ながらの市場にゆずるんだって。'],
+   q:{t:'干ししいたけや干しえびを置く屋台はどれ？',o:['乾物','食べ物','正月用品'],a:0,hint:'しいたけはどこに送ったかな？',
+      e:'正解！干した食べ物は<b>乾物</b>だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・お正月市の屋台',h:'ぴったり払おう',
+   html:'<p>新化のお正月市は<b>2012年</b>に始まったよ。台南で長く続くお正月市の1つで、2026年には15年目を迎えたよ。</p><p>おじいちゃんは、めでたい言葉を書いた赤い紙の<b><ruby>春聯<rt>しゅんれん</rt></ruby></b>と、瓜の種とあめを買うよ。「ぴったり払ってくれるかな」と、きみにさいふを渡したよ。</p><p class="note">おとなの方へ。2012年開始、2026年に15年目という情報は『今周刊』2016年と『聯合報』2026年より。瓜の種、あめ、春聯の販売はTVBS 2026年より。値段はゲーム用です。</p>',
+   do:'<b>お金</b>を押してカウンターに置こう。ぴったりにしよう。',
+   task:'下の<b>お金</b>を押すとカウンターに置けるよ。ぴったりにしよう。多すぎたら、置いたお金を押して取りもどそう。',game:'coins',stamp:['coin','お会計'],
+   win:'2回ともぴったり払えたよ。お店の人が「よいお年を！」って。',
+   why:['お正月市にはほかにどんな楽しみがある？','毎年ステージやくじ引きがあるよ。2020年と2026年の開会式では、市長さんがお年玉の赤い袋も配ったよ。'],
+   q:{t:'新化のお正月市は何年に始まったの？',o:['2012年','1921年','1999年'],a:0,hint:'このステージの上のお話を読んでみよう。',
+      e:'正解！<b>2012年</b>に始まって、もう10年以上になるよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・おじいちゃんの家',h:'神様を見送って大そうじ',
+   html:'<p>旧暦12月24日は、神様が天でお正月を過ごせるよう見送る<b><ruby>送神<rt>そうしん</rt></ruby></b>の日。この日の大そうじは台湾語で<b>筅黗</b>（チン・トゥン）。家や神様をまつる部屋のほこりや油よごれを落とすよ。</p><p>おじいちゃんが言うよ。「<b><ruby>香炉<rt>こうろ</rt></ruby></b>をゆらさずに、まずお線香の残りを抜こう。ほこりは上から下へはらうんだよ」</p><p class="note">おとなの方へ。旧暦12月24日の送神と大そうじの筅黗（tshíng-thûn、清屯とも表記）、香炉を揺らさずに線香の残りを先に抜く話は公視新聞網2024-02-02（民俗専門家の温宗翰氏、台湾語教師の林綉華氏）、教育部の台湾語常用語辞典より。上から下へ払うのはゲームのおじいちゃんの工夫です。</p>',
+   do:'<b>香炉</b>を押してお線香の残りを抜こう。次に指でほこりをはらおう。',
+   task:'<b>香炉</b>を押してお線香の残りを1本ずつ抜こう。指でほこりをなぞって、上の段から順にはらおう。',game:'dust',stamp:['duster','ぴかぴか'],
+   win:'神様の部屋がぴかぴか！台湾語で「<b>筅黗</b>がすんだら、お正月のしたく」っていうよ。',
+   why:['神様のお見送りは早め？遅め？','台湾語のことわざに「送りは早く、迎えは遅く」とあるよ。神様は早めに見送って、お正月がすんだあとのお迎えは少し遅めにするんだ。'],
+   q:{t:'香炉をきれいにするときはどうするの？',o:['ゆらさずに線香の残りを先に抜く','持ち上げて強くふる','まるごと水につける'],a:0,hint:'おじいちゃんは何て言ったかな？',
+      e:'正解！先に<b>線香の残り</b>を抜くよ。香炉はゆらさないでね。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・おじいちゃんの家',h:'家族の年越しごはん',
+   html:'<p>旧暦の大みそかの夜は<b>家族の年越しごはん</b>。家族みんなが集まって食べることを「囲炉」というんだよ。</p><p>料理には願いがあるよ。<b>長年菜</b>は長生き、魚は毎年ゆたかに、<b>発粿</b>という蒸し菓子は商売繁盛、大根はよい出だし、ポンカンは幸運だよ。</p><p class="note">おとなの方へ。旧暦の大みそかに家族で食べる囲炉、長年菜は長寿、魚を残すと毎年ゆとり、発粿は繁栄と幸運、大根はよい出だし、ポンカンは幸運（「橘」と「吉」の音が同じ）といういわれは、交通部観光署の台湾観光情報サイト「春節」より。だれがどの言葉を言うかはゲームの設定です。</p>',
+   do:'<b>丸いテーブル</b>を押して回そう。料理を話している人の前に持っていこう。',
+   task:'家族が順番にお祝いの言葉を言うよ。<b>丸いテーブル</b>を押して回し、ぴったりの料理が話した人の前に来たら指をはなそう。',game:'table',stamp:['table','一家団らん'],
+   win:'5品とも届いたね！みんながお祝いを言い終えたら、いただきます！',
+   why:['どうして発粿は割れるといいの？','蒸して上がぱっくり割れると笑っているみたい。台湾語で「笑った」というよ。よくふくらんだしるしで、よいことが起こるとされるよ。'],
+   q:{t:'年越しの魚を少し残すのはどうして？',o:['毎年ゆたかに過ごせるように','おいしくないから','ねこにあげるから'],a:0,hint:'魚にこめる願いは何かな？',
+      e:'正解！魚を少し残して、<b>毎年ゆたかに</b>と願うよ。'}},
+  {cam:[0,-50,760,760],kick:'ミッションクリア',h:'新化のお正月市',
+   html:'<p>おじいちゃんと新化老街を歩いたね。道を広げ、西に洋館が建ち、東に三開間をかいたよ。お正月市で品物を並べて代金を払い、家で神様を見送って大そうじ。最後は家族で年越しごはんだね。</p><p>お正月市は毎年ちがう日で、だいたい旧正月の1、2週間前だよ。行く前に台南市政府経済発展局のお知らせを見てね。</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#F2ECE0',W_RED='#F6E4DC',W_ROAD='#E8E4DA';
+function wGround(){return '<rect x="-90" y="44" width="180" height="20" fill="'+ROAD+'"/>'}
+var WORDS={
+  '新化老街':['新化の中正路。両側に、もうすぐ100歳になる洋館が並ぶよ。',wGround()+westHouse(-86,46,56)+eastHouse(-14,46,48)+westHouse(42,46,48),W_ROAD],
+  'お正月市':['旧正月の前、老街にお正月の品物を売る屋台が並ぶよ。',wGround()+stall(-44,46,RED,'',1.5)+stall(44,46,'#3F7A9A','',1.5),W_RED],
+  '洋館':['西洋風の建物。正面にたくさんの飾りがついているよ。',wGround()+westHouse(-40,46,80),W_SKY],
+  '飾り壁':['屋上のふちを囲む低い壁。この通りの西側の洋館には、きれいな飾りのある壁があるよ。',wGround()+westHouse(-40,46,80)+'<ellipse cx="0" cy="-76" rx="50" ry="22" fill="none" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="5 4"/>',W_SKY],
+  '屋根つきの歩道':['1階を奥に引っこめて、その上の階が屋根になる通路。日差しや雨をよけられるよ。',wGround()+westHouse(-40,46,80)+'<ellipse cx="0" cy="26" rx="40" ry="24" fill="none" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="5 4"/>',W_SKY],
+  '三開間':['建物の正面を3つに分けた形だよ。',wGround()+eastHouse(-42,46,84),W_SKY],
+  '大目降':['新化の昔の名前。シラヤ族のことばで「山と森のある土地」という意味だといわれているよ。','<path d="M-90 50L-30 -30L10 20L50 -20L90 50Z" fill="#8AAE6A"/><path d="M-50 20L-30 -10L-10 20Z" fill="#5E8A4A"/>',W_SKY],
+  '乾物':['各地から集めた干ししいたけや干しえびなどの、かわかした食べ物。','<circle cx="-30" cy="0" r="26" fill="#8A5A3A"/><path d="M-50 0Q-30 -24 -10 0Z" fill="#6A3A22"/><path d="M20 -10q14 -14 28 0q-14 14 -28 0Z" fill="#E8865A"/><path d="M24 16q14 -14 28 0q-14 14 -28 0Z" fill="#E8865A"/>',W_RED],
+  '春聯':['お正月に戸口にはる赤い紙。めでたい言葉が書いてあるよ。','<rect x="-70" y="-60" width="26" height="120" fill="'+RED+'"/><rect x="44" y="-60" width="26" height="120" fill="'+RED+'"/><rect x="-36" y="-70" width="72" height="22" fill="'+RED+'"/><rect x="-36" y="-40" width="72" height="100" fill="'+WOOD+'"/>',W_RED],
+  '送神':['旧暦12月24日に、神様が天でお正月をゆっくり過ごせるように見送るよ。',burner(0,40,3,2.2),W_RED],
+  '筅黗':['台湾語で、年末の大そうじ。ほこりや油よごれをすっかり落とすよ。','<path d="M40 -60L-6 10" stroke="'+WOOD+'" stroke-width="6" stroke-linecap="round"/><path d="M-6 10L-40 30M-6 10L-34 46M-6 10L-14 54M-6 10L6 50" stroke="#B89A6A" stroke-width="5" stroke-linecap="round"/>',W_SKY],
+  '香炉':['お線香を立てる器。中には灰が入っているよ。',burner(0,40,3,2.4),W_RED],
+  '家族の年越しごはん':['旧暦の大みそかに家族みんなで集まって食べるごはんだよ。','<circle r="56" fill="#B8784A"/><circle r="38" fill="#C8905A"/>'+dish('fish',0,-18,1.3)+dish('cai',-22,12,1.3)+dish('gui',22,12,1.3),W_RED],
+  '長年菜':['長生きを願ってお正月に食べる長い葉の野菜。',dish('cai',0,0,4),W_SKY],
+  '発粿':['お正月の蒸し菓子。上が割れると「笑った」といって、商売がうまくいくといわれているよ。',dish('gui',0,0,4),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["新化老街","新化老街"]],"1":[["新化老街（中正路）","台南市新化区中正路 新化老街"]],"2":[["新化老街（中正路）","台南市新化区中正路 新化老街"]],"3":[["大目降広場","新化 大目降広場"],["新化武徳殿","新化武徳殿"]],"4":[["新化老街","新化老街"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-nianhuo';
+var NOTE='おとなの方へ。新化老街（中正路）と大目降広場周辺で旧正月前の約6日間開かれます。日程、時間、通行止め区間は毎年変わるため台南市政府経済発展局の案内をご確認ください。住居や店舗が多く、個人の家には立ち入らないでください。<br>出典は『今周刊』2016-02-15（2012年開始、4種の屋台、正午開店）、『自由時報』2020-01-19、2025-01-14、『聯合報』2026-02-10、TVBS 2026年（15年目、150店、12時から21時、商品）、Newtalk 2024-02-03、2026-01-27、『歩佈台湾』とウィキペディア「新化老街」「新化区」（道幅6mから12m、1921年の林氏の洋館、西側が1920年代、東側が1937年、1999年の保存公聴会、大目降）、蕃新聞転載『旅食楽』2023-06-10、公視新聞網2024-02-02（送神、筅黗、香炉）、教育部台湾語常用語辞典（風習と餅菓子）、交通部観光署の台湾観光情報サイト（年越し料理と願い）。家の移動、三開間の描き方、商品の分類、値段、掃除の順や発言者はゲーム用です。地図の縮尺は実際とは異なります。';
+
+
+var GAMES={
+  start:function(area){
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：中正路上から見た図。按住一棟房子往後拖，整排跟著退（離手指越遠跟得越慢），上下兩排都退到虛線（6 m變 12 m） */
+  widen:function(area,i,l){
+    var CY=95,HW=20,GOAL=20,N=6,R=[{dir:-1,t:0,ok:0,h:[]},{dir:1,t:0,ok:0,h:[]}],hold=null,done=false,tries=0;
+    R.forEach(function(r){for(var k=0;k<N;k++)r.h.push(0)});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8E2D2"><rect x="-400" y="-100" width="1200" height="400" fill="#E8E2D2"/><g id="rd"></g><g id="hs"></g>'+
+      '<text x="300" y="186" font-size="13" fill="#5A4E48" text-anchor="end">上から見た図</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rd=svg.querySelector('#rd'),hs=svg.querySelector('#hs');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function edge(r,k){return CY+r.dir*(HW+r.h[k])}
+    function draw(){var top=Math.min.apply(null,R[0].h),bot=Math.min.apply(null,R[1].h),w=40+top+bot,m=Math.round(w/40*6);
+      var h='<rect x="-400" y="'+f1(CY-HW-top)+'" width="1200" height="'+f1(w)+'" fill="'+ROAD+'"/>';
+      h+='<text x="160" y="'+(CY+5)+'" font-size="15" font-weight="700" fill="'+(m>=12?'#3F6B2E':'#4A3A30')+'" text-anchor="middle" stroke="'+ROAD+'" stroke-width="4" paint-order="stroke">道幅 '+m+' m</text>';
+      rd.innerHTML=h;var g='';
+      R.forEach(function(r){for(var k=0;k<N;k++){var x=12+k*50,e=edge(r,k),y=r.dir<0?e-40:e;
+        g+='<rect x="'+x+'" y="'+f1(y)+'" width="44" height="40" rx="3" fill="'+(r.ok&&done?STONE:WALL2)+'" stroke="#9A8A70" stroke-width="1"/>';
+        var fy=r.dir<0?y+40:y;g+='<rect x="'+(x+16)+'" y="'+f1(r.dir<0?fy-5:fy)+'" width="12" height="5" fill="'+WOOD+'"/>';
+        if(r.ok&&done)g+='<circle cx="'+(x+22)+'" cy="'+f1(y+20)+'" r="5" fill="'+RED+'" opacity=".6"/>'}});
+      R.forEach(function(r){if(!r.ok){var ly=CY+r.dir*(HW+GOAL);g+='<path d="M-400 '+ly+'H800" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="7 5"/><text x="30" y="'+(ly+(r.dir<0?-6:16))+'" font-size="13" font-weight="700" fill="#DB2E27" stroke="#E8E2D2" stroke-width="4" paint-order="stroke">ここまで</text>'}});
+      hs.innerHTML=g;bar.style.width=(done?100:(R[0].ok+R[1].ok)*45)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;var mv=false;
+      R.forEach(function(r){var g=r===(hold&&hold.r)?hold.k:-1;for(var k=0;k<N;k++){var lag=g<0?1:1+Math.abs(k-g)*.8,d=r.t-r.h[k];if(Math.abs(d)>.05){r.h[k]+=d*Math.min(1,dt*(reduce?30:9)/lag);mv=true}}});
+      if(mv)draw()});
+    function check(r){
+      if(Math.abs(r.t-GOAL)<=5){r.t=GOAL;r.ok=1;
+        if(R[0].ok&&R[1].ok){wait(function(){done=true;R.forEach(function(q){for(var k=0;k<N;k++)q.h[k]=GOAL});draw();lvDone(area,i,l,msg,'両方下がった！道のはばが12メートルになったよ。')},reduce?100:700)}
+        else say(msg,'1列できた！反対側もやってみよう。');return}
+      if(r.t>GOAL)say(msg,'下げすぎだよ。<b>点線</b>で止めよう。',1);else say(msg,'まだ<b>点線</b>に届いていないよ。もう少し下げよう。',1)}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){tries++;var hit=null;R.forEach(function(r){for(var k=0;k<N;k++){var x=12+k*50,e=edge(r,k),y0=r.dir<0?e-40:e;if(p.x>x-3&&p.x<x+47&&p.y>y0-8&&p.y<y0+48)hit={r:r,k:k}}});
+        if(!hit){say(msg,'道の<b>上か下</b>にある家を1つ押して、後ろにドラッグしよう。',1);return}
+        if(hit.r.ok){say(msg,'この列はできたよ。反対側を動かそう。');return}
+        hold={r:hit.r,k:hit.k,y0:p.y,t0:hit.r.t};return}
+      if(t==='move'&&hold){hold.r.t=clamp(hold.t0+(p.y-hold.y0)*hold.r.dir,0,GOAL+12);return}
+      if(t==='up'&&hold){var r=hold.r;hold=null;check(r)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','上から見た老街。Enterで家が1列下がります。');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var r=R[0].ok?R[1]:R[0];r.t=GOAL;check(r)}});
+    later(function(){if(!tries)say(msg,'上の家を1つ押して、上の<b>点線</b>までドラッグしよう。次に下の列を下へ動かそう。')},8000);
+  },
+
+  /* 第 2 關：東の店。在空白立面上畫兩條直線分成三開間（差不多一樣寬），再在二樓地板畫一條橫線做陽台 */
+  bays:function(area,i,l){
+    var FX=112,FW=144,FY=36,FH=124,FLOOR=FY+FH*.5,SL=[FX+FW/3,FX+FW*2/3],got=[0,0],bal=0,done=false,tries=0,pts=null,miss=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="-100" width="1200" height="400" fill="'+SKY+'"/><rect x="-400" y="160" width="1200" height="40" fill="'+ROAD+'"/>'+
+      westHouse(22,160,64)+'<text x="54" y="48" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">西側</text><text x="54" y="64" font-size="13" fill="#5A4E48" text-anchor="middle">1920年代</text>'+
+      '<text x="'+(FX+FW/2)+'" y="26" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">東側・1937年</text><g id="fa"></g><g id="pv"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fa=svg.querySelector('#fa'),pv=svg.querySelector('#pv');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='<rect x="'+FX+'" y="'+FY+'" width="'+FW+'" height="'+FH+'" fill="'+WALL+'" stroke="#9A8A70" stroke-width="1.4"/>';
+      if(miss>=2&&!(got[0]&&got[1]))SL.forEach(function(x,k){if(!got[k])h+='<path d="M'+f1(x)+' '+(FY+FH)+'v8" stroke="#DB2E27" stroke-width="2"/>'});
+      SL.forEach(function(x,k){if(got[k])h+='<path d="M'+f1(x)+' '+FY+'V'+(FY+FH)+'" stroke="#7A6A50" stroke-width="2"/>'});
+      if(bal){var w3=FW/3;for(var k=0;k<3;k++){h+='<rect x="'+f1(FX+w3*k+8)+'" y="'+(FY+12)+'" width="'+f1(w3-16)+'" height="30" fill="#7A9AAA"/><rect x="'+f1(FX+w3*k+7)+'" y="'+(FLOOR+14)+'" width="'+f1(w3-14)+'" height="'+f1(FY+FH-FLOOR-14)+'" fill="'+ARCH+'" opacity=".5"/>'}
+        h+=railing(FX,FLOOR-14,FW,14)+'<path d="M'+FX+' '+f1(FLOOR)+'H'+(FX+FW)+'" stroke="#7A6A50" stroke-width="2.4"/>'}
+      fa.innerHTML=h;bar.style.width=(done?100:(got[0]+got[1]+bal)*30)+'%'}
+    draw();
+    function judge(a,b){var dx=Math.abs(b.x-a.x),dy=Math.abs(b.y-a.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+      if(dx<6&&dy<6){say(msg,'指で<b>線を1本</b>引こう。押して、動かして、はなしてね。',1);return}
+      if(!(got[0]&&got[1])){
+        if(dx>dy){say(msg,'先に<b>たて線</b>を引いて、家を3つに分けよう。',1);return}
+        if(dx>16){say(msg,'ななめだね。もう少しまっすぐ引こう。',1);return}
+        if(dy<FH*.5||mx<FX+6||mx>FX+FW-6){say(msg,'家の<b>上から下まで</b>線を引こう。',1);return}
+        var k=Math.abs(mx-SL[0])<Math.abs(mx-SL[1])?0:1;
+        if(Math.abs(mx-SL[k])>14){miss++;draw();say(msg,'3つのはばがちがうよ。同じくらいになるように、'+(miss>=2?'下の<b>短い赤い線</b>に合わせて引こう。':'もう一度やってみよう。'),1);return}
+        if(got[k]){say(msg,'ここにはもう線があるよ。反対側にも1本引いてね。',1);return}
+        got[k]=1;draw();say(msg,got[0]&&got[1]?'3つに分かれた！2階の床の高さに<b>横線</b>を引いて、バルコニーを作ろう。':'1本引けた！もう1本引こう。');return}
+      if(dy>dx||dy>16){say(msg,'今度は<b>横線</b>でバルコニーを作ろう。',1);return}
+      if(dx<FW*.5){say(msg,'バルコニーは左から右まで。もっと長く引こう。',1);return}
+      if(Math.abs(my-FLOOR)>16){say(msg,my<FLOOR?'高すぎるよ。少し下げて<b>2階の床</b>に合わせよう。':'低すぎるよ。そこは1階の屋根つき歩道。2階の床まで上げよう。',1);return}
+      bal=1;done=true;draw();lvDone(area,i,l,msg,'バルコニーと鉄の手すりがついた！')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){tries++;pts=[p];return}
+      if(t==='move'&&pts){pts.push(p);pv.innerHTML='<path d="M'+f1(pts[0].x)+' '+f1(pts[0].y)+'L'+f1(p.x)+' '+f1(p.y)+'" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"/>';return}
+      if(t==='up'&&pts){var a=pts[0];pts=null;pv.innerHTML='';judge(a,p)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','東側の家の正面。Enterで線を1本引きます。');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      if(!got[0])judge({x:SL[0],y:FY+4},{x:SL[0],y:FY+FH-4});else if(!got[1])judge({x:SL[1],y:FY+4},{x:SL[1],y:FY+FH-4});else judge({x:FX+4,y:FLOOR},{x:FX+FW-4,y:FLOOR})}});
+    later(function(){if(!tries)say(msg,'指で家の上から下まで、まっすぐ線を1本引こう。')},8000);
+  },
+
+  /* 第 3 關：お正月市の始まり。年貨一件一件出來，往上下左右滑，送到四種攤子 */
+  sort4:function(area,i,l){
+    var C={x:160,y:96},S=[{n:'乾物',x:160,y:28,c:'#8A5A3A',d:'up'},{n:'食べ物',x:160,y:170,c:'#C86A3A',d:'down'},{n:'正月用品',x:44,y:96,c:RED,d:'left'},{n:'おみやげ',x:276,y:96,c:'#3F7A9A',d:'right'}],
+        IT=[['しいたけ',0,'mush'],['春聯',2,'chun'],['贈答品',3,'box'],['温かい軽食',1,'bowl'],['干しえび',0,'shrimp'],['掛け絵',2,'pic']],
+        k=0,off={x:0,y:0},hold=null,fly=false,done=false,tries=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2E8D6"><rect x="-400" y="-100" width="1200" height="400" fill="#F2E8D6"/><g id="st"></g><g id="cd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),stg=svg.querySelector('#st'),cd=svg.querySelector('#cd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var h='';S.forEach(function(t){var w=t.n.length*15+20;h+='<rect x="'+f1(t.x-w/2)+'" y="'+(t.y-15)+'" width="'+w+'" height="30" rx="15" fill="'+t.c+'"/><text x="'+t.x+'" y="'+(t.y+5)+'" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">'+t.n+'</text>'});
+    h+='<path d="M160 52v-6M156 50l4 -4l4 4M160 140v6M156 142l4 4l4 -4M96 96h-6M94 92l-4 4l4 4M224 96h6M226 92l4 4l-4 4" stroke="#8A7A70" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+    stg.innerHTML=h;
+    function pic(t){var g='';
+      if(t==='mush')g='<path d="M-14 2Q0 -18 14 2Z" fill="#8A5A3A"/><rect x="-4" y="2" width="8" height="10" rx="2" fill="#E8D8B8"/>';
+      if(t==='chun')g='<rect x="-12" y="-16" width="8" height="30" fill="'+RED+'"/><rect x="4" y="-16" width="8" height="30" fill="'+RED+'"/>';
+      if(t==='box')g='<rect x="-14" y="-10" width="28" height="22" rx="2" fill="#F2D27A"/><path d="M0 -10V12M-14 0H14" stroke="'+RED+'" stroke-width="2.4"/>';
+      if(t==='bowl')g='<path d="M-15 -2H15Q14 14 0 14Q-14 14 -15 -2Z" fill="#fff" stroke="#8A7A70"/><path d="M-6 -6q2 -6 0 -10M2 -6q2 -6 0 -10" stroke="#B8AEA4" stroke-width="1.4" fill="none"/>';
+      if(t==='shrimp')g='<path d="M-10 4q-4 -12 8 -12q6 0 6 6" stroke="#E8865A" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M2 8q-4 -10 8 -10" stroke="#E8865A" stroke-width="4" fill="none" stroke-linecap="round"/>';
+      if(t==='pic')g='<rect x="-13" y="-15" width="26" height="30" fill="'+GOLD+'"/><rect x="-9" y="-11" width="18" height="22" fill="#F6E4C8"/><circle cy="-2" r="5" fill="'+RED+'"/>';
+      return g}
+    function draw(){if(k>=IT.length){cd.innerHTML='';return}var it=IT[k],x=C.x+off.x,y=C.y+off.y;
+      cd.innerHTML='<g transform="translate('+f1(x)+' '+f1(y)+')"><rect x="-56" y="-30" width="112" height="60" rx="12" fill="#fff" stroke="#BD9558" stroke-width="2"/><g transform="translate(-30 0)">'+pic(it[2])+'</g><text x="14" y="'+(it[0].length>3?-2:6)+'" font-size="15" font-weight="700" fill="#2A2020" text-anchor="middle">'+(it[0].length>3?it[0].slice(0,2)+'</text><text x="14" y="16" font-size="15" font-weight="700" fill="#2A2020" text-anchor="middle">'+it[0].slice(2):it[0])+'</text></g>';
+      bar.style.width=(done?100:k/IT.length*90)+'%'}
+    draw();
+    function send(d){var it=IT[k],t=S[d];fly=true;
+      if(d===it[1]){say(msg,'<b>'+it[0]+'</b>は<b>'+t.n+'</b>だね！');
+        anim(function(dt){var dx=t.x-C.x-off.x,dy=t.y-C.y-off.y,v=Math.min(1,dt*(reduce?30:10));off.x+=dx*v;off.y+=dy*v;draw();
+          if(Math.abs(dx)+Math.abs(dy)<3){off={x:0,y:0};k++;fly=false;draw();if(k>=IT.length){done=true;lvDone(area,i,l,msg,'全部の屋台の準備ができた！')}return false}});return}
+      var hint={0:'干ししいたけと干しえびは<b>乾物</b>だよ。',1:'温かい軽食は<b>食べ物</b>の屋台だよ。',2:'春聯や掛け絵はお正月に使う<b>正月用品</b>だよ。',3:'人にあげる包んだ品物は<b>おみやげ</b>だよ。'};
+      off={x:0,y:0};fly=false;draw();say(msg,'<b>'+it[0]+'</b>は'+t.n+'ではないよ。'+hint[it[1]],1)}
+    drag(svg,function(t,p){if(done||fly)return;
+      if(t==='down'){tries++;if(Math.abs(p.x-C.x)<70&&Math.abs(p.y-C.y)<44)hold={x:p.x,y:p.y};else say(msg,'真ん中の<b>カード</b>を押して、屋台に向かってスワイプしよう。',1);return}
+      if(t==='move'&&hold){off={x:clamp(p.x-hold.x,-80,80),y:clamp(p.y-hold.y,-50,50)};draw();return}
+      if(t==='up'&&hold){var dx=p.x-hold.x,dy=p.y-hold.y;hold=null;
+        if(Math.max(Math.abs(dx),Math.abs(dy))<30){off={x:0,y:0};draw();say(msg,'もう少し遠くまで、<b>上・下・左・右</b>のどれかにスワイプしよう。',1);return}
+        send(Math.abs(dy)>Math.abs(dx)?(dy<0?0:1):(dx<0?2:3))}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','お正月の品物。矢印キーで上下左右の屋台にカードを送ります。');
+    svg.addEventListener('keydown',function(e){if(done||fly)return;var m={ArrowUp:0,ArrowDown:1,ArrowLeft:2,ArrowRight:3}[e.key];if(m!==undefined){e.preventDefault();send(m)}});
+    later(function(){if(!tries)say(msg,'最初は干した<b>しいたけ</b>。カードを<b>上</b>にスワイプして乾物の屋台に送ろう。')},8000);
+  },
+
+  /* 第 4 關：屋台付錢。點さいふ的硬幣放上台，湊出剛好的錢；多すぎた分は點合計的硬幣拿回來（兩次） */
+  coins:function(area,i,l){
+    var RD=[{t:'春聯1組',p:80},{t:'瓜の種とあめ',p:150}],r=0,on=[],P=[{v:100,x:100},{v:50,x:160},{v:10,x:220}],PY=160,busy=false,done=false,tries=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2E8D6"><rect x="-400" y="-100" width="1200" height="400" fill="#F2E8D6"/><rect x="-400" y="132" width="1200" height="80" fill="#E4D4B4"/>'+
+      '<rect x="52" y="46" width="216" height="64" rx="8" fill="#B8784A" stroke="#7A4A2A" stroke-width="1.6"/><text x="56" y="128" font-size="13" fill="#5A4E48">台</text><text x="264" y="128" font-size="13" fill="#5A4E48" text-anchor="end">さいふ</text><g id="tp"></g><g id="cn"></g>'+
+      P.map(function(c){return coin(c.x,PY,c.v,20)}).join('')+'</svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tp=svg.querySelector('#tp'),cn=svg.querySelector('#cn');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function sum(){return on.reduce(function(a,b){return a+b},0)}
+    function cx(j){return 72+j*25}
+    function draw(){var s=sum(),R=RD[r];
+      tp.innerHTML='<text x="160" y="30" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle">'+R.t+'　'+R.p+'元</text>';
+      var g='';on.forEach(function(v,j){g+=coin(cx(j),78,v,12)});
+      g+='<text x="160" y="128" font-size="15" font-weight="700" fill="'+(s===R.p?'#3F6B2E':s>R.p?'#DB2E27':'#4A3A30')+'" text-anchor="middle">合計 '+s+'元</text>';
+      cn.innerHTML=g;bar.style.width=(done?100:(r*50+Math.min(1,s/R.p)*40))+'%'}
+    draw();
+    function after(){var s=sum(),R=RD[r];
+      if(s===R.p){busy=true;
+        if(r>=RD.length-1){done=true;draw();lvDone(area,i,l,msg,'ぴったり'+R.p+'元！');return}
+        say(msg,'ぴったり<b>'+R.p+'元</b>！おじいちゃんが春聯を受け取ったよ。次は瓜の種とあめだね……');
+        wait(function(){r++;on=[];busy=false;draw();say(msg,'<b>瓜の種とあめ</b>は合わせて'+RD[r].p+'元だよ。')},reduce?300:1400);return}
+      if(s>R.p){say(msg,''+(s-R.p)+'元多いよ！<b>台の上</b>のお金を押して取りもどそう。',1);return}
+      say(msg,'台には'+s+'元。あと'+(R.p-s)+'元だよ。')}
+    drag(svg,function(t,p){if(done||busy||t!=='down')return;tries++;
+      var b=null,bd=26;P.forEach(function(c){var d=Math.hypot(p.x-c.x,p.y-PY);if(d<bd){bd=d;b=c}});
+      if(b){if(on.length>=8){say(msg,'もう置けないよ。少し取りもどそう。',1);return}on.push(b.v);on.sort(function(a,c){return c-a});draw();after();return}
+      var j=-1;bd=16;on.forEach(function(v,q){var d=Math.hypot(p.x-cx(q),p.y-78);if(d<bd){bd=d;j=q}});
+      if(j>=0){on.splice(j,1);draw();after();return}
+      say(msg,'下の<b>さいふ</b>のお金を押して台に置こう。',1)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','台とさいふ。1で100元、5で50元、0で10元を置き、Backspaceで1枚もどします。');
+    svg.addEventListener('keydown',function(e){if(done||busy)return;var m={'1':100,'5':50,'0':10}[e.key];if(m){on.push(m);on.sort(function(a,c){return c-a});draw();after()}if(e.key==='Backspace'&&on.length){e.preventDefault();on.pop();draw();after()}});
+    later(function(){if(!tries)say(msg,'春聯は80元。<b>50元</b>を1回、<b>10元</b>を3回押してみよう。')},8000);
+  },
+
+  /* 第 5 關：送神大掃除（筅黗）。先點香炉抽出 3 根香腳，再用手指劃過灰塵，從上往下撢（先撢下面，上面的灰會掉下來；劃到香炉會提醒不要搖） */
+  dust:function(area,i,l){
+    var B={x:160,y:118},stick=3,D=[],done=false,tries=0,sw=null,falls=0,toldFall=false,drop=0;
+    [[86,58],[112,60],[140,57],[180,60],[208,57],[234,59]].forEach(function(p){D.push({x:p[0],y:p[1],b:0})});
+    [[74,110],[96,112],[120,109],[200,110],[224,112],[248,109]].forEach(function(p){D.push({x:p[0],y:p[1],b:1})});
+    [[70,166],[104,170],[138,164],[176,168],[212,166],[248,170]].forEach(function(p){D.push({x:p[0],y:p[1],b:2})});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EFE2C8"><rect x="-400" y="-100" width="1200" height="400" fill="#EFE2C8"/>'+
+      '<rect x="-400" y="150" width="1200" height="60" fill="'+FLOOR+'"/><rect x="80" y="30" width="160" height="26" rx="3" fill="#8A3A2A"/><rect x="86" y="34" width="148" height="18" rx="2" fill="none" stroke="'+GOLD+'" stroke-width="1.4"/>'+
+      '<rect x="56" y="118" width="208" height="10" fill="#7A3A2A"/><path d="M66 128V150M254 128V150" stroke="#7A3A2A" stroke-width="6"/>'+
+      '<g transform="translate(96 118)"><rect x="-4" y="-18" width="8" height="18" fill="#F2E2C2"/><path d="M0 -18v-6" stroke="#E8A040" stroke-width="3"/></g><g transform="translate(224 118)"><rect x="-4" y="-18" width="8" height="18" fill="#F2E2C2"/><path d="M0 -18v-6" stroke="#E8A040" stroke-width="3"/></g>'+
+      '<text x="300" y="44" font-size="13" fill="#5A4E48" text-anchor="end">上</text><text x="300" y="104" font-size="13" fill="#5A4E48" text-anchor="end">中</text><text x="300" y="164" font-size="13" fill="#5A4E48" text-anchor="end">下</text>'+
+      '<g id="bn"></g><g id="du"></g><g id="tl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bn=svg.querySelector('#bn'),du=svg.querySelector('#du'),tl=svg.querySelector('#tl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(p){bn.innerHTML=burner(B.x,B.y,stick,1)+(stick?'<circle cx="'+B.x+'" cy="'+(B.y-14)+'" r="24" fill="none" stroke="#DB2E27" stroke-width="1.8" stroke-dasharray="4 3"/>':'');
+      var g='';D.forEach(function(d){g+='<g transform="translate('+f1(d.x)+' '+f1(d.y)+')" opacity=".85"><circle r="5" fill="#9A9088"/><circle cx="5" cy="2" r="3.4" fill="#A8A098"/><circle cx="-4" cy="3" r="3" fill="#8A8078"/></g>'});du.innerHTML=g;
+      tl.innerHTML=p?'<g transform="translate('+f1(p.x)+' '+f1(p.y-20)+')"><path d="M14 -24L0 0" stroke="'+WOOD+'" stroke-width="3" stroke-linecap="round"/><path d="M0 0L-12 6M0 0L-9 12M0 0L-2 14M0 0L5 12" stroke="#B89A6A" stroke-width="3" stroke-linecap="round"/></g>':'';
+      bar.style.width=(done?100:((3-stick)*6+(18-Math.min(18,D.length))*4))+'%'}
+    draw();
+    function finishIf(){if(!stick&&!D.length){done=true;tl.innerHTML='';draw();lvDone(area,i,l,msg,'ほこりが全部取れた！')}}
+    function sweep(p0){var p={x:p0.x,y:p0.y-14},hitB=Math.hypot(p.x-B.x,p.y-(B.y-14))<24;
+      if(hitB){if(!sw.shook){sw.shook=true;say(msg,'気をつけて！<b>香炉</b>にさわったよ。ゆらさないようによけてはらおう。',1)}draw(p0);return}
+      if(sw.shook)return;
+      for(var j=D.length-1;j>=0;j--){var d=D[j];if(Math.hypot(p.x-d.x,p.y-d.y)<18){D.splice(j,1);
+        if(d.b<2){drop++;if(drop%2===0){var nb=d.b+1,ny=nb===1?108+Math.random()*4:164+Math.random()*6,nx=nb===1&&Math.abs(d.x-160)<34?(d.x<160?118:204):d.x;
+          var clean=!D.some(function(q){return q.b===nb});D.push({x:nx,y:ny,b:nb});
+          if(clean&&!toldFall){toldFall=true;say(msg,'あっ、上からほこりが落ちて、下がまたよごれたよ！<b>いちばん上</b>から始めよう。',1)}}}}}
+      draw(p0);finishIf()}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){tries++;
+        if(stick&&Math.hypot(p.x-B.x,p.y-(B.y-14))<26){stick--;draw();say(msg,stick?'1本抜いたよ。あと '+stick+' 本だよ。':'全部抜けた！<b>いちばん上</b>の段から指でほこりをはらおう。');finishIf();return}
+        if(stick){say(msg,'まず<b>香炉</b>を押して線香の残りを1本ずつ抜こう。',1);return}
+        sw={shook:false};sweep(p);return}
+      if(t==='move'&&sw){sweep(p);return}
+      if(t==='up'&&sw){var sk=sw.shook;sw=null;draw();if(D.length&&!done&&!sk){var top=D.filter(function(d){return d.b===0}).length;say(msg,'あと'+D.length+'か所'+(top?'。まだ上の段に残っているよ':'')+'。')}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','神様をまつる部屋。Enterで線香の残りを1本抜くか、ほこりを1か所はらいます。');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();if(stick){stick--;draw();finishIf();return}
+      D.sort(function(a,b){return a.b-b.b});D.shift();draw();finishIf()}});
+    later(function(){if(!tries)say(msg,'真ん中の<b>香炉</b>を押して線香の残りを抜こう。')},8000);
+  },
+
+  /* 第 6 關：家族の年越しごはん。家人輪流說幸運話，按住圓桌轉，把那道菜轉到說話的人面前再放開 */
+  table:function(area,i,l){
+    var C={x:160,y:98},RT=64,RS=46,RD=32,DS=[['cai','長年菜'],['fish','魚'],['gui','発粿'],['tou','大根'],['gan','ポンカン']],
+        PA=[-90,-18,54,126,198],SAY=[[0,1,'豊かさ'],[1,2,'繁盛'],[2,0,'長生き'],[3,4,'幸運'],[4,3,'好発進']],
+        rot=40,served=[0,0,0,0,0],r=0,hold=null,busy=false,done=false,tries=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2E2C8"><rect x="-400" y="-100" width="1200" height="400" fill="#F2E2C8"/><g id="pp"></g>'+
+      '<circle cx="'+C.x+'" cy="'+C.y+'" r="'+RT+'" fill="#A8683A" stroke="#7A4A2A" stroke-width="2"/><g id="sv"></g><g id="su"></g><g id="tx"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pp=svg.querySelector('#pp'),sv=svg.querySelector('#sv'),su=svg.querySelector('#su'),tx=svg.querySelector('#tx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var CL=['#6C2024','#4E6B8A','#E2A23A','#6A8A4A','#C86A3A'];
+    function at(a,rr){var t=a*Math.PI/180;return {x:C.x+Math.cos(t)*rr,y:C.y+Math.sin(t)*rr}}
+    function nrm(a){a=((a%360)+540)%360-180;return a}
+    function dAng(k){return k*72+rot}
+    function draw(){var h='';
+      PA.forEach(function(a,k){var p=at(a,RT+16),sp=!done&&SAY[r][0]===k;
+        if(sp)h+='<circle cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" r="17" fill="none" stroke="#DB2E27" stroke-width="2.4"/>';
+        h+='<circle cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" r="12" fill="'+CL[k]+'"/><circle cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" r="7" fill="#F2D2B4"/>'});
+      pp.innerHTML=h;
+      var g='';SAY.forEach(function(q,k){if(served[q[1]]){var p=at(PA[q[0]],RT-12);g+=dish(DS[q[1]][0],p.x,p.y,.8)}});sv.innerHTML=g;
+      g='<circle cx="'+C.x+'" cy="'+C.y+'" r="'+RS+'" fill="#C8905A" stroke="#8A5A2A" stroke-width="1.4"/><circle cx="'+C.x+'" cy="'+C.y+'" r="6" fill="#8A5A2A"/>';
+      DS.forEach(function(d,k){if(served[k])return;var p=at(dAng(k),RD);g+=dish(d[0],p.x,p.y,1)});su.innerHTML=g;
+      if(done){tx.innerHTML='';}else{var sp=at(PA[SAY[r][0]],RT+16),rt=Math.cos(PA[SAY[r][0]]*Math.PI/180)>=-.01,tw=SAY[r][2].length*15+14,bx=rt?sp.x+18:sp.x-18-tw;
+        tx.innerHTML='<rect x="'+f1(bx)+'" y="'+f1(sp.y-13)+'" width="'+tw+'" height="26" rx="13" fill="#fff" stroke="#DB2E27" stroke-width="1.6"/><text x="'+f1(bx+tw/2)+'" y="'+f1(sp.y+5)+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle">'+SAY[r][2]+'</text>'}
+      bar.style.width=(done?100:r/5*90)+'%'}
+    draw();
+    function release(){var q=SAY[r],pa=PA[q[0]],best=-1,bd=99;
+      DS.forEach(function(d,k){if(served[k])return;var df=Math.abs(nrm(dAng(k)-pa));if(df<bd){bd=df;best=k}});
+      if(bd>20){say(msg,'もう少し回して、<b>赤い丸</b>の人の前で料理を止めよう。',1);return}
+      if(best!==q[1]){say(msg,'これは<b>'+DS[best][1]+'</b>だよ。「'+q[2]+'」は<b>'+DS[q[1]][1]+'</b>のことだよ。もう一度回そう。',1);return}
+      rot+=nrm(pa-dAng(best));served[best]=1;busy=true;draw();
+      if(r>=SAY.length-1){done=true;draw();lvDone(area,i,l,msg,'5品とも届いたよ！');return}
+      say(msg,'<b>'+DS[best][1]+'</b>で'+q[2]+'！');
+      wait(function(){r++;busy=false;draw();say(msg,'次の人の願いは「'+SAY[r][2]+'！」')},reduce?300:1000)}
+    drag(svg,function(t,p){if(done||busy)return;var a=Math.atan2(p.y-C.y,p.x-C.x)*180/Math.PI,d=dist(p,C);
+      if(t==='down'){tries++;if(d<RT+6&&d>8){hold={a:a};return}say(msg,'<b>丸いテーブル</b>を押して回そう。',1);return}
+      if(t==='move'&&hold){rot+=nrm(a-hold.a);hold.a=a;draw();return}
+      if(t==='up'&&hold){hold=null;release()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','丸いテーブル。左右の矢印キーで回し、Enterで止めます。');
+    svg.addEventListener('keydown',function(e){if(done||busy)return;if(e.key==='ArrowRight'){e.preventDefault();rot+=72;draw()}if(e.key==='ArrowLeft'){e.preventDefault();rot-=72;draw()}if(e.key==='Enter'||e.key===' '){e.preventDefault();rot+=nrm(PA[SAY[r][0]]-dAng(SAY[r][1]));draw();release()}});
+    later(function(){if(!tries)say(msg,'赤い丸の人の願いは「豊かさ」。<b>魚</b>のことだよ。テーブルを回してその人の前に魚を持っていこう。')},8000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

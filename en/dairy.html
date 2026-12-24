@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Milk Mission · Baweng, Liuying</title>
+<meta name="description" content="Spend a day on a Baweng dairy farm. Herd cows, push feed to the fence and cool the herd. Trace a cow’s year, recycle manure and feed a calf.">
+<link rel="canonical" href="https://tainanyo.tw/en/dairy.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/dairy.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/dairy.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/dairy.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/dairy.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/dairy.html">
+<meta property="og:title" content="Milk Mission · Baweng, Liuying">
+<meta property="og:description" content="Spend a day on a Baweng dairy farm. Herd cows, push feed to the fence and cool the herd. Trace a cow’s year, recycle manure and feed a calf.">
+<meta property="og:image" content="https://tainanyo.tw/img/dairy.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Milk Mission · Baweng, Liuying">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Milk Mission","url":"https://tainanyo.tw/en/dairy.html","description":"Spend a day on a Baweng dairy farm. Herd cows, push feed to the fence and cool the herd. Trace a cow’s year, recycle manure and feed a calf.","inLanguage":"en","image":"https://tainanyo.tw/img/dairy.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/dairy.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"柳營（臺南市柳營區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"柳營區"},"geo":{"@type":"GeoCoordinates","latitude":23.2712,"longitude":120.3018}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Milk Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Baweng, Liuying illustrated map"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Winter and Summer"><button type="button" data-era="now" aria-pressed="true">Winter</button><button type="button" data-era="past" aria-pressed="false">Summer</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var GRASS='#A8C878',GRASS2='#7FA858',LAND='#D8DCB0',SOIL='#C8B48C',BARN='#E8D8B8',ROOF='#B85A3A',LEAF='#5E9A48';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// Holstein（從旁邊看）：dir 1 頭朝右、-1 頭朝左；o.wet 淋濕、o.pant 喘氣、o.calf Calf
+function cowS(x,y,s,dir,o){o=o||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-24 -20Q-30 -6 -26 0" stroke="#3A3434" stroke-width="2" fill="none"/>';
+  h+='<g stroke="#3A3434" stroke-width="5" stroke-linecap="round"><path d="M-16 -10V0M-8 -10V0M12 -10V0M19 -10V0"/></g>';
+  h+='<ellipse cx="0" cy="-22" rx="25" ry="13" fill="#FBFBF6" stroke="#3A3434" stroke-width="1.4"/>';
+  h+='<path d="M-14 -33Q-4 -30 -6 -22Q-12 -16 -20 -22Q-22 -30 -14 -33Z" fill="#2A2626"/><path d="M6 -34Q16 -32 14 -24Q8 -20 3 -26Z" fill="#2A2626"/><path d="M-2 -14Q6 -18 10 -12Q4 -9 -2 -14Z" fill="#2A2626"/>';
+  if(!o.calf)h+='<ellipse cx="-6" cy="-9" rx="7" ry="4" fill="#F2A8B0" stroke="#C8707A" stroke-width="1"/>';
+  h+='<path d="M22 -30L36 -36Q42 -30 40 -22L30 -18Z" fill="#FBFBF6" stroke="#3A3434" stroke-width="1.4"/><ellipse cx="40" cy="-22" rx="5" ry="4" fill="#F2B8BE"/><circle cx="33" cy="-30" r="1.6" fill="#2A2020"/><path d="M28 -34l-6 -4" stroke="#3A3434" stroke-width="2.4" stroke-linecap="round"/>';
+  if(o.wet)h+='<g fill="#5AA0D0">'+[[-12,-36],[2,-38],[14,-36],[-4,-30]].map(function(q){return '<path d="M'+q[0]+' '+q[1]+'q-2 4 0 5q2 -1 0 -5Z"/>'}).join('')+'</g>';
+  if(o.pant)h+='<path d="M44 -20q4 2 8 0M44 -16q4 2 8 0" stroke="#DB2E27" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+  return h+'</g>'}
+// Holstein（從上面看）：ang 頭朝的角度
+function cowT(x,y,ang,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(ang)+') scale('+f1(s||1)+')"><ellipse rx="15" ry="9" fill="#FBFBF6" stroke="#3A3434" stroke-width="1.3"/><path d="M-8 -7Q-2 -4 -4 2Q-10 4 -12 -2Z" fill="#2A2626"/><path d="M4 2Q10 0 9 7Q4 9 2 5Z" fill="#2A2626"/><ellipse cx="17" rx="5.5" ry="4.5" fill="#FBFBF6" stroke="#3A3434" stroke-width="1.2"/><circle cx="21" cy="0" r="2.2" fill="#F2B8BE"/><path d="M15 -4l-2 -4M15 4l-2 4" stroke="#3A3434" stroke-width="1.6"/></g>'}
+// Barn（從旁邊看）
+function barn(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-26" y="-24" width="52" height="24" fill="'+BARN+'" stroke="#9A8460" stroke-width="1.4"/><path d="M-32 -22L0 -40L32 -22Z" fill="'+ROOF+'"/><rect x="-8" y="-14" width="16" height="14" fill="#8A6A4A"/></g>'}
+// 一叢elephant grass
+function napier(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')" stroke="'+LEAF+'" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M0 0Q-2 -20 -10 -30M0 0Q0 -22 2 -34M0 0Q3 -18 12 -28M0 0Q-6 -10 -16 -14M0 0Q6 -10 16 -12"/></g>'}
+var ICON={
+  cow:'<ellipse cx="-2" cy="2" rx="8" ry="5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M6 -1l5 -3v6l-4 2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M-6 7v4M2 7v4" stroke="#fff" stroke-width="1.8"/><circle cx="-4" cy="1" r="1.6" fill="#fff"/>',
+  robot:'<circle r="8" fill="none" stroke="#fff" stroke-width="2"/><path d="M-11 -10H11" stroke="#fff" stroke-width="2"/><path d="M-6 -12l3 4M0 -12v4M6 -12l-3 4" stroke="#fff" stroke-width="1.4"/><circle cx="-3" cy="0" r="1.4" fill="#fff"/><circle cx="3" cy="0" r="1.4" fill="#fff"/>',
+  fan:'<circle r="2.4" fill="#fff"/><path d="M0 -2Q-2 -10 4 -10Q6 -5 0 -2ZM2 1Q10 0 9 6Q4 7 2 1ZM-2 1Q-6 8 -10 4Q-8 0 -2 1Z" fill="#fff"/><circle r="11" fill="none" stroke="#fff" stroke-width="1.6"/>',
+  calf:'<path d="M-10 6V-2Q-10 -6 -4 -6H6V6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M-10 -1H6" stroke="#fff" stroke-width="1.4"/><path d="M-2 -6V-10H4V-6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M10 -2l-4 2" stroke="#fff" stroke-width="1.8"/>',
+  loop:'<path d="M-8 -6A10 10 0 0 1 9 -3M8 6A10 10 0 0 1 -9 3" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 -3l1 -5M9 -3l-5 -1M-9 3l-1 5M-9 3l5 1" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  bottle:'<rect x="-5" y="-4" width="10" height="14" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M-3 -4V-7H3V-4M0 -7V-11" stroke="#fff" stroke-width="2"/><path d="M-5 3H5" stroke="#fff" stroke-width="1.4"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0E0" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="168" width="1200" height="60" fill="'+GRASS2+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#E6F0E0" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#E6F0E0" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Liuying DistrictBaweng一帶。中間是Dairy farm的牧場和Barn，四周是種elephant grass的田；北邊有舊糖鐵和Station（Home of Dairy Cows）；東邊是livestock waste recycling center。
+// 「Winter」天氣涼，cow在外面吃草（地圖一開始的樣子）；「Summer」太陽大，cow躲在Barn裡吹Fan
+var STOPS=[{lv:1,n:'Dairy farm',x:180,y:400,k:'cow'},{lv:2,n:'Barn',x:330,y:300,k:'robot'},{lv:3,n:'Waiting',x:480,y:390,k:'fan'},{lv:4,n:'Calf',x:620,y:300,k:'calf'},{lv:5,n:'Plant',x:640,y:470,k:'tank'},{lv:6,n:'Station',x:330,y:150,k:'station'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='cow')return t+cowS(0,16,.9,1)+'</g>';
+  if(s.k==='robot')return t+barn(0,16,.9)+'</g>';
+  if(s.k==='fan')return t+'<circle r="16" fill="#E8EEF0" stroke="#5A6A74" stroke-width="2"/><path d="M0 -2Q-3 -14 6 -14Q8 -6 0 -2ZM2 1Q14 0 12 8Q5 9 2 1ZM-2 1Q-8 11 -14 5Q-11 0 -2 1Z" fill="#5A8AB0"/></g>';
+  if(s.k==='calf')return t+cowS(0,16,.7,-1,{calf:true})+'</g>';
+  if(s.k==='tank')return t+'<path d="M-30 14V-2Q-30 -16 -16 -16Q-2 -16 -2 -2V14Z" fill="#9AB0A0" stroke="#5A7464" stroke-width="1.6"/><path d="M2 14V-6Q2 -22 18 -22Q32 -22 32 -6V14Z" fill="#9AB0A0" stroke="#5A7464" stroke-width="1.6"/></g>';
+  return t+'<rect x="-24" y="-6" width="48" height="20" fill="#C89A64" stroke="#8A6040" stroke-width="1.6"/><path d="M-30 -4L0 -20L30 -4Z" fill="#6A4A34"/><rect x="-6" y="2" width="12" height="12" fill="#5A3A28"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>',R=rnd(5);
+  // elephant grass field
+  [[-60,500],[60,560],[420,560],[740,600],[760,200],[-80,180]].forEach(function(q){h+='<rect x="'+q[0]+'" y="'+q[1]+'" width="200" height="110" fill="'+GRASS+'" stroke="'+GRASS2+'" stroke-width="2"/>';for(var k=0;k<5;k++)h+='<path d="M'+(q[0]+10)+' '+(q[1]+12+k*22)+'H'+(q[0]+190)+'" stroke="'+GRASS2+'" stroke-width="3" stroke-dasharray="6 6"/>'});
+  // 舊Sugar train (narrow-gauge sugar train)
+  h+='<path d="M-400 150H1200" stroke="#7A6A5A" stroke-width="6"/><path d="M-400 150H1200" stroke="#E8D8B8" stroke-width="2" stroke-dasharray="4 8"/>';
+  // 路
+  h+='<path d="M-400 240H1200" stroke="#F8F2E4" stroke-width="12"/><path d="M420 -300V900" stroke="#F8F2E4" stroke-width="10"/>';
+  // 牧場和Barn
+  [[200,320],[260,350],[380,330],[520,300],[560,350],[300,440],[560,420]].forEach(function(q){h+=barn(q[0],q[1],1.1)});
+  // Winter：cow在外面吃草
+  h+='<g id="now">'+[[120,430],[230,470],[400,410],[650,330],[720,380]].map(function(q,k){return cowS(q[0],q[1],.8,k%2?-1:1)}).join('')+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Winter: cows give the most milk</text></g>';
+  // Summer：大太陽，cow躲在Barn
+  h+='<g id="past"><circle cx="700" cy="80" r="40" fill="#F5B840" opacity=".85"/><g stroke="#F5B840" stroke-width="5" stroke-linecap="round"><path d="M700 20V4M760 80H776M742 38l10 -10M658 38l-10 -10"/></g>'+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Summer: less milk in the heat</text></g>';
+  h+='<path d="M180 400Q260 330 330 300Q420 330 480 390Q560 330 620 300Q680 400 640 470Q480 260 330 150" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Baweng',120,300,28,'#6C2024');
+  h+=T('Liuying District',120,320,14,'#8A7A70');
+  h+=T('elephant grass field',520,600,14,'#3F5A2A',GRASS);
+  h+=T('Sugar train (narrow-gauge sugar train)',600,140,14,'#5A4A3A');
+  h+='<g transform="translate(760 80)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',420,640,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'Milk Mission',h:'Baweng dairy farms',
+   html:'<p>Liuying in Tainan enjoys the reputation of being the “<b>home of milk</b>”. The ranches in <b>Baweng</b> raise about 8,000 to 10,000 dairy cows, making this area an important source of fresh milk in Taiwan.</p><p>Cows <b>do not tolerate heat</b>; in the <b>winter</b> when the weather is cool, they produce the most milk.</p><p class="task">Spend a day with a dairy farmer. Herd the cows, push up their feed, cool them off and bottle-feed a calf. Earn a stamp for each level!</p>',
+   after:'<p class="note">In the upper right corner of the map, you can switch between <b>winter/summer</b> to observe how the dairy cows look in these two seasons.<br>When visiting a ranch to see the cows, do not stand directly behind them, and also avoid suddenly shouting and scaring them. Wash your hands after touching any animals.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Dairy farm',h:'Cows from New Zealand',
+   html:'<p>In <b>1974,</b> Baweng’s ranch purchased <b>240</b> dairy cows from <b>New Zealand</b> and distributed them among <b>40</b> farmers, with each household receiving 6 cows. In this way, the area became known as a place for dairy cattle farming.</p><p>Later, more and more families began raising cattle, and Baweng once became <b>the largest</b> dairy farming area in Taiwan.</p><p class="note">For grown-ups: See the 177th issue of ”Agricultural Policies and Conditions” published by the Ministry of Agriculture in 2007, titled ”Baweng Fresh Milk Meets Dongshan Coffee” (In 1974, dairy farms in this area imported 240 dairy cows from New Zealand and distributed them to 40 farmers); The number of dairy farms increased to 95, with each farm raising more than 120 cows – making it the largest dairy-specialized area in Taiwan. (TVBS News, September 9, 2025: Baweng was once the largest dairy-specialized area in Taiwan; today, there are about 50 farms raising 8,000 to 10,000 cows. Liuying enjoys the reputation of being the “home of milk.”) The way to herd the cattle is through the game illustration.</p>',
+   task:'You have <b>6 cows</b>! They move away from your finger. Get behind each cow and guide it through the gate on the right.',game:'herd',stamp:['cow','Herd home'],
+   win:'All six cows have arrived at the ranch! From today on, I will have to take care of them every day.',
+   why:['What kind of cows are used in Liuying for dairy production?','They are <b>Holstein</b> cows with white and black patches. They have a gentle temperament and produce a large amount of milk; they are the dairy cattle breed raised in Taiwan.'],
+   q:{t:'Where did Baweng buy its dairy cows in 1974?',o:['Netherlands','New Zealand','Japan'],a:1,hint:'Look at the first sentence on the card. Holstein is the name of a breed of cow, and it doesn’t actually originate from the Netherlands.',
+      e:'That’s right! It was purchased from <b>New Zealand</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Barn',h:'Push feed to the fence',
+   html:'<p>The cow stuck its head out through the <b>fence</b> to graze. But as it ate, it would <b>push the grass away</b>, moving it out of its reach.</p><p>Baweng uses a “<b>feed-pushing robot</b>” on his ranch: once the time and route are set, the robot will move on its own to <b>push the grass back to the fence</b>, ensuring that the cows always have something to eat.</p><p class="note">For grown-ups: See TVBS News (CNA), September 9, 2025: “Technology-Assisted Cattle Raising Helps Upgrade Livestock Farms; Tainan’s Dairy Industry Gains New Momentum.” (Balaoye Farm has introduced a feed-pushing robot that can be programmed to move grasses towards the fence at specific times and along predetermined routes. The operation can also be remotely monitored via smartphone. Since livestock farms operate 24/7, it is essential to feed the animals daily.) The image showing the grass being pushed towards the fence serves as a simplified game model illustration.</p>',
+   task:'Move the <b>feed-pushing robot</b> below each pile of grass. Push all 6 piles up to the red dashed line by the fence so every cow can eat.',game:'push',stamp:['robot','Feed pushed'],
+   win:'All six piles of grass were moved back beside the fence, and every cow began to graze with its head down.',
+   why:['Can you take a day off when raising cattle?','No way! A ranch <b>operates 365 days a year without a single day off</b>. Cows need to be fed, given water, and milked every day, and the cowshed also needs to be maintained daily. That’s why ranches hire robots to help with these tasks.'],
+   q:{t:'What does the feed-pushing robot do?',o:['Helping the cow take a bath','Helping the cow to milk','Push the grass back to the side of the fence so that the cows can eat it.'],a:2,hint:'Think about what you just pushed.',
+      e:'That’s right! It pushed the <b>grass back to the edge of the fence</b>.'}},
+  {cam:[0,0,300,225],era:'past',kick:'Level 3 · Waiting',h:'Water first, then a breeze',
+   html:'<p>In Taiwan, it is hot and humid from <b>May to October</b> every year. Cows are very <b>heat-sensitive</b>; when the temperature gets too high, they will breathe heavily, lose their appetite, and <b>produce less milk</b>.</p><p>Before milking, the cows line up in the <b>milking waiting area</b>, where it gets extremely hot. There’s a trick to helping the cows cool down: first, <b>spray water on them to wet them down</b>, and then turn on the <b>fans</b> to blow the water dry, carrying the heat away with it.</p><p class="note">For grown-ups: See the overseas report “Alleviating the Heat Stress Afflicting Cows and Pigs in Summer” 2009 issued by the Livestock Research Institute of the Taiwan Ministry of Agriculture (In Taiwan, the hot and humid weather from May to October each year causes severe heat stress for livestock); The three key factors contributing to the success of a fan system are the location of the fan, the wind speed, and ensuring that the cattle are properly moistened first. The milking waiting area is the first location where fans should be installed; it is advisable to combine them with a sprinkler system for moistening the air. Reporter, May 4, 2026: Cows produce more milk in winter and less in summer.</p>',
+   task:'Slide the sprinkler across the top to get all <b>5 cows</b> wet. Then tap the fan on the left to cool them down!',game:'cool',stamp:['fan','Cows cooled'],
+   win:'The cows have cooled down and are no longer breathing heavily; now they can wait in line comfortably while being milked.',
+   why:['Why is it necessary to wet the area before blowing it dry?','When the wind dries the water, it removes the <b>heat</b> from the cow’s body, just like how we feel cooler when the wind blows after we have sweated. However, if only the wind is blowing without any moisture, and the weather is too hot, the wind itself will still be hot.'],
+   q:{t:'Which season brings the most milk?',o:['The hot summer','The cold winter','It’s all the same.'],a:1,hint:'Do dairy cows fear heat or cold?',
+      e:'That’s right! In the <b>winter</b> when the weather is cold, dairy cows produce the most milk.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Calf',h:'A year in a cow’s life',
+   html:'<p>Cows do not produce milk all the time. First, they must <b>give birth to a calf</b> before they start to milk.</p><p>After giving birth to a calf, the cow will <b>milk for about 10 months</b>; then she stops to <b>rest for 60 days</b> (about 2 months), before getting ready to give birth to another calf. This cycle repeats year after year.</p><p class="note">For grown-ups: Reference reporter, May 4, 2026: Cows usually get pregnant for the first time at around 2 years of age, with a gestation period of 9 to 10 months. The lactation period lasts for 10 months, after which milking stops for 60 days before they get pregnant again and start lactating once more. According to industry insiders, cows that produce milk will definitely give birth to calves. The time axis in this illustration is set to 12 months, which is just a simplified game model.</p>',
+   task:'A calf is born at each end of the timeline. Drag <b>10 months of milking</b> and <b>2 months of rest</b> into the right order between them.',game:'cycle',stamp:['calf','A cow’s year'],
+   win:'Give birth to a calf → Milk it for 10 months → Rest for 2 months → Give birth to another calf. That’s the correct sequence!',
+   why:['Why should dairy cows be allowed to rest?','Inside a dairy cow’s belly, another calf is developing. <b>Stop milking</b> so that the cow can rest properly and conserve nutrients for the newborn calf. After resting and giving birth, she will produce more milk again.'],
+   q:{t:'What must a cow do before she starts giving milk?',o:['Give birth to a calf','Eating a lot of sugar','Bask in the sun'],a:0,hint:'Look at both ends of the timeline.',
+      e:'That’s right! Cows must first <b>give birth to calves</b> before they can produce milk.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Recycling',h:'Cow manure is useful too!',
+   html:'<p>With so many cows, they produce a great deal of <b>cow dung</b> every day. Baweng built a <b>livestock waste recycling center</b> to turn this cow dung into something useful.</p><p>Cow dung, when fermented, produces <b>biogas</b> that can be used to <b>generate electricity</b>; the remaining residue is made into <b>organic fertilizer</b> for growing <b>elephant grass</b>, and the elephant grass is then used to feed cows again. In a circular process, it all comes back to the cows!</p><p class="note">For grown-ups: See TVBS News (CNA), September 9, 2025: “The Baweng dairy area has already established a livestock waste recycling center, which is capable of generating biogas for power production, producing organic fertilizer, and cultivating elephant grass as feed for livestock.” The diagram illustrating the recycling process is a simplified game model.</p>',
+   task:'Drag the <b>3 cards</b> into the empty spots. Start with cow dung and follow the circle back to the cow!',game:'loop',stamp:['loop','Cycle complete'],
+   win:'Cattle → Cow dung → Treatment center → Organic fertilizer → Elephant grass → Cattle… and it even generates extra electricity!',
+   why:['What is elephant grass?','Elephant grass is a <b>forage crop</b> that grows very tall and quickly; it can be cut down to feed cattle. Near the pastures in Liuying, one can often see large areas of elephant grass fields.'],
+   q:{t:'What can the recycling center in Baweng make from cow dung?',o:['Plastic bags','Electricity and organic fertilizer','ice cream'],a:1,hint:'Let’s see what’s on the circular path.',
+      e:'That’s right! Cow dung can be converted into <b>electricity</b> and <b>organic fertilizer</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Station',h:'Give the calf some milk',
+   html:'<p>In the past, Liuying had a large area of <b>sugar cane fields</b>, and the small train of the sugar factory, the “<b>narrow-gauge sugar train</b>“, ran through these fields. <b>Balaoye</b> was the station where this narrow-gauge sugar train stopped.</p><p>The “<b>Home of Dairy Cows</b>” next to it was originally a ranch, but since 2002, it has been transformed into a place where people can come and have fun: watching dairy cows, feeding small animals, and even enjoying desserts made from milk.</p><p class="note">For grown-ups: Reference: Foodie Players, June 23, 2023. ”The Home of Dairy Cows was originally a ranch. After Taiwan joined the WTO in 2002, it was transformed into a leisure and tourism destination. The ’Balaoye – The Home of Dairy Cows’ attraction uses the old sugar factory’s railway tracks to create its exterior design.”The small train at the Xinying Sugar Factory was commonly known as the narrow-gauge sugar train and could reach the Balaoye Station. In 2021, there were also light tourism activities such as milking, colorful DIY activities, a cute animal area, and snacks made from freshly produced milk. The old Balaoye station was built of bricks; the current wooden station building was constructed specifically for the tourist train service. It is said in tourism reports that Liuying once had large areas of sugarcane plantations. It is a simplified game model when a calf uses its head to push the bottle away while being fed. Before feeding the calves or operating the narrow-gauge sugar train, please check with the park administration first.</p>',
+   task:'Hold the bottle with its tip at the calf’s mouth. If the calf bumps it away, move it back. Keep feeding until the bottle is empty!',game:'feed',stamp:['bottle','Calf fed'],
+   win:'The calf drank up all the milk and licked its lips, feeling very satisfied.',
+   why:['What can be done in the Home of Dairy Cows?','You can observe dairy cows and feed small animals such as cows, sheep, and alpaca… You can also enjoy <b>buns, puddings, and ice pops</b> made with the milk produced on the farm itself. When visiting a farm, remember not to stand directly behind the cows, and wash your hands after touching the animals.'],
+   q:{t:'What kind of train used to stop at Balaoye Station?',o:['A stop on the sugar mill’s narrow-gauge railway','High-speed railway station','MRT station'],a:0,hint:'Let’s take a look at the first paragraph of the card.',
+      e:'That’s right! It is a station for the <b>narrow-gauge sugar train</b> of the sugar factory.'}},
+  {cam:[40,-40,740,740],kick:'Mission complete',h:'Baweng dairy farms',
+   html:'<p>You herded six cows brought from New Zealand into the pasture, pushed the grass back to the edge of the fence, first wetted them and then blew air on them to help them cool down in the summer heat. You also organized the annual milking schedule for the cows and made sure the cow dung was recycled in a closed system. Moreover, you even made sure the calves drank up an entire bottle of milk. Come to Liuying in winter and enjoy a cup of the freshest, most delicious fresh milk!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字看小圖（共用核心會讀） ---------- */
+var W_SKY='#E6F0E0',W_FARM='#EFE6D0',W_COOL='#E2EEF4';
+function wBottle(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-12" y="-30" width="24" height="40" rx="6" fill="#FFFFFF" stroke="#5A8AB0" stroke-width="2.4"/><rect x="-8" y="-40" width="16" height="10" rx="2" fill="#5A8AB0"/><rect x="-10" y="-12" width="20" height="10" fill="#DCEAF4"/><text y="-3" font-size="8" font-weight="900" fill="#2E5A74" text-anchor="middle">Milk</text></g>'}
+function wRobot(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-17 -8H17" stroke="#5A5A54" stroke-width="5" stroke-linecap="round"/><circle r="15" fill="#E8B830" stroke="#A8801E" stroke-width="2"/><circle cx="-5" cy="1" r="2.4" fill="#2A2020"/><circle cx="5" cy="1" r="2.4" fill="#2A2020"/><path d="M-4 7q4 3 8 0" stroke="#2A2020" stroke-width="1.4" fill="none"/></g>'}
+function wPile(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><ellipse rx="13" ry="8" fill="#9AB860"/><path d="M-10 -2l4 -6M-3 -3l2 -7M4 -2l3 -6M-6 2l-3 -5M8 2l4 -4" stroke="#6A8A3A" stroke-width="1.6"/></g>'}
+function wFence(x0,x1,y){var h='<path d="M'+x0+' '+y+'H'+x1+'M'+x0+' '+(y-24)+'H'+x1+'" stroke="#6A5A4A" stroke-width="4"/>';for(var x=x0;x<=x1;x+=30)h+='<path d="M'+x+' '+(y-30)+'V'+(y+4)+'" stroke="#6A5A4A" stroke-width="3.4"/>';return h}
+function wHead(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><ellipse cx="0" cy="-6" rx="11" ry="13" fill="#FBFBF6" stroke="#3A3434" stroke-width="1.3"/><path d="M-6 -16Q0 -10 6 -16Q4 -20 -4 -20Z" fill="#2A2626"/><ellipse cx="0" cy="5" rx="7" ry="5" fill="#F2B8BE"/><path d="M-10 -14l-7 -4M10 -14l7 -4" stroke="#3A3434" stroke-width="2.4" stroke-linecap="round"/></g>'}
+function wTrain(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-70 12H70" stroke="#7A6A5A" stroke-width="4"/><rect x="-60" y="-26" width="44" height="30" rx="4" fill="#3E6A8A"/><rect x="-54" y="-20" width="14" height="12" fill="#DCEAF4"/><rect x="-66" y="-34" width="10" height="12" fill="#3E6A8A"/><rect x="-10" y="-14" width="60" height="18" rx="3" fill="#C89A64" stroke="#8A6040" stroke-width="1.6"/>'+
+  [-48,-26,2,36].map(function(c){return '<circle cx="'+c+'" cy="7" r="6" fill="#2A2626"/>'}).join('')+'</g>'}
+var WORDS={
+  'home of milk':['The renowned reputation of Liuying... Baweng’s ranch here raises about 8,000 to 10,000 dairy cows.',cowS(-14,30,1.5,1)+wBottle(58,24,1.3),W_SKY],
+  'Baweng':['The area in Liuying District where dairy cows were raised. In 1974, 240 dairy cows were purchased from New Zealand and distributed among 40 farmers; later, Baweng became Taiwan’s largest specialized dairy farming area.',barn(-30,20,1.4)+cowS(44,30,1,-1),W_SKY],
+  'Holstein':['The dairy cows with black and white patches, also known as Holstein cows, have a gentle temperament and produce a large amount of milk. Although their name contains the word ”Holland”, these Baweng cows were actually purchased from New Zealand.',cowS(-6,30,1.8,1),W_SKY],
+  'fence':['The fence that encloses the cattle. The cattle stick their heads out through the gaps in the fence to graze.',wFence(-75,75,10)+wHead(-30,30,1.3)+wHead(30,30,1.3)+wPile(-30,62,1.2)+wPile(30,62,1.2),W_FARM],
+  'feed-pushing robot':['A machine that can move on its own. Once the time and route are set, it will push the grass back to the edge of the fence; the people on the ranch can also monitor its progress using their mobile phones.',wFence(-70,70,-30)+wPile(-24,10,1.4)+wPile(20,4,1.4)+wRobot(0,46,1.8),W_FARM],
+  'milking waiting area':['Before milking begins, the cows line up and wait at the milking stations. Since the area where the cows gather is the hottest, this is the first place where fans need to be installed.',cowS(-36,40,.9,1,{pant:true})+cowS(30,40,.9,1,{pant:true})+'<g transform="translate(-6 -30) scale(1.5)"><circle r="20" fill="#E8EEF0" stroke="#5A6A74" stroke-width="2.4"/><path d="M0 -2Q-3 -16 7 -16Q9 -7 0 -2ZM2 1Q16 0 14 9Q6 10 2 1ZM-2 1Q-9 12 -16 6Q-12 0 -2 1Z" fill="#5A8AB0"/></g>',W_COOL],
+  'livestock waste recycling center':['The place where Baweng turned cow dung and cow urine into useful substances: biogas could be used to generate electricity, and it could also be processed into organic fertilizer.',marker({x:0,y:0,k:'tank'})+'<path d="M40 -30l-8 14h8l-6 14" stroke="#E8B830" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',W_SKY],
+  'biogas':['When cow dung ferments, a gas is produced that can be used to generate electricity.','<path d="M-40 40V0Q-40 -30 0 -30Q40 -30 40 0V40Z" fill="#9AB0A0" stroke="#5A7464" stroke-width="2.4"/>'+[[-14,-48,6],[6,-60,8],[20,-44,5]].map(function(b){return '<circle cx="'+b[0]+'" cy="'+b[1]+'" r="'+b[2]+'" fill="none" stroke="#8AA090" stroke-width="2.4"/>'}).join('')+'<path d="M6 -16l-10 18h10l-8 18" stroke="#E8B830" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',W_SKY],
+  'organic fertilizer':['Fertilizer made from cow dung. Baweng used it to plant elephant grass.','<path d="M-56 40V-14Q-56 -24 -46 -24H-14Q-4 -24 -4 -14V40Z" fill="#C8A878" stroke="#8A6A4A" stroke-width="2.2"/><text x="-30" y="12" font-size="15" font-weight="900" fill="#6A4A2E" text-anchor="middle">Compost</text><path d="M-80 40H80" stroke="#8A6A4A" stroke-width="4"/>'+napier(34,40,1.6),W_FARM],
+  'elephant grass':['It is a type of forage grass that grows very tall and quickly; when cut down, it can be used to feed cattle.',napier(-40,40,1.6)+napier(0,40,2)+napier(40,40,1.6)+'<path d="M-70 40H70" stroke="#7FA858" stroke-width="5"/>',W_SKY],
+  'narrow-gauge sugar train':['The small train of the sugar factory. The narrow-gauge sugar train of Xinying Sugar Factory could run all the way to Balaoye Station.',wTrain(0,0,1),W_SKY],
+  'Balaoye':['The stations where the narrow-gauge sugar train passed. The current wooden stations were built specifically for the tourist narrow-gauge train; the old Balaoye station was made of bricks.','<g transform="scale(1.8)">'+marker({x:0,y:0,k:'station'})+'<path d="M-40 16H40" stroke="#7A6A5A" stroke-width="3"/></g>',W_SKY],
+  'Home of Dairy Cows':['The area next to Balaoye Station was originally a ranch. Since 2002, it has been open to the public for activities such as watching dairy cows, feeding small animals, and enjoying desserts made from milk.',marker({x:-30,y:0,k:'station'})+cowS(40,16,.9,-1,{calf:true}),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Baweng Dairy Farms, Liuying","Baweng Dairy Farms, Liuying"]],"6":[["Balaoye Station · Home of Dairy Cows","Home of Dairy Cows, Liuying"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-dairy';
+var NOTE='For grown-ups: The Baweng Dairy Farm Area is located in Bawengli, Liuying District. It consists mainly of private ranches, so it is not possible to enter them without permission. The Home of Dairy Cows (at Balaoye Station) offers open-access tours. Please check in advance about the operating hours, whether it is possible to feed the calves, and whether the narrow-gauge sugar train is running. Do not stand directly behind the cows, and wash your hands after touching any animals.<br>Sources: Ministry of Agriculture, “Agricultural Policies and Conditions,” Issue 177, 2007: “Baweng Fresh Milk Meets Dongshan Coffee” (In 1974, 240 dairy cows were imported from New Zealand and distributed among 40 households; this area became Taiwan’s largest specialized dairy region); Issue 170, 2006: “Dutch dairy cows are gentle in nature and have high milk yields”; TVBS News (CNA), September 9, 2025: “About 50 farms in Baweng raise 8,000 to 10,000 dairy cows; features include Home of Dairy Cows, feed-pushing robots, and a livestock waste recycling center that produces biogas for power generation and organic fertilizer, as well as elephant grass for planting”; Reporter, May 4, 2026: “Milk production is highest from December to March during winter; a dairy cow’s life cycle includes 10 months of lactation and 60 days of dry period; milk production resumes only after giving birth to a calf”; Overseas Report of the Livestock Research Institute of the Agricultural Commission of the Executive Yuan, 2009: “High temperatures occur from May to October; fans and the cows are first moistened before milking”; Foodie Players, June 23, 2023: “Home of Dairy Cows was originally a ranch; it underwent transformation in 2002; old sugar factory railways and narrow-gauge sugar trains were utilized for transportation”; Light Travel, 2021: “Facilities and snacks at Home of Dairy Cows”. The way of herding cattle, the way the grass is pushed aside, the time axis represented by 12 months, the drawing of the circular pattern, and the calf sucking from the bottle – all these are examples of the game illustration. Maps are schematic representations and do not reflect actual proportions.';
+
+
+var GAMES={
+  start:function(area){
+    var art=napier(282,170,1.3)+napier(300,172,1.1)+cowS(150,168,2.2,1);
+    setScene(idCard('Holstein','Dairy cows of Liuying',art,[['Spots',76,76,119,110],['Udder',76,150,137,147],['Grass',272,96,284,130]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：cow會躲開手指，把 6 頭cow趕進右邊牧場的門 */
+  herd:function(area,i,l){
+    var PX=238,PY0=46,PY1=146,GY0=76,GY1=116,R=rnd(3),f=null,done=false,n=0,hint=0;
+    var C=[[50,50],[110,40],[70,110],[140,100],[40,160],[120,160]].map(function(q){return {x:q[0],y:q[1],vx:0,vy:0,ang:R()*360,inn:false,slot:null}});
+    var SL=[[262,64],[290,64],[262,96],[290,96],[262,128],[290,128]];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+GRASS+'"><rect x="-400" y="-100" width="1200" height="400" fill="'+GRASS+'"/>'+
+      [[30,30],[90,140],[180,40],[200,170],[150,80]].map(function(q){return '<path d="M'+q[0]+' '+q[1]+'l3 -6l3 6M'+(q[0]+8)+' '+(q[1]+2)+'l3 -6l3 6" stroke="'+GRASS2+'" stroke-width="1.4" fill="none"/>'}).join('')+
+      '<rect x="'+PX+'" y="'+PY0+'" width="90" height="'+(PY1-PY0)+'" fill="'+SOIL+'"/>'+
+      '<path d="M'+PX+' '+GY0+'V'+PY0+'H330M'+PX+' '+GY1+'V'+PY1+'H330" stroke="#8A6A4A" stroke-width="4" fill="none"/>'+
+      '<text x="'+(PX+40)+'" y="'+(PY0-8)+'" font-size="13" font-weight="700" fill="#3F5A2A" text-anchor="middle">Your farm</text><text x="'+(PX-14)+'" y="'+((GY0+GY1)/2+5)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="end">Gate →</text>'+
+      '<g id="cw"></g><g id="fg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cw=svg.querySelector('#cw'),fg=svg.querySelector('#fg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){cw.innerHTML=C.map(function(c){return cowT(c.x,c.y,c.ang,1)}).join('');
+      fg.innerHTML=f&&!done?'<circle cx="'+f1(f.x)+'" cy="'+f1(f.y)+'" r="16" fill="#fff" opacity=".35" stroke="#fff" stroke-width="2"/>':'';
+      bar.style.width=(done?100:n/6*90)+'%'}
+    draw();
+    function blocked(c,nx,ny){var inR=nx>PX-10&&ny>PY0-10&&ny<PY1+10;if(!inR)return false;if(c.x<=PX-10&&ny>GY0+2&&ny<GY1-2)return false;if(c.x>PX-10&&c.y>GY0&&c.y<GY1)return false;return true}
+    function enter(c){c.inn=true;c.slot=SL[n];n++;if(n>=6){done=true;draw();lvDone(area,i,l,msg,'All six cows have already entered the pasture!');return}say(msg,'One cow in! Just '+(6-n)+' to go.')}
+    anim(function(dt){
+      C.forEach(function(c){
+        if(c.inn){c.x+=(c.slot[0]-c.x)*Math.min(1,dt*3);c.y+=(c.slot[1]-c.y)*Math.min(1,dt*3);c.ang+=(180-c.ang)*Math.min(1,dt*2);return}
+        if(f){var dx=c.x-f.x,dy=c.y-f.y,d=Math.hypot(dx,dy)||1;if(d<66){var sp0=40+70*(1-d/66);c.vx+=(dx/d*sp0-c.vx)*Math.min(1,dt*8);c.vy+=(dy/d*sp0-c.vy)*Math.min(1,dt*8)}}
+        // 走到門口附近，cow自己會走進去
+        if(c.x>PX-70&&c.x<PX+4&&Math.abs(c.y-(GY0+GY1)/2)<40){c.vx+=60*dt;c.vy+=((GY0+GY1)/2-c.y)*2*dt}
+        c.vx+=(R()-.5)*20*dt;c.vy+=(R()-.5)*20*dt;
+        C.forEach(function(o){if(o===c||o.inn)return;var dx=c.x-o.x,dy=c.y-o.y,d=Math.hypot(dx,dy)||1;if(d<24){c.vx+=dx/d*40*dt;c.vy+=dy/d*40*dt}});
+        var sp=Math.hypot(c.vx,c.vy);if(sp>110){c.vx*=110/sp;c.vy*=110/sp}
+        c.vx*=Math.pow(.4,dt);c.vy*=Math.pow(.4,dt);
+        var nx=clamp(c.x+c.vx*dt,14,306),ny=clamp(c.y+c.vy*dt,14,178);
+        if(blocked(c,nx,ny)){if(!blocked(c,nx,c.y))ny=c.y;else if(!blocked(c,c.x,ny))nx=c.x;else{nx=c.x;ny=c.y}c.vx*=.3;c.vy*=.3}
+        c.x=nx;c.y=ny;if(sp>6)c.ang=Math.atan2(c.vy,c.vx)*180/Math.PI;
+        if(!done&&c.x>PX+12&&c.y>PY0&&c.y<PY1)enter(c)});
+      draw();if(done&&C.every(function(c){return Math.abs(c.x-c.slot[0])<1}))return false});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'||t==='move'){f={x:p.x,y:p.y};if(t==='down'&&!hint&&n===0){hint=1;say(msg,'The cow will avoid your finger. If you place your finger on the <b>left side</b> of the cow, it will move towards the <b>right side</b>.')}return}
+      if(t==='up'){f=null}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to herd a cow into the farm.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var c=C.filter(function(c){return !c.inn})[0];c.x=PX+14;c.y=(GY0+GY1)/2;enter(c)}});
+    later(function(){if(!n)say(msg,'The finger pressed down, slowly moving towards the <b>back</b> of the cow, and then drove it towards the <b>door</b> on the right side.')},7000);
+  },
+
+  /* 第 2 關：拖feed-pushing robot，把被cow推遠的草堆推回fence邊 */
+  push:function(area,i,l){
+    var X=[50,94,138,182,226,270],R=rnd(9),FY=56,LINE=72,RB={x:160,y:170},hold=false,done=false;
+    var G=X.map(function(x){return {x:x+(R()-.5)*12,y:98+R()*54,ok:false}});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8DCC4"><rect x="-400" y="-100" width="1200" height="'+(FY+100)+'" fill="#D8C8A8"/><rect x="-400" y="'+FY+'" width="1200" height="300" fill="#C8BCA8"/>'+
+      '<g id="hd"></g><path d="M-400 '+FY+'H720" stroke="#6A5A4A" stroke-width="4"/>'+X.map(function(x){return '<path d="M'+(x-22)+' '+(FY-24)+'V'+(FY+2)+'" stroke="#6A5A4A" stroke-width="3"/>'}).join('')+'<path d="M-400 '+(FY-24)+'H720" stroke="#6A5A4A" stroke-width="3"/>'+
+      '<path d="M10 '+LINE+'H310" stroke="#DB2E27" stroke-width="2" stroke-dasharray="5 4"/><g id="gs"></g><g id="rb"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),hd=svg.querySelector('#hd'),gs=svg.querySelector('#gs'),rb=svg.querySelector('#rb');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function head(x,eat){var y=eat?FY+4:FY-12;return '<g transform="translate('+f1(x)+' '+y+')"><ellipse cx="0" cy="-6" rx="11" ry="13" fill="#FBFBF6" stroke="#3A3434" stroke-width="1.3"/><path d="M-6 -16Q0 -10 6 -16Q4 -20 -4 -20Z" fill="#2A2626"/><ellipse cx="0" cy="5" rx="7" ry="5" fill="#F2B8BE"/><path d="M-10 -14l-7 -4M10 -14l7 -4" stroke="#3A3434" stroke-width="2.4" stroke-linecap="round"/></g>'}
+    function pile(g){return '<g transform="translate('+f1(g.x)+' '+f1(g.y)+')"><ellipse rx="13" ry="8" fill="#9AB860"/><path d="M-10 -2l4 -6M-3 -3l2 -7M4 -2l3 -6M-6 2l-3 -5M8 2l4 -4" stroke="#6A8A3A" stroke-width="1.6"/></g>'}
+    function draw(){var k=0;hd.innerHTML=X.map(function(x,j){return head(x,G[j].ok)}).join('');
+      gs.innerHTML=G.map(pile).join('');
+      rb.innerHTML='<g transform="translate('+f1(RB.x)+' '+f1(RB.y)+')"><path d="M-17 -8H17" stroke="#5A5A54" stroke-width="5" stroke-linecap="round"/><circle r="15" fill="#E8B830" stroke="#A8801E" stroke-width="2"/><circle cx="-5" cy="1" r="2.4" fill="#2A2020"/><circle cx="5" cy="1" r="2.4" fill="#2A2020"/><path d="M-4 7q4 3 8 0" stroke="#2A2020" stroke-width="1.4" fill="none"/></g>';
+      G.forEach(function(g){if(g.ok)k++});bar.style.width=(done?100:k/6*90)+'%'}
+    draw();
+    function step(){var any=false;G.forEach(function(g){var d=dist(RB,g);if(d<27){var dx=(g.x-RB.x)/(d||1),dy=(g.y-RB.y)/(d||1);g.x=clamp(RB.x+dx*27,16,304);g.y=clamp(RB.y+dy*27,LINE-4,180);any=true}
+        if(!g.ok&&g.y<=LINE+1){g.ok=true;g.y=LINE-3;say(msg,'This cow can eat now! Just '+G.filter(function(q){return !q.ok}).length+' to go.')}});
+      if(!done&&G.every(function(g){return g.ok})){done=true;draw();lvDone(area,i,l,msg,'Each pile of grass was pushed back to the side of the fence.');return}draw()}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,RB)<30){hold=true}else say(msg,'Hold down the yellow <b>feed-pushing robot</b> and drag it along.',1);return}
+      if(t==='move'&&hold){var tx=clamp(p.x,16,304),ty=clamp(p.y,LINE+12,178),k,N=6;for(k=1;k<=N;k++){RB.x+=(tx-RB.x)/(N-k+1);RB.y+=(ty-RB.y)/(N-k+1);step();if(done)return}return}
+      if(t==='up')hold=false});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to push one pile of feed back.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var g=G.filter(function(g){return !g.ok})[0];g.y=LINE;step()}});
+    later(function(){if(!G.some(function(g){return g.ok}))say(msg,'Drag the robot <b>under</b> the pile of grass, and then push it <b>up</b>.')},7000);
+  },
+
+  /* 第 3 關：拖灑水頭把 5 頭cow淋濕，再點Fan，cow涼下來 */
+  cool:function(area,i,l){
+    var X=[86,132,178,224,270],C=X.map(function(x){return {x:x,wet:0,h:1}}),N={x:300},PY=40,FN={x:30,y:96},hold=false,fan=false,rot=0,done=false,warned=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E4DCCC"><rect x="-400" y="150" width="1200" height="60" fill="#B8B0A0"/><path d="M-400 26H720" stroke="#8A7A64" stroke-width="5"/>'+
+      '<path d="M54 '+PY+'H312" stroke="#7A8A94" stroke-width="5" stroke-linecap="round"/><g id="cw"></g><g id="dr"></g><g id="nz"></g><g id="fn"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cw=svg.querySelector('#cw'),dr=svg.querySelector('#dr'),nz=svg.querySelector('#nz'),fnE=svg.querySelector('#fn');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){
+      cw.innerHTML=C.map(function(c){return cowS(c.x-8,150,.72,1,{wet:c.wet>=1,pant:c.h>.35})+(c.h>.15?'<g opacity="'+f1(Math.min(1,c.h))+'" stroke="#E2574C" stroke-width="2" fill="none" stroke-linecap="round"><path d="M'+(c.x-12)+' 104q-3 -5 0 -10t0 -10M'+(c.x)+' 100q-3 -5 0 -10t0 -10M'+(c.x+12)+' 104q-3 -5 0 -10t0 -10"/></g>':'')+
+        '<rect x="'+(c.x-16)+'" y="160" width="32" height="6" rx="3" fill="#fff" opacity=".7"/><rect x="'+(c.x-16)+'" y="160" width="'+f1(32*Math.min(1,c.wet))+'" height="6" rx="3" fill="#5AA0D0"/>'}).join('');
+      dr.innerHTML=hold?[0,1,2,3,4,5].map(function(k){var y=52+((Date.now()/5+k*13)%60);return '<path d="M'+f1(N.x-10+k*4)+' '+f1(y)+'l-1 5" stroke="#5AA0D0" stroke-width="2" stroke-linecap="round"/>'}).join(''):'';
+      nz.innerHTML='<path d="M'+f1(N.x)+' '+PY+'V48" stroke="#5A6A74" stroke-width="5"/><path d="M'+f1(N.x-9)+' 50H'+f1(N.x+9)+'" stroke="#5A6A74" stroke-width="5" stroke-linecap="round"/><circle cx="'+f1(N.x)+'" cy="'+PY+'" r="10" fill="#DB2E27" stroke="#fff" stroke-width="2"/><path d="M'+f1(N.x-4)+' '+PY+'h8M'+f1(N.x-4)+' '+PY+'l2 -2M'+f1(N.x+4)+' '+PY+'l-2 2" stroke="#fff" stroke-width="1.6"/>';
+      fnE.innerHTML='<g transform="translate('+FN.x+' '+FN.y+')"><circle r="22" fill="#E8EEF0" stroke="'+(fan?'#3F6B2E':'#5A6A74')+'" stroke-width="2.6"/><g transform="rotate('+f1(rot)+')"><path d="M0 -2Q-3 -17 7 -17Q10 -7 0 -2ZM2 1Q17 0 14 9Q6 10 2 1ZM-2 1Q-9 13 -16 6Q-13 0 -2 1Z" fill="#5A8AB0"/></g><circle r="3" fill="#2A2020"/></g><text x="'+FN.x+'" y="'+(FN.y+36)+'" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">'+(fan?'On':'Fan')+'</text>';
+      var w=C.filter(function(c){return c.wet>=1}).length,cool=C.filter(function(c){return c.h<=.15}).length;bar.style.width=(done?100:w/5*45+cool/5*45)+'%'}
+    draw();
+    anim(function(dt){if(fan)rot+=dt*720;
+      C.forEach(function(c){if(hold&&Math.abs(N.x-c.x)<22&&c.wet<1){c.wet=Math.min(1,c.wet+dt*4.5);if(c.wet>=1){var left=C.filter(function(q){return q.wet<1}).length;say(msg,left?'One cow wet! Just '+left+' to go.':(fan?'All five cows got wet! The fan was blowing...':'All 5 cows are getting wet! Turn on the <b>fan</b> on the left immediately.'))}}
+        if(fan&&c.wet>=1)c.h=Math.max(0,c.h-dt*.45)});
+      if(fan&&!warned&&C.some(function(c){return c.wet<1})){warned=1;say(msg,'The fans were turned on, but even after being blown by the air, the <b>dry cows</b> were still very hot. We had to <b>wash them down</b>!',1)}
+      draw();
+      if(!done&&C.every(function(c){return c.h<=.15})){done=true;draw();lvDone(area,i,l,msg,'All five cows have cooled down!');return false}});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,FN)<30){if(!fan){fan=true;if(C.every(function(c){return c.wet>=1}))say(msg,'When the wind blew, the water was dried up, and the heat was carried away together with it…')}return}
+        if(Math.abs(p.y-PY)<26&&p.x>40){hold=true;N.x=clamp(p.x,60,306)}else say(msg,'Hold down the <b>red sprinkler head</b> on the upper water pipe and drag it left and right.',1);return}
+      if(t==='move'&&hold){N.x=clamp(p.x,60,306);return}
+      if(t==='up')hold=false});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to wet the cows and start the fan.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();C.forEach(function(c){c.wet=1});fan=true}});
+    later(function(){if(!C.some(function(c){return c.wet>0}))say(msg,'Hold down the <b>red sprinkler head</b> above and drag it to the left over each cow.')},6000);
+  },
+
+  /* 第 4 關：把「Milking for 10 months」和「Take a two-month break.」拖進時間條，排出A year in a cow’s life */
+  cycle:function(area,i,l){
+    var X0=40,CW=20,TY=92,TH=30,done=false,hold=null,off=null;
+    var B=[{t:'Milking for 10 months',len:10,c:'#FFF6DC',s:'#D8B860',hx:24,hy:150,at:-1},{t:'Take a two-month break.',len:2,c:'#DCE8F0',s:'#7AA0B8',hx:248,hy:150,at:-1}];
+    B.forEach(function(b){b.x=b.hx;b.y=b.hy});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2EEE2"><rect x="-400" y="182" width="1200" height="60" fill="#D8CCB0"/>'+
+      '<rect x="'+X0+'" y="'+TY+'" width="'+(12*CW)+'" height="'+TH+'" fill="#fff" stroke="#8A7A64" stroke-width="1.6"/>'+
+      Array.from({length:11},function(_,k){return '<path d="M'+(X0+(k+1)*CW)+' '+TY+'v'+TH+'" stroke="#D8CCB0" stroke-width="1"/>'}).join('')+
+      Array.from({length:12},function(_,k){return '<text x="'+(X0+k*CW+CW/2)+'" y="'+(TY+TH+15)+'" font-size="13" fill="#8A7A70" text-anchor="middle">'+(k+1)+'</text>'}).join('')+
+      cowS(X0-2,TY-8,.55,1,{calf:true})+'<text x="'+(X0+10)+'" y="'+(TY-38)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">Give birth to a calf</text>'+
+      cowS(X0+12*CW+2,TY-8,.55,-1,{calf:true})+'<text x="'+(X0+12*CW-10)+'" y="'+(TY-38)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">Next calf</text>'+
+      '<text x="160" y="'+(TY+TH+15)+'" font-size="12" fill="#8A7A70" text-anchor="middle"></text><g id="bk"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bk=svg.querySelector('#bk');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){bk.innerHTML=B.map(function(b){var w=b.len*CW;return '<g transform="translate('+f1(b.x)+' '+f1(b.y)+')"><rect width="'+w+'" height="'+TH+'" rx="4" fill="'+b.c+'" stroke="'+b.s+'" stroke-width="2"/><text x="'+(w/2)+'" y="20" font-size="'+(b.len>2?15:13)+'" font-weight="700" fill="#2A2020" text-anchor="middle">'+(b.len>2?b.t:'Rest')+'</text>'+(b.len>2||b.at>=0?'':'<text x="'+(w/2)+'" y="'+(TH+13)+'" font-size="12" fill="#5A4E48" text-anchor="middle">2 months</text>')+'</g>'}).join('');
+      bar.style.width=(done?100:B.filter(function(b){return b.at>=0}).length*45)+'%'}
+    draw();
+    function home(b){b.at=-1;b.x=b.hx;b.y=b.hy}
+    function drop(b){var cy=b.y+TH/2;if(Math.abs(cy-(TY+TH/2))>30){home(b);draw();return}
+      var st=(b.x-X0)/CW,o=B.filter(function(q){return q!==b&&q.at>=0})[0];
+      // 放得下的位置裡，選離手指最近的
+      var opts=(b.len===10?[0,2]:[0,10]).filter(function(a){return !(o&&a<o.at+o.len&&o.at<a+b.len)}).sort(function(x,y){return Math.abs(st-x)-Math.abs(st-y)});
+      if(!opts.length){home(b);draw();say(msg,'I can’t let it go! Remove that part above and try again.',1);return}
+      var at=opts[0];
+      b.at=at;b.x=X0+at*CW;b.y=TY;draw();
+      if(B.every(function(q){return q.at>=0})){
+        if(B[0].at===0){done=true;draw();lvDone(area,i,l,msg,'It’s in the right order!');return}
+        say(msg,'Cows only produce milk <b>after giving birth to a calf</b>, so it is necessary to <b>milk them</b> first after the birth; <b>resting</b> is something that should be done <b>before giving birth to a calf</b>. Let’s clarify this one more time!',1);wait(function(){B.forEach(home);draw()},reduce?200:1400)}
+      else say(msg,'One piece is already in place! Now put another one on top.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){hold=null;B.forEach(function(b){if(p.x>b.x-6&&p.x<b.x+b.len*CW+6&&p.y>b.y-8&&p.y<b.y+TH+8)hold=b});if(hold){off={x:p.x-hold.x,y:p.y-hold.y};hold.at=-1}else say(msg,'Hold down the option <b>Express Milk</b> or <b>Rest</b> below and drag it into the timeline.',1);return}
+      if(t==='move'&&hold){hold.x=p.x-off.x;hold.y=p.y-off.y;draw();return}
+      if(t==='up'&&hold){var b=hold;hold=null;drop(b)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to place one piece.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var b=B.filter(function(b){return b.at<0})[0];if(!b)return;b.x=X0+(b.len===10?0:10)*CW;b.y=TY;drop(b)}});
+    later(function(){if(B.every(function(b){return b.at<0}))say(msg,'Hold down the long text section “<b>milking for 10 months</b>“ and drag it into the timeline above.')},6000);
+  },
+
+  /* 第 5 關：把 3 張卡拖到循環圈的空位，cow → Cow dung → Plant → organic fertilizer → elephant grass → cow，Plant旁邊還有Light */
+  loop:function(area,i,l){
+    var CX=118,CY=98,RR=58,done=false,hold=null,off=null,t0=0;
+    function at(a){a=a*Math.PI/180;return {x:CX+RR*Math.cos(a),y:CY+RR*Math.sin(a)}}
+    var S=[{k:'cow',n:'cow',p:at(-90)},{k:'dung',n:'Cow dung',p:at(-18)},{k:'plant',n:'Plant',p:at(54)},{k:'fert',n:'Compost',p:at(126),slot:1},{k:'grass',n:'Grass',p:at(198),slot:1},{k:'lamp',n:'Light',p:{x:212,y:150},slot:1}];
+    var D=[{k:'fert',x:248,y:30},{k:'lamp',x:248,y:78},{k:'grass',x:248,y:126}].map(function(d){d.hx=d.x;d.hy=d.y;d.on=false;return d});
+    var HINT={fert:'Organic fertilizer is used for <b>planting things</b>. It needs to be placed <b>in between</b> the treatment center and the elephant grass.',grass:'Once the elephant grass has grown up, it needs to be cut back and used <b>to feed the cows</b>. It should be placed <b>right in front of the cows</b>.',lamp:'Biogas can be used to <b>generate electricity</b>. The light is placed in a space <b>next to the treatment center</b>.'};
+    function pic(k,x,y){var g='<g transform="translate('+f1(x)+' '+f1(y)+')">';
+      if(k==='cow')return g+cowS(-6,14,.5,1)+'</g>';
+      if(k==='dung')return g+'<path d="M-10 8Q-12 0 -4 -2Q-4 -10 4 -8Q12 -6 10 2Q14 8 6 10H-6Z" fill="#7A5A3A"/></g>';
+      if(k==='plant')return g+'<path d="M-14 10V-2Q-14 -12 -4 -12Q6 -12 6 -2V10Z" fill="#9AB0A0" stroke="#5A7464" stroke-width="1.4"/><path d="M8 10V0Q8 -8 14 -8" stroke="#5A7464" stroke-width="3" fill="none"/></g>';
+      if(k==='fert')return g+'<path d="M-9 10L-11 -6H11L9 10Z" fill="#C8A878" stroke="#8A6A4A" stroke-width="1.4"/><text y="6" font-size="10" font-weight="700" fill="#5A3A20" text-anchor="middle">Compost</text></g>';
+      if(k==='grass')return g+napier(0,12,.7)+'</g>';
+      return g+'<path d="M-7 -2A8 8 0 1 1 7 -2Q4 2 4 6H-4Q-4 2 -7 -2Z" fill="'+(done?'#FFE070':'#F0E8C8')+'" stroke="#8A7A50" stroke-width="1.4"/><rect x="-4" y="7" width="8" height="4" fill="#8A8A84"/>'+(done?'<circle r="16" fill="#FFE070" opacity=".35"/>':'')+'</g>'}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF2E4"><rect x="-400" y="182" width="1200" height="60" fill="'+GRASS2+'"/><circle cx="'+CX+'" cy="'+CY+'" r="'+RR+'" fill="none" stroke="#BD9558" stroke-width="3" stroke-dasharray="6 5" id="ring"/>'+
+      [-54,18,90,162,234].map(function(a){var p=at(a),r=a*Math.PI/180;return '<path d="M0 -6L8 0L0 6Z" fill="#BD9558" transform="translate('+f1(p.x)+' '+f1(p.y)+') rotate('+f1(a+90)+')"/>'}).join('')+
+      '<path d="M'+f1(S[2].p.x+16)+' '+f1(S[2].p.y+2)+'L'+(S[5].p.x-18)+' '+(S[5].p.y-2)+'" stroke="#BD9558" stroke-width="3" stroke-dasharray="4 4"/><text x="'+(S[5].p.x-28)+'" y="'+(S[5].p.y-14)+'" font-size="12" fill="#8A6A3A" text-anchor="middle">biogas</text>'+
+      '<g id="st"></g><g id="dk"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),stE=svg.querySelector('#st'),dk=svg.querySelector('#dk'),ring=svg.querySelector('#ring');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){
+      stE.innerHTML=S.map(function(st){var filled=!st.slot||D.some(function(d){return d.k===st.k&&d.on});return '<circle cx="'+f1(st.p.x)+'" cy="'+f1(st.p.y)+'" r="19" fill="'+(filled?'#FFF8EC':'#F4ECDC')+'" stroke="'+(filled?'#8A7A64':'#DB2E27')+'" stroke-width="2" '+(filled?'':'stroke-dasharray="4 3"')+'/>'+(filled?pic(st.k,st.p.x,st.p.y):'<text x="'+f1(st.p.x)+'" y="'+f1(st.p.y+6)+'" font-size="16" font-weight="700" fill="#DB2E27" text-anchor="middle">?</text>')+
+        '<text x="'+f1(st.p.x)+'" y="'+f1(st.p.y+(st.p.y<CY-30?-24:34))+'" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle" stroke="#EEF2E4" stroke-width="3" paint-order="stroke">'+(filled?st.n:'')+'</text>'}).join('');
+      dk.innerHTML=D.map(function(d){return d.on?'':'<g><rect x="'+f1(d.x-26)+'" y="'+f1(d.y-18)+'" width="52" height="40" rx="8" fill="#fff" stroke="#BD9558" stroke-width="1.6"/>'+pic(d.k,d.x,d.y-2)+'<text x="'+f1(d.x)+'" y="'+f1(d.y+18)+'" font-size="11" font-weight="700" fill="#5A4E48" text-anchor="middle">'+({fert:'Compost',grass:'Grass',lamp:'Lamp'})[d.k]+'</text></g>'}).join('');
+      bar.style.width=(done?100:D.filter(function(d){return d.on}).length/3*90)+'%'}
+    draw();
+    function put(d,p){var best=30,hit=null;S.forEach(function(st){if(!st.slot)return;var q=dist(p,st.p);if(q<best){best=q;hit=st}});
+      if(!hit){d.x=d.hx;d.y=d.hy;draw();say(msg,'Drag the card to the empty space next to the <b>red question mark</b>.',1);return}
+      if(hit.k!==d.k){d.x=d.hx;d.y=d.hy;draw();say(msg,HINT[d.k],1);return}
+      if(D.some(function(o){return o!==d&&o.on&&o.k===hit.k}))return;
+      d.on=true;draw();
+      if(D.every(function(o){return o.on})){done=true;draw();anim(function(dt){t0+=dt;ring.setAttribute('stroke-dashoffset',f1(-t0*30));if(t0>3)return false});lvDone(area,i,l,msg,'They formed a circle together! And the lights also turned on.');return}
+      say(msg,'Right spot! Just '+D.filter(function(o){return !o.on}).length+' to go.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){hold=null;D.forEach(function(d){if(!d.on&&Math.abs(p.x-d.x)<30&&Math.abs(p.y-d.y)<24)hold=d});if(hold)off={x:p.x-hold.x,y:p.y-hold.y};else say(msg,'Hold down the <b>card</b> on the right and drag it to the empty space within the circle.',1);return}
+      if(t==='move'&&hold){hold.x=p.x-off.x;hold.y=p.y-off.y;draw();return}
+      if(t==='up'&&hold){var d=hold;hold=null;put(d,{x:d.x,y:d.y})}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to place one card.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var d=D.filter(function(d){return !d.on})[0],st=S.filter(function(s){return s.k===d.k})[0];put(d,st.p)}});
+    later(function(){if(!D.some(function(d){return d.on}))say(msg,'Starting with <b>cow dung</b>, think along with the arrows: What can be grown using the products produced by this processing center?')},7000);
+  },
+
+  /* 第 6 關：按住奶瓶對準Calf的嘴，Calf會頂開，要推回去，餵到喝光 */
+  feed:function(area,i,l){
+    var CXp=214,CYp=152,SC=1.15,MO={x:CXp-40*SC,y:CYp-22*SC},B={x:80,y:100},milk=1,hold=false,off=null,bt=0,bumped=0,done=false,shake=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0E0"><rect x="-400" y="152" width="1200" height="60" fill="'+SOIL+'"/><path d="M-400 96H720M-400 120H720" stroke="#B89A70" stroke-width="5"/>'+
+      [0,60,120,180,240,300].map(function(x){return '<path d="M'+x+' 84V152" stroke="#9A7A50" stroke-width="5"/>'}).join('')+
+      '<g id="cf"></g><g id="mo"></g><g id="bo"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cf=svg.querySelector('#cf'),mo=svg.querySelector('#mo'),bo=svg.querySelector('#bo'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function near(){return dist(B,MO)<15}
+    function draw(){var dx=shake>0?Math.sin(shake*40)*3:0;
+      cf.innerHTML='<g transform="translate('+f1(dx)+' 0)">'+cowS(CXp,CYp,SC,-1,{calf:true})+'</g>';
+      mo.innerHTML=done?'':'<circle cx="'+f1(MO.x)+'" cy="'+f1(MO.y)+'" r="13" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>';
+      // 奶瓶：奶嘴尖端在 B，瓶身往左上斜
+      bo.innerHTML='<g transform="translate('+f1(B.x)+' '+f1(B.y)+') rotate(-20)"><path d="M0 0Q-6 -3 -10 0Q-6 3 0 0Z" fill="#E8A860"/><rect x="-16" y="-5" width="7" height="10" fill="#C8C8C0"/><rect x="-62" y="-11" width="46" height="22" rx="7" fill="#F4F8FA" stroke="#8A9AA4" stroke-width="1.6"/><rect x="'+f1(-62+46*(1-milk))+'" y="-9" width="'+f1(46*milk)+'" height="18" rx="5" fill="#FFFDF4"/><path d="M-50 -11V-6M-40 -11V-6M-30 -11V-6" stroke="#8A9AA4" stroke-width="1.2"/></g>';
+      ct.innerHTML='<rect x="104" y="6" width="112" height="24" rx="12" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="160" y="23" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">Milk left '+Math.max(0,Math.round(milk*100))+'%</text>';
+      bar.style.width=(done?100:(1-milk)*90)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;if(shake>0)shake=Math.max(0,shake-dt);
+      if(hold&&near()){milk=Math.max(0,milk-dt*.2);bt+=dt;
+        if(bt>1.5){bt=0;off.x-=30;off.y-=6;B.x-=30;B.y-=6;shake=.3;if(!bumped){bumped=1;say(msg,'The little calf drank with such force that it used its head to <b>push</b> the bottle open! Push it back quickly.',1)}}
+        if(milk<=0){done=true;draw();lvDone(area,i,l,msg,'The milk is gone!');return false}}
+      draw()});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var c={x:B.x-20,y:B.y+8};if(dist(p,c)<34||dist(p,B)<22){hold=true;off={x:B.x-p.x,y:B.y-p.y}}else say(msg,'Hold down the <b>breastfeeding bottle</b> on the left and drag it to the calf’s mouth.',1);return}
+      if(t==='move'&&hold){B.x=clamp(p.x+off.x,30,300);B.y=clamp(p.y+off.y,30,170);return}
+      if(t==='up'){hold=false;if(milk>0&&milk<1)say(msg,'The calf needs to keep <b>holding onto the bottle</b> in order to be able to drink.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to give milk to the calf.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();milk=0;B.x=MO.x;B.y=MO.y;done=true;draw();lvDone(area,i,l,msg,'The milk is gone!')}});
+    later(function(){if(milk>=1)say(msg,'Hold down the <b>feeding bottle</b> and align the nipple with the <b>red dotted line</b> next to the calf’s mouth.')},6000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

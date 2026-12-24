@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>水道ミッション · 山上</title>
+<meta name="description" content="曽文渓の水の一滴と100年前の水道へ。顕微鏡で水を調べ、泥を沈め、ろ過室の熱を逃がし、ポンプで水を送り、5階まで届けよう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/waterworks.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/waterworks.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/waterworks.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/waterworks.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/waterworks.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/waterworks.html">
+<meta property="og:title" content="水道ミッション · 山上">
+<meta property="og:description" content="曽文渓の水の一滴と100年前の水道へ。顕微鏡で水を調べ、泥を沈め、ろ過室の熱を逃がし、ポンプで水を送り、5階まで届けよう。">
+<meta property="og:image" content="https://tainanyo.tw/img/waterworks.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="水道ミッション · 山上">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"水道ミッション","url":"https://tainanyo.tw/ja/waterworks.html","description":"曽文渓の水の一滴と100年前の水道へ。顕微鏡で水を調べ、泥を沈め、ろ過室の熱を逃がし、ポンプで水を送り、5階まで届けよう。","inLanguage":"ja","image":"https://tainanyo.tw/img/waterworks.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/waterworks.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"大內・山上（臺南市山上區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"山上區"},"geo":{"@type":"GeoCoordinates","latitude":23.12,"longitude":120.3485}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>水道ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="山上のイラスト地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="いまと1922年を切り替える"><button type="button" data-era="now" aria-pressed="true">いま</button><button type="button" data-era="past" aria-pressed="false">1922年</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#D8DCB0',WATER='#7EB8D6',WATER2='#5A9AC0',BRICK='#C8704A',BRICK2='#9A4E30',HILL='#B8C890',LEAF='#5E9A48';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// れんが（從旁邊看）
+function brickHall(x,y,s,w){w=w||48;return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="'+(-w/2)+'" y="-28" width="'+w+'" height="28" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="1.4"/><path d="M'+(-w/2-4)+' -28L0 -42L'+(w/2+4)+' -28Z" fill="#7A6A5A"/>'+
+  [-1,0,1].map(function(k){return '<rect x="'+(k*w/3-5)+'" y="-22" width="10" height="14" rx="5" fill="#F4E8D0"/>'}).join('')+'</g>'}
+// 人（從旁邊看）
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+='<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  return h+'</g>'}
+var ICON={
+  scope:'<path d="M-2 -11L4 -11L4 -2L-2 -2Z" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M1 -2V3M-8 10H10M1 3Q-8 3 -6 10" stroke="#fff" stroke-width="2" fill="none"/>',
+  pool:'<rect x="-11" y="-6" width="22" height="14" fill="none" stroke="#fff" stroke-width="2"/><path d="M-11 0q3 -2 6 0t6 0t6 0t5 0" stroke="#fff" stroke-width="1.4" fill="none"/><circle cx="-4" cy="5" r="1.4" fill="#fff"/><circle cx="3" cy="5" r="1.4" fill="#fff"/>',
+  window:'<path d="M-11 4L0 -8L11 4" stroke="#fff" stroke-width="2" fill="none"/><path d="M-4 -4V-11H4V-4" stroke="#fff" stroke-width="1.8" fill="none"/><path d="M-6 9q-2 -3 0 -6M0 9q-2 -3 0 -6M6 9q-2 -3 0 -6" stroke="#fff" stroke-width="1.4" fill="none"/>',
+  pump:'<path d="M-11 8L-4 0L3 4L11 -8" stroke="#fff" stroke-width="2" fill="none"/><path d="M-1 -11L-5 -3H0L-3 4" stroke="#fff" stroke-width="1.8" fill="none"/>',
+  tank:'<path d="M-10 -4H10V8H-10Z" fill="none" stroke="#fff" stroke-width="2"/><path d="M10 2H13V11" stroke="#fff" stroke-width="2" fill="none"/><path d="M-14 -4L0 -12L14 -4" stroke="#fff" stroke-width="1.6" fill="none"/>',
+  baton:'<path d="M-9 6L7 -8" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="-8" cy="-6" r="3" fill="#fff"/><circle cx="7" cy="7" r="3" fill="#fff"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8F0EC" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="168" width="1200" height="60" fill="#A8B888"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#E8F0EC" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#E8F0EC" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：山上区的台南水道。西北邊是曽文渓（取水），中間是博物館區（沈殿池、急速ろ過室、送水ポンプ室），東邊山の上是浄水池區，水再從浄水池往西南送到臺南市内。
+// 「いま」是山上花園水道博物館（地圖一開く始的樣子）；「1922年」水道剛完工，水在管子裡流
+var STOPS=[{lv:1,n:'曽文渓',x:140,y:190,k:'scope'},{lv:2,n:'沈殿池',x:270,y:330,k:'pool'},{lv:3,n:'ろ過室',x:400,y:250,k:'window'},{lv:4,n:'ポンプ室',x:510,y:350,k:'pump'},{lv:5,n:'浄水池',x:660,y:190,k:'tank'},{lv:6,n:'博物館',x:420,y:470,k:'baton'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='scope')return t+'<path d="M-30 6Q0 -10 30 6" stroke="'+WATER2+'" stroke-width="10" fill="none"/><circle cx="0" cy="-8" r="10" fill="#FFF8EC" stroke="#5A4E48" stroke-width="2"/></g>';
+  if(s.k==='pool')return t+'<rect x="-28" y="-12" width="24" height="24" fill="'+WATER+'" stroke="#8A8A84" stroke-width="2"/><rect x="4" y="-12" width="24" height="24" fill="'+WATER+'" stroke="#8A8A84" stroke-width="2"/></g>';
+  if(s.k==='window'||s.k==='pump')return t+brickHall(0,14,.9)+'</g>';
+  if(s.k==='tank')return t+'<path d="M-36 16L0 -14L36 16Z" fill="'+HILL+'"/><rect x="-18" y="-10" width="36" height="16" fill="#C8C4BC" stroke="#8A8680" stroke-width="1.6"/></g>';
+  return t+'<rect x="-6" y="-18" width="12" height="30" fill="#C8C4BC" stroke="#8A8680" stroke-width="1.4"/><rect x="-12" y="10" width="24" height="6" fill="#A8A49C"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 東邊的山（浄水池在山の上）
+  h+='<path d="M560 700L620 260Q660 140 760 120L1200 100V700Z" fill="'+HILL+'" stroke="#8AA068" stroke-width="2"/>';
+  // 曽文渓
+  h+='<path d="M-400 120Q0 200 200 160T720 -300" stroke="'+WATER2+'" stroke-width="26" fill="none"/>';
+  // 博物館區、浄水池
+  h+='<rect x="230" y="300" width="80" height="60" fill="'+WATER+'" stroke="#8A8A84" stroke-width="2"/><path d="M270 300V360" stroke="#8A8A84" stroke-width="2"/>'+brickHall(400,262,1.4)+brickHall(510,362,1.4)+
+    '<rect x="630" y="180" width="70" height="34" fill="#C8C4BC" stroke="#8A8680" stroke-width="2"/>';
+  // いま：花園和博物館（樹、步道）
+  h+='<g id="now">'+[[200,420],[330,420],[460,420],[300,220],[580,300],[360,540],[480,540]].map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="20" fill="'+LEAF+'" opacity=".8"/>'}).join('')+
+    '<path d="M520 360Q600 300 650 214" stroke="#E8DCC0" stroke-width="6" stroke-dasharray="6 5" fill="none"/>'+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">いま・山上花園水道博物館</text></g>';
+  // 1922年：水在管子裡流
+  h+='<g id="past"><path d="M150 180Q220 260 270 300M310 330Q360 290 400 262M410 270Q460 320 510 360M520 350Q600 280 650 214M640 214Q400 500 120 660" stroke="'+WATER2+'" stroke-width="7" fill="none" stroke-dasharray="10 6"/>'+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">1922年・曽文渓の水が台南市街へ</text></g>';
+  h+='<path d="M140 190Q200 270 270 330Q340 270 400 250Q470 300 510 350Q600 250 660 190Q560 380 420 470" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('山の上',150,470,28,'#6C2024');
+  h+=T('山上区',150,490,14,'#8A7A70');
+  h+=T('曽文渓',80,110,16,'#2E5A74');
+  h+=T('臺南市内方面へ ↙',150,640,14,'#5A4A3A');
+  h+='<g transform="translate(760 80)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+=T('イメージ図です（実際の縮尺ではありません）',420,660,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'水道ミッション',h:'山上水道',
+   html:'<p>100年前、台南の水道水は<b>山上</b>から来ていました。<b>台南水道</b>では<b>曽文渓</b>の水をきれいにし、水道管で市街地に届けました。</p><p><b>1922年</b>に完成した水道は、今は<b>国定史跡</b>で、<b>山上花園水道博物館</b>になっているよ。</p><p class="task">曾文渓の一滴の水と一緒に、100年前の水道を旅しよう。ステージをクリアするたびにスタンプがもらえるよ！</p>',
+   after:'<p class="note">地図の右上隅では、<b>今日／1922年</b>を切り替えて、水路の2つの様子を比較することができます。<br>水道博物館は火曜日には休館しています。浄水池のエリアに行くには階段を登る必要があるので、歩きやすい靴を履いて行きましょう。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],era:'past',kick:'ステージ1・曽文渓',h:'きれいな水をさがそう',
+   html:'<p>1897年、臺灣総督府の衛生顧問であるbarトンと、彼の弟子である浜野弥四郎は、臺南を訪れて調査を行いました。どの地域において水源が豊富で水質が良いのかを調べるためです。</p><p>最後に、臺南水道は<b>曾文渓</b>から水を取水しています。</p><p class="note">おうちの方へ：参考：軽旅行 2020-03-23（1897年、台湾総督府の衛生工学顧問であったバルトンと、学生であり助手でもあった浜野弥四郎が台南地域の水源や水質について調査を行った）、中央社 2019-02-06（水源は曾文渓から取られている）。顕微鏡を使って水を観察するというのはゲーム用のイメージに過ぎず、当時の調査で実際に用いられた方法ではない。</p>',
+   task:'曾文渓の水を一滴、顕微鏡でのぞこう。右のつまみを上下に動かしてピントを合わせたら、水の中の<b>小さなものを四つ</b>タップ！',game:'scope',stamp:['scope','水質検査'],
+   win:'よく見てください！水中に何があるのかをメモしておけば、どのようにして水をきれいにするかがわかるでしょう。',
+   why:['バルトンとは誰なのか？','<b>バルトン</b>は台湾総督府が招いた衛生工学の顧問で、「<b>台湾の水道事業の父</b>」と呼ばれています。彼の教え子である<b>浜野弥四郎</b>は後に台南水道の建設を担当し、博物館には彼の<b>石碑の台座</b>が展示されています。'],
+   q:{t:'台南水道の水はどこから来たのかな？',o:['大海','臺南運河','曽文渓'],a:2,hint:'カードの2番目の段落を見てください。',
+      e:'正解！それは<b>曾文渓</b>から来たものです。'}},
+  {cam:[0,0,300,225],era:'past',kick:'ステージ2・沈殿池',h:'泥を沈めよう',
+   html:'<p>曾文渓から取り上げられた水には、多量の<b>泥砂</b>が含まれていました。まずその水は<b>沈殿池</b>に流し込まれます。池の中でゆっくりと流れることで、泥砂は<b>池底に沈んで</b>いきます。</p><p>水の流れが速すぎると、泥や砂が沈む間もなく流れ去ってしまいます。逆に流れが遅すぎると、市街地に送られる水の量が不足してしまいます。</p><p class="note">おうちの方へ：中央社の2019年2月6日の報道によると（水源は曾文渓から取られ、ポンプで水を揚げ上げた後、沈殿池で沈殿させ、フィルター室で濾過し、山の上にある浄水池に貯められる）、閘門の設計や流速の調整はゲーム用のイメージに基づいて行われている。</p>',
+   task:'左の取っ手を上下に動かして水門の開き具合を決め、水を流そう。泥や砂が全部沈んで、水の量も足りるようにできるかな？',game:'settle',stamp:['pool','泥が沈んだ'],
+   win:'水の流れ方がちょうど良い。泥や砂はすべて池底に沈み、上の水はきれいなまま次の場所へと流れていくのだ。',
+   why:['池底に沈んだ泥や砂はどうすればいいのでしょうか？','泥砂がどんどん溜まるにつれて、沈殿池は浅くなってしまいます。そのため、沈殿池では定期的に<b>池底に溜まった泥砂を取り除く</b>必要があり、そうすることで長期にわたって使用することができるのです。'],
+   q:{t:'沈殿池に入った泥や砂はどこへ行く？',o:['池底に沈む','空に飛び上がる','魚に変わる'],a:0,hint:'さっき、水の流れがちょうど良かったときを考えてみてください。そのとき、泥や砂はどうなっていたでしょうか。',
+      e:'正解！泥砂は<b>池底に沈んでいく</b>。'}},
+  {cam:[0,0,300,225],era:'past',kick:'ステージ3・ろ過室',h:'熱を逃がそう',
+   html:'<p>泥が沈んだら、水は<b>急速ろ過室</b>へ。ずらりと並んだ<b>ろ過器</b>が、さらに小さな汚れを取り除きます。</p><p>急速ろ過室はレッドブリック造りの家で、<b>屋根の高さが特に高い</b>。なぜでしょうか？それは熱い空気が<b>上に向かって上昇する</b>からです。屋根が高いため、熱い空気が上に逃げていき、家の中が比較的涼しくなるのです。</p><p class="note">おうちの方へ：参考：軽旅行 2020-04-10（急速ろ過室Bのろ過器が整然と並んでおり、屋根が高くなっていることで熱気の排出が促進されている）、軽旅行 2020-03-23（博物館地区Bの急速ろ過室）、中央社 2019（ろ過器室でのろ過処理、ろ過材や薬剤の使用について）。屋根にある換気窓の様子はゲーム用のイメージで示されている。</p>',
+   task:'建物の中は暑いね。熱い空気は上にのぼるよ。屋根の<b>三つの換気窓</b>をタップして、外に逃がそう！',game:'vent',stamp:['window','熱を逃がす'],
+   win:'3つの換気窓をすべて開けると、熱い空気が高い屋根から外に流れ出し、部屋の中がずっと涼しくなりました。',
+   why:['ろ過器は何をしているのでしょうか？','水がろ過器を通過すると、比較的小さな汚れ物質は<b>ろ過材</b>によって捕捉されます。時には<b>薬剤を加える</b>こともあり、そうすることで水はさらに清潔になります。'],
+   q:{t:'急速ろ過室の屋根が高いのはなぜ？',o:['熱気を外に放出させましょう','鳥たちに住まわせる','見た目が良いだけですよ。'],a:0,hint:'熱い空気はどちらに流れていくのでしょうか？',
+      e:'正解！屋根が高いからこそ、<b>熱気</b>が外に逃げていけるのだ。'}},
+  {cam:[0,0,300,225],era:'past',kick:'ステージ4・ポンプ室',h:'ポンプで2区間、自然に3区間',
+   html:'<p>水道の水は、ほとんどの場合、<b>高低差</b>によって自然に流れていきます。高い場所から低い場所へと流れていくので、電気は必要ありません。</p><p>水が上る所だけ電気の<b>ポンプ</b>を使うよ。まず川から水をくみ上げ、次は<b>送水ポンプ室</b>から山の上へ送るんだ。あとは下り坂。これが<b>ポンプで2区間、自然に3区間</b>というしくみだよ。</p><p class="note">おうちの方へ。中央社（2023年8月27日）が紹介した博物館の説明によると、電力で水をくみ上げるのは取水時と送水ポンプ室だけ。沈殿池から急速ろ過室、そこから送水ポンプ室、浄水池から市街地の3区間は高低差で水が流れます。曾文渓から市街地までは約20キロ。図は実際の縮尺とは異なります。</p>',
+   task:'水は左の曾文渓から右の台南の町へ流れるよ。<b>上り坂の管を2か所</b>タップして、ポンプを置こう！',game:'lift',stamp:['pump','ポンプ発見'],
+   win:'そうだ！上に登るための2つの区間だけは電動ポンプを使って水を送り上げる必要があるが、残りの3つの区間では水が自然に下に流れ落ちていく。',
+   why:['なぜ水を山の上に運ぶのでしょうか？','山の上にある<b><ruby>浄水池<rt>じょうすいち</rt></ruby></b>は市街地よりもはるかに高い場所にあります。水はまず高い浄水池に溜まり、その後流れ落ちて自然に市街地へと運ばれます。そのため、常にポンプを使って水を送る必要はありません。'],
+   q:{t:'水を送る下り坂の3区間では、何の力で水が流れるかな？',o:['人力で運ぶ','高低の差を利用して自然に流れ落ちるようにする','電動ポンプを使用する'],a:1,hint:'ポンプを使わなくてもいい那3つの部分について考えてみてください。',
+      e:'正解！<b>高低の差</b>によって、水は自然と流れていくのだ。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・浄水池',h:'高さの差で5階まで',
+   html:'<p>清潔な水は山に運ばれ、<b>浄水池</b>に蓄えられています。現在、浄水池のエリアに行くには、<b>189段</b>の階段を登らなければなりません。</p><p>浄水池は高い山の上にあり、水が流れ落ちる力は非常に大きい。<b>圧力を加える必要すらない</b>のに、水を台南市内の住宅の<b>5階</b>まで運ぶことができるのだ。</p><p class="note">おうちの方へ：中央社の2019年2月6日の報道によると、「山の上にある浄水池に水を貯め、最終的には重力を利用して市街地に水を供給している。加圧することなく、5階分の高さまで水を運ぶことができる」とのことです。また、軽旅行の2020年4月10日の記事には「浄水池地区に行くには189段の階段を登らなければならない」とあり、軽旅行の2020年3月23日の記事では「浄水池地区には浄水池、量水器室、歩道、そしてコウモリの生息地がある」と記されています。浄水池の位置を高くしたり低くしたりすること、そしてそれに応じて水が何階まで到達するかというのが、ゲーム用のイメージに対応しているのだ。</p>',
+   task:'右の山の<b>浄水池</b>を上下に動かして、左の家の蛇口をタップ！ 5階まで水が届く高さを探そう。',game:'gravity',stamp:['tank','5階に届いた'],
+   win:'浄水池の高さが十分にあるので、水に圧力をかける必要もなく、そのまま5階まで流れ上がっていきます！',
+   why:['浄水池区には他に何があるのでしょうか？','また、<b>量水器室</b>では送り出される水の量を測定しています。浄水池の隣にある歩道には、<b>コウモリ</b>も住んでいますので、行くときは静かにして、彼らを邪魔しないようにしてください。'],
+   q:{t:'浄水池を山の上に作るのはなぜ？',o:['山の上の方が涼しいです。','高い所からなら自然に町まで水が流れるから','盗まれるのが怖い'],a:1,hint:'さっき浄水池を下げたとき、水面が5階分も上がったんじゃないかな？',
+      e:'正解！浄水池は<b>かなり高い</b>位置にあるため、水が自然に市街地へ流れ込むのです。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・博物館',h:'次にバトンを渡そう',
+   html:'<p>台南水道は60年間にわたって水の供給を続けてきました。その後、<b>烏山頭ダム</b>、<b>曾文ダム</b>、<b>潭頂浄水場</b>が次々と完成し、<b>1982年</b>には水道は水の供給業務を引き継ぐ者に任せ、その役割を終えました。</p><p>2005年に<b>国定史跡</b>になったよ。修理を終え、2019年に<b>山上花園水道博物館</b>として開館。100年前の水道のしくみを見られるよ。</p><p class="note">おうちの方へ：参考：軽旅行 2020-03-23（1922年に完成し、1982年には烏山頭ダム、曾文ダム、潭頂浄水場の建設が順次完了したことで役割を終えた。2002年に県定史跡、2005年に国定史跡に指定され、2011年から修復作業が始まり、2019年に正式に開放された）。リレー走はゲーム用のイメージである。</p>',
+   task:'水道の選手から、隣を走るダムの選手にバトンを渡そう。走ると手が動くよ。よくねらってね！',game:'baton',stamp:['baton','引き継ぎ'],
+   win:'バトンタッチに成功しました！1982年以降、ダムと浄水場が水の供給を担うようになり、水道は史跡や博物館として利用されるようになりました。',
+   why:['水道博物館では何を見ることができるのでしょうか？','100年前の<b>急速ろ過室</b>や<b>送水ポンプ室</b>といった赤レンガ造りの建物を見ることができ、その中にある機械も今なお保存されています。また、<b>浜野弥四郎</b>の石碑の台座や広大な庭園もあります。'],
+   q:{t:'台南水道が水を送る役目を終えたのは何年？',o:['1897年','1922年','1982年'],a:2,hint:'カードの最初の段落を見てみてください。',
+      e:'正解！<b>1982年</b>です。'}},
+  {cam:[40,-40,740,740],kick:'ミッションクリア',h:'山上水道',
+   html:'<p>川の水を顕微鏡で見て、水門を調節し、砂を沈めて換気窓も開けたね。ポンプが必要な上り坂を2か所見つけ、5階まで水を送り、ダムの選手にバトンを渡したよ。今度蛇口をひねったら、水がどこから来たのか考えてみよう！</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字看小圖（共用核心會讀） ---------- */
+var W_SKY='#E8F0EC',W_WARM='#F3E8D6',W_BLUE='#E2EEF4';
+function wPump(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-26" y="-20" width="40" height="34" rx="6" fill="#5A7A8A" stroke="#3A5464" stroke-width="2"/><circle cx="-6" cy="-3" r="10" fill="#8AAABA" stroke="#3A5464" stroke-width="2"/><path d="M14 -10H34V-40" stroke="'+WATER2+'" stroke-width="8" fill="none"/><path d="M-26 6H-46V30" stroke="'+WATER2+'" stroke-width="8" fill="none"/><path d="M34 -44l-7 10h14Z" fill="'+WATER2+'"/></g>'}
+function wPool(x,y,w,h,mud){return '<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" fill="'+WATER+'" stroke="#8A8A84" stroke-width="3"/>'+(mud?'<rect x="'+(x-w/2+2)+'" y="'+(y+h/2-12)+'" width="'+(w-4)+'" height="10" fill="#B89A70"/>':'')}
+function wFilter(x,y){return '<g transform="translate('+x+' '+y+')"><rect x="-9" y="-26" width="18" height="44" rx="9" fill="#C8C4BC" stroke="#7A7670" stroke-width="2"/><path d="M-9 -6H9M-9 4H9" stroke="#7A7670" stroke-width="1.6"/></g>'}
+var WORDS={
+  '台南水道':['100年前の台南の水道システム：曾文渓から水を取り上げ、浄化した後、パイプを通じて台南市内に送り込まれていた。建設は1912年に始まり、1922年に完成した。','<path d="M-90 -20Q-60 -30 -40 -20" stroke="'+WATER2+'" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M-40 -16Q-30 10 -10 10M50 10H80" stroke="'+WATER2+'" stroke-width="6" fill="none" stroke-dasharray="8 5"/>'+brickHall(20,32,1.5)+'<path d="M80 -26Q92 -8 92 2A12 12 0 0 1 68 2Q68 -8 80 -26Z" fill="'+WATER+'" stroke="'+WATER2+'" stroke-width="2"/>',W_SKY],
+  '国定史跡':['とても古く、非常に重要で、国が皆で一緒に大切に保護すべきだと指定した建築物です。台南水道は2005年に国定史跡に指定されました。',brickHall(0,30,2.4),W_SKY],
+  'バルトン':['台湾総督府が招いた衛生工学の顧問は、「台湾の上水道の父」と呼ばれていました。1897年には学生の浜野弥四郎と共に台南の水質について調査を行いました。',person(0,40,2.6,'#3E5A74')+'<path d="M-8 -66Q0 -60 8 -66" stroke="#8A7A70" stroke-width="2.4" fill="none"/>',W_WARM],
+  '浜野弥四郎':['バルトンの教え子たちと助手たちは共に、台南の水源と水質について調査を行いました。博物館には彼の石碑の台座が置かれています。',person(0,40,2.6,'#5A6A4A'),W_WARM],
+  '沈殿池':['水をゆっくりと流すようにできた池です。流れが遅いため、泥や砂が池底に沈み、上の水がきれいになります。',wPool(0,0,150,80,true)+[[-40,26],[-10,28],[24,26],[50,28],[-20,10],[30,6]].map(function(p,k){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(k<4?4:3)+'" fill="#8A6A48"/>'}).join('')+'<path d="M-60 -24q8 -5 16 0t16 0t16 0t16 0t16 0t16 0" stroke="#FFFFFF" stroke-width="2.4" fill="none"/>',W_BLUE],
+  '急速ろ過室':['水道にある赤レンガの家です。中には一列に並んだろ過器が水をきれいにろ過しています。屋根は特に高く作られており、熱気が外に逃げ出せるようになっています。',brickHall(0,30,2.6)+'<path d="M-14 -96q-4 -7 0 -14M0 -100q-4 -7 0 -14M14 -96q-4 -7 0 -14" stroke="#E2574C" stroke-width="2.6" fill="none" stroke-linecap="round"/>',W_SKY],
+  'ろ過器':['水が中を流れると、比較的小さな汚れ物が取り残され、その結果、水はより清潔になるのです。',[-48,-16,16,48].map(function(x){return wFilter(x,0)}).join('')+'<path d="M-70 26H70" stroke="'+WATER2+'" stroke-width="6"/>',W_BLUE],
+  'ポンプ':['ポンプです。電気を使って水を上に送り上げます。',wPump(0,0,2),W_BLUE],
+  '送水ポンプ室':['水道沿いにある赤レンガの家です。ここではろ過された水がポンプを使って山の上に送り上げられ、浄水池に送られます。また、水量の調整もここで行われます。',brickHall(-10,30,2)+'<path d="M40 20Q70 0 70 -60" stroke="'+WATER2+'" stroke-width="7" fill="none"/><path d="M70 -70l-9 13h18Z" fill="'+WATER2+'"/>',W_SKY],
+  'ポンプで2区間、自然に3区間':['台南水道による水の送り方：電気を使って水を送るのは2つの区間のみで、残りの3つの区間では高低差を利用して水が自然に流れ落ちるようになっている。','<path d="M-90 30L-60 30L-60 -10L-20 10L10 30L10 -40L60 0L90 30" stroke="'+WATER2+'" stroke-width="8" fill="none" stroke-linejoin="round"/>'+wPump(-60,20,.75)+wPump(10,20,.75)+'<path d="M-36 2l10 5M30 -24l10 8M70 14l10 8" stroke="#3F6B2E" stroke-width="3" stroke-linecap="round"/>',W_BLUE],
+  '浄水池':['山の上にあって、清潔な水を貯めている大きな池です。非常に高い場所にあるため、圧力をかける必要なく、その水を台南市内の住宅の5階の高さまで送ることができるのです。','<path d="M-90 50L-10 -20Q20 -40 50 -30L90 -10V50Z" fill="'+HILL+'" stroke="#8AA068" stroke-width="2"/><rect x="-10" y="-46" width="60" height="24" fill="#C8C4BC" stroke="#8A8680" stroke-width="2"/><rect x="-6" y="-38" width="52" height="12" fill="'+WATER+'"/>',W_SKY],
+  '量水器室':['浄水池区域にある建物で、供給される水の量を測定するために使用されています。','<rect x="-50" y="-30" width="100" height="70" fill="#C8C4BC" stroke="#8A8680" stroke-width="2.4"/><path d="M-58 -30L0 -60L58 -30Z" fill="#7A6A5A"/><circle cx="0" cy="8" r="20" fill="#FFF8EC" stroke="#5A4E48" stroke-width="2.4"/><path d="M0 8L10 -4" stroke="#DB2E27" stroke-width="3" stroke-linecap="round"/>',W_SKY],
+  '石碑の台座':['記念碑の台座です。水道博物館には浜野弥四郎の石碑の台座があります。','<rect x="-20" y="-70" width="40" height="66" rx="4" fill="#B8B4AC" stroke="#7A7670" stroke-width="2"/><rect x="-44" y="-4" width="88" height="22" fill="#9A968E" stroke="#6A6660" stroke-width="2"/><rect x="-60" y="18" width="120" height="20" fill="#8A867E" stroke="#6A6660" stroke-width="2"/>',W_WARM]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["山上花園水道博物館","台南山上花園水道博物館"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+// 點到線段的距離
+function segD(p,a,b){var dx=b.x-a.x,dy=b.y-a.y,t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy),0,1);return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-waterworks';
+var NOTE='おうちの方へ：山上花園水道博物館は山上区にあり、火曜日は休館です。博物館エリアと浄水池エリアは約1キロメートル離れており、浄水池に行くには階段を登る必要があります。料金や開館時間については、出発前に必ず確認してください。<br>出典：軽旅行 2020-03-23（1897年にバルトンと浜野弥四郎が水源と水質の調査を行い、1912年に着工、1922年に完成、1982年に引退し、2005年に国定史跡に指定され、2019年に公開された。博物館エリアと浄水池エリアがある）、軽旅行 2020-04-10（急速ろ過室の屋根は高く設計されており、熱気を効果的に排出している。189階建てで、バルトンは台湾の水道供給システムの父と呼ばれている）、中央社 2019-02-06（水源は曾文渓から取られ、沈殿池を経てろ過器室でろ過され、浄水池に貯水された後、重力によって5階建ての建物まで送られる。加圧は行われていない）、中央社 2023-08-27（ポンプで2区間、自然に3区間を採用しており、管路の総延長は約20キロメートルに及ぶ）。顕微鏡で水を観察すること、水門の流速、通気口、高低差の図、浄水池の高さと階層の対応関係、リレー走など、これらすべてがゲーム用のイメージなのだ。地図は概念図であり、実際の比率を表しているわけではありません。';
+
+
+var GAMES={
+  start:function(area){
+    var art='<path d="M200 168L250 70Q270 50 300 54L420 60V168Z" fill="'+HILL+'"/><rect x="262" y="58" width="44" height="18" fill="#C8C4BC" stroke="#8A8680" stroke-width="1.4"/>'+brickHall(110,168,1.6,56)+
+      '<path d="M140 150H200Q230 150 240 110L262 76" stroke="'+WATER2+'" stroke-width="6" fill="none"/><path d="M-400 156Q20 146 60 160" stroke="'+WATER2+'" stroke-width="10" fill="none"/>';
+    setScene(idCard('台南水道','100年前の水道施設',art,[['れんが',70,82,104,112],['水道管',196,124,206,148],['浄水池',272,40,284,58]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：顯微鏡上下拖調節鈕，畫面清楚了再點出 4 個小東西 */
+  scope:function(area,i,l){
+    var LC={x:136,y:96},LR=72,KX=282,K0=36,K1=156,kv=50,T=.66,hold=false,done=false,t=0;
+    var O=[{x:104,y:70,k:0},{x:166,y:66,k:1},{x:112,y:128,k:2},{x:168,y:124,k:3}].map(function(o){o.got=false;return o});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#2A2A30"><rect x="-400" y="176" width="1200" height="60" fill="#1E1E24"/><defs><filter id="sblr" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="sbg" stdDeviation="5"/></filter><clipPath id="slc"><circle cx="'+LC.x+'" cy="'+LC.y+'" r="'+LR+'"/></clipPath></defs>'+
+      '<circle cx="'+LC.x+'" cy="'+LC.y+'" r="'+(LR+8)+'" fill="#4A4A54"/><g clip-path="url(#slc)"><rect x="40" y="10" width="200" height="180" fill="#E8F2E8"/><g id="sm" filter="url(#sblr)"></g><g id="mk"></g></g>'+
+      '<rect x="'+(KX-6)+'" y="'+K0+'" width="12" height="'+(K1-K0)+'" rx="6" fill="#4A4A54"/><text x="'+KX+'" y="'+(K0-10)+'" font-size="13" font-weight="700" fill="#E8E8F0" text-anchor="middle">調節</text><g id="kn"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sm=svg.querySelector('#sm'),mk=svg.querySelector('#mk'),kn=svg.querySelector('#kn'),sbg=svg.querySelector('#sbg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function blur(){return Math.min(7,Math.abs((kv-K0)/(K1-K0)-T)*22)}
+    function thing(o){var w=Math.sin(t*2+o.k)*2,g='<g transform="translate('+f1(o.x+w)+' '+f1(o.y)+')">';
+      if(o.k===0)return g+'<path d="M-10 0Q-5 -6 0 0T10 0" stroke="#5A8A4A" stroke-width="3" fill="none"/></g>';
+      if(o.k===1)return g+'<ellipse rx="9" ry="6" fill="#8AB870" stroke="#4A7A3A" stroke-width="1.4"/><circle cx="-2" cy="-1" r="2" fill="#4A7A3A"/></g>';
+      if(o.k===2)return g+'<path d="M-6 -6L6 -4L4 6L-6 4Z" fill="#9A7A5A"/></g>';
+      return g+'<circle r="7" fill="none" stroke="#6A9AB8" stroke-width="2.4"/><path d="M-7 0H-12M7 0H12M0 -7V-12M0 7V12" stroke="#6A9AB8" stroke-width="1.6"/></g>'}
+    function draw(){sbg.setAttribute('stdDeviation',f1(blur()));
+      sm.innerHTML='<circle cx="80" cy="100" r="2" fill="#B8C8B0"/><circle cx="190" cy="96" r="2" fill="#B8C8B0"/><circle cx="140" cy="150" r="2" fill="#B8C8B0"/>'+O.map(thing).join('');
+      mk.innerHTML=O.map(function(o){return o.got?'<circle cx="'+o.x+'" cy="'+o.y+'" r="15" fill="none" stroke="#DB2E27" stroke-width="2.4"/>':''}).join('');
+      kn.innerHTML='<circle cx="'+KX+'" cy="'+f1(kv)+'" r="13" fill="#DB2E27" stroke="#fff" stroke-width="2"/><path d="M'+(KX-5)+' '+f1(kv-2)+'l5 -5l5 5M'+(KX-5)+' '+f1(kv+2)+'l5 5l5 -5" stroke="#fff" stroke-width="1.6" fill="none"/>';
+      var n=O.filter(function(o){return o.got}).length;bar.style.width=(done?100:(blur()<.8?30:0)+n/4*60)+'%'}
+    draw();
+    anim(function(dt){t+=dt;draw();if(done)return false});
+    drag(svg,function(tt,p){if(done)return;
+      if(tt==='down'){if(Math.abs(p.x-KX)<26&&p.y>K0-16&&p.y<K1+16){hold=true;kv=clamp(p.y,K0,K1);draw();return}
+        var best=22,q=null;O.forEach(function(o){var d=dist(p,o);if(d<best){best=d;q=o}});
+        if(!q){say(msg,'水の中の小さな<b>もの</b>を見るには、まず右側にある<b>フォーカスボタン</b>を使って画面をはっきりと調整する必要があります。',1);return}
+        if(blur()>=.8){say(msg,'まだはっきりと見えません！まずは右側にある<b>フォーカスボタン</b>を上下にドラッグして、画面をはっきりと表示させてください。',1);return}
+        if(q.got)return;q.got=true;draw();var n=O.filter(function(o){return o.got}).length;
+        if(n>=4){done=true;draw();lvDone(area,i,l,msg,'4つすべてメモしました！');return}
+        say(msg,'一つ記録したね！ あと '+(4-n)+' 個。');return}
+      if(tt==='move'&&hold){var was=blur()<.8;kv=clamp(p.y,K0,K1);draw();if(!was&&blur()<.8)say(msg,'わかりました！今、水中にある<b>4つの小さな物体</b>を取り出してください。');return}
+      if(tt==='up')hold=false});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーでピントを合わせて小さな物を一つ選ぶ。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();kv=K0+T*(K1-K0);var q=O.filter(function(o){return !o.got})[0];q.got=true;draw();if(O.every(function(o){return o.got})){done=true;draw();lvDone(area,i,l,msg,'4つすべてメモしました！')}}});
+    later(function(){if(blur()>=.8)say(msg,'右側にある赤い<b>フォーカスボタン</b>を長押しし、ゆっくりと上下にスワイプして、最もクリアに表示される場所を見つけてください。')},6000);
+  },
+
+  /* 第 2 關：調閘門開く多大，再按放水：太快泥沙流出、太慢水不夠 */
+  settle:function(area,i,l){
+    var GX=38,G0=64,G1=124,o=.8,hold=false,run=false,done=false,P=[],em=0,rt=0,esc=0,BX1=272,BOT=146,BT={x:176,y:174};
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E4EEF2"><rect x="-400" y="58" width="1200" height="400" fill="#C8B490"/><rect x="-400" y="160" width="1200" height="60" fill="#B09A74"/>'+
+      '<rect x="60" y="68" width="'+(BX1-60)+'" height="'+(BOT+4-68)+'" fill="'+WATER+'"/><path d="M60 68V150H'+BX1+'V78" stroke="#8A8A84" stroke-width="4" fill="none"/><path d="M'+BX1+' 78H330" stroke="'+WATER2+'" stroke-width="10"/>'+
+      '<path d="M-400 84H60" stroke="#A8A49C" stroke-width="18"/><path d="M-400 84H60" stroke="#B8A070" stroke-width="12"/>'+
+      '<text x="296" y="70" font-size="12" font-weight="700" fill="#2E5A74" text-anchor="middle">次へ</text><text x="166" y="62" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle">沈殿池</text>'+
+      '<g id="sd"></g><g id="pt"></g><g id="gt"></g><g id="ui"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sd=svg.querySelector('#sd'),pt=svg.querySelector('#pt'),gt=svg.querySelector('#gt'),ui=svg.querySelector('#ui');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var SET=[];
+    function draw(){var gy=G0+o*(G1-G0);
+      gt.innerHTML='<rect x="'+(GX-8)+'" y="'+(G0-6)+'" width="16" height="'+(G1-G0+12)+'" rx="6" fill="#8A8680"/><rect x="50" y="74" width="10" height="'+f1(20*(1-o))+'" fill="#5A5A54"/><circle cx="'+GX+'" cy="'+f1(gy)+'" r="12" fill="#DB2E27" stroke="#fff" stroke-width="2"/><text x="'+GX+'" y="'+(G1+26)+'" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">開度 '+Math.round(o*10)+'割</text>';
+      pt.innerHTML=P.map(function(q){return '<circle cx="'+f1(q.x)+'" cy="'+f1(q.y)+'" r="2.6" fill="#8A6A3E"/>'}).join('');
+      sd.innerHTML=SET.map(function(x){return '<circle cx="'+f1(x)+'" cy="'+(BOT-1)+'" r="3" fill="#8A6A3E"/>'}).join('');
+      ui.innerHTML='<rect x="'+(BT.x-36)+'" y="'+(BT.y-13)+'" width="72" height="26" rx="13" fill="'+(run?'#8A8A84':'#DB2E27')+'"/><text x="'+BT.x+'" y="'+(BT.y+5)+'" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">'+(run?'放水中':'放水')+'</text>'+
+        (esc?'<text x="296" y="100" font-size="12" font-weight="700" fill="#DB2E27" text-anchor="middle">流出 '+esc+'</text>':'');
+      bar.style.width=(done?100:0)+'%'}
+    draw();
+    function go1(){if(run)return;run=true;P=[];SET=[];esc=0;em=0;rt=0;draw();
+      var vx=26+200*o;
+      anim(function(dt){rt+=dt;em+=dt;if(rt<2.6&&em>.13){em=0;P.push({x:62,y:80+Math.random()*10})}
+        P.forEach(function(q){q.x+=vx*dt;q.y+=40*dt});
+        P=P.filter(function(q){if(q.y>=BOT){SET.push(q.x);return false}if(q.x>=BX1){esc++;return false}return true});
+        draw();
+        if(rt>2.6&&!P.length){run=false;draw();
+          if(o<.15){say(msg,'水門が開きすぎに小さすぎるため、水の流れが遅くなり、市内に供給される<b>水の量が不足している</b>。もう少し大きく開けてほしい。',1);return false}
+          if(esc>1){say(msg,'水が<b>速すぎる</b>よ！'+esc+' 粒が沈む前に流れたよ。少し水門を閉めよう。',1);return false}
+          done=true;draw();lvDone(area,i,l,msg,'泥も砂も底に沈んでしまい、水量も十分になりました！');return false}})}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(Math.abs(p.x-BT.x)<40&&Math.abs(p.y-BT.y)<20){go1();return}
+        if(!run&&Math.abs(p.x-GX)<24&&p.y>G0-18&&p.y<G1+18){hold=true;o=clamp((p.y-G0)/(G1-G0),0,1);draw()}else if(!run)say(msg,'左の赤い<b>取っ手</b>を上下に動かし「放水」を押そう。',1);return}
+      if(t==='move'&&hold){o=clamp((p.y-G0)/(G1-G0),0,1);draw();return}
+      if(t==='up')hold=false});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで水門を調整して水を入れる。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!run){e.preventDefault();o=.3;draw();go1()}});
+    later(function(){if(!run&&!esc)say(msg,'まず<b>放水</b>を押して水の流れを見よう。')},5000);
+  },
+
+  /* 第 3 關：點開く屋頂的 3 個氣窗，讓往上飄的熱を逃がす */
+  vent:function(area,i,l){
+    var W=[{x:100,y:44},{x:160,y:20},{x:220,y:44}].map(function(w){w.open=false;return w}),heat=.85,done=false,H=[],t=0,R=rnd(4);
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8EEF0"><rect x="-400" y="168" width="1200" height="60" fill="#B8A890"/>'+
+      '<path d="M30 168V72L160 10L290 72V168Z" fill="#F4E8D8" stroke="'+BRICK2+'" stroke-width="3"/><path d="M30 72L160 10L290 72" stroke="'+BRICK+'" stroke-width="7" fill="none" stroke-linejoin="round"/>'+
+      [70,106,142,178,214,250].map(function(x){return '<rect x="'+(x-12)+'" y="118" width="24" height="48" rx="6" fill="#8A9AA4" stroke="#5A6A74" stroke-width="1.6"/><path d="M'+x+' 118V104" stroke="#5A6A74" stroke-width="3"/>'}).join('')+
+      '<path d="M50 104H270" stroke="#5A6A74" stroke-width="4"/><g id="hw"></g><g id="wn"></g><g id="th"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),hw=svg.querySelector('#hw'),wn=svg.querySelector('#wn'),th=svg.querySelector('#th');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function roofY(x){return 72-62*(1-Math.abs(x-160)/130)}
+    function draw(){
+      hw.innerHTML=H.map(function(h){return '<path d="M'+f1(h.x)+' '+f1(h.y)+'q-3 -5 0 -10t0 -10" stroke="#E2574C" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="'+f1(h.a)+'"/>'}).join('')+
+        '<rect x="34" y="60" width="252" height="40" fill="#E2574C" opacity="'+f1(heat*.22)+'"/>';
+      wn.innerHTML=W.map(function(w){return '<g transform="translate('+w.x+' '+w.y+')"><rect x="-14" y="-9" width="28" height="18" rx="2" fill="'+(w.open?'#BFE0EE':'#8A7A6A')+'" stroke="'+BRICK2+'" stroke-width="2"/>'+(w.open?'<path d="M-14 -9L-20 -18H8L14 -9" fill="#C8B8A4" stroke="'+BRICK2+'" stroke-width="1.4"/>':'<path d="M-14 0H14" stroke="#6A5A4A" stroke-width="1.4"/>')+'</g>'}).join('');
+      var hh=100*heat;th.innerHTML='<rect x="298" y="60" width="10" height="100" rx="5" fill="#fff" stroke="#8A7A70" stroke-width="1.2"/><rect x="298" y="'+f1(160-hh)+'" width="10" height="'+f1(hh)+'" rx="5" fill="'+(heat<.3?'#3F6B2E':'#E2574C')+'"/><text x="303" y="176" font-size="12" font-weight="700" fill="#5A4E48" text-anchor="middle">熱</text>';
+      bar.style.width=(done?100:W.filter(function(w){return w.open}).length/3*60+(1-heat)*30)+'%'}
+    draw();
+    anim(function(dt){t+=dt;if(R()<dt*8)H.push({x:60+R()*200,y:116,a:.9});
+      var n=W.filter(function(w){return w.open}).length;
+      H.forEach(function(h){h.y-=dt*40;var wo=W.filter(function(w){return w.open&&Math.abs(w.x-h.x)<40})[0];if(wo){h.x+=(wo.x-h.x)*dt*1.5}if(h.y<roofY(h.x)+10){if(wo){h.y-=dt*40}else{h.y=roofY(h.x)+10;h.a-=dt*.6}}if(h.y<-20)h.a=0});
+      H=H.filter(function(h){return h.a>0});
+      heat=clamp(heat+dt*(.08-n*.12),0,1);draw();
+      if(!done&&n===3&&heat<.3){done=true;draw();lvDone(area,i,l,msg,'熱気がすべて外に逃げてしまいました！');return false}});
+    drag(svg,function(tt,p){if(done||tt!=='down')return;var best=24,q=null;W.forEach(function(w){var d=dist(p,w);if(d<best){best=d;q=w}});
+      if(!q){say(msg,'屋根の上にある<b>換気窓</b>（屋根の上にあるコーヒー色の小さな窓）を開けてください。',1);return}
+      if(q.open)return;q.open=true;draw();var n=W.filter(function(w){return w.open}).length;
+      say(msg,n<3?'窓が開いて熱い空気が出ていったよ！ あと '+(3-n)+' 個。':'3つの換気窓をすべて開けて、温度がゆっくりと下がっていくのを見ていた……')});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで窓を一つ開ける。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var w=W.filter(function(w){return !w.open})[0];if(w){w.open=true}else heat=0;draw()}});
+    later(function(){if(!W.some(function(w){return w.open}))say(msg,'熱気が上に向かって上昇し、屋根の下にこもっている。屋根にある<b>換気窓</b>を開けて、それを外に出そう。')},6000);
+  },
+
+  /* 第 4 關：高低圖上點出水要往上爬的 2 段，放抽水機 */
+  lift:function(area,i,l){
+    var N=[{n:'曽文渓',x:28,y:150},{n:'沈殿池',x:84,y:102},{n:'ろ過室',x:140,y:116},{n:'ポンプ室',x:192,y:130},{n:'浄水池',x:246,y:42},{n:'市街',x:296,y:160}],S=[],done=false,t=0;
+    for(var k=0;k<5;k++)S.push({a:N[k],b:N[k+1],up:N[k+1].y<N[k].y,on:false});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF2F6"><rect x="-400" y="168" width="1200" height="60" fill="#A8B888"/>'+
+      '<path d="M-400 168L-400 156L28 156L84 108L140 122L192 136L230 60Q246 44 262 62L296 166L720 168Z" fill="#C8D4A0" stroke="#9AAA78" stroke-width="1.6"/>'+
+      '<g id="pp"></g>'+N.map(function(q,k){var up=k%2===0;return '<circle cx="'+q.x+'" cy="'+q.y+'" r="7" fill="#fff" stroke="#5A6A74" stroke-width="2"/><text x="'+Math.min(q.x,276)+'" y="'+(up?q.y-12:q.y+22)+'" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle" stroke="#EAF2F6" stroke-width="3" paint-order="stroke">'+q.n+'</text>'}).join('')+'<g id="pm"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pp=svg.querySelector('#pp'),pm=svg.querySelector('#pm');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){
+      pp.innerHTML=S.map(function(g){var mx=(g.a.x+g.b.x)/2,my=(g.a.y+g.b.y)/2,ang=Math.atan2(g.b.y-g.a.y,g.b.x-g.a.x)*180/Math.PI;
+        return '<path d="M'+g.a.x+' '+g.a.y+'L'+g.b.x+' '+g.b.y+'" stroke="'+WATER2+'" stroke-width="7" stroke-linecap="round"/><path d="M'+g.a.x+' '+g.a.y+'L'+g.b.x+' '+g.b.y+'" stroke="#fff" stroke-width="2" stroke-dasharray="4 8" stroke-dashoffset="'+f1(-t*20)+'"/>'+
+          '<path d="M-4 -4L3 0L-4 4" stroke="#fff" stroke-width="2" fill="none" transform="translate('+f1(mx)+' '+f1(my)+') rotate('+f1(ang)+')"/>'}).join('');
+      pm.innerHTML=S.map(function(g){if(!g.on)return '';var mx=(g.a.x+g.b.x)/2,my=(g.a.y+g.b.y)/2;return '<g transform="translate('+f1(mx+6)+' '+f1(my+20)+')"><circle r="12" fill="#DB2E27" stroke="#fff" stroke-width="2"/><path d="M1 -8L-4 1H0L-2 8L5 -2H1Z" fill="#FFE070"/></g>'}).join('');
+      bar.style.width=(done?100:S.filter(function(g){return g.on}).length/2*90)+'%'}
+    draw();
+    anim(function(dt){t+=dt;draw();if(done)return false});
+    drag(svg,function(tt,p){if(done||tt!=='down')return;var best=18,q=null;S.forEach(function(g){var d=segD(p,g.a,g.b);if(d<best){best=d;q=g}});
+      if(!q){say(msg,'<b>青い水道管</b>をタップしてください。',1);return}
+      if(!q.up){say(msg,'ここは'+q.a.n+'から'+q.b.n+'へ下るので電気は要らないよ。',1);return}
+      if(q.on)return;q.on=true;draw();var n=S.filter(function(g){return g.on}).length;
+      if(n>=2){done=true;draw();lvDone(area,i,l,msg,'2回目の抽選で当たりました！');return}
+      say(msg,'正解！'+q.a.n+'から'+q.b.n+'へは上り。ポンプを1台置こう。あと1区間だよ。')});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーでポンプを1台置く。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var g=S.filter(function(g){return g.up&&!g.on})[0];g.on=true;draw();if(S.filter(function(g){return g.on}).length>=2){done=true;draw();lvDone(area,i,l,msg,'2回目の抽選で当たりました！')}}});
+    later(function(){if(!S.some(function(g){return g.on}))say(msg,'どの管が<b>低い場所</b>から<b>高い場所</b>へとつながっているかを見てみましょう。')},6000);
+  },
+
+  /* 第 5 關：拖浄水池上下，點水を出す：夠高才送得上 5 階 */
+  gravity:function(area,i,l){
+    var TX=262,TY=120,T0=34,T1=150,BASE=168,FH=18,hold=false,run=false,lvl=0,done=false,BT={x:150,y:178};
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8F0F4"><path d="M200 168Q230 40 300 30L720 20V168Z" fill="'+HILL+'" stroke="#8AA068" stroke-width="1.6"/><rect x="-400" y="168" width="1200" height="60" fill="#A8A49C"/>'+
+      '<rect x="36" y="'+(BASE-6*FH)+'" width="64" height="'+(6*FH)+'" fill="#F0E4D0" stroke="#8A7A64" stroke-width="2"/>'+[1,2,3,4,5,6].map(function(k){var y=BASE-k*FH;return '<path d="M36 '+y+'H100" stroke="#C8B8A0" stroke-width="1"/><text x="28" y="'+(y+13)+'" font-size="12" fill="#5A4E48" text-anchor="end">'+k+'</text>'}).join('')+
+      '<text x="14" y="'+(BASE-6*FH-6)+'" font-size="12" font-weight="700" fill="#5A4E48">階</text><path d="M'+(TX-16)+' '+T0+'V'+(T1+10)+'" stroke="#C8C4BC" stroke-width="3" stroke-dasharray="3 3"/>'+
+      '<g id="pi"></g><g id="wl"></g><g id="tk"></g><g id="ui"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pi=svg.querySelector('#pi'),wl=svg.querySelector('#wl'),tk=svg.querySelector('#tk'),ui=svg.querySelector('#ui');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function reach(){return clamp(Math.floor((BASE-TY-8)/FH),0,6)}
+    function draw(){pi.innerHTML='<path d="M'+TX+' '+f1(TY+8)+'V164H92V'+(BASE-6*FH+4)+'" stroke="#8A8A84" stroke-width="5" fill="none"/>';
+      wl.innerHTML=run||lvl>0?'<path d="M'+TX+' '+f1(TY+8)+'V164H92V'+f1(BASE-lvl*FH-4)+'" stroke="'+WATER2+'" stroke-width="3" fill="none"/>'+(lvl>0?'<rect x="40" y="'+f1(BASE-lvl*FH)+'" width="48" height="'+f1(FH-3)+'" fill="'+WATER+'" opacity=".55"/>':''):'';
+      tk.innerHTML='<g transform="translate('+TX+' '+f1(TY)+')"><rect x="-22" y="-10" width="44" height="18" fill="#C8C4BC" stroke="#8A8680" stroke-width="2"/><rect x="-20" y="-6" width="40" height="12" fill="'+WATER+'"/><circle cx="-16" cy="0" r="11" fill="#DB2E27" stroke="#fff" stroke-width="2" opacity=".9"/><path d="M-20 -2l4 -4l4 4M-20 2l4 4l4 -4" stroke="#fff" stroke-width="1.6" fill="none"/></g><text x="'+TX+'" y="'+f1(TY-16)+'" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">浄水池</text>';
+      ui.innerHTML='<rect x="'+(BT.x-34)+'" y="'+(BT.y-12)+'" width="68" height="24" rx="12" fill="'+(run?'#8A8A84':'#DB2E27')+'"/><text x="'+BT.x+'" y="'+(BT.y+5)+'" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">水を出す</text>';
+      bar.style.width=(done?100:0)+'%'}
+    draw();
+    function open(){if(run)return;run=true;lvl=0;var goal=reach(),tt=0;draw();
+      anim(function(dt){tt+=dt;lvl=Math.min(goal,tt*3);draw();if(lvl>=goal){lvl=goal;run=false;draw();
+        if(goal>=5){done=true;draw();lvDone(area,i,l,msg,'水が'+goal+' 階まで届いた！');}else say(msg,'水は'+goal+' 階まで。浄水池をもう少し上に動かそう。',1);return false}})}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(Math.abs(p.x-BT.x)<38&&Math.abs(p.y-BT.y)<20){open();return}
+        if(!run&&Math.abs(p.x-(TX-16))<28&&Math.abs(p.y-TY)<26){hold=true}else if(!run)say(msg,'浄水池の横にある<b>赤い取っ手</b>を長押しして上下にスワイプし、その後「お湯を出す」ボタンを押してください。',1);return}
+      if(t==='move'&&hold){TY=clamp(p.y,T0,T1);lvl=0;draw();return}
+      if(t==='up')hold=false});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで浄水池を上げて水を出す。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!run){e.preventDefault();TY=T0+4;draw();open()}});
+    later(function(){if(!run&&lvl===0)say(msg,'まず「<b>お湯</b>」を押して、お湯が何階まで届くかを確認してください。')},5000);
+  },
+
+  /* 第 6 關：接力，把水道手上的接力棒交到一起跑的水庫手上 */
+  baton:function(area,i,l){
+    var t=0,B={x:0,y:0},hold=false,off=null,done=false,lane=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8F0E0"><rect x="-400" y="150" width="1200" height="60" fill="#C8704A"/><g id="ln"></g><g id="rn"></g><g id="bt"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ln=svg.querySelector('#ln'),rn=svg.querySelector('#rn'),bt=svg.querySelector('#bt');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function runner(x,y,c,ph,lab){var a=Math.sin(t*9+ph)*22;return '<g transform="translate('+f1(x)+' '+f1(y)+')"><path d="M0 -34L'+f1(a*.5)+' -14L'+f1(a*.7)+' 0M0 -34L'+f1(-a*.5)+' -14L'+f1(-a*.6)+' 0" stroke="#5A4E48" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M-9 -34Q-8 -56 2 -58Q12 -54 10 -34Z" fill="'+c+'"/><circle cx="3" cy="-66" r="9" fill="#E8B890"/><path d="M-6 -70Q0 -78 10 -70" stroke="#3A2E28" stroke-width="4" fill="none"/></g><text x="'+f1(x)+'" y="'+f1(y-82)+'" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle" stroke="#E8F0E0" stroke-width="3" paint-order="stroke">'+lab+'</text>'}
+    function handB(){return {x:212+Math.sin(t*1.3)*14,y:118+Math.sin(t*2.1)*10}}
+    function draw(){var y1=150+Math.abs(Math.sin(t*9))*-3,y2=150+Math.abs(Math.sin(t*9+1))*-3,hb=handB();
+      ln.innerHTML=[0,1,2,3,4,5,6].map(function(k){var x=((k*60-t*160)%420+420)%420-50;return '<path d="M'+f1(x)+' 166h30" stroke="#fff" stroke-width="3"/>'}).join('');
+      rn.innerHTML=runner(100,y1,BRICK,0,'水道')+runner(196+Math.sin(t*1.3)*14,y2,'#4A86B8',1,'ダム')+
+        '<path d="M102 '+f1(y1-50)+'L'+f1(hold?B.x-2:124)+' '+f1(hold?B.y:112)+'" stroke="#E8B890" stroke-width="4" stroke-linecap="round"/><path d="M'+f1(hb.x-14)+' '+f1(hb.y-10)+'L'+f1(hb.x)+' '+f1(hb.y)+'" stroke="#E8B890" stroke-width="4" stroke-linecap="round"/>'+
+        (done?'':'<circle cx="'+f1(hb.x)+'" cy="'+f1(hb.y)+'" r="13" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>');
+      var bx=done?hb.x:hold?B.x:124,by=done?hb.y:hold?B.y:112;
+      bt.innerHTML='<g transform="translate('+f1(bx)+' '+f1(by)+') rotate(-30)"><rect x="-14" y="-4" width="28" height="8" rx="3" fill="#FFD040" stroke="#B8901E" stroke-width="1.4"/></g>';
+      bar.style.width=(done?100:0)+'%'}
+    draw();
+    anim(function(dt){t+=dt;draw()});
+    drag(svg,function(tt,p){if(done)return;
+      if(tt==='down'){var bx=124,by=112;if(Math.hypot(p.x-bx,p.y-by)<28){hold=true;off={x:bx-p.x,y:by-p.y};B.x=bx;B.y=by}else say(msg,'水道管工の手にある<b>黄色いリレーバトン</b>を長押ししてください。',1);return}
+      if(tt==='move'&&hold){B.x=p.x+off.x;B.y=p.y+off.y;var h0=handB();if(Math.hypot(B.x-h0.x,B.y-h0.y)<18){hold=false;done=true;draw();lvDone(area,i,l,msg,'ダムの選手がバトンを受け取ったよ！')}return}
+      if(tt==='up'&&hold){hold=false;var hb=handB();if(Math.hypot(B.x-hb.x,B.y-hb.y)<26){done=true;draw();lvDone(area,i,l,msg,'バトンタッチに成功しました！');}else say(msg,'もう一度！ バトンは水道の選手に戻ったよ。赤い点線の丸の中の<b>ダムの選手の手</b>で指を離そう。',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーでバトンを渡す。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();done=true;draw();lvDone(area,i,l,msg,'バトンタッチに成功しました！')}});
+    later(function(){if(!done)say(msg,'<b>黄色のバトン</b>を赤い点線の丸にある<b>青い服の選手の手</b>まで運んで、指を離そう。')},6000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

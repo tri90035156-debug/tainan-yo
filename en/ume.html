@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ume Plum Mission · Tainan Fruits</title>
+<meta name="description" content="Join an uncle who grows plums in Meiling. Change the “Banana Mountain” sign to Meiling (Plum Ridge), bring in cold air to open the blossoms all over the hill, hold an umbrella over the flowers, gently pick green plums without breaking branches, make crunchy pickled plums and jam, and cook a pot of plum chicken soup.">
+<link rel="canonical" href="https://tainanyo.tw/en/ume.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/ume.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/ume.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/ume.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/ume.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/ume.html">
+<meta property="og:title" content="Ume Plum Mission · Tainan Fruits">
+<meta property="og:description" content="Join an uncle who grows plums in Meiling. Change the “Banana Mountain” sign to Meiling (Plum Ridge), bring in cold air to open the blossoms all over the hill, hold an umbrella over the flowers, gently pick green plums without breaking branches, make crunchy pickled plums and jam, and cook a pot of plum chicken soup.">
+<meta property="og:image" content="https://tainanyo.tw/img/ume.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ume Plum Mission · Tainan Fruits">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Ume Plum Mission","url":"https://tainanyo.tw/en/ume.html","description":"Join an uncle who grows plums in Meiling. Change the “Banana Mountain” sign to Meiling (Plum Ridge), bring in cold air to open the blossoms all over the hill, hold an umbrella over the flowers, gently pick green plums without breaking branches, make crunchy pickled plums and jam, and cook a pot of plum chicken soup.","inLanguage":"en","image":"https://tainanyo.tw/img/ume.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/ume.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"楠西（臺南市楠西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"楠西區"},"geo":{"@type":"GeoCoordinates","latitude":23.1736,"longitude":120.4857}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Ume Plum Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of Meiling in Nanxi"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between blossom and fruit seasons"><button type="button" data-era="now" aria-pressed="true">Flowers</button><button type="button" data-era="past" aria-pressed="false">Plums</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var BARK='#6E4A3A',PINKW='#FFFFFF',GPLUM='#9CC25A',GPLUMD='#5E8A30',YPLUM='#E8C84A',LEAFC='#5E9A46';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 一朵plum blossoms（5 petals圓圓的花瓣）；o 0 buds、1 開了
+function ume(x,y,s,o){if(!o)return '<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(2.6*s)+'" fill="#F6E4E8" stroke="#D8B0B8" stroke-width="'+f1(.5*s)+'"/>';
+  var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')">';for(var k=0;k<5;k++){var a=-Math.PI/2+k*1.2566;h+='<circle cx="'+f1(Math.cos(a)*3.2)+'" cy="'+f1(Math.sin(a)*3.2)+'" r="3" fill="'+PINKW+'" stroke="#E2CDD2" stroke-width=".4"/>'}
+  for(k=0;k<8;k++){var b=k*.785;h+='<path d="M0 0L'+f1(Math.cos(b)*3)+' '+f1(Math.sin(b)*3)+'" stroke="#E8B830" stroke-width=".5"/>'}return h+'<circle r="1.1" fill="#C8902E"/></g>'}
+// 一顆ume plums：r ripeness 0（青）到 1（黃）
+function plum(x,y,s,r){var a=[156,194,90],b=[232,200,74],c='rgb('+a.map(function(v,k){return Math.round(v+(b[k]-v)*(r||0))}).join(',')+')';
+  return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><circle r="7" fill="'+c+'" stroke="#6E8A30" stroke-width=".7"/><path d="M0 -7Q-2 0 0 7" stroke="#6E8A30" stroke-width=".6" fill="none" opacity=".6"/><path d="M-3 -3Q-4 0 -3 3" stroke="#fff" stroke-opacity=".5" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>'}
+// ume trees（地圖上的小樹）；mode flower 開花、fruit 結果
+function umetree(x,y,s,mode){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M0 0Q-2 -10 2 -18M1 -12Q-8 -18 -12 -24M2 -16Q10 -20 12 -26M2 -18Q0 -26 -2 -30" stroke="'+BARK+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  if(mode==='flower')[[-12,-24],[12,-26],[-2,-30],[-6,-20],[8,-21],[4,-27]].forEach(function(p){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.6" fill="#fff" stroke="#E2CDD2" stroke-width=".4"/>'});
+  else{h+='<ellipse cx="0" cy="-24" rx="15" ry="9" fill="'+LEAFC+'" opacity=".9"/>';[[-8,-22],[6,-24],[0,-19]].forEach(function(p){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2" fill="'+GPLUM+'"/>'})}
+  return h+'</g>'}
+var ICON={
+  sign:'<rect x="-10" y="-8" width="20" height="11" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M-6 3V10M6 3V10" stroke="#fff" stroke-width="2"/><path d="M-6 -3H6" stroke="#fff" stroke-width="1.6"/>',
+  ume:'<g fill="none" stroke="#fff" stroke-width="1.8"><circle cy="-5.5" r="3.4"/><circle cx="5.2" cy="-1.7" r="3.4"/><circle cx="3.2" cy="4.5" r="3.4"/><circle cx="-3.2" cy="4.5" r="3.4"/><circle cx="-5.2" cy="-1.7" r="3.4"/></g><circle r="1.6" fill="#fff"/>',
+  umbrella:'<path d="M-10 0Q-10 -10 0 -10Q10 -10 10 0Q7 -2 5 0Q2 -2 0 0Q-2 -2 -5 0Q-7 -2 -10 0Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M0 0V8Q0 10 -3 10" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>',
+  plum:'<circle cy="2" r="8" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 -6V-10M0 -8Q4 -11 7 -8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+  jar:'<path d="M-7 -6H7V8Q7 10 5 10H-5Q-7 10 -7 8Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-8 -9H8V-6H-8Z" fill="#fff"/><circle cx="-2" cy="3" r="2" fill="#fff"/><circle cx="3" cy="5" r="2" fill="#fff"/>',
+  pot:'<path d="M-10 -2H10V5Q10 10 0 10Q-10 10 -10 5Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-12 -2H12M-4 -6q-1 -2 0 -4M2 -6q-1 -2 0 -4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F0F2EA" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="170" width="1200" height="60" fill="#D2D8BE"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F0F2EA" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="34" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#F0F2EA" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="188" font-size="14" font-weight="700" fill="#5E7A30" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：楠西Meiling的Hill上，滿Hillume trees，南邊看得到Zengwen Reservoir；「Flowers」白白一片、「Plums」綠綠的ume plums
+var STOPS=[{lv:1,n:'New sign',x:200,y:180,k:'sign'},{lv:2,n:'Bloom',x:450,y:150,k:'flower'},{lv:3,n:'Rain',x:640,y:250,k:'rain'},{lv:4,n:'Picking',x:500,y:350,k:'pick'},{lv:5,n:'Preserves',x:280,y:360,k:'jar'},{lv:6,n:'Soup',x:140,y:300,k:'pot'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='sign')return t+'<rect x="-26" y="-14" width="52" height="20" rx="3" fill="#F3E6CC" stroke="#7A5A3A" stroke-width="1.4"/><text y="1" font-size="11" font-weight="700" fill="#6C2024" text-anchor="middle">Meiling</text><path d="M-16 6V16M16 6V16" stroke="#7A5A3A" stroke-width="2.4"/></g>';
+  if(s.k==='flower')return t+umetree(0,14,1.5,'flower')+'</g>';
+  if(s.k==='rain')return t+umetree(0,16,1.3,'flower')+'<g transform="translate(6 -34)"><ellipse rx="18" ry="8" fill="#9AA6B0"/></g><path d="M-6 -24l-2 6M4 -24l-2 6M14 -24l-2 6" stroke="#5E8EB4" stroke-width="1.4"/></g>';
+  if(s.k==='pick')return t+umetree(-6,14,1.3,'fruit')+'<path d="M12 4H30L27 14H15Z" fill="#B88A55"/>'+plum(18,2,.5,0)+plum(25,3,.5,.1)+'</g>';
+  if(s.k==='jar')return t+[-14,0,14].map(function(x,k){return '<path d="M'+(x-6)+' -8H'+(x+6)+'V8Q'+(x+6)+' 10 '+(x+4)+' 10H'+(x-4)+'Q'+(x-6)+' 10 '+(x-6)+' 8Z" fill="#EAF2F4" stroke="#8A9AA6" stroke-width="1"/>'+plum(x,3,.45,k*.5)}).join('')+'</g>';
+  return t+'<path d="M-18 -4H18V6Q18 14 0 14Q-18 14 -18 6Z" fill="#8A949A" stroke="#5E676C" stroke-width="1.2"/><path d="M-22 -4H22" stroke="#5E676C" stroke-width="2.4"/>'+plum(-6,-6,.4,.3)+plum(6,-6,.4,.3)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#C8D6A8"/><path d="M-400 200Q0 80 300 140Q500 40 800 110Q1000 60 1200 100V-300H-400Z" fill="#B0C490"/><g id="trees"></g>';
+  // Zengwen Reservoir
+  h+='<path d="M-400 470Q0 430 220 460Q420 500 600 470Q820 440 1200 480V900H-400Z" fill="#7FB8D0"/><path d="M-400 470Q0 430 220 460Q420 500 600 470Q820 440 1200 480" stroke="#5E9AB8" stroke-width="3" fill="none"/>';
+  h+='<path d="M90 300Q150 250 200 200Q320 160 440 160Q560 170 640 240Q600 320 500 340Q400 360 290 360" stroke="#F3EBD8" stroke-width="10" fill="none"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||'#C8D6A8')+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Meiling',360,260,26,'#7A4A2E')+T('Zengwen Reservoir',420,520,18,'#2E6A80','#7FB8D0')+T('Wulong Trail',600,300,13,'#6A5E50');
+  h+='<g transform="translate(110 420)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+='<g id="past"><g id="frPast"></g>'+T('Mar–Apr: green plums',420,575,15,'#6C2024','#7FB8D0')+'</g>';
+  h+='<g id="now"><g id="frNow"></g>'+T('Dec–Jan: white blossoms',420,575,15,'#6C2024','#7FB8D0')+'</g>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+24)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+24)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+34)+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function near(x,y,w,hh){return STOPS.some(function(s){return Math.abs(s.x-x)<w&&Math.abs(s.y-y)<hh})}
+function decorate(){
+  var r=rnd(41),p='',q='';
+  for(var x=10;x<820;x+=36)for(var y=30;y<450;y+=32){
+    var cx=x+(r()-.5)*12,cy=y+(r()-.5)*10;
+    if(near(cx,cy,60,60))continue;
+    if(Math.abs(cx-360)<50&&Math.abs(cy-252)<24)continue;
+    if(Math.abs(cx-600)<44&&Math.abs(cy-296)<16)continue;
+    if(Math.abs(cx-110)<30&&Math.abs(cy-420)<30)continue;
+    if(r()<.35)continue;
+    q+=umetree(cx,cy+12,.9,'flower');p+=umetree(cx,cy+12,.9,'fruit');
+  }
+  map.querySelector('#frPast').innerHTML=p;
+  map.querySelector('#frNow').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[60,20,660,660],kick:'Ume Plum Mission',h:'Snow made of blossoms',
+   html:'<p>In <b>Nanxi</b> in eastern Tainan, <b>ume trees</b> cover a mountain called <b>Meiling</b>. In winter, white <b>plum blossoms</b> look like snow.</p><p>When the flowers fade, green <b>ume plums</b> grow in spring.</p><p class="task">Follow a <b>grower</b> from winter flowers to spring fruit. Earn a stamp at each stop!</p>',
+   after:'<p class="note">Switch between <b>flowers and plums</b> at the top right.<br>For grown-ups: Flowers usually bloom in December and January. Harvest runs from late March to late April. Check conditions before visiting. Please respect farms and never break branches.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Meiling’s name',h:'Once called Banana Hill',
+   html:'<p>During the Japanese period, farmers grew lots of <b>bananas</b> here to sell in Japan. People called it <b>Banana Hill</b>.</p><p>Later farmers switched to <b>ume trees</b>. One winter a visitor saw all the flowers and named the mountain <b>Meiling</b>, or Plum Ridge.</p><p class="note">For grown-ups: The Ministry of Agriculture reports that bananas, plums and coffee were encouraged during the Japanese period. Vice President Hsieh Tung-min renamed the mountain in 1981 after seeing the blossoms.</p>',
+   task:'Give Banana Hill its new name! Drag the <b>tiles</b> into the <b>gaps</b> to spell Mei + ling.',game:'word',stamp:['sign','New sign'],
+   win:'Meiling! Its trees fill the mountain with white flowers in winter.',
+   why:['What does “ling” mean?','It means a <b>mountain</b> or ridge. Meiling is a mountain covered in <b>ume trees</b>.'],
+   q:{t:'What was Meiling called before?',o:['Banana Hill','Pineapple Hill','Watermelon Hill'],a:0,hint:'What did people grow here during the Japanese period?',
+      e:'Yes! <b>Banana Hill</b> became <b>Meiling</b> when plum trees took over.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · December and January',h:'Here comes the cold!',
+   html:'<p>Pink <b>buds</b> dot the winter branches.</p><p>When <b>cold air</b> arrives, the news often says the mountain bursts into bloom overnight! Count the <b>five</b> round petals.</p><p class="note">For grown-ups: United Daily News described the sudden bloom. The tourism bureau posts updates as dates vary.</p>',
+   task:'Drag the <b>cold air</b> from the upper left <b>across the mountain</b> to open the flowers!',game:'cold',stamp:['ume','Full bloom'],
+   win:'The cold air blew through. White flowers everywhere, just like snow!',
+   why:['Why bloom in winter?','Many flowers like warmth. Ume blooms in the coldest part of <b>winter</b>. Cold air brings out lots of flowers at once.'],
+   q:{t:'How many petals on a plum blossom?',o:['5 petals','3 petals','10 petals'],a:0,hint:'Count the petals on a flower you opened.',
+      e:'Right! <b>Five</b> round petals.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Rain at bloom time',h:'An umbrella for flowers',
+   html:'<p>Too much <b>rain</b> when flowers open can keep fruit from growing.</p><p>One rainy year the harvest fell by 30 to 40 percent compared with the year before.</p><p class="note">For grown-ups: In 2018 CNA quoted Nanxi Farmers’ Association on a 30–40% loss after rain at bloom time. The umbrella is a game device to show how rain affects flowers.</p>',
+   task:'Drag the <b>umbrella</b> over the <b>plum blossoms</b> under the rain cloud. Keep them safe until it stops!',game:'umbrella',stamp:['umbrella','Protected'],
+   win:'The sun’s out! The flowers are safe. Little plums can grow when the petals fall.',
+   why:['Why does rain mean fewer plums?','Flowers need <b>pollen</b> to make fruit. Long rains damage flowers and make it hard for pollen to travel.']},
+  {cam:[0,0,300,225],kick:'Level 4 · Late March to late April',h:'A gentle tug',
+   html:'<p>It’s spring! Picking lasts only about 40 days, from <b>late March to late April</b>.</p><p>Unripe fruit is called <b>green plums</b>. Be gentle. An orchard stopped letting visitors pick after people <b>broke branches</b>.</p><p class="note">Follow the farmer’s instructions. <b>Never break branches</b>.</p>',
+   task:'Hold a <b>plum</b> and <b>pull down gently</b> just a little. Too hard hurts the branch! Pick <b>5</b>.',game:'gentle',stamp:['plum','Green plums'],
+   win:'Five plums and no broken branches! The farmer loves your gentle touch.',
+   why:['Why protect the branches?','A broken branch can’t <b>flower or bear fruit</b> next year. It takes years of care to grow plums.'],
+   q:{t:'How should you pick plums?',o:['Pick gently and leave branches whole','Snap off a branch','Climb up and shake the tree'],a:0,hint:'Remember the farmer’s advice.',
+      e:'Yes! <b>Pick gently</b> and <b>keep branches safe</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Plum treats',h:'What can we make?',
+   html:'<p>What you make depends on the plum’s <b>ripeness</b>.</p><p>Use <b>60–70% ripe</b> plums for <b>crunchy plums</b> or plum extract, <b>80–90% ripe</b> ones for <b>shiso plums</b> or chewy plums. Fully ripe <b>yellow plums</b> make <b>jam</b>.</p>',
+   task:'Match <b>colors</b> to <b>jars</b>. Green for crunchy plums, yellow-green for shiso plums and yellow for jam. Put <b>2 in each</b>!',game:'jars',stamp:['jar','Plum treats'],
+   win:'All six sorted! Crunchy plums, shiso plums and jam to share with the neighbors.',
+   why:['Why pickle plums?','Fresh plums are <b>sour and puckery</b>. Pickling or making jam turns them into treats.'],
+   q:{t:'What can we make with fully ripe yellow plums?',o:['Jam','crunchy plums','Nothing'],a:0,hint:'Crunchy plums need firm green fruit.',
+      e:'Yes! Ripe <b>yellow plums</b> make great <b>jam</b> and juice.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Plum chicken',h:'A warming pot of chicken',
+   html:'<p>In Meiling, try <b>plum chicken</b>. Pickled plums simmer with chicken in a sweet and tangy soup.</p><p>The chicken is in the pot. Help add <b>pickled plums</b>.</p><p class="note">For grown-ups: Nearby Wulong Trail passes many orchards with views of Zengwen Reservoir.</p>',
+   task:'Drag <b>4 pickled plums</b> from the jar into the <b>pot</b> one at a time.',game:'pot',stamp:['pot','Soup’s ready'],
+   win:'Plop, bubble, bubble! Sweet and tangy plum chicken smells delicious.',
+   why:['Why so many plum dishes here?','So many trees, so many plums! People invented <b>crunchy plums</b>, <b>plum chicken</b>, <b>jam</b> and more.'],
+   q:{t:'What goes into plum chicken?',o:['Pickled plums and chicken','Bananas and fish','Strawberries and milk'],a:0,hint:'What did you put in the pot?',
+      e:'Yes! <b>Pickled plums</b> simmer with <b>chicken</b>.'}},
+  {cam:[60,20,660,660],kick:'Mission complete',h:'From blossom to plum',
+   html:'<p>You renamed Banana Hill, brought cold air, sheltered blossoms, picked gently, made pickles and jam and cooked plum chicken. Visit Nanxi for flowers in winter and fruit in spring!</p>',game:'end'}
+];
+
+
+/* ---------- 詞卡：點粗體字看小圖（共用核心會放大縮小到圓的中間） ---------- */
+var W_SKY='#E8F0F4',W_LAND='#EEF2E2',W_WARM='#F6EEDC';
+function wHill(){return '<path d="M-100 40Q-50 -50 0 -50Q50 -50 100 40Z" fill="#8FB86A"/>'}
+function wSign(t){return '<path d="M-6 20V44M6 20V44" stroke="'+BARK+'" stroke-width="5"/><rect x="-44" y="-2" width="88" height="26" rx="3" fill="#F6EEDC" stroke="'+BARK+'" stroke-width="3"/><text y="16" font-size="13" font-weight="900" fill="#5A3A20" text-anchor="middle">'+t+'</text>'}
+var WORDS={
+  'Meiling':['A mountain in Nanxi. Ling means ridge. Ume trees cover over 300 hectares here.',wHill()+umetree(-50,30,1.4,'flower')+umetree(0,8,1.6,'flower')+umetree(50,30,1.4,'flower'),W_SKY],
+  'Banana Hill':['Meiling’s old name. During the Japanese period, people grew bananas here to sell in Japan.',wHill()+'<g transform="translate(0 -6)">'+wSign('Banana Hill')+'</g>'+'<path d="M-70 10Q-62 26 -46 22Q-60 18 -66 6Z" fill="#F2D04A" stroke="#C8A030" stroke-width="1.4"/><path d="M48 12Q56 28 72 24Q58 20 52 8Z" fill="#F2D04A" stroke="#C8A030" stroke-width="1.4"/>',W_SKY],
+  'ume trees':['These trees need years of care before their flowers give us plums.',umetree(0,0,3,'fruit'),W_LAND],
+  'plum blossoms':['Winter flowers with five round white petals. See them in Meiling from December to late January.',ume(0,0,8,1),W_SKY],
+  'buds':['Round flowers waiting to open. Plum buds are pink.','<path d="M-60 20Q0 0 60 -20" stroke="'+BARK+'" stroke-width="5" fill="none" stroke-linecap="round"/>'+ume(-36,8,4,0)+ume(0,0,4,0)+ume(36,-12,4,0),W_SKY],
+  'pollen':['Fine powder in flowers. Plum blossoms need it to make fruit.',ume(0,0,8,1)+[[-10,-14],[12,-10],[-4,12],[14,8],[-16,4]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.4" fill="#E8B830"/>'}).join(''),W_SKY],
+  'ume plums':['Fruit that grows after the flowers fade. Meiling’s harvest lasts about 40 days from late March to late April.',plum(-20,6,4,0)+plum(22,0,4.4,.2)+'<path d="M2 -28Q20 -40 34 -30Q20 -24 2 -28Z" fill="'+LEAFC+'"/>',W_LAND],
+  'green plums':['Green ume plums that aren’t fully ripe yet.',plum(0,0,7,0),W_LAND],
+  'yellow plums':['Fully ripe yellow fruit for jam and juice.',plum(0,0,7,1),W_WARM],
+  'ripeness':['How ripe a plum is helps you choose what to make.',[0,.25,.5,.75,1].map(function(r,k){return plum(-64+k*32,0,2.2,r)}).join(''),W_WARM],
+  'crunchy plums':['Pickled plums made with green fruit that’s 60–70% ripe.','<path d="M-34 -30H34V40Q34 46 28 46H-28Q-34 46 -34 40Z" fill="#E6F0E8" stroke="#8AA88E" stroke-width="3"/><rect x="-38" y="-40" width="76" height="12" rx="3" fill="'+BARK+'"/>'+[[-14,0],[12,4],[-6,26],[16,26]].map(function(p){return plum(p[0],p[1],1.6,.1)}).join(''),W_WARM],
+  'shiso plums':['Plums pickled with shiso leaves when 80–90% ripe.','<path d="M-34 -30H34V40Q34 46 28 46H-28Q-34 46 -34 40Z" fill="#E8D6E4" stroke="#A88AA0" stroke-width="3"/><rect x="-38" y="-40" width="76" height="12" rx="3" fill="'+BARK+'"/>'+[[-14,0],[12,4],[-6,26],[16,26]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="11" fill="#8A3A5A" stroke="#5A2A3A" stroke-width="1"/>'}).join(''),W_WARM],
+  'plum chicken':['A sweet and sour soup of pickled plums and chicken, popular in Meiling.','<path d="M-60 -10H60V14Q60 44 0 44Q-60 44 -60 14Z" fill="#8A6A5A" stroke="#4A3A2E" stroke-width="3"/><path d="M-70 -10H70" stroke="#4A3A2E" stroke-width="6" stroke-linecap="round"/><ellipse cy="-10" rx="56" ry="8" fill="#F2DCA0"/>'+plum(-24,-12,1.4,.6)+plum(10,-11,1.4,.6)+'<path d="M-14 -34q-4 -8 0 -16M6 -34q-4 -8 0 -16" stroke="#B8B0A8" stroke-width="2.4" fill="none" stroke-linecap="round"/>',W_WARM]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0": [["Meiling", "Meiling Nanxi Tainan"]], "6": [["Wulong Trail", "Wulong Trail Meiling"], ["Zengwen Reservoir", "Zengwen Reservoir"]]};
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-ume';
+var NOTE='For grown-ups: Map not to scale. Flowering and harvest dates vary. Check before visiting. Respect orchards and never break branches.<br>Sources: Ministry of Agriculture on Banana Hill, crops and the 1981 name change. CNA (April 3, 2018) on over 300 hectares, fourth place in production, harvest, rain and uses by ripeness. United Daily News and PTS on cold weather and bloom dates. China Times (March 14, 2026) on ending pick-your-own visits. Travel sites on plum chicken and Wulong Trail.';
+
+
+var GAMES={
+  start:function(area){
+    var art='<path d="M20 120Q80 100 150 104Q200 96 240 70" stroke="'+BARK+'" stroke-width="5" fill="none" stroke-linecap="round"/>'+ume(70,98,3,1)+ume(120,90,2.6,1)+ume(170,92,1.2,0)+ume(205,82,2.4,1)+plum(270,130,3.4,0);
+    setScene(idCard('Plums and blossoms','Meiling · Winter flowers, spring fruit',art,[['Five white petals',100,150,96,110],['Buds',176,64,170,88],['Green plums',266,76,266,104]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：把字卡拖到招牌的空格，拼出「Meiling」 */
+  word:function(area,i,l){
+    var SL=[{x:136,y:96,c:'Mei',f:null},{x:184,y:96,c:'ling',f:null}],TL=['na','ling','Hill','Mei'].map(function(c,k){return {c:c,x:70+k*60,y:154,hx:70+k*60,hy:154,in:null}}),held=null,off={x:0,y:0},done=false,n=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF0E2"><rect x="-400" y="176" width="1200" height="80" fill="#B0C490"/>'+
+      '<path d="M104 120V176M216 120V176" stroke="#7A5A3A" stroke-width="6"/><rect x="92" y="28" width="136" height="98" rx="8" fill="#F3E6CC" stroke="#7A5A3A" stroke-width="2.4"/>'+
+      '<text x="160" y="60" font-size="17" font-weight="900" fill="#9A8A7A" text-anchor="middle" font-family="Noto Serif,serif">Banana Hill</text><path d="M118 54H202" stroke="#DB2E27" stroke-width="3"/><g id="sl"></g><g id="tl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sl=svg.querySelector('#sl'),tl=svg.querySelector('#tl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function tile(t){return '<g transform="translate('+f1(t.x)+' '+f1(t.y)+')"><rect x="-21" y="-21" width="42" height="42" rx="6" fill="#fff" stroke="#BD9558" stroke-width="2"/><text y="5" font-size="16" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,serif">'+t.c+'</text></g>'}
+    function draw(){sl.innerHTML=SL.map(function(q){return q.f?'':'<rect x="'+(q.x-21)+'" y="'+(q.y-21)+'" width="42" height="42" rx="6" fill="#FFF8EC" stroke="#DB2E27" stroke-width="2" stroke-dasharray="5 4"/>'}).join('');tl.innerHTML=TL.map(tile).join('')}
+    draw();
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=null;TL.forEach(function(o){if(!o.in&&Math.abs(p.x-o.x)<24&&Math.abs(p.y-o.y)<24)held=o});if(held)off={x:p.x-held.x,y:p.y-held.y};else say(msg,'Hold a <b>tile</b> below.',1);return}
+      if(!held)return;
+      if(t==='move'){held.x=p.x-off.x;held.y=p.y-off.y;draw();return}
+      if(t==='up'){var o=held;held=null;var q=null;SL.forEach(function(s2){if(!s2.f&&Math.hypot(o.x-s2.x,o.y-s2.y)<28)q=s2});
+        if(q&&q.c===o.c){q.f=o;o.in=q;o.x=q.x;o.y=q.y;n++;bar.style.width=(n/2*100)+'%';
+          if(n>=2){done=true;say(msg,'Meiling!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},900)}else say(msg,'Right! Find the other tile.')}
+        else{o.x=o.hx;o.y=o.hy;if(q)say(msg,'Try again. Mei means <b>plum</b> and ling means <b>ridge</b>.',1)}
+        draw()}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to spell Meiling');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();SL.forEach(function(q){var o=TL.filter(function(t){return t.c===q.c})[0];q.f=o;o.in=q;o.x=q.x;o.y=q.y});n=2;done=true;draw();say(msg,l.win);quiz(area,l,function(){finish(i)})}});
+    later(function(){if(!n&&!done)say(msg,'Drag a <b>tile</b> to a <b>red dotted box</b>. Start with Mei.')},8000);
+  },
+
+  /* 第 2 關：把Cold air拖過整座Hill，plum blossoms一朵一朵開 */
+  cold:function(area,i,l){
+    var cx=40,held=false,off=0,done=false,raf=0,last=performance.now(),B=[];
+    var r=rnd(5);for(var k=0;k<14;k++)B.push({x:40+k*18+(r()-.5)*8,y:96+Math.sin(k*1.3)*16+(r()-.5)*10,o:0});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8EEF2"><rect x="-400" y="160" width="1200" height="100" fill="#B0C490"/><path d="M-20 170Q60 90 140 120Q200 70 260 110Q300 130 340 120V200H-20Z" fill="#C8D6A8"/>'+
+      '<path d="M20 150Q80 120 140 118Q200 108 300 96M80 128Q90 104 110 90M180 112Q190 90 220 80M240 104Q250 120 280 124" stroke="'+BARK+'" stroke-width="4" fill="none" stroke-linecap="round"/><g id="bd"></g><g id="cd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bd=svg.querySelector('#bd'),cd=svg.querySelector('#cd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;var n=0;
+      B.forEach(function(b){if(b.x<cx+20&&b.o<1)b.o=Math.min(1,b.o+dt*3);if(b.o>=1)n++});
+      bd.innerHTML=B.map(function(b){return b.o>0?ume(b.x,b.y,.9+b.o*1.1,1):ume(b.x,b.y,1.6,0)}).join('');
+      cd.innerHTML='<g transform="translate('+f1(cx)+' 40)"><ellipse rx="34" ry="16" fill="#CFE3F0" stroke="#8AB0C8" stroke-width="1.4"/><ellipse cx="-16" cy="5" rx="16" ry="10" fill="#BFD8EA"/><ellipse cx="16" cy="6" rx="16" ry="10" fill="#BFD8EA"/><text y="6" font-size="14" font-weight="700" fill="#2E6A80" text-anchor="middle">Cold air</text>'+[-18,0,18].map(function(x,k){return '<path d="M'+x+' 22l-6 12M'+(x+4)+' 24l-6 12" stroke="#8AB0C8" stroke-width="1.6" stroke-linecap="round" opacity="'+f1(.5+.5*Math.sin(now/150+k))+'"/>'}).join('')+'</g>';
+      if(!done){bar.style.width=f1(n/B.length*100)+'%';if(n>=B.length){done=true;say(msg,'Full bloom!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},900)}}
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){if(Math.abs(p.x-cx)<44&&p.y<80){held=true;off=p.x-cx}else say(msg,'Drag the blue <b>cold air</b> at the top to the right.',1);return}
+      if(!held)return;
+      if(t==='move'){cx=Math.max(cx,Math.min(300,p.x-off));return}
+      if(t==='up')held=false;
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to send cold air');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();cx=300}});
+    later(function(){if(cx<60&&!done)say(msg,'Hold the <b>cold air</b> at the upper left. Drag all the way <b>right</b>.')},8000);
+  },
+
+  /* 第 3 關：按住雨傘，移到淋雨的plum blossoms上面 */
+  umbrella:function(area,i,l){
+    var C=[{x:80,y:116},{x:160,y:108},{x:240,y:116}],ux=160,held=false,tgt=0,switchT=0,T=0,DUR=14,done=false,raf=0,last=performance.now(),drops=[],good=0,tot=0;
+    C.forEach(function(c){c.w=0});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E2E8EC"><rect x="-400" y="160" width="1200" height="100" fill="#B0C490"/>'+
+      '<path d="M20 150Q80 130 160 126Q240 130 300 150M80 140Q80 126 80 120M160 128V112M240 140V120" stroke="'+BARK+'" stroke-width="4" fill="none" stroke-linecap="round"/><g id="fl"></g><g id="dr"></g><g id="cl"></g><g id="um"></g><text id="tx" x="160" y="184" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle"></text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),flG=svg.querySelector('#fl'),dr=svg.querySelector('#dr'),cl=svg.querySelector('#cl'),um=svg.querySelector('#um'),tx=svg.querySelector('#tx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      if(!done){T+=dt;switchT+=dt;if(switchT>2.6){switchT=0;var nt=Math.floor(Math.random()*3);if(nt===tgt)nt=(tgt+1)%3;tgt=nt}
+        var c=C[tgt],cov=Math.abs(ux-c.x)<30;tot+=dt;if(cov)good+=dt;else c.w=Math.min(1,c.w+dt*.35);
+        for(var k=0;k<2;k++)drops.push({x:c.x-26+Math.random()*52,y:56,v:150});
+        tx.textContent=cov?'Safe!':'Wet flowers!';
+        bar.style.width=f1(Math.min(1,T/DUR)*100)+'%';
+        if(T>=DUR){done=true;tx.textContent='Rain’s over';say(msg,good/tot>.6?'Rain’s over! You kept the flowers safe.':'Rain’s over! Some got wet but most made it.');later(function(){say(msg,l.win);finish(i)},1100)}}
+      drops=drops.filter(function(d){d.y+=d.v*dt;var blocked=Math.abs(d.x-ux)<30&&d.y>66&&d.y<74;return d.y<112&&!blocked});
+      dr.innerHTML=drops.map(function(d){return '<path d="M'+f1(d.x)+' '+f1(d.y)+'l-1.5 6" stroke="#5E8EB4" stroke-width="1.6"/>'}).join('');
+      cl.innerHTML=done?'<circle cx="270" cy="34" r="14" fill="#F7D35A"/>':'<g transform="translate('+C[tgt].x+' 44)"><ellipse rx="32" ry="12" fill="#9AA6B0"/><ellipse cx="-16" cy="4" rx="16" ry="9" fill="#8C98A2"/><ellipse cx="16" cy="5" rx="16" ry="9" fill="#8C98A2"/></g>';
+      flG.innerHTML=C.map(function(c){var s2=1-c.w*.4;return ume(c.x-10,c.y,1.6*s2,1)+ume(c.x+8,c.y-6,1.5*s2,1)+ume(c.x,c.y+6,1.4*s2,1)}).join('');
+      um.innerHTML='<g transform="translate('+f1(ux)+' 70)"><path d="M-32 0Q-32 -22 0 -22Q32 -22 32 0Q24 -5 16 0Q8 -5 0 0Q-8 -5 -16 0Q-24 -5 -32 0Z" fill="#DB2E27" stroke="#9A1E1A" stroke-width="1.2"/><path d="M0 0V22Q0 26 -5 26" stroke="#5A3E2B" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>';
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(t,p){if(done||t==='hover'||t==='up')return;ux=Math.max(40,Math.min(280,p.x))});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to stop the rain');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();T=DUR;good=tot=1}});
+    later(function(){if(T<3&&!done)say(msg,'<b>Slide sideways</b> to move the umbrella under the <b>dark cloud</b>.')},5000);
+  },
+
+  /* 第 4 關：按住ume plums輕輕往下拉一點點，太用力樹枝會受傷 */
+  gentle:function(area,i,l){
+    var F=[{x:60,y:86},{x:100,y:100},{x:140,y:88},{x:180,y:102},{x:220,y:90},{x:260,y:100},{x:120,y:118}],N=5,n=0,held=null,st0=null,pull=0,done=false,raf=0,last=performance.now(),fly=[],crack=0;
+    F.forEach(function(f){f.on=1});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF1E6"><rect x="-400" y="164" width="1200" height="100" fill="#B0C490"/><path id="br" d="M-10 60Q160 40 330 62" stroke="'+BARK+'" stroke-width="7" fill="none" stroke-linecap="round"/>';
+    [[40,52],[120,46],[200,46],[280,54],[80,48],[240,50]].forEach(function(p){s+='<ellipse cx="'+p[0]+'" cy="'+(p[1]-6)+'" rx="14" ry="6" fill="'+LEAFC+'" transform="rotate(-15 '+p[0]+' '+(p[1]-6)+')"/>'});
+    s+='<g id="fr"></g><path d="M132 166H188L182 186H138Z" fill="#B88A55" stroke="#7A5530" stroke-width="1.2"/><g id="fl"></g><g id="ms"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),frG=svg.querySelector('#fr'),flG=svg.querySelector('#fl'),ms=svg.querySelector('#ms'),br=svg.querySelector('#br');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;crack=Math.max(0,crack-dt*2);
+      br.setAttribute('d','M-10 60Q160 '+f1(40+(held?pull*.6:0))+' 330 62');br.setAttribute('stroke',crack?'#C0583F':BARK);
+      frG.innerHTML=F.filter(function(f){return f.on}).map(function(f){var dy=f===held?pull:0;return '<path d="M'+f.x+' 56L'+f.x+' '+f1(f.y-8+dy)+'" stroke="#6E7A3A" stroke-width="1.6"/>'+plum(f.x,f.y+dy,1.5,0)}).join('');
+      ms.innerHTML=held?'<g transform="translate('+(held.x+20)+' '+(held.y-10)+')"><rect width="10" height="44" rx="3" fill="#EFE6D8" stroke="#BD9558"/><rect y="'+f1(44*16/48)+'" width="10" height="'+f1(44*(34-16)/48)+'" fill="#CFE3B5"/><rect x="2" y="'+f1(44*Math.min(1,pull/48)-2)+'" width="6" height="4" fill="#DB2E27"/></g>':'';
+      fly=fly.filter(function(o){o.t+=dt/.5;return o.t<1});
+      flG.innerHTML=fly.map(function(o){var q=o.t;return plum(o.x+(160-o.x)*q,o.y+(166-o.y)*q,1.5*(1-q*.4),0)}).join('');
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function take(f){f.on=0;fly.push({x:f.x,y:f.y,t:0});n++;bar.style.width=(n/N*100)+'%';
+      if(n>=N){done=true;say(msg,'All picked!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},900)}else say(msg,'A gentle tug and into the basket! Just '+(N-n)+' more.')}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=null;var bd=20;F.forEach(function(f){if(!f.on)return;var d=Math.hypot(p.x-f.x,p.y-f.y);if(d<bd){bd=d;held=f}});st0=p;pull=0;if(!held)say(msg,'Hold a <b>plum</b>.',1);return}
+      if(!held)return;
+      if(t==='move'){pull=Math.max(0,p.y-st0.y);if(pull>40){crack=1;held=null;pull=0;say(msg,'Too hard! The branch nearly broke. Pull <b>gently</b>.',1)}return}
+      if(t==='up'){var f=held;held=null;if(pull>=14&&pull<=40)take(f);else if(pull<14)say(msg,'Pull <b>a little</b> farther. Let go when the red line reaches <b>green</b>.',1);pull=0}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to gently pick a plum');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var f=F.filter(function(o){return o.on})[0];if(f)take(f)}});
+    later(function(){if(!n&&!done)say(msg,'Pull a plum down <b>a little</b>. Let go when the red line reaches green.')},8000);
+  },
+
+  /* 第 5 關：看ume plums的顏色，拖進對的罐子 */
+  jars:function(area,i,l){
+    var J=[{x:74,r:0,n:'Crunchy'},{x:160,r:.5,n:'Shiso'},{x:246,r:1,n:'Jam'}],R=[1,0,.5,0,1,.5],P=R.map(function(r,k){return {r:r,x:60+k*40,y:156,hx:60+k*40,hy:156,in:null}}),held=null,off={x:0,y:0},done=false,n=0;
+    J.forEach(function(j){j.c=0});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F3EEE4"><rect x="-400" y="172" width="1200" height="80" fill="#C9B29A"/><g id="jr"></g><g id="pl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),jr=svg.querySelector('#jr'),pl=svg.querySelector('#pl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){
+      jr.innerHTML=J.map(function(j){return '<g transform="translate('+j.x+' 76)"><path d="M-28 -30H28V34Q28 40 22 40H-22Q-28 40 -28 34Z" fill="#EAF2F4" fill-opacity=".9" stroke="#8A9AA6" stroke-width="1.6"/><rect x="-30" y="-38" width="60" height="10" rx="2" fill="#8A6A3A"/><text y="-44" font-size="15" font-weight="900" fill="#6C2024" text-anchor="middle">'+j.n+'</text>'+plum(0,-14,.9,j.r)+'</g>'}).join('');
+      pl.innerHTML=P.map(function(p){return plum(p.x,p.y,1.9,p.r)}).join('');bar.style.width=(n/6*100)+'%';
+    }
+    draw();
+    drag(svg,function(t,q){
+      if(done)return;
+      if(t==='down'){held=null;var bd=24;P.forEach(function(p){var d=Math.hypot(q.x-p.x,q.y-p.y);if(!p.in&&d<bd){bd=d;held=p}});if(held)off={x:q.x-held.x,y:q.y-held.y};else say(msg,'Hold a <b>plum</b> below.',1);return}
+      if(!held)return;
+      if(t==='move'){held.x=q.x-off.x;held.y=q.y-off.y;draw();return}
+      if(t==='up'){var p=held;held=null;var j=null;J.forEach(function(o){if(Math.abs(p.x-o.x)<32&&p.y>36&&p.y<120)j=o});
+        if(j&&j.r===p.r){p.in=j;p.x=j.x-10+j.c*20;p.y=94+(j.c?-4:0);j.c++;n++;
+          if(n>=6){done=true;draw();say(msg,'All sorted!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},900);return}
+          say(msg,['Deep green for <b>crunchy plums</b>.','Yellow-green and almost ripe for <b>shiso plums</b>.','Yellow for <b>jam</b>.'][J.indexOf(j)]+' Just '+(6-n)+' more.')}
+        else{p.x=p.hx;p.y=p.hy;if(j)say(msg,p.r===0?'<b>Deep green</b> and firm. Try <b>crunchy plums</b>.':p.r===1?'<b>Yellow</b> and ripe. Try <b>jam</b>.':'<b>Yellow-green</b> and nearly ripe. Try <b>shiso plums</b>.',1)}
+        draw()}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to sort one plum');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var p=P.filter(function(o){return !o.in})[0];if(!p)return;var j=J.filter(function(o){return o.r===p.r})[0];p.in=j;p.x=j.x-10+j.c*20;p.y=94;j.c++;n++;draw();if(n>=6){done=true;say(msg,l.win);quiz(area,l,function(){finish(i)})}}});
+    later(function(){if(!n&&!done)say(msg,'Check the <b>color</b>. Green for <b>crunchy plums</b>, yellow-green for <b>shiso plums</b>, yellow for <b>jam</b>.')},8000);
+  },
+
+  /* 第 6 關：把Pickles一顆一顆拖進鍋子 */
+  pot:function(area,i,l){
+    var P=[{x:56,y:104},{x:76,y:108},{x:60,y:126},{x:80,y:128},{x:68,y:90}],N=4,n=0,held=null,off={x:0,y:0},done=false,raf=0,last=performance.now(),t=0;
+    P.forEach(function(p){p.hx=p.x;p.hy=p.y;p.in=0});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F3EEE4"><rect x="-400" y="166" width="1200" height="80" fill="#C9B29A"/>'+
+      '<path d="M36 80H100V146Q100 154 92 154H44Q36 154 36 146Z" fill="#E8DCC0" fill-opacity=".8" stroke="#9A8A6A" stroke-width="1.6"/><rect x="32" y="72" width="72" height="10" rx="2" fill="#8A6A3A"/><text x="68" y="64" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">Pickles</text>'+
+      '<path d="M160 100H290V140Q290 160 225 160Q160 160 160 140Z" fill="#8A949A" stroke="#5E676C" stroke-width="2"/><path d="M152 100H298" stroke="#5E676C" stroke-width="4" stroke-linecap="round"/><ellipse cx="225" cy="104" rx="62" ry="8" fill="#E8D8A8"/><g id="ck"></g><g id="st"></g><path d="M170 160Q225 172 280 160" stroke="#F29A3A" stroke-width="6" fill="none" opacity=".8"/>'+
+      '<g id="pp"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pp=svg.querySelector('#pp'),stG=svg.querySelector('#st'),ck=svg.querySelector('#ck');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    ck.innerHTML='<ellipse cx="205" cy="104" rx="16" ry="5" fill="#F2E2C2"/><ellipse cx="240" cy="106" rx="14" ry="4" fill="#F2E2C2"/>';
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;t+=dt;
+      stG.innerHTML=[195,225,255].map(function(x,k){return '<path d="M'+x+' 92q-4 -8 0 -16t0 -16" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity="'+f1(.4+.3*Math.sin(t*3+k))+'"/>'}).join('');
+      pp.innerHTML=P.map(function(p){return p.in?'':plum(p.x,p.y,1.5,.55)}).join('')+P.filter(function(p){return p.in}).map(function(p,k){return plum(200+k*14,104,1.1,.55)}).join('');
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(tp,q){
+      if(done)return;
+      if(tp==='down'){held=null;var bd=28;P.forEach(function(p){var d=Math.hypot(q.x-p.x,q.y-p.y);if(!p.in&&d<bd){bd=d;held=p}});if(held)off={x:q.x-held.x,y:q.y-held.y};else say(msg,'Hold a <b>pickled plum</b> in the jar.',1);return}
+      if(!held)return;
+      if(tp==='move'){held.x=q.x-off.x;held.y=q.y-off.y;return}
+      if(tp==='up'){var p=held;held=null;if(p.x>160&&p.x<290&&p.y>70&&p.y<160){p.in=1;n++;bar.style.width=(n/N*100)+'%';
+          if(n>=N){done=true;say(msg,'All in!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},900)}else say(msg,'Plop! Just '+(N-n)+' more.')}
+        else{p.x=p.hx;p.y=p.hy;say(msg,'Drag it into the <b>pot</b> on the right.',1)}}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to add one plum');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var p=P.filter(function(o){return !o.in})[0];if(p){p.in=1;n++;bar.style.width=(n/N*100)+'%';if(n>=N){done=true;say(msg,l.win);quiz(area,l,function(){finish(i)})}}}});
+    later(function(){if(!n&&!done)say(msg,'Drag a <b>pickled plum</b> from the left jar to the steaming <b>pot</b> on the right and let go.')},8000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

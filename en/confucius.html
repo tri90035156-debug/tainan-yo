@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>School Mission · Tainan Confucius Temple</title>
+<meta name="description" content="Visit Taiwan’s first school. Find the school and temple, make room in the hall, read imperial plaques, arrive at 5 a.m. for a ceremony and count on an abacus.">
+<link rel="canonical" href="https://tainanyo.tw/en/confucius.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/confucius.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/confucius.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/confucius.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/confucius.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/confucius.html">
+<meta property="og:title" content="School Mission · Tainan Confucius Temple">
+<meta property="og:description" content="Visit Taiwan’s first school. Find the school and temple, make room in the hall, read imperial plaques, arrive at 5 a.m. for a ceremony and count on an abacus.">
+<meta property="og:image" content="https://tainanyo.tw/img/confucius.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="School Mission · Tainan Confucius Temple">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"School Mission","url":"https://tainanyo.tw/en/confucius.html","description":"Visit Taiwan’s first school. Find the school and temple, make room in the hall, read imperial plaques, arrive at 5 a.m. for a ceremony and count on an abacus.","inLanguage":"en","image":"https://tainanyo.tw/img/confucius.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/confucius.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"孔廟・林百貨（臺南市中西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"中西區"},"geo":{"@type":"GeoCoordinates","latitude":22.9905,"longitude":120.2043}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>School Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tainan Confucius Temple illustrated map"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Daily and Rite"><button type="button" data-era="now" aria-pressed="true">Daily</button><button type="button" data-era="past" aria-pressed="false">Rite</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#E8E0CC',WALL='#C8402E',WALL2='#8A2A1E',ROOF='#7A6A5A',GOLD='#D8A040',LEAF='#5E9A48',WOOD='#8A5A3A';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 紅牆Temple殿（從正面看）
+function hall(x,y,s,w){w=w||80;return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="'+(-w/2)+'" y="-34" width="'+w+'" height="34" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.4"/><path d="M'+(-w/2-12)+' -30Q'+(-w/2)+' -34 '+(-w/2+6)+' -46H'+(w/2-6)+'Q'+(w/2)+' -34 '+(w/2+12)+' -30L'+(w/2+14)+' -36Q'+(w/2)+' -38 '+(w/2-4)+' -54H'+(-w/2+4)+'Q'+(-w/2)+' -38 '+(-w/2-14)+' -36Z" fill="'+ROOF+'" stroke="#4A3A2E" stroke-width="1.2"/><rect x="-10" y="-22" width="20" height="22" fill="#5A2A1E"/></g>'}
+// 人（從旁邊看）
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-10 -13Q-11 -30 0 -32Q11 -30 10 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hat?'<path d="M-8 -44H8V-48H-8Z" fill="#3A3434"/><path d="M-14 -46H14" stroke="#3A3434" stroke-width="2"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="#3A2E28"/>';
+  return h+'</g>'}
+var ICON={
+  school:'<path d="M-11 -2L0 -10L11 -2" stroke="#fff" stroke-width="2" fill="none"/><path d="M-8 -2V9H8V-2" stroke="#fff" stroke-width="2" fill="none"/><path d="M-4 3h8" stroke="#fff" stroke-width="1.6"/>',
+  hall:'<path d="M-12 -2Q-6 -4 -4 -10H4Q6 -4 12 -2" stroke="#fff" stroke-width="2" fill="none"/><path d="M-9 -2V9H9V-2" stroke="#fff" stroke-width="2" fill="none"/>',
+  plaque:'<rect x="-11" y="-6" width="22" height="12" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M-6 0h2M-1 0h2M4 0h2" stroke="#fff" stroke-width="2"/>',
+  clock:'<circle r="10" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 0V-7M0 0L4 5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  dot:'<circle r="9" fill="none" stroke="#fff" stroke-width="2"/><circle cy="-3" r="2.6" fill="#fff"/><path d="M-4 4q4 3 8 0" stroke="#fff" stroke-width="1.6" fill="none"/>',
+  abacus:'<rect x="-11" y="-9" width="22" height="18" rx="2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M-11 -3H11" stroke="#fff" stroke-width="1.6"/><circle cx="-5" cy="-6" r="1.8" fill="#fff"/><circle cx="3" cy="2" r="1.8" fill="#fff"/><circle cx="3" cy="6" r="1.8" fill="#fff"/><circle cx="-5" cy="4" r="1.8" fill="#fff"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE0" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="168" width="1200" height="60" fill="#C8B898"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F4EEE0" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#F4EEE0" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#5A3A20" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Tainan Confucius Temple。左邊是“School」（Minglun Hall），右邊是“Temple」（Dacheng Hall），四周是紅牆和老樹。
+// “Daily」是安靜的孔Temple（地圖一開始的樣子）；“Rite」秋天Dawn，Dacheng Hall前排滿參加祭典的人
+var STOPS=[{lv:1,n:'School',x:130,y:150,k:'school'},{lv:2,n:'Hall',x:520,y:240,k:'hall'},{lv:3,n:'Plaques',x:620,y:170,k:'plaque'},{lv:4,n:'Ceremony',x:500,y:420,k:'clock'},{lv:5,n:'First lesson',x:270,y:430,k:'dot'},{lv:6,n:'School',x:240,y:270,k:'abacus'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='school')return t+'<rect x="-30" y="-10" width="60" height="20" fill="#2A2020" stroke="'+GOLD+'" stroke-width="2"/><text y="5" font-size="12" fill="'+GOLD+'" text-anchor="middle">\u5168\u81fa\u9996\u5b78</text></g>';
+  if(s.k==='hall')return t+hall(0,16,.5)+'</g>';
+  if(s.k==='plaque')return t+'<rect x="-28" y="-10" width="56" height="20" fill="#2A3A5A" stroke="'+GOLD+'" stroke-width="2"/><text y="5" font-size="11" fill="'+GOLD+'" text-anchor="middle">\u842c\u4e16\u5e2b\u8868</text></g>';
+  if(s.k==='clock')return t+'<circle r="15" fill="#FFF8EC" stroke="#5A4E48" stroke-width="2"/><path d="M0 0V-10M0 0L7 4" stroke="#2A2020" stroke-width="2.4" stroke-linecap="round"/></g>';
+  if(s.k==='dot')return t+'<circle r="14" fill="#E8B890"/><circle cy="-5" r="3" fill="#DB2E27"/><path d="M-12 -10H12V-16H-12Z" fill="#B8402E"/></g>';
+  return t+hall(0,16,.4,70)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 紅牆
+  h+='<rect x="60" y="100" width="680" height="420" fill="#F0E6D0" stroke="'+WALL+'" stroke-width="10"/><path d="M400 100V520" stroke="'+WALL+'" stroke-width="6"/>';
+  h+=T0('School',230,140)+T0('Temple',570,140);
+  h+=hall(240,300,1.2,90)+hall(520,280,1.6,110)+hall(640,420,.9);
+  [[120,460],[340,180],[700,250],[460,480],[150,350]].forEach(function(q){h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="26" fill="'+LEAF+'" opacity=".8"/>'});
+  // Daily
+  h+='<g id="now"><text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Daily: school left, temple right</text></g>';
+  // Rite
+  h+='<g id="past"><rect x="400" y="300" width="340" height="140" fill="#1E2A44" opacity=".25"/>'+[0,1,2,3,4,5].map(function(k){return person(450+k*40,380,.8,k%2?'#4A6A9A':'#C8A040',{hat:true})}).join('')+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Autumn rite: dawn at Dacheng Hall</text></g>';
+  h+='<path d="M130 150Q330 200 520 240Q580 200 620 170Q560 320 500 420Q380 440 270 430Q240 340 240 270" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Confucius Temple',420,70,26,'#6C2024');
+  h+=T('Central and Western District',420,90,14,'#8A7A70');
+  h+='<g transform="translate(760 80)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',420,640,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+  function T0(t,x,y){return '<text x="'+x+'" y="'+y+'" font-size="22" font-weight="900" fill="'+WALL2+'" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">'+t+'</text>'}
+}
+function decorate(){}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'School Mission',h:'Confucius Temple',
+   html:'<p>Tainan’s <b>Confucius Temple</b> was built in <b>1665</b> in West Central District. It was the first of its kind in Taiwan. People call it <b>Taiwan’s first school</b>.</p><p><b>Confucius</b> was a great educator over two thousand years ago; therefore, the Confucius Temple is also associated with <b>studying</b> and <b>going to school</b>.</p><p class="task">Explore the Confucius Temple with your guide, from the front gate to Minglun Hall. Earn a stamp for each level!</p>',
+   after:'<p class="note">In the upper right corner of the map, you can switch between <b>normal days and the day of the Confucius ceremony</b> to see the Confucius Temple in two different appearances.<br>The Confucius Temple is a quiet place; please speak in a lower voice and do not climb on the historic site.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · School',h:'School left, temple right',
+   html:'<p><b>It is said</b> that <b>Chen Yonghua</b> advised Koxinga’s son <b>Zheng Jing</b> to <b>erect a temple in honor of Confucius and build a school</b>. Hence, on one side of this place lies a <b>temple</b> dedicated to Confucius, and on the other side, a <b>school</b> for education – which is how it came to be called “<b>school on the left and temple on the right</b>”.</p><p>In the early years of the Qing dynasty, all elementary school students in Taiwan were required to <b>enroll</b> here, which is why it was called “Taiwan’s first school“.</p><p class="note">For grown-ups: See the Yongan Tourism Guide page (Chen Yonghua’s statue is located in this museum; it is said that he convinced Zheng Jing to “erect a sacred temple and build a school.” In the early Qing dynasty, it served as a place for children throughout Taiwan to receive education, which is why it was called Taiwan’s first school. The layout of school on the left and temple on the right has been preserved, with Minglun Hall on the left and Dacheng Hall at the center on the right). This information comes from a single type of source on the guide website.</p>',
+   task:'Drag the <b>4 cards</b> into the boxes. Studying goes on the left under School. Honoring Confucius goes on the right under Temple.',game:'sides',stamp:['school','Two sides'],
+   win:'It’s clear now! On the left is the school where people study, and on the right is the temple where people pay their respects to Confucius.',
+   why:['Who wrote the plaque for “Taiwan’s first school”?','Inside the Confucius Temple, there is an old plaque inscribed with “Taiwan’s first school”, but <b>the name of the person who wrote it is not recorded</b>, and to this day, it is still unknown who created it.'],
+   q:{t:'Why is Tainan Confucius Temple called Taiwan’s first school?',o:['Students from across Taiwan once enrolled here','Because it is the largest of all.','Because it is the latest version.'],a:0,hint:'Look at the second paragraph of the card.',
+      e:'That’s right! In the early years of the Qing dynasty, <b>all the young students from Taiwan</b> had to come here to study.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Hall',h:'A hall with an open center',
+   html:'<p>In the center of the ”temple” on the right is the <b>Dacheng Hall</b> where people pay their respects to Confucius.</p><p>The Dacheng Hall is very unique: <b>there are no columns inside the hall</b>; the thick walls and the <b>rows of beams</b> outside the walls support the roof. As a result, the interior of the hall is empty and spacious.</p><p class="note">For grown-ups: See the Yongan tourism guide page (Dacheng Hall is located in the center; there are no columns or corridors inside the hall, and its structure is supported by rows of beams located outside the thick walls, making it a unique design). This information comes from only one source, a guide website, and can be verified on-site; the idea of moving the columns outside is merely a simplified game model explanation.</p>',
+   task:'Drag both pillars out of the hall to the dashed boxes beyond the walls. The roof stays up and the floor is clear!',game:'pillar',stamp:['hall','Room to move'],
+   win:'The roof is still in good condition! The hall is now empty enough to accommodate many people standing inside.',
+   why:['Who should one worship in the Dacheng Hall?','Pay respects to <b>Confucius</b>. Confucius was a teacher who lived over two thousand years ago. He taught his students to be <b>polite</b> and <b>love reading</b>. Anyone could come and study under him (education was open to all, without discrimination).'],
+   q:{t:'What holds up the roof of Dacheng Hall?',o:['There are many columns in the hall.','Thick walls and the rows of beams outside the walls','balloon'],a:1,hint:'Let’s see where that pillar has been moved to.',
+      e:'That’s right! It is supported by <b>thick walls and the rows of beams outside the walls</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Plaques',h:'Read from right to left',
+   html:'<p>Each <b>imperial plaque</b> bears words by an emperor. Presidents have written plaques too. Dacheng Hall has Taiwan’s most complete collection. The <b>16th</b> went up in 2025.</p><p>The Kangxi Emperor called Confucius a <b>teacher for all ages</b>. The Guangxu Emperor wrote <b>Culture lives here</b>.</p><p class="note">For grown-ups: See NOWnews, November 28, 2025: “The collection of imperial plaques bestowed upon emperors and heads of state throughout history is the most complete in Taiwan: Kangxi’s ‘teacher for all ages’, Qianlong’s ‘in harmony with heaven and earth’, Guangxu’s ‘culture is rooted here’; in 2025, ‘promoting harmony and civility’ became the sixteenth plaque in the collection.” It is traditional to read ancient plaques from right to left.</p>',
+   task:'Start on the <b>right</b> and drag the tiles into place, moving left. First make <b>\u842c\u4e16\u5e2b\u8868</b>, then <b>\u65af\u6587\u5728\u8332</b>.',game:'plaque',stamp:['plaque','Plaques hung'],
+   win:'Both plaques are ready! Read them from right to left — \u842c\u4e16\u5e2b\u8868 and \u65af\u6587\u5728\u8332.',
+   why:['What does “teacher for all ages” mean?','The first two characters mean many generations. The last two mean a teacher to learn from. Confucius is <b>a great teacher in every age</b>.'],
+   q:{t:'Which way do you read an old plaque?',o:['From left to right','From bottom to top','From right to left'],a:2,hint:'Which side did you put \u842c on?',
+      e:'That’s right! The ancient plaque should be read <b>from right to left</b>.'}},
+  {cam:[0,0,300,225],era:'past',kick:'Level 4 · Ceremony',h:'A ceremony at 5 a.m.',
+   html:'<p>For over three hundred years, the Confucius Temple has held the <b>Confucius ceremony</b> once each in <b>spring</b> and <b>autumn</b>. The ceremony in autumn usually takes place on <b>September 28th</b> (Confucius’ birthday), starting at <b>5 a.m.</b> before dawn.</p><p>The ceremony was conducted in accordance with ancient traditions and lasted for about one hour. Those attending were not allowed to wear shorts or slippers.</p><p class="note">For grown-ups: Reference: Fan News, September 26, 2019. “For over 300 years, the Tainan Confucius Temple has held two ceremonies every year in spring and autumn. The 2019 autumn ceremony was held at 5 a.m. on September 28 in the Dacheng Hall to commemorate Confucius’ birthday. The ceremony lasted about one hour, and it was prohibited to wear shorts or slippers. The specific dates each year are subject to the announcements of the Confucius Temple Culture Foundation.”</p>',
+   task:'Time to get up early! Set the clock to <b>5 a.m.</b> Drag the short hand to 5 and the long hand to 12.',game:'clock',stamp:['clock','5 a.m.'],
+   win:'At 5 a.m., the drums sounded, and the Confucius ceremony began.',
+   why:['Why is the Confucius ceremony held on September 28th?','September 28th is <b>Confucius’ birthday</b> and also <b>Taiwan’s Teachers’ Day</b>. On this day, we should express our gratitude to Confucius as well as to the teachers who have taught us.'],
+   q:{t:'What time does the autumn ceremony for Confucius usually start?',o:['9 p.m.','12 o’clock noon','5 a.m.'],a:2,hint:'Look at the clock you just dialed.',
+      e:'That’s right! It starts <b>at 5 a.m.</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · First lesson',h:'A red dot and a scholar’s hat',
+   html:'<p>The Confucius Temple Culture Festival includes a ritual called “<b>Enlightenment Ceremony</b>“. For new students entering <b>first grade of primary school</b>, a little bit of <b>cinnabar</b> is applied to their foreheads in this ceremony, which is known as “<b>Cinnabar for Wisdom</b>“. This is done to bless them with intelligence and a love for reading, after which they are presented with the <b>top scholar’s hat</b>.</p><p class="note">For grown-ups: See Fan News, September 26, 2019: (“Enlightenment Ceremony – Cinnabar for Wisdom” during the Confucius Temple Culture Festival: The mayor applied cinnabar on the foreheads of first-grade students and presented them with top scholar’s hats; applications are limited in number.) Applying cinnabar on the forehead is merely a simplified game model; whether the event is held annually and how to apply are subject to the announcements of the Confucius Temple Culture Foundation.</p>',
+   task:'The child is a little nervous and keeps moving. Tap the red dashed circle in the middle of the forehead with the brush!',game:'dot',stamp:['dot','Red dot'],
+   win:'Apply some cinnabar and put on the top scholar’s hat! Wish you a happy time at school and greater wisdom in the future.',
+   why:['What is a “top scorer” or “champion”?','In ancient times, scholars had to take examinations, and those who came in <b>first place</b> were called “top scholars”. Wearing a top scholar’s hat was a way to wish children success in their studies.'],
+   q:{t:'What do people wish for first graders when they dab cinnabar on their foreheads?',o:['He is very tall.','Become smarter and love reading books','Run very fast.'],a:1,hint:'Look at the card.',
+      e:'That’s right! Wish them <b>to become smarter and to love reading</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Minglun Hall',h:'Try the abacus',
+   html:'<p>In the left section, the center of the character “xué” represents the <b>Minglun Hall</b>, which was used for studying and holding classes in the past.</p><p>In ancient times, scholars were required to study the <b>Six Arts</b>: <b>Rites</b> (etiquette), <b>Music</b>, <b>Archery</b>, <b>Charioteering</b>, <b>Calligraphy</b>, and <b>Mathematics</b>. The Confucius Temple Cultural Festival also provides children with the opportunity to experience these Six Arts.</p><p class="note">For grown-ups: See the Yongan tourism guide page (which focuses on Minglun Hall) and Fan Xinwen dated 2019-09-26 (“Confucius Temple Culture Festival: ‘The Sacred Rites of Confucianism and the Six Arts’ – Learning Rituals, Music, Archery, Charioteering, Calligraphy, and Mathematics”). Using the abacus to experience the concept of “mathematics” is part of the game illustration.</p>',
+   task:'Try arithmetic, one of the <b>Six Arts</b>! Use the <b>abacus</b> to show <b>1665</b>, the year the temple was built. Tap beads toward the middle bar. Each upper bead is worth 5 and each lower bead is worth 1.',game:'abacus',stamp:['abacus','1665'],
+   win:'That’s right, 1665! The Tainan Confucius Temple was built in that very year.',
+   why:['What does “Minglun” in Minglun Hall mean?','“Lun” refers to the principles governing how people should interact with each other—such as showing respect for one’s parents or honoring one’s teachers. “Understanding Lun” means <b>learning how to get along well with others</b>.'],
+   q:{t:'Which was <b>not</b> one of the Six Arts?',o:['archery','Writing','Playing video games'],a:2,hint:'Rites, music, archery, charioteering, calligraphy, and mathematics.',
+      e:'Right! The Six Arts didn’t include <b>video games</b>.'}},
+  {cam:[40,-40,740,740],kick:'Mission complete',h:'Confucius Temple',
+   html:'<p>You’ve arranged the school on the left and temple on the right, moved the columns of the Dacheng Hall outside the wall, arranged the two imperial plaques from right to left, set the time for the Confucius ceremony at 5 a.m., applied cinnabar to the faces of the freshmen in the first grade, and even used the abacus to calculate the number 1,665. Now, let’s take a quiet walk around Taiwan’s first school!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字看小圖（共用核心會放大縮小到圓的中間） ---------- */
+var W_SKY='#E6F0F2',W_LAND='#F4EEE0',W_WARM='#F6E2DA';
+// 小朋友的臉（First lesson大典），hat：戴top scholar’s hat，dot：額頭有cinnabar
+function wKid(hat,dot){return '<path d="M-40 70Q-40 46 0 44Q40 46 40 70Z" fill="#4A86B8"/><circle r="40" fill="#F0C8A0"/><path d="M-40 -8Q-36 -46 0 -44Q36 -46 40 -8Q20 -30 0 -28Q-20 -30 -40 -8Z" fill="#2A2020"/><path d="M-20 -8h10M10 -8h10" stroke="#2A2020" stroke-width="2.4" stroke-linecap="round"/><circle cx="-15" cy="2" r="3" fill="#2A2020"/><circle cx="15" cy="2" r="3" fill="#2A2020"/><path d="M-8 18q8 6 16 0" stroke="#A8504A" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+  (dot?'<circle cy="-18" r="5" fill="#DB2E27"/>':'')+(hat?'<path d="M-30 -40H30L24 -62H-24Z" fill="#B8402E" stroke="#7A2418" stroke-width="1.4"/><path d="M-44 -50H-30M30 -50H44" stroke="#2A2020" stroke-width="4" stroke-linecap="round"/><circle cy="-52" r="5" fill="'+GOLD+'"/>':'')}
+// 匾：底色、字
+function wBian(t,bg,w){w=w||110;return '<rect x="'+(-w/2)+'" y="-20" width="'+w+'" height="40" rx="3" fill="'+bg+'" stroke="'+GOLD+'" stroke-width="4"/><text y="9" font-size="24" font-weight="900" fill="'+GOLD+'" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">'+t+'</text>'}
+var WORDS={
+  'Taiwan’s first school':['In the early years of the Qing dynasty, all elementary school students in Taiwan were required to attend school at the Confucius Temple in Tainan, which is why it was called Taiwan’s first school. The name of the person who inscribed this old plaque is unknown.',wBian('\u5168\u81fa\u9996\u5b78','#2A2020',130)+hall(0,90,1.1,90),W_LAND],
+  'Confucius':['A great teacher who was highly skilled at education over two thousand years ago. The Confucius Temple is the place where people pay their respects to Confucius.',person(0,60,2.4,'#8A5A3A',{hat:1}),W_WARM],
+  'Chen Yonghua':['It is said that he was the one who advised Koxinga’s son, Zheng Jing, to “erect a Confucius Temple and establish a school,” which led to the establishment of the Tainan Confucius Temple.',person(0,60,2.4,'#4A5A7A',{hat:1}),W_WARM],
+  'school on the left and temple on the right':['On one side of the Confucius Temple is the “Xue” (Minglun Hall) where studies are conducted, and on the other side is the “Temple” (Dacheng Hall) where sacrifices are offered to Confucius.',hall(-38,46,1,58)+hall(38,46,1,58)+'<text x="-38" y="-16" font-size="30" font-weight="900" fill="'+WALL2+'" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">School</text><text x="38" y="-16" font-size="30" font-weight="900" fill="'+WALL2+'" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">Temple</text>',W_LAND],
+  'Dacheng Hall':['In the center of the “Temple” area on the right side of the Confucius Temple, lies the main hall where people pay their respects to Confucius.',hall(0,40,1.8,90),W_SKY],
+  'rows of beams':['The wood outside the walls of Dacheng Hall serves to support the roof. Relying on the thick walls and rows of beams, no columns are needed inside the hall.','<path d="M-110 -40Q-50 -44 -30 -70H30Q50 -44 110 -40L116 -48Q60 -52 40 -78H-40Q-60 -52 -116 -48Z" fill="'+ROOF+'" stroke="#4A3A2E" stroke-width="1.4"/><rect x="-88" y="-40" width="176" height="8" fill="'+GOLD+'"/><rect x="-88" y="-32" width="16" height="88" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.4"/><rect x="72" y="-32" width="16" height="88" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.4"/><path d="M-116 56L-82 -30M116 56L82 -30" stroke="'+WOOD+'" stroke-width="9" stroke-linecap="round"/>',W_SKY],
+  'imperial plaque':['Imperial plaques written by emperors and presidents. The imperial plaque of the Tainan Confucius Temple is the most well-preserved one in all of Taiwan; the 16th such plaque was hung there in 2025.','<g transform="translate(0 -26)">'+wBian('\u8868\u5e2b\u4e16\u842c','#2A3A5A')+'</g><g transform="translate(0 26)">'+wBian('\u8332\u5728\u6587\u65af','#2A3A5A')+'</g>',W_LAND],
+  'teacher for all ages':['A plaque written by Emperor Kangxi. Its meaning is: Confucius is an eternal and excellent teacher. In ancient times, plaques were read from right to left.',wBian('\u8868\u5e2b\u4e16\u842c','#2A3A5A'),W_LAND],
+  'Confucius ceremony':['The ceremony in honor of Confucius is held twice a year in Tainan’s Confucius Temple: once in spring and once in autumn. The autumn ceremony usually begins at 5 a.m. on September 28th.',hall(0,10,1.2,100)+[-60,-30,0,30,60].map(function(x,k){return person(x,70,.9,k%2?'#4A6A9A':'#C8A040',{hat:true})}).join(''),W_SKY],
+  'cinnabar':['Something red in color. During the enlightenment ceremony, it is applied to the foreheads of new first-year students, and this is called ”cinnabar enlightenment”, symbolizing good wishes for their intelligence and a love of reading.',wKid(0,1),W_WARM],
+  'top scholar’s hat':['The cap given to first-year junior high students as a symbol of enlightenment. In ancient times, the person who ranked first in an examination was called a ”zhuangyuan”.',wKid(1,1),W_WARM],
+  'Minglun Hall':['To the left of the Confucius Temple lies the “Learning Center,” which was formerly used for studying and attending classes.',hall(0,40,1.6,90),W_LAND],
+  'Six Arts':['In ancient times, there were six skills that scholars were required to master: rites, music, archery, charioteering, calligraphy, and mathematics.','<g font-size="24" font-weight="900" fill="'+WALL2+'" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">'+['ritual','music','shoot','imperial','book','number'].map(function(c,k){var x=(k%3-1)*54,y=k<3?-26:26;return '<circle cx="'+x+'" cy="'+y+'" r="25" fill="#FFF8EC" stroke="'+GOLD+'" stroke-width="2"/><text x="'+x+'" y="'+(y+8)+'">'+c+'</text>'}).join('')+'</g>',W_WARM],
+  'abacus':['A tool used in ancient times for performing calculations. The bead on the upper horizontal bar represented the number 5, while the bead on the lower one represented the number 1.','<rect x="-94" y="-70" width="188" height="140" rx="6" fill="#E8D4B0" stroke="'+WOOD+'" stroke-width="6"/><path d="M-94 -28H94" stroke="'+WOOD+'" stroke-width="5"/>'+[-60,-20,20,60].map(function(x){var h='<path d="M'+x+' -66V66" stroke="#8A6A4A" stroke-width="2.4"/><ellipse cx="'+x+'" cy="-54" rx="15" ry="7" fill="#8A5A3A" stroke="#4A2A1A" stroke-width="1.2"/>';for(var j=0;j<4;j++)h+='<ellipse cx="'+x+'" cy="'+(10+j*14)+'" rx="15" ry="7" fill="#8A5A3A" stroke="#4A2A1A" stroke-width="1.2"/>';return h}).join(''),W_LAND]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Tainan Confucius Temple","Tainan Confucius Temple"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在“減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-confucius';
+var NOTE='For grown-ups: The Tainan Confucius Temple is located in the West Central District; it is a quiet place where people should speak in a low voice and are not allowed to climb on the historic site. The autumn memorial ceremonies are usually held on the early morning of September 28th. Registration is required for the opening ceremony of the Confucius Temple Culture Festival, and the details are announced annually by the Confucius Temple Culture Foundation.<br>Sources: NOWnews, November 28, 2025: (Established in 1665, it is Taiwan’s first Confucius temple, Taiwan’s first school, and boasts the most complete imperial plaque in Taiwan – the inscription “teacher for all ages”); Yongan Tourism Guide Page: (Chen Yonghua convinced Zheng Jingli to use the temple to establish a school; the plaque stating “Taiwan’s first school” has no signature; in the early Qing dynasty, students from across Taiwan came here to study; the layout features a school on the left and a temple on the right, with the Minglun Hall and Dacheng Hall having rows of beams supporting the exterior walls); Fann News, September 26, 2019: (Two annual ceremonies are held in spring and autumn; the autumn ceremony in Dacheng Hall takes about an hour and begins at 5 a.m. on September 28; shorts and slippers are not allowed; the enlightenment ceremony includes cinnabar ceremonies to symbolize wisdom and the top scholar’s hat is also used). Card classification, moving the pillars, word cards, clocks, determining the position for applying cinnabar, and using the abacus—all these are simplified for the game. Maps are schematic representations and do not reflect actual proportions.';
+
+
+var GAMES={
+  start:function(area){
+    var art=hall(110,168,1.3,90)+hall(232,168,1.1,70)+'<rect x="130" y="40" width="64" height="22" fill="#2A2020" stroke="'+GOLD+'" stroke-width="2"/><text x="162" y="56" font-size="13" font-weight="700" fill="'+GOLD+'" text-anchor="middle">\u5168\u81fa\u9996\u5b78</text>';
+    setScene(idCard('Confucius Temple','Taiwan’s first of its kind',art,[['Plaque',72,46,130,52],['Hall',70,98,100,120],['School',264,96,236,130]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：4 張卡拖到左邊“School」或右邊“Temple」 */
+  sides:function(area,i,l){
+    var CD=[{t:'Minglun',s:'Study',side:0},{t:'Dacheng',s:'Honor him',side:1},{t:'School',s:'Chen said',side:0},{t:'Temple',s:'Chen said',side:1}];
+    [76,236,156,316].forEach(function(x,k){CD[k].hx=x-38;CD[k].hy=164;CD[k].x=CD[k].hx;CD[k].y=CD[k].hy;CD[k].on=false});
+    var hold=null,off=null,done=false,put=[[],[]];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE0"><rect x="-400" y="182" width="1200" height="60" fill="#C8B898"/>'+
+      '<rect x="14" y="16" width="136" height="120" rx="8" fill="#EFE6D2" stroke="'+WALL2+'" stroke-width="2"/><rect x="170" y="16" width="136" height="120" rx="8" fill="#F6E2DA" stroke="'+WALL2+'" stroke-width="2"/>'+
+      '<text x="82" y="44" font-size="22" font-weight="900" fill="'+WALL2+'" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">School</text><text x="82" y="62" font-size="12" fill="#5A4E48" text-anchor="middle">Left: study</text>'+
+      '<text x="238" y="44" font-size="22" font-weight="900" fill="'+WALL2+'" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">Temple</text><text x="238" y="62" font-size="12" fill="#5A4E48" text-anchor="middle">Right: honor Confucius</text><g id="cd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cdE=svg.querySelector('#cd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function card(c){return '<g transform="translate('+f1(c.x)+' '+f1(c.y)+')"><rect x="-34" y="-15" width="68" height="30" rx="6" fill="#fff" stroke="'+(c.on?'#3F6B2E':'#BD9558')+'" stroke-width="1.8"/><text y="0" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">'+c.t+'</text><text y="12" font-size="10" fill="#8A7A70" text-anchor="middle">'+c.s+'</text></g>'}
+    function draw(){cdE.innerHTML=CD.map(card).join('');bar.style.width=(done?100:CD.filter(function(c){return c.on}).length/4*90)+'%'}
+    draw();
+    function drop(c){var side=c.x<160?0:1;if(c.y>140){c.x=c.hx;c.y=c.hy;draw();say(msg,'Drag it into the ”<b>School</b>” or ”<b>Temple</b>” box above.',1);return}
+      if(side!==c.side){c.x=c.hx;c.y=c.hy;draw();say(msg,c.side?'“'+c.t+'” belongs under <b>Temple</b>. It’s about honoring Confucius.':'“'+c.t+'” belongs under <b>School</b>. It’s about studying.',1);return}
+      c.on=true;put[side].push(c);c.x=side?238:82;c.y=86+(put[side].length-1)*34;draw();
+      if(CD.every(function(q){return q.on})){done=true;draw();lvDone(area,i,l,msg,'The school and the temple have been clearly separated!');return}
+      say(msg,'Placed in the correct position!')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){hold=null;CD.forEach(function(c){if(!c.on&&Math.abs(p.x-c.x)<36&&Math.abs(p.y-c.y)<18)hold=c});if(hold)off={x:p.x-hold.x,y:p.y-hold.y};else say(msg,'Hold down the <b>card</b> below.',1);return}
+      if(t==='move'&&hold){hold.x=p.x-off.x;hold.y=p.y-off.y;draw();return}
+      if(t==='up'&&hold){var c=hold;hold=null;drop(c)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to place a card.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var c=CD.filter(function(q){return !q.on})[0];c.x=c.side?238:82;c.y=90;drop(c)}});
+    later(function(){if(!CD.some(function(c){return c.on}))say(msg,'“Minglun Hall” is where the classes are held. Drag it to “<b>Study</b>” on the left.')},6000);
+  },
+
+  /* 第 2 關：把Dacheng Hall裡的 2 根柱子拖到牆外，變成rows of beams */
+  pillar:function(area,i,l){
+    var P=[{x:126,hx:126,sx:44,on:false},{x:194,hx:194,sx:276,on:false}],hold=null,off=null,done=false,PY=[66,160];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE0"><rect x="-400" y="160" width="1200" height="60" fill="#C8B898"/>'+
+      '<path d="M40 64Q100 60 120 36H200Q220 60 280 64L286 56Q230 52 210 26H110Q90 52 34 56Z" fill="'+ROOF+'" stroke="#4A3A2E" stroke-width="1.4"/><rect x="62" y="64" width="196" height="8" fill="'+GOLD+'"/>'+
+      '<rect x="62" y="72" width="16" height="88" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.4"/><rect x="242" y="72" width="16" height="88" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.4"/>'+
+      '<g id="sl"></g><g id="pp"></g><g id="pl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sl=svg.querySelector('#sl'),pp=svg.querySelector('#pp'),pl=svg.querySelector('#pl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){sl.innerHTML=P.map(function(q){return q.on?'<path d="M'+q.sx+' 160L'+(q.sx<160?70:250)+' 74" stroke="'+WOOD+'" stroke-width="9" stroke-linecap="round"/>':'<rect x="'+(q.sx-12)+'" y="72" width="24" height="88" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/><text x="'+q.sx+'" y="182" font-size="12" font-weight="700" fill="#DB2E27" text-anchor="middle">Beams</text>'}).join('');
+      pl.innerHTML=P.map(function(q){return q.on?'':'<rect x="'+f1(q.x-7)+'" y="72" width="14" height="88" fill="#9A2A1E" stroke="#5A1A10" stroke-width="1.4"/>'}).join('');
+      pp.innerHTML=done?[0,1,2,3,4].map(function(k){return person(104+k*28,160,.6,k%2?'#4A86B8':'#C85A3A')}).join(''):'';
+      bar.style.width=(done?100:P.filter(function(q){return q.on}).length/2*90)+'%'}
+    draw();
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){hold=null;P.forEach(function(q){if(!q.on&&Math.abs(p.x-q.x)<22&&p.y>66&&p.y<164)hold=q});if(hold)off=p.x-hold.x;else say(msg,'Hold down the red <b>column</b> inside the hall and drag it to the side.',1);return}
+      if(t==='move'&&hold){hold.x=clamp(p.x-off,20,300);draw();return}
+      if(t==='up'&&hold){var q=hold;hold=null;var best=null;P.forEach(function(o){if(!o.on&&Math.abs(q.x-o.sx)<24)best=o});
+        if(best&&best!==q&&!q.on){var tmp=q.sx;q.sx=best.sx;best.sx=tmp}
+        if(Math.abs(q.x-q.sx)<24){q.on=true;draw();if(P.every(function(o){return o.on})){done=true;draw();lvDone(area,i,l,msg,'The hall is now empty!')}else say(msg,'They have been turned into rows of beams, but the roof is still in good condition! Let’s move another one over.')}
+        else{q.x=q.hx;draw();say(msg,'Drag the red dotted line to <b>outside</b> the wall.',1)}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to move a pillar.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var q=P.filter(function(o){return !o.on})[0];q.on=true;draw();if(P.every(function(o){return o.on})){done=true;draw();lvDone(area,i,l,msg,'The hall is now empty!')}}});
+    later(function(){if(!P.some(function(q){return q.on}))say(msg,'Hold down the <b>column</b> on the left and drag it to the dashed line outside the left wall.')},6000);
+  },
+
+  /* 第 3 關：字卡拖到匾上，From right to left排出“teacher for all ages」“\u65af\u6587\u5728\u8332」 */
+  plaque:function(area,i,l){
+    var BIAN_WORDS=['\u842c\u4e16\u5e2b\u8868','\u65af\u6587\u5728\u8332'],w=0,SX=[100,140,180,220],SY=52,slot=[null,null,null,null],T=[],hold=null,off=null,done=false,busy=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE0"><rect x="-400" y="182" width="1200" height="60" fill="#C8B898"/>'+
+      '<rect x="74" y="28" width="172" height="48" rx="4" fill="#2A3A5A" stroke="'+GOLD+'" stroke-width="4"/><path d="M74 28L60 18M246 28L260 18" stroke="'+GOLD+'" stroke-width="3"/>'+
+      '<path d="M236 94H84" stroke="#DB2E27" stroke-width="2"/><path d="M90 88L82 94L90 100" stroke="#DB2E27" stroke-width="2" fill="none"/><text x="160" y="112" font-size="13" font-weight="700" fill="#DB2E27" text-anchor="middle">Start at the right</text><g id="sl"></g><g id="tl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sl=svg.querySelector('#sl'),tl=svg.querySelector('#tl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function deal(){var chs=BIAN_WORDS[w].split(''),ord=[2,0,3,1];slot=[null,null,null,null];T=ord.map(function(k,j){return {c:chs[k],hx:64+j*64,hy:154,x:64+j*64,y:154,at:-1}})}
+    function tile(t){return '<g transform="translate('+f1(t.x)+' '+f1(t.y)+')"><rect x="-17" y="-17" width="34" height="34" rx="4" fill="'+(t.at>=0?'transparent':'#FFF8EC')+'" stroke="'+(t.at>=0?'none':'#BD9558')+'" stroke-width="1.8"/><text y="9" font-size="24" font-weight="900" fill="'+(t.at>=0?GOLD:'#2A2020')+'" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">'+t.c+'</text></g>'}
+    function draw(){sl.innerHTML=SX.map(function(x,k){return slot[k]?'':'<rect x="'+(x-16)+'" y="'+(SY-16)+'" width="32" height="32" rx="3" fill="none" stroke="'+GOLD+'" stroke-width="1.4" stroke-dasharray="3 3"/>'}).join('');
+      tl.innerHTML=T.map(tile).join('');bar.style.width=(done?100:(w*4+T.filter(function(t){return t.at>=0}).length)/8*90)+'%'}
+    deal();draw();
+    function check(){if(slot.some(function(v){return !v}))return;var rtl=slot.map(function(t){return t.c}).reverse().join(''),ltr=slot.map(function(t){return t.c}).join('');
+      if(rtl===BIAN_WORDS[w]){if(w===0){busy=true;say(msg,'\u842c\u4e16\u5e2b\u8868 is done! Now make <b>\u65af\u6587\u5728\u8332</b>.');wait(function(){w=1;deal();busy=false;draw()},reduce?200:1300)}else{done=true;draw();lvDone(area,i,l,msg,'Both plaques have been arranged in place!')}return}
+      say(msg,ltr===BIAN_WORDS[w]?'It is read from <b>the left</b> to the right! In ancient times, plaques were written starting from the <b>right side</b>, with the first character placed on the far right.':'Try again. Start on the <b>right</b> with “'+BIAN_WORDS[w].charAt(0)+'”.',1);
+      busy=true;wait(function(){T.forEach(function(t){t.at=-1;t.x=t.hx;t.y=t.hy});slot=[null,null,null,null];busy=false;draw()},reduce?200:1400)}
+    drag(svg,function(tt,p){if(done||busy)return;
+      if(tt==='down'){hold=null;T.forEach(function(t){if(Math.abs(p.x-t.x)<20&&Math.abs(p.y-t.y)<20)hold=t});if(hold){if(hold.at>=0){slot[hold.at]=null;hold.at=-1}off={x:p.x-hold.x,y:p.y-hold.y}}else say(msg,'Hold down the <b>tab below</b>.',1);return}
+      if(tt==='move'&&hold){hold.x=p.x-off.x;hold.y=p.y-off.y;draw();return}
+      if(tt==='up'&&hold){var t=hold;hold=null;var best=24,k=-1;SX.forEach(function(x,j){if(slot[j])return;var d=Math.hypot(t.x-x,t.y-SY);if(d<best){best=d;k=j}});
+        if(k<0){t.x=t.hx;t.y=t.hy;draw();return}t.at=k;slot[k]=t;t.x=SX[k];t.y=SY;draw();check()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to hang one plaque.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!busy){e.preventDefault();var chs=BIAN_WORDS[w].split('');T.forEach(function(t){var k=3-chs.indexOf(t.c);t.at=k;slot[k]=t;t.x=SX[k];t.y=SY});draw();check()}});
+    later(function(){if(!T.some(function(t){return t.at>=0}))say(msg,'Place <b>\u842c</b> at the far <b>right</b>.')},6000);
+  },
+
+  /* 第 4 關：撥時鐘的短針、長針到 5 點整 */
+  clock:function(area,i,l){
+    var C={x:160,y:96},R=66,H=240,M=180,hold=null,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#2A3450"><rect x="-400" y="168" width="1200" height="60" fill="#3A3434"/><circle cx="40" cy="30" r="2" fill="#fff"/><circle cx="280" cy="40" r="2" fill="#fff"/><circle cx="260" cy="150" r="1.6" fill="#fff"/>'+
+      '<circle cx="'+C.x+'" cy="'+C.y+'" r="'+R+'" fill="#FFF8EC" stroke="'+GOLD+'" stroke-width="4"/>'+
+      [1,2,3,4,5,6,7,8,9,10,11,12].map(function(n){var a=(n*30-90)*Math.PI/180;return '<text x="'+f1(C.x+Math.cos(a)*(R-14))+'" y="'+f1(C.y+Math.sin(a)*(R-14)+5)+'" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">'+n+'</text>'}).join('')+
+      '<g id="hd"></g><text x="40" y="160" font-size="13" font-weight="700" fill="#E8E0CC" text-anchor="middle">Dawn</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function tip(a,L){var r=(a-90)*Math.PI/180;return {x:C.x+Math.cos(r)*L,y:C.y+Math.sin(r)*L}}
+    function draw(){var h=tip(H,36),m=tip(M,54);
+      hd.innerHTML='<path d="M'+C.x+' '+C.y+'L'+f1(m.x)+' '+f1(m.y)+'" stroke="#4A6A9A" stroke-width="5" stroke-linecap="round"/><path d="M'+C.x+' '+C.y+'L'+f1(h.x)+' '+f1(h.y)+'" stroke="#DB2E27" stroke-width="8" stroke-linecap="round"/><circle cx="'+C.x+'" cy="'+C.y+'" r="6" fill="#2A2020"/>'+
+        '<circle cx="'+f1(h.x)+'" cy="'+f1(h.y)+'" r="9" fill="#DB2E27" opacity=".35"/><circle cx="'+f1(m.x)+'" cy="'+f1(m.y)+'" r="9" fill="#4A6A9A" opacity=".35"/>';
+      bar.style.width=(done?100:0)+'%'}
+    draw();
+    function ang(p){var a=Math.atan2(p.y-C.y,p.x-C.x)*180/Math.PI+90;return (a+360)%360}
+    function diff(a,b){var d=Math.abs(a-b)%360;return Math.min(d,360-d)}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var dh=dist(p,tip(H,36)),dm=dist(p,tip(M,54));if(Math.min(dh,dm)>26&&dist(p,C)>R){say(msg,'Hold down the <b>pointer</b> of the clock and drag it to rotate.',1);return}hold=dh<dm?'h':'m';return}
+      if(t==='move'&&hold){if(hold==='h')H=ang(p);else M=ang(p);draw();return}
+      if(t==='up'&&hold){hold=null;var okH=diff(H,150)<14,okM=diff(M,0)<14;
+        if(okH&&okM){H=150;M=0;done=true;draw();lvDone(area,i,l,msg,'At exactly 5 o’clock in the morning!');return}
+        say(msg,okH?'The short hand should be pointing at <b>12</b>; the <b>long hand</b> must also be aligned with <b>12</b>.':okM?'The long hand should be pointing at <b>5</b>, while the <b>short hand</b> (red in color and shorter in length) should also be aligned with this number.':'At 5 o’clock sharp: the red <b>short hand</b> points to <b>5</b>, while the blue <b>long hand</b> points to <b>12</b>.',!(okH||okM))}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to set the clock to five.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();H=150;M=0;done=true;draw();lvDone(area,i,l,msg,'At exactly 5 o’clock in the morning!')}});
+    later(function(){if(!done)say(msg,'Hold down the tip of the red <b>short hand</b> and turn it to <b>5</b>.')},6000);
+  },
+
+  /* 第 5 關：小朋友頭會動，用毛筆點額頭中間 */
+  dot:function(area,i,l){
+    var t=0,done=false,F={x:150,y:104},miss=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE0"><rect x="-400" y="176" width="1200" height="60" fill="#C8B898"/><g id="kid"></g><g id="br"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),kid=svg.querySelector('#kid'),br=svg.querySelector('#br');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function face(){return {x:F.x+(done?0:Math.sin(t*1.6)*12),y:F.y+(done?0:Math.sin(t*2.3)*5)}}
+    function draw(){var f=face(),tg={x:f.x,y:f.y-18};
+      kid.innerHTML='<path d="M'+f1(f.x-40)+' 176Q'+f1(f.x-40)+' '+f1(f.y+48)+' '+f1(f.x)+' '+f1(f.y+46)+'Q'+f1(f.x+40)+' '+f1(f.y+48)+' '+f1(f.x+40)+' 176Z" fill="#4A86B8"/>'+
+        '<circle cx="'+f1(f.x)+'" cy="'+f1(f.y)+'" r="40" fill="#F0C8A0"/><path d="M'+f1(f.x-40)+' '+f1(f.y-8)+'Q'+f1(f.x-36)+' '+f1(f.y-46)+' '+f1(f.x)+' '+f1(f.y-44)+'Q'+f1(f.x+36)+' '+f1(f.y-46)+' '+f1(f.x+40)+' '+f1(f.y-8)+'Q'+f1(f.x+20)+' '+f1(f.y-30)+' '+f1(f.x)+' '+f1(f.y-28)+'Q'+f1(f.x-20)+' '+f1(f.y-30)+' '+f1(f.x-40)+' '+f1(f.y-8)+'Z" fill="#2A2020"/>'+
+        '<path d="M'+f1(f.x-20)+' '+f1(f.y-8)+'h10M'+f1(f.x+10)+' '+f1(f.y-8)+'h10" stroke="#2A2020" stroke-width="2.4" stroke-linecap="round"/><circle cx="'+f1(f.x-15)+'" cy="'+f1(f.y+2)+'" r="3" fill="#2A2020"/><circle cx="'+f1(f.x+15)+'" cy="'+f1(f.y+2)+'" r="3" fill="#2A2020"/><path d="M'+f1(f.x-8)+' '+f1(f.y+18)+'q8 6 16 0" stroke="#A8504A" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+        (done?'<circle cx="'+f1(tg.x)+'" cy="'+f1(tg.y)+'" r="5" fill="#DB2E27"/><path d="M'+f1(f.x-30)+' '+f1(f.y-40)+'H'+f1(f.x+30)+'L'+f1(f.x+24)+' '+f1(f.y-62)+'H'+f1(f.x-24)+'Z" fill="#B8402E" stroke="#7A2418" stroke-width="1.4"/><path d="M'+f1(f.x-44)+' '+f1(f.y-50)+'H'+f1(f.x-30)+'M'+f1(f.x+30)+' '+f1(f.y-50)+'H'+f1(f.x+44)+'" stroke="#2A2020" stroke-width="4" stroke-linecap="round"/><circle cx="'+f1(f.x)+'" cy="'+f1(f.y-52)+'" r="5" fill="'+GOLD+'"/>':'<circle cx="'+f1(tg.x)+'" cy="'+f1(tg.y)+'" r="10" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="3 3"/>');
+      br.innerHTML=done?'':'<g transform="translate(262 120) rotate(30)"><rect x="-4" y="-40" width="8" height="40" fill="'+WOOD+'"/><path d="M-5 0Q0 14 5 0Z" fill="#DB2E27"/></g><circle cx="262" cy="160" r="12" fill="#C8302A" stroke="#7A2418" stroke-width="1.4"/><text x="262" y="184" font-size="12" font-weight="700" fill="#5A4E48" text-anchor="middle">cinnabar</text>';
+      bar.style.width=(done?100:0)+'%'}
+    draw();
+    anim(function(dt){t+=dt;draw();if(done)return false});
+    drag(svg,function(tt,p){if(done||tt!=='down')return;var f=face(),tg={x:f.x,y:f.y-18},d=dist(p,tg);
+      if(d<22){done=true;draw();lvDone(area,i,l,msg,'What an accurate guess!');return}
+      miss++;say(msg,d<60?'Just a little bit short! Tap the red dotted line located <b>right in the middle of the forehead</b>.':'Tap the <b>forehead</b> of the child. His head will move; tap again after a moment.',1)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to add a red dot.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();done=true;draw();lvDone(area,i,l,msg,'What an accurate guess!')}});
+    later(function(){if(!done)say(msg,'Locate the <b>red dotted line</b> on the child’s forehead and tap once.')},6000);
+  },
+
+  /* 第 6 關：abacus1665：點橫樑上面撥 5，點下面加 1 */
+  abacus:function(area,i,l){
+    var X=[100,140,180,220],BY=62,G=[1,6,6,5],V=X.map(function(){return {up:false,c:0}}),done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE0"><rect x="-400" y="182" width="1200" height="60" fill="#C8B898"/>'+
+      '<rect x="66" y="20" width="188" height="140" rx="6" fill="#E8D4B0" stroke="'+WOOD+'" stroke-width="6"/><path d="M66 '+BY+'H254" stroke="'+WOOD+'" stroke-width="5"/>'+X.map(function(x){return '<path d="M'+x+' 24V156" stroke="#8A6A4A" stroke-width="2.4"/>'}).join('')+
+      '<g id="bd"></g><text x="40" y="44" font-size="12" font-weight="700" fill="#5A4E48" text-anchor="middle">Worth 5</text><text x="40" y="110" font-size="12" font-weight="700" fill="#5A4E48" text-anchor="middle">Worth 1</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bd=svg.querySelector('#bd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function bead(x,y,on){return '<ellipse cx="'+x+'" cy="'+f1(y)+'" rx="15" ry="7" fill="'+(on?'#B8402E':'#8A5A3A')+'" stroke="#4A2A1A" stroke-width="1.2"/>'}
+    function val(k){return (V[k].up?5:0)+V[k].c}
+    function draw(){var h='';X.forEach(function(x,k){var v=V[k];h+=bead(x,v.up?BY-10:32,v.up);
+        for(var j=0;j<4;j++){var on=j<v.c;h+=bead(x,on?BY+10+j*14:BY+44+j*14,on)}
+        h+='<text x="'+x+'" y="176" font-size="16" font-weight="900" fill="'+(val(k)===G[k]?'#3F6B2E':'#2A2020')+'" text-anchor="middle">'+val(k)+'</text>'});
+      bd.innerHTML=h;var ok=X.filter(function(x,k){return val(k)===G[k]}).length;bar.style.width=(done?100:ok/4*90)+'%'}
+    draw();
+    function check(){if(X.every(function(x,k){return val(k)===G[k]})){done=true;draw();lvDone(area,i,l,msg,'I have already dialed 1665!')}}
+    drag(svg,function(t,p){if(done||t!=='down')return;var k=-1,best=20;X.forEach(function(x,j){if(Math.abs(p.x-x)<best){best=Math.abs(p.x-x);k=j}});
+      if(k<0||p.y<20||p.y>160){say(msg,'Move the <b>beads</b> on the abacus.',1);return}
+      if(p.y<BY)V[k].up=!V[k].up;else V[k].c=(V[k].c+1)%5;draw();check()});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to show 1665 on the abacus.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();V.forEach(function(v,k){v.up=G[k]>=5;v.c=G[k]%5});draw();check()}});
+    later(function(){if(V.every(function(v){return !v.up&&!v.c}))say(msg,'The first one is <b>1</b>: Tap below the <b>horizontal bar</b> on the far-left row, and then select one of them.')},6000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Safety Mission · Tainan festivals</title>
+<meta name="description" content="Join Great-uncle, who lives in Yanshui. Hear the old story at Yanshui Wu Temple (Guan Gong’s temple), help Great-uncle put on his safety gear, measure a safe distance with a tape measure, draw a beehive design on paper, find the rocket racks with a safety check mark, and sweep up afterward. Beehive fireworks are very dangerous. Children must not go near them.">
+<link rel="canonical" href="https://tainanyo.tw/en/fengpao.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/fengpao.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/fengpao.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/fengpao.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/fengpao.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/fengpao.html">
+<meta property="og:title" content="Safety Mission · Tainan festivals">
+<meta property="og:description" content="Join Great-uncle, who lives in Yanshui. Hear the old story at Yanshui Wu Temple (Guan Gong’s temple), help Great-uncle put on his safety gear, measure a safe distance with a tape measure, draw a beehive design on paper, find the rocket racks with a safety check mark, and sweep up afterward. Beehive fireworks are very dangerous. Children must not go near them.">
+<meta property="og:image" content="https://tainanyo.tw/img/fengpao.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Safety Mission · Tainan festivals">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Safety Mission","url":"https://tainanyo.tw/en/fengpao.html","description":"Join Great-uncle, who lives in Yanshui. Hear the old story at Yanshui Wu Temple (Guan Gong’s temple), help Great-uncle put on his safety gear, measure a safe distance with a tape measure, draw a beehive design on paper, find the rocket racks with a safety check mark, and sweep up afterward. Beehive fireworks are very dangerous. Children must not go near them.","inLanguage":"en","image":"https://tainanyo.tw/img/fengpao.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/fengpao.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"鹽水（臺南市鹽水區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"鹽水區"},"geo":{"@type":"GeoCoordinates","latitude":23.3197,"longitude":120.2665}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Safety Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of Yanshui streets"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between festival night and daytime"><button type="button" data-era="now" aria-pressed="true">Festival</button><button type="button" data-era="past" aria-pressed="false">Day</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var WOOD='#8A6A3A',REDR='#DB2E27';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 六角形（尖頭朝上）
+function hexP(x,y,r){var p='';for(var k=0;k<6;k++){var a=Math.PI/180*(60*k-90);p+=(k?'L':'M')+f1(x+Math.cos(a)*r)+' '+f1(y+Math.sin(a)*r)}return p+'Z'}
+// rocket towers：木框，裡面一格一格像honeycomb，每格有一支rockets的紅色頭；sticker 有沒有貼inspection sticker（位置 0 到 1）
+function paocheng(x,y,s,sticker){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><path d="M-30 30V-26H30V30" fill="none" stroke="'+WOOD+'" stroke-width="4"/><path d="M-34 -30H34" stroke="'+WOOD+'" stroke-width="5" stroke-linecap="round"/><rect x="-27" y="-24" width="54" height="50" fill="#5A3E2B"/>';
+  for(var r=0;r<5;r++)for(var c=0;c<5;c++){var hx=-22+c*11+(r%2)*5.5,hy=-18+r*10;if(hx>24)continue;h+='<path d="'+hexP(hx,hy,5.4)+'" fill="#E8D8B0" stroke="#5A3E2B" stroke-width=".8"/><circle cx="'+f1(hx)+'" cy="'+f1(hy)+'" r="2.2" fill="'+REDR+'"/>'}
+  h+='<path d="M-30 30L-36 40M30 30L36 40" stroke="'+WOOD+'" stroke-width="3"/><circle cx="-36" cy="42" r="4" fill="#3A3A3A"/><circle cx="36" cy="42" r="4" fill="#3A3A3A"/>';
+  if(sticker!==undefined&&sticker!==null)h+=badge(-14+sticker*28,32,1);
+  return h+'</g>'}
+// inspection sticker（示意）
+function badge(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><circle r="7" fill="#fff" stroke="#2E7A3E" stroke-width="1.6"/><path d="M-3.4 0L-1 2.6L3.6 -2.6" stroke="#2E7A3E" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'}
+// palanquin
+function sedan(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><path d="M-16 -4H16L13 10H-13Z" fill="#C8902E" stroke="#7A5530" stroke-width="1"/><path d="M-12 -4V-16H12V-4" fill="#B8302A" stroke="#7A2020" stroke-width="1"/><path d="M-18 -16L0 -26L18 -16Z" fill="#E8B830" stroke="#9A7020" stroke-width="1"/><path d="M-30 4H30" stroke="#7A5530" stroke-width="2.6" stroke-linecap="round"/><circle cy="-10" r="3" fill="#F3D98A"/></g>'}
+// 燈籠
+function lantern(x,y,s,on){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')">'+(on?'<circle r="16" fill="#FFD86A" opacity=".55"/>':'')+'<path d="M0 -14V-10" stroke="#5A3E2B" stroke-width="1.4"/><ellipse rx="9" ry="10" fill="'+(on?'#F04A3A':'#9A4A40')+'" stroke="#7A2020" stroke-width="1"/><path d="M-6 -9H6M-6 9H6" stroke="#E8B830" stroke-width="2"/><path d="M-4 -7Q-6 0 -4 7M4 -7Q6 0 4 7" stroke="#7A2020" stroke-width=".6" fill="none"/></g>'}
+var ICON={
+  temple:'<path d="M-11 -2L0 -10L11 -2Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-8 -2V9H8V-2M-3 9V3H3V9" fill="none" stroke="#fff" stroke-width="1.8"/>',
+  helmet:'<path d="M-9 3C-9 -6 -4 -10 1 -10C7 -10 10 -5 10 2V7H-9Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-2 -3H10V3H-2Z" fill="#fff"/>',
+  ruler:'<rect x="-11" y="-5" width="22" height="10" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M-6 -5V0M-1 -5V-1M4 -5V0" stroke="#fff" stroke-width="1.6"/>',
+  hex:'<path d="'+hexP(0,0,10)+'" fill="none" stroke="#fff" stroke-width="2"/><path d="'+hexP(0,0,4.5)+'" fill="#fff"/>',
+  badge:'<circle r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M-4.5 0L-1 3.6L5 -3.4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  broom:'<path d="M6 -10L-1 2" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-6 0L4 5L0 11L-11 6Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M-7 7L-3 3M-3 9L0 5" stroke="#fff" stroke-width="1.4"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EDE4" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="170" width="1200" height="60" fill="#D8C8B0"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F4EDE4" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="34" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#F4EDE4" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="188" font-size="14" font-weight="700" fill="#B8302A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Yanshui街上，中間是Yanshui Temple，南邊是Yuejin Harbor，東邊是School field（Festival放主rocket towers）；「Festival」有燈籠和火花
+var STOPS=[{lv:1,n:'Yanshui Temple',x:380,y:220,k:'temple'},{lv:2,n:'Uncle’s',x:220,y:170,k:'home'},{lv:3,n:'Rocket towers',x:540,y:200,k:'pc'},{lv:4,n:'Design',x:200,y:330,k:'paper'},{lv:5,n:'School field',x:640,y:320,k:'field'},{lv:6,n:'Next day',x:440,y:350,k:'broom'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='temple')return t+'<path d="M-26 -6L0 -24L26 -6Z" fill="#B8302A"/><path d="M-30 -8Q0 -30 30 -8" stroke="#E8B830" stroke-width="2.4" fill="none"/><rect x="-20" y="-6" width="40" height="22" fill="#F3E2C8" stroke="#8A6A3A" stroke-width="1.2"/><rect x="-6" y="2" width="12" height="14" fill="#8A3A2A"/>'+lantern(-14,4,.5,1)+lantern(14,4,.5,1)+'</g>';
+  if(s.k==='home')return t+'<path d="M-20 -2L0 -18L20 -2V16H-20Z" fill="#FFF8EC" stroke="#8A6A3A" stroke-width="1.6"/><path d="M-24 0L0 -21L24 0" stroke="#B8463A" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="-5" y="4" width="10" height="12" fill="#8A6A3A"/></g>';
+  if(s.k==='pc')return t+paocheng(0,-4,.6)+'</g>';
+  if(s.k==='paper')return t+'<rect x="-18" y="-14" width="36" height="28" rx="2" fill="#fff" stroke="#BD9558" stroke-width="1.4" transform="rotate(-6)"/>'+[[-8,-4],[2,-4],[-3,5],[7,5]].map(function(p){return '<path d="'+hexP(p[0],p[1],5)+'" fill="#F4A23A" stroke="#8A6A3A" stroke-width=".8"/>'}).join('')+'</g>';
+  if(s.k==='field')return t+'<ellipse rx="34" ry="16" fill="#C8B080" stroke="#fff" stroke-width="2"/>'+paocheng(0,-8,.45)+'</g>';
+  return t+'<path d="M8 -16L-2 4" stroke="#8A6A3A" stroke-width="3" stroke-linecap="round"/><path d="M-12 2L4 10L-2 18L-18 10Z" fill="#E8C870" stroke="#8A6A3A" stroke-width="1.2"/>'+[[14,10],[20,4],[12,16]].map(function(p){return '<rect x="'+p[0]+'" y="'+p[1]+'" width="5" height="3" fill="#DB2E27" transform="rotate(25 '+p[0]+' '+p[1]+')"/>'}).join('')+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#E8DFCC"/><g id="trees"></g>';
+  // Yuejin Harbor
+  h+='<path d="M-400 470Q100 440 300 470Q500 500 700 460Q900 430 1200 450V520Q900 500 700 530Q500 570 300 540Q100 510 -400 540Z" fill="#8EC0D6"/>';
+  // 街道
+  h+='<path d="M-400 260H1200M380 -300V470M120 -300Q160 120 200 470M640 -300Q600 120 700 470" stroke="#F8F3E8" stroke-width="18" fill="none"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||'#E8DFCC')+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Yanshui',470,120,28,'#7A4A2E')+T('Yuejin Harbor',300,505,18,'#2E6A80','#8EC0D6');
+  h+='<g transform="translate(90 400)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+='<g id="past"><g id="frPast"></g>'+T('Day · A quiet street in Yanshui',420,580,15,'#6C2024')+'</g>';
+  h+='<g id="now"><rect x="-400" y="-300" width="1600" height="1200" fill="#1E2440" opacity=".26"/><g id="frNow"></g>'+T('Festival · A parade and fireworks. Kids must stay far away!',420,580,15,'#6C2024')+'</g>';
+  h+=T('Picture map, not to scale',420,604,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+24)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+24)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+34)+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function near(x,y,w,hh){return STOPS.some(function(s){return Math.abs(s.x-x)<w&&Math.abs(s.y-y)<hh})}
+function decorate(){
+  var r=rnd(17),p='',q='';
+  // 街邊的房子；Festival加上燈籠和火花
+  for(var x=20;x<820;x+=46)for(var y=40;y<440;y+=44){
+    var cx=x+(r()-.5)*10,cy=y+(r()-.5)*8;
+    if(near(cx,cy,62,66))continue;
+    if(Math.abs(cy-260)<26||Math.abs(cx-380)<26)continue;
+    if(Math.abs(cx-470)<60&&Math.abs(cy-112)<24)continue;
+    if(Math.abs(cx-90)<34&&Math.abs(cy-400)<34)continue;
+    if(r()<.3)continue;
+    var c=['#F3E2C8','#EAD8C0','#F6EADA'][Math.floor(r()*3)],house='<g transform="translate('+f1(cx)+' '+f1(cy)+')"><rect x="-14" y="-8" width="28" height="18" fill="'+c+'" stroke="#B8A080" stroke-width="1"/><path d="M-16 -8L0 -18L16 -8Z" fill="#B8634A"/></g>';
+    p+=house;q+=house;if(r()<.5)q+=lantern(cx+14,cy-10,.45,1);
+  }
+  for(var k=0;k<14;k++){var sx=60+r()*700,sy=40+r()*400;if(near(sx,sy,50,50))continue;q+='<g transform="translate('+f1(sx)+' '+f1(sy)+')" stroke="#FFD86A" stroke-width="1.6" stroke-linecap="round">'+[0,1,2,3,4,5].map(function(j){var a=j*1.047;return '<path d="M'+f1(Math.cos(a)*3)+' '+f1(Math.sin(a)*3)+'L'+f1(Math.cos(a)*8)+' '+f1(Math.sin(a)*8)+'"/>'}).join('')+'</g>'}
+  map.querySelector('#frPast').innerHTML=p;
+  map.querySelector('#frNow').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[60,-10,660,660],kick:'Safety Mission',h:'Fireworks at Lantern Festival',
+   html:'<p>Every <b>Lantern Festival</b>, <b>Yanshui</b> in Tainan celebrates with <b>beehive fireworks</b>. Thousands of <b>rockets</b> whiz out like a swarm of bees!</p><p>These fireworks are <b>very dangerous</b>. <b>Kids must stay far away</b>. Watch only with an adult from a safe spot far off.</p><p class="task">Join your <b>great-uncle</b> in Yanshui. Hear the story and learn to stay safe. Earn a stamp at each stop!</p>',
+   after:'<p class="note">Try <b>Festival and Day</b> at top right to compare the streets.<br>For grown-ups: Fireworks take place on nights 14 and 15 of lunar month 1. Lantern Festival falls around Feb 20 in 2027. Check Tainan City and Yanshui Martial Temple notices for dates and routes. Keep children away from the towers.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Yanshui Martial Temple',h:'A story passed down',
+   html:'<p><b>Legend says</b> a great <b>outbreak</b> made many people sick in Yanshui in the summer of <b>1885</b>, during the Qing dynasty.</p><p>People went to <b>Yanshui Temple</b> to ask <b>Guan Gong</b>, god of war and loyalty, for help. The story says he asked for a <b>temple procession</b>. People carried him in a <b>palanquin</b>, a special seat, and set off firecrackers until dawn. The illness slowly faded.</p><p class="note">Speak <b>softly</b> so people can pray.</p><p class="note">For grown-ups: This is the temple legend widely reported in the media. Accounts differ on the illness and dates.</p>',
+   task:'Watch the <b>lanterns</b> light the route. Remember the <b>order</b> and <b>tap them</b> to lead the way!',game:'simon',stamp:['temple','The legend'],
+   win:'Right order! The palanquin followed the lights. Great-Uncle says people still set off firecrackers to wish for peace.',
+   why:['What’s a temple procession?','In a <b>temple procession</b>, people carry a god around town in a <b>palanquin</b>, asking for <b>peace</b> wherever they go.'],
+   q:{t:'In the legend, why did people set off firecrackers?',o:['To drive illness away and pray for peace','To see who was loudest','For a birthday'],a:0,hint:'What happened at the start of the story?',
+      e:'Yes! To <b>drive illness away</b> and pray for <b>peace</b>, says the legend.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Great-Uncle’s home',h:'Cover up from head to toe',
+   html:'<p>Great-Uncle will watch from the street. Rockets <b>fly in all directions</b> and can hurt eyes and skin. Adults need <b>protective gear</b>.</p><p><b>You</b> stay away from the towers. Help him dress at home.</p><p class="note">For grown-ups: Tainan Fire Department demonstrations and news reports show a full-face helmet with visor down, wet cotton towel around the neck, thick cotton jacket with long sleeves, long pants and closed shoes. Avoid down jackets and plastic raincoats.</p>',
+   task:'Drag each piece of <b>gear</b> to the <b>right spot</b>. Watch out for <b>two unsafe items</b>!',game:'dress',stamp:['helmet','All dressed'],
+   win:'He’s covered from head to toe. No skin shows!',
+   why:['Why a wet towel around the neck?','Rockets can <b>slip into a collar</b>. A thick wet <b>cotton towel</b> helps protect the neck.'],
+   q:{t:'What should he never wear here?',o:['Plastic raincoat','Thick cotton jacket','Denim jacket'],a:0,hint:'Remember the two items he had to avoid.',
+      e:'Right! A <b>Plastic raincoat</b> or <b>down jacket</b> can burn or melt when sparks hit.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Rocket towers',h:'Stand well back',
+   html:'<p>People roll out <b>rocket towers</b> packed with fireworks.</p><p>The temple tells even adults in full gear to stay <b>5 to 10 meters</b> away. Kids must stay <b>much farther away</b>!</p><p class="note">For grown-ups: The 5–10 m figure comes from the temple’s visitor notice (Newtalk 2024). Keep children away from the towers.</p>',
+   task:'Drag the <b>tape tip</b> to the <b>right</b> from the tower. Measure <b>10 meters</b>!',game:'tape',stamp:['ruler','Well back'],
+   win:'Here’s 10 meters! Adults stand beyond the line. Hold an adult’s hand and watch from a safer place much farther away.',
+   why:['How far is 10 meters?','About the length of a <b>classroom</b>. Rockets fly far, so kids must stay much farther away.'],
+   q:{t:'Can kids go near the towers?',o:['No, stay far away with an adult','Yes, with a helmet','Yes, and light fireworks alone'],a:0,hint:'Firefighters say kids must never set off flying fireworks.',
+      e:'Yes! <b>Stay away</b> from towers. <b>Never launch</b> rockets. Watch from far away <b>with an adult</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Draw a pattern',h:'Like a honeycomb',
+   html:'<p>Why <b>beehive fireworks</b>? One account says that in <b>1974</b>, the temple made a tower shaped like a <b>city gate</b>. Rows of rockets looked like a <b>honeycomb</b>. They called it a <b>beehive tower</b>.</p><p>Only adults work on towers. You draw a pattern on <b>paper</b>.</p><p class="note">For grown-ups: Adults must apply and pass inspection before the display. This game only draws a pattern on paper.</p>',
+   task:'Look at the <b>sample</b> on the right. <b>Tap out the same pattern</b> on the left. Tap again to undo.',game:'hexpat',stamp:['hex','Pattern complete'],
+   win:'A perfect match! Those little cells look like a honeycomb.',
+   why:['Why call them beehive fireworks?','The cells look like a <b>honeycomb</b>. The rockets whiz out like a swarm of <b>bees</b>.'],
+   q:{t:'What do the rows look like?',o:['honeycomb','Fishing net','Stairs'],a:0,hint:'Remember the shape of each cell.',
+      e:'Yes! Six-sided cells like a <b>honeycomb</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Yanshui school field',h:'Was it checked?',
+   html:'<p>On festival night, several huge <b>main towers</b> stand on the <b>Yanshui Junior High field</b>.</p><p>Each needs a <b>fire department check</b>. Towers that pass get an <b>inspection sticker</b>. Adults should choose only those <b>with a sticker</b>.</p><p class="note">For grown-ups: Tainan Fire Department issues inspection stickers. The real ones look different from the example here.</p>',
+   task:'<b>Swipe sideways</b> to see each tower. Find a <b>green check</b> and <b>tap the sticker</b>. There are <b>2</b>!',game:'swipe',stamp:['badge','Stickers found'],
+   win:'You found both! These towers passed inspection.',
+   why:['Why check towers?','They hold lots of gunpowder. The <b>fire department</b> checks for danger before a display can go ahead.'],
+   q:{t:'Which towers should adults choose?',o:['Ones with inspection stickers','The biggest and brightest','Ones nobody checks'],a:0,hint:'What did you just look for?',
+      e:'Yes! Look for the <b>inspection sticker</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Next morning',h:'Sweep up the scraps',
+   html:'<p>After the festival, red <b>firework scraps</b> cover the street.</p><p>Firefighters warn that scraps may <b>still be burning</b>. Sweeping them inside could start a <b>fire</b>. See <b>smoke</b>? Don’t touch. Ask an adult to put it out with water.</p><p class="note">For grown-ups: Taichung Fire Department warns of fire from smoldering debris swept indoors. Children must never pick up unexploded fireworks.</p>',
+   task:'Drag <b>from the edge to the middle</b> to make <b>one pile</b>. See <b>smoke</b>? <b>Tap first</b> so Great-Uncle can pour water!',game:'sweep',stamp:['broom','Street clean'],
+   win:'One pile and no smoke! Great-Uncle says you made it through the festival safely.',
+   why:['Can you pick up a rocket that didn’t go off?','<b>No!</b> It could explode suddenly. <b>Tell an adult</b> and let them handle it.'],
+   q:{t:'What if scraps are smoking?',o:['Stay back. Ask an adult to put it out with water','Pick them up quickly','Sweep them indoors'],a:0,hint:'Smoke means fire is still there.',
+      e:'Yes! Don’t touch. <b>Ask an adult to put it out with water</b>.'}},
+  {cam:[60,-10,660,660],kick:'Mission complete',h:'A safe Lantern Festival',
+   html:'<p>You heard the legend, helped Great-Uncle dress, measured 10 meters, drew a honeycomb, found inspection stickers and swept the street. Remember, <b>beehive fireworks are dangerous. Kids must stay far away</b>. Watch only with an adult.</p>',game:'end'}
+];
+
+
+/* ---------- 詞卡：點粗體字看Copy（共用核心會讀） ---------- */
+var W_WARM='#F6EEDC',W_NIGHT='#E2E0EE',W_SKY='#E8F0F4';
+function wRocket(x,y,r,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+(r||0)+') scale('+(s||1)+')"><path d="M0 -4V30" stroke="#C8A878" stroke-width="2.4" stroke-linecap="round"/><rect x="-5" y="-22" width="10" height="20" rx="2" fill="#DB2E27" stroke="#8A2020" stroke-width="1"/><path d="M-5 -22L0 -32L5 -22Z" fill="#E8B830" stroke="#9A7020" stroke-width="1"/><path d="M-3 -15H3M-3 -10H3" stroke="#F3D98A" stroke-width="1.2"/></g>'}
+function wTrail(x1,y1,x2,y2){return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="#F0B030" stroke-width="2.4" stroke-dasharray="3 4" stroke-linecap="round"/>'}
+function wHelmet(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')"><path d="M-14 6C-14 -10 -6 -16 1 -16C10 -16 15 -8 15 4V12H-14Z" fill="#E8E8E8" stroke="#5A5A5A" stroke-width="1.4"/><path d="M-4 -6H15V6H-4Z" fill="#4A5A6A" stroke="#2A3A4A" stroke-width="1"/></g>'}
+function wTowel(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')"><path d="M-14 -4H14V4H-14Z" fill="#fff" stroke="#8AB0C8" stroke-width="1.4"/><path d="M-10 -1H10" stroke="#8AB0C8" stroke-width="1" stroke-dasharray="2 2"/><path d="M6 4V12" stroke="#fff" stroke-width="5"/><path d="M6 4V12" stroke="#8AB0C8" stroke-width=".8" fill="none"/><path d="M-12 -6q2 -3 0 -5M-4 -6q2 -3 0 -5" stroke="#8AB0C8" stroke-width="1" fill="none"/></g>'}
+function wCoat(x,y,s,down){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')">'+(down?'<path d="M-16 -14L-6 -16H6L16 -14L20 10H12V16H-12V10H-20Z" fill="#F07A3A" stroke="#A04A1A" stroke-width="1.2"/><path d="M-18 -6H18M-18 2H18M-14 10H14" stroke="#C85A2A" stroke-width="1.2"/>':'<path d="M-16 -14L-6 -16H6L16 -14L20 14H-20Z" fill="#9AD8E8" fill-opacity=".8" stroke="#4A9AB8" stroke-width="1.2"/><path d="M-10 -8Q0 -2 10 -8" stroke="#fff" stroke-width="1.4" fill="none"/>')+'</g>'}
+function wFlame(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')"><path d="M0 -14Q8 -4 6 4Q4 10 0 10Q-4 10 -6 4Q-8 -4 0 -14Z" fill="#F0902A"/><path d="M0 -4Q4 2 2 6Q0 8 -2 6Q-4 2 0 -4Z" fill="#FFD86A"/></g>'}
+var WORDS={
+  'Lantern Festival':['Day 15 of lunar month 1. Yanshui sets off fireworks on the nights of the 14th and 15th.','<circle cx="44" cy="-34" r="24" fill="#FFE9A8"/>'+lantern(-34,-4,2.6,true)+lantern(16,22,2,true),W_NIGHT],
+  'beehive fireworks':['Thousands of rockets fly like bees at Yanshui’s festival. Dangerous! Kids must stay away.',paocheng(0,34,1.7,null)+wTrail(-14,-16,-40,-40)+wTrail(0,-18,0,-46)+wTrail(14,-16,40,-40)+wRocket(-46,-52,-35,1.1)+wRocket(0,-62,0,1.1)+wRocket(46,-52,35,1.1),W_NIGHT],
+  'rockets':['Fireworks that shoot into the sky. Kids must never launch them.','<circle cx="-14" cy="74" r="6" fill="#FFD86A"/><circle cx="14" cy="80" r="5" fill="#F0B030"/><circle cx="0" cy="90" r="7" fill="#FFD86A"/>'+wRocket(0,0,0,2.4),W_NIGHT],
+  'outbreak':['An illness spreads to many people at once. Legend tells of one in Yanshui in summer 1885.','<circle r="40" fill="#F2C8A0"/><path d="M-20 -6Q-14 -12 -8 -6M8 -6Q14 -12 20 -6" stroke="#2A2020" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-12 20Q0 12 12 20" stroke="#8A4A3A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 -30Q34 -20 28 -16Q22 -20 28 -30Z" fill="#8FCFE3"/><g transform="translate(30 30) rotate(-35)"><rect x="-5" y="-26" width="10" height="40" rx="5" fill="#fff" stroke="#8A7A70" stroke-width="1.6"/><rect x="-2" y="-8" width="4" height="20" fill="#DB2E27"/><circle cy="14" r="7" fill="#DB2E27"/></g>',W_WARM],
+  'Yanshui Temple':['A temple for Guan Gong. Legend says Yanshui’s festival started here.','<g transform="scale(2.4)"><path d="M-30 -6L0 -24L30 -6Z" fill="#B8302A"/><rect x="-22" y="-6" width="44" height="24" fill="#F3E2C8" stroke="#B8A890" stroke-width=".8"/><rect x="-6" y="4" width="12" height="14" fill="#8A3A2A"/></g>'+lantern(-76,0,1.6,true)+lantern(76,0,1.6,true),W_WARM],
+  'palanquin':['A special seat several people carry a god in.',sedan(0,0,3),W_WARM],
+  'temple procession':['People carry a god around town in a special chair to bless the streets.','<path d="M-66 44Q0 0 66 44" stroke="#BD9558" stroke-width="3" stroke-dasharray="6 5" fill="none"/>'+lantern(-50,-10,1.7,true)+lantern(0,-34,1.7,true)+lantern(50,-10,1.7,true)+sedan(0,34,2.1),W_NIGHT],
+  'protective gear':['A full-face helmet, wet cotton towel, thick cotton jacket, long pants and closed shoes.',wHelmet(-40,-20,2.2)+wTowel(40,-26,2)+'<g transform="translate(-36 46) scale(1.6)"><path d="M-16 -14L-6 -16H6L16 -14L20 10H12V16H-12V10H-20Z" fill="#4A6A9A" stroke="#2A3A5A" stroke-width="1.2"/><path d="M0 -16V16" stroke="#E8D8B0" stroke-width="1.4"/></g>'+'<g transform="translate(36 46) scale(1.6)"><path d="M-12 -16H12L14 18H3L0 -2L-3 18H-14Z" fill="#3A4A6A" stroke="#1A2A3A" stroke-width="1.2"/></g>',W_WARM],
+  'cotton towel':['Adults wrap a wet one around the neck to help keep rockets out of their collars.',wTowel(0,0,4),W_SKY],
+  'down jacket':['A coat filled with feathers. Sparks may burn or melt it. Never wear one here.',wCoat(0,0,3.6,true)+wFlame(62,30,2),W_WARM],
+  'Plastic raincoat':['A plastic coat for rain. Sparks can burn or melt it. Never wear one here.',wCoat(0,0,3.6,false)+wFlame(62,30,2),W_WARM],
+  'rocket towers':['Frames full of rockets. The fire department must check them before a display.',paocheng(0,0,2.2,null),W_NIGHT],
+  'honeycomb':['Bees live in a home with six-sided cells. The rows of rockets look similar.',(function(){var h='';for(var r=0;r<4;r++)for(var c=0;c<5;c++){var x=-68+c*34+(r%2)*17,y=-45+r*30;if(x>70)continue;h+='<path d="'+hexP(x,y,18)+'" fill="#F3C64A" stroke="#B8902A" stroke-width="3"/>'}return h})(),W_WARM],
+  'inspection sticker':['Adults look for this sign that a tower passed fire department checks. Real stickers look different from our drawing.',paocheng(0,-6,1.8,.5).replace('translate(0 32) scale(1)','translate(0 32) scale(1.8)'),W_NIGHT],
+  'firework scraps':['Red paper left behind. It may still be burning, so never sweep it inside.',(function(){var r=rnd(7),h='';for(var k=0;k<26;k++){var x=(r()-.5)*120,y=(r()-.5)*56;h+='<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(12+r()*10)+'" height="'+f1(7+r()*5)+'" rx="1" fill="'+(k%3?'#DB2E27':'#B8302A')+'" transform="rotate('+f1(r()*80-40)+' '+f1(x)+' '+f1(y)+')"/>'}return h})()+'<circle cx="30" cy="-40" r="9" fill="#B8B0A8" opacity=".8"/><circle cx="38" cy="-56" r="11" fill="#C8C0B8" opacity=".7"/><circle cx="32" cy="-74" r="13" fill="#D8D0C8" opacity=".6"/>',W_WARM]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0": [["Yanshui Temple", "Yanshui Martial Temple Tainan"]], "1": [["Yanshui Temple", "Yanshui Martial Temple Tainan"]], "5": [["Yanshui Junior High", "Tainan Municipal Yanshui Junior High School"]], "6": [["Yuejin Harbor", "Yuejin Harbor Yanshui Tainan"]]};
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-fengpao';
+var NOTE='For grown-ups: Fireworks are on nights 14 and 15 of lunar month 1. Check city and temple notices for dates, routes and locations. <b>Keep children away from towers</b>. Adults need full-face helmets, wet cotton towels, thick cotton long sleeves and pants, and closed shoes.<br>Sources: Temple legend via Super Taste and Global Views (1885 outbreak, Guan Gong and procession until dawn). Newtalk Feb 21, 2024 (5–10 m, stickers and school field). PTS (injuries and gear). Tainan Fire Department (clothing and stickers), Taipei Fire Department (no flying fireworks for children), Taichung Fire Department (fire risk from debris). The News Lens (1974 tower name). Map not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var art=paocheng(96,98,1.3,null)+sedan(258,140,1.3)+'<g stroke="#E8A82E" stroke-width="1.6" stroke-linecap="round">'+[[140,62],[156,52],[146,74],[168,66]].map(function(p){return '<path d="M'+p[0]+' '+p[1]+'l10 -8"/><circle cx="'+(p[0]+11)+'" cy="'+(p[1]-9)+'" r="1.6" fill="#FFD86A" stroke="none"/>'}).join('')+'</g>';
+    setScene(idCard('beehive fireworks','Yanshui · Kids stay back!',art,[['Hive cells',100,170,96,140],['rockets',214,62,180,56],['Guan Gong’s chair',258,96,258,112]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：看燈籠亮的順序，記住再照著點 */
+  simon:function(area,i,l){
+    var walking=false,L=[{x:70,y:70},{x:250,y:70},{x:250,y:146},{x:70,y:146}],SEQ=[1,3,0,2],k=0,show=true,lit=-1,done=false,sx=160,sy=108,timers=[];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#2E3450"><rect x="-400" y="176" width="1200" height="80" fill="#4A4A5A"/><path d="M70 70H250V146H70Z" stroke="#E8DFCC" stroke-opacity=".35" stroke-width="22" fill="none" stroke-linejoin="round"/>'+
+      '<g transform="translate(160 108)"><path d="M-30 -6L0 -24L30 -6Z" fill="#B8302A"/><rect x="-22" y="-6" width="44" height="24" fill="#F3E2C8"/><rect x="-6" y="4" width="12" height="14" fill="#8A3A2A"/><text y="38" font-size="14" font-weight="700" fill="#F3E2C8" text-anchor="middle">Yanshui Temple</text></g><g id="ln"></g><g id="sd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ln=svg.querySelector('#ln'),sd=svg.querySelector('#sd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){ln.innerHTML=L.map(function(o,j){return lantern(o.x,o.y,1.6,lit===j)}).join('');sd.innerHTML=walking?sedan(sx,sy-30,.9):''}
+    function T(fn,ms){var t=setTimeout(fn,ms);timers.push(t)}
+    loops.push(function(){timers.forEach(clearTimeout)});
+    function play(){show=true;k=0;bar.style.width='0%';say(msg,'Watch the lights in order…');var D=reduce?60:700;
+      SEQ.forEach(function(j,n){T(function(){lit=j;draw()},600+n*D);T(function(){lit=-1;draw()},600+n*D+D*.7)});
+      T(function(){show=false;say(msg,'Your turn! Tap the lanterns in order.')},600+SEQ.length*D)}
+    draw();T(play,reduce?0:1300);
+    function walk(){walking=true;var n=0,D=reduce?40:500;SEQ.forEach(function(j,m){T(function(){sx=L[j].x;sy=L[j].y+10;draw()},m*D)});T(function(){walking=false;draw();later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},300)},SEQ.length*D)}
+    function hit(j){lit=j;draw();T(function(){if(lit===j){lit=-1;draw()}},300);
+      if(j===SEQ[k]){k++;bar.style.width=(k/SEQ.length*100)+'%';if(k>=SEQ.length){done=true;say(msg,'All right! Off we go.');walk()}}
+      else{say(msg,'Try again. Watch Great-Uncle repeat it.',1);show=true;T(play,900)}}
+    drag(svg,function(t,p){
+      if(done||show||t!=='down')return;var j=-1;L.forEach(function(o,m){if(Math.hypot(p.x-o.x,p.y-o.y)<28)j=m});
+      if(j>=0)hit(j);else say(msg,'Tap the <b>lanterns</b> at the four corners.',1);
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Lanterns. Press Enter to light them in order.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!show){e.preventDefault();hit(SEQ[k])}});
+  },
+
+  /* 第 2 關：把protective gear拖到Uncle身上對的地方 */
+  dress:function(area,i,l){
+    var SL={head:{x:96,y:52},neck:{x:96,y:76},body:{x:96,y:100},legs:{x:96,y:140},feet:{x:96,y:166}};
+    var IT=[{k:'helmet',n:'Helm',to:'head',x:180,y:36},{k:'down',n:'Down',to:null,x:232,y:36},{k:'towel',n:'Towel',to:'neck',x:284,y:36},{k:'jacket',n:'Coat',to:'body',x:180,y:92},{k:'rain',n:'Rain',to:null,x:232,y:92},{k:'pants',n:'Pants',to:'legs',x:284,y:92},{k:'shoes',n:'Shoes',to:'feet',x:232,y:148}],held=null,off={x:0,y:0},done=false,n=0;
+    IT.forEach(function(o){o.hx=o.x;o.hy=o.y;o.on=false});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EDE4"><rect x="-400" y="176" width="1200" height="80" fill="#D8C8B0"/><g id="me"></g><g id="it"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),me=svg.querySelector('#me'),it=svg.querySelector('#it');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function art(k,x,y,s){var t='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')">';
+      if(k==='helmet')return t+'<path d="M-14 6C-14 -10 -6 -16 1 -16C10 -16 15 -8 15 4V12H-14Z" fill="#E8E8E8" stroke="#5A5A5A" stroke-width="1.4"/><path d="M-4 -6H15V6H-4Z" fill="#4A5A6A" stroke="#2A3A4A" stroke-width="1"/></g>';
+      if(k==='towel')return t+'<path d="M-14 -4H14V4H-14Z" fill="#fff" stroke="#8AB0C8" stroke-width="1.4"/><path d="M-10 -1H10" stroke="#8AB0C8" stroke-width="1" stroke-dasharray="2 2"/><path d="M6 4V12" stroke="#fff" stroke-width="5"/><path d="M-12 -6q2 -3 0 -5M-4 -6q2 -3 0 -5" stroke="#8AB0C8" stroke-width="1" fill="none"/></g>';
+      if(k==='jacket')return t+'<path d="M-16 -14L-6 -16H6L16 -14L20 10H12V16H-12V10H-20Z" fill="#4A6A9A" stroke="#2A3A5A" stroke-width="1.2"/><path d="M0 -16V16" stroke="#E8D8B0" stroke-width="1.4"/></g>';
+      if(k==='pants')return t+'<path d="M-12 -16H12L14 18H3L0 -2L-3 18H-14Z" fill="#3A4A6A" stroke="#1A2A3A" stroke-width="1.2"/></g>';
+      if(k==='shoes')return t+'<path d="M-18 -2H-4V4H-20Q-20 0 -18 -2ZM4 -2H18Q20 0 20 4H4Z" fill="#5A3E2B" stroke="#2A1E14" stroke-width="1"/></g>';
+      if(k==='down')return t+'<path d="M-16 -14L-6 -16H6L16 -14L20 10H12V16H-12V10H-20Z" fill="#F07A3A" stroke="#A04A1A" stroke-width="1.2"/><path d="M-18 -6H18M-18 2H18M-14 10H14" stroke="#C85A2A" stroke-width="1.2"/></g>';
+      return t+'<path d="M-16 -14L-6 -16H6L16 -14L20 14H-20Z" fill="#9AD8E8" fill-opacity=".8" stroke="#4A9AB8" stroke-width="1.2"/><path d="M-10 -8Q0 -2 10 -8" stroke="#fff" stroke-width="1.4" fill="none"/></g>'}
+    function draw(){
+      var w={};IT.forEach(function(o){if(o.on)w[o.to]=o.k});
+      var h='<g transform="translate(96 110) scale(1.2) translate(-96 -110)"><circle cx="96" cy="52" r="14" fill="#F2C8A0"/><circle cx="91" cy="50" r="1.6" fill="#2A2020"/><circle cx="101" cy="50" r="1.6" fill="#2A2020"/><path d="M90 58Q96 61 102 58" stroke="#8A4A3A" stroke-width="1.4" fill="none"/>'+
+        '<path d="M88 64H104V72H88Z" fill="#F2C8A0"/><path d="M80 84L92 72H100L112 84L114 120H78Z" fill="#F6F0E4" stroke="#B8A890" stroke-width="1"/><path d="M82 120H110L108 158H98L96 134L94 158H84Z" fill="#E8DCC8" stroke="#B8A890" stroke-width="1"/><path d="M80 160H92V166H80ZM100 160H112V166H100Z" fill="#F2C8A0"/>';
+      if(w.body)h+=art('jacket',96,100,1.15);if(w.legs)h+=art('pants',96,140,1.15);if(w.feet)h+=art('shoes',96,166,1);if(w.neck)h+=art('towel',96,74,1);if(w.head)h+=art('helmet',96,52,1.3);
+      h+='<text x="96" y="28" font-size="13" font-weight="700" fill="#5A3E2B" text-anchor="middle">Uncle</text>';
+      if(!w.head||!w.neck||!w.body||!w.legs||!w.feet)Object.keys(SL).forEach(function(k2){if(!w[k2])h+='<circle cx="'+SL[k2].x+'" cy="'+SL[k2].y+'" r="5" fill="none" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="3 2"/>'});
+      me.innerHTML=h+'</g>';
+      it.innerHTML=IT.filter(function(o){return !o.on&&o!==held}).concat(held?[held]:[]).map(function(o){return '<g>'+'<circle cx="'+f1(o.x)+'" cy="'+f1(o.y-4)+'" r="19" fill="#fff" stroke="#E2D4BC" stroke-width="1.2"/>'+art(o.k,o.x,o.y-6,.8)+'<text x="'+f1(o.x)+'" y="'+f1(o.y+29)+'" font-size="13" font-weight="700" fill="#5A3E2B" text-anchor="middle">'+o.n+'</text></g>'}).join('');
+    }
+    draw();
+    function wear(o){o.on=true;n++;bar.style.width=(n/5*100)+'%';draw();
+      if(n>=5){done=true;say(msg,'Fully dressed!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},900)}else say(msg,'On: '+o.n+'! Just '+(5-n)+' to go.')}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=null;var bd=26;IT.forEach(function(o){if(o.on)return;var d=Math.hypot(p.x-o.x,p.y-o.y+4);if(d<bd){bd=d;held=o}});if(held)off={x:p.x-held.x,y:p.y-held.y};else say(msg,'Hold one piece of <b>gear</b> on the right.',1);draw();return}
+      if(!held)return;
+      if(t==='move'){held.x=p.x-off.x;held.y=p.y-off.y;draw();return}
+      if(t==='up'){var o=held;held=null;var onMe=o.x<150&&o.x>40;
+        if(onMe&&!o.to)say(msg,'<b>'+o.n+'</b> is unsafe! Sparks can burn or melt it.',1);
+        else if(onMe){var sl=SL[o.to];if(Math.hypot(o.x-sl.x,o.y-6-(110+(sl.y-110)*1.2))<36){wear(o);return}say(msg,'<b>'+o.n+'</b> goes somewhere else.',1)}
+        o.x=o.hx;o.y=o.hy;draw()}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Gear. Press Enter to put on an item.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var o=IT.filter(function(q){return q.to&&!q.on})[0];if(o)wear(o)}});
+    later(function(){if(!n&&!done)say(msg,'Drag the <b>helmet</b> to his <b>head</b> and let go.')},7000);
+  },
+
+  /* 第 3 關：拉捲尺量出 10 m */
+  tape:function(area,i,l){
+    var X0=58,PX=16,ex=X0,held=false,done=false,raf=0,kid=0,last=performance.now();
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6E2D8"><rect x="-400" y="150" width="1200" height="100" fill="#C8BCA8"/>'+paocheng(34,112,.9,null)+'<g id="sc"></g><g id="tp"></g><g id="kd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),scG=svg.querySelector('#sc'),tp=svg.querySelector('#tp'),kd=svg.querySelector('#kd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var g='';for(var m=0;m<=12;m++){var x=X0+m*PX;g+='<path d="M'+x+' 150V'+(m%2?156:160)+'" stroke="#5A4E48" stroke-width="1.2"/>';if(m%2===0)g+='<text x="'+x+'" y="174" font-size="13" fill="#5A4E48" text-anchor="middle">'+m+'</text>'}
+    g+='<text x="'+(X0+12*PX+6)+'" y="174" font-size="13" fill="#5A4E48">m</text>';scG.innerHTML=g;
+    function m2(){return (ex-X0)/PX}
+    (function loop(now){var d=Math.min(50,now-last)/1000;last=now;if(done&&kid<1)kid=Math.min(1,kid+d*.8);
+      var mm=m2(),h='<rect x="'+X0+'" y="140" width="'+f1(ex-X0)+'" height="8" fill="#F2D24A" stroke="#B8962A" stroke-width="1"/>';
+      for(var q=1;q<=Math.floor(mm);q++)h+='<path d="M'+(X0+q*PX)+' 140V145" stroke="#5A4E48" stroke-width="1"/>';
+      h+='<g transform="translate('+f1(ex)+' 144)"><rect x="-2" y="-12" width="10" height="20" rx="2" fill="#DB2E27" stroke="#8A1E1A"/><circle cx="3" cy="-2" r="'+(held?20:16)+'" fill="#fff" fill-opacity=".25" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="4 3"/></g>';
+      if(!done)h+='<text x="'+f1(Math.max(110,ex))+'" y="128" font-size="16" font-weight="900" fill="#6C2024" text-anchor="middle">'+mm.toFixed(1)+' m</text>';
+      if(done)h+='<path d="M218 46V150" stroke="#DB2E27" stroke-width="2" stroke-dasharray="5 4"/><text x="212" y="60" font-size="13" font-weight="700" fill="#DB2E27" text-anchor="end">Adults past here</text>';
+      tp.innerHTML=h;
+      kd.innerHTML=done?'<g transform="translate('+f1(244+kid*36)+' 104)"><circle cx="-10" cy="-30" r="8" fill="#F2C8A0"/><path d="M-18 -22H-2V8H-18Z" fill="#4A6A9A"/><path d="M-16 8V24M-4 8V24" stroke="#3A4A6A" stroke-width="4"/><path d="M-2 -10L6 -4" stroke="#F2C8A0" stroke-width="3" stroke-linecap="round"/><circle cx="10" cy="-14" r="6" fill="#F2C8A0"/><path d="M4 -8H16V8H4Z" fill="#DB2E27"/><path d="M6 8V22M14 8V22" stroke="#5A3E2B" stroke-width="3"/><text y="40" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">Kids farther</text></g>':'';
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function ok(){if(done)return;done=true;ex=X0+10*PX;bar.style.width='100%';say(msg,'10 meters!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1300)}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=Math.hypot(p.x-ex-3,p.y-142)<28;if(!held)say(msg,'Hold the red <b>tip of the tape</b>.',1);return}
+      if(!held)return;
+      if(t==='move'){ex=Math.max(X0,Math.min(X0+12*PX,p.x));bar.style.width=f1(Math.min(1,m2()/10)*100)+'%';if(m2()>=9.8&&m2()<=10.6)ok();return}
+      if(t==='up'){held=false;if(m2()>10.6)say(msg,'Too far. Go back to <b>10</b>.',1);else if(m2()<9.8)say(msg,'Keep going to <b>10 meters</b>.',1)}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Distance. Press Enter to measure 10 meters.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();ok()}});
+    later(function(){if(m2()<1&&!done)say(msg,'Drag the red <b>tape tip</b> to the <b>right</b> until the number reaches 10.')},7000);
+  },
+
+  /* 第 4 關：照著Copy，在六角形格子裡點出一樣的圖案 */
+  hexpat:function(area,i,l){
+    var R=21,C=[],GOAL=[1,4,5,6,9],done=false;
+    for(var r=0;r<3;r++)for(var c=0;c<4;c++)C.push({x:40+c*R*1.74+(r%2)*R*.87,y:56+r*R*1.52,on:false});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6F2E8"><rect x="-400" y="176" width="1200" height="80" fill="#D8C8B0"/><rect x="14" y="20" width="200" height="146" rx="4" fill="#fff" stroke="#E2D4BC" stroke-width="1.4" transform="rotate(-1 114 93)"/>';
+    s+='<g transform="translate(232 70)"><rect x="-6" y="-14" width="80" height="78" rx="4" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.4"/><text x="34" y="-20" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">Copy</text>';
+    var k2=0;for(r=0;r<3;r++)for(c=0;c<4;c++){var hx=4+c*16+(r%2)*8,hy=4+r*14;s+='<path d="'+hexP(hx,hy,8.6)+'" fill="'+(GOAL.indexOf(k2)>=0?'#F4A23A':'#F2ECDF')+'" stroke="#BD9558" stroke-width=".8"/>';k2++}
+    s+='</g><g id="gd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),gd=svg.querySelector('#gd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){gd.innerHTML=C.map(function(o){return '<path d="'+hexP(o.x,o.y,R-1)+'" fill="'+(o.on?'#F4A23A':'#F2ECDF')+'" stroke="#BD9558" stroke-width="1.4"/>'+(o.on?'<circle cx="'+f1(o.x)+'" cy="'+f1(o.y)+'" r="5" fill="'+REDR+'"/>':'')}).join('')}
+    draw();
+    function score(){var ok=0,bad=0;C.forEach(function(o,k){var g=GOAL.indexOf(k)>=0;if(o.on&&g)ok++;if(o.on&&!g)bad++});return {ok:ok,bad:bad}}
+    function check(){var q=score();bar.style.width=f1(Math.max(0,q.ok-q.bad)/GOAL.length*100)+'%';
+      if(q.ok===GOAL.length&&!q.bad){done=true;say(msg,'Perfect match!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},900)}
+      else if(q.bad)say(msg,'One cell is off. Tap it again to undo.',1);
+      else say(msg,'Good! Just '+(GOAL.length-q.ok)+' left.')}
+    drag(svg,function(t,p){
+      if(done||t!=='down')return;var hit=null,bd=R;C.forEach(function(o){var d=Math.hypot(p.x-o.x,p.y-o.y);if(d<bd){bd=d;hit=o}});
+      if(hit){hit.on=!hit.on;draw();check()}else say(msg,'Tap the <b>six-sided cells</b> on the left.',1);
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Pattern. Press Enter to finish.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();C.forEach(function(o,k){o.on=GOAL.indexOf(k)>=0});draw();check()}});
+    later(function(){if(!score().ok&&!done)say(msg,'Find the <b>orange</b> cells on the right. Tap those spots on the left.')},7000);
+  },
+
+  /* 第 5 關：左右滑看一座一座rocket towers，點合格標誌 */
+  swipe:function(area,i,l){
+    var CARD=[{b:null},{b:.2},{b:null},{b:null},{b:.85}],idx=0,pos=0,sx=0,sy=0,dn=false,drag0=0,found=0,done=false,raf=0,last=performance.now();
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#2E3450"><rect x="-400" y="160" width="1200" height="90" fill="#7A6A50"/><g id="cs"></g><g id="dt"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cs=svg.querySelector('#cs'),dt=svg.querySelector('#dt');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function bpos(c,k){return {x:160+(k-pos)*230-40+c.b*80,y:144}}
+    (function loop(now){var d=Math.min(50,now-last)/1000;last=now;if(!dn)pos+=(idx-pos)*Math.min(1,d*10);
+      var h='';CARD.forEach(function(c,k){var x=160+(k-pos)*230;if(Math.abs(x-160)>300)return;h+='<g>'+paocheng(x,96,1.6,null);if(c.b!==null){var b=bpos(c,k);h+=badge(b.x,b.y,1.5);if(c.got)h+='<circle cx="'+f1(b.x)+'" cy="'+f1(b.y)+'" r="16" fill="none" stroke="#6FD06A" stroke-width="3"/>'}h+='</g>'});
+      cs.innerHTML=h;
+      dt.innerHTML=CARD.map(function(c,k){return '<circle cx="'+(128+k*16)+'" cy="178" r="'+(k===idx?5:3.5)+'" fill="'+(c.got?'#6FD06A':(k===idx?'#fff':'#B8B0A0'))+'"/>'}).join('')+(idx>0?'<path d="M22 96l10 -12v24z" fill="#fff" opacity=".7"/>':'')+(idx<CARD.length-1?'<path d="M298 96l-10 -12v24z" fill="#fff" opacity=".7"/>':'');
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function got(c){c.got=true;found++;bar.style.width=(found/2*100)+'%';
+      if(found>=2){done=true;say(msg,'Found both!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},900)}else say(msg,'One sticker! Swipe to find the other.')}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){dn=true;sx=p.x;sy=p.y;drag0=pos;return}
+      if(!dn)return;
+      if(t==='move'){pos=Math.max(-.3,Math.min(CARD.length-.7,drag0-(p.x-sx)/230));return}
+      if(t==='up'){dn=false;var dx=p.x-sx;
+        if(Math.abs(dx)>30){idx=Math.max(0,Math.min(CARD.length-1,Math.round(drag0-dx/115*.5)));if(idx===Math.round(drag0))idx=Math.max(0,Math.min(CARD.length-1,idx+(dx<0?1:-1)));return}
+        var c=CARD[idx];if(c.b!==null&&!c.got){var b=bpos(c,idx);if(Math.hypot(p.x-b.x,p.y-b.y)<24){got(c);return}}
+        if(c.got)say(msg,'Already checked. Swipe to another.');else if(c.b!==null)say(msg,'There’s a sticker! Find a circle with a <b>green check</b>.',1);else say(msg,'<b>No</b> sticker here. Swipe to the next one.',1)}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Towers. Use Left or Right to switch and Enter to tap a sticker.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='ArrowRight')idx=Math.min(CARD.length-1,idx+1);else if(e.key==='ArrowLeft')idx=Math.max(0,idx-1);else if(e.key==='Enter'||e.key===' '){e.preventDefault();var c=CARD.filter(function(q){return q.b!==null&&!q.got})[0];if(c)got(c)}});
+    later(function(){if(!found&&!done)say(msg,'<b>Swipe left</b> to see the next tower.')},7000);
+  },
+
+  /* 第 6 關：從外面往中間掃，把firework scraps掃成一堆；冒煙的先點一下請Uncle澆水 */
+  sweep:function(area,i,l){
+    var r=rnd(9),D=[],CX=160,CY=108,RR=30,pv=null,done=false,raf=0,water=null,last=performance.now(),T=0;
+    for(var k=0;k<14;k++){var a=k/14*Math.PI*2+r()*.3,dd=62+r()*50;D.push({x:CX+Math.cos(a)*dd*1.5,y:CY+Math.sin(a)*dd*.6,rot:r()*180,smoke:k===3||k===10})}
+    D.forEach(function(o){o.x=Math.max(24,Math.min(296,o.x));o.y=Math.max(42,Math.min(166,o.y))});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#D8D0C0"><rect x="-400" y="176" width="1200" height="80" fill="#B8A890"/><path d="M-10 26H330" stroke="#B8A890" stroke-width="3"/><ellipse cx="'+CX+'" cy="'+CY+'" rx="'+(RR+6)+'" ry="'+(RR*.7+4)+'" fill="none" stroke="#BD9558" stroke-width="2" stroke-dasharray="5 4"/><g id="db"></g><g id="wt"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),db=svg.querySelector('#db'),wt=svg.querySelector('#wt');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function inPile(o){return Math.hypot((o.x-CX)/1,(o.y-CY)/.7)<RR+4}
+    (function loop(now){var d=Math.min(50,now-last)/1000;last=now;T+=d;
+      if(water){water.t+=d/1;if(water.t>=1){water.o.smoke=false;water=null;say(msg,'Great-Uncle put it out! Now sweep.')}}
+      db.innerHTML=D.map(function(o){var h='<g transform="translate('+f1(o.x)+' '+f1(o.y)+') rotate('+f1(o.rot)+') scale(1.5)"><rect x="-6" y="-3" width="12" height="6" rx="1" fill="'+(o.smoke?'#9A3A2A':'#DB2E27')+'"/><path d="M-6 -1H6" stroke="#F3C8A0" stroke-width=".8"/></g>';
+        if(o.smoke)h+='<path d="M'+f1(o.x)+' '+f1(o.y-6)+'q-4 -6 0 -12t0 -12" stroke="#9A9A9A" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="'+f1(.5+.3*Math.sin(T*5))+'"/>';return h}).join('');
+      wt.innerHTML=water?'<g transform="translate('+f1(water.o.x+18)+' '+f1(water.o.y-30)+') rotate(-30)"><path d="M-10 -8H10L8 10H-8Z" fill="#8A9AA6" stroke="#5E676C"/></g><path d="M'+f1(water.o.x+10)+' '+f1(water.o.y-24)+'Q'+f1(water.o.x+2)+' '+f1(water.o.y-14)+' '+f1(water.o.x)+' '+f1(water.o.y-4)+'" stroke="#5E9AD8" stroke-width="3" fill="none"/>':'';
+      var n=D.filter(inPile).length;bar.style.width=f1(n/D.length*100)+'%';
+      if(!done&&n>=D.length){done=true;say(msg,'One tidy pile!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},900)}
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function douse(o){if(water)return;water={o:o,t:0};say(msg,'Smoke! Stay back. Ask <b>Great-Uncle</b> to pour water.')}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){pv=p;var sm=null;D.forEach(function(o){if(o.smoke&&Math.hypot(p.x-o.x,p.y-o.y)<24)sm=o});if(sm){douse(sm);pv=null}return}
+      if(!pv)return;
+      if(t==='move'){var dx=p.x-pv.x,dy=p.y-pv.y;D.forEach(function(o){if(Math.hypot(p.x-o.x,p.y-o.y)<22){if(o.smoke){douse(o);return}o.x+=dx;o.y+=dy;o.x=Math.max(16,Math.min(304,o.x));o.y=Math.max(36,Math.min(170,o.y))}});pv=p;return}
+      if(t==='up')pv=null;
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Scraps. Press Enter to finish sweeping.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();D.forEach(function(o,k){o.smoke=false;var a=k/D.length*6.28;o.x=CX+Math.cos(a)*12;o.y=CY+Math.sin(a)*8})}});
+    later(function(){if(!done)say(msg,'Drag from <b>outside</b> a scrap toward the <b>dotted circle</b> like a broom. Tap smoking scraps first.')},7000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>White Pomelo Mission · Tainan Fruits</title>
+<meta name="description" content="Join an aunt who grows pomelos in Madou, from winter to fall. Prune branches with shears, follow the smell to find pomelo flowers, cover the fruit with paper bags, keep the soil from getting too wet or too dry, pick the fruit at Shuangjiang by holding it and cutting twice, and peel the thick skin.">
+<link rel="canonical" href="https://tainanyo.tw/en/pomelo.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/pomelo.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/pomelo.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/pomelo.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/pomelo.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/pomelo.html">
+<meta property="og:title" content="White Pomelo Mission · Tainan Fruits">
+<meta property="og:description" content="Join an aunt who grows pomelos in Madou, from winter to fall. Prune branches with shears, follow the smell to find pomelo flowers, cover the fruit with paper bags, keep the soil from getting too wet or too dry, pick the fruit at Shuangjiang by holding it and cutting twice, and peel the thick skin.">
+<meta property="og:image" content="https://tainanyo.tw/img/pomelo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="White Pomelo Mission · Tainan Fruits">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"White Pomelo Mission","url":"https://tainanyo.tw/en/pomelo.html","description":"Join an aunt who grows pomelos in Madou, from winter to fall. Prune branches with shears, follow the smell to find pomelo flowers, cover the fruit with paper bags, keep the soil from getting too wet or too dry, pick the fruit at Shuangjiang by holding it and cutting twice, and peel the thick skin.","inLanguage":"en","image":"https://tainanyo.tw/img/pomelo.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/pomelo.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"麻豆（臺南市麻豆區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"麻豆區"},"geo":{"@type":"GeoCoordinates","latitude":23.1776,"longitude":120.2218}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>White Pomelo Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of a Madou pomelo orchard"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Then and Now"><button type="button" data-era="past" aria-pressed="false">Then</button><button type="button" data-era="now" aria-pressed="true">Now</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var YOUNGP='#C9D77A',RIPEP='#F0DC72',PITH='#FBF7EA',LEAFC='#4E8A3A',LEAFD='#3C6E2C';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// white pomelo（扁扁圓圓的）。(x,y) 是中間；o：c 皮的顏色、stem fruit stem長度、crack 裂開
+function pom(x,y,s,o){
+  o=o||{};var c=o.c||RIPEP,h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')">';
+  if(o.stem)h+='<path d="M0 -14V'+f1(-15-o.stem)+'" stroke="#6E7A3A" stroke-width="2.4" stroke-linecap="round"/>';
+  h+='<ellipse rx="18" ry="15.5" fill="'+c+'" stroke="#B7A24A" stroke-width=".8"/>';
+  var r=rnd(o.seed||7);for(var k=0;k<14;k++){var a=r()*6.28,rr=Math.sqrt(r());h+='<circle cx="'+f1(Math.cos(a)*rr*14)+'" cy="'+f1(Math.sin(a)*rr*12)+'" r=".55" fill="#B7A24A" opacity=".55"/>'}
+  h+='<path d="M-2 -15Q0 -17 2 -15" stroke="#7A8A3A" stroke-width="1.6" fill="none"/><path d="M-11 -6Q-13 0 -10 6" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  if(o.crack)h+='<path d="M2 -10L-2 -4L3 1L-1 7L2 12" stroke="#7A5A20" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M2 -10L-2 -4L3 1L-1 7L2 12" stroke="#F7F1DC" stroke-width=".7" fill="none"/>';
+  return h+'</g>';
+}
+// 切開的white pomelo：厚厚的白皮、一瓣一瓣白色的果肉
+function pomCut(x,y,s,seg){
+  var n=seg||14,h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')"><circle r="18" fill="'+RIPEP+'" stroke="#B7A24A" stroke-width=".8"/><circle r="15.6" fill="'+PITH+'"/><circle r="11" fill="#F4EEDB" stroke="#E2D7BA" stroke-width=".6"/>';
+  for(var k=0;k<n;k++){var a=k/n*6.283;h+='<path d="M0 0L'+f1(Math.cos(a)*11)+' '+f1(Math.sin(a)*11)+'" stroke="#E2D7BA" stroke-width=".6"/>'}
+  for(k=0;k<5;k++){var b=k*1.3+.4;h+='<ellipse cx="'+f1(Math.cos(b)*4)+'" cy="'+f1(Math.sin(b)*4)+'" rx="1" ry=".6" fill="#E8DCB0" transform="rotate('+f1(b*57)+' '+f1(Math.cos(b)*4)+' '+f1(Math.sin(b)*4)+')"/>'}
+  return h+'<circle r="1.6" fill="#EDE4C6"/></g>';
+}
+// 柚子樹（地圖上的小樹）。mode：flower 開花、fruit 結果、bag bagging
+function ptree(x,y,s,mode){
+  var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')"><path d="M-2.5 0L-2 -12H2L2.5 0Z" fill="#7A5A3A"/><ellipse cy="-22" rx="17" ry="13" fill="'+LEAFD+'"/><ellipse cx="-4" cy="-25" rx="11" ry="8" fill="'+LEAFC+'"/>';
+  if(mode==='flower')[[-9,-22],[-2,-31],[7,-27],[11,-17],[-4,-15],[3,-21]].forEach(function(p){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.2" fill="#fff"/>'});
+  if(mode==='fruit')[[-8,-12],[7,-11],[0,-21]].forEach(function(p){h+=pom(p[0],p[1],.26,{})});
+  if(mode==='bag')[[-8,-11],[7,-10],[0,-20]].forEach(function(p){h+='<path d="M'+(p[0]-4)+' '+(p[1]-5)+'H'+(p[0]+4)+'L'+(p[0]+5)+' '+(p[1]+5)+'H'+(p[0]-5)+'Z" fill="#E8D8B4" stroke="#B89A6A" stroke-width=".6"/>'});
+  return h+'</g>';
+}
+// pomelo blossoms（白色、4 片花瓣、黃色的花蕊）
+function pflower(x,y,s){
+  var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')">';
+  for(var k=0;k<4;k++)h+='<ellipse cy="-3.4" rx="2.3" ry="3.6" fill="#fff" stroke="#D8D3C4" stroke-width=".4" transform="rotate('+(k*90+45)+')"/>';
+  for(k=0;k<8;k++)h+='<circle cx="'+f1(Math.cos(k*.785)*1.5)+'" cy="'+f1(Math.sin(k*.785)*1.5)+'" r=".55" fill="#E8B830"/>';
+  return h+'<circle r=".9" fill="#B9C66A"/></g>';
+}
+function pbud(x,y,s){return '<ellipse cx="'+f1(x)+'" cy="'+f1(y)+'" rx="'+f1(1.6*s)+'" ry="'+f1(2.4*s)+'" fill="#F4F1E4" stroke="#C9C2AE" stroke-width=".4"/>'}
+// fruit flies
+function fly(x,y,s){
+  return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')"><ellipse cx="-1" cy="-2.6" rx="2.6" ry="1.4" fill="#fff" fill-opacity=".8" stroke="#9AA" stroke-width=".3" transform="rotate(-30 -1 -2.6)"/><ellipse cx="1.4" cy="-2.6" rx="2.6" ry="1.4" fill="#fff" fill-opacity=".8" stroke="#9AA" stroke-width=".3" transform="rotate(30 1.4 -2.6)"/>'+
+    '<ellipse rx="3" ry="1.7" fill="#C8902E"/><path d="M-.6 -1.5V1.5M.8 -1.5V1.5" stroke="#5A3A10" stroke-width=".6"/><circle cx="-3" r="1.3" fill="#7A3A20"/></g>';
+}
+// Paper bag（套在柚子外面）
+function pbag(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')"><path d="M-14 -22H14L21 20H-21Z" fill="#E8D8B4" stroke="#B89A6A" stroke-width="1"/><path d="M-10 -22H10" stroke="#8A6A3A" stroke-width="3" stroke-linecap="round"/><path d="M-16 0H16M-18 10H18" stroke="#D6C29A" stroke-width=".8"/></g>'}
+var ICON={
+  scissors:'<circle cx="-5" cy="6.4" r="3.4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="5" cy="6.4" r="3.4" fill="none" stroke="#fff" stroke-width="2"/><path d="M-3 3.4L6 -10M3 3.4L-6 -10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+  flower:'<g fill="none" stroke="#fff" stroke-width="1.9"><ellipse cy="-5" rx="3.4" ry="5" transform="rotate(45)"/><ellipse cy="-5" rx="3.4" ry="5" transform="rotate(135)"/><ellipse cy="-5" rx="3.4" ry="5" transform="rotate(225)"/><ellipse cy="-5" rx="3.4" ry="5" transform="rotate(315)"/></g><circle r="2" fill="#fff"/>',
+  bag:'<path d="M-6 -6H6L9 10H-9Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-4 -6H4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+  water:'<path d="M0 -10C-5 -3 -7 1 -7 4A7 7 0 0 0 7 4C7 1 5 -3 0 -10Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-3 4Q-3 7 0 7.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+  pomelo:'<ellipse cy="2" rx="9.6" ry="8.2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M0 -6V-10M0 -9Q4 -12 7 -9" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+  slice:'<circle r="9.6" fill="none" stroke="#fff" stroke-width="2.2"/><circle r="5.4" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M0 -5.4V5.4M-5.4 0H5.4M-3.8 -3.8L3.8 3.8M3.8 -3.8L-3.8 3.8" stroke="#fff" stroke-width="1.2"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+// 開場的認水果圖：大大的柚子，加上幾個認得出它的特徵
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF4EC" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="172" width="1200" height="60" fill="#DCE7D2"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EEF4EC" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="34" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#EEF4EC" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="190" font-size="14" font-weight="700" fill="#4E6B3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Madou的柚子園，南邊是Zengwen；切到「Then」，西北邊是Daofeng Inland Sea
+var STOPS=[{lv:1,n:'Makou',x:330,y:200,k:'old'},{lv:2,n:'Blossoms',x:500,y:190,k:'flower'},{lv:3,n:'Bagging',x:440,y:310,k:'bag'},{lv:4,n:'Summer',x:290,y:330,k:'water'},{lv:5,n:'Harvest',x:580,y:330,k:'pick'},{lv:6,n:'Farmhouse',x:420,y:440,k:'house'}];
+var RIVER='M-300 600Q100 560 400 590Q700 620 1100 570';
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='old')return t+ptree(0,12,1.45,'fruit')+'<rect x="10" y="-2" width="16" height="12" rx="1" fill="#F3E6CC" stroke="#9A7A55" stroke-width="1"/><path d="M18 10V14" stroke="#9A7A55" stroke-width="1.4"/></g>';
+  if(s.k==='flower')return t+ptree(0,10,1.2,'flower')+'</g>';
+  if(s.k==='bag')return t+ptree(0,10,1.2,'bag')+fly(18,-26,1.4)+'</g>';
+  if(s.k==='water')return t+ptree(-6,10,1.15,'fruit')+'<path d="M16 -14C12 -8 11 -5 11 -3A5 5 0 0 0 21 -3C21 -5 20 -8 16 -14Z" fill="#4FA3C7"/></g>';
+  if(s.k==='pick')return t+ptree(-8,10,1.15,'fruit')+'<path d="M8 0H30L27 12H11Z" fill="#B88A55" stroke="#7A5530" stroke-width="1"/>'+pom(14,-2,.3,{})+pom(23,-1,.3,{})+'</g>';
+  return t+'<rect x="-16" y="-8" width="32" height="20" rx="2" fill="#F3E6CC" stroke="#9A7A55" stroke-width="1.2"/><path d="M-20 -7L0 -22L20 -7Z" fill="#C0583F"/><rect x="-4" y="2" width="8" height="10" fill="#9A7A55"/>'+pom(-9,4,.28,{})+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#E9E1C6"/><g id="trees"></g>';
+  h+='<path d="'+RIVER+'" stroke="#E2D9B8" stroke-width="60" fill="none"/><path d="'+RIVER+'" stroke="#6BB7D6" stroke-width="30" fill="none"/>';
+  // Tsung-Yeh Arts Center
+  h+='<g transform="translate(590 446)"><rect x="-22" y="-8" width="44" height="20" rx="2" fill="#F1ECE2" stroke="#9A8C7A" stroke-width="1.2"/><path d="M-26 -7L0 -20L26 -7Z" fill="#B5643E"/><rect x="14" y="-30" width="6" height="22" fill="#C9B89A"/></g>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||'#E9E1C6')+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Madou',180,330,26,'#7A4A2E')+T('Zengwen',660,598,17,'#2E7FA0')+T('Tsung-Yeh Arts Center',590,484,14,'#6A5E50');
+  h+='<g transform="translate(210 456)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  // Then：西北邊是Daofeng Inland Sea，Madou是港口
+  h+='<g id="past"><path d="M-400 -300H430Q390 60 310 125Q230 190 100 250Q0 272 -400 282Z" fill="#8FC7D6"/>'+
+    '<g transform="translate(300 64)"><path d="M-14 0H14L9 7H-9Z" fill="#8A5A3A"/><path d="M0 0V-18" stroke="#6E4A2E" stroke-width="1.6"/><path d="M1 -17L12 -4H1Z" fill="#F4EEDD"/></g>'+
+    '<g transform="translate(214 150) scale(.8)"><path d="M-14 0H14L9 7H-9Z" fill="#8A5A3A"/><path d="M0 0V-18" stroke="#6E4A2E" stroke-width="1.6"/><path d="M1 -17L12 -4H1Z" fill="#F4EEDD"/></g>'+
+    T('Daofeng Inland Sea',332,106,16,'#2E7FA0','#8FC7D6')+T('Then: Madou was a port',420,532,15,'#6C2024')+'</g>';
+  h+='<g id="now"><g id="frNow"></g>'+T('Now: orchards everywhere',420,532,15,'#6C2024')+'</g>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+24)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+24)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+34)+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function near(x,y,w,hh){return STOPS.some(function(s){return Math.abs(s.x-x)<w&&Math.abs(s.y-y)<hh})}
+function decorate(){
+  var r=rnd(31),t='',q='';
+  for(var x=10;x<820;x+=40)for(var y=-40;y<600;y+=34){
+    var cx=x+(r()-.5)*10,cy=y+(r()-.5)*8;
+    if(near(cx,cy,54,56))continue;
+    if(cy>548)continue; // Zengwen
+    if(Math.abs(cx-180)<44&&Math.abs(cy-322)<24)continue; // Madou
+    if(Math.abs(cx-590)<60&&Math.abs(cy-462)<44)continue; // 總爺
+    if(Math.abs(cx-210)<28&&Math.abs(cy-456)<28)continue;
+    if(cy>514&&Math.abs(cx-420)<120)continue; // 季節的字
+    if(r()<.2)continue;
+    t+='<g transform="translate('+f1(cx)+' '+f1(cy)+')"><ellipse rx="14" ry="11" fill="'+LEAFD+'"/><ellipse cx="-3" cy="-3" rx="9" ry="6" fill="'+LEAFC+'"/></g>';
+    q+='<g transform="translate('+f1(cx)+' '+f1(cy)+')"><circle cx="-5" cy="3" r="3.2" fill="#E8DC7A" stroke="#8A7A30" stroke-width=".5"/><circle cx="5" cy="1" r="3.2" fill="#E8DC7A" stroke="#8A7A30" stroke-width=".5"/></g>';
+  }
+  map.querySelector('#trees').innerHTML=t;
+  map.querySelector('#frNow').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[120,20,600,600],kick:'White Pomelo Mission',h:'Big fruit at Frost’s Descent',
+   html:'<p>Look for giant pomelos at the fall market. Each weighs <b>1 to 2 kg</b> or more! Meet the <b>Madou white pomelo</b>, often called the <b>white pomelo</b>.</p><p>It comes from <b>Madou</b> in Tainan. This was once a port on the <b>Daofeng Inland Sea</b>. Sand and mud filled the sea, leaving a plain full of orchards.</p><p class="task">Follow a <b>pomelo grower</b> from winter to fall. Watch the fruit grow and earn a stamp at each stop!</p>',
+   after:'<p class="note">Switch between <b>Then and Now</b> at the top right to see Madou by the sea.<br>For grown-ups: Harvest runs from late October to November, best around October 23. Please don’t enter orchards or pick without permission.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Makou in late December',h:'A winter haircut',
+   html:'<p>The story goes that 200 years ago, a farmer in <b>Makou</b> grew a tree with unusual white pomelos. Neighbors grew trees from it and soon there were many.</p><p>Winter is for <b>pruning</b>. Cut away unwanted branches to let in sun and air.</p><p class="note">For grown-ups: Chen Ding-tong is said to have planted the tree in 1826. Chen Zi-xi shared its seedlings in 1904. The name Madou white pomelo dates to 1927. Prune from late December before spring buds open, taking at most 20% at once.</p>',
+   task:'Drag the <b>shears</b> to a branch and <b>hold still</b>. Cut four branches, one <b>dry</b>, one <b>drooping</b>, one <b>sick</b> and one <b>crossing another</b>.',game:'prune',stamp:['scissors','Pruned'],
+   win:'Four gone! Sun and wind can reach inside. New spring branches will have more flowers.',
+   why:['Why wait until late December?','Cut too early and winter shoots mean fewer spring flowers. The tree needs a <b>cool, dry</b> rest before blooming. We wait until <b>late December</b>.'],
+   q:{t:'Where did the first Madou white pomelo come from?',o:['A young tree in Madou','A ship from abroad','A mountain tree'],a:0,hint:'Remember the young tree in Makou.',
+      e:'Right! Legend says one <b>Makou</b> tree bore unusual fruit. People shared seedlings and called it the <b>Madou white pomelo</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Orchard in March',h:'Follow your nose',
+   html:'<p>Around the <b>Start of Spring</b> on February 4, the grower <b>waters</b> the orchard. Trees wake up, shed old leaves and sprout new leaves and clusters of <b>buds</b>.</p><p>In March, <b>little white flowers</b> open with <b>four petals</b>. You can smell the <b>pomelo blossoms</b> driving through Madou!</p><p class="note">Please leave flowers to grow into fruit.<br>For grown-ups: Bloom runs from February to April as the leaves change. Madou holds a flower festival each March, at Tsung-Yeh Arts Center in 2026.</p>',
+   task:'<b>Slide slowly</b> over the tree. The closer you get, the stronger the scent. <b>Lift your finger</b> when it’s strongest. Find <b>4 clusters</b>!',game:'smell',stamp:['flower','Blossoms found'],
+   win:'All four! When petals fall, each flower’s center can swell into a tiny pomelo.',
+   why:['Why so many flowers but so few pomelos?','Flowers and tiny fruits <b>drop in two waves</b> before the end of May. Only a few grow into big pomelos.']},
+  {cam:[0,0,300,225],kick:'Level 3 · Orchard in June and July',h:'Paper coats for pomelos',
+   html:'<p>Remove <b>extra</b>, <b>crooked</b> and <b>tiny</b> fruit. This is called <b>thinning</b>. Too much fruit can break a branch.</p><p>Next comes <b>bagging</b>. Cover each pomelo with paper. Watch out for <b>fruit flies</b>!</p><p class="note">For grown-ups: Thin around the second natural drop in May or June. Treat mites, rust mites and scale insects before applying white or double kraft paper bags in June or July.</p>',
+   task:'Drag a <b>paper bag</b> from below onto each pomelo. Cover all three!',game:'bag',stamp:['bag','Bagged'],
+   win:'All three safe! The flies can’t get in. Off they go!',
+   why:['Why use paper bags?','Bags block <b>fruit flies</b>, which hurt the skin and make sticky sap ooze out. Bags also stop <b>sunburn</b> and help the skin color evenly.']},
+  {cam:[0,0,300,225],kick:'Level 4 · Orchard from July to September',h:'Keep the water steady',
+   html:'<p>Pomelos grow fastest in summer and need lots of water. If the soil swings from <b>dry to soaked</b>, fruit can <b>split</b>.</p><p>Check often and add a little when dry. Watch out for sudden summer storms…</p><p class="note">For grown-ups: Fruit grows fastest from June to September. Too little water limits growth and sudden changes cause splits. Cut back or stop watering a month before picking to preserve sweetness.</p>',
+   task:'Tap to <b>water</b>. Keep the gauge on the right in the <b>green</b> so the fruit grows.',game:'water',stamp:['water','Just right'],
+   win:'Just enough water! Big round fruit without a single split!',
+   why:['Why do pomelos split?','Sudden changes from dry to wet can <b>split</b> the skin. Check often and water <b>evenly</b>, a little at a time.'],
+   q:{t:'A month before harvest, how can we keep pomelos sweet?',o:['Water less and let the soil dry a bit','Give lots of water every day','Cut off all the leaves'],a:0,hint:'Too much water dilutes the sweetness.',
+      e:'Yes! <b>Water less</b> in the last month to keep the <b>sweetness</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Frost’s Descent in late October',h:'Hold it and snip twice',
+   html:'<p>From flower to harvest takes <b>28 to 30 weeks</b>, about seven months. Madou growers pick around <b>Frost’s Descent</b>, about October 23.</p><p>Wait for sunshine and dry dew. It’s heavy! <b>Support</b> it with one hand. Use <b>picking shears</b> to <b>snip twice</b> with the other.</p><p class="note">For grown-ups: Weather and fertilizer have led to earlier ripening. Tainan’s agricultural research station suggests tasting from mid-September to set the harvest date.</p>',
+   task:'Tap the <b>pomelo</b> to hold it. Tap the <b>fruit stem</b> above to cut, then tap again to <b>trim it</b>. Pick <b>two</b>!',game:'harvest',stamp:['pomelo','Harvest'],
+   win:'Both picked and trimmed. Gently into the basket!',
+   why:['What’s Frost’s Descent?','One of the <b>24 solar terms</b>, it falls around October 23 and marks colder days and the first frost. It’s the traditional time for Madou’s harvest.'],
+   q:{t:'Can you pull a pomelo off the tree?',o:['No, support it and cut','Yes, pulling is faster'],a:0,hint:'Pulling can hurt the stem end and peel.',
+      e:'Right! Hold and cut to protect the <b>stem base</b> and <b>peel</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · At the grower’s home',h:'Peel a giant pomelo',
+   html:'<p>The peel is <b>1 to 2 cm</b> thick or more! The grower made a few cuts. Now <b>peel it back</b>.</p><p>Inside are <b>12 to 16</b> juicy white segments, sweet and tart.</p><p class="note">For grown-ups: Pomelos keep for one to two months in a cool, airy spot. Madou’s farmers’ association also makes a preserve called youzishen.</p>',
+   task:'Hold the <b>peel</b> and <b>pull outward</b>. Open all four pieces!',game:'peel',stamp:['slice','Peel a giant pomelo'],
+   win:'All peeled! Smell those juicy white segments. Here’s one for you.',
+   why:['How long can you keep one?','White pomelos <b>keep well</b> for a month or two in a cool, airy spot. You can enjoy October’s harvest into winter.'],
+   q:{t:'How do you choose a tasty one?',o:['Heavy with smooth skin','The lighter the better','Wrinkled ones are sweeter'],a:0,hint:'Juicy fruit holds lots of water. How will it feel?',
+      e:'Yes! Look for <b>heft</b> and <b>smooth skin</b>. About 1–2 kg is best.'}},
+  {cam:[120,20,600,600],kick:'Mission complete',h:'Delicious pomelo!',
+   html:'<p>From winter to fall you pruned, found flowers, bagged and watered fruit, picked it at Frost’s Descent and peeled a pomelo. Remember Madou’s orchards next time you see one!</p>',game:'end'}
+];
+
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F2E0',W_SEA='#CFE6EC';
+var WORDS={
+  'white pomelo':['A big, heavy pomelo from Madou, often 1–2 kg or more. Also called the <b>Madou white pomelo</b>.',pom(-10,0,1)+pomCut(20,6,.7),W_SKY],
+  'Madou white pomelo':['The <b>white pomelo</b> from Madou in Tainan.',pom(0,0,1),W_SKY],
+  'Daofeng Inland Sea':['Madou was once a port on this sea. Mud and sand filled it in. Pomelos grow on the plain today.','<rect x="-46" y="-20" width="92" height="40" fill="#7EB6CC"/><path d="M-46 14Q0 6 46 16V30H-46Z" fill="#E8D9A8"/><path d="M-6 4H14L10 10H-2Z" fill="#8A5A3A"/><path d="M4 4V-16L16 2Z" fill="#F4ECD8"/>',W_SEA],
+  'pruning':['Cutting dry, drooping, sick or crossing branches to help a tree grow.',ptree(0,0,1)+'<g transform="translate(18 -6) rotate(30)"><circle cx="-3" cy="6" r="3" fill="none" stroke="#DB2E27" stroke-width="1.6"/><circle cx="3" cy="6" r="3" fill="none" stroke="#DB2E27" stroke-width="1.6"/><path d="M-2 3L3 -8M2 3L-3 -8" stroke="#5A5A54" stroke-width="1.6"/></g>',W_SKY],
+  'buds':['Flowers that haven’t opened yet. In spring they grow in bunches.','<path d="M-6 8Q0 0 2 -8M0 0Q4 -2 6 -4M-3 4Q-6 2 -7 -2" stroke="#6E8F55" stroke-width=".8" fill="none"/>'+pbud(2,-9,1)+pbud(6.5,-5,1)+pbud(-7,-3,1)+pflower(-2,9,.25),W_SKY],
+  'pomelo blossoms':['Tiny white flowers with four petals. In March their scent fills Madou.',pflower(0,0,1),W_SKY],
+  'thinning':['Remove extra, tiny or crooked fruit so the branches won’t break.','<path d="M-34 -30Q0 -38 34 -26" stroke="#8A6A4A" stroke-width="3" fill="none"/>'+pom(-14,-6,.6)+pom(16,-4,.45)+'<path d="M8 -12L24 4M24 -12L8 4" stroke="#DB2E27" stroke-width="3" stroke-linecap="round"/>',W_SKY],
+  'bagging':['Paper bags keep <b>fruit flies</b> away and protect fruit from sunburn.',pbag(0,0,1),W_SKY],
+  'fruit flies':['Tiny flies that damage pomelos and make sticky sap ooze out.',fly(0,0,1),W_SKY],
+  'Start of Spring':['The first of the <b>24 solar terms</b>, around February 4. Spring is coming!',ptree(0,0,1,'flower'),W_SKY],
+  'Frost’s Descent':['One of the <b>24 solar terms</b>, around October 23. Time to pick white pomelos in Madou!',pom(0,0,1),'#F4E2C4'],
+  '24 solar terms':['People divided the year into 24 parts with names like <b>Start of Spring</b> and <b>Frost’s Descent</b>. Farmers use them to plan their work.','<circle r="34" fill="none" stroke="#BD9558" stroke-width="2"/>'+(function(){var h='';for(var k=0;k<24;k++){var a=k*15*Math.PI/180;h+='<circle cx="'+(Math.cos(a)*34).toFixed(1)+'" cy="'+(Math.sin(a)*34).toFixed(1)+'" r="3" fill="'+(k%6?'#BD9558':'#DB2E27')+'"/>'}return h})()+'<text y="7" font-size="20" font-weight="900" fill="#6C2024" text-anchor="middle">24</text>','#FFF8EC'],
+  'picking shears':['Scissors for picking fruit. Support a heavy pomelo with one hand and snip twice with the other.','<g transform="rotate(-20)"><circle cx="-8" cy="16" r="8" fill="none" stroke="#DB2E27" stroke-width="3"/><circle cx="8" cy="16" r="8" fill="none" stroke="#DB2E27" stroke-width="3"/><path d="M-5 9L5 -30M5 9L-5 -30" stroke="#6A6A64" stroke-width="3.4" stroke-linecap="round"/></g>','#F1E6CC'],
+  'fruit stem':['The stalk that holds the fruit. Cut it once to pick the pomelo and again to trim it.',pom(0,0,1,{stem:16}),W_SKY],
+  'stem base':['Where the fruit joins the stem. Cut to avoid damaging it or the peel.',pom(0,0,1),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0": [["Madou District", "Madou District, Tainan"]], "1": [["Makou", "Makou, Madou District, Tainan"]], "2": [["Tsung-Yeh Arts Center", "Tsung-Yeh Arts Center"]]};
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-pomelo';
+var NOTE='For grown-ups: Map not to scale. Harvest dates and yields vary. Please don’t enter orchards or pick fruit without permission.<br>Sources: Tainan District Agricultural Research and Extension Station, Madou White Pomelo, on the origin story (Chen Ding-tong in 1826, Chen Zi-xi in 1904 and the name in 1927), size and flowers. Chang Wen-chao, Tainan Agricultural Bulletin 112 (2020), and the station’s growing guide on pruning, watering, leaf changes, fruit drop, thinning, bags, splitting, harvest dates, two cuts, peel and segments. Station advice via Taiwan News (2020) on selection and storage. Smile Taiwan and CommonWealth on the old port. Smile Taiwan and Newtalk (2026) on the blossom festival. Madou Farmers’ Association on youzishen.';
+
+
+var GAMES={
+  start:function(area){
+    setScene(idCard('white pomelo','Madou’s best around October 23',pom(98,110,3,{})+pomCut(236,112,2.6),[['Round and heavy',98,172,98,150],['Thick peel',236,58,236,78],['White flesh',236,172,246,126]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：拖著剪刀，停在沒有用的樹枝上，剪下來 */
+  prune:function(area,i,l){
+    var B=[{p:[160,110,124,56],k:'ok'},{p:[160,108,196,56],k:'ok'},{p:[160,106,160,42],k:'ok'},{p:[152,122,78,116],k:'dead'},{p:[170,118,252,152],k:'droop'},{p:[155,100,84,72],k:'sick'},{p:[150,104,238,74],k:'cross'}],
+      N=4,n=0,done=false,act=false,pt=null,cur=null,t0=0,raf=0;
+    var s='<svg class="mini" viewBox="34 26 252 150" style="background:#E9F0F2"><rect x="-400" y="168" width="1200" height="100" fill="#C9B98E"/><path d="M153 170L156 106H164L167 170Z" fill="#7A5A3A"/><g id="br"></g><g id="fx"></g><g id="sc" style="display:none"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),br=svg.querySelector('#br'),fx=svg.querySelector('#fx'),scG=svg.querySelector('#sc');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function leaf(x,y,a,c,spot){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(a)+')"><ellipse cx="10" rx="11" ry="5" fill="'+c+'"/>'+(spot?'<circle cx="7" cy="-1" r="1.9" fill="#8A6A30"/><circle cx="13" cy="1.2" r="1.5" fill="#8A6A30"/><circle cx="10" cy="-2" r="1" fill="#8A6A30"/>':'')+'</g>'}
+    B.forEach(function(b){
+      var p=b.p,mx=(p[0]+p[2])/2+(b.k==='droop'?6:0),my=(p[1]+p[3])/2+(b.k==='droop'?-10:-4),g=document.createElementNS(NS,'g'),h='';
+      b.d='M'+p[0]+' '+p[1]+'Q'+mx+' '+my+' '+p[2]+' '+p[3];
+      h+='<path d="'+b.d+'" stroke="'+(b.k==='dead'?'#9A8C7A':'#7A5A3A')+'" stroke-width="'+(b.k==='dead'?5:7)+'" fill="none" stroke-linecap="round"/>';
+      var ang=Math.atan2(p[3]-p[1],p[2]-p[0])*57.3;
+      if(b.k==='dead')h+='<path d="M'+f1(p[0]+(p[2]-p[0])*.5)+' '+f1(p[1]+(p[3]-p[1])*.5)+'l-6 -9M'+f1(p[0]+(p[2]-p[0])*.75)+' '+f1(p[1]+(p[3]-p[1])*.75)+'l-4 8M'+p[2]+' '+p[3]+'l-6 -5" stroke="#9A8C7A" stroke-width="2" stroke-linecap="round"/>';
+      else[.4,.6,.8,1].forEach(function(t){var x=p[0]+(p[2]-p[0])*t,y=p[1]+(p[3]-p[1])*t;
+        if(b.k==='droop'&&t<.75)return;
+        h+=leaf(x,y,ang-50,b.k==='sick'?'#8FA458':(t>.6?LEAFC:LEAFD),b.k==='sick')+leaf(x,y,ang+50,b.k==='sick'?'#9AB060':'#5E9A46',b.k==='sick')});
+      g.innerHTML=h;br.appendChild(g);b.g=g;
+    });
+    function segD(px,py,b){var p=b.p,dx=p[2]-p[0],dy=p[3]-p[1],t=((px-p[0])*dx+(py-p[1])*dy)/(dx*dx+dy*dy);if(t<.3||t>1.05)return 99;return Math.hypot(p[0]+dx*t-px,p[1]+dy*t-py)}
+    function find(p){var best=null,bd=22;B.forEach(function(b){if(b.cut)return;var d=segD(p.x,p.y,b);if(d<bd){bd=d;best=b}});return best}
+    function drawSc(q){scG.innerHTML='<g transform="translate('+f1(pt.x)+' '+f1(pt.y)+')">'+(q>0?'<circle r="15" fill="none" stroke="#EADFD3" stroke-width="3"/><path d="M0 -15A15 15 0 '+(q>.5?1:0)+' 1 '+f1(Math.sin(q*6.283)*15)+' '+f1(-Math.cos(q*6.283)*15)+'" stroke="#DB2E27" stroke-width="3" fill="none"/>':'')+
+      '<g transform="rotate(-30) scale(1.6)"><circle cx="-4" cy="10" r="3.6" fill="none" stroke="#C0583F" stroke-width="2.2"/><circle cx="4" cy="10" r="3.6" fill="none" stroke="#C0583F" stroke-width="2.2"/><path d="M-2.6 7L2 -6M2.6 7L-2 -6" stroke="#6E777D" stroke-width="2.4" stroke-linecap="round"/></g></g>'}
+    var M={dead:'<b>Dry</b> and bare. Snip!',droop:'<b>Drooping</b> to the ground. Snip!',sick:'Spots mean it’s <b>sick</b>. Snip!',cross:'It’s <b>crossing</b> another branch. Snip!'};
+    function cut(b){
+      if(b.k==='ok'){b.warned=1;say(msg,'Healthy and leafy. <b>Keep it</b>!',1);return}
+      b.cut=1;n++;bar.style.width=(n/N*100)+'%';var g=b.g,t1=performance.now();
+      (function f(now){var q=Math.min(1,(now-t1)/(reduce?1:600));g.setAttribute('transform','translate(0 '+f1(q*q*80)+')');g.setAttribute('opacity',String(1-q));if(q<1)requestAnimationFrame(f);else g.remove()})(t1);
+      fx.innerHTML='<circle cx="'+f1(pt.x)+'" cy="'+f1(pt.y)+'" r="10" fill="#fff" fill-opacity=".6"/>';later(function(){fx.innerHTML=''},250);
+      if(n>=N){done=true;scG.style.display='none';say(msg,M[b.k]);later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1200)}
+      else say(msg,M[b.k]+' Just '+(N-n)+' more.');
+    }
+    (function loop(now){
+      if(!done&&act&&pt){var b=find(pt);
+        if(b!==cur){cur=b;t0=now}
+        var q=cur&&!(cur.k==='ok'&&cur.warned)?Math.min(1,(now-t0)/(reduce?120:700)):0;drawSc(q);
+        if(q>=1){var c=cur;cur=null;t0=now;cut(c);if(c.k==='ok')c.lock=1}
+      }
+      raf=requestAnimationFrame(loop)})(performance.now());
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(t,p){
+      if(done)return;pt={x:p.x,y:p.y-20};
+      if(t==='down'||t==='hover'){act=true;scG.style.display='';if(t==='down')cur=null;return}
+      if(t==='move'){act=true;return}
+      if(t==='up'){act=false;cur=null;drawSc(0)}
+    });
+    svg.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){act=false;cur=null}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to prune a branch');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var b=B.filter(function(o){return o.k!=='ok'&&!o.cut})[0];if(b){pt={x:b.p[2],y:b.p[3]};cut(b)}}});
+    later(function(){if(!n&&!done)say(msg,'Drag the shears to a <b>gray, bare branch</b>. <b>Hold still</b> until the red ring fills.')},8000);
+  },
+
+  /* 第 2 關：Follow your nose，越靠近越香 */
+  smell:function(area,i,l){
+    var C=[[78,72],[118,40],[202,42],[246,80],[108,112],[214,114],[160,78]],SP=C.slice().sort(function(){return Math.random()-.5}).slice(0,4).map(function(c){return {x:c[0],y:c[1],on:0}}),n=0,N=4,done=false,raf=0,pt=null,act=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF3EE"><rect x="-400" y="172" width="1200" height="80" fill="#CFDDBF"/><path d="M154 174L156 128H164L166 174Z" fill="#7A5A3A"/>';
+    [[160,82,128,62,LEAFD],[96,78,56,44,LEAFC],[224,78,56,44,LEAFC],[160,44,70,34,LEAFC],[124,112,48,30,'#5E9A46'],[200,112,48,30,'#5E9A46']].forEach(function(e){s+='<ellipse cx="'+e[0]+'" cy="'+e[1]+'" rx="'+e[2]+'" ry="'+e[3]+'" fill="'+e[4]+'"/>'});
+    var k;
+    s+='<g id="fl"></g><g id="cv"></g><g id="fall"></g><g id="sn"></g><text id="tx" x="160" y="186" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#CFDDBF" stroke-width="4" paint-order="stroke"></text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fl=svg.querySelector('#fl'),cv=svg.querySelector('#cv'),fall=svg.querySelector('#fall'),sn=svg.querySelector('#sn'),tx=svg.querySelector('#tx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    SP.forEach(function(p){p.f=document.createElementNS(NS,'g');p.f.innerHTML=pflower(p.x-6,p.y-2,2.1)+pflower(p.x+6,p.y+3,2)+pflower(p.x+1,p.y-8,1.7)+pbud(p.x-9,p.y+8,1.6)+pbud(p.x+11,p.y-6,1.5);p.f.setAttribute('opacity','0');fl.appendChild(p.f);
+      p.c=document.createElementNS(NS,'g');p.c.innerHTML='<ellipse cx="'+p.x+'" cy="'+p.y+'" rx="20" ry="15" fill="'+LEAFC+'"/><ellipse cx="'+(p.x-7)+'" cy="'+(p.y-4)+'" rx="11" ry="5" fill="#5E9A46" transform="rotate(-20 '+(p.x-7)+' '+(p.y-4)+')"/><ellipse cx="'+(p.x+8)+'" cy="'+(p.y+5)+'" rx="11" ry="5" fill="'+LEAFD+'" transform="rotate(25 '+(p.x+8)+' '+(p.y+5)+')"/>';cv.appendChild(p.c)});
+    // 沒有花的地方也放一樣的葉子，要靠香味找
+    C.forEach(function(c){if(SP.some(function(p){return p.x===c[0]&&p.y===c[1]}))return;cv.insertAdjacentHTML('beforeend','<ellipse cx="'+c[0]+'" cy="'+c[1]+'" rx="20" ry="15" fill="'+LEAFC+'"/><ellipse cx="'+(c[0]-7)+'" cy="'+(c[1]-4)+'" rx="11" ry="5" fill="#5E9A46" transform="rotate(-20 '+(c[0]-7)+' '+(c[1]-4)+')"/><ellipse cx="'+(c[0]+8)+'" cy="'+(c[1]+5)+'" rx="11" ry="5" fill="'+LEAFD+'" transform="rotate(25 '+(c[0]+8)+' '+(c[1]+5)+')"/>')});
+    // 開花的時候，舊葉子一片一片掉下來
+    var L=[];for(k=0;k<6;k++)L.push({x:50+Math.random()*220,y:Math.random()*170,v:14+Math.random()*12,a:Math.random()*6});
+    function dist(){var d=999,b=null;SP.forEach(function(p){if(p.on)return;var e=Math.hypot(p.x-pt.x,p.y-pt.y);if(e<d){d=e;b=p}});return [d,b]}
+    var last=performance.now();
+    (function loop(now){var dt=Math.min(60,now-last)/1000;last=now;
+      fall.innerHTML=L.map(function(o){o.y+=o.v*dt;o.a+=dt*2;if(o.y>176){o.y=-6;o.x=50+Math.random()*220}return '<ellipse cx="'+f1(o.x+Math.sin(o.a)*6)+'" cy="'+f1(o.y)+'" rx="5" ry="2.2" fill="#D9C25A" transform="rotate('+f1(Math.sin(o.a)*40)+' '+f1(o.x)+' '+f1(o.y)+')"/>'}).join('');
+      if(act&&pt&&!done){var d=dist()[0],q=Math.max(0,Math.min(1,1-(d-14)/110));
+        var h='';for(var j=0;j<3;j++){var rr=10+j*9+((now/40)%9);h+='<circle cx="'+f1(pt.x)+'" cy="'+f1(pt.y)+'" r="'+f1(rr)+'" fill="none" stroke="#F2B21C" stroke-width="2" stroke-dasharray="3 4" opacity="'+f1(q*(1-j*.28))+'"/>'}
+        sn.innerHTML=h+'<circle cx="'+f1(pt.x)+'" cy="'+f1(pt.y)+'" r="5" fill="#fff" stroke="#6C2024" stroke-width="1.6"/>';
+        tx.textContent='Scent'+(d<26?'So sweet!':d<60?'Sweet':d<100?'Faint':'Barely there');
+      }else{sn.innerHTML='';if(!done)tx.textContent=''}
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function reveal(p){
+      p.on=1;n++;bar.style.width=(n/N*100)+'%';var t0=performance.now();
+      (function f(now){var q=Math.min(1,(now-t0)/(reduce?1:500));p.c.setAttribute('opacity',String(1-q));p.f.setAttribute('opacity',String(q));if(q<1)requestAnimationFrame(f)})(t0);
+      if(n>=N){done=true;sn.innerHTML='';tx.textContent='';say(msg,'Found it! Four white petals. What a scent!');later(function(){say(msg,l.win);finish(i)},1300)}
+      else say(msg,'A cluster of <b>pomelo blossoms</b>! Four white petals each. Just '+(N-n)+' more.');
+    }
+    drag(svg,function(t,p){
+      if(done)return;pt=p;
+      if(t==='down'||t==='move'||t==='hover'){act=true;return}
+      if(t==='up'){var r2=dist();act=false;
+        if(r2[1]&&r2[0]<26)reveal(r2[1]);
+        else if(r2[0]<60)say(msg,'So sweet! <b>Very close</b>. Move slowly.',1);
+        else say(msg,'Faint here. <b>Keep pressing</b> and move slowly. Do more circles appear?',1)}
+    });
+    svg.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')act=false});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to find blossoms');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var p=SP.filter(function(o){return !o.on})[0];if(p)reveal(p)}});
+    later(function(){if(!n&&!done)say(msg,'Slide slowly over the <b>leaves</b>. More yellow rings mean you’re closer.')},8000);
+  },
+
+  /* 第 3 關：把Paper bag拖到柚子上套起來，fruit flies就鑽不進去 */
+  bag:function(area,i,l){
+    var F=[{x:80,y:80},{x:160,y:98},{x:240,y:80}],S=1.25,n=0,N=3,done=false,held=false,b={x:0,y:0},raf=0,flies=[];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0E8"><rect x="-400" y="172" width="1200" height="80" fill="#CFDDBF"/>'+
+      '<path d="M-30 24Q80 12 160 22T350 18" stroke="#7A5A3A" stroke-width="8" fill="none" stroke-linecap="round"/>';
+    [[24,14,-20],[120,10,15],[200,28,-10],[296,12,20],[50,32,25],[270,32,-25]].forEach(function(e){s+='<ellipse cx="'+e[0]+'" cy="'+e[1]+'" rx="16" ry="6" fill="'+LEAFC+'" transform="rotate('+e[2]+' '+e[0]+' '+e[1]+')"/>'});
+    F.forEach(function(f){s+='<path d="M'+f.x+' 22V'+f1(f.y-15*S)+'" stroke="#6E7A3A" stroke-width="2.4"/>'+pom(f.x,f.y,S,{c:YOUNGP,seed:f.x})});
+    s+='<g id="bg"></g><g transform="translate(160 156)"><path d="M-26 -8H26L22 14H-22Z" fill="#B88A55" stroke="#7A5530" stroke-width="1"/>'+pbag(-6,-14,.5)+pbag(6,-12,.5)+'</g><text x="160" y="186" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#CFDDBF" stroke-width="4" paint-order="stroke">Paper bag</text><g id="fly"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bg=svg.querySelector('#bg'),flyG=svg.querySelector('#fly'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    F.forEach(function(f,k){for(var j=0;j<2;j++)flies.push({f:f,a:Math.random()*6.28,r:30+j*6,v:(j?-1:1)*(2.2+Math.random()),y:0,gone:0})});
+    (function loop(now){
+      flyG.innerHTML=flies.map(function(o){o.a+=o.v*.016;if(o.f.bag){o.y-=2.4;if(o.y<-120)o.gone=1}if(o.gone)return '';return fly(o.f.x+Math.cos(o.a)*o.r,o.f.y+Math.sin(o.a)*o.r*.6+o.y,1.6)}).join('');
+      raf=requestAnimationFrame(loop)})(performance.now());
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function put(f){
+      f.bag=1;n++;bar.style.width=(n/N*100)+'%';bg.insertAdjacentHTML('beforeend',pbag(f.x,f.y+1,1.2));
+      if(n>=N){done=true;say(msg,'Bagged!');later(function(){say(msg,l.win);finish(i)},1300)}
+      else say(msg,'One covered! The fly’s gone. Just '+(N-n)+' more.');
+    }
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=Math.hypot(p.x-160,p.y-152)<34;if(!held){say(msg,'Drag a <b>paper bag</b> from the basket to a pomelo.',1);return}b={x:p.x,y:p.y-14};hd.innerHTML=pbag(b.x,b.y,1.2);return}
+      if(!held)return;
+      if(t==='move'){b={x:p.x,y:p.y-14};hd.innerHTML=pbag(b.x,b.y,1.2);return}
+      if(t==='up'){held=false;hd.innerHTML='';var best=null,bd=34;F.forEach(function(f){if(f.bag)return;var d=Math.hypot(f.x-b.x,f.y-b.y);if(d<bd){bd=d;best=f}});
+        if(best)put(best);else say(msg,'Let go <b>right over the fruit</b>.',1)}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to bag a pomelo');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var f=F.filter(function(o){return !o.bag})[0];if(f)put(f)}});
+    later(function(){if(!n&&!done)say(msg,'Drag a <b>paper bag</b> from the basket below and release it over a pomelo.')},8000);
+  },
+
+  /* 第 4 關：讓Moisture一直待在綠色的範圍，不要忽乾忽濕 */
+  water:function(area,i,l){
+    var lv=55,LO=40,HI=72,good=0,NEED=10,done=false,raf=0,last=performance.now(),t=0,rain=0,crack=0,warn=0,ev=[6,14],evi=0,drops=[];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E4F0F6"><rect x="-400" y="150" width="1200" height="120" fill="#A88A60"/><g id="sky"></g>'+
+      '<path d="M104 152L106 70H114L116 152Z" fill="#7A5A3A"/><ellipse cx="110" cy="54" rx="74" ry="38" fill="'+LEAFD+'"/><ellipse cx="94" cy="44" rx="44" ry="22" fill="'+LEAFC+'"/>'+
+      '<path d="M132 72V84" stroke="#6E7A3A" stroke-width="2.4"/><g id="pm"></g>'+
+      '<g transform="translate(52 150)"><rect x="-3" y="-14" width="6" height="14" fill="#6E777D"/><circle cy="-15" r="4.5" fill="#8A949A"/></g><g id="dr"></g>'+
+      '<rect x="266" y="36" width="26" height="114" rx="6" fill="#EFE6D8" stroke="#BD9558" stroke-width="1.4"/><rect x="266" y="'+f1(150-HI*1.14)+'" width="26" height="'+f1((HI-LO)*1.14)+'" fill="#CFE3B5"/><rect id="lvl" x="270" width="18" rx="3" fill="#4FA3C7" opacity=".85"/>'+
+      '<text x="279" y="28" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">Moisture</text><text x="258" y="50" font-size="13" font-weight="700" fill="#2E7FA0" text-anchor="end">Wet</text><text x="258" y="146" font-size="13" font-weight="700" fill="#A0522D" text-anchor="end">Dry</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sky=svg.querySelector('#sky'),pm=svg.querySelector('#pm'),dr=svg.querySelector('#dr'),lvR=svg.querySelector('#lvl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function paint(now){
+      var h=lv*1.14;lvR.setAttribute('y',f1(150-h));lvR.setAttribute('height',f1(Math.max(0,h-4)));
+      var g=Math.min(1,good/NEED);pm.innerHTML=pom(132,f1(84+16*(1+g*.4)),1+g*.4,{c:mix(g),crack:crack>0,seed:4});
+      sky.innerHTML=rain>0?'<g transform="translate(200 26)"><ellipse rx="34" ry="13" fill="#9AA6B0"/><ellipse cx="-18" cy="4" rx="18" ry="10" fill="#8C98A2"/><ellipse cx="18" cy="5" rx="18" ry="10" fill="#8C98A2"/></g>'+[0,1,2,3,4,5,6,7].map(function(k){var y=40+((now/4+k*23)%100);return '<path d="M'+(172+k*8)+' '+f1(y)+'l-2 7" stroke="#6E9EC2" stroke-width="1.4"/>'}).join(''):'<circle cx="210" cy="24" r="12" fill="#F7D35A"/>';
+      dr.innerHTML=drops.map(function(d){return '<circle cx="'+f1(d.x)+'" cy="'+f1(d.y)+'" r="1.8" fill="#4FA3C7"/>'}).join('');
+    }
+    function mix(q){var a=[201,215,122],b=[226,225,120];return 'rgb('+a.map(function(c,k){return Math.round(c+(b[k]-c)*q)}).join(',')+')'}
+    function add(){if(done)return;lv=Math.min(100,lv+11);for(var k=0;k<6;k++)drops.push({x:52,y:132,vx:(Math.random()*2-.4)*40,vy:-40-Math.random()*30,life:.6})}
+    (function loop(now){
+      var dt=Math.min(80,now-last)/1000;last=now;
+      if(!done){t+=dt;
+        if(evi<ev.length&&t>=ev[evi]){evi++;rain=1.6;say(msg,'Dark clouds! Heavy rain ahead!',0)}
+        if(rain>0){rain-=dt;lv=Math.min(100,lv+17*dt)}else lv=Math.max(0,lv-5.5*dt);
+        if(crack>0){crack-=dt;if(crack<=0)say(msg,'The grower removed the split fruit. <b>Water a little at a time</b> for the next one.')}
+        else if(lv>88){crack=1.8;good=Math.max(0,good-2);say(msg,'A sudden soaking! The fruit <b>split</b>!',1)}
+        else if(lv>=LO&&lv<=HI){good+=dt;warn=0}
+        else if(lv<LO-12&&!warn){warn=1;say(msg,'Too dry to grow. <b>Water now</b>!',1)}
+        bar.style.width=(Math.min(1,good/NEED)*100)+'%';
+        if(good>=NEED){done=true;rain=0;say(msg,l.win);quiz(area,l,function(){finish(i)})}
+      }
+      drops=drops.filter(function(d){d.vy+=200*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.life-=dt;return d.life>0});
+      paint(now);raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    svg.addEventListener('pointerdown',function(e){e.preventDefault();add()});
+    svg.style.touchAction='manipulation';
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to water once');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();add()}});
+    later(function(){if(good<1&&!done)say(msg,'The blue level drops. <b>Tap once</b> to water. Keep it in the <b>green</b>.')},6000);
+  },
+
+  /* 第 5 關：一手扶著柚子，一手剪fruit stem；剪兩次 */
+  harvest:function(area,i,l){
+    var F=[{x:104,y:100},{x:216,y:100}],S=1.6,TOPY=-15*S,n=0,N=4,done=false,down=null;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF1E6"><rect x="-400" y="176" width="1200" height="80" fill="#CDBB8E"/>'+
+      '<path d="M-30 24Q80 12 160 22T350 18" stroke="#7A5A3A" stroke-width="8" fill="none" stroke-linecap="round"/>';
+    [[24,14,-20],[150,12,15],[190,28,-10],[296,12,20],[60,32,25],[270,32,-25]].forEach(function(e){s+='<ellipse cx="'+e[0]+'" cy="'+e[1]+'" rx="16" ry="6" fill="'+LEAFC+'" transform="rotate('+e[2]+' '+e[0]+' '+e[1]+')"/>'});
+    s+='<g id="st"></g><g id="fr"></g><path d="M118 152H202L194 180H126Z" fill="#B88A55" stroke="#7A5530" stroke-width="1.4"/><path d="M121 162H199M123 171H197" stroke="#9A7040" stroke-width="1"/><g id="bk"></g><g id="fx"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),stG=svg.querySelector('#st'),frG=svg.querySelector('#fr'),bk=svg.querySelector('#bk'),fx=svg.querySelector('#fx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    F.forEach(function(f,k){f.st=0;f.up=document.createElementNS(NS,'path');f.up.setAttribute('stroke','#6E7A3A');f.up.setAttribute('stroke-width','3');f.up.setAttribute('stroke-linecap','round');stG.appendChild(f.up);
+      f.g=document.createElementNS(NS,'g');frG.appendChild(f.g);draw(f)});
+    function hand(){return '<g transform="translate(-50 4) scale(1.7)"><path d="M0 -10Q8 -14 12 -6L14 6Q8 12 0 8Z" fill="#F1C9A5" stroke="#C8946A" stroke-width="1"/><path d="M12 -6L18 -8M13 -1L20 -2M13 4L19 4" stroke="#C8946A" stroke-width="1.6" stroke-linecap="round"/></g>'}
+    function draw(f){
+      var y=f.st>=2?f.y+12:f.y,top=y+TOPY;
+      if(f.st<2)f.up.setAttribute('d','M'+f.x+' 22V'+f1(top));else f.up.setAttribute('d','M'+f.x+' 22V40');
+      var stem=f.st===2?22:(f.st>=3?2:0);
+      f.g.setAttribute('transform','translate('+f.x+' '+f1(y)+')');
+      f.g.innerHTML=(stem?'<path d="M0 '+f1(TOPY)+'V'+f1(TOPY-stem)+'" stroke="#6E7A3A" stroke-width="3" stroke-linecap="round"/>':'')+pom(0,0,S,{seed:f.x})+(f.st===1||f.st===2?hand():'');
+    }
+    function flash(x,y,ok){fx.innerHTML='<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="9" fill="none" stroke="'+(ok?'#fff':'#DB2E27')+'" stroke-width="2.2"/>';later(function(){fx.innerHTML=''},350)}
+    function step(){n++;bar.style.width=(n/N*100)+'%'}
+    function tapAt(p){
+      var hitF=null,hitS=null;
+      F.forEach(function(f){if(f.st>=3)return;var y=f.st>=2?f.y+12:f.y;if(Math.hypot((p.x-f.x)/30,(p.y-y)/26)<1)hitF=f;
+        var sTop=f.st>=2?y+TOPY-26:22,sBot=y+TOPY+2;if(Math.abs(p.x-f.x)<22&&p.y>sTop&&p.y<sBot)hitS=f});
+      if(hitS){var f=hitS;
+        if(f.st===0){flash(p.x,p.y,0);say(msg,'<b>Support</b> the fruit first or it’ll fall and bruise. Tap it!',1);return}
+        if(f.st===1){f.st=2;step();flash(p.x,p.y,1);draw(f);say(msg,'Snip! The stem is <b>long</b>. Tap again to <b>trim it</b>.');return}
+        if(f.st===2){f.st=3;step();flash(p.x,p.y,1);draw(f);var t0=performance.now(),x0=f.x,y0=f.y+12,tx=146+(n>2?28:0),ty=156;
+          (function d(now){var q=Math.min(1,(now-t0)/(reduce?1:700)),x=x0+(tx-x0)*q,y=y0+(ty-y0)*q-24*Math.sin(Math.PI*q);f.g.setAttribute('transform','translate('+f1(x)+' '+f1(y)+') scale('+f1((1-.5*q)*100)/100+')');if(q<1){requestAnimationFrame(d);return}
+            if(n>=N){done=true;say(msg,'Both picked!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},900)}})(t0);
+          if(n<N)say(msg,'Trimmed! Gently into the basket. Now the other one!');return}
+      }
+      if(hitF){var g=hitF;
+        if(g.st===0){g.st=1;draw(g);say(msg,'Got it! Tap the <b>fruit stem</b> above to cut.');return}
+        if(g.st===1){say(msg,'Already supported. Tap the <b>fruit stem</b>.');return}
+        if(g.st===2){say(msg,'Tap the <b>long stem</b> to trim it.',1);return}
+      }
+    }
+    svg.style.touchAction='none';
+    svg.addEventListener('pointerdown',function(e){var p=toSvg(svg,e);if(!down)down={id:e.pointerId,x:p.x,y:p.y,warned:0};tapAt(p)});
+    svg.addEventListener('pointermove',function(e){if(!down||down.id!==e.pointerId||done)return;var p=toSvg(svg,e);if(p.y-down.y>18&&!down.warned&&F.some(function(f){return f.st<2&&Math.hypot(down.x-f.x,down.y-f.y)<30})){down.warned=1;say(msg,'Don’t <b>pull</b>! That hurts the stem base and peel. Use shears.',1)}});
+    ['pointerup','pointercancel'].forEach(function(t){svg.addEventListener(t,function(e){if(down&&down.id===e.pointerId)down=null})});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter for the next picking step');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var f=F.filter(function(o){return o.st<3})[0];if(!f)return;
+      if(f.st===0)tapAt({x:f.x,y:f.y});else{var y=f.st>=2?f.y+12:f.y;tapAt({x:f.x,y:y+TOPY-(f.st===2?12:20)})}}});
+    later(function(){if(!n&&!done)say(msg,'<b>Tap the fruit</b> to hold it. Then tap the <b>thin stem</b> above.')},8000);
+  },
+
+  /* 第 6 關：把柚子皮往外拉開 */
+  peel:function(area,i,l){
+    var C={x:160,y:92},R=54,open=[0,0,0,0],n=0,done=false,held=-1,d0=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6EEDF"><rect x="-400" y="150" width="1200" height="120" fill="#C9A774"/>'+
+      '<g id="in" transform="translate('+C.x+' '+C.y+')"><circle r="'+(R-3)+'" fill="'+PITH+'"/><circle r="40" fill="#F4EEDB" stroke="#E2D7BA" stroke-width="1"/>';
+    for(var k=0;k<14;k++){var a=k/14*6.283;s+='<path d="M0 0L'+f1(Math.cos(a)*40)+' '+f1(Math.sin(a)*40)+'" stroke="#E2D7BA" stroke-width="1.2"/>'}
+    for(k=0;k<7;k++){var b=k*.9+.3;s+='<ellipse cx="'+f1(Math.cos(b)*12)+'" cy="'+f1(Math.sin(b)*12)+'" rx="2.2" ry="1.3" fill="#E8DCB0" transform="rotate('+f1(b*57)+' '+f1(Math.cos(b)*12)+' '+f1(Math.sin(b)*12)+')"/>'}
+    s+='<circle r="4" fill="#EDE4C6"/></g><g id="pl"></g><g id="hint"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pl=svg.querySelector('#pl'),hn=svg.querySelector('#hint');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var P=[0,1,2,3].map(function(k){var a1=(-135+k*90)/57.3,a2=(-45+k*90)/57.3,g=document.createElementNS(NS,'g');
+      var d='M0 0L'+f1(Math.cos(a1)*R)+' '+f1(Math.sin(a1)*R)+'A'+R+' '+R+' 0 0 1 '+f1(Math.cos(a2)*R)+' '+f1(Math.sin(a2)*R)+'Z';
+      g.innerHTML='<path class="o" d="'+d+'" fill="'+RIPEP+'" stroke="#B7A24A" stroke-width="1.2"/><path class="w" d="'+d+'" fill="'+PITH+'" stroke="#E0C860" stroke-width="3" opacity="0"/>';
+      pl.appendChild(g);return {g:g,a:(-90+k*90)/57.3,off:0}});
+    // 阿姨劃的刀痕
+    pl.insertAdjacentHTML('beforeend','<path id="cuts" d="M'+(C.x-R*.7)+' '+(C.y-R*.7)+'L'+(C.x+R*.7)+' '+(C.y+R*.7)+'M'+(C.x+R*.7)+' '+(C.y-R*.7)+'L'+(C.x-R*.7)+' '+(C.y+R*.7)+'" stroke="#9A8430" stroke-width="1.4"/>');
+    function setP(k,off){var p=P[k],q=Math.min(1,off/34);p.off=off;p.g.setAttribute('transform','translate('+f1(C.x+Math.cos(p.a)*off)+' '+f1(C.y+Math.sin(p.a)*off)+') scale('+f1(1-.12*q)+')');p.g.querySelector('.w').setAttribute('opacity',f1(q))}
+    P.forEach(function(p,k){setP(k,0)});
+    function hint(){var k=open.indexOf(0);if(k<0||done){hn.innerHTML='';return}var a=P[k].a,x=C.x+Math.cos(a)*30,y=C.y+Math.sin(a)*30,x2=C.x+Math.cos(a)*62,y2=C.y+Math.sin(a)*62;
+      hn.innerHTML='<path d="M'+f1(x)+' '+f1(y)+'L'+f1(x2)+' '+f1(y2)+'" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="4 4" stroke-linecap="round"/><circle cx="'+f1(x2)+'" cy="'+f1(y2)+'" r="4" fill="#DB2E27"/>'}
+    function openP(k){
+      if(open[k])return;open[k]=1;n++;bar.style.width=(n/4*100)+'%';var o0=P[k].off,t0=performance.now();
+      (function f(now){var q=Math.min(1,(now-t0)/(reduce?1:300));setP(k,o0+(40-o0)*q);if(q<1)requestAnimationFrame(f)})(t0);
+      if(n===1)svg.querySelector('#cuts').remove();hint();
+      if(n>=4){done=true;say(msg,'Four pieces open! Look at all those segments!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1200)}
+      else say(msg,n===1?'One off! Thick and white inside. Three left.':'Just '+(4-n)+' more.');
+    }
+    drag(svg,function(t,p){
+      if(done)return;var dx=p.x-C.x,dy=p.y-C.y,d=Math.hypot(dx,dy);
+      if(t==='down'){held=-1;if(d<R+6){var a=Math.atan2(dy,dx)*57.3,k=((Math.round((a+90)/90)%4)+4)%4;if(!open[k]){held=k;d0=d}}if(held<0&&d>=R+6)say(msg,'Hold the <b>peel</b> and pull outward.',1);return}
+      if(held<0)return;
+      if(t==='move'){var off=Math.max(0,d-d0);setP(held,Math.min(30,off));if(off>26){var k2=held;held=-1;openP(k2)}return}
+      if(t==='up'){var k3=held;held=-1;if(!open[k3]){setP(k3,0);say(msg,'Pull farther <b>outward</b>.',1)}}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to pull back one piece of peel');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var k=open.indexOf(0);if(k>=0)openP(k)}});
+    later(function(){if(!n&&!done)say(msg,'Press the <b>peel</b> and pull <b>out</b> along the red dotted line.')},8000);
+    hint();
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

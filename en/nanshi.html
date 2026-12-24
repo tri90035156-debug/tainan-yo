@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Little Cargo Mission · Kids’ Edition</title>
+<meta name="description" content="A big sailing ship is here! Move the cloth and medicine onto small boats and row all the way to Shuixian Temple (the temple of the water gods).">
+<link rel="canonical" href="https://tainanyo.tw/en/nanshi.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/nanshi.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/nanshi.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/nanshi.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/nanshi.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/nanshi.html">
+<meta property="og:title" content="Little Cargo Mission · Kids’ Edition">
+<meta property="og:description" content="A big sailing ship is here! Move the cloth and medicine onto small boats and row all the way to Shuixian Temple (the temple of the water gods).">
+<meta property="og:image" content="https://tainanyo.tw/img/nanshi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Little Cargo Mission · Kids’ Edition">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Little Cargo Mission","url":"https://tainanyo.tw/en/nanshi.html","description":"A big sailing ship is here! Move the cloth and medicine onto small boats and row all the way to Shuixian Temple (the temple of the water gods).","inLanguage":"en","image":"https://tainanyo.tw/img/nanshi.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/nanshi.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"府城（臺南市中西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"中西區"},"geo":{"@type":"GeoCoordinates","latitude":22.996,"longitude":120.197}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+<style>
+/* 這個遊戲自己的樣式（共用的在 共用/遊戲核心.css） */
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 #B8392F}
+.crate{cursor:pointer;transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
+.crate.moved{cursor:default}
+.crate:focus{outline:none}.crate:focus-visible{outline:none}.crate:focus-visible rect{stroke:var(--red);stroke-width:3}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.cards .opt{text-align:center;margin:0;padding:8px}
+.cards svg{display:block;width:100%;height:auto;max-height:84px}
+.jiao{transform-box:fill-box;transform-origin:center}
+.jiao.toss{animation:toss .8s cubic-bezier(.3,.1,.3,1)}
+@keyframes toss{0%{transform:none}40%{transform:translateY(-70px) rotate(300deg)}80%{transform:translateY(4px) rotate(720deg)}100%{transform:rotate(720deg)}}
+.doc h3{margin:0 0 8px;font-size:24px;font-weight:400;text-align:center;letter-spacing:.3em}
+@media (prefers-reduced-motion:reduce){.stage{transition:none}.pin,.seal.pop,.chips i.pop,.jiao.toss,.conf{animation:none}.crate{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Little Cargo Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Picture map of the Five Canals"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch eras"><button type="button" data-era="past" aria-pressed="true">150 yrs ago</button><button type="button" data-era="now" aria-pressed="false">Now</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Delivery slip"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close slip</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+function crate(x,y,id){return '<g class="crate" data-c="'+id+'" role="button" tabindex="0" aria-label="Crate" style="transform:translate('+x+'px,'+y+'px)"><rect x="-11" y="-11" width="22" height="22" rx="4" fill="#E9B872" stroke="#A8743A" stroke-width="2"/><path d="M-11 -5H11" stroke="#A8743A" stroke-width="1.5"/><circle cx="-4" cy="1" r="1.6" fill="#5A3E2B"/><circle cx="4" cy="1" r="1.6" fill="#5A3E2B"/><path d="M-2.5 4.5Q0 6.5 2.5 4.5" stroke="#5A3E2B" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>'}
+function ship(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><path d="M-20 -72H10L14 0H-24Z" fill="#FBEFD6" stroke="#C99A6B" stroke-width="2"/><path d="M-21 -54H12M-22 -36H13M-23 -18H14" stroke="#C99A6B" stroke-width="1.5"/><path d="M22 -50H42L44 0H18Z" fill="#FBEFD6" stroke="#C99A6B" stroke-width="2"/><path d="M20 -33H43M19 -16H44" stroke="#C99A6B" stroke-width="1.5"/><path d="M-62 0H62L50 22H-48Z" fill="#B5794A" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><path d="M44 0L66 -12L62 0Z" fill="#B5794A" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><path d="M-60 8H56" stroke="#E2574C" stroke-width="3"/><circle cx="-46" cy="14" r="5" fill="#fff" stroke="#7A4A2E" stroke-width="1.5"/><circle cx="-47" cy="14" r="2.4" fill="#2B2B2B"/></g>'}
+function raft(x,y){return '<g transform="translate('+x+' '+y+')"><rect x="-36" y="-4" width="72" height="9" rx="4" fill="#C9B26B" stroke="#8C7638" stroke-width="2"/><path d="M-24 -4V5M-12 -4V5M0 -4V5M12 -4V5M24 -4V5" stroke="#8C7638" stroke-width="1.5"/><path d="M30 4L44 -40" stroke="#8C7638" stroke-width="2.5" stroke-linecap="round"/></g>'}
+function temple(x,y,s){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-15" y="-6" width="30" height="16" rx="2" fill="#FFF6E6" stroke="#7A4A2E" stroke-width="2"/><rect x="-5" y="0" width="10" height="10" rx="1" fill="#C0392B"/><path d="M-22 -4Q-15 -6 -13 -14H13Q15 -6 22 -4Z" fill="#E2574C" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><path d="M-15 -14Q0 -17 15 -14M-17 -16L-13 -14M17 -16L13 -14" stroke="#7A4A2E" stroke-width="2" fill="none" stroke-linecap="round"/></g>'}
+function house(x,y,c){return '<g transform="translate('+x+' '+y+')"><rect x="-7" y="-3" width="14" height="9" fill="#FFF6E6" stroke="#C99A6B" stroke-width="1.2"/><path d="M-9 -2L0 -9L9 -2Z" fill="'+c+'" stroke="#9C6B48" stroke-width="1.2" stroke-linejoin="round"/></g>'}
+function tree(x,y){return '<g transform="translate('+x+' '+y+')"><circle r="7" fill="#8CCB82"/><circle cx="-4" cy="2" r="5" fill="#7BC47F"/></g>'}
+function fish(x,y){return '<g transform="translate('+x+' '+y+')" opacity=".55"><path d="M-8 0Q0 -6 8 0Q0 6 -8 0ZM8 0L13 -4V4Z" fill="#fff"/></g>'}
+var ICON={
+  ship:'<path d="M-10 3H10L7 9H-7Z" fill="#fff"/><path d="M-1 1V-10L7 1Z" fill="#fff"/><path d="M-3 1V-6L-8 1Z" fill="#fff"/>',
+  port:'<path d="M-9 -5q3 -3 6 0t6 0t6 0M-9 1q3 -3 6 0t6 0t6 0M-9 7q3 -3 6 0t6 0t6 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+  crate:'<rect x="-8" y="-8" width="16" height="16" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M-8 -2H8M0 -8V-2" stroke="#fff" stroke-width="2.2"/>',
+  temple:'<path d="M-11 -2Q-6 -3 -5 -9H5Q6 -3 11 -2Z" fill="#fff"/><rect x="-7" y="-1" width="14" height="9" fill="none" stroke="#fff" stroke-width="2.2"/><rect x="-2" y="3" width="4" height="5" fill="#fff"/>',
+  hoist:'<path d="M-10 -10H10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cy="-6" r="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 -3V1" stroke="#fff" stroke-width="2"/><rect x="-6" y="1" width="12" height="9" rx="1.5" fill="#fff"/>',
+  doc:'<rect x="-7" y="-9" width="14" height="18" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M-3.5 0l2.5 3L4 -3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+
+/* ---------- 地圖 ---------- */
+var STOPS=[{lv:3,n:'Yaowang',x:540,y:280},{lv:4,n:'Haian',x:598,y:330},{lv:5,n:'Jinhua',x:662,y:280},{lv:6,n:'Shuixian',x:752,y:300}];
+var ROUTE='M168 290C200 285 235 272 265 262C320 236 390 228 440 240C470 250 482 288 500 300L532 300';
+var CANALS=[['Xingangqian','M488 205C540 200 600 195 660 200S720 190 745 186',0],['Fotou','M486 250C540 248 600 246 670 250S730 248 765 252',0],['Nanshi','M490 300C540 300 600 303 660 300S715 298 740 300',1],['Nanhe','M488 350C540 352 610 350 680 355S740 362 772 360',0],['Anhai','M486 400C540 400 600 398 650 405S700 410 724 412',0]];
+function buildMap(){
+  var r=rnd(7),h='<defs><pattern id="pond" width="26" height="20" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="22" height="16" rx="4" fill="#BFE6D2" stroke="#A6D9BE"/></pattern><pattern id="wave" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M4 12q6 -6 12 0t12 0" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/></pattern></defs>';
+  h+='<rect x="-400" y="-300" width="1600" height="1200" fill="#9ED9EC"/><rect x="-400" y="-300" width="1600" height="1200" fill="url(#wave)"/>';
+  // 150 yrs ago
+  h+='<g id="past">';
+  h+='<path d="M215 110C280 92 420 104 500 128L500 478C420 494 290 500 215 482C190 400 230 330 215 300C200 240 225 170 215 110Z" fill="#CDEBDD"/><path d="M230 330C300 320 420 330 485 350L485 470C420 482 300 486 232 470Z" fill="url(#pond)"/><path d="M240 140C320 128 420 134 485 150L485 205C420 200 330 205 245 215Z" fill="url(#pond)"/>';
+  h+='<path d="M180 300C205 288 245 295 255 318C260 345 235 365 205 362C180 358 170 325 180 300Z" fill="#F6E3B8" stroke="#E2C894" stroke-width="2"/>'+house(205,325,'#E2574C')+house(228,338,'#C98A5B')+tree(190,343);
+  h+='<path d="M490 70H900V600H490C470 470 500 380 480 300C468 220 500 150 490 70Z" fill="#F8E7C2"/>';
+  h+='<path d="'+ROUTE+'" stroke="#6EC3DD" stroke-width="13" fill="none" stroke-linecap="round"/>';
+  CANALS.forEach(function(c){h+='<path d="'+c[1]+'" stroke="'+(c[2]?'#3FA9CC':'#7CCBE2')+'" stroke-width="'+(c[2]?14:9)+'" fill="none" stroke-linecap="round"/>'});
+  [[150,190],[245,232],[290,236],[340,282],[385,286],[430,330],[515,384],[555,425],[590,470],[640,520]].forEach(function(b){for(var x=505;x<790;x+=22+r()*10){var y=b[0]+(b[1]-b[0])*r();if(STOPS.some(function(s){return Math.abs(s.x-x)<26&&Math.abs(s.y-y)<22}))continue;h+=r()<.18?tree(x,y):house(x,y,r()<.5?'#E2574C':'#C98A5B')}});
+  h+=fish(60,420)+fish(110,180)+fish(40,250)+fish(130,470);
+  h+='<text x="355" y="182" font-size="26" fill="#3D8E7A" text-anchor="middle">Taijiang Lagoon</text><text x="355" y="420" font-size="15" fill="#3D8E7A" text-anchor="middle">Shallow, full of fish</text>';
+  h+='<text x="215" y="384" font-size="18" fill="#7A4A2E" text-anchor="middle">Anping</text><text x="640" y="120" font-size="24" fill="#7A4A2E" text-anchor="middle">Fucheng</text><text x="70" y="330" font-size="18" fill="#2E7FA0" text-anchor="middle">Sea</text>';
+  h+='<text x="696" y="342" font-size="13" fill="#1F6F8C" text-anchor="middle">Nanshi</text><text x="520" y="455" font-size="16" fill="#1F6F8C">Five Canals</text>';
+  h+='</g>';
+  // Now
+  h+='<g id="now"><path d="M110 -300H1200V900H110C96 450 124 300 110 -300Z" fill="#F3E3C6"/>';
+  for(var x=120;x<800;x+=36)for(var y=80;y<560;y+=30){if(Math.abs(y+10-262)<20||Math.abs(y+10-338)<20||Math.abs(x+13-705)<22)continue;if(x>520&&x<720&&Math.abs(y+10-290)<14)continue;h+='<rect x="'+x+'" y="'+y+'" width="28" height="20" rx="5" fill="'+['#F7D9B9','#EED7C3','#FBE5CF','#E9DCC9'][Math.floor(r()*4)]+'"/>'}
+  h+='<path d="M140 312C250 318 380 330 520 322" stroke="#7CCBE2" stroke-width="12" fill="none" stroke-linecap="round"/>';
+  h+='<path d="M115 262H800M115 338H800M705 70V560" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M528 290H700" stroke="#fff" stroke-width="7" stroke-linecap="round"/>';
+  h+='<text x="300" y="256" font-size="14" fill="#9A7B62">Minzu Rd.</text><text x="300" y="356" font-size="14" fill="#9A7B62">Minquan Rd.</text><text x="712" y="200" font-size="14" fill="#9A7B62">Haian Rd.</text><text x="580" y="264" font-size="12" fill="#9A7B62">Shennong St.</text>';
+  h+='<text x="300" y="305" font-size="15" fill="#1F6F8C" text-anchor="middle">Tainan Canal</text><text x="200" y="300" font-size="18" fill="#7A4A2E" text-anchor="middle">Anping</text><text x="330" y="190" font-size="20" fill="#7A4A2E" text-anchor="middle">Taijiang is land!</text>';
+  h+='</g>';
+  // 路線、廟、船
+  h+='<path id="walk" d="M540 300L598 318L662 300L740 300" stroke="#E2574C" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round" fill="none"/>';
+  h+='<path id="route" d="'+ROUTE+'" fill="none" stroke="none"/>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+temple(s.x,s.y,1.15)+'<circle cx="'+(s.x+17)+'" cy="'+(s.y-22)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+17)+'" y="'+(s.y-17.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+28)+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+=ship(110,285,.7);
+  h+='<g id="raft">'+raft(0,0)+'<g id="raftLoad">'+crate(-14,-15,'m1')+crate(4,-15,'m2')+crate(22,-15,'m3')+'</g></g>';
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[30,-105,790,790],kick:'Little Cargo Mission',h:'You’re in charge of deliveries!',
+   html:'<p>About 150 years ago, a sailing ship crossed the sea loaded with <b>cloth and medicinal herbs</b>.</p><p class="task">Deliver the cargo to <b>Shuixian Temple</b> in <b>Fucheng</b>, the old walled city. Collect a stamp at each stop!</p>',
+   after:'<p class="note">Switch between <b>150 yrs ago and Now</b> at the top right of the map.<br>For grown-ups: Play levels 1 and 2 at home. From level 3, explore <b>Shennong Street</b>.</p>',
+   game:'start'},
+  {cam:[70,195,290,218],kick:'Level 1 · Anping',h:'The ship can’t go on!',
+   html:'<p>The ship stops at <b>Anping</b>. The water ahead is so shallow the ship would get stuck!</p><p class="note">See those big eyes at the front? Sailors painted <b>ship’s eyes</b> on real boats to help them see the way.</p>',
+   task:'Tap the crates on the ship to move them to the bamboo raft.',game:'load',stamp:['ship','Switch boats'],
+   win:'Great! Moving cargo from a ship to a smaller boat is called <b>lightering</b>. A light boat can cross shallow water.'},
+  {cam:[110,140,540,405],kick:'Level 2 · Across Taijiang',h:'Row to the Five Canals',
+   html:'<p>Your bamboo raft must cross shallow <b>Taijiang Lagoon</b> to reach <b>Fucheng</b>.</p>',
+   task:'Keep tapping <b>Row</b> to reach <b>Fucheng</b>.',game:'row',stamp:['port','Enter the canals'],
+   win:'<b>Mud and sand</b> filled <b>Taijiang</b>. Houses and roads now cover the land! Tap <b>Where is this?</b> and then <b>Now</b> at the top right.<br>The five waterways of <b>Fucheng</b> are the <b>Five Canals</b>. We’re on <b>Nanshi Canal</b>.',
+   why:['Why did Taijiang get shallower?','Rivers carry <b>mud and sand</b> down from the mountains. In <b>Taijiang</b> the water slowed, so the grains sank and piled up year after year. A big storm in <b>1823</b> sent the Zengwen River straight into Taijiang. It brought so much mud and sand that land soon formed.']},
+  {cam:[465,195,320,240],kick:'Level 3 · At the dock',h:'Yaowang',pin:0,
+   html:'<p>Your raft has docked! The temple right here is <b>Yaowang Temple</b>.</p>',
+   task:'Tap the crates on the raft to unload them.',game:'unload',stamp:['crate','Unload'],
+   why:['Who is honored at Yaowang Temple?','<b>Yaowang</b>, the Medicine King, guards people’s health. You even brought herbs! Some sources say the god here is <b>Shennong</b>. Legend says he tasted plants to find ones that healed people. Accounts differ, so we can’t be sure. Two sources say the temple gave nearby <b>Shennong Street</b> its name.'],
+   q:{t:'Who do some sources say the Medicine King here is?',o:['Mazu','Shennong','Earth God'],a:1,hint:'Think about the name of nearby Shennong Street.',
+      e:'Yes! Some say <b>Shennong</b> tasted plants and taught people about herbs. There are other accounts of who the Medicine King is, too.'}},
+  {cam:[465,205,320,240],kick:'Level 4',h:'Haian',pin:1,
+   html:'<p>The cargo is ashore! At <b>Haian Temple</b>, everyone thanks <b>Mazu</b>, goddess of the sea, for a safe trip.</p><p class="note">Practice throwing moon blocks on your phone only. Please keep quiet around people praying at the temple.</p>',
+   task:'Tap <b>Toss</b> to throw two curved wooden blocks. Ask <b>Mazu</b>, “May we head into town?”',game:'jiao',stamp:['temple','Mazu'],
+   q:{t:'Why did sailors pray to Mazu?',o:['For a perfect test score','For safety at sea'],a:1,hint:'What scared sailors most?',
+      e:'Strong winds and huge waves made sailing dangerous. People believed <b>Mazu</b> kept them safe at sea.'}},
+  {cam:[480,195,320,240],kick:'Level 5',h:'Shennong St.',pin:2,
+   html:'<p>Workers carried goods to shops on the old street. It ran right beside the canal.</p>',
+   win:'Up it goes! <b>Shops were downstairs and storage upstairs.</b> People used ropes and wheels called pulleys to lift heavy goods to the second floor.',
+   game:'hoist',stamp:['hoist','Hoist the cargo'],
+   q:{field:1,cards:1,t:'Which shape did the old houses have from above?',o:['Wide and short','Long and narrow'],a:1,hint:'Stand at the door and look how far back it goes.',
+      e:'Long and narrow! People sold goods in front and moved cargo from the canal out back.'}},
+  {cam:[500,190,320,240],kick:'Level 6 · Last stop',h:'Shuixian',pin:3,
+   html:'<p>Nearly there! The rafts stopped here. Today, <b>Shuixian Temple</b> is tucked away deep inside a market.</p>',
+   task:'Find <b>Shuixian Temple</b> in the market and tap it!',game:'market',stamp:['doc','Shuixian delivery'],
+   why:['Why end at Shuixian Temple?','First, <b>Shuixian Temple</b> stood at the end of <b>Nanshi Canal</b>. Second, the <b>Sanjiao</b>, the largest merchants’ group in <b>Fucheng</b>, had its office here. The goods were for them. Third, the temple honors the <b>Water Lords</b>, guardians of safe voyages.'],
+   win:'People once moved cargo here. Today they buy vegetables. It’s just as busy! The big merchants of <b>Fucheng</b> met here to run the port.'},
+  {cam:[30,-105,790,790],kick:'Mission complete',h:'Delivery complete!',
+   html:'<p>You delivered goods from <b>Anping</b> to <b>Shuixian Temple</b> along the trade route of 150 years ago.</p>',game:'end'}
+];
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"1": [["Anping Harbor", "Anping Harbor Tainan"]], "2": [["Taijiang National Park", "Taijiang National Park Headquarters"]], "3": [["Yaowang", "Yaowang Temple West Central District Tainan"]], "4": [["Haian", "Haian Temple West Central District Tainan"]], "5": [["Shennong St.", "Shennong Street Tainan"]], "6": [["Shuixian", "Shuixian Temple West Central District Tainan"], ["Shuixian Market", "Shuixian Market Tainan"]]};
+function decorate(){}
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function billHTML(){
+  var h='<div class="doc"><h3>Delivery slip</h3><dl><dt>Cargo</dt><dd>Cloth and medicinal herbs</dd><dt>From</dt><dd>Anping</dd><dt>To</dt><dd>Shuixian Temple, Fucheng</dd><dt>Name</dt><dd class="who"></dd></dl><ol>';
+  LV.forEach(function(l,i){if(l.stamp)h+='<li><div class="seal'+(st.done[i]?'':' empty')+'">'+(st.done[i]?icon(l.stamp[0]):'')+'</div>'+l.stamp[1]+'</li>'});
+  return h+'</ol></div>';
+}
+function fillWho(root){root.querySelectorAll('.who').forEach(function(d){d.textContent=st.name||'______'})}
+function moveCrates(svg,slots,onAll){
+  var n=0;svg.querySelectorAll('.crate').forEach(function(c,k){
+    function go(){if(c.classList.contains('moved'))return;c.classList.add('moved');c.style.transform='translate('+slots[n][0]+'px,'+slots[n][1]+'px)';n++;if(n===slots.length)setTimeout(onAll,reduce?0:550)}
+    c.addEventListener('click',go);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  });
+}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var KEY='wtg-nanshi-cute';
+var ERA0='past';  // 地圖一開始是哪一邊
+var NOTE='Based on the 1875 map of Fucheng and Anping Harbor in Academia Sinica’s historical maps of Tainan. Picture map not to scale.';
+
+var GAMES={
+  start:function(area){var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+  load:function(area,i){
+    var sc=setScene('<svg class="mini" viewBox="0 0 320 170"><rect y="112" width="320" height="58" fill="#9ED9EC"/>'+ship(95,112,1)+raft(242,130)+crate(70,89,1)+crate(96,89,2)+crate(122,89,3)+'</svg>',1100);
+    moveCrates(sc.querySelector('svg'),[[224,115],[242,115],[260,115]],function(){
+      document.getElementById('raftLoad').style.display='';area.appendChild(el('<p class="say">'+LV[i].win+'</p>'));finish(i)});
+  },
+  row:function(area,i,l){
+    var N=10,k=0;placeRaft(0);
+    area.innerHTML='<div class="bar"><b></b></div><button class="big blue" type="button">Row</button>';
+    var bar=area.querySelector('.bar b'),b=area.querySelector('.big');
+    b.addEventListener('click',function(){
+      if(k>=N)return;k++;bar.style.width=(k/N*100)+'%';moveRaft(k/N);
+      if(k===N){b.disabled=true;b.textContent='Arrived';
+        area.appendChild(el('<p class="task">How did the sea here 150 years ago turn into land? Tap “Rain” to see!</p>'));
+        var w=setScene('<svg class="mini" viewBox="0 0 320 160" style="background:#EAF6FB"><g id="rain" opacity="0">'+Array(14).join(0).split('').map(function(_,n){return '<path d="M'+(14+n*23)+' '+(8+n%3*9)+'l-4 10" stroke="#6EC3DD" stroke-width="2" stroke-linecap="round"/>'}).join('')+'</g>'+
+          '<path d="M0 140L40 50L80 140Z" fill="#8CCB82"/><path d="M40 140L80 70L120 140Z" fill="#7BC47F"/><text x="40" y="132" font-size="15" fill="#fff" text-anchor="middle">Hills</text>'+
+          '<rect x="110" y="80" width="210" height="60" fill="#9ED9EC"/><text id="tjName" x="220" y="76" font-size="16" fill="#1F6F8C" text-anchor="middle">Taijiang Lagoon</text>'+
+          '<g id="sand"></g><path id="river" d="M70 100C90 110 100 104 116 108" stroke="#6EC3DD" stroke-width="8" fill="none" stroke-linecap="round"/>'+
+          '<rect y="140" width="320" height="20" fill="#C9A06B"/></svg>',0);
+        var sand=w.querySelector('#sand'),rain=w.querySelector('#rain'),river=w.querySelector('#river');
+        var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+        var STEP=['Heavy rain washes mud and sand from the hills into the river.','The water slows in Taijiang. Mud and sand sink to the bottom.','In 1823 the Zengwen River changed course and flowed into Taijiang. Mud and sand piled up to form land!'];
+        var r=el('<button class="big blue" type="button">Rain</button>').firstChild,n=0;area.appendChild(r);
+        r.addEventListener('click',function(){
+          if(n>=3)return;n++;rain.setAttribute('opacity','1');river.setAttribute('stroke','#B8946A');setTimeout(function(){rain.setAttribute('opacity','0')},700);
+          var y=140-20*n;sand.insertAdjacentHTML('beforeend','<rect x="110" y="'+y+'" width="210" height="20" fill="'+['#E9D3A6','#E2C590','#D8B87E'][n-1]+'"/>');
+          msg.hidden=false;msg.className='say';msg.innerHTML=STEP[n-1];
+          if(n===3){r.disabled=true;r.textContent='Land!';var tn=w.querySelector('#tjName');tn.textContent='Land!';tn.setAttribute('y','50');sand.insertAdjacentHTML('beforeend',[150,190,230,270].map(function(x){return house(x,74,'#E2574C')}).join('')+tree(300,72));
+            area.appendChild(el('<p class="say">'+l.win+'</p>'));finish(i)}
+          setTimeout(function(){r.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})},50);
+        });
+        setTimeout(function(){r.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})},50);
+      }
+    });
+  },
+  unload:function(area,i,l){
+    var sc=setScene('<svg class="mini" viewBox="0 0 320 170"><rect width="320" height="96" fill="#F8E7C2"/><rect y="96" width="320" height="74" fill="#9ED9EC"/><rect x="130" y="86" width="110" height="12" fill="#C9A06B"/>'+temple(270,60,1.6)+raft(90,132)+crate(72,117,1)+crate(90,117,2)+crate(108,117,3)+'</svg>',1100);
+    moveCrates(sc.querySelector('svg'),[[155,75],[180,75],[205,75]],function(){
+      document.getElementById('raftLoad').style.display='none';area.appendChild(el('<p class="say">All the crates are ashore!</p>'));quiz(area,l,function(){finish(i)})});
+  },
+  jiao:function(area,i,l){
+    function blk(x,flat){return '<g transform="translate('+x+' 96)"><g transform="scale(1.7)"><g class="jiao"><path d="M-30 0C-30 -24 30 -24 30 0C18 -9 -18 -9 -30 0Z" fill="'+(flat?'#F4A08F':'#D2493A')+'" stroke="#8E2C20" stroke-width="2.5" stroke-linejoin="round"/>'+(flat?'<path d="M-22 -6C-10 -11 10 -11 22 -6" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none"/>':'<path d="M-18 -14C-8 -19 8 -19 18 -14" stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/>')+'</g></g><text y="36" font-size="17" fill="#9A7B62" text-anchor="middle">'+(flat?'Flat side up':'Round side up')+'</text></g>'}
+    var tries=0,svgWrap=sceneEl;
+    function draw(a,b,toss){svgWrap.innerHTML='<svg class="mini" viewBox="0 0 320 150" style="background:#FBEBD3"><rect y="104" width="320" height="46" fill="#E8CFA8"/>'+blk(105,a)+blk(215,b)+'</svg>';svgWrap.querySelector('svg').setAttribute('preserveAspectRatio','xMidYMax meet');if(toss&&!reduce)svgWrap.querySelectorAll('.jiao').forEach(function(j){j.classList.add('toss')})}
+    setScene('<svg class="mini" viewBox="0 0 320 150" style="background:#FBEBD3"></svg>',1100);draw(true,false);
+    var b=el('<button class="big" type="button">Toss</button>').firstChild,msg=document.createElement('p');msg.hidden=true;area.appendChild(b);area.appendChild(msg);
+    b.addEventListener('click',function(){
+      tries++;var a,c;if(tries>=3||Math.random()<.4){a=Math.random()<.5;c=!a}else{a=c=Math.random()<.5}
+      draw(a,c,true);b.disabled=true;
+      setTimeout(function(){
+        msg.hidden=false;
+        if(a!==c){msg.className='say';msg.textContent='Yes! One flat side and one round side up mean Mazu says yes.';b.remove();quiz(area,l,function(){finish(i)})}
+        else{b.disabled=false;b.textContent='Again';msg.className='say again';msg.textContent=a?'A smile! Two flat sides up mean Mazu is smiling. Ask again.':'No! Two round sides up mean Mazu says no. Ask again.'}
+      },reduce?0:850);
+    });
+  },
+  hoist:function(area,i,l){
+    quiz(area,l,function(){
+      area.appendChild(el('<p class="task">Keep tapping “Pull” to lift the cargo to the <b>second floor</b>!</p>'));
+      var N=8,k=0,w=setScene('<svg class="mini" viewBox="0 0 320 210" style="background:#FBEBD3"><defs><clipPath id="below"><rect x="0" y="46" width="320" height="170"/></clipPath></defs>'+
+        '<rect y="186" width="320" height="24" fill="#E8D5B8"/>'+
+        '<path d="M74 30L104 14H186L206 30Z" fill="#E2574C" stroke="#9C4A3A" stroke-width="2" stroke-linejoin="round"/>'+
+        '<rect x="82" y="30" width="116" height="80" fill="#FBE5CF" stroke="#9C6B48" stroke-width="2"/><rect x="82" y="110" width="116" height="76" fill="#F7D9B9" stroke="#9C6B48" stroke-width="2"/>'+
+        '<rect x="112" y="48" width="56" height="54" fill="#7A4A2E"/><g id="inside" opacity="0">'+crate(128,90,'i1')+crate(152,90,'i2')+'</g>'+
+        '<rect x="108" y="134" width="64" height="52" fill="#B5794A"/><rect x="100" y="146" width="80" height="10" fill="#C99A6B"/><circle cx="118" cy="142" r="4" fill="#F5A623"/><circle cx="130" cy="142" r="4" fill="#7BC47F"/><circle cx="160" cy="142" r="4" fill="#E2574C"/>'+
+        '<rect x="4" y="58" width="68" height="34" rx="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="38" y="73" font-size="16" fill="#E2574C" text-anchor="middle">2F</text><text x="38" y="87" font-size="15" fill="#5A3E2B" text-anchor="middle">Storage</text>'+
+        '<rect x="4" y="132" width="68" height="34" rx="10" fill="#fff" stroke="#9A7B62" stroke-width="2"/><text x="38" y="147" font-size="16" fill="#9A7B62" text-anchor="middle">1F</text><text x="38" y="161" font-size="15" fill="#5A3E2B" text-anchor="middle">Shop</text>'+
+        '<path d="M190 36H252" stroke="#7A4A2E" stroke-width="6" stroke-linecap="round"/><circle cx="246" cy="44" r="8" fill="#fff" stroke="#7A4A2E" stroke-width="3"/><circle cx="246" cy="44" r="2" fill="#7A4A2E"/>'+
+        '<path id="pull" d="M254 44L282 132" stroke="#B08A4A" stroke-width="2"/>'+
+        '<g clip-path="url(#below)"><g id="load" style="transition:transform .35s cubic-bezier(.3,1.3,.5,1);transform:translate(238px,172px)"><path id="rope" d="M0 -11V-200" stroke="#B08A4A" stroke-width="2"/>'+crate(0,0,'h')+'</g></g>'+
+        '<g id="puller" style="transition:transform .15s" transform="translate(290 186)"><path d="M-6 -46L-10 -54M6 -46L-6 -56" stroke="#F5CFA8" stroke-width="4" stroke-linecap="round"/><rect x="-7" y="-46" width="14" height="28" rx="6" fill="#5B8DB8"/><path d="M-4 -18L-6 0M4 -18L6 0" stroke="#5A3E2B" stroke-width="3.5" stroke-linecap="round"/><circle cy="-53" r="7" fill="#F5CFA8"/><path d="M-14 -55L0 -65L14 -55Z" fill="#D9B26B" stroke="#9C7A3A" stroke-width="1.5" stroke-linejoin="round"/></g>'+
+        '<path id="arrow" d="M218 160V70" stroke="#E2574C" stroke-width="3" stroke-dasharray="6 6" fill="none"/><path id="arrowHead" d="M211 78L218 66L225 78" fill="none" stroke="#E2574C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+
+        '</svg>',0);
+      area.appendChild(el('<div class="bar"><b></b></div>').firstChild);
+      w.querySelectorAll('.crate').forEach(function(c){c.removeAttribute('role');c.removeAttribute('tabindex');c.style.cursor='default'});
+      var b=el('<button class="big blue" type="button">Pull</button>').firstChild;area.appendChild(b);
+      var load=w.querySelector('#load'),bar=area.querySelector('.bar b'),puller=w.querySelector('#puller');
+      b.addEventListener('click',function(){
+        if(k>=N)return;k++;bar.style.width=(k/N*100)+'%';
+        load.style.transform='translate(238px,'+(172-(172-75)*k/N)+'px)';
+        puller.setAttribute('transform','translate(290 '+(k%2?190:186)+')');
+        if(k===N){
+          b.disabled=true;b.textContent='Lifted';
+          ['#arrow','#arrowHead'].forEach(function(s){w.querySelector(s).style.display='none'});
+          setTimeout(function(){w.querySelector('#rope').style.display='none';load.style.transform='translate(140px,75px)';
+            setTimeout(function(){load.style.display='none';w.querySelector('#inside').setAttribute('opacity','1');area.appendChild(el('<p class="say">'+l.win+'</p><p class="note">Look up at the second floors of the old houses on Shennong Street.</p>'));finish(i)},reduce?0:450)},reduce?0:400);
+        }
+      });
+      setTimeout(function(){b.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})},50);
+    });
+  },
+  market:function(area,i,l){
+    function stall(x,w,c,goods,name){
+      var s='<g class="st" data-n="'+name+'" style="cursor:pointer"><rect x="'+x+'" y="112" width="'+w+'" height="70" fill="#C9A06B"/><rect x="'+(x-4)+'" y="140" width="'+(w+8)+'" height="12" rx="3" fill="#B5794A"/>';
+      for(var k=0;k<w;k+=14)s+='<rect x="'+(x+k)+'" y="96" width="14" height="18" fill="'+(k/14%2?'#fff':c)+'"/>';
+      s+='<path d="M'+x+' 114'+Array(Math.ceil(w/14)).join(0).split('').map(function(_,k){return 'q7 7 14 0'}).join('')+'q7 7 14 0" fill="'+c+'"/>';
+      return s+goods(x,w)+'</g>';
+    }
+    var fishG=function(x,w){var s='';for(var k=12;k<w-6;k+=18)s+='<path d="M'+(x+k-8)+' 136q8 -6 16 0q-8 6 -16 0zm16 0l5 -4v8z" fill="#7FB3D5"/>';return s},
+        vegG=function(x,w){var s='';for(var k=10;k<w-6;k+=14)s+='<circle cx="'+(x+k)+'" cy="134" r="6" fill="'+(k%28?'#7BC47F':'#A6D96A')+'"/>';return s},
+        fruitG=function(x,w){var s='';for(var k=10;k<w-6;k+=13)s+='<circle cx="'+(x+k)+'" cy="134" r="5.5" fill="'+(k%26?'#F5A623':'#E2574C')+'"/>';return s},
+        flowerG=function(x,w){var s='';for(var k=10;k<w-6;k+=14)s+='<circle cx="'+(x+k)+'" cy="132" r="5" fill="'+(k%28?'#F7A8C4':'#FFD54F')+'"/><path d="M'+(x+k)+' 137v6" stroke="#5A9E5E" stroke-width="2"/>';return s};
+    var sc=setScene('<svg class="mini" viewBox="0 0 320 200" style="background:#FBEBD3"><rect y="182" width="320" height="18" fill="#E8D5B8"/>'+
+      '<g id="xs" style="cursor:pointer">'+temple(160,92,2.3)+'</g>'+
+      [30,70,110,210,250,290].map(function(x){return '<path d="M'+(x-12)+' 22l12 16l12 -16z" fill="#E2574C"/><circle cx="'+x+'" cy="44" r="9" fill="#F4A08F"/>'}).join('')+
+      stall(4,70,'#7FB3D5',fishG,'a fish stall')+stall(82,56,'#7BC47F',vegG,'a vegetable stall')+stall(184,56,'#F5A623',fruitG,'a fruit stall')+stall(246,70,'#F7A8C4',flowerG,'a flower stall')+'</svg>',1100);
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);var found=false;
+    sc.querySelectorAll('.st').forEach(function(g){g.addEventListener('click',function(){if(found)return;msg.hidden=false;msg.className='say again';msg.textContent='You found '+g.dataset.n+'. Keep looking for Shuixian Temple!'})});
+    sc.querySelector('#xs').addEventListener('click',function(){
+      if(found)return;found=true;msg.hidden=false;msg.className='say';msg.textContent='You found Shuixian Temple at the back of the market!';
+      sc.querySelector('#xs').insertAdjacentHTML('afterbegin','<circle cx="160" cy="86" r="44" fill="#FFE27A" opacity=".7"/>');
+      var b=el('<button class="big" type="button">Deliver</button>').firstChild;area.appendChild(b);
+      b.addEventListener('click',function(){b.remove();area.appendChild(el('<p class="say">'+l.win+'</p>'));finish(i)});
+      setTimeout(function(){b.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})},50);
+    });
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+<script>
+/* ---------- Five Canals自己的：竹筏沿著港道走（要等共用核心畫好地圖才能接上） ---------- */
+var routeEl=document.getElementById('route'),RL=routeEl.getTotalLength(),raftEl=document.getElementById('raft');
+var raftT=0,raftRaf=0;
+function placeRaft(t){var p=routeEl.getPointAtLength(t*RL);raftEl.setAttribute('transform','translate('+p.x+' '+(p.y+2)+')');raftT=t}
+function moveRaft(t){
+  cancelAnimationFrame(raftRaf);var a=raftT,t0=performance.now(),D=reduce?1:450;
+  (function step(now){var q=Math.max(0,Math.min(1,(now-t0)/D));placeRaft(a+(t-a)*(1-Math.pow(1-q,3)));if(q<1)raftRaf=requestAnimationFrame(step)})(t0);
+}
+// 換關（或重新玩這一關）的時候，竹筏放到這一關開始的位置；定位針的高度照這張地圖
+function atLevel(i){var l=LV[i];
+  placeRaft(i<=1?0:(i===2&&!st.done[2]?0:1));
+  document.getElementById('raftLoad').style.display=(st.done[1]&&!st.done[3])||i===2?'':'none';
+  if(i===1&&!st.done[1])document.getElementById('raftLoad').style.display='none';
+  if(l.pin!==undefined){var s=STOPS[l.pin];pinEl.setAttribute('transform','translate('+s.x+' '+(s.y-14)+')')}
+}
+var setUp=-1,go0=go,restart0=restart,render0=render;
+go=function(i){setUp=i;go0(i)};
+restart=function(i){setUp=i;restart0(i)};
+render=function(i){if(setUp===i){setUp=-1;atLevel(i)}render0(i)};
+atLevel(cur);
+// 選擇題：這個遊戲的選項可以是小圖卡（共用核心的選擇題只有字）
+function quiz(area,l,done){
+  var q=l.q,box=el('<p class="kick" style="margin-top:6px">'+(q.field?'Look around you':'Think about it')+'</p><p><b style="font-weight:400">'+q.t+'</b></p>');
+  var opts=document.createElement('div');opts.className=q.cards?'cards':'';
+  q.o.forEach(function(t,j){
+    var b=document.createElement('button');b.type='button';b.className='opt';
+    b.innerHTML=q.cards?(j===0?'<svg viewBox="0 0 120 90"><rect x="0" y="78" width="120" height="12" fill="#D9C7B0"/><text x="60" y="88" font-size="10" fill="#fff" text-anchor="middle">Street</text><rect x="15" y="40" width="90" height="34" rx="3" fill="#F7D9B9" stroke="#9C6B48" stroke-width="2"/><rect x="52" y="70" width="16" height="5" fill="#E2574C"/></svg>':'<svg viewBox="0 0 120 90"><rect x="0" y="78" width="120" height="12" fill="#D9C7B0"/><text x="60" y="88" font-size="10" fill="#fff" text-anchor="middle">Street</text><rect x="47" y="2" width="26" height="72" rx="3" fill="#F7D9B9" stroke="#9C6B48" stroke-width="2"/><rect x="52" y="70" width="16" height="5" fill="#E2574C"/></svg>')+t:t;
+    tap(b,function(){if(b.disabled)return;
+      if(j===q.a){opts.querySelectorAll('.opt').forEach(function(x){x.disabled=true});b.classList.add('yes');msg.className='say';msg.innerHTML=q.e;msg.hidden=false;if(sk)sk.remove();done()}
+      else{b.classList.add('no');b.disabled=true;msg.className='say again';msg.textContent=q.hint;msg.hidden=false;var en=opts.querySelectorAll('.opt:not(:disabled)');into(msg,en[en.length-1]||opts)}
+    });opts.appendChild(b)});
+  box.appendChild(opts);var msg=document.createElement('p');msg.hidden=true;box.appendChild(msg);
+  var sk=null;if(q.field){sk=el('<button class="skip" type="button">Not there now? Skip</button>').firstChild;tap(sk,function(){opts.querySelectorAll('.opt').forEach(function(x){x.disabled=true});msg.className='say';msg.innerHTML='Skipped. '+q.e;msg.hidden=false;sk.remove();done()});box.appendChild(sk)}
+  area.appendChild(box);into(box,box.children[1]);
+}
+</script>
+</body>
+</html>

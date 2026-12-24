@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Avocado Mission · Tainan Fruits</title>
+<meta name="description" content="Join an uncle who grows avocados in Danei, from January to October. Graft on a tasty kind, draw paths for the bees to carry pollen, pick off extra baby fruit, dig to see the shallow roots, snip ripe avocados off the stem, and find the place where avocados get soft.">
+<link rel="canonical" href="https://tainanyo.tw/en/avocado.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/avocado.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/avocado.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/avocado.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/avocado.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/avocado.html">
+<meta property="og:title" content="Avocado Mission · Tainan Fruits">
+<meta property="og:description" content="Join an uncle who grows avocados in Danei, from January to October. Graft on a tasty kind, draw paths for the bees to carry pollen, pick off extra baby fruit, dig to see the shallow roots, snip ripe avocados off the stem, and find the place where avocados get soft.">
+<meta property="og:image" content="https://tainanyo.tw/img/avocado.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Avocado Mission · Tainan Fruits">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Avocado Mission","url":"https://tainanyo.tw/en/avocado.html","description":"Join an uncle who grows avocados in Danei, from January to October. Graft on a tasty kind, draw paths for the bees to carry pollen, pick off extra baby fruit, dig to see the shallow roots, snip ripe avocados off the stem, and find the place where avocados get soft.","inLanguage":"en","image":"https://tainanyo.tw/img/avocado.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/avocado.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"大內・山上（臺南市大內區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"大內區"},"geo":{"@type":"GeoCoordinates","latitude":23.12,"longitude":120.3485}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Avocado Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of a Danei avocado orchard"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between flowers and fruit"><button type="button" data-era="past" aria-pressed="false">Flowers</button><button type="button" data-era="now" aria-pressed="true">Fruit</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var SKIN='#4F7A2E',SKIN2='#33521F',RIM='#BFD46A',FLESH='#ECE8A8',SEED='#8A5A36',LEAFC='#4E8A3A',LEAFD='#3C6E2C',STEMG='#5E8A3A',STEMY='#D8B43A';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// avocado（西洋梨的形狀）。(x,y) 是果子中間；o：c 皮的顏色、stem fruit stem長度、sc fruit stem顏色、dots Dots幾個、dull 沒光澤、bite 被蟲咬、wr 皺皺的
+var AVP='M0 -13C4 -13 5.5 -8 6.5 -3C10 3 10.5 14 0 14C-10.5 14 -10 3 -6.5 -3C-5.5 -8 -4 -13 0 -13Z';
+function avo(x,y,s,o){
+  o=o||{};var c=o.c||SKIN,L=o.stem==null?5:o.stem,h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')">';
+  if(L>0)h+='<path d="M0 -12V'+f1(-13-L)+'" stroke="'+(o.sc||STEMG)+'" stroke-width="'+(o.sw||2.2)+'" stroke-linecap="round"/>';
+  h+='<path d="'+AVP+'" fill="'+c+'" stroke="#2C461B" stroke-width=".8"/>';
+  if(o.wr)h+='<path d="M-6 -2Q-3 0 -6 3M4 -5Q7 -2 4 1M-3 6Q0 8 -3 11M5 5Q8 8 5 11" stroke="#22301A" stroke-width=".9" fill="none" stroke-linecap="round"/>';
+  if(o.black)h+='<circle cx="-3" cy="2" r="3" fill="#1F2418" opacity=".8"/><circle cx="4" cy="7" r="2.4" fill="#1F2418" opacity=".8"/><circle cx="2" cy="-5" r="1.6" fill="#1F2418" opacity=".8"/>';
+  if(o.dots){var r=rnd(o.seed||3);for(var k=0;k<o.dots;k++){var a=r()*6.28,rr=Math.sqrt(r());h+='<circle cx="'+f1(Math.cos(a)*rr*6.4)+'" cy="'+f1(3+Math.sin(a)*rr*9)+'" r=".8" fill="#EDE27E"/>'}}
+  if(o.bite)h+='<circle cx="3" cy="3" r="2.8" fill="#6E4E28"/><circle cx="3" cy="3" r="1.2" fill="#2A1C10"/><circle cx="-4" cy="8" r="1.8" fill="#6E4E28"/><circle cx="-2" cy="-4" r="1.3" fill="#6E4E28"/>';
+  if(!o.wr&&!o.black)h+='<path d="M-4 -4Q-6 2 -4 8" stroke="#fff" stroke-opacity="'+(o.dull?.12:.45)+'" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+  return h+'</g>';
+}
+// 切開一半的avocado：Flesh和Big seed
+function avoHalf(x,y,s){
+  return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')"><path d="'+AVP+'" fill="'+SKIN2+'"/><path d="'+AVP+'" transform="translate(0 .8) scale(.86)" fill="'+RIM+'"/><path d="'+AVP+'" transform="translate(0 1.4) scale(.7)" fill="'+FLESH+'"/>'+
+    '<circle cy="5" r="4.8" fill="'+SEED+'"/><path d="M-2.4 2.6Q-3 5 -1.6 7" stroke="#fff" stroke-opacity=".35" stroke-width="1" fill="none" stroke-linecap="round"/></g>';
+}
+// avocado樹（地圖上的Tree）。mode：flower 開花、fruit 結果、bag bagging
+function tree(x,y,s,mode){
+  var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')"><path d="M-2.5 0L-2 -14H2L2.5 0Z" fill="#7A5A3A"/><circle cx="-8" cy="-18" r="9" fill="'+LEAFD+'"/><circle cx="8" cy="-18" r="9" fill="'+LEAFD+'"/><circle cy="-25" r="11" fill="'+LEAFC+'"/><circle cx="-5" cy="-21" r="6" fill="#5E9A46"/>';
+  if(mode==='flower')[[-9,-22],[-2,-31],[6,-26],[11,-17],[-4,-15],[3,-20],[-12,-14]].forEach(function(p){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.9" fill="#F1F2BE"/>'});
+  if(mode==='fruit')[[-7,-11],[6,-10],[0,-19]].forEach(function(p){h+=avo(p[0],p[1],.3,{c:'#9DBB4A',stem:2})});
+  if(mode==='bag')[[-7,-10],[6,-9],[0,-18]].forEach(function(p){h+='<path d="M'+(p[0]-3)+' '+(p[1]-4)+'H'+(p[0]+3)+'L'+(p[0]+4)+' '+(p[1]+5)+'H'+(p[0]-4)+'Z" fill="#F6F0E0" stroke="#C9BC9C" stroke-width=".6"/>'});
+  return h+'</g>';
+}
+// avocado的小花：ph='f' 第一次開（mom flower，花小小的、中間白白的）；'m' 第二次開（dad flower，開比較大，有黃色花粉）
+function flw(x,y,s,ph){
+  var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')">',len=ph==='m'?4.6:3;
+  for(var k=0;k<6;k++)h+='<ellipse cy="'+f1(-len*.55)+'" rx="1.5" ry="'+f1(len*.55)+'" fill="#E6EAA6" stroke="#AEB65E" stroke-width=".4" transform="rotate('+(k*60+30)+')"/>';
+  if(ph==='m'){h+='<circle r="1.3" fill="#C9D27A"/>';for(var j=0;j<6;j++)h+='<circle cx="'+f1(Math.cos(j*1.047)*2.3)+'" cy="'+f1(Math.sin(j*1.047)*2.3)+'" r=".75" fill="#E8B020"/>'}
+  else h+='<circle r="1.4" fill="#C9D27A"/><circle r=".8" fill="#fff"/>';
+  return h+'</g>';
+}
+// 一串小花
+function flCluster(x,y,s,ph,pol){
+  var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')"><path d="M0 6V-2M0 0L-6 -5M0 0L6 -5M0 -2L-2 -8" stroke="#8FA05A" stroke-width=".9" fill="none"/>';
+  [[0,-9],[-7,-6],[7,-6],[-3,-2],[4,1]].forEach(function(p){h+=flw(p[0],p[1],1,ph)});
+  if(pol)[[0,-9],[-7,-6],[7,-6]].forEach(function(p){h+='<circle cx="'+(p[0]+.6)+'" cy="'+(p[1]-.4)+'" r=".9" fill="#F2B21C"/>'});
+  return h+'</g>';
+}
+// 蜜蜂（臉朝左）
+function bee(x,y,s,flip){
+  return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(flip?-s:s)+' '+s+')"><ellipse cx="-1" cy="-5" rx="3" ry="4.2" fill="#fff" fill-opacity=".9" stroke="#AFC0C8" stroke-width=".5" transform="rotate(-22 -1 -5)"/><ellipse cx="2.4" cy="-5" rx="2.6" ry="3.8" fill="#fff" fill-opacity=".9" stroke="#AFC0C8" stroke-width=".5" transform="rotate(22 2.4 -5)"/>'+
+    '<ellipse rx="5.4" ry="3.6" fill="#F2C230" stroke="#3A2A10" stroke-width=".6"/><path d="M-1.6 -3.3V3.3M1.6 -3.2V3.2" stroke="#3A2A10" stroke-width="1.3"/><circle cx="-5.6" cy="-.4" r="2.3" fill="#3A2A10"/><circle cx="-6.4" cy="-1" r=".6" fill="#fff"/></g>';
+}
+var ICON={
+  graft:'<path d="M0 11V-1" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M0 -1L-1 -11M-1 -7C-6 -10 -9 -7 -10 -4C-6 -3 -3 -5 -1 -7M0 -3C4 -7 8 -6 9 -3C6 -1 3 -1 0 -3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="-3.6" y="-2.4" width="7.2" height="4.6" rx="1" fill="#fff"/>',
+  bee:'<ellipse cx="-2.4" cy="-5.6" rx="3.2" ry="4.4" fill="none" stroke="#fff" stroke-width="1.8" transform="rotate(-25 -2.4 -5.6)"/><ellipse cx="3" cy="-5.6" rx="3.2" ry="4.4" fill="none" stroke="#fff" stroke-width="1.8" transform="rotate(25 3 -5.6)"/><ellipse cy="3" rx="8.4" ry="5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M-2 -1.6V7.6M2.6 -1.6V7.6" stroke="#fff" stroke-width="2"/>',
+  bag:'<path d="M-6 -5H6L8 10H-8Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-4 -5Q0 -9 4 -5M0 -8V-11" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+  root:'<path d="M-10 -1H10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M0 -1V-8M0 -8C-3 -12 -7 -11 -8 -9C-5 -7 -2 -7 0 -8M0 -6C3 -10 7 -10 8 -7C5 -5 2 -5 0 -6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M0 -1Q-1 4 -6 8M0 -1Q1 5 5 9M0 -1V10" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+  scissors:'<circle cx="-5" cy="6.4" r="3.4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="5" cy="6.4" r="3.4" fill="none" stroke="#fff" stroke-width="2"/><path d="M-3 3.4L6 -10M3 3.4L-6 -10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+  avo:'<path d="M0 -10C3.6 -10 4.6 -6 5.4 -2C8 2.6 8.4 10.5 0 10.5C-8.4 10.5 -8 2.6 -5.4 -2C-4.6 -6 -3.6 -10 0 -10Z" fill="none" stroke="#fff" stroke-width="2.2"/><circle cy="4" r="3.6" fill="#fff"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+// 開場的認水果圖：大大的avocado，加上幾個認得出它的特徵
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF4EC" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="172" width="1200" height="60" fill="#DCE7D2"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EEF4EC" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="34" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#EEF4EC" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="190" font-size="14" font-weight="700" fill="#4E6B3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Zengwen從右上流到左下，兩岸是一棵一棵的avocado樹，四周是小山
+var STOPS=[{lv:1,n:'Nursery',x:560,y:150,k:'pots'},{lv:2,n:'Blossoms',x:400,y:190,k:'flower'},{lv:3,n:'Bagging',x:290,y:300,k:'bag'},{lv:4,n:'Riverbank',x:540,y:320,k:'bank'},{lv:5,n:'Harvest',x:420,y:300,k:'pick'},{lv:6,n:'Farmhouse',x:250,y:420,k:'house'}];
+var RIVER='M900 100Q720 200 660 300Q610 400 470 420Q330 440 250 600Q220 680 200 760';
+function riverPts(){
+  var S=[[900,100,720,200,660,300],[660,300,610,400,470,420],[470,420,330,440,250,600],[250,600,220,680,200,760]],P=[];
+  S.forEach(function(s){for(var t=0;t<=1;t+=.05){var u=1-t;P.push([u*u*s[0]+2*u*t*s[2]+t*t*s[4],u*u*s[1]+2*u*t*s[3]+t*t*s[5]])}});return P;
+}
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='pots'){var h=t;[-16,0,16].forEach(function(dx){h+='<path d="M'+(dx-6)+' 0H'+(dx+6)+'L'+(dx+4)+' 10H'+(dx-4)+'Z" fill="#C9744A" stroke="#8A4A2A" stroke-width="1"/><path d="M'+dx+' 0V-12" stroke="#6E7A3A" stroke-width="2"/><ellipse cx="'+(dx-4)+'" cy="-11" rx="4" ry="2.2" fill="'+LEAFC+'" transform="rotate(-25 '+(dx-4)+' -11)"/><ellipse cx="'+(dx+4)+'" cy="-13" rx="4" ry="2.2" fill="#5E9A46" transform="rotate(25 '+(dx+4)+' -13)"/>'});return h+'</g>'}
+  if(s.k==='flower')return t+tree(0,10,1.15,'flower')+bee(16,-26,1.1)+'</g>';
+  if(s.k==='bag')return t+tree(0,10,1.15,'bag')+'</g>';
+  if(s.k==='bank')return t+'<path d="M-30 12Q-10 4 10 12T40 12" stroke="#8FC7D6" stroke-width="6" fill="none" stroke-linecap="round"/>'+tree(-4,8,1.1,'fruit')+'<path d="M-4 8Q-12 12 -18 11M-4 8Q2 13 8 13" stroke="#7A5A3A" stroke-width="1.4" fill="none"/></g>';
+  if(s.k==='pick')return t+tree(-8,10,1.1,'fruit')+'<path d="M8 2H26L23 12H11Z" fill="#B88A55" stroke="#7A5530" stroke-width="1"/>'+avo(13,0,.32,{stem:0})+avo(19,1,.32,{stem:0})+'</g>';
+  return t+'<rect x="-16" y="-8" width="32" height="20" rx="2" fill="#F3E6CC" stroke="#9A7A55" stroke-width="1.2"/><path d="M-20 -7L0 -22L20 -7Z" fill="#C0583F"/><rect x="-4" y="2" width="8" height="10" fill="#9A7A55"/>'+avo(-9,3,.3,{stem:0})+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#E9E1C6"/>';
+  // 四周的小山
+  [[40,-10,150,80],[380,-60,170,80],[760,-20,120,90],[880,300,90,150],[600,640,200,80],[-60,380,90,170],[90,640,130,60]].forEach(function(e,k){h+='<ellipse cx="'+e[0]+'" cy="'+e[1]+'" rx="'+e[2]+'" ry="'+e[3]+'" fill="'+(k%2?'#BBD198':'#C3D6A0')+'"/>'});
+  h+='<g id="trees"></g>';
+  // Zengwen和兩岸的河灘
+  h+='<path d="'+RIVER+'" stroke="#E2D9B8" stroke-width="58" fill="none" stroke-linecap="round"/><path d="'+RIVER+'" stroke="#6BB7D6" stroke-width="30" fill="none" stroke-linecap="round"/>';
+  // Nanying Planetarium
+  h+='<g transform="translate(690 470)"><rect x="-22" y="-6" width="44" height="18" rx="2" fill="#F1ECE2" stroke="#9A8C7A" stroke-width="1.2"/><path d="M-14 -6A14 14 0 0 1 14 -6Z" fill="#D9DEE4" stroke="#9A8C7A" stroke-width="1.2"/></g>';
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="#E9E1C6" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Danei',232,112,24,'#7A4A2E')+T('Zengwen',748,334,17,'#2E7FA0')+T('Nanying Planetarium',690,506,14,'#6A5E50');
+  h+='<g transform="translate(110 540)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  // Flowers：樹上開滿小花；Fruit on the trees
+  h+='<g id="past"><g id="flPast"></g>'+T('Blooms: Jan–Apr',425,556,15,'#6C2024')+'</g>';
+  h+='<g id="now"><g id="frNow"></g>'+T('Fruit on the trees',425,556,15,'#6C2024')+'</g>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+24)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+24)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+34)+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function near(x,y,w,hh){return STOPS.some(function(s){return Math.abs(s.x-x)<w&&Math.abs(s.y-y)<hh})}
+function decorate(){
+  var r=rnd(23),RP=riverPts(),t='',p='',q='';
+  for(var x=10;x<800;x+=40)for(var y=-30;y<600;y+=36){
+    var cx=x+(r()-.5)*12,cy=y+(r()-.5)*10;
+    if(near(cx,cy,52,56))continue;
+    if(RP.some(function(a){return Math.hypot(a[0]-cx,a[1]-cy)<40}))continue;
+    if(Math.abs(cx-200)<52&&Math.abs(cy-104)<26)continue; // Danei
+    if(Math.abs(cx-748)<40&&Math.abs(cy-326)<18)continue; // Zengwen
+    if(Math.abs(cx-690)<56&&Math.abs(cy-484)<40)continue; // 天文館
+    if(Math.abs(cx-110)<28&&Math.abs(cy-540)<28)continue;
+    if(cy>536&&Math.abs(cx-425)<115)continue; // 季節的字
+    if(r()<.22)continue;
+    t+='<g transform="translate('+f1(cx)+' '+f1(cy)+')"><circle r="12" fill="'+LEAFD+'"/><circle cx="-2" cy="-3" r="8" fill="'+LEAFC+'"/></g>';
+    p+='<g transform="translate('+f1(cx)+' '+f1(cy)+')"><circle cx="-5" cy="-3" r="1.8" fill="#F1F2BE"/><circle cx="3" cy="-6" r="1.8" fill="#F1F2BE"/><circle cx="5" cy="3" r="1.8" fill="#F1F2BE"/><circle cx="-2" cy="5" r="1.8" fill="#F1F2BE"/></g>';
+    q+='<g transform="translate('+f1(cx)+' '+f1(cy)+')"><ellipse cx="-4" cy="3" rx="2.4" ry="3.2" fill="#A9C24E" stroke="#2E4A1C" stroke-width=".6"/><ellipse cx="4" cy="1" rx="2.4" ry="3.2" fill="#A9C24E" stroke="#2E4A1C" stroke-width=".6"/></g>';
+  }
+  map.querySelector('#trees').innerHTML=t;
+  map.querySelector('#flPast').innerHTML=p;
+  map.querySelector('#frNow').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[105,-10,600,600],kick:'Avocado Mission',h:'October is picking time',
+   html:'<p>Ever tried an <b>avocado</b>? Cut through its firm green skin to find <b>one big seed</b>. It came to Taiwan from the Americas over 100 years ago. Here it’s also called the <b>happy fruit</b>.</p><p><b>Danei</b> in Tainan grows the most avocados in Taiwan. Many orchards line the <b>Zengwen River</b>.</p><p class="task">Join a <b>farmer</b> from January to October. See how a little tree gives us tasty avocados. Collect a stamp at each stop!</p>',
+   after:'<p class="note">Switch between <b>flowers and fruit</b> at the top right.<br>For grown-ups: Danei’s season runs from June to about February. October brings late varieties. Please don’t enter orchards or pick fruit without permission.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Nursery in January',h:'Join a tasty twig',era:'past',
+   html:'<p>Winter is for <b>grafting</b>. Join a <b>twig</b> from a tree with tasty fruit to a <b>young tree</b>. They’ll grow as one.</p><p>We need two kinds, <b>Type A</b> and <b>Type B</b>. Find out why next!</p><p class="note">For grown-ups: Taiwan Agricultural Research Institute recommends grafting from November to February with this year’s shoots just before the tip buds open. Look for nursery trees grafted this year.</p>',
+   task:'Put one finger on the <b>twig</b> and one on the <b>young tree</b>. <b>Pinch</b> them together. On a computer, drag the twig down. Do both trees!',game:'graft',stamp:['graft','Grafted'],
+   win:'Both joined! The farmer tapes them tight. A few weeks later, new leaves appear.',
+   why:['Why not just plant a seed?','A tree grown from seed <b>might not</b> taste like its parent. Graft a <b>twig</b> from a favorite variety to get the same tasty avocados.']},
+  {cam:[0,0,300,225],kick:'Level 2 · Riverside, Feb–Mar',h:'One flower opens twice',era:'past',
+   html:'<p>From January to April, clusters of <b>tiny yellow-green flowers</b> appear. Each flower <b>opens twice</b>!</p><p>First a <b>mom flower</b> waits for pollen. It closes and opens again as a <b>dad flower</b> that gives off pollen. When pollen reaches a mom flower, a fruit can grow.</p><p class="note">For grown-ups: The female part matures first. Type A flowers receive pollen in the morning and release it the next afternoon. Type B receives it in the afternoon and releases it the next morning. Cold spells can change the timing.</p>',
+   task:'Draw a path from the <b>bee</b> to the tree with the <b>mom flower</b>. The bee will follow it.',game:'bee',stamp:['bee','Pollen delivery'],
+   win:'Morning and afternoon deliveries done! Tiny avocados can start growing.',
+   why:['Why grow two kinds?','Type A has mom flowers in the <b>morning</b>, Type B in the <b>afternoon</b>. Together they have dad flowers ready to share pollen both times.'],
+   q:{t:'What carries avocado pollen?',o:['Bees and other insects','Wind','Rain'],a:0,hint:'The pollen is too <b>sticky</b> to blow away.',
+      e:'Right! Sticky pollen needs a ride from insects like <b>bees</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Orchard in April and May',h:'Keep two per bunch',
+   html:'<p>After flowering, lots of <b>baby avocados</b> appear. Many fall on their own until May or June.</p><p>Try <b>thinning</b> first. It means removing extra fruit. Then comes <b>bagging</b>, covering the rest with paper bags.</p><p class="note">For grown-ups: The institute suggests keeping one or two fruits per cluster. Remove damaged, diseased or rubbing fruit as you bag. Control pests and diseases first and tie bags tightly.</p>',
+   task:'Tap <b>bug-bitten</b>, <b>tiny</b> or <b>crowded</b> fruit that might rub together. Keep the <b>best two</b> in each bunch!',game:'thin',stamp:['bag','Bagged'],
+   win:'Two good fruits per bunch, all wrapped up. The paper keeps bugs out.',
+   why:['Why take off baby avocados?','Only about one in <b>1,000 flowers</b> becomes a fruit. Even then, many drop off. With fewer left, each gets more <b>food</b> to grow big and healthy.']},
+  {cam:[0,0,300,225],kick:'Level 4 · Riverbank in July',h:'Dig after the downpour',
+   html:'<p>July rain left puddles in the orchard. The farmer is worried. “Avocados <b>love water</b> but <b>hate wet feet</b>.”</p><p>The rain stops. He digs beside a tree to check if the <b>roots</b> are sitting in water.</p><p class="note">For grown-ups: The institute says 80–90% of roots lie in the top 30 cm. They need air and can rot in soggy soil. Sandy or gravelly loam with good drainage and groundwater below 2 m is best. Some farmers say surrounding hills shelter Danei from typhoons. Drawing not to scale.</p>',
+   task:'Press the soil and <b>swipe down</b> again and again. Dig through every layer.',game:'dig',stamp:['root','Roots in sight'],
+   win:'All the way down! Water drained through the sand. The shallow roots are safe. What a relief!',
+   why:['Why do soggy roots spell trouble?','Most roots are <b>shallow</b>, within <b>30 cm</b> of the surface. They need to <b>breathe</b> or they’ll rot. The farmer weeds without a hoe so he won’t cut them.'],
+   q:{t:'What soil do avocados like?',o:['Soil that lets water drain away','A flooded paddy','Sticky soil that holds water'],a:0,hint:'Remember, roots need air.',
+      e:'Right! Avocados need <b>good drainage</b>. Many Danei orchards sit by the <b>Zengwen River</b> embankment or on slopes.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · October harvest',h:'Ready? Snip!',
+   html:'<p>It’s October. Lift the bags to check the late varieties. Squeezing won’t help. Avocados <b>stay firm on the tree</b>.</p><p>Watch for two clues. The <b>fruit stem</b> turns <b>yellow</b> and more <b>yellow dots</b> appear on the skin.</p><p class="note">For grown-ups: Danei’s season runs roughly June to February. October varieties include Shiyuehong and Tainung No. 1 Honggan. Pickers use shears, leaving a short stem and the bag on.</p>',
+   task:'<b>Swipe quickly</b> across the stems of <b>3</b> ready avocados. Leave <b>a little stem</b> on each!',game:'cut',stamp:['scissors','Snipped'],
+   win:'Three picked, each with a little stem left!',
+   why:['Why leave a bit of stem?','If you pull fruit off or cut too close, germs can enter the <b>stem end</b>. The fruit may start to <b>rot</b> there.'],
+   q:{t:'How do you spot a ready avocado on the tree?',o:['Yellow stem and more yellow dots','Squeeze to see if it’s soft','Shake the tree and see what falls'],a:0,hint:'Avocados <b>stay firm on the tree</b>. Check the stem.',
+      e:'Yes! Check the <b>fruit stem</b> and <b>yellow dots</b>. How do we soften a freshly picked avocado?'}},
+  {cam:[0,0,300,225],kick:'Level 6 · At the farmhouse',h:'Where will it soften?',
+   html:'<p>Freshly picked avocados feel like rocks. “Give them <b>a few days</b> to soften up,” says the farmer.</p><p>Where? Try the <b>fridge</b>, a <b>sunny window</b> or a <b>cool, shady room</b>.</p><p class="note">For grown-ups: The institute says avocados soften in about 5–10 days at 20–25°C. Keep firm fruit out of the fridge. Above 35°C it may not soften either. Some varieties turn purple-black, others stay green.</p>',
+   task:'Drag the <b>avocado</b> to a spot. Where will it soften?',game:'ripen',stamp:['avo','Soft at last'],
+   win:'Day five in the cool room. A gentle thumb press and it gives! The yellow-green flesh smells delicious.',
+   why:['Why does it stay hard on the tree?','It gets <b>more fragrant</b> and <b>richer in oil</b> on the tree but <b>stays firm</b>. It softens 5–10 days after picking at a mild temperature. That lets farmers pick a few at a time.'],
+   q:{t:'How can you tell it’s ready to eat?',o:['It gives a little under your thumb','It must turn black','Shake it and listen for the seed'],a:0,hint:'It may <b>stay green</b> and the seed may stay still.',
+      e:'Right! <b>Press gently with your thumb</b>. A little give means it’s ready. Eat it plain, in an <b>avocado milkshake</b>, a <b>salad</b> or a <b>sushi roll</b>.'}},
+  {cam:[105,-10,600,600],kick:'Mission complete',h:'Ready to eat!',
+   html:'<p>From January to October you grafted trees, guided a bee, thinned fruit, checked roots, snipped avocados and found a place to ripen them. Next time you feel an avocado, remember all that work in Danei!</p>',game:'end'}
+];
+
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F2E0',W_LAND='#F1E6CC';
+var WORDS={
+  'avocado':['A firm green fruit with a big seed. It reached Taiwan from the Americas over a century ago.',avo(-14,0,1)+avoHalf(16,2,1),W_SKY],
+  'happy fruit':['A Taiwanese nickname for the <b>avocado</b>.',avo(0,0,1),W_SKY],
+  'grafting':['Joining a twig to a young tree so they grow as one and bear the same tasty variety.','<path d="M0 40V0" stroke="#8A6A4A" stroke-width="6" stroke-linecap="round"/><path d="M0 2V-30" stroke="#6E8F55" stroke-width="4" stroke-linecap="round"/><path d="M0 -20Q-14 -30 -20 -24Q-12 -16 0 -20M0 -28Q12 -40 20 -34Q12 -24 0 -28" fill="#7DB357"/><rect x="-5" y="-4" width="10" height="10" rx="2" fill="#E8D8B4" stroke="#B89A6A"/><path d="M-30 46H30" stroke="#8A6A4A" stroke-width="3"/>',W_LAND],
+  'mom flower':['The first time an avocado flower opens, it waits for pollen.',flw(0,0,1,'f'),W_SKY],
+  'dad flower':['The same flower opens again and gives off pollen.',flw(0,0,1,'m'),W_SKY],
+  'thinning':['Taking off extra fruit so the rest get more food and grow bigger.','<path d="M-40 -30Q0 -40 40 -26" stroke="#8A6A4A" stroke-width="3" fill="none"/>'+avo(-20,-8,.6)+avo(4,-6,.6)+avo(26,-4,.45)+'<path d="M18 -14L34 6M34 -14L18 6" stroke="#DB2E27" stroke-width="3" stroke-linecap="round"/>',W_SKY],
+  'bagging':['Covering each fruit with a paper bag to protect it as it grows.','<path d="M0 -40V-24" stroke="#8A6A4A" stroke-width="3"/><path d="M-14 -24H14L20 20H-20Z" fill="#E8D8B4" stroke="#B89A6A" stroke-width="1.4"/><path d="M-10 -24H10" stroke="#8A6A3A" stroke-width="2"/>',W_SKY],
+  'fruit stem':['The short stalk holding the fruit. When it turns yellow, the avocado is ready to pick.',avo(0,0,1,{stem:14})+'<circle cx="0" cy="-30" r="12" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="3 3"/>',W_SKY],
+  'stem end':['Where the stem meets the fruit. Leave a bit when picking to keep germs out.',avo(0,0,1,{stem:4}),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0": [["Danei District", "Danei District, Tainan"]], "4": [["Zengwen River in Danei", "Zengwen River Danei Tainan"]]};
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-avocado';
+var NOTE='For grown-ups: Map not to scale. Dates and yields vary each year. Please don’t enter orchards or pick fruit without permission.<br>Sources: Liberty Times, United Daily News and PTS (2026) on Danei and harvest dates. Danei District newsletter (2017) on riverside orchards. Taiwan Agricultural Research Institute on Central American origins, the nickname and introduction from the US in 1918. Tsai Hui-wen, Chiayi Branch, guides to avocado growing (2018) and harvest timing (2021) on grafts, fruit set, bags, roots, drainage, picking, softening and recipes. Lu Ming-te, NTU Horticulture, on cold and flowering, and Agricultural Knowledge Portal on flower types and bees. Liberty Times (2026) on water and Ministry of Agriculture on the thumb test.';
+
+
+var GAMES={
+  start:function(area){
+    var art=avo(100,110,3.5,{stem:4})+[[112,100],[120,118],[92,132],[110,142],[86,114],[118,138],[100,122],[126,128],[96,96]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.3" fill="#EDE27E"/>'}).join('')+avoHalf(238,112,3.2);
+    setScene(idCard('avocado','Laurel family · The happy fruit',art,[['Firm skin',52,64,80,104],['Dots',162,72,120,118],['Flesh',238,62,230,100],['Big seed',238,170,238,136]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：兩根手指往中間捏，把Twig接到Tree上（grafting） */
+  graft:function(area,i,l){
+    var X=[110,230],TOP=58,J=92,sy=[TOP,TOP],ok=[0,0],n=0,done=false,NAME=['Type A','Type B'];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF3E4"><rect x="-400" y="152" width="1200" height="100" fill="#C7A878"/>';
+    X.forEach(function(x){
+      s+='<path d="M'+(x-24)+' 126H'+(x+24)+'L'+(x+19)+' 156H'+(x-19)+'Z" fill="#C9744A" stroke="#8A4A2A" stroke-width="1.4"/><rect x="'+(x-26)+'" y="122" width="52" height="7" rx="2" fill="#B5643E"/>'+
+        '<text x="'+x+'" y="148" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">'+NAME[X.indexOf(x)]+'</text>'+
+        '<path d="M'+x+' 124V'+J+'" stroke="#7A6A3A" stroke-width="6" stroke-linecap="round"/><ellipse cx="'+(x-12)+'" cy="112" rx="12" ry="4.6" fill="'+LEAFC+'" transform="rotate(-20 '+(x-12)+' 112)"/><ellipse cx="'+(x+12)+'" cy="105" rx="12" ry="4.6" fill="#5E9A46" transform="rotate(20 '+(x+12)+' 105)"/>'+
+        '<path d="M'+(x-2.2)+' '+J+'L'+x+' '+(J+7)+'L'+(x+2.2)+' '+J+'" stroke="#3E3420" stroke-width="1" fill="none"/>';
+    });
+    s+='<text x="52" y="40" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EEF3E4" stroke-width="4" paint-order="stroke">Twig</text><text x="56" y="116" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EEF3E4" stroke-width="4" paint-order="stroke">Tree</text>'+
+      '<g id="tp"></g><g id="nl"></g><g id="sc0"></g><g id="sc1"></g><g id="hint"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tp=svg.querySelector('#tp'),nl=svg.querySelector('#nl'),hn=svg.querySelector('#hint'),G=[svg.querySelector('#sc0'),svg.querySelector('#sc1')];
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    G.forEach(function(g,k){g.innerHTML='<path d="M0 0V-32" stroke="#6E7A3A" stroke-width="4.6" stroke-linecap="round"/><path d="M-2.4 -1L0 7L2.4 -1Z" fill="#8A9A4A"/>'+
+      '<ellipse cx="-9" cy="-32" rx="10" ry="4" fill="'+LEAFC+'" transform="rotate(-30 -9 -32)"/><ellipse cx="9" cy="-35" rx="10" ry="4" fill="#5E9A46" transform="rotate(30 9 -35)"/><circle cy="-35" r="2.8" fill="#9DBE5A"/>'});
+    function setS(k,y){if(ok[k])return;sy[k]=Math.max(TOP,Math.min(J,y));G[k].setAttribute('transform','translate('+X[k]+' '+f1(sy[k])+')');if(sy[k]>=J-3)join(k)}
+    function hint(){var k=ok.indexOf(0);if(k<0||done){hn.innerHTML='';return}var x=X[k];
+      hn.innerHTML='<circle cx="'+x+'" cy="'+(TOP-14)+'" r="17" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="5 4"/><circle cx="'+x+'" cy="114" r="17" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="5 4"/>'+
+        '<path d="M'+(x+26)+' 52V72M'+(x+21)+' 67L'+(x+26)+' 72L'+(x+31)+' 67M'+(x+26)+' 112V92M'+(x+21)+' 97L'+(x+26)+' 92L'+(x+31)+' 97" stroke="#DB2E27" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}
+    function join(k){
+      if(ok[k]||done)return;ok[k]=1;n++;sy[k]=J;G[k].setAttribute('transform','translate('+X[k]+' '+J+')');bar.style.width=(n/2*100)+'%';hint();
+      var x=X[k];tp.insertAdjacentHTML('beforeend','<rect x="'+(x-5.5)+'" y="86" width="11" height="13" rx="2" fill="#F7F7F0" stroke="#B8B8A8" stroke-width=".7"/><path d="M'+(x-4.5)+' 89L'+(x+4.5)+' 91.5M'+(x-4.5)+' 94L'+(x+4.5)+' 96.5" stroke="#B8B8A8" stroke-width=".7"/>');
+      later(function(){nl.insertAdjacentHTML('beforeend','<g transform="translate('+x+' 58)"><path d="M0 0Q-2 -10 -12 -15M0 -2Q4 -12 14 -15" stroke="#6E7A3A" stroke-width="2" fill="none"/><ellipse cx="-14" cy="-16" rx="10" ry="4.4" fill="#7DBB55" transform="rotate(-20 -14 -16)"/><ellipse cx="15" cy="-16" rx="10" ry="4.4" fill="#8BC864" transform="rotate(20 15 -16)"/></g>')},700);
+      if(n>=2){done=true;say(msg,'Both joined! Time for <b>tape</b>…');later(function(){say(msg,l.win);finish(i)},1500)}
+      else say(msg,'One joined! Wrap it in <b>tape</b>. Try the other.');
+    }
+    // 兩根手指往中間捏；也可以一根手指把Twig往下拖
+    var pts={},grab=-1,gy0=0,gs0=0,pin=-1,d0=0,ps0=0,used=false;
+    svg.style.touchAction='none';
+    function dist(){var a=Object.keys(pts).map(function(k){return pts[k]});return a.length<2?0:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}
+    svg.addEventListener('pointerdown',function(e){
+      if(done)return;try{svg.setPointerCapture(e.pointerId)}catch(_){}
+      var p=toSvg(svg,e);pts[e.pointerId]={x:e.clientX,y:e.clientY,p:p};var c=Object.keys(pts).length;
+      if(c===1){used=false;grab=-1;X.forEach(function(x,k){if(!ok[k]&&Math.abs(p.x-x)<30&&p.y>sy[k]-50&&p.y<sy[k]+14)grab=k});gy0=p.y;gs0=grab>=0?sy[grab]:0}
+      if(c===2){grab=-1;used=true;var a=Object.keys(pts).map(function(k){return pts[k].p}),mx=(a[0].x+a[1].x)/2;pin=-1;var bd=999;X.forEach(function(x,k){if(!ok[k]&&Math.abs(x-mx)<bd){bd=Math.abs(x-mx);pin=k}});d0=dist();ps0=pin>=0?sy[pin]:0}
+    });
+    svg.addEventListener('pointermove',function(e){
+      if(!pts[e.pointerId]||done)return;pts[e.pointerId].x=e.clientX;pts[e.pointerId].y=e.clientY;
+      if(Object.keys(pts).length>=2&&pin>=0&&d0>0){setS(pin,ps0+(d0-dist())/(d0*.45)*(J-TOP));return}
+      if(grab>=0){var p=toSvg(svg,e);if(Math.abs(p.y-gy0)>2)used=true;setS(grab,gs0+(p.y-gy0))}
+    });
+    ['pointerup','pointercancel'].forEach(function(t){svg.addEventListener(t,function(e){
+      delete pts[e.pointerId];var c=Object.keys(pts).length;if(c<2)pin=-1;
+      if(c===0){if(!used&&grab<0&&!done)say(msg,'Drag the top <b>twig</b> down or <b>pinch</b> with two fingers.',1);grab=-1}
+    })});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to graft the twig');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var k=ok.indexOf(0);if(k>=0)join(k)}});
+    later(function(){if(!n&&!done)say(msg,'Touch the <b>twig</b> and <b>tree</b> with two fingers. Bring them <b>together</b>. On a computer, drag the twig down.')},8000);
+    G.forEach(function(g,k){setS(k,TOP)});hint();
+  },
+
+  /* 第 2 關：自己畫一條路，讓蜜蜂把dad flower的花粉送到mom flower */
+  bee:function(area,i,l){
+    var T=[{x:80,y:86},{x:240,y:86}],FL=[[-26,-16],[0,-34],[26,-14],[-14,8],[16,10]],round=0,pol=[0,0],B={x:240,y:66},path=[],drawing=false,busy=false,done=false,raf=0,face=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E7F2F2"><rect x="-400" y="160" width="1200" height="100" fill="#C9D6A0"/><g id="sun"></g>';
+    T.forEach(function(t){s+='<rect x="'+(t.x-5)+'" y="100" width="10" height="62" fill="#7A5A3A"/><circle cx="'+(t.x-24)+'" cy="'+(t.y)+'" r="27" fill="'+LEAFD+'"/><circle cx="'+(t.x+24)+'" cy="'+(t.y)+'" r="27" fill="'+LEAFD+'"/><circle cx="'+t.x+'" cy="'+(t.y-22)+'" r="30" fill="'+LEAFC+'"/><circle cx="'+t.x+'" cy="'+(t.y+8)+'" r="26" fill="'+LEAFC+'"/>'});
+    s+='<text x="80" y="180" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" stroke="#4E6B3A" stroke-width="3" paint-order="stroke">Type A</text><text x="240" y="180" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" stroke="#4E6B3A" stroke-width="3" paint-order="stroke">Type B</text>'+
+      '<g id="fl"></g><g id="lb"></g><path id="pth" fill="none" stroke="#6C2024" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"/><g id="bz"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fl=svg.querySelector('#fl'),lb=svg.querySelector('#lb'),pth=svg.querySelector('#pth'),bz=svg.querySelector('#bz'),sun=svg.querySelector('#sun');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function ph(k){return round===0?(k===0?'f':'m'):(k===0?'m':'f')}
+    function lab(t,x,y,c){return '<text x="'+x+'" y="'+y+'" font-size="15" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">'+t+'</text>'}
+    function paintT(){
+      var h='';T.forEach(function(t,k){var p=ph(k);FL.forEach(function(o){h+=flCluster(t.x+o[0],t.y+o[1],1.35,p,p==='f'&&pol[k])})});fl.innerHTML=h;
+      lb.innerHTML=T.map(function(t,k){return ph(k)==='f'?lab('mom flower',t.x,26,'#DB2E27'):lab('dad flower',t.x,26,'#6C2024')}).join('');
+      sun.innerHTML=round===0?'<circle cx="160" cy="18" r="10" fill="#F7D35A"/>'+lab('AM',160,48,'#8A6A20'):'<circle cx="160" cy="18" r="10" fill="#F2A04A"/>'+lab('PM',160,48,'#A0522D');
+    }
+    function drawBee(t){bz.innerHTML=bee(B.x,B.y+(busy||drawing?0:Math.sin(t/220)*1.6),2,face>0)}
+    (function loop(t){drawBee(t);raf=requestAnimationFrame(loop)})(performance.now());
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function tg(){return round===0?0:1}
+    function fly(pts){
+      busy=true;var L=[0];for(var k=1;k<pts.length;k++)L.push(L[k-1]+Math.hypot(pts[k].x-pts[k-1].x,pts[k].y-pts[k-1].y));
+      var tot=L[L.length-1],D=reduce?1:Math.max(800,tot/130*1000),t0=performance.now(),j=1;
+      (function f(now){var d=Math.min(1,(now-t0)/D)*tot;while(j<pts.length-1&&L[j]<d)j++;var a=pts[j-1],b=pts[j],q=(d-L[j-1])/Math.max(.001,L[j]-L[j-1]);
+        var nx=a.x+(b.x-a.x)*q,ny=a.y+(b.y-a.y)*q;if(Math.abs(nx-B.x)>.3)face=nx>B.x?1:0;B.x=nx;B.y=ny;
+        if(d<tot){requestAnimationFrame(f);return}
+        busy=false;pth.setAttribute('d','');arrive()})(t0);
+    }
+    function arrive(){
+      var k=tg();pol[k]=1;paintT();bar.style.width=((round+1)/2*100)+'%';
+      if(round===0){busy=true;say(msg,'Pollen delivered to the <b>Type A</b> mom flower!');
+        later(function(){round=1;busy=false;paintT();say(msg,'Now it’s <b>afternoon</b>. Type A flowers reopen as <b>dad flowers</b>. Type B has mom flowers now. Draw a new path from the bee!')},1600)}
+      else{done=true;say(msg,l.win);quiz(area,l,function(){finish(i)})}
+    }
+    drag(svg,function(t,p){
+      if(done||busy)return;
+      if(t==='down'){if(Math.hypot(p.x-B.x,p.y-B.y)<34){drawing=true;path=[{x:B.x,y:B.y}]}else say(msg,'Start at the <b>bee</b>.',1);return}
+      if(!drawing)return;
+      if(t==='move'){var q=path[path.length-1];if(Math.hypot(p.x-q.x,p.y-q.y)>3){path.push({x:Math.max(6,Math.min(314,p.x)),y:Math.max(8,Math.min(176,p.y))});pth.setAttribute('d','M'+path.map(function(o){return f1(o.x)+' '+f1(o.y)}).join('L'))}return}
+      if(t==='up'){drawing=false;var e=path[path.length-1],k=tg();
+        var len=0;for(var j=1;j<path.length;j++)len+=Math.hypot(path[j].x-path[j-1].x,path[j].y-path[j-1].y);
+        if(len>40&&Math.hypot(e.x-T[k].x,e.y-(T[k].y-8))<52)fly(path);
+        else{say(msg,'Go all the way to the <b>mom flower</b>. Check the labels.',1);later(function(){if(!busy)pth.setAttribute('d','')},700)}}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to fly to the mom flower');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!busy){e.preventDefault();var k=tg(),p=[{x:B.x,y:B.y},{x:160,y:60},{x:T[k].x,y:T[k].y-14}];fly(p)}});
+    later(function(){if(!pol[0]&&!done)say(msg,'Hold the <b>bee</b>, draw to the <b>mom flower</b> tree on the left, then let go.')},8000);
+    paintT();
+  },
+
+  /* 第 3 關：thinning。每一串只留 2 顆最好的，再Bagged */
+  thin:function(area,i,l){
+    var CX=[72,160,248],CL=[
+      [{dx:-20,dy:68,t:'ok'},{dx:-4,dy:116,t:'bite'},{dx:16,dy:70,t:'ok'},{dx:24,dy:116,t:'small'}],
+      [{dx:-24,dy:70,t:'small'},{dx:-8,dy:116,t:'ok'},{dx:10,dy:66,t:'rub'},{dx:24,dy:76,t:'rub'}],
+      [{dx:-22,dy:68,t:'bite'},{dx:-6,dy:116,t:'ok'},{dx:16,dy:68,t:'small'},{dx:24,dy:116,t:'ok'}]],F=[],N=6,cnt=0,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0E8"><rect x="-400" y="172" width="1200" height="80" fill="#CFDDBF"/>'+
+      '<path d="M-30 26Q80 14 160 22T350 18" stroke="#7A5A3A" stroke-width="8" fill="none" stroke-linecap="round"/>';
+    [[20,14,-20],[118,12,15],[200,26,-10],[300,10,20],[40,32,25],[270,32,-25]].forEach(function(e){s+='<ellipse cx="'+e[0]+'" cy="'+e[1]+'" rx="16" ry="6" fill="'+LEAFC+'" transform="rotate('+e[2]+' '+e[0]+' '+e[1]+')"/>'});
+    CX.forEach(function(x){s+='<path d="M'+x+' 22V42" stroke="#8A7A4A" stroke-width="2.4"/>'});
+    s+='<g id="fr"></g><g id="rub"></g><g id="bags"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fr=svg.querySelector('#fr'),rb=svg.querySelector('#rub'),bags=svg.querySelector('#bags');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    CL.forEach(function(c,ci){c.forEach(function(o){var f={k:ci,x:CX[ci]+o.dx,y:o.dy,t:o.t,s:o.t==='small'?.85:1.45,gone:0};f.g=document.createElementNS(NS,'g');
+      var top=-13*f.s;f.g.innerHTML='<path d="M'+f1(CX[ci]-f.x)+' '+f1(42-f.y)+'Q'+f1((CX[ci]-f.x)/2)+' '+f1(top-4)+' 0 '+f1(top)+'" stroke="#8A9A4A" stroke-width="1.4" fill="none"/>'+avo(0,0,f.s,{stem:0,bite:f.t==='bite',c:f.t==='small'?'#6E9A3E':SKIN});
+      f.g.setAttribute('transform','translate('+f.x+' '+f.y+')');fr.appendChild(f.g);F.push(f)})});
+    F.forEach(function(f){if(f.t==='rub')f.p=F.filter(function(o){return o.t==='rub'&&o!==f})[0]});
+    rb.innerHTML='<path d="M'+(F[6].x+8)+' '+(F[6].y-12)+'l3 -3l1 4l3 -3" stroke="#DB2E27" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M'+(F[6].x+6)+' '+(F[6].y+16)+'l3 3l1 -4l3 3" stroke="#DB2E27" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+    function bad(f){return !f.gone&&(f.t==='bite'||f.t==='small'||(f.t==='rub'&&!f.p.gone))}
+    function bagUp(ci){
+      F.forEach(function(f){if(f.k!==ci||f.gone)return;var h=f1(13*f.s*1.25),w=f1(10*f.s*1.25);
+        bags.insertAdjacentHTML('beforeend','<g transform="translate('+f.x+' '+f.y+')" class="bg"><path d="M-'+w+' -'+h+'H'+w+'L'+f1(w*1.25)+' '+f1(h*1.3)+'H-'+f1(w*1.25)+'Z" fill="#F6F0E0" stroke="#C9BC9C" stroke-width=".9"/><path d="M-'+f1(w*.7)+' -'+h+'H'+f1(w*.7)+'" stroke="#9A7A55" stroke-width="2" stroke-linecap="round"/><path d="M-'+f1(w*.6)+' 0H'+f1(w*.6)+'" stroke="#E2D8C0" stroke-width=".8"/></g>')});
+    }
+    function pick(f){
+      if(done||f.gone)return;
+      if(!bad(f)){say(msg,'Big and healthy. <b>Keep it</b>!',1);var t0=performance.now();(function w(now){var q=Math.min(1,(now-t0)/(reduce?1:360));f.g.setAttribute('transform','translate('+f1(f.x+Math.sin(q*Math.PI*4)*2*(1-q))+' '+f.y+')');if(q<1)requestAnimationFrame(w)})(t0);return}
+      f.gone=1;cnt++;bar.style.width=(cnt/N*100)+'%';if(f.t==='rub')rb.innerHTML='';
+      var t1=performance.now(),y0=f.y;(function d(now){var q=Math.min(1,(now-t1)/(reduce?1:600));f.g.setAttribute('transform','translate('+f.x+' '+f1(y0+q*q*110)+')');f.g.setAttribute('opacity',String(1-q));if(q<1)requestAnimationFrame(d);else f.g.remove()})(t1);
+      var left=F.filter(function(o){return o.k===f.k&&bad(o)}).length,M={bite:'A <b>bug hole</b>. Pick this one off.',small:'<b>Too small</b>. Save the food for bigger ones.',rub:'These two <b>rub together</b>. Remove one.'};
+      if(!left){later(function(){bagUp(f.k)},350);say(msg,M[f.t]+'Two good ones left. Time for <b>paper bags</b>!')}else say(msg,M[f.t]);
+      if(cnt>=N){done=true;later(function(){say(msg,l.win);finish(i)},1300)}
+    }
+    svg.addEventListener('pointerdown',function(e){var p=toSvg(svg,e),best=null,bd=26;F.forEach(function(f){if(f.gone)return;var d=Math.hypot(f.x-p.x,f.y-p.y);if(d<bd){bd=d;best=f}});if(best)pick(best)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to remove an unwanted fruit');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var f=F.filter(bad)[0];if(f)pick(f)}});
+    later(function(){if(!cnt&&!done)say(msg,'In each bunch, tap the one with a <b>brown hole</b> and the <b>tiny one</b>.')},8000);
+  },
+
+  /* 第 4 關：一直往下滑，把土挖開，看看根和Water */
+  dig:function(area,i,l){
+    var B=[52,80,108,136,163.5],step=0,done=false,ly=0,dug=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEBF2">'+
+      '<rect x="204" y="10" width="12" height="44" fill="#7A5A3A"/><circle cx="194" cy="10" r="18" fill="'+LEAFD+'"/><circle cx="226" cy="12" r="16" fill="'+LEAFD+'"/><circle cx="210" cy="2" r="16" fill="'+LEAFC+'"/>'+
+      '<rect x="-400" y="52" width="1200" height="28" fill="#8E6C48"/><rect x="-400" y="80" width="1200" height="28" fill="#C9A774"/><rect x="-400" y="108" width="1200" height="28" fill="#B89868"/><rect x="-400" y="136" width="1200" height="27" fill="#A5865C"/><rect x="-400" y="163" width="1200" height="300" fill="#7FB6D0"/>'+
+      '<path d="M210 52Q190 60 150 64Q120 66 92 72M210 52Q236 62 270 66Q292 68 310 74M210 52Q200 66 180 78M210 52Q220 68 238 80M210 52V86M168 63Q160 70 152 78M252 64Q258 72 262 79M120 66Q110 72 104 78M280 68Q288 74 292 80" stroke="#EAD9B6" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+    var r=rnd(5);for(var k=0;k<60;k++)s+='<circle cx="'+f1(r()*320)+'" cy="'+f1(82+r()*24)+'" r=".9" fill="#E6CFA0"/>';
+    for(k=0;k<16;k++)s+='<ellipse cx="'+f1(r()*320)+'" cy="'+f1(112+r()*20)+'" rx="'+f1(3+r()*3)+'" ry="'+f1(2+r()*1.6)+'" fill="#CFC8BC" stroke="#9A9284" stroke-width=".6"/>';
+    s+='<path d="M10 172q10 -4 20 0t20 0M150 178q10 -4 20 0t20 0M250 174q10 -4 20 0t20 0" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" fill="none"/>';
+    B.forEach(function(y,k){s+='<rect class="cv" x="-400" y="'+y+'" width="1200" height="'+(k===4?300:28)+'" fill="#6F5236"/>'});
+    s+='<rect x="-400" y="48" width="1200" height="5" fill="#7FAE4E"/><ellipse id="pud" cx="84" cy="52" rx="38" ry="5" fill="#8FC7DE"/><g id="lb"></g><g id="sh" style="display:none"><path d="M0 -26V-6" stroke="#8A6A48" stroke-width="3" stroke-linecap="round"/><path d="M-6 -8H6L4 4Q0 8 -4 4Z" fill="#A9B2B8" stroke="#6E777D" stroke-width="1"/></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cv=svg.querySelectorAll('.cv'),lb=svg.querySelector('#lb'),sh=svg.querySelector('#sh'),pud=svg.querySelector('#pud');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function lab(t,x,y,a){return '<text x="'+x+'" y="'+y+'" font-size="15" font-weight="700" fill="#fff" text-anchor="'+(a||'middle')+'" stroke="#3E2A18" stroke-width="3.5" paint-order="stroke">'+t+'</text>'}
+    var LB=[lab('Shallow roots',250,74)+'<path d="M4 80H24" stroke="#fff" stroke-width="2"/>'+lab('30 cm',28,86,'start'),lab('Sand',150,101),lab('Pebbles',150,129),'',lab('Water',160,184)+'<path d="M4 163H24" stroke="#fff" stroke-width="2"/>'+lab('2 m',28,169,'start')];
+    var MSG=['See those thin <b>roots</b> near the surface?','<b>Sandy soil</b>! Watch the rainwater run through.','<b>Pebbles</b> help it drain even faster.','Dig deeper…','<b>Groundwater</b>! It’s too deep to reach the roots.'];
+    function fade(node,ms,then){var t0=performance.now();(function f(now){var q=Math.min(1,(now-t0)/(reduce?1:ms));node.setAttribute('opacity',String(1-q));if(q<1)requestAnimationFrame(f);else if(then)then()})(t0)}
+    function dig(){
+      if(done||step>=5)return;var c=cv[step];step++;dug=true;bar.style.width=(step/5*100)+'%';
+      fade(c,260,function(){c.remove();if(step>=5)fitStage()});
+      lb.insertAdjacentHTML('beforeend',LB[step-1]);say(msg,MSG[step-1]);
+      if(step===2)fade(pud,1400);
+      if(step>=5){done=true;sh.style.display='none';later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1500)}
+    }
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){ly=p.y;dug=false;sh.style.display='';sh.setAttribute('transform','translate('+f1(p.x)+' '+f1(p.y)+')');return}
+      if(t==='move'){sh.setAttribute('transform','translate('+f1(p.x)+' '+f1(p.y)+')');if(p.y-ly>=22){ly=p.y;dig()}else if(p.y<ly)ly=p.y;return}
+      if(t==='up'){sh.style.display='none';if(!dug)say(msg,'<b>Swipe down</b> to dig.',1)}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to dig one layer');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();dig()}});
+    later(function(){if(!step&&!done)say(msg,'Use your finger like a shovel. <b>Swipe down</b> once per layer.')},8000);
+  },
+
+  /* 第 5 關：看fruit stem和Dots，熟的才剪；手指劃過fruit stem，留一小段stem end */
+  cut:function(area,i,l){
+    var X=[48,104,160,216,272],ST=40,FT=74,S=1.5,FY=FT+13*S,F=[],n=0,N=3,done=false,last=null,trail=[],hitThis={};
+    var ripe=[0,1,2,3,4].sort(function(){return Math.random()-.5}).slice(0,3);
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8F1EA"><rect x="-400" y="172" width="1200" height="80" fill="#CDBB8E"/>'+
+      '<path d="M-30 24Q80 14 160 22T350 20" stroke="#7A5A3A" stroke-width="8" fill="none" stroke-linecap="round"/>';
+    [[16,12,-20],[76,10,15],[132,30,-12],[190,10,18],[246,30,-20],[306,12,20]].forEach(function(e){s+='<ellipse cx="'+e[0]+'" cy="'+e[1]+'" rx="16" ry="6" fill="'+LEAFC+'" transform="rotate('+e[2]+' '+e[0]+' '+e[1]+')"/>'});
+    s+='<g id="st"></g><g id="fr"></g><path d="M112 146H208L198 178H122Z" fill="#B88A55" stroke="#7A5530" stroke-width="1.4"/><path d="M116 156H204M119 166H201" stroke="#9A7040" stroke-width="1"/><g id="bk"></g><path id="tr" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><g id="fx"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),stG=svg.querySelector('#st'),frG=svg.querySelector('#fr'),bk=svg.querySelector('#bk'),tr=svg.querySelector('#tr'),fx=svg.querySelector('#fx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    X.forEach(function(x,k){var f={x:x,ripe:ripe.indexOf(k)>=0,cut:0};
+      stG.insertAdjacentHTML('beforeend','<path d="M'+(x-6)+' 27H'+(x+6)+'L'+(x+5)+' '+ST+'H'+(x-5)+'Z" fill="#F6F0E0" stroke="#C9BC9C" stroke-width=".8"/><path d="M'+(x-5)+' 32L'+(x+4)+' 34M'+(x-4)+' 37L'+(x+5)+' 36" stroke="#D6CBB0" stroke-width=".8"/>');
+      f.up=document.createElementNS(NS,'path');f.up.setAttribute('stroke',f.ripe?STEMY:STEMG);f.up.setAttribute('stroke-width','3');f.up.setAttribute('stroke-linecap','round');f.up.setAttribute('d','M'+x+' '+ST+'V'+FT);stG.appendChild(f.up);
+      f.g=document.createElementNS(NS,'g');f.g.innerHTML=avo(0,0,S,f.ripe?{stem:0,dots:18,dull:true,seed:k+2}:{stem:0,dots:3,c:'#5C8A34',seed:k+2});f.g.setAttribute('transform','translate('+x+' '+FY+')');frG.appendChild(f.g);F.push(f)});
+    function cut(f,yy){
+      f.cut=1;n++;bar.style.width=(n/N*100)+'%';f.up.setAttribute('d','M'+f.x+' '+ST+'V'+f1(yy));
+      var stub=document.createElementNS(NS,'path');stub.setAttribute('d','M0 '+f1(yy-FY)+'V'+f1(-13*S));stub.setAttribute('stroke',STEMY);stub.setAttribute('stroke-width','3');stub.setAttribute('stroke-linecap','round');f.g.insertBefore(stub,f.g.firstChild);
+      var tx=136+(n-1)*24,ty=150,t0=performance.now();
+      (function d(now){var q=Math.min(1,(now-t0)/(reduce?1:700)),x=f.x+(tx-f.x)*q,y=FY+(ty-FY)*q-30*Math.sin(Math.PI*q),k=1-.45*q;f.g.setAttribute('transform','translate('+f1(x)+' '+f1(y)+') scale('+f1(k*100)/100+')');if(q<1){requestAnimationFrame(d);return}
+        if(n>=N){done=true;say(msg,'All three snipped!');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},900)}})(t0);
+      say(msg,n<N?'Snip! A little stem is left. Just '+(N-n)+' more.':'Snip!');
+    }
+    function hit(f,yy){
+      if(hitThis[f.x])return;hitThis[f.x]=1;
+      fx.innerHTML='<circle cx="'+f.x+'" cy="'+f1(yy)+'" r="8" fill="none" stroke="'+(f.ripe&&yy<=64?'#fff':'#DB2E27')+'" stroke-width="2"/>';later(function(){fx.innerHTML=''},400);
+      if(!f.ripe){say(msg,'A <b>green</b> stem and few dots. Leave it on the tree.',1);return}
+      if(yy>64){say(msg,'Too close! Cut higher to leave <b>a little stem</b>.',1);return}
+      cut(f,yy);
+    }
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){last=p;trail=[p];hitThis={};return}
+      if(t==='move'&&last){
+        F.forEach(function(f){if(f.cut||last.x===p.x)return;if((last.x-f.x)*(p.x-f.x)<=0){var yy=last.y+(p.y-last.y)*(f.x-last.x)/(p.x-last.x);if(yy>ST&&yy<FT+2)hit(f,yy)}});
+        last=p;trail.push(p);if(trail.length>7)trail.shift();tr.setAttribute('d','M'+trail.map(function(o){return f1(o.x)+' '+f1(o.y)}).join('L'));return}
+      if(t==='up'){last=null;later(function(){tr.setAttribute('d','')},150);
+        if(!Object.keys(hitThis).length&&trail.length<3)say(msg,'<b>Swipe across</b> the stem like scissors.',1)}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to snip a mature avocado');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var f=F.filter(function(o){return o.ripe&&!o.cut})[0];if(f)cut(f,52)}});
+    later(function(){if(!n&&!done)say(msg,'Find a <b>yellow stem</b>. <b>Swipe quickly across</b> its top half.')},8000);
+  },
+
+  /* 第 6 關：把剛採的avocado放到Fridge、Sun或Shade，看哪裡會變軟 */
+  ripen:function(area,i,l){
+    var SP=[{n:'Fridge',x:58,y:90,k:'cold'},{n:'Sun',x:160,y:66,k:'hot'},{n:'Shade',x:262,y:104,k:'ok'}],H={x:160,y:150},av={x:160,y:150},held=false,busy=false,done=false,tried={};
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6EEDF"><rect x="-400" y="162" width="1200" height="100" fill="#D9C4A0"/>'+
+      '<rect x="24" y="30" width="68" height="134" rx="6" fill="#F4F7F8" stroke="#AAB4B8" stroke-width="1.6"/><rect x="30" y="72" width="56" height="44" rx="2" fill="#D6ECF3"/><path d="M30 114H86" stroke="#AAB4B8" stroke-width="1.6"/><path d="M24 64H92" stroke="#AAB4B8" stroke-width="1.4"/><rect x="80" y="40" width="4" height="16" rx="2" fill="#AAB4B8"/>'+
+      '<text x="58" y="56" font-size="14" font-weight="700" fill="#2E7FA0" text-anchor="middle">Cold</text>'+
+      '<path d="M124 24H196V64H124Z" fill="#BFE3F2" stroke="#9A7A55" stroke-width="3"/><path d="M160 24V64" stroke="#9A7A55" stroke-width="2"/><circle cx="182" cy="36" r="8" fill="#F7C948"/>'+
+      '<path d="M128 64L120 92H200L192 64Z" fill="#FFE9A0" opacity=".55"/><rect x="116" y="88" width="88" height="6" rx="1" fill="#B88A55"/>'+
+      '<text x="140" y="58" font-size="14" font-weight="700" fill="#C0583F" text-anchor="middle">Hot</text>'+
+      '<rect x="222" y="128" width="80" height="6" rx="1" fill="#A8774A"/><path d="M230 134V162M294 134V162" stroke="#8A5A3A" stroke-width="4"/>'+
+      '<text x="262" y="96" font-size="14" font-weight="700" fill="#4E6B3A" text-anchor="middle">Mild</text>';
+    SP.forEach(function(p){s+='<ellipse cx="'+p.x+'" cy="'+(p.y+21)+'" rx="22" ry="6" fill="none" stroke="#DB2E27" stroke-width="1.8" stroke-dasharray="4 4" class="drop"/>'});
+    s+='<text x="58" y="24" font-size="15" font-weight="700" fill="#2A2020" text-anchor="middle" stroke="#F6EEDF" stroke-width="4" paint-order="stroke">Fridge</text><text x="160" y="18" font-size="15" font-weight="700" fill="#2A2020" text-anchor="middle" stroke="#F6EEDF" stroke-width="4" paint-order="stroke">Sun</text><text x="262" y="78" font-size="15" font-weight="700" fill="#2A2020" text-anchor="middle" stroke="#F6EEDF" stroke-width="4" paint-order="stroke">Shade</text>'+
+      '<path d="M138 156H182L178 170H142Z" fill="#B88A55" stroke="#7A5530" stroke-width="1"/><text id="day" x="160" y="124" font-size="17" font-weight="900" fill="#6C2024" text-anchor="middle" stroke="#F6EEDF" stroke-width="4" paint-order="stroke"></text><g id="av"></g><g id="fx"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),avG=svg.querySelector('#av'),day=svg.querySelector('#day'),fx=svg.querySelector('#fx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var look={stem:2,sc:STEMY,dots:14,dull:true};
+    function drawAv(o){avG.innerHTML=avo(av.x,av.y,1.6,o||look)}
+    function mix(a,b,q){var A=[parseInt(a.slice(1,3),16),parseInt(a.slice(3,5),16),parseInt(a.slice(5,7),16)],B2=[parseInt(b.slice(1,3),16),parseInt(b.slice(3,5),16),parseInt(b.slice(5,7),16)];return 'rgb('+A.map(function(c,k){return Math.round(c+(B2[k]-c)*q)}).join(',')+')'}
+    function reset(){av.x=H.x;av.y=H.y;busy=false;day.textContent='';drawAv()}
+    function place(p){
+      busy=true;av.x=p.x;av.y=p.y;drawAv();tried[p.k]=1;var N=p.k==='ok'?5:6,d=0;
+      bar.style.width=(Object.keys(tried).length/3*60)+'%';
+      (function tick(){d++;day.textContent='Day '+d+'';var q=d/N;
+        if(p.k==='ok')drawAv({stem:2,sc:STEMY,dots:14,dull:true,c:mix('#4F7A2E','#5A3046',q)});
+        else if(p.k==='cold')drawAv({stem:2,sc:STEMY,c:mix('#4F7A2E','#2F3A22',q),black:d>=4});
+        else drawAv({stem:2,sc:'#B89A4A',c:mix('#4F7A2E','#6A7A3A',q),wr:d>=4});
+        if(d<N){later(tick,480);return}
+        if(p.k==='cold'){say(msg,'Six days in the fridge. Still <b>hard</b> and the skin is dark. Too cold! Keep firm fruit out of the fridge. Try another spot with a new avocado.',1);later(reset,1800);return}
+        if(p.k==='hot'){say(msg,'Six days in the sun. <b>Wrinkly</b> and still firm. Too hot! Try a new fruit somewhere else.',1);later(reset,1800);return}
+        // Shade：第 5 天，大拇指輕輕壓
+        fx.innerHTML='<circle cx="'+(av.x+6)+'" cy="'+(av.y+4)+'" r="9" fill="#F1C9A5" stroke="#C8946A" stroke-width="1"/>';
+        later(function(){fx.innerHTML='<text x="'+av.x+'" y="'+(av.y-30)+'" font-size="15" font-weight="700" fill="#3F6B2E" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">Soft!</text>';
+          say(msg,'Day five. A gentle press and it’s <b>soft</b>! Let’s cut it open…');
+          later(function(){done=true;bar.style.width='100%';avG.innerHTML=avoHalf(av.x-14,av.y+2,1.5)+avoHalf(av.x+14,av.y+2,1.5).replace('<circle cy="5" r="4.8" fill="'+SEED+'"/>','<ellipse cy="5" rx="4.6" ry="4.4" fill="#C9BE6A"/>');fx.innerHTML='';day.textContent='';
+            say(msg,l.win);quiz(area,l,function(){finish(i)})},1300)},700);
+      })();
+    }
+    drag(svg,function(t,p){
+      if(done||busy)return;
+      if(t==='down'){held=Math.hypot(p.x-av.x,p.y-av.y)<28;if(!held)say(msg,'Drag the <b>avocado</b> from the basket below.',1);return}
+      if(!held)return;
+      if(t==='move'){av.x=Math.max(16,Math.min(304,p.x));av.y=Math.max(20,Math.min(176,p.y));drawAv();return}
+      if(t==='up'){held=false;var best=null,bd=46;SP.forEach(function(s2){var d=Math.hypot(s2.x-av.x,s2.y-av.y);if(d<bd){bd=d;best=s2}});
+        if(best)place(best);else{reset();say(msg,'Try the <b>fridge</b>, <b>sun</b> or <b>shade</b>.',1)}}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to put it in the cool room');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!busy){e.preventDefault();place(SP[2])}});
+    later(function(){if(!Object.keys(tried).length&&!done)say(msg,'Drag the <b>avocado in the basket</b> to the fridge, sunny window or table on the right.')},8000);
+    reset();
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

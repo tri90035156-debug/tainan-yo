@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sunrise Mission · Erliao, Zuozhen</title>
+<meta name="description" content="Join a photographer at Erliao. Light the road, ask before trimming plants, make a sea of clouds and read the weather. Can you catch the sunrise above the clouds?">
+<link rel="canonical" href="https://tainanyo.tw/en/erliao.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/erliao.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/erliao.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/erliao.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/erliao.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/erliao.html">
+<meta property="og:title" content="Sunrise Mission · Erliao, Zuozhen">
+<meta property="og:description" content="Join a photographer at Erliao. Light the road, ask before trimming plants, make a sea of clouds and read the weather. Can you catch the sunrise above the clouds?">
+<meta property="og:image" content="https://tainanyo.tw/img/erliao.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sunrise Mission · Erliao, Zuozhen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Sunrise Mission","url":"https://tainanyo.tw/en/erliao.html","description":"Join a photographer at Erliao. Light the road, ask before trimming plants, make a sea of clouds and read the weather. Can you catch the sunrise above the clouds?","inLanguage":"en","image":"https://tainanyo.tw/img/erliao.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/erliao.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"二寮（臺南市左鎮區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"左鎮區"},"geo":{"@type":"GeoCoordinates","latitude":22.9928,"longitude":120.4097}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Sunrise Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Erliao, Zuozhen illustrated map"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Dark and Sunrise"><button type="button" data-era="now" aria-pressed="true">Dark</button><button type="button" data-era="past" aria-pressed="false">Sunrise</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var NIGHT='#1E2846',NIGHT2='#33416A',DAWN='#E8A27A',DAWN2='#F6D49A',DAY='#BFDCEC',LAND='#DCE4C4',HILL='#8FA878',HILL2='#5E7A52',DARKHILL='#2E3A4E',RIDGE='#46557A',
+  CHALK='#DCD6C8',CHALK2='#B4AC98',BAMBOO='#6E9A4E',BAMBOO2='#4E7A38',CLOUD='#F4F6F8',CLOUD2='#D6DEE6',ROAD='#C8C0B0',GOLD='#BD9558',WEED='#7A8A3E',WEED2='#56662A';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 一團雲（橫的一長條，x 左邊、y 上緣、w 寬、h 高）
+function cloudBand(x,y,w,h,op){var g='<g opacity="'+f1(op===undefined?1:op)+'"><rect x="'+f1(x)+'" y="'+f1(y+h*.35)+'" width="'+f1(w)+'" height="'+f1(h*.65)+'" rx="'+f1(h*.3)+'" fill="'+CLOUD+'"/>';
+  for(var k=0;k<w;k+=h*.9)g+='<circle cx="'+f1(x+k+h*.45)+'" cy="'+f1(y+h*.45)+'" r="'+f1(h*.45)+'" fill="'+CLOUD+'"/>';
+  return g+'</g>'}
+// 竹子一叢（從旁邊看）:x 底下中間、y 地面、s 大小
+function bamboo(x,y,s){s=s||1;var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')">';
+  [[-8,-44],[0,-52],[8,-40]].forEach(function(q){g+='<path d="M'+q[0]+' 0Q'+(q[0]+2)+' '+(q[1]/2)+' '+(q[0]+5)+' '+q[1]+'" stroke="'+BAMBOO2+'" stroke-width="2.4" fill="none"/>'});
+  g+='<ellipse cx="2" cy="-40" rx="14" ry="12" fill="'+BAMBOO+'"/><ellipse cx="-6" cy="-30" rx="9" ry="8" fill="'+BAMBOO+'"/><ellipse cx="11" cy="-30" rx="9" ry="8" fill="'+BAMBOO+'"/>';
+  return g+'</g>'}
+// 太陽
+function sun(x,y,r,glow){return (glow?'<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(r*2)+'" fill="#FFE6A0" opacity=".35"/>':'')+'<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(r)+'" fill="#FFC64A" stroke="#F0A030" stroke-width="1.5"/>'}
+// 星星
+function star(x,y,r){return '<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(r)+'" fill="#FFF4C8"/>'}
+// viewing platform（從旁邊看，示意）:x 中間、y 地面
+function platform(x,y,s){s=s||1;return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><rect x="-28" y="-6" width="56" height="8" rx="2" fill="#C8B898" stroke="#8A7A62" stroke-width="1.4"/>'+
+  '<path d="M-26 -6V-18M-13 -6V-18M0 -6V-18M13 -6V-18M26 -6V-18M-27 -18H27" stroke="#8A6A4A" stroke-width="2" fill="none" stroke-linecap="round"/></g>'}
+// 相機和腳架（從旁邊看）
+function tripod(x,y,s){s=s||1;return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><path d="M0 -14L-9 6M0 -14L9 6M0 -14V6" stroke="#3A3634" stroke-width="2" stroke-linecap="round"/><rect x="-9" y="-24" width="18" height="11" rx="2" fill="#3A3634"/><circle cx="5" cy="-18.5" r="3.4" fill="#6A7A9A" stroke="#fff" stroke-width="1"/></g>'}
+// 小汽車（從上面看，車頭朝 rot 方向，0＝朝上）
+function carTop(x,y,rot,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(rot||0)+') scale('+f1(s||1)+')"><rect x="-8" y="-13" width="16" height="26" rx="5" fill="#DB2E27" stroke="#6C2024" stroke-width="1.4"/><rect x="-6" y="-7" width="12" height="7" rx="2" fill="#BFD8E8"/><circle cx="-5" cy="-12" r="1.8" fill="#FFF4C8"/><circle cx="5" cy="-12" r="1.8" fill="#FFF4C8"/></g>'}
+// 一叢雜木野草（從旁邊看）:x 中間、y 地面、top 最高的地方
+function weed(x,y,top){var h=y-top,g='<path d="M'+f1(x-14)+' '+y+'Q'+f1(x-16)+' '+f1(top+h*.3)+' '+f1(x-6)+' '+f1(top)+'Q'+f1(x)+' '+f1(top+h*.2)+' '+f1(x+5)+' '+f1(top+2)+'Q'+f1(x+16)+' '+f1(top+h*.35)+' '+f1(x+14)+' '+y+'Z" fill="'+WEED+'" stroke="'+WEED2+'" stroke-width="1.4"/>';
+  g+='<path d="M'+f1(x-4)+' '+y+'L'+f1(x-6)+' '+f1(top+6)+'M'+f1(x+4)+' '+y+'L'+f1(x+5)+' '+f1(top+8)+'" stroke="'+WEED2+'" stroke-width="1.2"/>';return g}
+var ICON={
+  lamp:'<path d="M-10 -6H2Q8 -6 8 0Q8 6 2 6H-10Z" fill="none" stroke="#fff" stroke-width="2"/><path d="M11 -6L15 -8M11 0H16M11 6L15 8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+  weed:'<path d="M-9 9Q-10 -2 -4 -9Q-1 0 0 -10Q2 0 5 -9Q10 -2 9 9Z" fill="none" stroke="#fff" stroke-width="2"/><path d="M-12 1H12" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2"/>',
+  cloud:'<path d="M-11 6H11Q14 6 13 2Q12 -2 8 -1Q7 -7 1 -7Q-5 -7 -6 -2Q-12 -3 -12 2Q-12 6 -11 6Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  weather:'<circle cx="-4" cy="-4" r="5" fill="none" stroke="#fff" stroke-width="2"/><path d="M-4 -12V-11M-12 -4H-11M-10 -10L-9 -9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M-3 9H10Q13 9 12 5Q11 2 7 3Q6 -2 1 -1Q-3 0 -3 4Q-6 4 -6 6Q-6 9 -3 9Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>',
+  camera:'<rect x="-11" y="-6" width="22" height="15" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M-5 -6L-3 -10H3L5 -6" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cy="1.5" r="4.5" fill="none" stroke="#fff" stroke-width="2"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+// 一關做完:說過關的話，Yes題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖:ZuozhenErliao的山上.Hill road從左下彎彎地爬到中間的viewing platform，東邊（右邊）是Hills稜和Valley，竹林和灰白的Moon World山丘散在四周.
+// 「Dark」（地圖一開始的樣子）:天色暗、Yes星星、Valley裡Yessea of clouds；「Sunrise」:太陽從東邊升起，sea of clouds變薄（示意）
+var STOPS=[{lv:1,n:'Hill road',x:210,y:430,k:'road'},{lv:2,n:'Pavilion',x:350,y:300,k:'weed'},{lv:3,n:'Valley',x:610,y:420,k:'valley'},{lv:4,n:'Lookout',x:450,y:190,k:'deck'},{lv:5,n:'East',x:640,y:170,k:'cam'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='road')return t+'<circle r="26" fill="#FFF8EC" opacity=".6"/>'+carTop(0,0,-30,1.2)+'</g>';
+  if(s.k==='weed')return t+weed(-10,14,-16)+weed(12,14,-10)+'</g>';
+  if(s.k==='valley')return t+cloudBand(-34,-10,68,20)+'</g>';
+  if(s.k==='deck')return t+platform(0,12,1)+'</g>';
+  return t+tripod(0,10,1.2)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 灰白的Moon World山丘（示意）
+  [[250,150,72,30],[700,560,90,46],[90,560,80,40],[760,320,60,40],[300,560,70,34]].forEach(function(q){h+='<ellipse cx="'+q[0]+'" cy="'+q[1]+'" rx="'+q[2]+'" ry="'+q[3]+'" fill="'+CHALK+'" stroke="'+CHALK2+'" stroke-width="2"/><path d="M'+(q[0]-q[2]*.6)+' '+q[1]+'q'+(q[2]*.3)+' -'+(q[3]*.6)+' '+(q[2]*.6)+' 0M'+(q[0])+' '+(q[1]+4)+'q'+(q[2]*.25)+' -'+(q[3]*.5)+' '+(q[2]*.5)+' 0" stroke="'+CHALK2+'" stroke-width="1.6" fill="none"/>'});
+  // Valley（東邊低的地方）
+  h+='<path d="M520 360Q600 330 700 370Q760 420 700 480Q600 510 530 470Q480 420 520 360Z" fill="#C9D6CC" stroke="#A8B8AC" stroke-width="2"/>';
+  h+='<path d="M560 40Q640 20 760 60Q800 120 740 150Q640 160 580 130Q530 90 560 40Z" fill="#C9D6CC" stroke="#A8B8AC" stroke-width="2"/>';
+  // viewing platform所在的山頭
+  h+='<ellipse cx="440" cy="210" rx="110" ry="70" fill="'+HILL+'" opacity=".55"/>';
+  // 竹林（一叢一叢，從上面看）
+  [[300,200],[330,240],[520,250],[250,330],[150,300],[470,360],[400,430],[120,440],[560,560],[680,250]].forEach(function(q){h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="14" fill="'+BAMBOO+'"/><circle cx="'+(q[0]+12)+'" cy="'+(q[1]+6)+'" r="10" fill="'+BAMBOO2+'" opacity=".8"/>'});
+  // 彎彎的Hill road
+  var road='M60 640Q120 560 170 500Q240 440 200 410Q160 380 240 350Q320 330 300 290Q280 250 360 240Q420 232 450 205';
+  h+='<path d="'+road+'" stroke="'+ROAD+'" stroke-width="18" fill="none" stroke-linecap="round"/><path d="'+road+'" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="8 8"/>';
+  h+='<g id="deco"></g>';
+  var T=function(t,x,y,sz,c,st){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(st||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Zuozhen · Erliao',330,52,20,'#2A2020');
+  h+=T('The grayish hills of the Moon World',250,156,14,'#6A5E50');
+  // 比例的提醒:放在靠圓心的地方
+  h+=T('Picture map, not to scale',470,360,13,'#5A6A74');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+40)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+40)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+46)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var lab=function(t){return '<text x="440" y="530" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  // Dark:天色暗暗的、Yes星星，Valley裡Yes厚厚的sea of clouds（示意）
+  var q='<rect x="-400" y="-300" width="1600" height="1200" fill="'+NIGHT+'" opacity=".38"/>';
+  [[80,40,2.4],[200,60,1.8],[300,30,2],[620,200,1.6],[760,180,2],[40,300,1.6],[160,120,1.4],[520,60,1.6],[380,140,1.4]].forEach(function(s){q+=star(s[0],s[1],s[2])});
+  q+=cloudBand(520,380,190,40)+cloudBand(540,430,150,34)+cloudBand(570,60,170,40)+cloudBand(590,100,130,30);
+  q+=lab('Before dawn: The sky was dark, and the valley was covered with a sea of clouds (for illustration).');
+  // Sunrise:太陽從東邊升起，sea of clouds變薄（示意）
+  var p=sun(770,20,26,1)+cloudBand(560,410,120,22,.55)+cloudBand(600,90,100,20,.5)+lab('After sunrise: As the sun rises, the sea of clouds gradually thins (for illustration).');
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'</g><g id="now">'+q+'</g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[125,0,600,600],kick:'Sunrise Mission',h:'Sunrise at Erliao',
+   html:'<p>According to reports, <b>Erliao</b>, located on the mountains of <b>Zuozhen</b> in Tainan, is the lowest-altitude spot in Taiwan where one can watch the sunrise. It is situated within the <b>Siraya National Scenic Area</b>.</p><p>When the weather is right, around the time the sun rises, the valley is covered with a white <b>sea of clouds</b>.</p><p>The website of the travel show <b>Foodie Players</b> explains that before the sun emerges, the sky displays a range of gradual colors. This is the <b>dawn</b> that everyone is waiting for.</p><p class="task">Set off before dawn with a photographer in search of the sunrise. Earn a stamp for each level!</p>',
+   after:'<p class="note">In the upper right corner of the map, you can switch between <b>before dawn/after sunrise</b> to observe the sea of clouds and the sun.<br>The mountain roads, parking conditions, and weather vary from day to day; make sure to check the road conditions and weather forecast before setting off.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Hill road',h:'A dark mountain road',
+   html:'<p>Someone posted on the Internet to remind people that the mountain roads in <b>Erliao</b> are dark and winding, so it is essential to slow down and drive with caution.</p><p>It was still dark when the photography uncle drove up the mountain. The car headlights could only illuminate a short distance ahead.</p>',
+   task:'Slide left or right to aim the headlights. The car moves when the road ahead is lit. In the dark, it stops and waits.',game:'lamp',stamp:['lamp','Safe drive'],
+   win:'We’ve reached the mountain area! If you can’t see clearly, stop and drive slowly to ensure a safe arrival at Erliao.',
+   why:['Why do we have to go out before it even gets light?','Foodie enthusiasts say that the first step in watching the sunrise is to get out of the warm bed early. The sunrise waits for no one; if you are late, you will miss it.'],
+   q:{t:'How should you drive on a dark, winding mountain road?',o:['Drive a bit faster','Slow down and drive carefully.','Turn off the car lights.'],a:1,hint:'When the car headlights couldn’t illuminate the road just now, what happened to the car?',
+      e:'That’s right! The mountain roads are dark and winding; you need to <b>slow down</b> and make sure you see clearly before proceeding.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Pavilion',h:'Clear the view',
+   html:'<p>According to reports, in April 2022, the <b>Tourism Bureau</b> of Tainan intended to prune the <b>overgrown shrubs</b> and weeds beneath the <b>sunrise pavilion</b>, and thus submitted a request in writing to the then-<b>Forestry Bureau</b>.</p><p>The Tourism Bureau is the government department responsible for tourism, while the Forestry Bureau is in charge of the forests in the mountains. “Miscellaneous trees” refer to those small trees that grow in a disordered manner.</p><p>After obtaining approval, people were sent in May to carry out the cleaning work, so that the view of the sunrise could be extended even further.</p>',
+   task:'Drag the request to the mailbox on the right. Once it’s approved, tap the bushes and grass to trim them below the gold dashed line.',game:'trim',stamp:['weed','Clear view'],
+   win:'All three clusters have been trimmed! The golden rays of light stretch all the way to the distant mountains in the distance.',
+   why:['Why can’t I just cut down the tree myself?','According to reports, the Tourism Bureau first sent a letter to request permission before sending personnel to remove the debris and weeds. The forests on the mountain are under the management of specific authorities, and it is necessary to obtain prior approval before taking any action.'],
+   q:{t:'What should you do before cutting weeds below the sunrise pavilion?',o:['Ask first and wait for permission','People passing by chop it themselves','Just wait for it to fall down on its own.'],a:0,hint:'What did you do before starting to mow the grass?',
+      e:'That’s right! First, apply for permission, and only after obtaining it should someone be sent to carry out the cleaning.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Valley',h:'How clouds fill the valley',
+   html:'<p>According to the National Museum of Natural Sciences, water vapor from the ground rises into the air, and when it reaches higher altitudes and cools down, it turns into clouds.</p><p>When water vapor rises to a layer of very stable air (referred to as the <b>temperature inversion</b>), it is prevented from moving further and spreads sideways at that altitude, forming the undulating <b>sea of clouds</b> in the valleys.</p><p class="note">This is the general description provided by the museum regarding the sea of clouds. I have not found any specific information indicating whether the sea of clouds in Erliao is formed in this way.</p>',
+   task:'Draw a line across the sky <b>below the deck</b> but <b>above the middle hill</b>. This layer of warmer air traps moisture and a sea of clouds forms.',game:'rise',stamp:['cloud','Cloud sea'],
+   win:'The clouds in the three valleys merged into one, and viewed from the high viewing platform, they looked like a vast expanse of white sea.',
+   why:['Why don’t clouds keep rising all the way up?','According to the museum, when water droplets reach a layer of relatively stable air, they are prevented from continuing to fall and remain at that height, spreading out horizontally in all directions.'],
+   q:{t:'Why does the sea of clouds spread flat across the valley?',o:['Flattened by the wind','Someone leveled it out.','It is blocked by a layer of very stable air.'],a:2,hint:'Just now, the moisture reached the line you drew—what happened?',
+      e:'That’s right! Blocked by the <b>temperature inversion</b>, the clouds spread out to the sides.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Lookout',h:'What will we see tomorrow?',
+   html:'<p>Foodie enthusiasts say that to watch the sunrise, one must rely on the weather: if the skies are overcast or the clouds are too thick, it will be impossible to see the sunrise.</p><p>The US weather service states that <b>fog</b> that forms at night is most likely to occur in shaded valleys where the wind is very weak; the wind prevents this type of fog from developing.</p><p>Before dawn, take a look: the bamboo is swaying violently, which means the wind is very strong; and the stars cannot be seen in the sky because they are obscured by thick clouds.</p><p class="note">Wind and fog are merely common descriptions of weather conditions; the results of this test are merely indicative. Reports indicate that the most beautiful seasons in Erliao are about from April to September. There is no specific record regarding which days will feature a sea of clouds or whether one will be able to see the sunrise; it is advisable to check the weather forecast before setting out.</p>',
+   task:'Look at the bamboo and stars. Tap the signs to predict whether you’ll see a sea of clouds and the sunrise tomorrow. Tap the round button to check.',game:'weather',stamp:['weather','Forecast'],
+   win:'I got it right all three nights! Generally speaking, when the wind is weak, the fog in the valley tends to linger; and when the clouds in the sky are thin, the sun won’t be obscured. Whether it’s really possible to see anything or not still depends on the weather conditions of that day.',
+   why:['Can one see a sea of clouds even in winter?','Reports said that on the morning of New Year’s Day 2019, the clouds over Erliao were so thick that the sunrise could not be seen, but a beautiful sea of clouds was nonetheless visible; about 3,000 people were present at the venue that day. Thus, it is clear that sea of clouds are not exclusive to the summer season.'],
+   q:{t:'What did visitors see on New Year’s Day in 2019, according to news reports?',o:['One can see the sea of clouds, but not the sunrise.','I saw both the sunrise and the sea of clouds.','Nothing can be seen at all.'],a:0,hint:'If the clouds are too thick, they will block out the sun. What about the sea of clouds?',
+      e:'That’s right! That day, the clouds were too thick to allow us to see the sunrise, but we were able to observe the sea of clouds.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · East',h:'Sunrise over the clouds',era:'past',
+   html:'<p>Reports claim that every early morning, the <b>viewing platform</b> in Erliao is often lined up with numerous professional cameras, all waiting to capture the most stunning moments.</p><p>According to one theory, if one stands here before dawn, it is possible to see the <b>Central Mountain Range</b> in the distance; as the sun rises behind the mountains, its light illuminates the terrain of the <b>Moon World</b> and the hills covered with <b>chalky soil</b>.</p><p>Generally speaking, as the sun rises and the ground heats up, the low fog gradually disperses. Therefore, the sun and the sea of clouds do not remain together forever.</p>',
+   task:'Wait for the sun to appear. Tap the round button to take a photo while the sea of clouds is still thick.',game:'shot',stamp:['camera','Dawn photo'],
+   win:'I got it! The sun had just emerged behind the mountains, and below it lay a sea of clouds.',
+   why:['Why does the fog in the valley decrease after the sun rises?','According to the US weather service, fog that forms at night usually dissipates once the sun comes up the next day. As the sun rises and the ground heats up, the low-level fog gradually disappears.'],
+   q:{t:'What happens to low fog in the valley as the sun rises?',o:['It’s getting thicker and thicker.','Gradually disperse','It turned into rain.'],a:1,hint:'What happens to the low-level fog when the sun rises and the ground heats up?',
+      e:'That’s right! Generally speaking, as the sun rises and the ground heats up, the low fog gradually disperses.'}},
+  {cam:[125,0,600,600],kick:'Mission complete',h:'Dawn at Erliao',
+   html:'<p>You drive slowly up the dark mountain road under the light of the car headlights, apply for the necessary permits first, then cut away the branches and weeds that block your view. Watch as the mist forms a sea of clouds in the valley, identify the weather conditions that allow you to see both the sea of clouds and the sunrise, and finally capture the moment when the sun and the sea of clouds come into view together. Next time, before dawn, go to <b>Erliao</b> and wait there to watch the sunrise.</p>',game:'end'}
+];
+
+/* ---------- 詞卡:點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）.[解釋, 圖, 底色]:圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E4ECF4',W_LAND='#EEF0E0';
+var WORDS={
+  'Erliao':['A location located in the mountains of Zuozhen District, Tainan. Reports claim that this place is the lowest-altitude spot in Taiwan from where one can watch the sunrise.','<rect x="-90" y="-50" width="180" height="100" fill="'+DAWN2+'"/>'+sun(30,0,14,1)+'<path d="M-90 10Q-40 -6 0 4Q40 -10 90 8V50H-90Z" fill="'+HILL2+'"/>'+platform(-30,10,1.2),W_SKY],
+  'Zuozhen':['It is a district in Tainan City. The Erliao viewing platform is located in Erliao, within the Zuozhen district.','<rect x="-90" y="-50" width="180" height="100" fill="'+LAND+'"/><path d="M-90 30Q-50 -20 -10 20Q30 -30 90 24V50H-90Z" fill="'+CHALK+'" stroke="'+CHALK2+'" stroke-width="2"/>'+bamboo(50,40,1),W_LAND],
+  'Siraya National Scenic Area':['According to reports, it is located in the national scenic area at the foot of the mountains on the east side of the Jianan Plain, and Erliao is also included within this area.','<rect x="-90" y="-50" width="180" height="100" fill="'+DAY+'"/><path d="M-90 20Q-40 -30 10 10Q50 -20 90 14V50H-90Z" fill="'+HILL+'"/>'+bamboo(-40,46,1)+bamboo(40,46,.9),W_SKY],
+  'sea of clouds':['Clouds spread out evenly across the valley; viewed from a high vantage point, they resemble a vast expanse of sea. According to the museum, water vapor rises, cools as it does so, and turns into clouds. These clouds are then held in place by a stable layer of air, causing them to spread out in all directions.','<rect x="-90" y="-50" width="180" height="100" fill="'+DAWN2+'"/><path d="M-90 -6L-50 -30L-10 0L30 -26L90 -4V50H-90Z" fill="'+RIDGE+'"/>'+cloudBand(-90,0,180,26),W_SKY],
+  'temperature inversion':['According to the museum, it is a layer of very stable air that prevents the droplets rising from continuing their ascent and causes them to stop at that particular height.','<rect x="-90" y="-50" width="180" height="100" fill="'+W_SKY+'"/><path d="M-90 -10H90" stroke="#2E7AB0" stroke-width="3" stroke-dasharray="8 5"/>'+cloudBand(-70,-8,140,18)+'<circle cx="-30" cy="30" r="6" fill="#fff" stroke="#8AA8C0" stroke-width="2"/><circle cx="20" cy="38" r="5" fill="#fff" stroke="#8AA8C0" stroke-width="2"/><path d="M-30 20V8M20 30V18" stroke="#8AA8C0" stroke-width="2"/>',W_SKY],
+  'fog':['The air near the ground cools down at night, causing the water vapor in the air to condense into numerous tiny droplets. According to the US meteorological services, these droplets only form when the wind is very weak; they usually disperse when the sun comes out.','<rect x="-90" y="-50" width="180" height="100" fill="'+NIGHT2+'"/><path d="M-90 -20L-30 20L30 20L90 -20V50H-90Z" fill="'+DARKHILL+'"/>'+cloudBand(-40,4,80,20,.85)+star(-60,-36,2)+star(40,-30,2)+star(70,-40,1.6),W_SKY],
+  'sunrise pavilion':['It is reported that from the sunrise pavilion in Erliao, one can watch the sunrise as well as observe the changing layers of fog.','<rect x="-90" y="-50" width="180" height="100" fill="'+DAWN2+'"/><path d="M-90 20Q0 -10 90 20V50H-90Z" fill="'+HILL2+'"/>'+platform(0,14,1.6)+sun(60,-20,10,1),W_SKY],
+  'viewing platform':['The platform in Erliao from where one can watch the sunrise. Reports claim that it is open throughout the year, and one can enjoy views in all directions.','<rect x="-90" y="-50" width="180" height="100" fill="'+DAWN+'"/><path d="M-90 20Q0 -6 90 20V50H-90Z" fill="'+HILL2+'"/>'+platform(0,16,1.8)+tripod(40,6,1),W_SKY],
+  'Central Mountain Range':['According to one theory, if one stands in Erliao before dawn, it is possible to see the Central Mountain Range in the distance as the sun rises behind the mountains.','<rect x="-90" y="-50" width="180" height="100" fill="'+DAWN2+'"/>'+sun(10,-4,14,1)+'<path d="M-90 10L-60 -14L-30 4L0 -20L30 0L60 -16L90 6V50H-90Z" fill="'+RIDGE+'"/>',W_SKY],
+  'Moon World':['The terrain consists of grayish-white, bare hills. According to the Ministry of Agriculture, such areas can be found in Nanhua, Zuozhen, Longci, and other places.','<rect x="-90" y="-50" width="180" height="100" fill="'+DAY+'"/><path d="M-90 40Q-60 -30 -30 20Q0 -40 30 16Q60 -26 90 30V50H-90Z" fill="'+CHALK+'" stroke="'+CHALK2+'" stroke-width="2"/><path d="M-60 10V40M0 -10V40M50 0V40" stroke="'+CHALK2+'" stroke-width="2"/>',W_LAND],
+  'chalky soil':['The soil in the Moon World area is very fine and compact, making it difficult for plant roots to grow. According to the Ministry of Agriculture, this is the case.','<rect x="-90" y="-50" width="180" height="100" fill="'+CHALK+'"/><path d="M-90 -10H90" stroke="'+CHALK2+'" stroke-width="2"/><path d="M-20 -10V10M-20 2L-30 8M-20 4L-12 10" stroke="#8A6A4A" stroke-width="2"/><path d="M-26 -10Q-30 -26 -20 -30Q-10 -26 -14 -10" fill="'+BAMBOO+'"/>'+[[-60,20],[30,26],[60,6],[0,34]].map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="2" fill="'+CHALK2+'"/>'}).join(''),W_LAND]
+};
+
+/* ---------- 去現場看看:每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Erliao Sunrise Pavilion","Erliao Sunrise Pavilion"]],"4":[["Erliao Sunrise Pavilion","Erliao Sunrise Pavilion"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動Stop）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+// 天空的顏色變了:圓的底色跟著換（共用核心照 svg 的底色和最下面那條地面畫圓的背景）
+function skyTo(svg,c){if(svg._c===c)return;svg._c=c;svg.style.background=c;fitStage()}
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-erliao';
+var NOTE='For grown-ups: The Erliao viewing platform (also referred to as the Erliao sunrise pavilion in some reports) is located in Erliao, Zuozhen District, Tainan City, and is part of the Siraya National Scenic Area. The mountain road is dark and winding, so the speed has to be reduced. Road conditions, parking availability, and the weather all change every day; make sure to check the road conditions and weather forecast before setting off. The sunrise time varies every day, so the game does not specify what time it starts. In 2025, it was reported that the municipal government invested NT$8 million in renovating the scenic spots in Zuozhen Caoshan and Erliao, with completion expected by the end of that year. You can see the current state of these areas by visiting the sites in person.<br>Sources: Yam Sky News, August 2022: “Chasing Stars in Erliao as Dawn Breaks“ (Siraya National Scenic Area Management Office: Erliao is the lowest-altitude spot in Taiwan ideal for watching sunrises; the surrounding bamboo forests provide minimal light pollution, making it perfect for stargazing); Newtalk, August 2022: “Sunrise in Erliao, the Lowest Altitude in Taiwan“…From the sunrise pavilion in Erliao, one can enjoy the sunrise as well as the various changes in the fog layers. In April 2022, the Tainan City Tourism Bureau sent a request to the Chiayi Forest Management Office of the Forestry Bureau, asking for permission to prune the overgrown bushes and weeds beneath the sunrise pavilion. After obtaining approval, work was carried out in May to carry out the cleanup. According to Yam Sky News in September 2018, the best time to view the sunrise at Erliao is around the transition between spring and summer, from April to September; the period after the rainy season and before the Mid-Autumn Festival is also particularly suitable. In the early morning, many professional lenses are often used; Liberty Times, June 2025: ”Where the lowest altitude in the country welcomes the dawn”... At the end of June, the sea of clouds presents its most beautiful scenery at sunrise. The renovation project, costing NT$8 million, is expected to be completed by the end of the year. The new exterior shells were installed in January 2017 and January 2019, in connection with the “Dawn Celebration” events on New Year’s Day. On New Year’s Day 2019, around 3,000 people gathered. The clouds were so thick that it was impossible to see the sunrise, but the sea of clouds was clearly visible. The viewing platform is open throughout the year, offering a 360-degree panorama. For TVBS Foodie Players, watching the sunrise requires getting up early and depending on the weather conditions; if the clouds are too thick, it will be impossible to see the sunrise. (The sky displays gradual color changes as the sun emerges); an article by Yam, a travel blogger (“The road is dark and winding; please slow down and park the vehicle on the side of the road. Do not leave any garbage.”); Vision City Studies (“There is a claim that one can see the outline of the Central Mountain Range from afar. The light shines on the terrain of the Moon World and the chalky soil hills. Only this article was found.”); Scientific Illustrations from the National Museum of Natural Sciences (“The formation of the sea of clouds and the temperature inversion.”); the National Weather Service of the United States, “Radiation Fog” (Fog forms at night when the near-surface air cools down. It is most likely to occur in valleys with little wind and sheltered areas, and dissipates when the sun shines the next day.); Wikipedia, “Fog” (As the sun rises and the ground heats up, the low-level fog dissipates.); the Ministry of Agriculture, “Agricultural Policies and Conditions” (The distribution of the Moon World terrain and the fact that the chalky soil has a fine texture, which is not conducive to the growth of plant roots.). How fog and sea of clouds are formed is explained in general meteorological theories; however, no specific information has been found regarding the type of sea of clouds that appears in Erliao. The official height in meters has not been found; the game does not provide this information. The bends in the mountain road, the car headlights, the height of the shrubs, the mailboxes, whether the bamboo trees sway at night, the number of stars, and how the weather will be the next day—all these are elements of the game illustration. Maps are schematic representations and do not reflect actual proportions.';
+
+
+var GAMES={
+  start:function(area){
+    var lab=function(t,tx,ty,px,py){return '<path d="M'+px+' '+py+'L'+tx+' '+(ty-5)+'" stroke="#5A4E48" stroke-width="1.2"/><circle cx="'+px+'" cy="'+py+'" r="2.6" fill="#DB2E27"/><text x="'+tx+'" y="'+ty+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+DAWN2+';overflow:visible" role="img" aria-label="Sunrise at Erliao (illustration)"><rect x="-400" y="-100" width="1200" height="150" fill="'+DAWN+'" opacity=".45"/>'+sun(212,90,13,1)+
+      '<path d="M-400 98L30 82L80 96L140 76L200 94L250 80L330 98L720 92V230H-400Z" fill="'+RIDGE+'"/>'+cloudBand(-40,98,400,28)+
+      '<path d="M-400 152Q40 132 120 142Q200 152 720 138V230H-400Z" fill="'+HILL2+'"/><rect x="-400" y="180" width="1200" height="300" fill="'+HILL2+'"/>'+bamboo(46,154,.8)+bamboo(276,146,.8)+platform(120,150,1.4)+tripod(152,130,1)+
+      lab('Cloud sea',64,128,92,112)+lab('Lookout',120,180,120,144)+lab('Sunrise',236,62,212,80)+
+      '<text x="160" y="30" font-size="22" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">Dawn at Erliao</text></svg>';
+    setScene(s);
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關:黑漆漆的彎Hill road.左右拖手指讓車燈照著前面的路，照到了車才往前開，照不到就Stop下來等 */
+  lamp:function(area,i,l){
+    var u=.02,aim={x:160,y:40},done=false,lit=false,dark=0,moved=false,went=false,stopSaid=false,auto=0;
+    function P(v){v=clamp(v,0,1);return {x:160+92*Math.sin(v*3*Math.PI),y:176-148*v}}
+    var d='';for(var k=0;k<=80;k++){var q=P(k/80);d+=(k?'L':'M')+f1(q.x)+' '+f1(q.y)}
+    var st='';[[30,24],[70,60],[290,30],[250,96],[40,140],[120,70],[200,120],[300,150],[110,170],[220,20]].forEach(function(q){st+=star(q[0],q[1],1.3)});
+    var lb='';[[110,140],[210,90],[90,60],[230,40],[60,120],[280,120],[130,30]].forEach(function(q){lb+=bamboo(q[0],q[1],.55)});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+NIGHT+';overflow:visible"><defs><clipPath id="erliaoCone"><path id="cp" d="M0 0"/></clipPath></defs><rect x="-400" y="170" width="1200" height="300" fill="'+NIGHT+'"/>'+st+
+      '<path d="'+d+'" stroke="#2A3552" stroke-width="22" fill="none" stroke-linecap="round"/>'+
+      '<g clip-path="url(#erliaoCone)"><rect x="-400" y="-100" width="1200" height="400" fill="#4E5E44"/>'+lb+'<path d="'+d+'" stroke="'+ROAD+'" stroke-width="22" fill="none" stroke-linecap="round"/><path d="'+d+'" stroke="#fff" stroke-width="2" stroke-dasharray="6 6" fill="none"/></g>'+
+      '<path id="beam" d="M0 0" fill="#FFE9A0" opacity=".22"/><text x="160" y="16" font-size="14" font-weight="700" fill="#FFF4C8" text-anchor="middle">Erliao ↑</text><g id="cg"></g><g id="ag"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cp=svg.querySelector('#cp'),beam=svg.querySelector('#beam'),cg=svg.querySelector('#cg'),ag=svg.querySelector('#ag');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var HALF=26*Math.PI/180,LEN=92;
+    function draw(){var c=P(u),b=P(u+.01),hd=Math.atan2(b.y-c.y,b.x-c.x),th=Math.atan2(aim.y-c.y,aim.x-c.x);
+      var p1={x:c.x+LEN*Math.cos(th-HALF),y:c.y+LEN*Math.sin(th-HALF)},p2={x:c.x+LEN*Math.cos(th+HALF),y:c.y+LEN*Math.sin(th+HALF)};
+      var cone='M'+f1(c.x)+' '+f1(c.y)+'L'+f1(p1.x)+' '+f1(p1.y)+'A'+LEN+' '+LEN+' 0 0 1 '+f1(p2.x)+' '+f1(p2.y)+'Z';
+      cp.setAttribute('d',cone);beam.setAttribute('d',cone);
+      cg.innerHTML=carTop(c.x,c.y,hd*180/Math.PI+90,1)+(!lit&&!done?'<text x="'+f1(c.x)+'" y="'+f1(c.y+26)+'" font-size="13" font-weight="700" fill="#FFF4C8" text-anchor="middle" stroke="'+NIGHT+'" stroke-width="3" paint-order="stroke">Stop</text>':'');
+      ag.innerHTML=moved||done?'':'<circle cx="'+f1(aim.x)+'" cy="'+f1(aim.y)+'" r="14" fill="none" stroke="#FFF4C8" stroke-width="2" stroke-dasharray="4 3"/>';
+      bar.style.width=(done?100:clamp((u-.02)/.96,0,1)*90)+'%'}
+    function isLit(){var c=P(u),t=P(u+.07),a=Math.atan2(t.y-c.y,t.x-c.x),th=Math.atan2(aim.y-c.y,aim.x-c.x),df=Math.abs(a-th);if(df>Math.PI)df=2*Math.PI-df;return df<22*Math.PI/180&&dist(c,t)<LEN-6}
+    draw();
+    anim(function(dt){if(done)return false;
+      if(auto>0){auto-=dt;var t=P(u+.07);aim.x=t.x;aim.y=t.y}
+      lit=isLit();
+      if(lit){u+=dt*.075;dark=0;stopSaid=false;if(!went){went=true;say(msg,'When the light reached the road, the car began moving forward slowly.')}}
+      else{dark+=dt;if(went&&!stopSaid&&dark>.3){stopSaid=true;say(msg,'The road took a turn, and the headlights could no longer illuminate the area ahead. So the car <b>stopped</b> first. Then the headlights were turned in the direction of the turn.',1)}
+        if(!went&&moved&&dark>2.5&&!stopSaid){stopSaid=true;say(msg,'The car lights should illuminate the <b>road ahead</b> of the vehicle. Observe in which direction the road turns, and then move the finger in that same direction.',1)}}
+      if(u>=.98){u=.98;done=true;draw();wait(function(){lvDone(area,i,l,msg,'We’ve reached the summit! I made sure to watch the road carefully throughout the entire journey; not once did I rush forward recklessly.')},300);return false}
+      draw()});
+    drag(svg,function(t,p){if(done)return;if(t==='down'||t==='move'||t==='hover'){aim.x=clamp(p.x,-20,340);aim.y=clamp(p.y,-20,210);if(t!=='hover')moved=true}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to aim the headlights at the road.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();moved=true;auto=1.6}});
+    later(function(){if(!moved)say(msg,'Hold down the finger and drag it left or right on the screen, and the car lights will turn in the direction of the finger. First, check the road <b>to the right front of</b> the car.')},7000);
+  },
+
+  /* 第 2 關:先把Request拖進Forestry的信箱，蓋了Yes章才能剪；點雜木野草一次剪短一段，剪到金色視線下面（3 叢） */
+  trim:function(area,i,l){
+    var E={x:64,y:80},R={x:300,y:106},STEP=9,phase=1,done=false,taps=0,snip=null;
+    function ly(x){return E.y+(R.y-E.y)*(x-E.x)/(R.x-E.x)}
+    var W=[{x:132,top:70},{x:172,top:60},{x:212,top:72}];
+    var L={x:84,y:170,hx:84,hy:170},BOX={x:246,y:170},BAM={x:292,y:150};
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+DAY+';overflow:visible">'+
+      '<path d="M-400 120L210 112L250 100L290 104L330 96L720 100V230H-400Z" fill="#9AB0C0"/>'+
+      '<rect x="-400" y="150" width="1200" height="300" fill="'+HILL+'"/><path d="M-400 98H84Q100 100 112 150H-400Z" fill="'+HILL+'"/>'+
+      platform(64,98,1.2)+bamboo(BAM.x,BAM.y,.8)+bamboo(22,98,.7)+
+      '<text x="282" y="92" font-size="13" font-weight="700" fill="#4A5A6A" text-anchor="middle">Hills</text><text x="64" y="64" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">Hut</text>'+
+      '<g id="wg"></g><g id="vg"></g><g id="mg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wg=svg.querySelector('#wg'),vg=svg.querySelector('#vg'),mg=svg.querySelector('#mg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function ok(w){return w.top>=ly(w.x)+2}
+    function draw(){var h='';W.forEach(function(w){h+=weed(w.x,150,w.top)});
+      if(snip)h+='<text x="'+f1(snip.x)+'" y="'+f1(168)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">Snip</text>';
+      wg.innerHTML=h;
+      // 視線:從sunrise pavilion一路看過去，被擋住就Stop在那一叢
+      var end=R,blk=null;for(var n=0;n<W.length;n++)if(!ok(W[n])){blk=W[n];break}
+      if(blk)end={x:blk.x-12,y:ly(blk.x-12)};
+      vg.innerHTML='<path d="M'+E.x+' '+E.y+'L'+f1(end.x)+' '+f1(end.y)+'" stroke="'+GOLD+'" stroke-width="'+(blk?2.4:3.4)+'" stroke-dasharray="'+(blk?'6 4':'0')+'"/>'+(blk?'<path d="M'+f1(end.x)+' '+f1(end.y)+'L'+R.x+' '+R.y+'" stroke="'+GOLD+'" stroke-width="1.4" stroke-dasharray="3 5" opacity=".6"/><text x="'+f1(end.x-4)+'" y="'+f1(end.y-8)+'" font-size="13" font-weight="700" fill="#DB2E27" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">Blocked</text>':'');
+      h='';
+      if(phase===1){h+='<rect x="'+(BOX.x-18)+'" y="'+(BOX.y-14)+'" width="36" height="26" rx="4" fill="#3F6B2E" stroke="#2A4A1E" stroke-width="1.4"/><path d="M'+(BOX.x-10)+' '+(BOX.y-4)+'H'+(BOX.x+10)+'" stroke="#1E3414" stroke-width="3"/><text x="'+BOX.x+'" y="'+(BOX.y-20)+'" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">Forestry</text>';
+        h+='<g transform="translate('+f1(L.x)+' '+f1(L.y)+')"><rect x="-15" y="-10" width="30" height="20" rx="2" fill="#FFF8EC" stroke="#8A7A70" stroke-width="1.4"/><path d="M-15 -10L0 2L15 -10" stroke="#8A7A70" stroke-width="1.2" fill="none"/></g>';
+        if(!L.hold)h+='<circle cx="'+L.hx+'" cy="'+L.hy+'" r="22" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>';
+        h+='<text x="'+(L.hx+2)+'" y="'+(L.hy-16)+'" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">Request</text>'}
+      else h+='<g transform="translate(246 172)"><rect x="-26" y="-12" width="52" height="24" rx="2" fill="#FFF8EC" stroke="#8A7A70" stroke-width="1.2"/><circle cx="10" r="10" fill="none" stroke="#DB2E27" stroke-width="2"/><text x="10" y="4.5" font-size="11" font-weight="700" fill="#DB2E27" text-anchor="middle">Yes</text><path d="M-20 -4H-6M-20 2H-6" stroke="#8A7A70" stroke-width="1.2"/></g>';
+      mg.innerHTML=h;
+      var left=0,all=0;W.forEach(function(w){var need=Math.max(0,Math.ceil((ly(w.x)+2-w.top)/STEP));left+=need});
+      bar.style.width=(done?100:(phase===1?0:15+75*(1-left/10)))+'%'}
+    // 一開始要剪幾刀（給進度條用）
+    draw();
+    function cut(w){if(ok(w)){say(msg,'This cluster is now below the line of sight, so there’s no need to trim it any further.',1);return}
+      w.top+=STEP;taps++;snip={x:w.x,y:w.top-6};draw();wait(function(){snip=null;draw()},350);
+      if(ok(w)){var left=W.filter(function(q){return !ok(q)}).length;
+        if(!left){done=true;draw();wait(function(){lvDone(area,i,l,msg,'The golden rays of light were no longer blocked, allowing me to see the distant mountains all the way.')},400);return}
+        say(msg,'Trimmed below the line! Just '+left+' to go.')}
+      else say(msg,'I’ve already cut it a bit shorter; I’ll cut it a little more.')}
+    function approve(){phase=2;L.hold=false;draw();say(msg,'The application was submitted… After some time, the Forestry Bureau replied: <b>Approved!</b> You can now cut down various types of wood and weeds, trimming them in short sections each time.')}
+    drag(svg,function(t,p){if(done)return;
+      if(phase===1){
+        if(t==='down'){if(dist(p,{x:L.hx,y:L.hy})<26){L.hold=true;L.x=p.x;L.y=p.y-20;draw();return}
+          var nearW=W.some(function(w){return Math.abs(p.x-w.x)<20&&p.y>w.top-14});
+          say(msg,nearW?'You must apply first and obtain approval before you can proceed with the cutting. First, drag the <b>application form</b> in the lower left corner to the Forestry Bureau’s inbox.':'Hold down the <b>application letter</b> in the lower left corner and drag it to the green mailbox on the right.',1);return}
+        if(t==='move'&&L.hold){L.x=clamp(p.x,10,310);L.y=clamp(p.y-20,10,180);draw();return}
+        if(t==='up'&&L.hold){L.hold=false;if(dist(L,BOX)<30){L.x=BOX.x;L.y=BOX.y;approve();return}L.x=L.hx;L.y=L.hy;draw();say(msg,'The letter should be placed in the green <b>Forestry Bureau</b> mailbox on the right.',1)}
+        return}
+      if(t!=='down')return;
+      var b=null,bd=28;W.forEach(function(w){var d=Math.hypot(p.x-w.x,p.y-clamp(p.y,w.top,150));if(d<bd){bd=d;b=w}});
+      if(b){cut(b);return}
+      if(dist(p,{x:BAM.x,y:BAM.y-24})<28){say(msg,'This is a bamboo grove; it lies beneath our line of sight and does not block our view at all. It is left as it is.',1);return}
+      say(msg,'Tap the <b>shrubs and weeds</b> blocking the gold line.',1)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to send the request or trim the plants.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();if(phase===1)approve();else{var w=W.filter(function(q){return !ok(q)})[0];if(w)cut(w)}}});
+    later(function(){if(phase===1&&!L.hold)say(msg,'Hold down the <b>application form</b> in the lower left corner and drag it to the green Forestry Bureau mailbox on the right.')},8000);
+  },
+
+  /* 第 3 關:手指在天空橫著畫一條線當temperature inversion，水氣飄上來碰到線就Stop住、往旁邊鋪開；線要比viewing platform低、比中間的小山高，才會變成sea of clouds */
+  rise:function(area,i,l){
+    // 兩邊是高山（右邊山頂Yesviewing platform），中間兩座小山頭（頂 y104）隔出三個Valley（底 y150）
+    var HI=66,LO=102,V=[80,160,240],line=null,pts=null,busy=false,done=false,tries=0,puffT=0,cur=150,stopPuff=null;
+    var prof='M-400 230V58L14 58Q34 58 42 90Q50 150 80 150Q108 150 114 118Q118 104 120 104Q122 104 126 118Q132 150 160 150Q188 150 194 118Q198 104 200 104Q202 104 206 118Q212 150 240 150Q270 150 278 90Q286 58 306 58L720 58V230Z';
+    var basin='M14 40H306V58Q286 58 278 90Q270 150 240 150H80Q50 150 42 90Q34 58 14 58Z';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#BCD0E0;overflow:visible"><defs><linearGradient id="erliaoDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8DCD0"/><stop offset="1" stop-color="#BCD0E0"/></linearGradient><clipPath id="erliaoBasin"><path d="'+basin+'"/></clipPath></defs><rect x="-400" y="-100" width="1200" height="160" fill="url(#erliaoDawn)"/>'+
+      '<g id="lo"></g><path d="'+prof+'" fill="'+HILL2+'"/><rect x="-400" y="150" width="1200" height="300" fill="'+HILL2+'"/>'+bamboo(26,60,.6)+bamboo(120,106,.55)+bamboo(200,106,.55)+platform(296,58,.7)+
+      '<text x="292" y="34" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#C8D8E6" stroke-width="3" paint-order="stroke">Deck</text>'+
+      '<g id="fg"></g><g id="pg"></g><g id="ln"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),lo=svg.querySelector('#lo'),fg=svg.querySelector('#fg'),pg=svg.querySelector('#pg'),ln=svg.querySelector('#ln');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    // 一層雲:x1..x2、上緣 y、到 y2，上緣圓圓鼓鼓
+    function band(x1,x2,y,y2,op){var g='<g opacity="'+op+'">';
+      for(var x=x1+5;x<=x2-4;x+=9)g+='<circle cx="'+f1(x)+'" cy="'+f1(y+4)+'" r="5.5" fill="'+CLOUD+'" stroke="#AEBCCA" stroke-width="1.6"/>';
+      return g+'<rect x="'+x1+'" y="'+f1(y+4)+'" width="'+(x2-x1)+'" height="'+f1(Math.max(0,y2-y-4))+'" fill="'+CLOUD+'"/></g>'}
+    function draw(){var lh='',h='';
+      if(line!==null&&cur<149){
+        if(line<HI)h=band(-400,720,cur,200,.93);                               // 太高:整片山都包在雲裡
+        else if(line<=LO)h='<g clip-path="url(#erliaoBasin)">'+band(30,290,cur,152,.95)+'</g>'; // 剛好:蓋過小山頭，連成一片
+        else lh=band(30,290,cur,152,.95)}                                       // 太低:被小山頭隔開
+      lo.innerHTML=lh;fg.innerHTML=h;
+      h='';if(pts&&pts.length>1){h='<path d="M'+pts.map(function(q){return f1(q.x)+' '+f1(q.y)}).join('L')+'" stroke="#2E7AB0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}
+      else if(line!==null)h='<path d="M-400 '+f1(line)+'H720" stroke="#2E7AB0" stroke-width="2.2" stroke-dasharray="7 5"/><text x="160" y="'+f1(line-7)+'" font-size="13" font-weight="700" fill="#2E5A7A" text-anchor="middle" stroke="#C8D8E6" stroke-width="3" paint-order="stroke">Inversion</text>';
+      ln.innerHTML=h;
+      bar.style.width=(done?100:line!==null&&line>=HI&&line<=LO?80:tries?30:0)+'%'}
+    // 還Notemperature inversion:水氣一直往上飄、散掉
+    function puffs(){var h='';if(line===null){V.forEach(function(v,j){var k=(puffT*.45+j*.33)%1,y=146-k*170;
+        h+='<circle cx="'+f1(v+Math.sin(k*9+j)*6)+'" cy="'+f1(y)+'" r="'+f1(6+k*6)+'" fill="#fff" fill-opacity="'+f1(.85*(1-k))+'" stroke="#8AA8C0" stroke-opacity="'+f1(1-k)+'" stroke-width="1.4"/>'})}
+      pg.innerHTML=h}
+    stopPuff=anim(function(dt){puffT+=dt;puffs()});
+    draw();say(msg,'Without the <b>temperature inversion</b>, the water vapor keeps rising and gets dispersed.');
+    function rise(){busy=true;cur=150;tries++;draw();
+      anim(function(dt){cur=Math.max(line,cur-dt*45);
+        var h='';if(cur>line+2)V.forEach(function(v){h+='<circle cx="'+v+'" cy="'+f1(cur-6)+'" r="7" fill="#fff" fill-opacity=".85" stroke="#8AA8C0" stroke-width="1.4"/>'});pg.innerHTML=h;
+        draw();if(cur>line)return;busy=false;
+        if(line<HI)say(msg,'The clouds stopped there in the sky, but the line was too high, so even the <b>viewing platform</b> was covered by the clouds, leaving only a vast expanse of white visible. Let’s draw it again, this time below the viewing platform.',1);
+        else if(line>LO)say(msg,'The clouds stay in that area, but the line is too low; they are separated by the small hills in the middle, resulting in three small patches of cloud in each valley. Let’s draw it again, this time a little higher above the hills.',1);
+        else{done=true;draw();wait(function(){lvDone(area,i,l,msg,'When the water vapor encounters the <b>temperature inversion</b>, it is blocked and spreads sideways. The clouds in the three valleys merge into one, and viewed from the viewing platform, they look like a vast expanse of white.')},400)}
+        return false})}
+    function setLine(y){if(stopPuff){stopPuff();stopPuff=null;pg.innerHTML=''}line=y;pts=null;rise()}
+    drag(svg,function(t,p){if(done||busy)return;
+      if(t==='down'){pts=[{x:p.x,y:p.y}];draw();return}
+      if(!pts)return;
+      if(t==='move'){pts.push({x:p.x,y:p.y});draw();return}
+      if(t==='up'){var xs=pts.map(function(q){return q.x}),ys=pts.map(function(q){return q.y}),
+          w=Math.max.apply(0,xs)-Math.min.apply(0,xs),hh=Math.max.apply(0,ys)-Math.min.apply(0,ys),
+          y=ys.reduce(function(a,b){return a+b},0)/ys.length;pts=null;
+        if(w<90){draw();say(msg,'Draw a long line <b>horizontally</b> across the sky, from the left side to the right side.',1);return}
+        if(hh>32){draw();say(msg,'The line is bent. It needs to be <b>flat</b>, just like a lid.',1);return}
+        if(y>146){draw();say(msg,'It needs to be painted on the sky above the valley.',1);return}
+        setLine(clamp(y,30,146))}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to set the inversion at the right height.');
+    svg.addEventListener('keydown',function(e){if(done||busy)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();setLine(84)}});
+    later(function(){if(!tries)say(msg,'Draw a line <b>horizontally</b> in the sky with your finger—lower than the viewing platform but higher than the small hill in the middle.')},8000);
+  },
+
+  /* 第 4 關:看晚上的竹子搖不搖（風）、星星多不多（天上的雲），點兩個牌子猜明天a sea of clouds、Sun，再按圓形按鈕等到天亮對答案（3 個晚上，猜錯同一晚再猜） */
+  weather:function(area,i,l){
+    // 這 3 個晚上的天氣:[風大?, 雲厚?]；一定Yes一晚是風小雲薄，其他兩晚從另外 3 種挑
+    var oth=[[1,1],[1,0],[0,1]].sort(function(){return Math.random()-.5}).slice(0,2),N=[[0,0]].concat(oth).sort(function(){return Math.random()-.5});
+    var n=0,wind=0,cloud=0,G=[-1,-1],show=0,busy=false,done=false,ok=0,t0=0,tries=0,SW=[{k:0,x:96,y:166},{k:1,x:224,y:166}];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+NIGHT+';overflow:visible"><rect id="sky" x="-400" y="-100" width="1200" height="400" fill="'+NIGHT+'"/><g id="sg"></g>'+
+      '<path d="M-400 96L40 84L100 98L160 80L230 96L300 84L720 92V230H-400Z" fill="'+RIDGE+'"/><g id="vg"></g>'+
+      '<path d="M-400 142Q60 126 160 134Q250 140 720 128V230H-400Z" fill="'+DARKHILL+'"/><rect x="-400" y="150" width="1200" height="300" fill="'+DARKHILL+'"/>'+platform(160,142,1.1)+
+      '<g id="bm"></g><g id="ug"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sky=svg.querySelector('#sky'),sg=svg.querySelector('#sg'),vg=svg.querySelector('#vg'),bm=svg.querySelector('#bm'),ug=svg.querySelector('#ug');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    // 提示出現在按鈕上面:說完捲一下，圓形按鈕不被底部列蓋住
+    function tell(t,a){say(msg,t,a);if(btn)into(btn)}
+    function pill(x,y,t,v){var on=v>=0;return '<g><rect x="'+(x-50)+'" y="'+(y-16)+'" width="100" height="32" rx="16" fill="'+(on?'#6C2024':'#FFF8EC')+'" stroke="'+GOLD+'" stroke-width="2"/><text x="'+x+'" y="'+(y+5)+'" font-size="15" font-weight="700" fill="'+(on?'#fff':'#6C2024')+'" text-anchor="middle">'+t+':'+(v<0?'?':(v?'Yes':'No'))+'</text></g>'}
+    function night(){wind=N[n][0];cloud=N[n][1];G=[-1,-1];show=0;draw()}
+    function draw(){var h='',m=show;
+      var cc=m?'#9AA0AA':'#4A5270';sky.setAttribute('fill',m?DAWN2:NIGHT);skyTo(svg,cloud?cc:(m?DAWN2:NIGHT));
+      if(!m&&!cloud)[[30,24],[80,50],[250,30],[290,60],[140,20],[200,46],[110,34],[176,62],[226,16],[56,66],[270,48]].forEach(function(q){h+=star(q[0],q[1],1.4)});
+      if(m&&!cloud)h+=sun(170,74,12,1);
+      if(cloud)h+='<rect x="-400" y="-100" width="1200" height="176" fill="'+cc+'"/>'+cloudBand(-40,50,400,30,1).replace(new RegExp(CLOUD,'g'),m?'#B0B6BE':'#5A6280');
+      if(wind)for(var k=0;k<3;k++){var y=36+k*22,x=40+((t0*60+k*80)%260);h+='<path d="M'+f1(x)+' '+y+'q12 -6 24 0t24 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>'}
+      sg.innerHTML=h;
+      vg.innerHTML=(m&&!wind)?cloudBand(-40,96,400,28,1):'';
+      var sw=wind?Math.sin(t0*6)*14:Math.sin(t0*1.5)*1.5;
+      bm.innerHTML='<g transform="rotate('+f1(sw)+' 44 146)">'+bamboo(44,146,.75)+'</g><g transform="rotate('+f1(sw*.8)+' 278 144)">'+bamboo(278,144,.75)+'</g>';
+      h=pill(SW[0].x,SW[0].y,'Cloud sea',G[0])+pill(SW[1].x,SW[1].y,'Sun',G[1]);
+      if(m){var tx=(!wind&&!cloud)?'Clouds and sunrise!':(!wind?'Just the clouds':(!cloud?'Just the sunrise':'Neither in sight'));
+        h+='<text x="160" y="126" font-size="15" font-weight="700" fill="#2A2020" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">Dawn '+tx+'</text>'}
+      else h+='<text x="160" y="126" font-size="14" font-weight="700" fill="#FFF4C8" text-anchor="middle" stroke="'+NIGHT+'" stroke-width="3" paint-order="stroke">Night '+(n+1)+'</text>';
+      ug.innerHTML=h;bar.style.width=(done?100:ok/3*90)+'%'}
+    night();
+    anim(function(dt){if(done)return false;t0+=dt;draw()});
+    function toggle(k){if(busy||done)return;if(show){show=0}G[k]=G[k]===1?0:1;draw();
+      if(G[0]>=0&&G[1]>=0)tell('Once you’ve made your guess, press the circular button and wait until dawn to see the result.');else tell('Tap the other sign. Guess if you’ll see '+(k?'a sea of clouds':'the sunrise')+'.')}
+    drag(svg,function(t,p){if(t!=='down')return;var b=null,bd=40;SW.forEach(function(q){var d=Math.hypot((p.x-q.x)*.6,p.y-q.y);if(d<bd&&Math.abs(p.y-q.y)<24){bd=d;b=q}});
+      if(b)toggle(b.k);else if(!busy&&!done)tell('Tap the two <b>logos</b> below to guess whether they will be available tomorrow morning.',1)});
+    var btn=bigBtn(area,'Wait for<br>dawn');
+    btn.addEventListener('click',function(){if(busy||done)return;
+      if(G[0]<0||G[1]<0){tell('First, tap these two logos to make a guess.',1);return}
+      busy=true;show=1;tries++;draw();
+      var sea=wind?0:1,sun=cloud?0:1,bad=[];
+      if(G[0]!==sea)bad.push(wind?'The bamboo sways in the wind. No fog can form. ':'The bamboo barely moves. In a light breeze the fog stays. ');
+      if(G[1]!==sun)bad.push(cloud?'No stars! Thick clouds hide the sun. ':'Lots of stars! Thin clouds let the sun through. ');
+      if(!bad.length){ok++;
+        if(ok>=3){done=true;draw();wait(function(){lvDone(area,i,l,msg,'I got it right all three nights! On the night when the wind was gentle and the clouds were thin, I was able to see both the sea of clouds and the sunrise. (Indicating with gestures.)')},500);return}
+        tell('You guessed right! Let’s wait and see what happens next night.');wait(function(){n++;busy=false;night()},1600);return}
+      tell(bad.join('')+'Try guessing again.',1);wait(function(){busy=false},300)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','For the weather forecast: press 1 to guess the sea of clouds, press 2 to guess the sunrise.');
+    svg.addEventListener('keydown',function(e){if(e.key==='1')toggle(0);if(e.key==='2')toggle(1)});
+    later(function(){if(!tries&&G[0]<0)tell('See if the bamboo is swaying and how many stars there are, then tap the button below to make a guess.')},8000);
+  },
+
+  /* 第 5 關:太陽自己慢慢升起來、sea of clouds慢慢變薄；等太陽出來、sea of clouds還厚的時候按Snap（太早再等，太晚明天重來） */
+  shot:function(area,i,l){
+    var T=0,day=1,done=false,shots=0,flash=0,froze=false,lateSaid=false,END=16;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+NIGHT2+';overflow:visible"><rect id="sky" x="-400" y="-100" width="1200" height="400" fill="'+NIGHT2+'"/><rect id="glow" x="-400" y="40" width="1200" height="70" fill="'+DAWN+'" opacity="0"/><g id="sun"></g>'+
+      '<path d="M-400 96L30 86L90 98L150 80L200 92L250 82L330 96L720 92V230H-400Z" fill="'+RIDGE+'"/><g id="cl"></g>'+
+      '<path d="M-400 150Q30 128 90 136Q130 142 160 134Q230 120 720 140V230H-400Z" fill="'+CHALK+'" stroke="'+CHALK2+'" stroke-width="2"/><rect x="-400" y="160" width="1200" height="300" fill="'+CHALK+'"/>'+
+      bamboo(40,156,.75)+bamboo(70,160,.6)+bamboo(260,152,.75)+bamboo(290,158,.6)+
+      '<path d="M44 34h-12v12M276 34h12v12M44 156h-12v-12M276 156h12v-12" stroke="#fff" stroke-width="2.4" fill="none"/>'+
+      '<g id="tg"></g><rect id="fl" x="-400" y="-100" width="1200" height="400" fill="#fff" opacity="0" pointer-events="none"/></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sky=svg.querySelector('#sky'),glow=svg.querySelector('#glow'),sunG=svg.querySelector('#sun'),cl=svg.querySelector('#cl'),tg=svg.querySelector('#tg'),fl=svg.querySelector('#fl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    // 提示出現在按鈕上面:說完捲一下，圓形按鈕不被底部列蓋住
+    function tell(t,a){say(msg,t,a);if(btn)into(btn)}
+    function mix(a,b,q){var A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),r=function(sh){return Math.round(((A>>sh)&255)*(1-q)+((B>>sh)&255)*q)};return 'rgb('+r(16)+','+r(8)+','+r(0)+')'}
+    function sunY(){return 128-T*7}
+    function cloudOp(){return T<8?1:Math.max(0,1-(T-8)/6)}
+    function draw(){var q1=clamp(T/5,0,1),q2=clamp((T-5)/8,0,1);
+      var skc=q2>0?mix(DAWN2,DAY,q2):mix(NIGHT2,DAWN2,q1);sky.setAttribute('fill',skc);var Tq=Math.round(T*4)/4,q1b=clamp(Tq/5,0,1),q2b=clamp((Tq-5)/8,0,1);skyTo(svg,q2b>0?mix(DAWN2,DAY,q2b):mix(NIGHT2,DAWN2,q1b));
+      sunG.innerHTML=sun(200,sunY(),12,1);
+      var op=cloudOp();cl.innerHTML=op>0?cloudBand(-30,98,380,34,op)+cloudBand(20,112,280,22,op*.9):'';
+      tg.innerHTML='<text x="160" y="24" font-size="13" font-weight="700" fill="'+(T<4?'#FFF4C8':'#5A4E48')+'" text-anchor="middle">Day '+day+'</text>';
+      fl.setAttribute('opacity',f1(flash));
+      bar.style.width=(done?100:0)+'%'}
+    draw();
+    function newDay(){day++;T=0;lateSaid=false;froze=false;draw();tell('Day '+day+'. It’s still dark. Watch for the sun and clouds, then take your shot!')}
+    anim(function(dt){if(flash>0){flash=Math.max(0,flash-dt*3)}
+      if(done){draw();return flash>0}
+      if(!froze){T+=dt;if(T>=END){froze=true;tell('The sun rose very high, and the sea of clouds dispersed. Let’s try again tomorrow.',1);wait(newDay,1600)}}
+      draw()});
+    var btn=bigBtn(area,'Snap');
+    btn.addEventListener('click',function(){if(done||froze)return;shots++;flash=.9;
+      var up=sunY()<=100,op=cloudOp();
+      if(!up){tell('Tap! The sun hadn’t risen yet; all I could capture were the gradual changes in the color of the sky. Just wait a moment longer.',1);return}
+      if(op>=.55){done=true;draw();wait(function(){lvDone(area,i,l,msg,'Crack! Just as the sun came out, the area below was still covered by a thick sea of clouds – I managed to capture it!')},500);return}
+      froze=true;tell('Crack! The sun has come out, but the sea of clouds is about to disperse; it’s too late already. Let’s try again tomorrow.',1);wait(newDay,1600)});
+    later(function(){if(!shots&&!done)tell('Looking at the back of the mountain… When the sun rises, will the sea of clouds still be there?')},4000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

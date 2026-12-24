@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mullet Mission · Winter’s black gold</title>
+<meta name="description" content="In Qingkunshen, Jiangjun, turn the calendar to the winter solstice. Bid by hand at Qingshan Fishing Port. Support the roe with two fingers to wash it. Watch mullet roe dry, draw the fan-shaped salt fields and turn your phone to meet upside-down jellyfish.">
+<link rel="canonical" href="https://tainanyo.tw/en/mullet.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/mullet.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/mullet.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/mullet.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/mullet.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/mullet.html">
+<meta property="og:title" content="Mullet Mission · Winter’s black gold">
+<meta property="og:description" content="In Qingkunshen, Jiangjun, turn the calendar to the winter solstice. Bid by hand at Qingshan Fishing Port. Support the roe with two fingers to wash it. Watch mullet roe dry, draw the fan-shaped salt fields and turn your phone to meet upside-down jellyfish.">
+<meta property="og:image" content="https://tainanyo.tw/img/mullet.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mullet Mission · Winter’s black gold">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Mullet Mission","url":"https://tainanyo.tw/en/mullet.html","description":"In Qingkunshen, Jiangjun, turn the calendar to the winter solstice. Bid by hand at Qingshan Fishing Port. Support the roe with two fingers to wash it. Watch mullet roe dry, draw the fan-shaped salt fields and turn your phone to meet upside-down jellyfish.","inLanguage":"en","image":"https://tainanyo.tw/img/mullet.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/mullet.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"青鯤鯓（臺南市將軍區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"將軍區"},"geo":{"@type":"GeoCoordinates","latitude":23.1891,"longitude":120.0889}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+<style>
+/* 這個遊戲自己的樣式（共用的在 共用/遊戲核心.css） */
+.alt-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:16px;color:#5A4E48}
+.alt-row button{min-width:48px;min-height:48px;border-radius:24px;border:2px solid #BD9558;background:#FFF8EC;font-size:20px;font-weight:700;color:#2A2020;cursor:pointer}
+.link-btn{background:none;border:0;padding:8px 0;color:#8A7A70;font-size:15px;text-decoration:underline;cursor:pointer;min-height:44px}
+.link-btn.hi{color:#DB2E27;font-weight:700}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Mullet Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of Qingkunshen village, harbor and salt fields in Jiangjun"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Compare the winter solstice and an ordinary day"><button type="button" data-era="now" aria-pressed="true">Solstice</button><button type="button" data-era="past" aria-pressed="false">Usual day</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var SEA='#8EC5E0',SEAD='#6FAED0',SAND='#EEE3C6',ROE='#E0922E',ROED='#A05A18',FISH='#56636C';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// mullet：Dark back、Silver belly、Two fins（dir=1 頭朝右）
+function mullet(x,y,s,dir){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((dir||1)*s)+' '+f1(s)+')">'+
+  '<path d="M-25 0L-36 -8L-33 1L-36 9Z" fill="'+FISH+'"/>'+
+  '<path d="M-2 -8.5L2 -15L6 -8.2ZM-16 -6L-13 -11.5L-10 -6.8Z" fill="'+FISH+'"/>'+
+  '<path d="M-26 1Q-14 -10 8 -9Q22 -8 28 -1Q22 7 8 8Q-14 10 -26 1Z" fill="#D5DCE0" stroke="#4E5A62" stroke-width="1"/>'+
+  '<path d="M-25 0Q-12 -9.4 8 -8.8Q21 -7.6 27.6 -1.6Q12 -3 -25 0Z" fill="'+FISH+'"/>'+
+  '<path d="M-18 1.5H16M-16 4H12" stroke="#A8B4BA" stroke-width=".8"/>'+
+  '<path d="M10 1L3 5.5L12 4Z" fill="#8A969C"/><circle cx="20.5" cy="-2.2" r="2.4" fill="#fff"/><circle cx="21" cy="-2.2" r="1.3" fill="#2A2020"/>'+
+  '<path d="M25.5 1.2L28 .6" stroke="#4E5A62" stroke-width="1" stroke-linecap="round"/></g>'}
+// mullet roe：扁扁長長、金黃色的一對（veins=還有血絲）
+function roe(x,y,s,rot,veins,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+(rot||0)+') scale('+f1(s)+')">'+
+  '<path d="M-23 0Q-21 -10 0 -10Q21 -10 25 0Q21 10 0 10Q-21 10 -23 0Z" fill="'+(c||ROE)+'" stroke="'+ROED+'" stroke-width="1.3"/>'+
+  '<path d="M-20 0H22" stroke="'+ROED+'" stroke-width="1" opacity=".55"/><ellipse cx="-4" cy="-5" rx="11" ry="2.2" fill="#fff" opacity=".35"/>'+
+  (veins?'<path d="M-18 -4Q-8 -7 4 -5Q12 -4 18 -6M-6 -6L-2 -2M10 -5L14 -1M-16 5Q-4 7 8 5Q14 4 20 6M0 6L4 3" stroke="#B8231C" stroke-width="1.3" fill="none" stroke-linecap="round"/>':'')+'</g>'}
+// 漁船
+function boat(x,y,s,dir){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((dir||1)*s)+' '+f1(s)+')">'+
+  '<path d="M-30 0H32L24 13H-23Z" fill="#F4F0E6" stroke="#5A6A7A" stroke-width="1.3" stroke-linejoin="round"/><path d="M-28 4H30" stroke="#3E6EA8" stroke-width="3"/>'+
+  '<rect x="-8" y="-13" width="18" height="13" fill="#FFF8EC" stroke="#5A6A7A" stroke-width="1.2"/><rect x="-4" y="-10" width="5" height="5" fill="#8EC5E0"/>'+
+  '<path d="M-20 0V-24" stroke="#6A5A4A" stroke-width="1.6"/><path d="M-20 -24L-9 -21L-20 -18Z" fill="#DB2E27"/>'+
+  '<circle cx="24" cy="6" r="2.6" fill="#fff" stroke="#2A2020" stroke-width=".8"/><circle cx="24.6" cy="6" r="1.2" fill="#2A2020"/></g>'}
+// drying rack：一層木板，上面排mullet roe（full=有mullet roe）
+function rack(x,y,s,full){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')">'+
+  '<path d="M-34 0V-22M34 0V-22" stroke="#8A6A4A" stroke-width="3"/><rect x="-40" y="-26" width="80" height="6" rx="1.5" fill="#C8A070" stroke="#8A6A4A" stroke-width="1"/>';
+  if(full)for(var k=0;k<4;k++)h+=roe(-27+k*18,-30,.33,90,false);
+  return h+'</g>'}
+// 從旁邊看的人：c 衣服顏色；hat 斗笠；kid 小朋友比較矮
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  var H=opt.kid?.78:1;
+  h+='<path d="M-4 0V'+f1(-14*H)+'M4 0V'+f1(-14*H)+'" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 '+f1(-13*H)+'Q-10 '+f1(-30*H)+' 0 '+f1(-32*H)+'Q10 '+f1(-30*H)+' 9 '+f1(-13*H)+'Z" fill="'+c+'"/>';
+  if(opt.arm)h+='<path d="M6 '+f1(-26*H)+'L16 '+f1(-34*H)+'" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/><circle cx="17" cy="'+f1(-35*H)+'" r="2.6" fill="#E8B890"/>';
+  h+='<circle cy="'+f1(-39*H)+'" r="7.5" fill="#E8B890"/><circle cx="3" cy="'+f1(-40*H)+'" r="1.1" fill="#2A2020"/>';
+  if(opt.hat)h+='<path d="M-14 '+f1(-42*H)+'L0 '+f1(-54*H)+'L14 '+f1(-42*H)+'Z" fill="#E6CC88" stroke="#A88A48" stroke-width="1"/>';
+  else h+='<path d="M-7 '+f1(-41*H)+'Q-6 '+f1(-48*H)+' 0 '+f1(-47.5*H)+'Q6 '+f1(-48*H)+' 7 '+f1(-41*H)+'" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  return h+'</g>'}
+// fan-shaped salt fields（從天空看）：H 是扇柄的中心，R 半徑，a0～a1 角度（度，0 是右邊、-90 是上面）
+function fan(Hx,Hy,R,a0,a1,op){var h='',n=7,rad=Math.PI/180;
+  function P(a,r){return f1(Hx+Math.cos(a*rad)*r)+' '+f1(Hy+Math.sin(a*rad)*r)}
+  for(var k=0;k<n;k++){var b0=a0+(a1-a0)*k/n,b1=a0+(a1-a0)*(k+1)/n;
+    [[.28,.55],[.55,.78],[.78,1]].forEach(function(rr,j){
+      h+='<path d="M'+P(b0,R*rr[0])+'L'+P(b0,R*rr[1])+'A'+f1(R*rr[1])+' '+f1(R*rr[1])+' 0 0 1 '+P(b1,R*rr[1])+'L'+P(b1,R*rr[0])+'A'+f1(R*rr[0])+' '+f1(R*rr[0])+' 0 0 0 '+P(b0,R*rr[0])+'Z" fill="'+['#9CC8C8','#B6D6CE','#CDE2D6'][(j+k)%3]+'" stroke="#8A7A5A" stroke-width="1.4"/>'})}
+  h+='<path d="M'+P(a0,R*.28)+'A'+f1(R*.28)+' '+f1(R*.28)+' 0 0 1 '+P(a1,R*.28)+'L'+f1(Hx)+' '+f1(Hy)+'Z" fill="#D8C8A0" stroke="#8A7A5A" stroke-width="1.4"/>';
+  h+='<path d="M'+f1(Hx)+' '+f1(Hy)+'L'+P((a0+a1)/2,R*1.02)+'" stroke="#F4ECD8" stroke-width="3"/>';
+  return '<g opacity="'+(op==null?1:op)+'">'+h+'</g>'}
+// Tree of Life：木頭做的裝置藝術（示意）
+function tree(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')" stroke="#7A5A3A" stroke-linecap="round" fill="none">'+
+  '<path d="M0 0V-26M0 -14L-12 -26M0 -18L11 -30M0 -26L-6 -38M0 -26L6 -40M-12 -26L-18 -32M11 -30L17 -34" stroke-width="3"/>'+
+  '<path d="M-8 0H8" stroke-width="2"/></g>'}
+// upside-down jellyfish：從旁邊看，傘朝下躺在水底，觸手朝上
+function jelly(x,y,s){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')">'+
+  '<path d="M-26 0Q-24 16 0 17Q24 16 26 0Z" fill="#E9A0B8" stroke="#B0607A" stroke-width="1.4"/><path d="M-20 3Q0 9 20 3" stroke="#F6D0DC" stroke-width="2" fill="none"/>';
+  for(var k=0;k<8;k++){var a=-80+k*(160/7),r=Math.PI/180*a,tx=Math.sin(r)*24,ty=-Math.cos(r)*20;
+    h+='<path d="M'+f1(tx*.25)+' -1Q'+f1(tx*.6)+' '+f1(ty*.6-4)+' '+f1(tx)+' '+f1(ty)+'" stroke="#C8708C" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="'+f1(tx)+'" cy="'+f1(ty)+'" r="3.4" fill="#F2B8CA" stroke="#B0607A" stroke-width=".8"/>'}
+  return h+'</g>'}
+var ICON={
+  cal:'<rect x="-9" y="-8" width="18" height="18" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M-9 -3H9M-4 -11V-6M4 -11V-6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-3 4L0 7L5 1" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  hand:'<path d="M-6 10V-1L-9 -5M-6 -1V-10M-1 -1V-11M4 -1V-9M8 2V-5M-6 10H6L8 2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  roe:'<path d="M-11 0Q-10 -6 0 -6Q10 -6 11 0Q10 6 0 6Q-10 6 -11 0Z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M-8 0H8" stroke="#fff" stroke-width="1.4"/>',
+  rack:'<circle cx="6" cy="-6" r="4" fill="#fff"/><path d="M-10 9V-1M10 9V-1M-11 -1H11" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-8 -3V-9M-3 -3V-9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
+  fan:'<path d="M0 8L-10 -6A12 12 0 0 1 10 -6Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 8L-4 -9M0 8L4 -9" stroke="#fff" stroke-width="1.5"/>',
+  jelly:'<path d="M-10 6Q-9 -2 0 -2Q9 -2 10 6Z" fill="none" stroke="#fff" stroke-width="2.2" transform="rotate(180 0 2)"/><path d="M-6 -1Q-8 -6 -6 -10M0 -1V-11M6 -1Q8 -6 6 -10" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" transform="translate(0 12)"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E4F0F4" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="170" width="1200" height="60" fill="#6FAED0"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#E4F0F4" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#E4F0F4" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="187" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Jiangjun DistrictQingkunshen。左邊是Taiwan Strait，海邊是Qingshan Port，右邊是聚落，北邊是fan-shaped salt fields，東邊是fish ponds。「Solstice」海上有mullet群、drying rack上有mullet roe；「Usual day」船停在港裡、drying rack是空的
+var STOPS=[{lv:1,n:'Winter sea',x:120,y:300,k:'sea'},{lv:2,n:'Qingshan Port',x:300,y:425,k:'port'},{lv:3,n:'Roe prep',x:455,y:480,k:'work'},{lv:4,n:'Dry the roe',x:600,y:405,k:'dry'},{lv:5,n:'Salt fields',x:430,y:205,k:'fan'},{lv:6,n:'Tree of Life',x:610,y:185,k:'tree'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='sea')return t+mullet(-18,-6,.8,1)+mullet(14,10,.8,1)+mullet(-4,20,.7,1)+'</g>';
+  if(s.k==='port')return t+'<rect x="-34" y="-20" width="68" height="30" fill="#F4F0E6" stroke="#8A7A60" stroke-width="1.2"/><path d="M-38 -20H38L32 -30H-32Z" fill="#5E86B8" stroke="#3E5E88" stroke-width="1"/><rect x="-26" y="-8" width="20" height="14" fill="#5E86B8" opacity=".8"/>'+mullet(14,-2,.45,1)+'</g>';
+  if(s.k==='work')return t+'<rect x="-30" y="-6" width="60" height="8" rx="2" fill="#C8A070" stroke="#8A6A4A" stroke-width="1"/><path d="M-24 2V14M24 2V14" stroke="#8A6A4A" stroke-width="3"/>'+roe(-12,-12,.5,0,true)+roe(14,-12,.5,0,false)+'</g>';
+  if(s.k==='dry')return t+'<circle cx="24" cy="-34" r="9" fill="#F5C040"/>'+rack(0,10,.8,true)+'</g>';
+  if(s.k==='fan')return t+fan(0,22,46,-160,-20)+'</g>';
+  return t+tree(0,14,1.1)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+SAND+'"/>';
+  // Taiwan Strait
+  h+='<path d="M-400 -300H215Q190 120 232 300Q205 480 248 900H-400Z" fill="'+SEA+'"/><path d="M215 -300Q190 120 232 300Q205 480 248 900" stroke="#F8F2E4" stroke-width="6" fill="none"/>';
+  for(var k=0;k<14;k++){var wx=-60+(k%4)*70+(k>>2)*18,wy=40+(k>>2)*140+(k%2)*40;h+='<path d="M'+wx+' '+wy+'q8 -6 16 0t16 0" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>'}
+  // Qingshan Port：防波堤圍起來的港
+  h+='<path d="M222 360H330V470H226" fill="'+SEA+'" stroke="#A89A80" stroke-width="7" stroke-linejoin="round"/><path d="M226 470H330V360" fill="none" stroke="#C8BCA0" stroke-width="7"/>';
+  // fish ponds
+  [[690,250],[760,250],[690,330],[760,330],[690,410],[760,410],[690,490]].forEach(function(p){h+='<rect x="'+(p[0]-30)+'" y="'+(p[1]-32)+'" width="62" height="66" rx="3" fill="'+SEAD+'" opacity=".75" stroke="#C8BCA0" stroke-width="5"/>'});
+  // 聚落：房子
+  var r=rnd(23);[[420,380],[470,380],[520,380],[420,550],[520,550],[560,470],[620,470],[380,300]].forEach(function(p){var w=26+r()*12;h+='<rect x="'+f1(p[0]-w/2)+'" y="'+(p[1]-14)+'" width="'+f1(w)+'" height="22" fill="#F4ECDC" stroke="#B8A888" stroke-width="1"/><path d="M'+f1(p[0]-w/2-3)+' '+(p[1]-14)+'L'+p[0]+' '+(p[1]-24)+'L'+f1(p[0]+w/2+3)+' '+(p[1]-14)+'Z" fill="#C88A6A"/>'});
+  // 路
+  h+='<path d="M330 420H660M455 260V600M455 260Q530 230 610 200" stroke="#F8F2E4" stroke-width="14" fill="none" stroke-linecap="round"/>';
+  // 走過的路
+  h+='<path d="M120 300Q220 380 300 425Q380 470 455 480Q540 470 600 405Q560 300 455 260Q440 230 430 205Q520 180 610 185" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  h+='<g id="past"><g id="frPast"></g><text x="440" y="610" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+SAND+'" stroke-width="4" paint-order="stroke">Ordinary day · Boats in port, empty racks</text></g>';
+  h+='<g id="now"><g id="frNow"></g><text x="440" y="610" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+SAND+'" stroke-width="4" paint-order="stroke">Solstice · Mullet arrive and roe dries on racks</text></g>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||SAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Qingkunshen',560,305,30,'#6C2024');
+  h+=T('Taiwan Strait',90,150,16,'#2E6A8E',SEA);
+  h+=T('fish ponds',725,560,14,'#2E6A8E');
+  h+=T('Jiangjun District',560,326,14,'#8A7A70');
+  h+='<g transform="translate(330 70)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',440,632,12,'#8A7A70');
+  STOPS.forEach(function(s){var bg=s.k==='sea'?SEA:'#FFF8EC';h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+40)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="'+bg+'" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var r=rnd(41),p='',q='';
+  // Solstice：海上一群一群的mullet、出海的漁船、drying rack上有mullet roe
+  for(var k=0;k<11;k++){var x=-30+r()*200,y=60+r()*420;if(Math.abs(x-120)<60&&Math.abs(y-300)<55)continue;q+=mullet(x,y,.5,1)}
+  q+=boat(60,220,.9,1)+boat(150,470,.9,-1);
+  [[520,520],[610,555]].forEach(function(p2){q+=rack(p2[0],p2[1],.6,true)});
+  // Usual day：船停在港裡、drying rack空空的、海上只有一兩尾
+  p+=mullet(40,200,.5,1)+boat(270,400,.7,1)+boat(285,450,.7,-1);
+  [[520,520],[610,555]].forEach(function(p2){p+=rack(p2[0],p2[1],.6,false)});
+  map.querySelector('#frPast').innerHTML=p;
+  map.querySelector('#frNow').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[50,10,660,660],kick:'Mullet Mission',h:'Mullet at the winter solstice',
+   html:'<p>Each winter, <b>mullet</b> swim south to the sea off southwest Taiwan. <b>Qingkunshen</b> in <b>Jiangjun District</b> is on Tainan’s coast.</p><p>A female’s eggs become golden <b>mullet roe</b>, called karasumi. It’s so precious that people call it <b>black gold</b>.</p><p class="task">Join <b>Uncle</b> and <b>Grandma</b> from the winter sea to the harbor, the drying racks and the <b>fan-shaped salt fields</b>. Earn a stamp at each stop!</p>',
+   after:'<p class="note">Compare <b>Solstice and Usual day</b> at the top right.<br>For grown-ups: The Ministry of Agriculture reports declining wild catches. Most females for roe are now farmed in Taiwan. Some roe is imported. The fishing scene is illustrative.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Winter sea',h:'Tear off a page',
+   html:'<p>The northern sea turns cold. <b>Mullet</b> follow the cool water south to <b>lay eggs</b> off southwest Taiwan.</p><p>The most arrive around the <b>winter solstice</b>. It’s one of <b>24 seasonal markers</b>, around <b>December 22</b>.</p><p class="note">For grown-ups: The Ministry describes migration from November to late January with 19–21°C coastal water and a peak about 10 days either side of the solstice. Dates vary by a day or two. Sea and fish are examples.</p>',
+   task:'Uncle’s calendar shows <b>seasonal markers</b>. Hold a page and <b>pull sideways</b>. Watch the fish outside and keep going until the <b>winter solstice</b>!',game:'tear',stamp:['cal','Solstice at last'],
+   win:'Schools of mullet are here! Uncle heads out to fish.',
+   why:['Why around the winter solstice?','Mullet follow <b>19 to 21°C</b> water south to lay eggs. Numbers peak about <b>10 days</b> either side of the solstice.'],
+   q:{t:'Mullet keep their promise to come on time each year. What’s their nickname?',o:['Goldfish','Faithful fish','Flying fish'],a:1,hint:'Think of a fish that keeps its word.',
+      e:'Yes! They’re <b>on time</b> every year. That’s why people call them <b>Faithful fish</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Qingshan Fishing Port',h:'Bid with your fingers',
+   html:'<p>Boats return to <b>Qingshan Port</b> in the afternoon. Fresh fish go straight to an <b>auction</b>. Locals call it <b>calling out for fish</b>.</p><p>In an <b>auction</b>, the <b>highest bidder</b> buys the box. Markets are noisy, so some buyers make bids with <b>hand signs</b>.</p><p class="note">Hold an adult’s hand. Watch for slippery ground, carts and cars.</p><p class="note">For grown-ups: 2016 reporting and Tainan Travel (boats and auctions around 2 pm, catch depends on weather). FoodNEXT reports hand signals at Keelung’s Kanziding market. Their use at Qingshan is unconfirmed. One travel account says visitors need a broker. Finger counts are for play.</p>',
+   task:'Count <b>Uncle’s fingers</b> in the bubble. Hold <b>that many fingers</b> on screen at once. Bid 3 times for the box!',game:'bid',stamp:['hand','Mullet bought'],
+   win:'Sold! The box is Uncle’s.',
+   why:['Why auction fish in the afternoon?','Boats get back then. Selling right away means the fish are at their <b>freshest</b>. They lose freshness as time passes.'],
+   q:{t:'Who gets to buy the box?',o:['The first to arrive','The highest bidder','The oldest buyer'],a:1,hint:'Buyers compete by naming their price.',
+      e:'Yes! The <b>highest</b> bid wins.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Making mullet roe',h:'Lift with two fingers',
+   html:'<p>Grandma takes two golden sacs of <b>eggs</b> from a <b>female mullet</b> for <b>mullet roe</b>. The male has <b>milt</b>, which people eat too.</p><p>The soft sacs <b>tear easily</b>. Washing out blood from tiny vessels is called <b>blood removal</b>. Leftover blood can turn the roe <b>black</b>.</p><p class="note">For grown-ups: Ministry of Agriculture (one pair per female, handle gently). Fisheries Agency (fresh water or weak brine). CommonWealth (darkening from oxidation). CommonHealth (milt). Two fingers are for play.</p>',
+   task:'<b>One finger</b> might tear the roe. Hold it with <b>two fingers</b> and slide slowly to the <b>basin</b> on the right. Wash both pieces! On a computer, drag with the mouse.',game:'carry',stamp:['roe','Roe washed'],
+   win:'Both pieces are clean. All the blood is out!',
+   why:['Why call it black gold?','Each female gives just <b>one pair</b>. The sacs are easy to tear. Rare and hard to make, the finished roe is precious as <b>gold</b>.'],
+   q:{t:'What can the female’s eggs become?',o:['milt','mullet roe','Fish balls'],a:1,hint:'Look at this level’s title.',
+      e:'Yes! They become <b>mullet roe</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Drying the roe',h:'Too sunny? Bring it in!',
+   html:'<p>Rub washed roe with <b>salt</b>, <b>press flat</b> with boards, rinse off the salt, then <b>sun-dry</b> it.</p><p>Use the <b>morning</b> sun. When it gets strong, <b>bring the roe inside</b> for <b>shade drying</b> in moving air. Put it out again in the <b>evening</b>. It takes <b>3 to 5 days</b>.</p><p class="note">For grown-ups: Fisheries Agency guide and Smile Taiwan (salt a little over 10% of roe weight, press between boards, avoid strong sun, about 3 hours each morning and evening with shade between, turn often for 3–5 days). Practices vary. Time is sped up.</p>',
+   task:'Watch the clock. Drag the <b>drying rack</b> into the <b>sun</b> in the <b>morning</b> and <b>evening</b>. Move it <b>under the roof</b> at <b>noon</b> and <b>night</b>. Keep watch all day!',game:'sun',stamp:['rack','One day done'],
+   win:'One day down! A few more and it’ll be ready, says Grandma.',
+   why:['Why not leave it out all day?','<b>Avoid strong sun</b>. Gentle morning and evening sun is best. At noon, use <b>shade drying</b> indoors.'],
+   q:{t:'How long does drying take?',o:['Half a day','3 to 5 days','One month'],a:1,hint:'Read the card again.',
+      e:'Yes! About <b>3 to 5 days</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Fan-shaped salt fields',h:'Draw the salt fields',
+   html:'<p>North of the village are the <b>fan-shaped salt fields</b>. Finished in <b>1977</b>, they were Taiwan’s <b>last newly built</b> salt fields.</p><p>From above the pools spread out like an open <b>fan</b>. <b>Salt making ended</b> here. Now the fields are part of a <b>nationally important wetland</b>.</p><p class="note">For grown-ups: Spectral Codex and Super Taste (Taiyen’s 1977 development on the sandbar and lagoon, layout and closure). National Park Service records place it in the Qigu Salt Fields wetland. Closure accounts differ, so no year is given.</p>',
+   task:'Remember the shape <b>from above</b>. When it fades, start at the <b>center dot</b> and trace the <b>outline</b>!',game:'draw',stamp:['fan','Fan drawn'],
+   win:'It spreads from the center with a <b>curved edge</b>. Just like a fan!',
+   why:['Do they still make salt here?','No. As sea salt production ended, work stopped here too. This <b>nationally important wetland</b> is home to <b>fiddler crabs</b>, mudskippers and more.'],
+   q:{t:'When were Taiwan’s last new salt fields finished?',o:['1877','1977','2017'],a:1,hint:'About 50 years ago.',
+      e:'Yes, in <b>1977</b>!'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Tree of Life',h:'Turn your phone upside down',
+   html:'<p>The wooden <b>Tree of Life</b> stands in the middle. Watch for <b>fiddler crabs</b> along the <b>nature trail</b>.</p><p>In <b>2023</b>, people spotted rare <b>upside-down jellyfish</b> here. They rest in shallow water with tentacles up like pink flowers.</p><p class="note">Look only! Their tentacles can sting and even a touch can hurt their soft bodies.</p><p class="note">For grown-ups: CNA 2023 (Cassiopea sightings and city advice to avoid disturbing these fragile, mildly venomous animals). PTS (algae and sun). NOWnews (restored central path, artwork and trail). Park outside and walk in. Don’t litter or park illegally when visiting the blue glow at night. Sightings vary.</p>',
+   task:'These jellyfish rest <b>upside down</b>. Tap Pick up, then <b>turn your phone upside down</b>. Take a look and turn it back!',game:'flip',stamp:['jelly','Jellyfish spotted'],
+   win:'There it is! Now it looks like an ordinary jellyfish. It usually rests <b>upside down</b> on the bottom.',
+   why:['Why lie upside down?','Tiny <b>partner algae</b> live in the tentacles. They need <b>sunlight</b> to grow. Tentacles pointing up give them light!'],
+   q:{t:'What if you spot one in the wetland?',o:['Touch it','Look without touching','Take it home'],a:1,hint:'Tentacles can sting. The body is fragile.',
+      e:'Yes! Look but <b>don’t touch</b>. Let it live here in peace.'}},
+  {cam:[50,10,660,660],kick:'Mission complete',h:'Mullet at the winter solstice',
+   html:'<p>You waited for the solstice, bid for fish, washed roe with two fingers, watched the rack, drew a fan and turned the jellyfish over on screen. Come to Qingkunshen in winter to see how <b>black gold</b> is made!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的Center ---------- */
+var W_SEA='#CFE6EC',W_LAND='#F1E6CC',W_SKY='#DFF3F8';
+var WORDS={
+  'mullet':['A fish with a dark gray back and silvery belly. Each winter it swims south to lay eggs off southwest Taiwan.',mullet(0,0,1),W_SEA],
+  'mullet roe':['A pair of flat golden strips made from mullet eggs. A treasure called <b>black gold</b>.',roe(0,0,1),W_LAND],
+  'black gold':['A nickname for <b>mullet roe</b>. It’s scarce and hard to make, so people treasure it like gold.',roe(0,0,1),W_LAND],
+  'lay eggs':['What mother fish do to start a new generation. Mullet swim to southwest Taiwan to do this.',mullet(-6,-6,.8)+'<g fill="#F2B632">'+[[14,8],[20,12],[17,16],[24,8],[22,18]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.4"/>'}).join('')+'</g>',W_SEA],
+  'winter solstice':['One of <b>24 seasonal markers</b>, around Dec 22. It brings the longest night and lots of mullet.','<rect x="-24" y="-28" width="48" height="56" rx="4" fill="#fff" stroke="#BD9558" stroke-width="2"/><rect x="-24" y="-28" width="48" height="14" rx="4" fill="#DB2E27"/><text y="12" font-size="20" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,serif">winter solstice</text>',W_LAND],
+  'Faithful fish':['Mullet arrive on time each year around the winter solstice, like keeping a promise.',mullet(0,0,1),W_SEA],
+  'calling out for fish':['The local name for a fish auction. The highest bidder buys the box.','<rect x="-30" y="0" width="60" height="22" fill="#5E9AC8" stroke="#2E5A88" stroke-width="1.4"/>'+mullet(-10,8,.4)+mullet(12,10,.4,-1)+'<path d="M-6 -30V-12M2 -30V-12M10 -26V-12M-14 -24V-12" stroke="#E8B898" stroke-width="5" stroke-linecap="round"/>',W_LAND],
+  'auction':['Buyers offer prices. Whoever offers most can buy the fish.',mullet(0,0,.8)+'<text y="-16" font-size="14" font-weight="900" fill="#DB2E27" text-anchor="middle">$$$</text>',W_LAND],
+  'milt':['The soft roe of a male mullet. People eat it too.','<path d="M-26 -6Q0 -16 26 -6Q30 0 26 6Q0 16 -26 6Q-30 0 -26 -6Z" fill="#F4ECE0" stroke="#C8B8A0" stroke-width="1.4"/>',W_LAND],
+  'blood removal':['First, wash blood from tiny vessels so the roe won’t turn black.','<ellipse cx="0" cy="8" rx="38" ry="14" fill="#A9CFD8" stroke="#7E9DAA" stroke-width="2"/>'+roe(0,4,.7),W_LAND],
+  'shade drying':['Drying in a cool breeze away from strong sunshine.','<path d="M-36 -10L0 -30L36 -10Z" fill="#8A6A4A"/><rect x="-30" y="-10" width="60" height="6" fill="#6A4A30"/>'+rack(0,16,.8,true),W_LAND],
+  'drying rack':['A rack with a wooden board where the roe dries.',rack(0,0,1,true),W_SKY],
+  'fan-shaped salt fields':['Jiangjun’s 1977 salt fields spread out like a fan when seen from above.',fan(0,30,60,200,340,{}),W_LAND],
+  'fiddler crabs':['Little crabs on muddy shores. Males have one giant claw.','<ellipse cx="0" cy="6" rx="16" ry="10" fill="#C86A3A"/><path d="M14 2Q30 -10 32 -24Q22 -24 18 -10" fill="#E8C060" stroke="#B8902E" stroke-width="1.4"/><path d="M-14 2Q-20 -4 -22 -10" stroke="#C86A3A" stroke-width="3" stroke-linecap="round"/><path d="M-12 12L-24 20M-6 14L-14 24M6 14L12 24M12 12L22 20" stroke="#A85A2A" stroke-width="2.4" stroke-linecap="round"/><circle cx="-5" cy="-4" r="2" fill="#2A2020"/><circle cx="5" cy="-4" r="2" fill="#2A2020"/>',W_LAND],
+  'Tree of Life':['A large wooden sculpture in the middle of the salt fields.',tree(0,0,1),W_SKY],
+  'upside-down jellyfish':['Unusual jellyfish that rest with tentacles up like a flower in shallow water.',jelly(0,0,1),W_SEA],
+  'partner algae':['Tiny algae living in the jellyfish’s tentacles. They help each other.',jelly(0,0,1),W_SEA]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Qingshan Port","Qingshan Fishing Port, Jiangjun"]],"2":[["Qingshan Port","Qingshan Fishing Port, Jiangjun"]],"5":[["Qingkunshen Fan-shaped Salt Fields","Qingkunshen Fan-shaped Salt Fields"]],"6":[["Qingkunshen Salt Fields (Tree of Life)","Tree of Life Qingkunshen Fan-shaped Salt Fields"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0，記形狀、等感應器不能這樣）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+// 同時按在畫面上的手指（多指用；drag() 一次只管一根）
+function fingers(svg,fn){var P={};svg.style.touchAction='none';
+  function list(){return Object.keys(P).map(function(k){return P[k]})}
+  svg.addEventListener('pointerdown',function(e){try{svg.setPointerCapture(e.pointerId)}catch(_){}P[e.pointerId]=toSvg(svg,e);P[e.pointerId].mouse=e.pointerType==='mouse';fn('down',list(),e)});
+  svg.addEventListener('pointermove',function(e){if(!P[e.pointerId])return;var q=toSvg(svg,e);q.mouse=P[e.pointerId].mouse;P[e.pointerId]=q;fn('move',list(),e)});
+  ['pointerup','pointercancel'].forEach(function(t){svg.addEventListener(t,function(e){if(!P[e.pointerId])return;delete P[e.pointerId];fn('up',list(),e)})});
+  return function(){P={}}}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-mullet';
+var NOTE='For grown-ups: Qingkunshen is on Jiangjun’s coast. Wild catches have declined. Most females are farmed locally and some roe is imported. Fishing is illustrated. Auctions depend on weather and catch. Park outside the salt fields, stay on the trail and leave animals alone.<br>Sources: Ministry of Agriculture (Nov–Jan migration in 19–21°C water, 10-day peak around solstice, nicknames, one pair and farmed supply). The Storm Media (decline and imports). 2016 reports and Tainan Travel (2 pm auction). FoodNEXT (Keelung hand signals). Fisheries Agency and Smile Taiwan (wash, salt, press, 3 hours of morning sun, shade and evening sun for 3–5 days). CommonWealth (darkening), CommonHealth (milt), Spectral Codex and Super Taste (1977 fields), National Park Service (Qigu wetland), CNA 2023 (fragile jellyfish and mild sting), PTS (algae) and NOWnews (path and artwork). Hand signs and visitor bidding at Qingshan still need confirmation. Map not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var art=mullet(160,108,3.2,1);
+    setScene(idCard('mullet','Mullet swim south in winter',art,[['Dark back',70,62,124,82],['Two fins',236,58,166,64],['Silver belly',224,160,190,128]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：按住日曆往旁邊撕，一頁一頁撕到winter solstice，窗外的mullet越來越多 */
+  tear:function(area,i,l){
+    var PG=[['Winter starts','~ Nov 7'],['Light Snow','~ Nov 22'],['Heavy Snow','~ Dec 7'],['Solstice','~ Dec 22']],FN=[1,3,6,12];
+    var n=0,hold=false,p0=null,dx=0,done=false,falling=null,warned=0;
+    var CX=70,CY=40,CW=96,CH=120;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2E6D2"><rect x="-400" y="176" width="1200" height="60" fill="#C8A878"/>'+
+      '<defs><clipPath id="win"><rect x="150" y="24" width="160" height="132" rx="6"/></clipPath></defs>'+
+      '<rect x="150" y="24" width="160" height="132" rx="6" fill="'+SEA+'"/><g clip-path="url(#win)"><path d="M262 156Q268 110 296 84Q310 70 330 60V160Z" fill="#E6D8B0"/><text x="300" y="148" font-size="13" font-weight="700" fill="#6C2024" text-anchor="end">Taiwan</text><g id="fish"></g></g>'+
+      '<rect x="150" y="24" width="160" height="132" rx="6" fill="none" stroke="#8A6A4A" stroke-width="5"/><path d="M230 24V156" stroke="#8A6A4A" stroke-width="3"/>'+
+      '<text x="230" y="172" font-size="13" fill="#5A4E48" text-anchor="middle">Sea view</text>'+
+      '<circle cx="'+(CX)+'" cy="'+(CY-10)+'" r="3.5" fill="#5A4E48"/><g id="cal"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cal=svg.querySelector('#cal'),fg=svg.querySelector('#fish');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function page(k,extra){var p=PG[k],last=k===3;return '<g'+(extra||'')+'><rect x="'+(CX-CW/2)+'" y="'+CY+'" width="'+CW+'" height="'+CH+'" rx="3" fill="#FFFDF7" stroke="#B8A888" stroke-width="1.2"/>'+
+      '<rect x="'+(CX-CW/2)+'" y="'+CY+'" width="'+CW+'" height="24" rx="3" fill="#DB2E27"/><text x="'+CX+'" y="'+(CY+17)+'" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Season</text>'+
+      '<text x="'+CX+'" y="'+(CY+72)+'" font-size="13" font-weight="900" fill="'+(last?'#DB2E27':'#2A2020')+'" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">'+p[0]+'</text>'+
+      '<text x="'+CX+'" y="'+(CY+100)+'" font-size="13" fill="#5A4E48" text-anchor="middle">'+p[1]+'</text></g>'}
+    function draw(){var h='';
+      if(n<3)h+=page(n+1);
+      var ang=clamp(dx*.35,-40,40),org=dx<0?(CX+CW/2)+' '+CY:(CX-CW/2)+' '+CY;
+      h+=page(n,' transform="rotate('+f1(ang)+' '+org+')"');
+      if(falling)h+=page(falling.k,' transform="translate('+f1(falling.x)+' '+f1(falling.y)+') rotate('+f1(falling.r)+' '+CX+' '+(CY+CH/2)+')" opacity="'+f1(Math.max(0,1-falling.t))+'"');
+      if(!done&&!hold&&!falling)h+='<path d="M'+(CX+CW/2+8)+' '+(CY+CH/2)+'h18m-6 -6l6 6l-6 6" stroke="#DB2E27" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+      cal.innerHTML=h;bar.style.width=(done?100:n/3*90)+'%'}
+    // 窗外的mullet：從北邊（上面）往南游
+    var F=[];for(var k=0;k<12;k++)F.push({x:160+((k*37)%90),y:20+((k*53)%130),v:10+(k%4)*4});
+    anim(function(dt){var h='',m=FN[n];
+      F.forEach(function(f,k){if(k>=m)return;f.y+=f.v*dt;f.x+=f.v*dt*.35;if(f.y>160){f.y=18;f.x=156+((k*37+f.v*7)%80)}h+=mullet(f.x,f.y,.42,1).replace('scale(','rotate(35) scale(')});
+      if(n===3)h+=boat(196,130,.6,1);
+      fg.innerHTML=h;
+      if(falling){falling.t+=dt*1.6;falling.x+=falling.vx*dt;falling.y+=120*dt*falling.t;falling.r+=falling.vr*dt;if(falling.t>=1)falling=null;draw()}});
+    draw();
+    function rip(dir){var k=n;falling={k:k,x:0,y:0,r:dir*20,t:0,vx:dir*140,vr:dir*90};n++;dx=0;hold=false;draw();
+      if(n<3)say(msg,'Page off! It’s <b>'+PG[n][0]+'</b>. More fish! Tear off another page.');
+      else{done=true;draw();lvDone(area,i,l,msg,'The <b>winter solstice</b>!')}}
+    drag(svg,function(t,p){
+      if(done)return;
+      var inCal=p.x>CX-CW/2-6&&p.x<CX+CW/2+6&&p.y>CY-6&&p.y<CY+CH+6;
+      if(t==='down'){if(inCal){hold=true;p0=p;dx=0}else say(msg,'Hold the <b>calendar</b> on the left and pull sideways.',1);return}
+      if(t==='move'&&hold){dx=p.x-p0.x;
+        if(Math.abs(p.y-p0.y)>40&&Math.abs(dx)<20&&!warned){warned=1;say(msg,'Pull <b>sideways</b>, left or right.',1)}
+        if(Math.abs(dx)>70){rip(dx>0?1:-1);return}
+        draw();return}
+      if(t==='up'&&hold){hold=false;if(Math.abs(dx)>45)rip(dx>0?1:-1);else{dx=0;draw();say(msg,'Pull <b>a bit farther</b> sideways.',1)}}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Calendar. Enter tears off one page.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!falling){e.preventDefault();rip(1)}});
+    later(function(){if(!done&&n===0)say(msg,'Hold a <b>calendar</b> page and pull sideways.')},8000);
+  },
+
+  /* 第 2 關：看Uncle比幾根手指，用一樣多的手指一起按住畫面（多指同按；電腦點數字） */
+  bid:function(area,i,l){
+    var T=[1,2,3],r=0,cnt=0,holdT=0,done=false,busy=false,useBtn=false,stuck=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8EEF0"><rect x="-400" y="150" width="1200" height="80" fill="#B8C4C8"/>'+
+      '<path d="M-400 158H800" stroke="#A0AEB2" stroke-width="1"/>'+
+      '<rect x="20" y="20" width="280" height="8" fill="#8A9AA0"/><path d="M30 28V150M290 28V150" stroke="#8A9AA0" stroke-width="4"/>'+
+      '<g id="box"></g>'+person(48,156,1,'#5E86B8',{hat:true,arm:true})+person(276,156,1,'#8A6A9A',{dir:-1})+
+      '<text x="276" y="176" font-size="13" fill="#5A4E48" text-anchor="middle">Others</text><text x="48" y="176" font-size="13" fill="#5A4E48" text-anchor="middle">Uncle</text>'+
+      '<g id="dyn"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),dyn=svg.querySelector('#dyn'),box=svg.querySelector('#box');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var alt=el('<p class="alt-row" hidden>Tap:<button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button></p>').firstChild;area.appendChild(alt);
+    var more=el('<p><button type="button" class="link-btn">Try tapping a number</button></p>').firstChild;area.appendChild(more);
+    more.querySelector('button').addEventListener('click',function(){showAlt()});
+    function showAlt(){useBtn=true;alt.hidden=false;more.hidden=true;into(alt)}
+    if(!(navigator.maxTouchPoints>1))showAlt();
+    [].forEach.call(alt.querySelectorAll('button'),function(b){b.addEventListener('click',function(){if(done||busy)return;var v=+b.textContent;if(v===T[r])ok();else say(msg,'He’s showing <b>'+T[r]+'</b>. Count again.',1)})});
+    function hand(n,x,y){var h='<g transform="translate('+x+' '+y+')"><path d="M-12 22Q-14 6 -10 0H10Q14 6 12 22Z" fill="#E8B890" stroke="#A87850" stroke-width="1.2"/>';
+      for(var k=0;k<5;k++){var fx=-9+k*4.6,up=k>=1&&k<=n;if(n===5&&k===0)up=true;
+        if(k===0)h+='<path d="M-10 6L-17 '+(up?-4:4)+'" stroke="#E8B890" stroke-width="5" stroke-linecap="round"/>';
+        else h+='<path d="M'+f1(fx)+' 1V'+(up?-16:-3)+'" stroke="#E8B890" stroke-width="4.4" stroke-linecap="round"/><path d="M'+f1(fx)+' 1V'+(up?-16:-3)+'" stroke="#A87850" stroke-width="5.6" stroke-linecap="round" opacity=".25"/>'}
+      return h+'</g>'}
+    function draw(){var need=T[Math.min(r,2)],h='';
+      box.innerHTML='<rect x="104" y="96" width="112" height="54" rx="4" fill="#5E86B8" stroke="#3E5E88" stroke-width="1.6"/><rect x="110" y="102" width="100" height="18" fill="#A8C4E0"/>'+mullet(132,112,.5,1)+mullet(170,114,.5,-1)+mullet(192,110,.45,1)+
+        '<text x="160" y="140" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Mullet</text>';
+      if(!done){h+='<g transform="translate(96 54)"><path d="M-34 -30H34V18H-10L-22 30L-18 18H-34Z" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/>'+hand(need,-12,-4)+
+          '<text x="20" y="4" font-size="22" font-weight="900" fill="#DB2E27" text-anchor="middle">'+need+'</text></g>';
+        h+='<g transform="translate(232 54)"><circle r="22" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/>'+
+          (holdT>0?'<circle r="22" fill="none" stroke="#3F6B2E" stroke-width="5" stroke-dasharray="'+f1(138*Math.min(1,holdT/.8))+' 200" transform="rotate(-90)"/>':'')+
+          '<text y="-4" font-size="12" fill="#5A4E48" text-anchor="middle">Held</text><text y="15" font-size="18" font-weight="900" fill="'+(cnt===need?'#3F6B2E':'#2A2020')+'" text-anchor="middle">'+cnt+'</text></g>'}
+      else h+='<g transform="translate(160 62)"><rect x="-46" y="-22" width="92" height="40" rx="20" fill="#DB2E27"/><text y="7" font-size="22" font-weight="900" fill="#fff" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">Sold</text></g>';
+      dyn.innerHTML=h;bar.style.width=(done?100:r/3*90)+'%'}
+    draw();
+    function ok(){busy=true;holdT=0;r++;draw();
+      if(r>=3){done=true;draw();lvDone(area,i,l,msg,'Highest bid!');return}
+      say(msg,'Bid placed! <b>Someone else</b> offered more. Try again.');
+      later(function(){busy=false;draw();say(msg,'Count <b>how many</b> fingers he shows now.')},1100)}
+    fingers(svg,function(t,list){if(done)return;cnt=list.length;if(busy){draw();return}
+      if(t==='down'&&list.length===1&&list[0].mouse&&!useBtn)showAlt();
+      if(cnt>T[r]){say(msg,'Too many! He’s showing <b>'+T[r]+'</b>.',1)}
+      draw()});
+    anim(function(dt){if(done||busy)return;
+      if(cnt===T[r]&&cnt>0){holdT+=dt;if(holdT>=.8)ok();else draw()}
+      else{if(holdT>0){holdT=0;draw()}
+        stuck+=dt;if(stuck>14&&!useBtn){stuck=0;more.querySelector('button').classList.add('hi');say(msg,'Try <b>tapping a number</b> below instead.')}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Auction. Enter bids.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!busy){e.preventDefault();ok()}});
+    later(function(){if(!done&&r===0&&cnt===0)say(msg,'He shows <b>1</b>. Hold <b>1 finger</b> down until the circle fills.')},7000);
+  },
+
+  /* 第 3 關：兩根手指一起按住魚卵，托到Basin裡洗（一根手指拖會破；滑鼠可以直接拖） */
+  carry:function(area,i,l){
+    var B={x:244,y:118},R=[{x:62,y:92,in:false,c:0},{x:62,y:146,in:false,c:0}],cur=null,off=null,done=false,warned=0,crack=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EFE6D6"><rect x="-400" y="172" width="1200" height="60" fill="#B89A70"/>'+
+      '<rect x="14" y="60" width="104" height="112" rx="6" fill="#D8DCDE" stroke="#8A969C" stroke-width="1.4"/><text x="66" y="54" font-size="13" fill="#5A4E48" text-anchor="middle">Plate</text>'+
+      '<ellipse cx="'+B.x+'" cy="'+(B.y+4)+'" rx="62" ry="38" fill="#7EA0B8"/><ellipse cx="'+B.x+'" cy="'+B.y+'" rx="58" ry="34" fill="#B8DCEC" stroke="#5E86A8" stroke-width="2"/><path d="M206 108q8 -5 16 0t16 0M246 128q8 -5 16 0t16 0" stroke="#fff" stroke-width="1.6" fill="none"/>'+
+      '<text x="'+B.x+'" y="74" font-size="13" fill="#5A4E48" text-anchor="middle">Basin</text><g id="ro"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ro=svg.querySelector('#ro');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(fp){var h='';
+      R.forEach(function(q,k){var wob=(q===cur&&crack>0)?Math.sin(crack*40)*3:0;h+=roe(q.x+wob,q.y,1.15,0,q.c<1,null).replace('<g ','<g opacity="'+(q.in?.92:1)+'" ');
+        if(q.in&&q.c<1)h+='<path d="M'+(q.x-26)+' '+(q.y-12)+'q4 -6 8 0M'+(q.x+16)+' '+(q.y-12)+'q4 -6 8 0" stroke="#C0392B" stroke-width="1.4" fill="none" opacity="'+f1(1-q.c)+'"/>'});
+      (fp||[]).forEach(function(p){h+='<circle cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" r="9" fill="#fff" opacity=".55" stroke="#DB2E27" stroke-width="1.5"/>'});
+      ro.innerHTML=h;bar.style.width=(done?100:R.filter(function(q){return q.in}).length/2*90)+'%'}
+    draw();
+    function hit(p){for(var k=0;k<R.length;k++){var q=R[k];if(!q.in&&Math.abs(p.x-q.x)<34&&Math.abs(p.y-q.y)<18)return q}return null}
+    function wash(q){q.in=true;cur=null;var t=0;
+      anim(function(dt){t+=dt;q.c=Math.min(1,t/1.2);draw();if(q.c>=1)return false});
+      if(R.every(function(x){return x.in})){done=true;later(function(){draw();lvDone(area,i,l,msg,'Washed!')},1300)}
+      else say(msg,'Blood washed away! Lift <b>the other one</b>.')}
+    function place(q){q.x=clamp(q.x,40,290);q.y=clamp(q.y,40,160);if(dist(q,B)<46){q.x=B.x+(R.indexOf(q)?18:-18);q.y=B.y+(R.indexOf(q)?10:-8);wash(q)}}
+    fingers(svg,function(t,L,e){if(done)return;
+      var mouse=L.length&&L[0].mouse||(e&&e.pointerType==='mouse');
+      if(t==='down'){
+        if(L.length===1){var q=hit(L[0]);if(!q){say(msg,'Hold the <b>roe</b> on the left plate.',1);return}cur=q;off={x:q.x-L[0].x,y:q.y-L[0].y};crack=0;
+          if(!mouse)say(msg,'Add a <b>second finger</b> and lift together.');}
+        else if(L.length===2&&cur){var c={x:(L[0].x+L[1].x)/2,y:(L[0].y+L[1].y)/2};off={x:cur.x-c.x,y:cur.y-c.y};crack=0}
+        draw(L);return}
+      if(t==='move'&&cur){
+        if(L.length>=2){var c2={x:(L[0].x+L[1].x)/2,y:(L[0].y+L[1].y)/2};
+          if(dist(L[0],L[1])>110){say(msg,'<b>Too far apart</b>. Move fingers closer.',1);draw(L);return}
+          cur.x=c2.x+off.x;cur.y=c2.y+off.y;crack=0;draw(L);return}
+        if(mouse){cur.x=L[0].x+off.x;cur.y=L[0].y+off.y;draw(L);return}
+        // 一根手指拖：魚卵會抖，快要破
+        crack+=.05;if(crack>.12&&warned<3){warned++;say(msg,'Careful! <b>One finger</b> might tear it. Use <b>two fingers</b>.',1)}
+        draw(L);return}
+      if(t==='up'){
+        if(cur&&L.length===0){var q2=cur;place(q2);if(!q2.in)cur=null;crack=0}
+        else if(cur&&L.length===1){var q3=cur;off={x:q3.x-L[0].x,y:q3.y-L[0].y};if(dist(q3,B)<46){place(q3)}}
+        draw(L)}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Plate and basin. Enter moves the roe.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var q=R.filter(function(x){return !x.in})[0];if(q){q.x=B.x;q.y=B.y;place(q)}}});
+    later(function(){if(!done&&R.every(function(q){return !q.in}))say(msg,'Put two fingers on the <b>roe</b> and slide together to the <b>basin</b>.')},9000);
+  },
+
+  /* 第 4 關：時間自己走，Morning、Evening把drying rack拖到Sun，Noon、Night拖回Shade */
+  sun:function(area,i,l){
+    var SH=96,OUT=220,rx=60,t=0,hold=false,off=0,done=false,wrong=0,paused=false,last=-1,DAY=22;
+    // 一天分四段：0 Morning（曬）、1 Noon（收）、2 Evening（曬）、3 Night（收）
+    var PH=[[0,.3,'Morning',1],[.3,.6,'Noon',0],[.6,.84,'Evening',1],[.84,1,'Night',0]];
+    function ph(){for(var k=0;k<4;k++)if(t<PH[k][1])return k;return 3}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEFF6"><g id="sky"></g><rect x="-400" y="160" width="1200" height="80" fill="#D8C8A4"/>'+
+      '<rect x="-60" y="30" width="96" height="130" fill="#F4ECDC" stroke="#B8A888" stroke-width="1.4"/><path d="M-60 30H128L120 46H-60Z" fill="#C88A6A" stroke="#8A5A40" stroke-width="1.2"/><path d="M126 46V160" stroke="#8A5A40" stroke-width="3"/>'+
+      '<path d="M-60 46H120L136 160H-60Z" fill="#5A4E48" opacity=".14"/><text x="58" y="62" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">Shade</text><text x="'+OUT+'" y="182" font-size="13" font-weight="700" fill="#8A5A20" text-anchor="middle">Sun</text>'+
+      '<g id="rk"></g><g id="clk"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sky=svg.querySelector('#sky'),rk=svg.querySelector('#rk'),clk=svg.querySelector('#clk');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var k=ph(),night=k===3,a=Math.PI*(.92-.84*Math.min(1,t/.9)),sx=222+Math.cos(a)*88,sy=150-Math.sin(a)*100,strong=k===1;
+      sky.innerHTML='<rect x="-400" y="-100" width="1200" height="260" fill="'+(night?'#3A4A6A':k===2?'#F6D6B0':'#DCEFF6')+'"/>'+
+        (night?'<circle cx="250" cy="40" r="12" fill="#F4ECC0"/><circle cx="256" cy="36" r="11" fill="#3A4A6A"/>':
+        '<circle cx="'+f1(sx)+'" cy="'+f1(sy)+'" r="'+(strong?22:16)+'" fill="'+(strong?'#F5A020':'#F7C948')+'" opacity=".3"/><circle cx="'+f1(sx)+'" cy="'+f1(sy)+'" r="'+(strong?15:12)+'" fill="'+(strong?'#F5A020':'#F7C948')+'"/>'+
+        (strong?'<text x="'+f1(sx)+'" y="'+f1(sy+34)+'" font-size="13" font-weight="700" fill="#B8231C" text-anchor="middle" stroke="#DCEFF6" stroke-width="3" paint-order="stroke">Too hot</text>':''));
+      var out=rx>(SH+OUT)/2;
+      rk.innerHTML='<g transform="translate('+f1(rx)+' 160)">'+rack(0,-10,1.3,true)+'<circle cx="-36" cy="-6" r="5" fill="#5A4E48"/><circle cx="36" cy="-6" r="5" fill="#5A4E48"/>'+
+        (!hold&&!done?'<path d="M-62 -40h-10m4 -5l-5 5l5 5M62 -40h10m-4 -5l5 5l-5 5" stroke="#DB2E27" stroke-width="2.2" fill="none" stroke-linecap="round"/>':'')+'</g>';
+      clk.innerHTML='<g transform="translate(150 18)"><rect x="-40" y="-14" width="80" height="26" rx="13" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.4"/><text y="5" font-size="15" font-weight="700" fill="#2A2020" text-anchor="middle">'+PH[k][2]+(paused?' ⏸':'')+'</text></g>';
+      bar.style.width=(done?100:t*95)+'%';
+      return out}
+    function isOut(){return rx>(SH+OUT)/2}
+    draw();
+    anim(function(dt){if(done)return false;var k=ph(),want=PH[k][3];
+      if(k!==last){last=k;wrong=0;paused=false;
+        say(msg,['<b>Morning</b>! Drag the rack into the <b>sun</b>.','<b>Noon</b>! Too hot. Move it <b>under the roof</b>.','<b>Evening</b>! Back out to <b>dry</b>.','<b>Night</b>! Bring it <b>under the roof</b>.'][k])}
+      if((isOut()?1:0)!==want&&!hold){wrong+=dt;if(wrong>(t<.05?4:1.6)&&!paused){paused=true;draw();say(msg,want?'It’s <b>'+PH[k][2]+'</b>. Move into the <b>sun</b>. Time will wait.':'It’s <b>'+PH[k][2]+'</b>. Move into the <b>shade</b>. Time will wait.',1)}}
+      else{wrong=0;if(paused){paused=false;say(msg,'Right! Time moves on.')}}
+      if(!paused){t+=dt/DAY;if(t>=1){t=1;if(!isOut()){done=true;draw();lvDone(area,i,l,msg,'One day done!');return false}t=.999}}
+      draw()});
+    drag(svg,function(t2,p){if(done)return;
+      if(t2==='down'){if(Math.abs(p.x-rx)<52&&p.y>100){hold=true;off=rx-p.x}else say(msg,'Drag the <b>drying rack</b> sideways.',1);return}
+      if(t2==='move'&&hold){rx=clamp(p.x+off,SH-36,OUT+40);draw();return}
+      if(t2==='up'&&hold){hold=false;rx=isOut()?OUT:SH-36;draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Rack. Enter moves it in or out.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();rx=isOut()?SH-36:OUT;draw()}});
+  },
+
+  /* 第 5 關：看一眼fan-shaped salt fields，記住形狀，再從Center的點畫出外框 */
+  draw:function(area,i,l){
+    var H={x:160,y:170},RR=140,A0=-160,A1=-20,pts=[],hold=false,done=false,phase=0,fails=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6DCC0"><rect x="-400" y="176" width="1200" height="60" fill="#E6DCC0"/>'+
+      '<path d="M-400 -100H20Q4 80 14 260H-400Z" fill="'+SEA+'"/><g id="fanG"></g><g id="ln"></g>'+
+      '<circle cx="'+H.x+'" cy="'+H.y+'" r="6" fill="#DB2E27"/><text x="'+(H.x+10)+'" y="'+(H.y+4)+'" font-size="13" font-weight="700" fill="#6C2024" stroke="#E6DCC0" stroke-width="3" paint-order="stroke">Center</text><g id="lb"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fg=svg.querySelector('#fanG'),ln=svg.querySelector('#ln'),lb=svg.querySelector('#lb');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function show(ms){phase=0;fg.innerHTML=fan(H.x,H.y,RR,A0,A1);lb.innerHTML='<text x="160" y="18" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#E6DCC0" stroke-width="3" paint-order="stroke">View from above · Remember it!</text>';ln.innerHTML='';
+      say(msg,'Remember the <b>shape</b>…');
+      wait(function(){fg.innerHTML=fan(H.x,H.y,RR,A0,A1,.06);lb.innerHTML='';phase=1;say(msg,'Gone! Draw the <b>outline</b> from the <b>red center dot</b>.')},ms)}
+    function drawLn(){ln.innerHTML=pts.length>1?'<path d="M'+pts.map(function(p){return f1(p.x)+' '+f1(p.y)}).join('L')+'" stroke="#DB2E27" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':''}
+    function judge(){var rad=Math.PI/180,bins=[0,0,0,0,0],nearH=false,side=[0,0];
+      pts.forEach(function(p){var dx=p.x-H.x,dy=p.y-H.y,r=Math.hypot(dx,dy),a=Math.atan2(dy,dx)/rad;
+        if(r<RR*.32)nearH=true;
+        if(r>RR*.62&&r<RR*1.3&&a>A0-12&&a<A1+12){var b=clamp(Math.floor((a-A0)/((A1-A0)/5)),0,4);bins[b]=1}
+        if(r>RR*.3&&r<RR*.9){if(a<A0+25&&a>A0-25)side[0]=1;if(a>A1-25&&a<A1+25)side[1]=1}});
+      var arc=bins.reduce(function(a,b){return a+b},0);
+      return {ok:nearH&&arc>=4&&(side[0]||side[1]),arc:arc,nearH:nearH}}
+    show(3200);bar.style.width='10%';
+    drag(svg,function(t,p){if(done||phase!==1)return;
+      if(t==='down'){hold=true;pts=[p];drawLn();return}
+      if(t==='move'&&hold){var q=pts[pts.length-1];if(dist(p,q)>3){pts.push(p);drawLn();bar.style.width=Math.min(80,10+pts.length/2)+'%'}return}
+      if(t==='up'&&hold){hold=false;if(pts.length<8){say(msg,'Trace in <b>one stroke</b>.',1);pts=[];drawLn();return}
+        var j=judge();
+        if(j.ok){done=true;fg.innerHTML=fan(H.x,H.y,RR,A0,A1,.85);bar.style.width='100%';lvDone(area,i,l,msg,'Great shape!')}
+        else{fails++;say(msg,(!j.nearH?'Start at the <b>red dot</b>, spread out and return to the dot.':'Trace the full <b>curved edge</b> from left to right.')+(fails>=2?' Look again.':''),1);
+          if(fails>=2){fails=0;later(function(){show(2600)},1600)}else later(function(){pts=[];drawLn()},1200)}}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Salt fields. Enter draws the outline.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();done=true;fg.innerHTML=fan(H.x,H.y,RR,A0,A1,.85);lvDone(area,i,l,msg,'Drawn!')}});
+  },
+
+  /* 第 6 關：把手機上下倒過來看upside-down jellyfish（不能轉的手機，改用手指繞半圈轉畫面） */
+  flip:function(area,i,l){
+    var done=false,phase=0,upT=0,got=false,ang=0,hold=false,a0=0,base=0,mode='';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEFF6"><g id="all">'+
+      '<rect x="-400" y="70" width="1200" height="200" fill="#A8D4E4"/><path d="M-400 70H800" stroke="#fff" stroke-width="2"/>'+tree(66,70,1.4)+
+      '<rect x="-400" y="160" width="1200" height="80" fill="#E6D8B0"/><path d="M-400 162q20 -4 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" stroke="#C8B488" stroke-width="2" fill="none"/>'+
+      jelly(160,146,1.6)+jelly(250,152,.9)+
+      '<g transform="translate(70 168)"><ellipse rx="9" ry="6" fill="#C8463A"/><path d="M-7 -3L-13 -10M7 -3L13 -12" stroke="#C8463A" stroke-width="3" stroke-linecap="round"/><ellipse cx="13" cy="-13" rx="6" ry="4" fill="#E8A040"/></g>'+
+      '</g><text id="tip" x="200" y="28" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#DCEFF6" stroke-width="3" paint-order="stroke">It rests in shallow water</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),all=svg.querySelector('#all'),tip=svg.querySelector('#tip');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var b=bigBtn(area,'Pick<br>up');
+    var alt=el('<p><button type="button" class="link-btn">Can’t turn it? Use a finger</button></p>').firstChild;area.appendChild(alt);
+    alt.querySelector('button').addEventListener('click',function(){useFinger()});
+    function onOri(e){if(done||e.beta==null)return;if(!mode){mode='tilt';say(msg,'Now hold the phone <b>upside down</b> and look.')}
+      var down=e.beta<-30;
+      if(phase===0&&down){upT=upT||performance.now();if(performance.now()-upT>600){phase=1;bar.style.width='60%';tip.textContent='Now it looks familiar';say(msg,'See an ordinary <b>jellyfish</b>? <b>Turn back</b> now.')}}
+      else if(phase===0)upT=0;
+      if(phase===1&&e.beta>30){finishIt()}}
+    function finishIt(){if(done)return;done=true;window.removeEventListener('deviceorientation',onOri);bar.style.width='100%';tip.textContent='It lives upside down';all.removeAttribute('transform');lvDone(area,i,l,msg,'Back again!')}
+    loops.push(function(){window.removeEventListener('deviceorientation',onOri)});
+    function start(){b.remove();bar.style.width='20%';
+      var go2=function(){window.addEventListener('deviceorientation',onOri);wait(function(){if(!mode&&!done)useFinger(1)},1800)};
+      if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){
+        DeviceOrientationEvent.requestPermission().then(function(r){if(r==='granted')go2();else useFinger(1)}).catch(function(){useFinger(1)})}
+      else if(window.DeviceOrientationEvent)go2();else useFinger(1)}
+    b.addEventListener('click',start);
+    // 備案：手指按住畫面，繞著Center轉半圈
+    function useFinger(auto){if(done||mode==='finger')return;mode='finger';if(b.parentNode)b.remove();alt.hidden=true;bar.style.width='20%';
+      say(msg,(auto?'This device can’t detect turns. ':'')+'Hold the screen and <b>trace half a circle</b> around the center.');into(msg)}
+    function setA(){all.setAttribute('transform','rotate('+f1(ang)+' 160 95)')}
+    drag(svg,function(t,p){if(done||mode!=='finger')return;var a=Math.atan2(p.y-95,p.x-160)*180/Math.PI;
+      if(t==='down'){hold=true;a0=a;base=ang;return}
+      if(t==='move'&&hold){var d=a-a0;if(d>180)d-=360;if(d<-180)d+=360;ang=clamp(base+d,-200,200);setA();bar.style.width=f1(20+Math.min(1,Math.abs(ang)/180)*60)+'%';
+        if(Math.abs(ang)>=165&&!got){got=true;ang=ang>0?180:-180;setA();hold=false;tip.textContent='Now it looks familiar';say(msg,'Now it looks like a regular <b>jellyfish</b>!');later(finishIt,1800)}
+        return}
+      if(t==='up')hold=false});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Jellyfish. Enter shows the view.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();finishIt()}});
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>夜市ミッション・台南の夜市</title>
+<meta name="description" content="屋台のおじさんと、昔の覚え歌大大武花大武花に合わせて一週間、屋台を押そう。花園夜市で4つのエリアを探し、滷味の具を選び、炭火焼きチキンにたれをぬるよ。最後にのぼりを高く上げて、旗の海を見わたそう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/huayuan.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/huayuan.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/huayuan.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/huayuan.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/huayuan.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/huayuan.html">
+<meta property="og:title" content="夜市ミッション・台南の夜市">
+<meta property="og:description" content="屋台のおじさんと、昔の覚え歌大大武花大武花に合わせて一週間、屋台を押そう。花園夜市で4つのエリアを探し、滷味の具を選び、炭火焼きチキンにたれをぬるよ。最後にのぼりを高く上げて、旗の海を見わたそう。">
+<meta property="og:image" content="https://tainanyo.tw/img/huayuan.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="夜市ミッション・台南の夜市">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"夜市ミッション","url":"https://tainanyo.tw/ja/huayuan.html","description":"屋台のおじさんと、昔の覚え歌大大武花大武花に合わせて一週間、屋台を押そう。花園夜市で4つのエリアを探し、滷味の具を選び、炭火焼きチキンにたれをぬるよ。最後にのぼりを高く上げて、旗の海を見わたそう。","inLanguage":"ja","image":"https://tainanyo.tw/img/huayuan.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/huayuan.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"花園夜市（臺南市北區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"北區"},"geo":{"@type":"GeoCoordinates","latitude":23.0104,"longitude":120.1996}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>夜市ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="花園夜市のイラストマップ"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="夜と昼を切り替える"><button type="button" data-era="now" aria-pressed="true">夜</button><button type="button" data-era="past" aria-pressed="false">昼</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var SKY='#2E2A48',SKY2='#3E3A5E',LOT='#4A4658',LOT2='#5A566A',DAYLOT='#D8D2C4',DAYLOT2='#BDB5A4',GRASS='#C9D8B0',ROAD='#8A8690',ROAD2='#6E6A74',DAYROAD='#B8B2A8',LAMP='#FFD36A',LAMP2='#F2A93B',AWN='#DB2E27',AWN2='#F4EDE0',WOOD='#B88A5A',WOOD2='#7A5638',STEEL='#C8CCD2',STEEL2='#7E848C',SAUCE='#8A4A22',CHAR='#2E2826',EMBER='#F26B2A';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 一個攤子（從手前面看）：x 是中央間，y 是地面，w 寬，c 遮雨棚的顏色，lit 有沒有開燈
+function stall(x,y,w,c,lit){var h='',hw=w/2,n=Math.max(3,Math.round(w/14));
+  h+='<rect x="'+f1(x-hw+3)+'" y="'+f1(y-30)+'" width="'+f1(w-6)+'" height="30" fill="'+(lit?'#FFF4D8':'#E8E0D0')+'" stroke="'+WOOD2+'" stroke-width="1.2"/>';
+  h+='<rect x="'+f1(x-hw)+'" y="'+f1(y-14)+'" width="'+w+'" height="14" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="1.2"/>';
+  for(var k=0;k<n;k++){var x0=x-hw+k*w/n;h+='<path d="M'+f1(x0)+' '+f1(y-40)+'h'+f1(w/n)+'v8q'+f1(-w/n/2)+' 6 '+f1(-w/n)+' 0Z" fill="'+(k%2?AWN2:c)+'" stroke="'+WOOD2+'" stroke-width=".8"/>'}
+  if(lit)h+='<circle cx="'+f1(x)+'" cy="'+f1(y-28)+'" r="3" fill="'+LAMP+'"/><circle cx="'+f1(x)+'" cy="'+f1(y-28)+'" r="7" fill="'+LAMP+'" opacity=".35"/>';
+  return h}
+// 廣告旗：x 是旗桿，top 旗子上緣，w 寬、h 高，c 顏色，t 字
+function flag(x,top,w,h,c,t,bot){var g='<path d="M'+f1(x)+' '+f1(bot||top+h+40)+'V'+f1(top-4)+'" stroke="'+STEEL2+'" stroke-width="2.4" stroke-linecap="round"/>';
+  g+='<rect x="'+f1(x)+'" y="'+f1(top)+'" width="'+w+'" height="'+h+'" rx="3" fill="'+c+'" stroke="#fff" stroke-width="1.6"/>';
+  if(t)g+='<text x="'+f1(x+w/2)+'" y="'+f1(top+h/2+6)+'" font-size="16" font-weight="900" fill="#fff" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif">'+t+'</text>';
+  return g}
+// 攤車（從旁邊看）：x,y 是車輪下面，s 大小，lit 燈亮
+function cart(x,y,s,lit){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-20" y="-26" width="40" height="18" rx="3" fill="#F4EDE0" stroke="'+WOOD2+'" stroke-width="1.4"/><path d="M-22 -32H22L18 -26H-18Z" fill="'+AWN+'" stroke="'+WOOD2+'" stroke-width="1"/><path d="M-20 -26V-32M20 -26V-32" stroke="'+WOOD2+'" stroke-width="1.2"/>'+(lit?'<circle cx="0" cy="-20" r="3" fill="'+LAMP+'"/>':'')+'<path d="M20 -14H30" stroke="'+WOOD2+'" stroke-width="2.4" stroke-linecap="round"/><circle cx="-11" cy="-5" r="5" fill="#5A4E48" stroke="#2A2020" stroke-width="1"/><circle cx="11" cy="-5" r="5" fill="#5A4E48" stroke="#2A2020" stroke-width="1"/><circle cx="-11" cy="-5" r="1.6" fill="#ddd"/><circle cx="11" cy="-5" r="1.6" fill="#ddd"/></g>'}
+// 一串小燈泡
+function bulbs(x1,y1,x2,y2,n){var h='<path d="M'+x1+' '+y1+'Q'+f1((x1+x2)/2)+' '+f1((y1+y2)/2+10)+' '+x2+' '+y2+'" stroke="#5A5660" stroke-width="1" fill="none"/>';
+  for(var k=1;k<n;k++){var t=k/n,x=(1-t)*(1-t)*x1+2*t*(1-t)*(x1+x2)/2+t*t*x2,y=(1-t)*(1-t)*y1+2*t*(1-t)*((y1+y2)/2+10)+t*t*y2;h+='<circle cx="'+f1(x)+'" cy="'+f1(y+2)+'" r="2.4" fill="'+LAMP+'"/>'}return h}
+// ルーウェイ的食材（示意）：卵、干し豆腐、肉
+function food(k,x,y,s){var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  if(k==='egg')g+='<ellipse rx="9" ry="11" fill="#9A6A3A" stroke="#5A3A1E" stroke-width="1.2"/><ellipse cx="-3" cy="-4" rx="2.4" ry="3" fill="#C8996A"/>';
+  else if(k==='tofu')g+='<rect x="-10" y="-8" width="20" height="16" rx="2" fill="#7A5230" stroke="#4A2E16" stroke-width="1.2"/><path d="M-6 -3H6M-6 2H6" stroke="#5A3A1E" stroke-width=".8"/>';
+  else g+='<path d="M-11 -6Q0 -12 11 -6Q12 6 0 9Q-12 6 -11 -6Z" fill="#8A4A2E" stroke="#4E2414" stroke-width="1.2"/><path d="M-6 -2Q0 -5 6 -2" stroke="#E8C8A8" stroke-width="1.6" fill="none"/>';
+  return g+'</g>'}
+// トング：x,y 是夾子的尖端，shut 夾起來
+function tongs(x,y,shut){var a=shut?3:9;return '<g transform="translate('+f1(x)+' '+f1(y)+')"><path d="M-'+a+' 0L-4 -40M'+a+' 0L4 -40" stroke="'+STEEL2+'" stroke-width="3.2" stroke-linecap="round"/><path d="M-'+a+' 0L-4 -40M'+a+' 0L4 -40" stroke="'+STEEL+'" stroke-width="1.4" stroke-linecap="round"/><circle cy="-41" r="4" fill="none" stroke="'+STEEL2+'" stroke-width="2"/></g>'}
+// ボウル
+function basin(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-28 -10H28L22 10H-22Z" fill="'+STEEL+'" stroke="'+STEEL2+'" stroke-width="1.6"/><path d="M-28 -10H28" stroke="#fff" stroke-width="1.4"/></g>'}
+// チキン（從上面看，示意）
+function cutlet(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-46 -18Q-20 -34 18 -28Q48 -22 46 4Q44 26 6 28Q-34 30 -46 10Q-54 -4 -46 -18Z" fill="#D8A060" stroke="#9A6430" stroke-width="2"/><path d="M-30 -10Q0 -18 30 -8M-34 6Q0 -2 34 8" stroke="#B07A3A" stroke-width="1.4" fill="none"/></g>'}
+var ICON={
+  cart:'<path d="M-9 -2H9V-8H-9Z" fill="none" stroke="#fff" stroke-width="2"/><path d="M-10 -11H10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="-5" cy="5" r="3.4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="5" cy="5" r="3.4" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 -4H12" stroke="#fff" stroke-width="2"/>',
+  zones:'<rect x="-10" y="-10" width="20" height="20" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 -10V10M-10 0H10" stroke="#fff" stroke-width="2"/>',
+  tongs:'<path d="M-6 9L-2 -10M6 9L2 -10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cy="-10" r="2.6" fill="none" stroke="#fff" stroke-width="1.8"/><ellipse cx="0" cy="9" rx="4" ry="3" fill="#fff"/>',
+  brush:'<path d="M-9 9L4 -4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M4 -4L10 -10M2 -6L8 -12M6 -2L12 -8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+  flag:'<path d="M-7 11V-11" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-7 -10H9V2H-7" fill="none" stroke="#fff" stroke-width="2"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：花園夜市。上面是和緯路、右邊是海安路（示意，不是真實比例）。夜市分成4つ：食べ物、遊び、日用品、服（各區的位置是示意）。
+// 「夜」（地圖一開始的樣子）：攤子開燈、旗を立てた；「昼」：這裡沒有攤子
+var STOPS=[{lv:1,n:'屋台の到着',x:665,y:430,k:'cart'},{lv:2,n:'入口',x:420,y:520,k:'gate'},{lv:3,n:'ルーウェイ',x:250,y:410,k:'lu'},{lv:4,n:'チキン',x:300,y:290,k:'grill'},{lv:5,n:'旗の海',x:520,y:230,k:'flag'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='cart')return t+cart(0,16,1.2,1)+'</g>';
+  if(s.k==='gate')return t+'<path d="M-34 14V-26M34 14V-26" stroke="'+AWN+'" stroke-width="6"/><rect x="-42" y="-38" width="84" height="18" rx="4" fill="'+AWN+'" stroke="#fff" stroke-width="1.6"/><text y="-24" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">花園夜市</text></g>';
+  if(s.k==='lu')return t+basin(0,0,.9)+food('egg',-10,-12,.7)+food('tofu',8,-12,.7)+'</g>';
+  if(s.k==='grill')return t+'<rect x="-30" y="-6" width="60" height="16" rx="3" fill="'+CHAR+'"/><path d="M-26 -6H26" stroke="'+EMBER+'" stroke-width="3"/>'+cutlet(0,-14,.45)+'</g>';
+  return t+flag(-22,-34,26,20,AWN,'',14)+flag(4,-46,26,20,'#2E7AB0','',14)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+GRASS+'"/>';
+  h+='<g id="deco"></g>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+40)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+40)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+46)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+// 共用的路和場地：night 是夜的顏色
+function ground(night){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+(night?SKY:GRASS)+'"/>';
+  // 和緯路（上面）、海安路（右邊）
+  h+='<rect x="-400" y="40" width="1600" height="50" fill="'+(night?ROAD2:DAYROAD)+'"/><rect x="640" y="-300" width="50" height="1200" fill="'+(night?ROAD2:DAYROAD)+'"/>';
+  h+='<path d="M-400 65H1200M665 -300V900" stroke="'+(night?'#A8A4AE':'#fff')+'" stroke-width="2" stroke-dasharray="12 10"/>';
+  // 夜市的場地
+  h+='<rect x="160" y="110" width="460" height="390" rx="8" fill="'+(night?LOT:DAYLOT)+'" stroke="'+(night?LOT2:DAYLOT2)+'" stroke-width="3"/>';
+  var T=function(t,x,y,sz,c,st,r){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="'+st+'" stroke-width="4" paint-order="stroke"'+(r?' transform="rotate('+r+' '+x+' '+y+')"':'')+'>'+t+'</text>'};
+  h+=T('和緯路',300,72,16,night?'#fff':'#5A4E48',night?ROAD2:DAYROAD);
+  h+=T('海安路',665,330,16,night?'#fff':'#5A4E48',night?ROAD2:DAYROAD,90);
+  return h;
+}
+function decorate(){
+  var T=function(t,x,y,sz,c,st){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="'+st+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  // 夜：攤子一排一排開燈、旗子、4つ
+  var q=ground(1);
+  q+='<path d="M400 110V500M160 260H400M400 330H620" stroke="'+LOT2+'" stroke-width="3" stroke-dasharray="8 6"/>';
+  [[200,160],[260,160],[340,160],[200,230],[360,230],[450,160],[590,160],[460,390],[530,390],[590,390],[470,460],[590,460],[190,320],[190,470],[360,400]].forEach(function(p,k){q+=stall(p[0],p[1],48,k%3===0?AWN:k%3===1?'#E8A33A':'#2E7AB0',1)});
+  [[210,300,240,120],[440,130,600,130],[440,300,600,300],[200,420,380,420]].forEach(function(b){q+=bulbs(b[0],b[1],b[2],b[3],9)});
+  [[230,190,AWN],[310,200,'#2E7AB0'],[440,330,'#E8A33A'],[600,310,'#3F6B2E']].forEach(function(f){q+=flag(f[0],f[1]-60,24,18,f[2],'',f[1])});
+  q+=T('遊び',280,132,18,'#FFE6A8',LOT)+T('食べ物',230,372,18,'#FFE6A8',LOT)+T('日用品',520,132,18,'#FFE6A8',LOT)+T('服',530,488,18,'#FFE6A8',LOT);
+  q+=T('夜の花園夜市',400,24,18,'#fff',SKY);
+  q+=T('イメージ図',405,262,22,'#E8E0F0',LOT)+T('縮尺は不正確',405,288,22,'#E8E0F0',LOT);
+  // 昼：這裡沒有攤子
+  var p=ground(0);
+  p+=T('昼はまだお休み',480,396,26,'#6C2024','#FFF8EC')+T('夕方5時ごろから',480,428,22,'#5A4E48',DAYLOT)+T('店を出すよ',480,454,22,'#5A4E48',DAYLOT)+T('イメージ図',405,262,22,'#5A4E48',DAYLOT)+T('縮尺は不正確',405,288,22,'#5A4E48',DAYLOT);
+  p+=T('昼の花園夜市',400,24,18,'#5A4E48','#FFF8EC');
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'</g><g id="now">'+q+'</g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[100,0,640,640],kick:'夜市ミッション',h:'花園夜市へ行こう',
+   html:'<p>台南の夜市は、毎日同じ場所で開くわけじゃないよ。ニュースによると、曜日ごとにいろいろな場所で<b>交代で開く</b>んだ。1つの夜市が開くのは週に数日だよ。</p><p>北区の<b><ruby>花園夜市<rt>かえんよいち</rt></ruby></b>がにぎわうのは夕方から。</p><p class="task">屋台のおじさんといっしょに店の台車を押して、夜市をひと回りしよう。ステージをクリアするたびにスタンプが1つもらえるよ。</p>',
+   after:'<p class="note"><b>ここはどこ？</b>を押して地図を見よう。右上で<b>昼と夜</b>を切り替えると、何がちがうかな？<br>開く曜日や時間は変わることがあるよ。出かける前にたしかめよう。</p><p class="note">おとなの方へ　夜市は混み合うので、お子さんと離れないようにしてください。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・屋台の到着',h:'今日はどの夜市？',
+   html:'<p>台南には昔、夜市の<b>覚え歌</b>があったよ。<b>大大武花大武花</b>。月曜から日曜まで1日1字だよ。大は<b>大東夜市</b>、武は<b>武聖夜市</b>、花は<b>花園夜市</b>だよ（TVBS、2018年）。</p><p>ある<b><ruby>移動販売<rt>いどうはんばい</rt></ruby>の人</b>は、取材に「その日開く夜市に店を出すよ」と答えたんだって。</p><p class="note">開く曜日は変わるよ。報道では、花園夜市は2025年10月から金曜も開くようになったんだ。昔の覚え歌とはちがうから、出かける前にたしかめてね。</p>',
+   task:'今日は何曜日かな？　上の覚え歌を見て、<b>台車を押さえたまま</b>、道にそってその日の夜市まで動かそう。月曜から日曜までやってみてね。',game:'week',stamp:['cart','歌に合わせて出店'],
+   win:'1週間おつかれさま！　大大武花大武花。1文字が1日だよ。',
+   why:['どうして覚え歌があるの？','夜市は1か所につき週に数日、交代で開くんだって。歌えば何曜日にどこへ行くか覚えられるね。ただ、報道によると<b>花園夜市</b>は2025年10月から金曜も開くよ。今は歌とちがうから、行く前にたしかめよう。'],
+   q:{t:'昔の覚え歌で日曜に行くのはどの夜市？',o:['大東夜市','花園夜市','武聖夜市'],a:1,hint:'覚え歌の最後の字は何かな？',
+      e:'正解！　最後の字は「花」。日曜は<b>花園夜市</b>だね。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・夜市の入口',h:'4つのエリア、どっちかな？',
+   html:'<p><b>花園夜市</b>は北区の海安路三段にあるよ。何百もの屋台があって、大きく分けると<b>食べ物</b>、<b>服</b>、<b>日用品</b>（毎日使う物）、<b>遊び</b>の4つのエリアなんだって（食尚玩家、台南旅遊網）。</p><p class="note">おとなの方へ　エリア名は「食尚玩家」の美食・服飾・百貨・娯楽と、台南旅遊網英語版の飲食・ファッション・雑貨・レジャーを参考にしています。位置や広さはゲーム用のイメージです。</p>',
+   task:'家族が入口に着いたよ。みんな行きたい所がちがうんだ。<b>分かれ道の矢印をタップ</b>して向きを変えよう。行きたいエリアまで道がつながったら<b>歩く</b>を押してね。',game:'zones',stamp:['zones','4つのエリア発見'],
+   win:'4人とも行きたいエリアに着いたよ！',
+   why:['花園夜市はどれくらい大きいの？','台南旅遊網では400店近く、食尚玩家では約400店。数は少しちがうけど、何百店もあるんだね。だから4つのエリアに分かれているんだ。'],
+   q:{t:'花園夜市は大きく分けていくつのエリアがある？',o:['3つ','4つ','10こ'],a:1,hint:'さっきの道は全部でいくつのエリアにつながったかな？',
+      e:'正解！　紹介記事では<b>食べ物</b>、<b>服</b>、<b>日用品</b>、<b>遊び</b>の4つに分かれていたね。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・食べ物',h:'ルーウェイを選ぼう',
+   html:'<p>食べ物のエリアに<b>ルーウェイ</b>の屋台があるよ。台湾の煮込み料理だよ。夜市でよく見る温かいタイプは、一度煮た具を冷ましてお客さんに選んでもらい、<b><ruby>鍋<rt>なべ</rt></ruby>に戻す</b>んだ。煮汁で温め直すよ（ウィキペディア）。</p><p>食力 foodNEXTによると、お客さんはお店から金属のボウルと<b>トング</b>を借りて、好きな具を自分で取るよ。</p>',
+   task:'注文を見よう。具を1つ<b>押さえる</b>と<b>トング</b>でつかめるよ。ボウルまで動かして離そう。全部そろったら、ボウルを店の人の横にある<b>煮汁</b>の鍋まで運ぼう。',game:'lu',stamp:['tongs','ルーウェイを選べた'],
+   win:'ルーウェイが温まったよ。あつあつを包もう！',
+   why:['もう煮たのに、どうしてまた温めるの？','ウィキペディアによると、温かいルーウェイは一度煮て冷ました具を、お客さんが選んでから<b>鍋に戻す</b>よ。煮汁で温めるんだ。食力 foodNEXTでは、煮ると菌を減らせるけど、具は冷蔵することも大切だと説明しているよ。'],
+   q:{t:'具を選んだら、店の人はどうする？',o:['そのまま包む','冷蔵庫に入れる','煮汁で温める'],a:2,hint:'店の人はボウルの中身をどこに入れたかな？',
+      e:'正解！　選んだ具を<b>鍋に戻す</b>よ。煮汁で温めるんだ。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・食べ物',h:'チキンにたれをぬろう',
+   html:'<p>次は<b><ruby>炭火焼<rt>すみびや</rt></ruby>きチキン</b>だよ。食尚玩家によると、厚い鶏肉を炭火でじっくり焼き、表面がこんがりしたら甘じょっぱいたれをぬるんだって。いいにおい！</p><p class="note">屋台の炭火も鍋もとても熱いよ。少し離れて見るだけにしよう。手を出さないでね。</p>',
+   task:'右のたれのつぼのはけを<b>押さえたまま</b>、横のバーがいっぱいになるのを待とう。チキンを<b>なぞって</b>たれをぬってね。足りなくなったらまたつけて、全体にぬろう。',game:'grill',stamp:['brush','たれをぬれた'],
+   win:'すみまでたれがぬれたよ。いいにおい！',
+   why:['どうして炭火焼きチキンっていうの？','炭の火で焼くからだよ。記事によると、じっくり焼いて表面がこんがりしたら、甘じょっぱいたれをぬるんだって。'],
+   q:{t:'記事に出てきたたれはどんな味？',o:['甘じょっぱい','すっぱい','ものすごくからい'],a:0,hint:'さっきの話で、たれの味を何て言っていたかな？',
+      e:'正解！　甘じょっぱいたれだったね。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・ふり返って',h:'旗の海',
+   html:'<p>見上げると、頭の上に旗がいっぱい！　食尚玩家と台南旅遊網によると、花園夜市には屋台が多く、どの店も宣伝の旗を高く立てるんだって。遠くから見るとまるで<b><ruby>旗<rt>はた</rt></ruby>の海</b>だね。</p><p class="note">おとなの方へ　旗の文字、高さ、色はゲーム用のイメージです。</p>',
+   task:'手前の赤、真ん中の青、奥の緑。3列の屋台の旗が重なっているよ。1本ずつ<b>上下に動かして</b>、3本とも見えるようにしよう。',game:'flags',stamp:['flag','旗を立てた'],
+   win:'3本とも見えた！　奥のお店も見つけられるね。',
+   why:['どうしてこんなに高く旗を立てるの？','食尚玩家と台南旅遊網によると、夜市に来た人にお店を見つけてもらうためだよ。たくさんの店が高く旗を立てると<b>旗の海</b>になるね。'],
+   q:{t:'花園夜市の高い旗は、遠くから見ると何みたい？',o:['花畑','旗の海','山'],a:1,hint:'このステージの名前は何だったかな？',
+      e:'正解！　遠くから見ると<b>旗の海</b>みたいだね。'}},
+  {cam:[100,0,640,640],kick:'ミッションクリア',h:'花園夜市',
+   html:'<p>覚え歌に合わせて1週間台車を押し、入口で4つのエリアを見つけたね。ルーウェイを選び、チキンにたれをぬって、最後に旗を立てたよ。次に行くときは、その日に開く夜市を調べてから出かけよう。</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中央間 ---------- */
+var W_NIGHT='#E6E2F0',W_WARM='#F6EEDC';
+var WORDS={
+  '覚え歌':['覚えやすいリズムのことば。台南では「大大武花大武花」と1日1字ずつ唱えて、夜市の曜日を覚えたよ（TVBS、2018年）。','<rect x="-90" y="-40" width="180" height="80" rx="8" fill="#FFF8EC" stroke="#BD9558" stroke-width="2"/>'+'大大武花大武花'.split('').map(function(c,k){return '<text x="'+(-72+k*24)+'" y="10" font-size="22" font-weight="900" fill="'+(c==='花'?AWN:c==='武'?'#2E7AB0':'#6C2024')+'" text-anchor="middle">'+c+'</text>'}).join(''),W_WARM],
+  '大東夜市':['東区にあるよ。昔の覚え歌では月・火・金曜。曜日は変わるから、行く前にたしかめてね。','<rect x="-90" y="-50" width="180" height="100" fill="'+SKY+'"/>'+stall(-40,40,56,AWN,1)+stall(30,40,56,'#E8A33A',1)+'<text y="-26" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">大</text>',W_NIGHT],
+  '武聖夜市':['中西区にあるよ。覚え歌の「武」だね。曜日は変わるから、行く前にたしかめてね。','<rect x="-90" y="-50" width="180" height="100" fill="'+SKY+'"/>'+stall(-40,40,56,'#2E7AB0',1)+stall(30,40,56,AWN,1)+'<text y="-26" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">武</text>',W_NIGHT],
+  '花園夜市':['北区の海安路三段に何百店も並ぶよ。報道では週4日、夕方5時から。変わることもあるので行く前にたしかめよう。','<rect x="-90" y="-50" width="180" height="100" fill="'+SKY+'"/>'+flag(-50,-40,30,20,AWN,'',20)+flag(10,-46,30,20,'#2E7AB0','',20)+stall(-30,44,60,AWN,1)+stall(36,44,56,'#E8A33A',1),W_NIGHT],
+  '移動販売の人':['いろいろな夜市を回って店を出す人。ある人は「その日開いている夜市に行くよ」と取材に答えたよ。','<rect x="-90" y="-50" width="180" height="100" fill="'+DAYROAD+'"/><path d="M-90 30H90" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/>'+cart(0,30,2.2,0)+'<path d="M56 0l16 0m-6 -6l6 6l-6 6" stroke="#6C2024" stroke-width="3" fill="none"/>',W_WARM],
+  '遊び':['花園夜市の4つのエリアの1つ。ある資料では、バスケのシュートゲームや輪投げ、風船の的当てがあるそうだよ。','<rect x="-90" y="-50" width="180" height="100" fill="'+SKY+'"/>'+[[-50,-14,AWN],[-20,-24,'#E8A33A'],[14,-12,'#2E7AB0'],[46,-22,'#3F6B2E']].map(function(b){return '<path d="M'+b[0]+' '+(b[1]+14)+'V'+(b[1]+40)+'" stroke="#fff" stroke-width="1"/><ellipse cx="'+b[0]+'" cy="'+b[1]+'" rx="12" ry="15" fill="'+b[2]+'"/>'}).join(''),W_NIGHT],
+  'ルーウェイ':['味をつけた煮汁で煮込む台湾のおやつ。温かいタイプは、お客さんが具を選んでから店の人が煮汁で温め直すよ。','<rect x="-90" y="-50" width="180" height="100" fill="#F4E4C8"/>'+basin(0,20,2)+food('egg',-24,-4,1.4)+food('tofu',4,-4,1.4)+food('meat',30,-2,1.3),W_WARM],
+  '鍋に戻す':['一度煮たものをもう一度鍋に入れること。選んだルーウェイを煮汁で温め直して食べるよ。','<rect x="-90" y="-50" width="180" height="100" fill="#F4E4C8"/><path d="M-50 0H50L42 40H-42Z" fill="#5A4E48"/><ellipse cx="0" cy="0" rx="50" ry="10" fill="'+SAUCE+'"/>'+food('egg',-12,-2,1.2)+food('tofu',14,-2,1.2)+'<path d="M-20 -20q6 -10 0 -20M0 -22q6 -10 0 -20M20 -20q6 -10 0 -20" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>',W_WARM],
+  'トング':['具をはさんで取る道具。記事によると、お客さんは店で借りた金属のトングで、好きなルーウェイをボウルに入れるよ。','<rect x="-90" y="-50" width="180" height="100" fill="#F4E4C8"/>'+tongs(0,34,1)+food('tofu',0,40,1.3),W_WARM],
+  '炭火焼きチキン':['記事によると、炭火でじっくり焼いて表面がこんがりしたら、甘じょっぱいたれをぬるよ。','<rect x="-90" y="-50" width="180" height="100" fill="#3A3434"/><rect x="-80" y="20" width="160" height="20" fill="'+CHAR+'"/><path d="M-76 20H76" stroke="'+EMBER+'" stroke-width="4"/>'+cutlet(0,-4,1.2),W_WARM],
+  '旗の海':['たくさんの店が宣伝の旗を高く立てると、遠くからは旗が海のように広がって見えるよ。','<rect x="-90" y="-50" width="180" height="100" fill="'+SKY+'"/>'+[[-70,-30,AWN],[-40,-40,'#2E7AB0'],[-10,-28,'#E8A33A'],[20,-42,AWN],[50,-30,'#3F6B2E']].map(function(f){return flag(f[0],f[1],26,18,f[2],'',50)}).join(''),W_NIGHT]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["花園夜市","台南 花園夜市"]],"1":[["花園夜市","台南 花園夜市"],["大東夜市","台南 大東夜市"],["武聖夜市","台南 武聖夜市"]],"2":[["花園夜市","台南 花園夜市"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-huayuan';
+var NOTE='おとなの方へ　花園夜市は台南市北区海安路三段533号にあります。営業日や時間は変わることがあるので、出発前に公式SNSや電話でご確認ください。人混みではお子さんと離れず、熱い炭火や鍋に近づかないでください。<br>出典　TVBS新聞（2018年8月）は昔の覚え歌を紹介。月・火・金は大東、水・土は武聖、木・日は花園です。三立新聞網（2020年7月）は地域や曜日ごとの交代営業と、夜市を回る店主の話を掲載。大東は地元の人や学生、花園は観光客が多いそうです。NOWnews（2025年11月4日）によると、花園は木・土・日に加え10月から金曜も営業し、時間は17時から0時まで。聯合報（2025年12月24日）は花園が木〜日、大東と大東東が月・火・金と報じています。食尚玩家の台南夜市特集と花園夜市の記事は約400店、4つのエリア、高く掲げた旗、甘じょっぱいたれの炭火焼きチキン、ルーウェイなどを紹介。台南旅遊網英語版は400店近く、4エリア、目を引く大きな旗を紹介しています。バスケ・輪投げ・風船の的当ては英語版ウィキペディアのTainan Flower Night Marketだけで確認。ウィキペディアの「滷味」は冷ました具を選んで再加熱する手順、食力 foodNEXT（2018年9月）は金属のボウルとトング、煮込みによる殺菌と冷蔵保存を説明しています。花園は報道では木〜日ですが、ゲームは昔の覚え歌に合わせ、武聖・大東の現在の営業日は示していません。開設年と昼間の土地利用は資料に違いがあるか確認できず、省きました。エリアの位置、屋台の並び、旗の色や文字、注文、たれのぬり方はイメージです。地図は実際の縮尺とは異なります。';
+
+
+var GAMES={
+  start:function(area){
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'" role="img" aria-label="夜の花園夜市（イメージ）"><rect x="-400" y="150" width="1200" height="80" fill="'+LOT+'"/>'+
+      bulbs(20,40,160,36,10)+bulbs(160,36,300,40,10)+
+      flag(60,46,34,22,AWN,'',120)+flag(136,34,34,22,'#2E7AB0','',120)+flag(214,50,34,22,'#E8A33A','',120)+
+      stall(62,150,70,AWN,1)+stall(140,150,70,'#E8A33A',1)+stall(218,150,70,'#2E7AB0',1)+cart(278,168,1.1,1)+
+      '<text x="160" y="182" font-size="15" font-weight="700" fill="#FFE6A8" text-anchor="middle">夜の花園夜市（イメージ）</text></svg>';
+    setScene(s);
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：照老覚え歌，從星期一到星期日，每天按住攤車沿著路拖到那天開的夜市（7 天） */
+  week:function(area,i,l){
+    var DAYS=['月','火','水','木','金','土','日'],CH='大大武花大武花',KEY_=['da','da','wu','hua','da','wu','hua'];
+    var M={hua:{x:60,y:76,n:'花園夜市',c:'花',col:AWN},wu:{x:160,y:58,n:'武聖夜市',c:'武',col:'#2E7AB0'},da:{x:260,y:76,n:'大東夜市',c:'大',col:'#E8A33A'}},ORD=['hua','wu','da'];
+    var S={x:160,y:128},C={x:S.x,y:S.y},day=0,hold=false,done=false,busy=false,lit=null,tries=0;
+    var roads='';ORD.forEach(function(k){var m=M[k];roads+='<path d="M'+S.x+' '+S.y+'L'+m.x+' '+m.y+'" stroke="'+ROAD2+'" stroke-width="18" stroke-linecap="round"/>'});
+    ORD.forEach(function(k){var m=M[k];roads+='<path d="M'+S.x+' '+S.y+'L'+m.x+' '+m.y+'" stroke="#B8B4BE" stroke-width="1.6" stroke-dasharray="6 6"/>'});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="156" width="1200" height="80" fill="'+SKY2+'"/>'+roads+
+      '<circle cx="'+S.x+'" cy="'+S.y+'" r="14" fill="'+SKY2+'" stroke="#8A8690" stroke-width="1.4"/><g id="mk"></g><g id="cg"></g><g id="kg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),mk=svg.querySelector('#mk'),cg=svg.querySelector('#cg'),kg=svg.querySelector('#kg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function proj(p){var best=null;ORD.forEach(function(k){var m=M[k],vx=m.x-S.x,vy=m.y-S.y,L=vx*vx+vy*vy,t=clamp(((p.x-S.x)*vx+(p.y-S.y)*vy)/L,0,1),q={x:S.x+vx*t,y:S.y+vy*t},d=dist(p,q);if(!best||d<best.d)best={k:k,t:t,x:q.x,y:q.y,d:d}});return best}
+    function draw(){var h='';
+      ORD.forEach(function(k){var m=M[k],on=lit===k;
+        h+='<g transform="translate('+m.x+' '+m.y+')">'+stall(0,6,46,m.col,on)+'</g><text x="'+m.x+'" y="'+(m.y-38)+'" font-size="15" font-weight="700" fill="'+(on?'#FFE6A8':'#fff')+'" text-anchor="middle" stroke="'+SKY+'" stroke-width="3" paint-order="stroke">'+m.n+'</text>';
+        if(on)h+='<circle cx="'+m.x+'" cy="'+(m.y-10)+'" r="30" fill="'+LAMP+'" opacity=".18"/>'});
+      mk.innerHTML=h;
+      cg.innerHTML=cart(C.x,C.y+12,1,1)+(!hold&&!busy&&!done?'<circle cx="'+f1(C.x)+'" cy="'+f1(C.y-4)+'" r="24" fill="none" stroke="#FFE6A8" stroke-width="2" stroke-dasharray="4 3"/>':'');
+      // 下面的老覚え歌：一個字是一天
+      h='<rect x="52" y="152" width="216" height="36" rx="8" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.4"/>';
+      for(var k=0;k<7;k++){var x=67+k*30;if(k===day&&!done)h+='<rect x="'+(x-13)+'" y="153" width="26" height="34" rx="6" fill="#F3E8D6" stroke="#DB2E27" stroke-width="2"/>';
+        h+='<text x="'+x+'" y="167" font-size="13" fill="#8A7A70" text-anchor="middle">'+DAYS[k]+'</text><text x="'+x+'" y="186" font-size="15" font-weight="900" fill="'+(k<day||done?'#3F6B2E':'#6C2024')+'" text-anchor="middle">'+CH[k]+'</text>'}
+      kg.innerHTML=h;
+      bar.style.width=(done?100:day/7*90)+'%'}
+    function intro(){say(msg,'今日は<b>'+DAYS[day]+'</b>曜だよ。下の覚え歌を見よう。'+DAYS[day]+'曜はどの字？　その夜市まで台車を動かそう。')}
+    draw();intro();
+    function back(){var from={x:C.x,y:C.y},t=0;busy=true;anim(function(dt){t=Math.min(1,t+dt*3);C.x=from.x+(S.x-from.x)*t;C.y=from.y+(S.y-from.y)*t;draw();if(t>=1){busy=false;draw();return false}})}
+    function arrive(k){hold=false;var want=KEY_[day];
+      if(k===want){lit=k;C.x=M[k].x;C.y=M[k].y+18;draw();
+        say(msg,'正解！　'+DAYS[day]+'曜は<b>'+CH[day]+'</b>。'+M[k].n+'が開いたよ。屋台に明かりをつけて、店開き！');busy=true;
+        wait(function(){day++;lit=null;C.x=S.x;C.y=S.y;busy=false;
+          if(day>=7){done=true;draw();lvDone(area,i,l,msg,'月曜から日曜まで7日間、店を出せたね！　花園夜市は金曜も開くようになったんだって。昔の歌とちがうから、行く前にたしかめよう。');return}
+          draw();intro()},1300);return}
+      tries++;say(msg,'昔の歌では、この日は'+M[k].n+'はお休みだよ。下を見てね。'+DAYS[day]+'曜の字は<b>'+CH[day]+'</b>。'+CH[day]+'は'+M[want].n+'。',1);back()}
+    drag(svg,function(t,p){if(done||busy)return;
+      if(t==='down'){if(dist(p,{x:C.x,y:C.y-4})<30){hold=true;draw();return}say(msg,'黄色い点線の丸の中の<b>台車を押さえて</b>、道にそって動かそう。',1);return}
+      if(t==='move'&&hold){var q=proj({x:p.x,y:p.y+8});C.x=q.x;C.y=q.y;if(q.t>.8){arrive(q.k);return}draw();return}
+      if(t==='up'&&hold){hold=false;if(dist(C,S)>4){say(msg,'まだ着いていないよ。夜市の屋台まで動かしてから離してね。',1);back()}else draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','台車と3つの夜市。Enterで今日の夜市に台車を運ぶ');
+    svg.addEventListener('keydown',function(e){if(done||busy)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();arrive(KEY_[day])}});
+  },
+
+  /* 第 2 關：入口有水個路口，每個路口有一個箭頭。點箭頭換方向排好路，再讓一家人一個一個走到他該去的那一區（4 個人） */
+  zones:function(area,i,l){
+    var E={x:160,y:166},J={a:{x:160,y:128},b:{x:104,y:104},c:{x:216,y:104}};
+    // 4つ：圖示的中央心 x,y、走到的地方 ex,ey、走哪兩個路口（a 往左 0／往右 1；b、c 往上 0／往下 1）
+    var Z={xiu:{n:'遊び',x:66,y:40,lx:56,ex:92,ey:50,r:[0,0]},bai:{n:'日用品',x:254,y:40,lx:264,ex:228,ey:50,r:[1,0]},mei:{n:'食べ物',x:40,y:128,lx:40,ex:68,ey:116,r:[0,1]},fu:{n:'服',x:280,y:128,lx:280,ex:252,ey:116,r:[1,1]}};
+    var IS={xiu:'はゲームで遊べる所だよ',bai:'は毎日使う物を売っているよ',mei:'はおいしい物を売っているよ',fu:'は服を売っているよ'},TO={xiu:'遊びのエリア',bai:'日用品のエリア',mei:'食べ物のエリア',fu:'服のエリア'};
+    var P=[['弟','おなかすいた','はおなかがすいたよ','mei','#4A7AB0'],['お母さん','新しい服','は新しい服がほしいよ','fu','#C86A8A'],['姉','遊びたい','は遊びたいよ','xiu','#D88A3A'],['おじいさん','歯ブラシとタオル','は歯ブラシやタオルがほしいよ','bai','#7A6A5A']];
+    var sw={a:1,b:0,c:0},k=0,done=false,busy=false,walk=null,taps=0,goes=0;
+    function zoneOf(){var a=sw.a,s=a?sw.c:sw.b,f=null;Object.keys(Z).forEach(function(z){if(Z[z].r[0]===a&&Z[z].r[1]===s)f=z});return f}
+    function route(z){var q=Z[z],j=q.r[0]?J.c:J.b;return [E,J.a,j,{x:q.ex,y:q.ey}]}
+    // 路口的分岔：往哪兩個點
+    function ends(n){if(n==='a')return [J.b,J.c];var L=n==='b'?[Z.xiu,Z.mei]:[Z.bai,Z.fu];return [{x:L[0].ex,y:L[0].ey},{x:L[1].ex,y:L[1].ey}]}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="178" width="1200" height="60" fill="'+LOT+'"/>'+
+      '<path d="M128 186V146M192 186V146" stroke="'+AWN+'" stroke-width="5"/><rect x="122" y="140" width="76" height="10" rx="3" fill="'+AWN+'"/><g id="rd"></g><g id="zn"></g><g id="pp"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rd=svg.querySelector('#rd'),zn=svg.querySelector('#zn'),pp=svg.querySelector('#pp');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var go=bigBtn(area,'歩く');
+    function person(x,y,c,s){s=s||1;return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')"><circle cy="-18" r="6" fill="#F2D2B0" stroke="#5A4E48" stroke-width="1"/><path d="M-7 0Q-7 -12 0 -12Q7 -12 7 0Z" fill="'+c+'"/></g>'}
+    function zicon(z,q){var x=q.x,y=q.y,h='<circle cx="'+x+'" cy="'+y+'" r="20" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.6"/>';
+      if(z==='xiu')h+=[[-7,-4,AWN],[0,-9,'#E8A33A'],[7,-4,'#2E7AB0']].map(function(b){return '<path d="M'+(x+b[0])+' '+(y+b[1]+6)+'L'+x+' '+(y+12)+'" stroke="#8A7A70" stroke-width="1"/><ellipse cx="'+(x+b[0])+'" cy="'+(y+b[1])+'" rx="5" ry="6" fill="'+b[2]+'"/>'}).join('');
+      else if(z==='bai')h+='<rect x="'+(x-11)+'" y="'+(y-9)+'" width="13" height="18" rx="2" fill="#7FB0D8"/><path d="M'+(x-11)+' '+(y+4)+'h13" stroke="#fff" stroke-width="2"/><path d="M'+(x+6)+' '+(y+10)+'L'+(x+10)+' '+(y-8)+'" stroke="#DB2E27" stroke-width="3" stroke-linecap="round"/><path d="M'+(x+9)+' '+(y-8)+'h3" stroke="#fff" stroke-width="3"/>';
+      else if(z==='mei')h+='<path d="M'+(x-12)+' '+(y-1)+'H'+(x+12)+'Q'+(x+11)+' '+(y+11)+' '+x+' '+(y+11)+'Q'+(x-11)+' '+(y+11)+' '+(x-12)+' '+(y-1)+'Z" fill="#DB2E27"/><path d="M'+(x-5)+' '+(y-4)+'q3 -5 0 -10M'+(x+5)+' '+(y-4)+'q3 -5 0 -10" stroke="#8A7A70" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+      else h+='<path d="M'+(x-6)+' '+(y-10)+'L'+(x-14)+' '+(y-5)+'L'+(x-10)+' '+(y+1)+'L'+(x-7)+' '+(y-1)+'V'+(y+11)+'H'+(x+7)+'V'+(y-1)+'L'+(x+10)+' '+(y+1)+'L'+(x+14)+' '+(y-5)+'L'+(x+6)+' '+(y-10)+'Q'+x+' '+(y-5)+' '+(x-6)+' '+(y-10)+'Z" fill="#C86A8A"/>';
+      var ly=z==='mei'||z==='fu'?y+38:y+36;
+      return h+'<text x="'+q.lx+'" y="'+ly+'" font-size="15" font-weight="900" fill="#FFE6A8" text-anchor="middle" stroke="'+SKY+'" stroke-width="3" paint-order="stroke">'+q.n+'</text>'}
+    function arrow(n){var j=J[n],t=ends(n)[sw[n]],dx=t.x-j.x,dy=t.y-j.y,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,ax=j.x+ux*8,ay=j.y+uy*8;
+      return '<circle cx="'+j.x+'" cy="'+j.y+'" r="13" fill="#FFF8EC" stroke="'+(busy||done?'#BD9558':'#DB2E27')+'" stroke-width="2.2"/>'+
+        '<path d="M'+f1(j.x-ux*7)+' '+f1(j.y-uy*7)+'L'+f1(ax)+' '+f1(ay)+'" stroke="#6C2024" stroke-width="3" stroke-linecap="round"/>'+
+        '<path d="M'+f1(ax+ux*2)+' '+f1(ay+uy*2)+'L'+f1(ax-ux*5-uy*5)+' '+f1(ay-uy*5+ux*5)+'L'+f1(ax-ux*5+uy*5)+' '+f1(ay-uy*5-ux*5)+'Z" fill="#6C2024"/>'}
+    function draw(){var h='',seg=function(a,b,w,c,d){return '<path d="M'+a.x+' '+a.y+'L'+b.x+' '+b.y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"'+(d?' stroke-dasharray="5 5"':'')+'/>'};
+      // 路：全部畫成灰色，現在箭頭排好的那條是金色虛線
+      var all=[[E,J.a],[J.a,J.b],[J.a,J.c]];Object.keys(Z).forEach(function(z){var q=Z[z];all.push([q.r[0]?J.c:J.b,{x:q.ex,y:q.ey}])});
+      all.forEach(function(p){h+=seg(p[0],p[1],14,ROAD2)});
+      var r=route(zoneOf());for(var n=0;n<3;n++)h+=seg(r[n],r[n+1],2.4,'#FFE6A8',1);
+      h+=arrow('a')+arrow('b')+arrow('c');rd.innerHTML=h;h='';
+      Object.keys(Z).forEach(function(z){h+=zicon(z,Z[z])});zn.innerHTML=h;h='';
+      // 已經走到的人站在那一區旁邊
+      for(var m=0;m<k;m++){var q=Z[P[m][3]];h+=person(q.ex,q.ey+10,P[m][4],.8)}
+      if(walk)h+=person(walk.x,walk.y,P[k][4]);
+      else if(!done){var p=P[k];h+=person(E.x,E.y+8,p[4],1.2)+(!busy?'<circle cx="'+E.x+'" cy="'+(E.y-4)+'" r="18" fill="none" stroke="#FFE6A8" stroke-width="2" stroke-dasharray="4 3"/>':'');
+        h+='<text x="160" y="52" font-size="15" font-weight="900" fill="#fff" text-anchor="middle" stroke="'+SKY+'" stroke-width="3" paint-order="stroke">'+p[0]+'</text><text x="160" y="72" font-size="14" font-weight="700" fill="#FFE6A8" text-anchor="middle" stroke="'+SKY+'" stroke-width="3" paint-order="stroke">'+p[1]+'</text>'}
+      pp.innerHTML=h;bar.style.width=(done?100:k/4*90)+'%';go.disabled=busy||done;go.style.display=done?'none':''}
+    function ask(){say(msg,'次の人を案内しよう。<b>'+P[k][0]+'</b>'+P[k][2]+'。<b>分かれ道の矢印をタップ</b>して金色の点線を'+P[k][0]+'の行きたいエリアまでつないだら、<b>歩く</b>を押そう。')}
+    draw();ask();
+    function walkTo(z,fn){var r=route(z),seg=1,t=0;walk={x:E.x,y:E.y+8};busy=true;draw();
+      anim(function(dt){var a=seg===1?{x:E.x,y:E.y+8}:r[seg-1],b=r[seg],L=dist(a,b);t+=dt*110/Math.max(L,1);
+        if(t>=1){t=0;seg++;if(seg>=r.length){walk.x=b.x;walk.y=b.y+10;draw();fn();return false}}
+        else{walk.x=a.x+(b.x-a.x)*t;walk.y=a.y+(b.y-a.y)*t+(seg===r.length-1?10*t:0)}draw()})}
+    function start(){if(done||busy)return;goes++;var z=zoneOf(),want=P[k][3];
+      walkTo(z,function(){
+        if(z===want){walk=null;k++;
+          if(k>=4){done=true;busy=false;draw();lvDone(area,i,l,msg,'4人とも行きたいエリアに着いたよ！');return}
+          say(msg,'正解！　<b>'+Z[z].n+'</b>'+IS[z]+'。'+P[k-1][0]+'が着いたね！');
+          wait(function(){busy=false;draw();ask()},1400);draw();return}
+        say(msg,'着いたのは<b>'+Z[z].n+'</b>。ここ'+IS[z]+'。'+P[k][0]+P[k][2]+'。行きたいのは'+TO[want]+'だよ。矢印をタップしてもう一度やってみよう。',1);
+        wait(function(){walk=null;busy=false;draw()},1300)})}
+    go.addEventListener('click',start);
+    drag(svg,function(t,p){if(done||busy||t!=='down')return;
+      var b=null,bd=26;Object.keys(J).forEach(function(n){var d=dist(p,J[n]);if(d<bd){bd=d;b=n}});
+      if(b){sw[b]=1-sw[b];taps++;draw();var z=zoneOf();say(msg,'矢印が変わったよ。金色の点線の先は<b>'+Z[z].n+'</b>。ここ'+IS[z]+'。'+(z===P[k][3]?'道ができたよ。<b>歩く</b>を押そう。':P[k][0]+'が行きたいのは'+TO[P[k][3]]+'だよ。別の矢印を見てみよう。'),z===P[k][3]?0:1);return}
+      if(dist(p,{x:E.x,y:E.y-4})<26){start();return}
+      say(msg,'<b>赤い丸の中の矢印をタップ</b>して向きを変え、<b>歩く</b>を押そう。',1)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','分かれ道が3つ、エリアが4つ。Enterで道をつないで案内する');
+    svg.addEventListener('keydown',function(e){if(done||busy)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var r=Z[P[k][3]].r;sw.a=r[0];if(r[0])sw.c=r[1];else sw.b=r[1];draw();start()}});
+    later(function(){if(!taps&&!goes&&!done)say(msg,'金色の点線の先を見てね。<b>分かれ道の赤い丸をタップ</b>すると矢印の向きが変わるよ。'+P[k][0]+'の行きたいエリアまでつないだら、<b>歩く</b>を押そう。')},9000);
+  },
+
+  /* 第 3 關：ルーウェイ。按住食材，トング夾起來，拖到ボウル放開；照單子夾好（卵 1、干し豆腐 2），再把ボウル拖給店主鍋に戻す */
+  lu:function(area,i,l){
+    var IT=[['egg',44],['tofu',78],['meat',112],['egg',146],['tofu',180]].map(function(q){return {k:q[0],x:q[1],y:146,hx:q[1],hy:146}});
+    var NEED={egg:1,tofu:2},NAME={egg:'卵',tofu:'干し豆腐',meat:'肉'},got={egg:0,tofu:0},BAS={x:262,y:150,hx:262,hy:150},POT={x:200,y:80};
+    var hold=null,phase=1,done=false,steam=0,tip=null;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#3A3448"><rect x="-400" y="120" width="1200" height="120" fill="'+WOOD+'"/><path d="M-400 120H800" stroke="'+WOOD2+'" stroke-width="2"/>'+
+      '<rect x="20" y="126" width="184" height="40" rx="6" fill="'+STEEL+'" stroke="'+STEEL2+'" stroke-width="1.4"/>'+
+      '<path d="M170 70H230L224 104H176Z" fill="#5A4E48" stroke="#2A2020" stroke-width="1.4"/><ellipse cx="200" cy="70" rx="30" ry="7" fill="'+SAUCE+'"/>'+
+      '<g transform="translate(268 60)"><circle cy="-30" r="10" fill="#F2D2B0" stroke="#5A4E48" stroke-width="1"/><path d="M-16 20Q-16 -14 0 -16Q16 -14 16 20Z" fill="#F4EDE0" stroke="#8A7A70" stroke-width="1.2"/></g>'+
+      '<text x="268" y="108" font-size="13" font-weight="700" fill="#FFE6A8" text-anchor="middle">店主</text><text x="200" y="118" font-size="13" font-weight="700" fill="#FFE6A8" text-anchor="middle">煮汁</text>'+
+      '<g id="od"></g><g id="it"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),od=svg.querySelector('#od'),itg=svg.querySelector('#it'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){
+      // 注文
+      var h='<rect x="34" y="20" width="118" height="52" rx="6" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.6"/><text x="93" y="38" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">注文</text>';
+      [['egg',0],['tofu',0],['tofu',1]].forEach(function(q,n){var x=62+n*30,ok=got[q[0]]>q[1];h+=food(q[0],x,56,.8)+(ok?'<path d="M'+(x-8)+' 56l5 5l10 -11" stroke="#3F6B2E" stroke-width="3" fill="none" stroke-linecap="round"/>':'')});
+      od.innerHTML=h;h='';
+      IT.forEach(function(c){if(!c.used&&!c.gone&&c!==hold)h+=food(c.k,c.x,c.y,1.3)});
+      // ボウル和裡面夾好的
+      var inb=[];IT.forEach(function(c){if(c.used)inb.push(c)});
+      h+=basin(BAS.x,BAS.y,1);inb.forEach(function(c,n){h+=food(c.k,BAS.x-14+n*14,BAS.y-10,.7)});
+      if(phase===2&&!hold&&!done)h+='<circle cx="'+f1(BAS.x)+'" cy="'+f1(BAS.y)+'" r="30" fill="none" stroke="#FFE6A8" stroke-width="2" stroke-dasharray="4 3"/><circle cx="'+POT.x+'" cy="'+POT.y+'" r="30" fill="none" stroke="#BD9558" stroke-width="2" stroke-dasharray="4 3"/>';
+      if(phase===1)h+='<text x="'+BAS.x+'" y="'+(BAS.y+28)+'" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">ボウル</text>';
+      itg.innerHTML=h;h='';
+      if(hold&&hold!==BAS)h+=food(hold.k,hold.x,hold.y,1.3)+tongs(hold.x,hold.y-6,1);
+      else if(tip&&phase===1)h+=tongs(tip.x,tip.y,0);
+      if(steam>0)for(var n=0;n<3;n++)h+='<path d="M'+(POT.x-14+n*14)+' '+(POT.y-10)+'q6 -10 0 -20" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="'+f1(Math.min(1,steam))+'"/>';
+      hd.innerHTML=h;
+      var n2=got.egg+got.tofu;bar.style.width=(done?100:(n2+(phase===2&&steam>0?1:0))/4*90)+'%'}
+    draw();
+    function drop(c){var need=NEED[c.k]||0;
+      if(!need){c.x=c.hx;c.y=c.hy;say(msg,'注文にないよ。'+NAME[c.k]+'は入れずに、左上の注文の絵を見てね。',1);return}
+      if(got[c.k]>=need){c.x=c.hx;c.y=c.hy;say(msg,NAME[c.k]+'はもう十分だよ。あと何が足りないかな？',1);return}
+      c.used=true;got[c.k]++;
+      if(got.egg>=NEED.egg&&got.tofu>=NEED.tofu){phase=2;say(msg,'全部そろった！　<b>ボウルを押さえて</b>、金色の点線の丸で囲んだ煮汁の鍋まで動かそう。具を<b>鍋に戻す</b>と温まるよ。')}
+      else say(msg,'ボウルに入れたよ（'+NAME[c.k]+'）。あとは'+(got.egg<1?'卵':'')+(got.egg<1&&got.tofu<2?'、':'')+(got.tofu<2?'干し豆腐':'')+'。')}
+    function heat(){phase=3;hold=null;BAS.x=BAS.hx;BAS.y=BAS.hy;IT.forEach(function(c){c.used=false;c.gone=true});
+      say(msg,'店の人が具を煮汁に戻したよ。ぐつぐつ……');
+      anim(function(dt){steam=Math.min(1.6,steam+dt);draw();if(steam>=1.6){done=true;draw();wait(function(){lvDone(area,i,l,msg,'温まったね。ルーウェイを包むよ！')},300);return false}})}
+    drag(svg,function(t,p){if(done||phase===3)return;
+      if(t==='down'){
+        if(phase===1){var b=null,bd=24;IT.forEach(function(c){if(c.used||c.gone)return;var d=dist(p,c);if(d<bd){bd=d;b=c}});
+          if(!b){tip={x:p.x,y:p.y};draw();say(msg,'下のお皿の具を1つ<b>押さえる</b>とトングでつかめるよ。',1);return}
+          hold=b;b.x=p.x;b.y=p.y-20;draw();return}
+        if(dist(p,BAS)<32){hold=BAS;draw();return}
+        say(msg,'黄色い点線の丸の中の<b>ボウルを押さえて</b>、煮汁の鍋まで動かそう。',1);return}
+      if(t==='move'&&hold){hold.x=clamp(p.x,14,306);hold.y=clamp(p.y-20,14,176);draw();return}
+      if(t==='hover'&&phase===1){tip={x:p.x,y:p.y-14};draw();return}
+      if(t==='up'&&hold){var c=hold;hold=null;
+        if(c===BAS){if(dist(BAS,POT)<34){heat();return}BAS.x=BAS.hx;BAS.y=BAS.hy;draw();say(msg,'店の人の横の<b>煮汁</b>の鍋まで動かそう。金色の点線の丸が目印だよ。',1);return}
+        if(dist(c,BAS)<36)drop(c);else{c.x=c.hx;c.y=c.hy;say(msg,'右の<b>ボウル</b>の上で離そう。',1)}
+        draw()}
+      if(t==='up')tip=null});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','ルーウェイの店。Enterで注文の具を1つずつ取り、そろったらもう一度Enterで温める');
+    svg.addEventListener('keydown',function(e){if(done||phase===3)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      if(phase===1){var c=IT.filter(function(q){return !q.used&&NEED[q.k]&&got[q.k]<NEED[q.k]})[0];if(c)drop(c);draw()}else heat()}});
+    later(function(){if(!got.egg&&!got.tofu&&!hold)say(msg,'左上の注文を見てね。卵1個と干し豆腐2つだよ。具を1つ<b>押さえて</b>右のボウルに動かそう。')},9000);
+  },
+
+  /* 第 4 關：炭火焼きチキン。按住たれ裡的刷子沾醬（條滿），再滑過チキン刷上去；醬用完回去沾，把整片刷滿 */
+  grill:function(area,i,l){
+    var CX=140,CY=96,RX=58,RY=36,POT={x:272,y:118},G=[],SEG=[],load=0,dip=false,brush=null,done=false,last=null,warned=false,short=false,strokes=0;
+    for(var x=CX-RX+6;x<=CX+RX-6;x+=10)for(var y=CY-RY+6;y<=CY+RY-6;y+=10){var u=(x-CX)/RX,v=(y-CY)/RY;if(u*u+v*v<.8)G.push({x:x,y:y,on:false})}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#3A3434"><defs><clipPath id="cut"><path transform="translate('+CX+' '+CY+') scale(1.26)" d="M-46 -18Q-20 -34 18 -28Q48 -22 46 4Q44 26 6 28Q-34 30 -46 10Q-54 -4 -46 -18Z"/></clipPath></defs>'+
+      '<rect x="-400" y="150" width="1200" height="80" fill="'+WOOD+'"/><rect x="40" y="128" width="200" height="30" rx="4" fill="'+CHAR+'" stroke="#1A1414" stroke-width="1.4"/>'+
+      [56,80,104,128,152,176,200,224].map(function(x,n){return '<circle cx="'+x+'" cy="'+(140+(n%2)*6)+'" r="6" fill="'+EMBER+'" opacity=".85"/>'}).join('')+
+      '<path d="M40 128H240" stroke="'+STEEL2+'" stroke-width="2"/>'+[60,80,100,120,140,160,180,200,220].map(function(x){return '<path d="M'+x+' 60V128" stroke="'+STEEL2+'" stroke-width="1.2" opacity=".6"/>'}).join('')+
+      cutlet(CX,CY,1.26)+'<g clip-path="url(#cut)" id="sc"></g><text x="'+CX+'" y="'+(CY+7)+'" font-size="18" font-weight="900" fill="#fff" text-anchor="middle" stroke="#6A3A14" stroke-width="4" paint-order="stroke" pointer-events="none">チキン</text>'+
+      '<path d="M252 112H292L288 150H256Z" fill="#E8E0D0" stroke="'+WOOD2+'" stroke-width="1.4"/><ellipse cx="272" cy="112" rx="20" ry="5" fill="'+SAUCE+'"/>'+
+      '<text x="272" y="168" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">たれ</text><text x="140" y="174" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">炭火（イメージ）</text>'+
+      '<g id="gg"></g><g id="bg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),scg=svg.querySelector('#sc'),gg=svg.querySelector('#gg'),bgE=svg.querySelector('#bg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function cover(){var n=0;G.forEach(function(g){if(g.on)n++});return n/G.length}
+    function draw(){var h='';if(SEG.length)h='<path d="'+SEG.join('')+'" stroke="'+SAUCE+'" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".72"/>';scg.innerHTML=h;
+      // 罐子上面的醬量條
+      gg.innerHTML='<rect x="250" y="78" width="44" height="10" rx="5" fill="#fff" stroke="#8A7A70"/><rect x="250" y="78" width="'+f1(44*load)+'" height="10" rx="5" fill="'+(load>=1?'#3F6B2E':SAUCE)+'"/>'+
+        (!brush&&!done?'<circle cx="'+POT.x+'" cy="'+(POT.y-14)+'" r="24" fill="none" stroke="#FFE6A8" stroke-width="2" stroke-dasharray="4 3"/>':'');
+      var b=brush||{x:POT.x+2,y:POT.y-26};
+      bgE.innerHTML='<g transform="translate('+f1(b.x)+' '+f1(b.y)+') rotate(-30)"><rect x="-3" y="-34" width="6" height="30" rx="2" fill="'+WOOD+'" stroke="'+WOOD2+'"/><rect x="-6" y="-6" width="12" height="12" rx="2" fill="'+(load>0?SAUCE:'#E8D8B8')+'" stroke="'+WOOD2+'"/></g>';
+      bar.style.width=(done?100:Math.min(1,cover()/.9)*90)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;if(dip&&load<1){load=Math.min(1,load+dt*1.5);if(load>=1)say(msg,'たっぷりついたよ！　チキンを<b>なぞって</b>たれをぬろう。');draw()}});
+    function paint(p){if(load<=0)return;var tip={x:p.x,y:p.y-16};
+      if(last){load=Math.max(0,load-dist(tip,last)/150);SEG.push('M'+f1(last.x)+' '+f1(last.y)+'L'+f1(tip.x)+' '+f1(tip.y))}else SEG.push('M'+f1(tip.x)+' '+f1(tip.y)+'l.1 0');last=tip;
+      G.forEach(function(g){if(!g.on&&dist(g,tip)<15)g.on=true});
+      if(load<=0)say(msg,'たれが切れたよ。<b>つぼ</b>に戻して、もう一度はけを押さえてね。',1);
+      if(cover()>=.9){done=true;brush=null;dip=false;draw();lvDone(area,i,l,msg,'チキンがつやつや！　全部ぬれたよ。');return}
+      draw()}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){short=false;if(dist(p,{x:POT.x,y:POT.y-14})<30){dip=true;brush={x:POT.x,y:POT.y-10};last=null;draw();if(load<1)say(msg,'たれをつけているよ……バーがいっぱいになるまで待とう。');return}
+        if(load>0){brush={x:p.x,y:p.y-16};last=null;paint(p);return}
+        say(msg,'まず右のつぼのはけを<b>押さえて</b>たれをつけよう。',1);return}
+      if(t==='move'&&brush){if(dip&&dist(p,{x:POT.x,y:POT.y-14})<30)return;
+        if(dip){dip=false;if(load<.5){short=true;say(msg,'まだたれが少ないよ。バーがいっぱいになるまではけを押さえよう。',1);brush=null;last=null;draw();return}strokes++}
+        brush={x:p.x,y:p.y-16};paint(p);return}
+      if(t==='up'){dip=false;brush=null;last=null;draw();
+        if(!done&&!short&&load<1&&load>0&&cover()<.9&&!warned){warned=true;say(msg,'まだぬっていない所があるよ。残ったたれでもう一度なぞってね。なくなったらつぼに戻そう。')}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','炭火の上のチキンとたれのつぼ。Enterでたれをつけてひとぬりする');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var n=0;G.forEach(function(g){if(!g.on&&n<20){g.on=true;n++;SEG.push('M'+(g.x-1)+' '+g.y+'l2 0')}});
+      if(cover()>=.9){done=true;draw();lvDone(area,i,l,msg,'チキン全体にたれがぬれたよ！');return}draw();say(msg,'ひとぬりできたよ。次もEnterを押そう。')}});
+    later(function(){if(!strokes&&!dip)say(msg,'右のつぼのはけを<b>押さえたまま</b>、バーがいっぱいになったらチキンの上をなぞろう。')},8000);
+  },
+
+  /* 第 5 關：旗の海。手前、中央、奥水排攤子的旗子疊在一起，上下拖每支旗子，讓水支都不被手前面擋住 */
+  flags:function(area,i,l){
+    var H=32,W=70,F=[{n:'奥',t:'臭豆腐',cx:214,top:44,min:6,max:50,c:'#3F6B2E',roof:84},{n:'中央',t:'チキン',cx:160,top:66,min:24,max:72,c:'#2E7AB0',roof:110},{n:'手前',t:'滷味',cx:106,top:64,min:64,max:100,c:AWN,roof:138}];
+    var hold=null,off=0,done=false,moved=0,pole=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="160" width="1200" height="80" fill="'+LOT+'"/>'+
+      bulbs(0,20,320,20,16)+'<g id="fg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fg=svg.querySelector('#fg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    // 奥面的旗子有沒有被手前面那支擋住（左右疊到的地方，上下也疊到）
+    function hid(k){if(k>=2)return false;var a=F[k],b=F[k+1];return a.top+H>b.top+3}
+    function nOk(){var n=0;for(var k=0;k<3;k++)if(!hid(k))n++;return n}
+    function draw(){var h='';
+      // 奥面的先畫，手前面的蓋在上面
+      F.forEach(function(f,k){var sc2=[.72,.86,1][k],gy=[118,140,172][k];
+        h+=flag(f.cx-W/2,f.top,W,H,f.c,f.t,f.roof);
+        h+='<g transform="translate('+f.cx+' '+gy+') scale('+sc2+')">'+stall(0,0,96,[ '#E8A33A','#2E7AB0',AWN][k],1)+'</g>';
+        if(hid(k)&&!done)h+='<text x="'+(f.cx+W/2+4)+'" y="'+(f.top+12)+'" font-size="13" font-weight="700" fill="#FFB0A8" stroke="'+SKY+'" stroke-width="3" paint-order="stroke">かくれた</text>';
+        if(hold===f)h+='<rect x="'+(f.cx-W/2-3)+'" y="'+(f.top-3)+'" width="'+(W+6)+'" height="'+(H+6)+'" rx="5" fill="none" stroke="#FFE6A8" stroke-width="2.4"/>'});
+      fg.innerHTML=h;bar.style.width=(done?100:(nOk()-1)/2*90)+'%'}
+    draw();
+    function check(){if(nOk()===3){done=true;hold=null;draw();lvDone(area,i,l,msg,'手前、真ん中、奥の旗が全部見えたね！');return true}return false}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var b=null,bd=44;F.forEach(function(f){var d=dist(p,{x:f.cx,y:f.top+H/2});if(d<bd){bd=d;b=f}});
+        if(!b){say(msg,'<b>旗</b>を1本押さえて、上か下へ動かそう。',1);return}hold=b;off=p.y-b.top;pole=false;draw();return}
+      if(t==='move'&&hold){hold.top=clamp(p.y-off,hold.min,hold.max);moved++;draw();
+        if(hold.top===hold.min&&hold.n==='手前'){pole=true;say(msg,'<b>手前</b>の旗ざおはここまでだよ。旗が高すぎると奥の旗が見えなくなるよ。少し下げてみよう。',1)}return}
+      if(t==='up'&&hold){var f=hold;hold=null;draw();if(check())return;
+        say(msg,nOk()+'本見えるよ。'+(hid(0)?'奥の緑が真ん中の青にかくれているよ。':'')+(hid(1)?'真ん中の青が手前の赤にかくれているよ。':'')+'奥の旗ほど高くしよう。'+(pole?'<br><b>手前</b>の旗ざおはここまでだよ。旗が高すぎると奥の旗が見えなくなるよ。少し下げてみよう。':''),pole?1:0)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','3本の旗。Enterで高さをそろえて見えるようにする');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();F[2].top=100;F[1].top=56;F[0].top=12;draw();check()}});
+    later(function(){if(!moved)say(msg,'手前の赤い旗を<b>押さえて</b>少し下げよう。それから奥の旗を上げよう。')},8000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

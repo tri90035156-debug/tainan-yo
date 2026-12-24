@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>さとう船ミッション・安海港</title>
+<meta name="description" content="ふくろづめのさとうを船につみこみ、3本の小さな水路をつなぎ、ポエ（神さまに聞く三日月形の木）をなげて、砂州をよけながら安平までとどけよう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/anhai.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/anhai.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/anhai.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/anhai.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/anhai.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/anhai.html">
+<meta property="og:title" content="さとう船ミッション・安海港">
+<meta property="og:description" content="ふくろづめのさとうを船につみこみ、3本の小さな水路をつなぎ、ポエ（神さまに聞く三日月形の木）をなげて、砂州をよけながら安平までとどけよう。">
+<meta property="og:image" content="https://tainanyo.tw/img/anhai.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="さとう船ミッション・安海港">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"さとう船ミッション","url":"https://tainanyo.tw/ja/anhai.html","description":"ふくろづめのさとうを船につみこみ、3本の小さな水路をつなぎ、ポエ（神さまに聞く三日月形の木）をなげて、砂州をよけながら安平までとどけよう。","inLanguage":"ja","image":"https://tainanyo.tw/img/anhai.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/anhai.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"府城（臺南市中西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"中西區"},"geo":{"@type":"GeoCoordinates","latitude":22.996,"longitude":120.197}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>さとう船ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="安海港の絵地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="時代を切りかえる"><button type="button" data-era="past" aria-pressed="true">むかし</button><button type="button" data-era="now" aria-pressed="false">いま</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+function boat(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><path d="M-34 -4H34L26 8H-26Z" fill="#B5794A" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><path d="M-32 0H32" stroke="#E2574C" stroke-width="2"/></g>'}
+function temple(x,y,s){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-15" y="-6" width="30" height="16" rx="2" fill="#FFF6E6" stroke="#7A4A2E" stroke-width="2"/><rect x="-5" y="0" width="10" height="10" rx="1" fill="#C0392B"/><path d="M-22 -4Q-15 -6 -13 -14H13Q15 -6 22 -4Z" fill="#E2574C" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/><path d="M-15 -14Q0 -17 15 -14M-17 -16L-13 -14M17 -16L13 -14" stroke="#7A4A2E" stroke-width="2" fill="none" stroke-linecap="round"/></g>'}
+function house(x,y,c){return '<g transform="translate('+x+' '+y+')"><rect x="-7" y="-3" width="14" height="9" fill="#FFF6E6" stroke="#C99A6B" stroke-width="1.2"/><path d="M-9 -2L0 -9L9 -2Z" fill="'+c+'" stroke="#9C6B48" stroke-width="1.2" stroke-linejoin="round"/></g>'}
+function tree(x,y){return '<g transform="translate('+x+' '+y+')"><circle r="7" fill="#8CCB82"/><circle cx="-4" cy="2" r="5" fill="#7BC47F"/></g>'}
+function person(x,y,hat){return '<g transform="translate('+x+' '+y+')"><path d="M-4 -16L-5 0M4 -16L5 0" stroke="#5A3E2B" stroke-width="3.5" stroke-linecap="round"/><rect x="-7" y="-34" width="14" height="20" rx="6" fill="#F3E3C6" stroke="#9C6B48" stroke-width="1.5"/><circle cy="-40" r="7" fill="#F5CFA8"/><circle cx="-2.5" cy="-40" r="1.1" fill="#5A3E2B"/><circle cx="2.5" cy="-40" r="1.1" fill="#5A3E2B"/><path d="M-12 -45L0 -54L12 -45Z" fill="'+hat+'" stroke="#7A4A2E" stroke-width="1.5" stroke-linejoin="round"/></g>'}
+// さとう簍：麻布袋上寫「さとう」，有小臉
+function sack(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><path d="M-13 10Q-16 -4 -9 -10L-6 -14H6L9 -10Q16 -4 13 10Z" fill="#E9D3A6" stroke="#A8743A" stroke-width="2" stroke-linejoin="round"/><path d="M-7 -11H7" stroke="#A8743A" stroke-width="2"/><text y="3" font-size="8" textLength="17" lengthAdjust="spacingAndGlyphs" fill="#A8743A" text-anchor="middle">さとう</text><circle cx="-5" cy="6" r="1.1" fill="#5A3E2B"/><circle cx="5" cy="6" r="1.1" fill="#5A3E2B"/></g>'}
+var ICON={
+  sugar:'<path d="M-8 9Q-10 -2 -5 -6L-3 -9H3L5 -6Q10 -2 8 9Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-4 -6H4" stroke="#fff" stroke-width="2"/><circle cy="2" r="2" fill="#fff"/>',
+  join:'<path d="M10 -8Q2 -8 0 0M10 0H-10M10 8Q2 8 0 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',
+  jiao:'<path d="M-11 2C-11 -6 -2 -6 -2 2C-5 -1 -8 -1 -11 2Z" fill="#fff"/><path d="M2 2C2 -6 11 -6 11 2C8 -1 5 -1 2 2Z" fill="none" stroke="#fff" stroke-width="2"/>',
+  queue:'<circle cx="-6" cy="-4" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="6" cy="4" r="4" fill="none" stroke="#fff" stroke-width="2"/><path d="M-6 -2V-6M5 2.5H7.5L5 6H7.5" stroke="#fff" stroke-width="1.6" fill="none"/>',
+  sand:'<path d="M-10 6Q-5 2 0 6T10 6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-7 1Q0 -9 7 1Z" fill="#fff"/>',
+  canal:'<path d="M-11 4H11M-11 8H11" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-9 4V-2Q0 -10 9 -2V4" fill="none" stroke="#fff" stroke-width="2.4"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+
+/* ---------- 地圖 ---------- */
+// 五條港由北到南；安海港在最南邊，最裡面分成松仔脚港、外新港、蕃薯港三條小港
+var CANALS=[['新港墘港','M190 318C240 280 262 222 320 200S470 186 560 182'],['佛頭港','M190 324C250 300 300 284 380 280S520 284 600 288'],['南勢港','M190 330C260 334 330 344 420 344S560 346 610 352'],['南河港','M190 336C240 360 300 392 380 398S560 404 650 400'],['安海港','M190 344C230 420 300 470 400 480S500 486 560 486']];
+var BRANCH=[['松仔脚港','M560 486C600 470 650 436 720 430'],['外新港','M560 486C610 486 660 484 735 484'],['蕃薯港','M560 486C600 504 650 536 720 542']];
+var HL=4;
+var ROUTE='M748 484L735 484C660 484 610 486 560 486C500 486 500 490 400 480C300 470 230 420 190 344L96 344';
+var STOPS=[{lv:1,n:'外新港',x:770,y:426,k:'sack'},{lv:2,n:'合流点',x:548,y:528,k:'sign'},{lv:3,n:'聚宋宮',x:440,y:522,k:'temple'},{lv:4,n:'鎮渡頭',x:214,y:420,k:'post'},{lv:5,n:'旧運河',x:118,y:384,k:'sign'},{lv:6,n:'台南運河',x:128,y:470,k:'sign'}];
+function marker(s){
+  if(s.k==='temple')return temple(s.x,s.y,1.15);
+  if(s.k==='sack')return sack(s.x-8,s.y+4,1.1)+sack(s.x+10,s.y+6,1)+sack(s.x+1,s.y-12,.95);
+  if(s.k==='post')return '<g transform="translate('+s.x+' '+s.y+')"><rect x="-16" y="-4" width="32" height="8" rx="2" fill="#C9A06B" stroke="#9C6B48" stroke-width="1.5"/><path d="M-10 -4V-18M10 -4V-18" stroke="#7A4A2E" stroke-width="4" stroke-linecap="round"/></g>';
+  return '<g transform="translate('+s.x+' '+s.y+')"><path d="M0 14V-18" stroke="#7A4A2E" stroke-width="3" stroke-linecap="round"/><path d="M0 -18H-20L-26 -12L-20 -6H0Z" fill="#FFF6E6" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/></g>';
+}
+function buildMap(){
+  var h='<defs><pattern id="wave" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M4 12q6 -6 12 0t12 0" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/></pattern></defs>';
+  h+='<rect x="-400" y="-300" width="1600" height="1200" fill="#9ED9EC"/><rect x="-400" y="-300" width="1600" height="1200" fill="url(#wave)"/>';
+  h+='<g id="past"><path d="M178 -300H1200V900H178C162 520 188 420 172 330C160 250 186 120 178 -300Z" fill="#F8E7C2"/>';
+  h+='<path d="M-60 344H190" stroke="#6EC3DD" stroke-width="16" fill="none" stroke-linecap="round"/>';
+  CANALS.forEach(function(c,k){h+='<path class="cn" d="'+c[1]+'" stroke="'+(k===HL?'#3FA9CC':'#8FD3E8')+'" stroke-width="'+(k===HL?15:9)+'" fill="none" stroke-linecap="round"/>'});
+  BRANCH.forEach(function(b){h+='<path class="cn" d="'+b[1]+'" stroke="#3FA9CC" stroke-width="9" fill="none" stroke-linecap="round"/>'});
+  h+='<g id="houses"></g>';
+  h+='<text x="330" y="452" font-size="24" fill="#1F6F8C" text-anchor="middle" stroke="#F8E7C2" stroke-width="4" paint-order="stroke">安海港</text>';
+  [['新港墘港',600,176],['佛頭港',640,292],['南勢港',650,356],['南河港',600,392]].forEach(function(t){h+='<text x="'+t[1]+'" y="'+t[2]+'" font-size="12" fill="#5B9DB5" text-anchor="middle">'+t[0]+'</text>'});
+  [['松仔脚港',690,420],['外新港',690,474],['蕃薯港',690,556]].forEach(function(t){h+='<text x="'+t[1]+'" y="'+t[2]+'" font-size="11" fill="#1F6F8C" text-anchor="middle" stroke="#F8E7C2" stroke-width="3" paint-order="stroke">'+t[0]+'</text>'});
+  h+='<text x="60" y="330" font-size="14" fill="#2E7FA0" text-anchor="middle">旧運河・安平へ</text><text x="690" y="110" font-size="24" fill="#7A4A2E" text-anchor="middle">府城</text>';
+  h+='</g>';
+  h+='<g id="now"><rect x="-400" y="-300" width="1600" height="1200" fill="#F3E3C6"/><g id="blocks"></g>';
+  h+='<path d="M-400 470H180" stroke="#6EC3DD" stroke-width="30" stroke-linecap="round"/><text x="40" y="438" font-size="15" fill="#2E7FA0" text-anchor="middle">台南運河（1926年完成）</text>';
+  h+='<path d="M180 470H1200M-400 356H1200M250 -300V900M520 -300V900M660 -300V900" stroke="#fff" stroke-width="12"/><path d="M600 -300V900M720 300V900" stroke="#fff" stroke-width="6"/>';
+  h+='<path d="'+CANALS[HL][1]+'" stroke="#6EC3DD" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none" opacity=".9"/>';
+  BRANCH.forEach(function(b){h+='<path d="'+b[1]+'" stroke="#6EC3DD" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none" opacity=".9"/>'});
+  var L=function(t,x,y,rot){return '<text x="'+x+'" y="'+y+'" font-size="14" fill="#9A7B62"'+(rot?' transform="rotate('+rot+' '+x+' '+y+')"':'')+'>'+t+'</text>'};
+  h+=L('民生路',300,464)+L('民権路',300,350)+L('金華路',244,240,-90)+L('康楽街',514,240,-90)+L('海安路',654,240,-90)+L('正興街',726,600,-90);
+  h+='<text x="400" y="510" font-size="13" fill="#2E7FA0" text-anchor="middle" stroke="#F3E3C6" stroke-width="4" paint-order="stroke">むかしの安海港（いまは道路の下）</text>';
+  h+='</g>';
+  h+='<path d="M762 466L548 528L440 522L214 420" stroke="#E2574C" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round" fill="none"/>';
+  h+='<path id="route" d="'+ROUTE+'" fill="none" stroke="none"/>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+19)+'" cy="'+(s.y-24)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+19)+'" y="'+(s.y-19.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+(s.k==='sack'?38:s.k==='temple'?26:22))+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="boat">'+boat(0,0,.7)+sack(-10,-12,.7)+sack(8,-12,.7)+'</g>';
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){
+  var pts=[];map.querySelectorAll('.cn').forEach(function(p){var n=p.getTotalLength();for(var d=0;d<n;d+=8){var q=p.getPointAtLength(d);pts.push([q.x,q.y])}});
+  var avoid=STOPS.map(function(s){return [s.x,s.y]});
+  var r=rnd(41),h='';
+  for(var y=50;y<580;y+=30)for(var x=200;x<800;x+=32){
+    var px=x+r()*10,py=y+r()*8;
+    if(pts.some(function(p){return Math.abs(p[0]-px)<16&&Math.abs(p[1]-py)<16}))continue;
+    if(avoid.some(function(a){return Math.abs(a[0]-px)<40&&Math.abs(a[1]-py)<38}))continue;
+    if(py>440&&px<230)continue;
+    h+=r()<.16?tree(px,py):house(px,py,r()<.5?'#E2574C':'#C98A5B');
+  }
+  map.querySelector('#houses').innerHTML=h;
+  var b='',cs=['#F7D9B9','#EED7C3','#FBE5CF','#E9DCC9'];
+  for(var bx=-120;bx<900;bx+=36)for(var by=-60;by<660;by+=30){
+    var cx=bx+14,cy=by+10;
+    if([356,470].some(function(v){return Math.abs(cy-v)<(v===470&&cx<200?24:17)}))continue;
+    if([250,520,660].some(function(v){return Math.abs(cx-v)<22}))continue;
+    if(Math.abs(cx-600)<16||(cy>300&&Math.abs(cx-720)<16))continue;
+    b+='<rect x="'+bx+'" y="'+by+'" width="28" height="20" rx="5" fill="'+cs[Math.floor(r()*4)]+'"/>';
+  }
+  map.querySelector('#blocks').innerHTML=b;
+}
+// 地圖上的さとう船：出発地外新港スタート，一路往西划出去（路線是由東往西，所以用自己的找位置方法）
+function tAt(x){var a=0,b=1;for(var k=0;k<24;k++){var m=(a+b)/2;if(routeEl.getPointAtLength(m*RL).x>x)a=m;else b=m}return a}
+function boatFor(i){
+  if(i<=1)return 0;
+  if(i===2)return st.done[2]?tAt(560):0;
+  if(i===3)return tAt(470);
+  if(i===4)return st.done[4]?tAt(196):tAt(470);
+  if(i===5)return st.done[5]?1:tAt(196);
+  return 1;
+}
+var BILL={title:'さとう船の出港票',rows:[['荷物','さとう'],['出発地','外新港'],['通り道','安海港、鎮渡頭、旧運河'],['届け先','安平']]};
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,55,800,800],kick:'さとう船ミッション',h:'府城からさとうを運ぼう！',
+   html:'<p><ruby>清<rt>しん</rt></ruby>の時代（日本の江戸時代ごろ）、城下町の<b>府城（フーチェン）</b>の西には小川のような水路が5本あったよ。これが<b>五条港</b>です。</p><p>いちばん南は<b>安海港</b>。奥で3本に分かれ、その一つの<b>外新港</b>では主に<b>さとう</b>を運んだよ。</p><p class="task">船に<b>さとう</b>を積み、<b>安海港</b>から<b>安平（アンピン）</b>までこいでとどけよう。クリアするたびにスタンプがもらえるよ！</p>',
+   after:'<p class="note">地図の右上で<b>むかし／いま</b>を切りかえよう。<br>おとなの方へ：ステージ1、2、5は家で遊べます。3、4、6は<b>聚宋宮</b>（康楽街付近）→ <b>鎮渡頭</b>（金華路と民生路の角）→ <b>台南運河</b>の終点（河楽広場付近）を歩いてみましょう。</p>',
+   game:'start'},
+  {cam:[560,330,300,225],kick:'ステージ1・外新港',h:'さとうを積もう',
+   html:'<p><b>さとう</b>屋さんが港に袋を運んできたよ。クレーンでつるすと左右にゆらゆら。</p>',
+   task:'<b>さとう</b>の袋が船の真上に来たら<b>おろす</b>を押そう。4袋積んでね！',game:'stack',stamp:['sugar','積みこみ'],
+   win:'<b>さとう</b>が4袋とも積めた！出発できるよ。',
+   why:['なぜさとうを運んだの？','台湾南部でたくさん育つ<b>サトウキビ</b>から<b>さとう</b>を作ったよ。<b>府城</b>の商人は船で海峡の向こうの中国大陸に売りに行ったんだ。最大の商人の集まり<b>三郊</b>には、さとう専門の<b>糖郊</b>もあったよ。']},
+  {cam:[430,360,300,225],kick:'ステージ2・3本の合流点',h:'水路をつなごう',
+   html:'<p><b>さとう</b>船は外新港から出るよ。<b>安海港</b>の奥の3本は、北が<b>松仔脚港</b>、真ん中が<b>外新港</b>、南が<b>蕃薯港</b>だよ。</p><p>3本が合わさると<b>安海港</b>になるよ。でも水路がふさがっている！</p>',
+   task:'真ん中の水路のピースをタップして横向きにしよう。3本の水を<b>安海港</b>へ流してね。',game:'pipes',stamp:['join','合流点'],
+   win:'つながった！3本とも<b>安海港</b>に流れこんで、<b>さとう</b>船が通れるよ。',
+   why:['なぜこんなに水路をほったの？','<b>台江</b>が浅くなって大きな船が入れなくなったよ。商人は<b><ruby>砂州<rt>さす</rt></ruby></b>に水路をほり、小船で店や倉庫の前まで行けるようにしたんだ。<b>安海港</b>の奥は3本に分かれたよ。']},
+  {cam:[300,370,300,225],kick:'ステージ3・聚宋宮',h:'神さまは残ってくれる？',pin:2,
+   html:'<p><b>聚宋宮</b>は紀府千歳という神さまをまつる廟です。伝説では<b>1809年</b>に福建から商船で台湾に来て、船を守ったそうだよ。</p><p>人々は残ってほしくて、三日月形の木を2つ投げてたずねるポエをしたよ。伝説では13回続けて<b>聖筊</b>（いいよ）が出て、願いがかなったんだって！</p><p class="note">ポエの練習はスマホだけで。廟ではおいのりする人のために静かにしようね。</p>',
+   task:'<b>ポエ</b>を押して<b>聖筊</b>を3回続けて出そう！（伝説では13回だよ）',game:'jiao3',stamp:['jiao','聖筊3回'],
+   win:'3回続けて<b>聖筊</b>！神さまが<b>さとう</b>船を守ってくれるよ。',
+   why:['聖筊って何？','ポエは神さまに質問する方法だよ。平らな面と丸い面が一つずつ上なら<b>聖筊</b>（はい）。両方平らなら<b>笑筊</b>（笑っていて答えがわからない）、両方丸ければ<b>陰筊</b>（いいえ）だよ。']},
+  {cam:[100,290,300,225],kick:'ステージ4・鎮渡頭（金華路と民生路の角）',h:'順番に船着き場を通ろう',pin:3,
+   html:'<p><b>南河港</b>と<b>安海港</b>は<b>鎮渡頭</b>で合わさって<b>旧運河</b>に流れこむよ。両方の船が通るから順番に並ぼう！</p><p class="note">いまは金華路と民生路の交差点。車が多いからおとなと手をつないでね。</p>',
+   task:'船の番号を見て、1、2、3、4の順にタップしよう。先に来た船から出発！',game:'queue',stamp:['queue','順番に船着き場を通ろう'],
+   win:'順番に通れたね。ぶつからなかったよ！',
+   why:['<b>渡頭</b>って何？','<b>渡頭</b>は人が乗りおりしたり、荷物を積んだりおろしたりする船着き場。もとは東の<b>大井頭</b>にあったけれど、<b>土や砂</b>が積もって少しずつ西のここへ移ったよ。']},
+  {cam:[-20,250,300,225],kick:'ステージ5・旧運河',h:'砂州に気をつけて！',
+   html:'<p><b>さとう</b>船は<b>旧運河</b>を西の<b>安平</b>へ進むよ。でも水の中には<b>砂州</b>がいっぱい。ぶつかると動けないよ！</p>',
+   task:'<b>上へ</b>か<b>下へ</b>を押して<b>砂州</b>をよけよう！',game:'dodge',stamp:['sand','砂州よけ'],
+   win:'<b>砂州</b>を全部よけて<b>安平</b>に着いた！<b>さとう</b>を大きな船に積みかえて海の向こうで売れるね。',
+   why:['砂州はどうやってできるの？','川の水がゆっくりになると、運ばれてきた<b>土や砂</b>がしずんで積もり、<b>砂州</b>になるよ。<b>1823年</b>の大あらしで土や砂が一気に増えて、<b>旧運河</b>と<b>五条港</b>はだんだん浅くなったよ。']},
+  {cam:[-20,330,300,225],kick:'ステージ6・台南運河',h:'新しい運河',pin:5,
+   html:'<p><b>旧運河</b>が浅くなり、船が進みにくくなったよ。<ruby>日本統治時代<rt>にほんとうちじだい</rt></ruby>に政府が南側に広くて深い新しい運河をほったんだ。</p><p>1922年に工事が始まり、<b>1926年</b>に完成。いまの<b>台南運河</b>は<b>2026年</b>でちょうど100歳だよ！</p><p class="note"><b>台南運河</b>のいちばん奥は河楽広場のあたり。歩いてみよう。水辺では気をつけてね。</p>',
+   task:'下のつまみを左と右のはしまで動かして、<b>旧運河</b>といまの<b>台南運河</b>をくらべよう。',game:'slider',stamp:['canal','新運河'],
+   win:'くらべられたね！<b>旧運河</b>はせまくて浅く、<b>台南運河</b>は広くてまっすぐだよ。',
+   why:['なぜ新しい運河をほったの？','<b>旧運河</b>と<b>五条港</b>は<b>土や砂</b>でふさがり、大きな船が入れなくなったよ。そこで日本統治時代の政府が<b>安平</b>から台南の町へ船で行けるように、広くて深い運河をほったんだ。'],
+   q:{t:'いまの台南運河が完成したのは何年？',o:['1823年','1926年','2026年'],a:1,hint:'日本統治時代にできて、<b>2026年</b>にちょうど100歳だよ。',
+      e:'<b>1926年</b>！<b>2026年</b>でちょうど100歳だね。'}},
+  {cam:[40,55,800,800],kick:'ミッションクリア',h:'さとうが安平に着いたよ！',
+   html:'<p><b>外新港</b>で<b>さとう</b>を積み、<b>安海港</b>、<b>鎮渡頭</b>、<b>旧運河</b>を通って<b>安平</b>まで運んだね。これが<b>府城</b>からさとうを運び出した道だよ。</p>',game:'end'}
+];
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"3": [["聚宋宮", "台南 聚宋宮"]], "4": [["金華路と民生路の角", "台南 金華路 民生路 交差点"]], "6": [["台南運河", "台南運河"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function billHTML(){
+  var h='<div class="doc"><h3>'+BILL.title+'</h3><dl>'+BILL.rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('')+'<dt>名前</dt><dd class="who"></dd></dl><ol>';
+  LV.forEach(function(l,i){if(l.stamp)h+='<li><div class="seal'+(st.done[i]?'':' empty')+'">'+(st.done[i]?icon(l.stamp[0]):'')+'</div>'+l.stamp[1]+'</li>'});
+  return h+'</ol></div>';
+}
+function fillWho(root){root.querySelectorAll('.who').forEach(function(d){d.textContent=st.name||'＿＿＿＿＿＿'})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var KEY='tainan-anhai';
+var ERA0='past';  // 地圖一開始是哪一邊
+var NOTE='おとなの方へ：地図は縮尺どおりではありません。紀府千歳の1809年の商船での来台と13回連続の聖筊は資料が1件のため伝説としました。3本の水路と廟の対応は資料により異なるため省きました。安海港と蕃薯港の名前の由来も確かな資料がなく、確認が必要です。<br>出典：ウィキペディア「五條港 (臺南)」（洪敏麟1979年、傅朝卿2001年、范勝雄1997年、安海港聚宋宮の祭礼記念冊子2020年を引用）、陳雯宜の五条港の記事（南台科技大学教養電子報）、Spectral Codex「Tainan Jusong Temple」、聯合報と関鍵評論網の台南運河報道。中央研究院の1875年の府城・安平港図を参照。';
+
+var GAMES={
+  start:function(area){var b=el('<button class="big" type="button">スタート</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：吊桿左右晃，抓準時間把さとう袋放到船上 */
+  stack:function(area,i,l){
+    var N=4,n=0,x=70,dir=1,raf=0,last=0,busy=false,tol=20,miss=0,SP=reduce?60:110,BX=160,TOP=132;
+    var s='<svg class="mini" viewBox="0 0 320 180" style="background:#DFF3F8"><rect x="-400" y="140" width="1200" height="200" fill="#7CCBE2"/>'+
+      '<rect x="-400" y="96" width="440" height="44" fill="#C9A06B"/>'+house(16,82,'#E2574C')+'<path d="M30 96V24H290" stroke="#8C5A2E" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+      '<g id="ship">'+boat(BX,150,1.2)+'</g><g id="pile"></g><g id="hang"><path id="rope" d="M70 24V44" stroke="#B08A4A" stroke-width="2"/><g id="sk" transform="translate(70 56)">'+sack(0,0,1.1)+'</g></g><g id="fx"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sk=svg.querySelector('#sk'),rope=svg.querySelector('#rope'),pile=svg.querySelector('#pile'),fx=svg.querySelector('#fx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var b=bigBtn(area,'おろす'),msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function place(){sk.setAttribute('transform','translate('+x+' 56)');rope.setAttribute('d','M'+x+' 24V44')}
+    function step(now){var dt=Math.min(100,now-last);last=now;if(!busy){x+=dir*SP*dt/1000;if(x>270){x=270;dir=-1}if(x<70){x=70;dir=1}place()}if(n<N)raf=requestAnimationFrame(step)}
+    last=performance.now();raf=requestAnimationFrame(step);loops.push(function(){cancelAnimationFrame(raf)});
+    b.addEventListener('click',function(){
+      if(busy||n>=N)return;busy=true;var hit=Math.abs(x-BX)<=tol,dx=x;
+      sk.style.visibility='hidden';
+      if(hit){pile.insertAdjacentHTML('beforeend',sack(BX+((n%2)?10:-10),TOP-Math.floor(n/2)*20,1.1));n++;bar.style.width=(n/N*100)+'%';say(msg,n<N?'積めた！あと '+(N-n)+' 袋だよ。':l.win)}
+      else{miss++;if(miss>=2)tol=30;fx.innerHTML='<g transform="translate('+dx+' 146)"><path d="M-12 0Q-6 -10 0 0Q6 -10 12 0" stroke="#fff" stroke-width="3" fill="none"/></g>';say(msg,'ドボン！水に落ちたよ。船の真上でおろそう。',1)}
+      later(function(){fx.innerHTML='';busy=false;if(n<N){x=70;dir=1;sk.style.visibility='';place()}},500);
+      if(n>=N){b.disabled=true;b.textContent='積めた';finish(i)}
+    });
+  },
+
+  /* 第 2 關：轉動水道片，讓三條小港接進安海港 */
+  pipes:function(area,i,l){
+    var Y=[44,96,148],rot=[90,90,0],NM=['松仔脚港','外新港','蕃薯港'];
+    rot[2]=90;if(Math.random()<.5)rot[1]=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F8E7C2"><g id="wet" opacity="0">';
+    Y.forEach(function(y){s+='<path d="M300 '+y+'H120" stroke="#6EC3DD" stroke-width="16"/>'});
+    s+='<path d="M120 44V148" stroke="#6EC3DD" stroke-width="16" stroke-linecap="round"/><path d="M120 96H0" stroke="#3FA9CC" stroke-width="22"/></g>';
+    Y.forEach(function(y,k){s+='<path d="M320 '+y+'H262" stroke="#6EC3DD" stroke-width="16"/><path d="M198 '+y+'H120" stroke="#C9DDE3" stroke-width="16"/><text x="314" y="'+(y-14)+'" font-size="14" fill="#1F6F8C" text-anchor="end">'+NM[k]+'</text>'});
+    s+='<path d="M120 44V148" stroke="#C9DDE3" stroke-width="16" stroke-linecap="round"/><path d="M120 96H0" stroke="#9ED9EC" stroke-width="22"/><text x="10" y="80" font-size="15" fill="#1F6F8C">安海港</text>';
+    Y.forEach(function(y,k){s+='<g class="tap tile" data-k="'+k+'" role="button" tabindex="0" aria-label="'+NM[k]+'の水路、タップで回転" transform="translate(230 '+y+')"><g class="spin" transform="rotate('+rot[k]+')"><rect class="ring" x="-26" y="-22" width="52" height="44" rx="8" fill="#E2C590" stroke="#9C6B48" stroke-width="2"/><path d="M-26 0H26" stroke="#6EC3DD" stroke-width="16"/></g><path d="M-6 -30A10 10 0 1 1 6 -30" stroke="#E2574C" stroke-width="2" fill="none" opacity=".7"/></g>'});
+    s+='<g id="sb" transform="translate(286 96)">'+boat(0,0,.42)+sack(0,-8,.55)+'</g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),done=false;
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function check(){
+      var ok=rot.map(function(r){return r%180===0});
+      if(ok.indexOf(false)>=0){say(msg,'つながったのは '+ok.filter(Boolean).length+' 本。あと '+ok.filter(function(o){return !o}).length+' 本だよ。');return}
+      done=true;svg.querySelector('#wet').setAttribute('opacity','1');
+      var sb=svg.querySelector('#sb'),t0=performance.now(),T=reduce?1:1400;
+      (function step(now){var q=Math.min(1,(now-t0)/T),xx=286-266*q,yy=q<.5?96:96;sb.setAttribute('transform','translate('+xx+' '+yy+')');if(q<1)requestAnimationFrame(step)})(t0);
+      say(msg,l.win);moveBoat(tAt(560));finish(i);
+    }
+    svg.querySelectorAll('.tile').forEach(function(g){onKey(g,function(){if(done)return;var k=+g.dataset.k;rot[k]=(rot[k]+90)%360;g.querySelector('.spin').setAttribute('transform','rotate('+rot[k]+')');check()})});
+  },
+
+  /* 第 3 關：ポエ，要連續 3 個聖筊 */
+  jiao3:function(area,i,l){
+    function blk(x,flat){return '<g transform="translate('+x+' 96)"><g transform="scale(1.7)"><path d="M-30 0C-30 -24 30 -24 30 0C18 -9 -18 -9 -30 0Z" fill="'+(flat?'#F4A08F':'#D2493A')+'" stroke="#8E2C20" stroke-width="2.5" stroke-linejoin="round"/>'+(flat?'<path d="M-22 -6C-10 -11 10 -11 22 -6" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none"/>':'<path d="M-18 -14C-8 -19 8 -19 18 -14" stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/>')+'</g><text y="36" font-size="17" fill="#9A7B62" text-anchor="middle">'+(flat?'平らな面が上':'丸い面が上')+'</text></g>'}
+    var streak=0,tries=0;
+    function draw(a,b){var s='<svg class="mini" viewBox="0 0 320 150" style="background:#FBEBD3"><rect y="104" width="320" height="46" fill="#E8CFA8"/>'+blk(105,a)+blk(215,b)+'<g transform="translate(160 22)">';
+      for(var k=0;k<3;k++)s+='<circle cx="'+((k-1)*26)+'" r="9" fill="'+(k<streak?'#E2574C':'#fff')+'" stroke="#E2574C" stroke-width="2"/>';
+      return s+'</g></svg>'}
+    setScene(draw(true,false),1100);
+    var b=bigBtn(area,'ポエ'),msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    b.addEventListener('click',function(){
+      tries++;var holy=tries>6||Math.random()<.6,a=Math.random()<.5,c=holy?!a:a; // 擲超過 6 次就一定是聖筊，免得小朋友卡太久
+      if(holy)streak++;else streak=0;
+      sceneEl.innerHTML=draw(a,c);sceneEl.querySelector('svg').setAttribute('preserveAspectRatio','xMidYMax meet');
+      if(holy&&streak>=3){b.remove();say(msg,l.win);finish(i);return}
+      if(holy)say(msg,'聖筊！平らと丸が一つずつ。いいよの答えが連続 '+streak+' 回だよ！');
+      else say(msg,(a?'笑筊。両方平らだよ。':'陰筊。両方丸いよ。')+'最初から数え直そう！',1);
+    });
+  },
+
+  /* 第 4 關：照號碼順序讓船通過鎮渡頭 */
+  queue:function(area,i,l){
+    var B=[[2,250,46,'南河港'],[1,250,140,'安海港'],[4,292,46,'南河港'],[3,292,140,'安海港']],next=1;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F8E7C2"><path d="M330 46H200Q150 46 130 92M330 140H200Q150 140 130 98" stroke="#7CCBE2" stroke-width="40" fill="none"/><path d="M140 95H-20" stroke="#6EC3DD" stroke-width="44"/>'+
+      '<text x="314" y="22" font-size="14" fill="#1F6F8C" text-anchor="end">南河港</text><text x="314" y="178" font-size="14" fill="#1F6F8C" text-anchor="end">安海港</text><text x="40" y="66" font-size="15" fill="#1F6F8C">旧運河へ</text>'+
+      '<rect x="108" y="64" width="16" height="10" fill="#C9A06B"/><rect x="108" y="116" width="16" height="10" fill="#C9A06B"/><text x="116" y="140" font-size="14" fill="#7A4A2E" text-anchor="middle">鎮渡頭</text>';
+    B.forEach(function(q,k){s+='<g class="tap qb" data-n="'+q[0]+'" role="button" tabindex="0" aria-label="'+q[3]+'の船、'+q[0]+'号" style="transform:translate('+q[1]+'px,'+q[2]+'px)'+(reduce?'':';transition:transform .9s ease-in')+'"><ellipse class="ring" cx="0" cy="-2" rx="24" ry="16" fill="transparent"/>'+boat(0,6,.6)+sack(0,-4,.6)+'<circle cx="16" cy="-14" r="9" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="16" y="-10" font-size="15" fill="#E2574C" text-anchor="middle">'+q[0]+'</text></g>'});
+    var sc=setScene(s+'</svg>',1100),svg=sc.querySelector('svg');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    svg.querySelectorAll('.qb').forEach(function(g){var gone=false;onKey(g,function(){
+      if(gone)return;var n=+g.dataset.n;
+      if(n!==next){say(msg,'まだ '+n+' 号の番じゃないよ！'+next+' 号が先に来たので'+next+' 号が先だよ。',1);return}
+      gone=true;next++;g.style.transform='translate(-60px,95px)';
+      if(next<=4){say(msg,n+' 号が出発！次は '+next+' 号だよ。');return}
+      say(msg,l.win);moveBoat(tAt(196));finish(i);
+    })});
+  },
+
+  /* 第 5 關：上下砂州よけ */
+  dodge:function(area,i,l){
+    var LANE=[58,100,142],lane=1,bars=[],spawned=0,N=6,passed=0,raf=0,last=0,next=0,hitT=0,done=false,SP=reduce?80:115;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F8E7C2;touch-action:none"><rect x="-400" y="36" width="1200" height="128" fill="#7CCBE2"/><path d="M-400 79H800M-400 121H800" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="8 10"/>'+
+      '<text x="10" y="182" font-size="15" fill="#7A4A2E">← 安平へ</text><g id="bars"></g><g id="me" transform="translate(52 100)">'+boat(0,0,.6)+sack(-6,-8,.55)+sack(8,-8,.55)+'</g><text id="ouch" x="52" y="30" font-size="16" fill="#E2574C" text-anchor="middle" opacity="0">動けない！</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),me=svg.querySelector('#me'),gb=svg.querySelector('#bars'),ouch=svg.querySelector('#ouch');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var row=el('<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="big blue" type="button">↑ 上へ</button><button class="big blue" type="button">↓ 下へ</button></div>').firstChild;area.appendChild(row);into(row);
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function move(d){if(done)return;lane=Math.max(0,Math.min(2,lane+d));me.setAttribute('transform','translate(52 '+LANE[lane]+')')}
+    row.children[0].addEventListener('click',function(){move(-1)});row.children[1].addEventListener('click',function(){move(1)});
+    svg.addEventListener('pointerdown',function(e){var p=toSvg(svg,e);move(p.y<LANE[lane]?-1:1)});
+    function step(now){
+      var dt=Math.min(100,now-last);last=now;
+      if(now>next&&spawned<N){var ln=Math.floor(Math.random()*3);if(spawned===0)ln=lane;bars.push({x:340,ln:ln,el:null});spawned++;next=now+(reduce?2000:1450)}
+      bars.forEach(function(b){
+        if(!b.el){b.el=document.createElementNS('http://www.w3.org/2000/svg','g');b.el.innerHTML='<ellipse rx="22" ry="10" fill="#E2C590" stroke="#C9A06B" stroke-width="2"/><path d="M-10 -2Q0 -9 10 -2" stroke="#D2AE6E" stroke-width="2" fill="none"/>';gb.appendChild(b.el)}
+        if(now>hitT)b.x-=SP*dt/1000;
+        b.el.setAttribute('transform','translate('+b.x+' '+(LANE[b.ln]+4)+')');
+        if(!b.hit&&b.ln===lane&&Math.abs(b.x-52)<34){b.hit=true;hitT=now+700;ouch.setAttribute('opacity','1');say(msg,'動けない！急いで別の道に移ろう。',1)}
+        if(!b.gone&&b.x<-30){b.gone=true;b.el.remove();passed++;bar.style.width=(passed/N*100)+'%'}
+      });
+      if(now>hitT)ouch.setAttribute('opacity','0');
+      if(passed>=N){done=true;say(msg,l.win);moveBoat(1);finish(i);row.querySelectorAll('button').forEach(function(x){x.disabled=true});return}
+      raf=requestAnimationFrame(step);
+    }
+    later(function(){last=performance.now();next=last+600;raf=requestAnimationFrame(step)},1100);
+    loops.push(function(){cancelAnimationFrame(raf)});
+  },
+
+  /* 第 6 關：拖滑桿比較旧運河和台南運河 */
+  slider:function(area,i,l){
+    var seenL=false,seenR=false,ok=false;
+    var past='<rect width="320" height="190" fill="#DFF3F8"/><rect y="70" width="320" height="120" fill="#F8E7C2"/><path d="M0 128Q80 118 160 130T320 124" stroke="#9ED9EC" stroke-width="26" fill="none"/>'+
+      '<ellipse cx="120" cy="128" rx="18" ry="5" fill="#E2C590"/><ellipse cx="236" cy="130" rx="14" ry="4" fill="#E2C590"/>'+boat(70,122,.55)+sack(64,114,.5)+sack(76,114,.5)+house(40,82,'#E2574C')+house(200,84,'#C98A5B')+tree(260,80)+'<text x="10" y="22" font-size="16" fill="#7A4A2E">むかし・旧運河</text>';
+    var now='<rect width="320" height="190" fill="#E6F2F7"/><rect y="64" width="320" height="126" fill="#F3E3C6"/><rect y="98" width="320" height="64" fill="#6EC3DD"/><path d="M0 98H320M0 162H320" stroke="#9AA3A8" stroke-width="4"/>'+
+      '<path d="M190 98V162" stroke="#fff" stroke-width="0"/><path d="M170 92Q200 74 230 92" stroke="#E2574C" stroke-width="5" fill="none"/><path d="M168 92H232" stroke="#9AA3A8" stroke-width="4"/>'+
+      [[20,30],[80,24],[260,20]].map(function(p){return '<rect x="'+p[0]+'" y="'+p[1]+'" width="44" height="40" fill="#EED7C3" stroke="#C99A6B" stroke-width="1.5"/><rect x="'+(p[0]+8)+'" y="'+(p[1]+8)+'" width="10" height="8" fill="#9ED9EC"/><rect x="'+(p[0]+26)+'" y="'+(p[1]+8)+'" width="10" height="8" fill="#9ED9EC"/>'}).join('')+
+      '<g transform="translate(110 132)"><path d="M-22 -4H22L16 8H-16Z" fill="#fff" stroke="#2E93B8" stroke-width="2"/><rect x="-8" y="-12" width="16" height="8" rx="2" fill="#2E93B8"/></g><text x="312" y="22" font-size="16" fill="#2E5F86" text-anchor="end">いま・台南運河</text>';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DFF3F8"><defs><clipPath id="cut"><rect id="cutR" x="0" y="0" width="160" height="190"/></clipPath></defs>'+now+'<g clip-path="url(#cut)">'+past+'</g><path id="line" d="M160 0V190" stroke="#fff" stroke-width="4"/><g id="knob" transform="translate(160 40)"><circle r="14" fill="#fff" stroke="#E2574C" stroke-width="3"/><path d="M-5 -5L-9 0L-5 5M5 -5L9 0L5 5" stroke="#E2574C" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg');
+    var box=el('<p><label for="cmp" style="font-size:18px">← むかし　くらべよう　いま →</label><input id="cmp" type="range" min="0" max="100" value="50" style="margin:0;width:100%;height:44px;accent-color:#E2574C"></p>').firstChild;area.appendChild(box);into(box);
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var inp=box.querySelector('input');
+    // 滑桿拉到最左邊全部是「むかし」，拉到最右邊全部是「いま」
+    inp.addEventListener('input',function(){
+      var v=+inp.value,x=(100-v)*3.2;svg.querySelector('#cutR').setAttribute('width',x);svg.querySelector('#line').setAttribute('d','M'+x+' 0V190');svg.querySelector('#knob').setAttribute('transform','translate('+x+' 40)');
+      if(v<=5)seenL=true;if(v>=95)seenR=true;
+      if(ok)return;
+      if(seenL&&seenR){ok=true;say(msg,l.win);quiz(area,l,function(){finish(i)});return}
+      if(v<=5)say(msg,'むかしの旧運河はせまくて砂州があるね。右はしまで動かしていまを見よう！');
+      if(v>=95)say(msg,'いまの台南運河は広くてまっすぐ。橋もあるね。左はしまで動かしてむかしを見よう！');
+    });
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+<script>
+/* ---------- 五條港自己的：船沿著港道走（要等共用核心畫好地圖才能接上） ---------- */
+var routeEl=document.getElementById('route'),RL=routeEl.getTotalLength(),boatEl=document.getElementById('boat');
+function tAtX(x){var a=0,b=1;for(var k=0;k<24;k++){var m=(a+b)/2;if(routeEl.getPointAtLength(m*RL).x<x)a=m;else b=m}return a}
+var boatT=0,boatRaf=0;
+function placeBoat(t){var p=routeEl.getPointAtLength(t*RL);boatEl.setAttribute('transform','translate('+p.x+' '+(p.y+1)+')');boatT=t}
+function moveBoat(t){
+  cancelAnimationFrame(boatRaf);var a=boatT,t0=performance.now(),D=reduce?1:900;
+  (function step(now){var q=Math.max(0,Math.min(1,(now-t0)/D));placeBoat(a+(t-a)*(1-Math.pow(1-q,3)));if(q<1)boatRaf=requestAnimationFrame(step)})(t0);
+}
+// 換關（或重新玩這一關）的時候，船放到這一關開始的位置；定位針的高度照這張地圖
+function atLevel(i){var l=LV[i];
+  cancelAnimationFrame(boatRaf);placeBoat(boatFor(i));
+  if(l.pin!==undefined){var s=STOPS[l.pin];pinEl.setAttribute('transform','translate('+s.x+' '+(s.y-(s.k==='temple'?24:18))+')')}
+}
+var setUp=-1,go0=go,restart0=restart,render0=render;
+go=function(i){setUp=i;go0(i)};
+restart=function(i){setUp=i;restart0(i)};
+render=function(i){if(setUp===i){setUp=-1;atLevel(i)}render0(i)};
+atLevel(cur);
+</script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ため池ミッション · 新化・虎頭埤</title>
+<meta name="description" content="虎頭埤の山に虎の顔を見つけよう。土手を築き、田畑に水を送り、道しるべをたどってお月見。ゲームで湖を泳いで渡ろう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/hutoupi.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/hutoupi.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/hutoupi.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/hutoupi.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/hutoupi.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/hutoupi.html">
+<meta property="og:title" content="ため池ミッション · 新化・虎頭埤">
+<meta property="og:description" content="虎頭埤の山に虎の顔を見つけよう。土手を築き、田畑に水を送り、道しるべをたどってお月見。ゲームで湖を泳いで渡ろう。">
+<meta property="og:image" content="https://tainanyo.tw/img/hutoupi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ため池ミッション · 新化・虎頭埤">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"ため池ミッション","url":"https://tainanyo.tw/ja/hutoupi.html","description":"虎頭埤の山に虎の顔を見つけよう。土手を築き、田畑に水を送り、道しるべをたどってお月見。ゲームで湖を泳いで渡ろう。","inLanguage":"ja","image":"https://tainanyo.tw/img/hutoupi.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/hutoupi.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"新化（臺南市新化區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"新化區"},"geo":{"@type":"GeoCoordinates","latitude":23.0297,"longitude":120.3409}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>ため池ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="新化・虎頭埤のイラスト地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="いまと1846年を切り替える"><button type="button" data-era="now" aria-pressed="true">いま</button><button type="button" data-era="past" aria-pressed="false">1846年</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#D8DCB0',WATER='#7EB8D6',WATER2='#5A9AC0',HILL='#9CB878',HILL2='#7A9A58',SOIL='#C8A878',SOIL2='#9A7A50',LEAF='#5E9A48',FIELD='#B8D088';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 八角亭（從旁邊看）
+function pavilion(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-22 -28L0 -40L22 -28Z" fill="#B85A3A"/><path d="M-18 -28V0M18 -28V0M-6 -28V0M6 -28V0" stroke="#8A6A4A" stroke-width="3"/><path d="M-24 0H24" stroke="#8A7A64" stroke-width="4"/></g>'}
+// 人（從旁邊看）
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hat?'<path d="M-15 -42L0 -52L15 -42Z" fill="#E8D8A8" stroke="#B8A070" stroke-width="1"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="#3A2E28"/>';
+  return h+'</g>'}
+var ICON={
+  tiger:'<path d="M-10 -8L-6 -12L-3 -7M10 -8L6 -12L3 -7" stroke="#fff" stroke-width="1.8" fill="none"/><circle r="9" fill="none" stroke="#fff" stroke-width="2"/><circle cx="-3.5" cy="-1" r="1.4" fill="#fff"/><circle cx="3.5" cy="-1" r="1.4" fill="#fff"/><path d="M-2 4L0 5L2 4" stroke="#fff" stroke-width="1.4" fill="none"/>',
+  dike:'<path d="M-12 8L-5 -6H5L12 8Z" fill="none" stroke="#fff" stroke-width="2"/><path d="M-12 -2q3 -2 6 0" stroke="#fff" stroke-width="1.6" fill="none"/>',
+  field:'<rect x="-11" y="-8" width="9" height="7" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="2" y="-8" width="9" height="7" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="-11" y="3" width="9" height="7" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="2" y="3" width="9" height="7" fill="none" stroke="#fff" stroke-width="1.6"/>',
+  sign:'<path d="M0 11V-4" stroke="#fff" stroke-width="2"/><path d="M-10 -11H6L11 -6L6 -1H-10Z" fill="none" stroke="#fff" stroke-width="1.8"/>',
+  moon:'<path d="M3 -10A10 10 0 1 0 10 3A8 8 0 1 1 3 -10Z" fill="#fff"/><path d="M-10 9q3 -2 6 0t6 0t6 0" stroke="#fff" stroke-width="1.4" fill="none"/>',
+  swim:'<circle cx="-6" cy="-3" r="3" fill="#fff"/><path d="M-3 -1L6 -6M-2 2L9 1" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-12 7q3 -2 6 0t6 0t6 0t6 0" stroke="#fff" stroke-width="1.6" fill="none"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0EE" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="168" width="1200" height="60" fill="'+WATER+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#E6F0EE" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#E6F0EE" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：新化区虎頭埤一帶。東邊是虎頭山和虎頭埤，ため池的西邊是土手和水門，水往西流到田畑；更西邊是新化市街。
+// 「いま」是虎頭埤風景区（地圖一開始的樣子）；「1846年」剛築好的ため池塘，四周都是田んぼ
+var STOPS=[{lv:1,n:'虎頭山',x:640,y:150,k:'tiger'},{lv:2,n:'土手',x:480,y:330,k:'dike'},{lv:3,n:'田畑',x:240,y:400,k:'field'},{lv:4,n:'入口',x:200,y:220,k:'sign'},{lv:5,n:'八角亭',x:600,y:320,k:'moon'},{lv:6,n:'水泳',x:610,y:450,k:'swim'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='tiger')return t+'<path d="M-34 16L-14 -16L0 -4L14 -18L34 16Z" fill="'+HILL+'" stroke="'+HILL2+'" stroke-width="2"/></g>';
+  if(s.k==='dike')return t+'<path d="M-30 14L-16 -6H16L30 14Z" fill="'+SOIL+'" stroke="'+SOIL2+'" stroke-width="2"/></g>';
+  if(s.k==='field')return t+'<rect x="-30" y="-14" width="28" height="28" fill="'+FIELD+'" stroke="'+LEAF+'" stroke-width="1.6"/><rect x="2" y="-14" width="28" height="28" fill="'+FIELD+'" stroke="'+LEAF+'" stroke-width="1.6"/></g>';
+  if(s.k==='sign')return t+'<path d="M0 16V-10" stroke="#8A6A4A" stroke-width="3"/><path d="M-16 -20H10L18 -12L10 -4H-16Z" fill="#E8D8B0" stroke="#8A6A4A" stroke-width="1.6"/></g>';
+  if(s.k==='moon')return t+pavilion(0,16,.9)+'<circle cx="22" cy="-22" r="8" fill="#F5D060"/></g>';
+  return t+'<path d="M-28 6q7 -6 14 0t14 0t14 0t14 0" stroke="#fff" stroke-width="3" fill="none"/>'+person(0,6,.6,'#DB2E27')+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 田畑（西邊）
+  [[120,340],[230,360],[120,450],[240,470],[340,440]].forEach(function(q){h+='<rect x="'+q[0]+'" y="'+q[1]+'" width="96" height="76" fill="'+FIELD+'" stroke="#9AB870" stroke-width="2"/>'});
+  // 新化市街（西北）
+  h+='<g fill="#E0CBAA" stroke="#B8A27E" stroke-width="2"><rect x="40" y="140" width="40" height="30"/><rect x="90" y="150" width="36" height="28"/><rect x="50" y="190" width="40" height="30"/><rect x="110" y="200" width="34" height="26"/></g>';
+  // 虎頭山（東北）
+  h+='<path d="M520 260L580 120L640 170L700 90L800 260Z" fill="'+HILL+'" stroke="'+HILL2+'" stroke-width="2"/><path d="M820 600L760 300L900 250L1200 260V600Z" fill="'+HILL+'" stroke="'+HILL2+'" stroke-width="2"/>';
+  // 虎頭埤（湖）
+  h+='<path d="M500 300Q560 250 660 270Q740 300 740 380Q730 470 640 490Q560 500 520 440Q480 380 500 300Z" fill="'+WATER+'"/>';
+  // 土手、用水路
+  h+='<path d="M492 300Q470 360 500 430" stroke="'+SOIL+'" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M480 370Q380 380 300 400Q220 420 160 420" stroke="'+WATER2+'" stroke-width="6" fill="none"/>';
+  // いま：吊橋、步道、地景公園
+  h+='<g id="now"><path d="M560 270Q600 300 640 272" stroke="#B85A3A" stroke-width="4" fill="none"/><path d="M500 300Q560 250 660 270Q740 300 740 380Q730 470 640 490Q560 500 520 440Q480 380 500 300Z" stroke="#E8DCC0" stroke-width="5" fill="none" stroke-dasharray="6 6"/>'+
+    '<path d="M60 200Q120 240 200 250Q300 280 400 300Q450 310 490 330" stroke="#F8F2E4" stroke-width="8" fill="none"/>'+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">いま・今も新化の田畑をうるおす</text></g>';
+  // 1846年：剛築好的ため池
+  h+='<g id="past">'+[[300,240],[380,200],[420,520],[300,560]].map(function(q){return '<rect x="'+q[0]+'" y="'+q[1]+'" width="80" height="60" fill="'+FIELD+'" stroke="#9AB870" stroke-width="2"/>'}).join('')+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">1846年・土手で山の水をためた</text></g>';
+  h+='<path d="M640 150Q560 240 480 330Q360 360 240 400Q200 300 200 220Q420 260 600 320Q640 400 610 450" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('新化',90,120,28,'#6C2024');
+  h+=T('新化区',90,138,14,'#8A7A70');
+  h+=T('虎頭埤',640,400,22,'#2E5A74',WATER);
+  h+='<g transform="translate(760 80)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+=T('イメージ図です（実際の縮尺ではありません）',420,640,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'ため池ミッション',h:'新化の虎頭埤',
+   html:'<p>台南の<b>新化</b>の山のふもとには、<b>虎頭埤</b>と呼ばれる大きな湖があります。この湖については<b>1846年</b>にすでに記録が残っており、「<b>台湾初のダム</b>」と呼ばれていました。今日でもなお、新化の田んぼの<b>かんがい/�</b>に役立っています。</p><p><b>ため池</b>とは、水を囲んで貯めておく大きな池のことです。</p><p class="task">新化のガイドさんと100年以上前の土手作りから今の遠泳大会まで体験しよう。ステージをクリアするたびにスタンプがもらえるよ！</p>',
+   after:'<p class="note">地図の右上角では、<b>今日／1846年</b>を切り替えて、虎頭埤の二つの様子を比較することができます。<br>湖畔の遊歩道や吊り橋では、必ず大人が付き添っていてください。決して水辺に近づいて水遊びをしてはいけません。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・虎頭山',h:'虎の頭に似た山',
+   html:'<p>虎頭埤の隣にある山は、<b>虎の頭のような形をしている</b>。一番高い山頂の名前は<b>虎頭山</b>と呼ばれている。山の下にあるため池は、当初は「<b>虎頭山ため池</b>」と呼ばれていたが、後に「虎頭埤」となった。</p><p class="note">おうちの方へ：参考：蕃新聞 2024-03-21「台湾初のダムの歴史を証明する虎頭埤に関する初の専門書が出版された」（この地域の地形が虎の頭に似ており、最も標高の高い場所を虎頭山と呼んでいる。昔は「虎頭山ため池」とも呼ばれていた）。山の上に「五官」を配置するというのがゲーム用のイメージである。</p>',
+   task:'トラが見えるかな？ 下にある目と鼻と耳を山の点線の丸に動かして、トラの顔を作ろう！',game:'tiger',stamp:['tiger','虎の顔'],
+   win:'山が虎に変わったのだ！だからこそ虎頭山と呼ばれているのだね。',
+   why:['「ため池」と「ダム」の違いは何でしょうか？','いずれも水を貯めるための場所です。<b>ため池</b>は通常規模が小さく、昔の人々が池を掘ったり土手を築いたりして作ったものです。<b>ダム</b>は一般的に川に堤体を建設して作られます。虎頭埤は非常に古い歴史を持っているため、「台湾初のダム」と呼ばれています。'],
+   q:{t:'虎頭埤の名前の由来は？',o:['湖の中にはトラが住んでいる。','隣にある山はトラの頭のように見える。','トラがここに来て水を飲んでいる'],a:1,hint:'カードの最初の文を見てみてください。',
+      e:'正解！隣にある山が<b>トラの頭のよう</b>に見えるからです。'}},
+  {cam:[0,0,300,225],era:'past',kick:'ステージ2・土手',h:'土手で水をためよう',
+   html:'<p>虎頭埤に関する最も早い記録は、清の時代の道光年間、<b>1846年</b>のものです。<b>ある説</b>によると、これは新化の旧名である大目降の<b>欧陽安</b>が主導したものだとされています。</p><p>その方法は、谷の入り口に<b>土手</b>を築いて、山から流れてくる水をせき止めて貯めておき、雨が降るときにはその水を貯め、田んぼに水が必要になったときに流し出すというものです。</p><p class="note">おうちの方へ：参考として、台湾にある「02-4 虎頭埤」について説明します。この施設はもともとかんがい用の貯水施設として造られたもので、最も早い記録は道光26年（1846年）に遡ります。一説には、大目降の村人である欧陽安によって創設されたとも言われています。明治39年（1906年）には大規模な改修が行われました。土手を築き、水の流れを調整する速度は、ゲーム用のイメージで示されています。</p>',
+   task:'大雨で水かさが増してきたよ！ 土手を何度もタップして土を積もう。雨がやむまで水面より高くしておいてね！',game:'dike',stamp:['dike','土手完成'],
+   win:'雨が止んで、土手が水をせき止め、ため池には水が満ちてしまいました！',
+   why:['大目降とはどこですか？','<b>大目降</b>は、<b>新化</b>がかつて持っていた名称です。虎頭埤に関する専門書のタイトルも「大目降之水」となっています。'],
+   q:{t:'虎頭埤のいちばん古い記録は何年のものかな？',o:['1846年','1946年','2046年'],a:0,hint:'カードの最初の文を見てみてください。',
+      e:'正解！それは<b>1846年</b>、清の時代のことでした。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・田畑',h:'田畑に水を送ろう',
+   html:'<p>虎頭埤に貯められた水は、水門を開けると、<b><ruby>用水路<rt>ようすいろ</rt></ruby></b>を通って田んぼに流れ込む。</p><p>今日に至るまで、虎頭埤は新化の約<b>500ヘクタール</b>に及ぶ田地に<b>かんがい</b>を続けており、その面積は約700個分のサッカー場に相当します。</p><p class="note">おうちの方へ：参考：蕃新聞 2024-03-21（新化地域に500ヘクタールの農地に水を供給）、蕃新聞 2024-10-14（現在もなおかんがいを担当している）。500ヘクタールとは、約700個のサッカー場分に相当する概算値である。用水路が土塊によって塞がれているのは、ゲーム用のイメージとして表現されている。</p>',
+   task:'水門が開いたよ。でも用水路に土が詰まっているね。土のかたまりをタップして、<b>4枚の田んぼ</b>に水を届けよう！',game:'canal',stamp:['field','田畑に水'],
+   win:'4 塊田でも水が行き渡り、稲はみどり色になりました！',
+   why:['なぜ水を貯める必要があるのでしょうか？','雨は毎日降るわけではありません。雨が降るときには、その水をため池に<b>貯め</b>ておき、雨が降らないときや田んぼに水が必要なときに<b>流し出す</b>ことで、田んぼには常に水が確保されるのです。'],
+   q:{t:'虎頭埤が今も果たしている役割は？',o:['恐竜を飼う','新化の田地にかんがいを行う','発電'],a:1,hint:'カードの2番目の段落を見てください。',
+      e:'正解！まだ<b>新化のかんがいされた田んぼ</b>で作業をしています。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・入口',h:'道しるべをたどろう',
+   html:'<p>日本統治時代の<b>1906年</b>、虎頭埤が大規模に修復された後、台南廳はそれを<b>景勝地</b>にすることを考えました。また、当時の台湾における「十二大勝景」の一つとも見なされていました。</p><p>見学に来た人のために道ができたよ。<b>新化小</b>、<b>新化中</b>、<b>信義路</b>、<b>新化工高</b>、<b>冷水埤</b>を通って虎頭埤の<b>正門</b>へ。道には<b>街路樹</b>も植えられたよ。</p><p class="note">おうちの方へ：参考として、台湾の「02-4 虎頭埤」を見てみましょう。明治39年に大規模な整備が行われた後、台南庁はここを景勝地として整備することを計画し、日本統治時代の台湾十二大名所の一つとされていました。園内へのアクセスルートは、新化国民小学校を経由して新化国民中学校、信義路、新化高等工業学校、冷水ため池を通り、虎頭埤の正門まで続いており、道沿いには街路樹が植えられています。道路標識や交差点の表示方法はゲーム用のイメージとしてデザインされています。また、今日の学校の名称も現在のものです。</p>',
+   task:'分かれ道の道しるべをタップして、矢印を次の場所に向けよう。カードの順番どおりに虎頭埤の入口まで案内してね！',game:'signs',stamp:['sign','道しるべ'],
+   win:'道標もすべて正しく示されていた！観光客たちは街路樹に沿って歩き、虎頭埤の正門まで到着した。',
+   why:['昔の人々はどのようにして虎頭埤に遊びに行ったのでしょうか？','古い写真がたくさんあります。日本統治時代には<b>遊覧船</b>や<b>涼亭</b>がありました。1960年代から1980年代にかけては、多くの家庭や学校がここで遠足に来ていました。'],
+   q:{t:'日本統治時代、台南庁は虎頭埤をどんな場所にしようとしたかな？',o:['空港','工場','景勝地'],a:2,hint:'カードの最初の段落を見てみてください。',
+      e:'正解！それを<b>景勝地</b>に変えたいと思っています。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・八角亭',h:'虎埤泛月',
+   html:'<p>湖畔には<b>八角亭</b>があり、これは日本統治時代から存在していました。<b>1933年</b>の古い写真にもその姿が見られます。</p><p>夜になると、月の光が湖面に映り込み、「<b>虎埤泛月</b>」と呼ばれます。<b>1954年</b>には、<b>南瀛八景</b>の第一位に選ばれました！</p><p class="note">おうちの方へ。自由時報（2020年9月24日）は1933年撮影の八角亭の写真と日本統治時代の遊覧船、あずまやを紹介。蕃新聞（2024年3月21日）によると、1954年に台南県文献委員会が虎埤泛月を南瀛八景の第1位に選びました。月の位置は説明用です。</p>',
+   task:'山の後ろから月を空に引き上げよう。湖に映った月を<b>八角亭</b>のそばの点線の丸に合わせてね！',game:'moon',stamp:['moon','月の湖'],
+   win:'月と湖面に映る月の反射が、上下に並んでとても美しいのです。これが虎埤泛月なのです。',
+   why:['なぜ湖の中に月があるのでしょうか？','静かな湖面はまるで<b>鏡</b>のようで、空にある月の光を反射してくれます。月が空の高い位置にあるほど、湖面に映る月の姿は下の方に移動します。'],
+   q:{t:'「虎埤泛月」で眺めるものは？',o:['湖上に映る月の姿','トラ','花火'],a:0,hint:'カードの2番目の段落を見てください。',
+      e:'正解！<b>湖面に映る月の姿</b>を眺めている。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・水泳',h:'虎頭埤を泳いで渡ろう',
+   html:'<p>虎頭埤の愛称は<b>台南の小さな日月潭</b>。湖畔の遊歩道や<b>虎月つり橋</b>があり、大人も子どもも遊べる公園があるよ。</p><p>2024年10月、第2回「<b>虎頭埤を泳いで渡る</b>」イベントには1,000人以上が参加し、最年少の参加者はなんと<b>8歳</b>だった！</p><p class="note">おうちの方へ：参考：蕃新聞 2024-10-14（10月13日、第2回虎頭埤横断泳ぎ大会が開催され、8歳から75歳までの1,000人が参加）、食尚玩家（台南の小日月潭、虎月つり橋、湖畔の散歩道、地景公園）。活動中であり、救護員が常駐している場合にのみ水中に入ることができる。通常はため池で泳ぐことはできない。手を動かして水をかくジェスチャーは、ゲーム用のイメージである。</p>',
+   task:'湖を泳いで渡ろう！ 泳ぐ人の左側で上から下に指を動かすと左手で、右側なら右手で水をかくよ。<b>左右交互</b>にね！',game:'swim',stamp:['swim','対岸に到着'],
+   win:'向こう岸に到着しました！みんなが岸辺で手を叩いてあなたを歓迎しています。',
+   why:['通常、虎頭埤で泳ぐことはできますか？','だめです！泳渡とは、<b>救生員</b>や<b>浮具</b>がいる状態でなければ水に入ってはいけない活動です。通常、虎頭埤に行っても、歩道を散歩したり景色を眺めたりするだけで、水辺に近づいてはいけません。'],
+   q:{t:'虎頭埤の愛称は？',o:['台北小西湖','台南の小さな日月潭','高雄市小墾丁区'],a:1,hint:'カードの最初の文を見てみてください。',
+      e:'正解！ <b>台南の小さな日月潭</b>だよ。'}},
+  {cam:[40,-40,740,740],kick:'ミッションクリア',h:'新化の虎頭埤',
+   html:'<p>虎頭山の「虎の顔」のような特徴を見抜き、大雨から守るために土手を高く築き、用水路を整備して田んぼに水を供給し、虎頭埤への道標をしっかりと設置し、月の光が八角亭のそばに映るようにし、さらには虎頭埤を通っても行ったのです。新化に行ったら、台湾初のダムの周りを一周してみましょう！</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字看小圖（共用核心會讀） ---------- */
+var W_SKY='#E6F0EE',W_LAND='#EEF0DA',W_NIGHT='#1E2A44';
+// 小湖（從旁邊看）：左邊是土手
+var W_POND='<path d="M-90 0H90V34H-90Z" fill="'+WATER+'"/><path d="M-110 34L-90 -2H-70L-50 34Z" fill="'+SOIL+'" stroke="'+SOIL2+'" stroke-width="2"/><path d="M-30 14q8 -5 16 0t16 0M20 24q8 -5 16 0t16 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M-60 0L-20 -50L10 -30L40 -60L90 0Z" fill="'+HILL+'" stroke="'+HILL2+'" stroke-width="2"/>';
+// 一小塊田んぼ＋秧苗
+function wField(x,y){return '<rect x="'+(x-26)+'" y="'+(y-18)+'" width="52" height="36" fill="'+FIELD+'" stroke="'+LEAF+'" stroke-width="2"/><path d="M'+(x-14)+' '+(y+8)+'v-12M'+x+' '+(y+8)+'v-14M'+(x+14)+' '+(y+8)+'v-12" stroke="#3F7A2A" stroke-width="2.6" stroke-linecap="round"/>'}
+// 路邊的樹
+function wTree(x,y){return '<path d="M'+x+' '+y+'V'+(y-16)+'" stroke="#8A6A4A" stroke-width="4"/><circle cx="'+x+'" cy="'+(y-24)+'" r="12" fill="'+LEAF+'"/>'}
+var WORDS={
+  'ため池':['水を囲んで貯めておく大きな池のことです。昔の人々は池を掘り、土手を築いて水を貯め、田んぼに水が必要になる時に流し出していました。',W_POND,W_SKY],
+  'かんがい':['水を田んぼに引き込むことで、作物が水を飲むことができるのだ。今日でも、この虎頭埤は新化の約500ヘクタールの田んぼにかんがいを行っている。','<path d="M-70 -50V50M-70 -20H30M-70 30H30" stroke="'+WATER2+'" stroke-width="8" fill="none"/>'+wField(-30,-46)+wField(30,-46)+wField(-30,4)+wField(30,4)+wField(-30,56)+wField(30,56),W_LAND],
+  '台湾初のダム':['虎頭埤という名称で呼ばれています。1846年にその記録が残っており、台湾で最初に建設されたかんがい用ダムの一つとされています。',W_POND+'<g transform="translate(70 -66)"><circle r="30" fill="#DB2E27" stroke="#fff" stroke-width="4"/><text y="13" font-size="38" font-weight="900" fill="#fff" text-anchor="middle">1</text></g>',W_SKY],
+  '虎頭山':['虎頭埤の隣にある最も高い山頂です。その山の形が虎の頭に似ていることから、初期の段階ではこのため池を「虎頭山ため池」と呼んでいました。','<path d="M-110 50L-80 -10L-60 -56L-34 -24L0 -34L34 -24L60 -56L80 -10L110 50Z" fill="'+HILL+'" stroke="'+HILL2+'" stroke-width="3"/><path d="M-60 -40L-50 -20L-70 -24ZM60 -40L50 -20L70 -24Z" fill="#F0A0A8"/><ellipse cx="-26" cy="0" rx="11" ry="8" fill="#FFF8E0" stroke="#3A2E28" stroke-width="2"/><ellipse cx="-26" cy="0" rx="3" ry="7" fill="#2A2020"/><ellipse cx="26" cy="0" rx="11" ry="8" fill="#FFF8E0" stroke="#3A2E28" stroke-width="2"/><ellipse cx="26" cy="0" rx="3" ry="7" fill="#2A2020"/><path d="M-10 18H10L0 30Z" fill="#E8909A" stroke="#3A2E28" stroke-width="1.6"/><g stroke="#4A6A30" stroke-width="4" stroke-linecap="round"><path d="M-80 20l18 -4M-78 34l18 0M80 20l-18 -4M78 34l-18 0"/></g>',W_SKY],
+  '大目降':['新化の以前の名称です。2024年に出版された虎頭埤に関する専門書のタイトルは『大目降之水』となっています。','<g fill="#E0CBAA" stroke="#B8A27E" stroke-width="2"><rect x="-80" y="-10" width="44" height="34"/><rect x="-26" y="-20" width="50" height="44"/><rect x="34" y="-6" width="44" height="30"/></g><g fill="#C88A6A"><path d="M-86 -10L-58 -32L-30 -10Z"/><path d="M-32 -20L-1 -46L30 -20Z"/><path d="M28 -6L56 -28L84 -6Z"/></g><g fill="#8A6A4A"><rect x="-64" y="6" width="12" height="18"/><rect x="-8" y="2" width="14" height="22"/><rect x="50" y="8" width="12" height="16"/></g><rect x="-100" y="24" width="200" height="10" fill="#F8F2E4"/>',W_LAND],
+  '欧陽安':['ある説によると、虎頭埤は大目降（新化）の欧陽安の頭蓋骨でできているという。',person(-20,60,2.6,'#4A6A8A',{hat:1})+'<path d="M30 60L44 34H70L84 60Z" fill="'+SOIL+'" stroke="'+SOIL2+'" stroke-width="2"/>',W_LAND],
+  '土手':['土を積んで作られた長い壁です。谷の入り口に築かれ、山から流れ落ちてくる水をせき止め、溜めておく役割を果たしています。','<path d="M-10 -20H100V50H-10Z" fill="'+WATER+'"/><path d="M-70 50L-30 -34H10L50 50Z" fill="'+SOIL+'" stroke="'+SOIL2+'" stroke-width="3"/><path d="M-50 10h40M-40 -12h30M-60 32h60" stroke="'+SOIL2+'" stroke-width="2" opacity=".6"/><path d="M30 0q8 -5 16 0t16 0M50 26q8 -5 16 0t16 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>',W_SKY],
+  '用水路':['水を引くための小さな溝。水門を開けると、ため池にたまった水が用水路を通って田んぼに流れ込む。','<path d="M90 -60V60" stroke="'+WATER+'" stroke-width="30"/>'+wField(-50,-30)+wField(-50,40)+wField(20,-30)+'<path d="M76 4H-90" stroke="#B89A6A" stroke-width="14" stroke-linecap="round"/><path d="M76 4H-90" stroke="'+WATER2+'" stroke-width="8" stroke-linecap="round"/><path d="M-20 0l-8 4l8 4M30 0l-8 4l8 4" stroke="#fff" stroke-width="2" fill="none"/>',W_LAND],
+  '景勝地':['散歩をしたり、景観を楽しんだりできる場所です。1906年に大規模な修復工事が行われた後、台南廳は虎頭埤を景勝地にすることを考えました。','<path d="M-110 10L-70 -40L-40 -20L-10 -50L30 10Z" fill="'+HILL+'" stroke="'+HILL2+'" stroke-width="2"/><rect x="-110" y="10" width="220" height="44" fill="'+WATER+'"/>'+pavilion(70,12,1.4)+'<path d="M-80 22Q-50 34 -20 22" stroke="#B85A3A" stroke-width="3" fill="none"/>'+person(-40,8,.8,'#DB2E27'),W_SKY],
+  '街路樹':['道端に並んで植えられた木々。日本統治時代に虎頭埤へ向かう道沿いには、街路樹が並んで植えられていた。','<path d="M-40 60L-12 -50H12L40 60Z" fill="#F8F2E4"/><path d="M0 -46V60" stroke="#E0D4B8" stroke-width="2" stroke-dasharray="8 8"/>'+[[-26,-36,.6],[-40,4,.8],[-56,52,1]].map(function(q){return '<g transform="translate('+q[0]+' '+q[1]+') scale('+q[2]+')">'+wTree(0,0)+'</g><g transform="translate('+(-q[0])+' '+q[1]+') scale('+q[2]+')">'+wTree(0,0)+'</g>'}).join(''),W_LAND],
+  '八角亭':['湖畔にある八角形の亭は、日本統治時代にすでに存在しており、1933年に撮影された古い写真にもその姿が見られます。','<rect x="-90" y="0" width="180" height="40" fill="'+WATER+'"/>'+pavilion(0,2,2.6),W_SKY],
+  '虎埤泛月':['夜になると、月の光が虎頭埤の湖面に映り込む。1954年には、南瀛八景の第一位に選ばれた。','<rect x="-100" y="0" width="200" height="60" fill="#2A3E5C"/><path d="M-100 0L-60 -30L-30 -14L0 -36L40 -10L70 -26L100 0Z" fill="#2E3A30"/><circle cx="20" cy="-62" r="16" fill="#F8EEB8"/><ellipse cx="20" cy="34" rx="16" ry="12" fill="#F8EEB8" opacity=".55"/><path d="M2 32h36M6 40h28" stroke="#2A3E5C" stroke-width="2"/><g transform="translate(-50 2)">'+pavilion(0,0,1).replace(/#B85A3A/,'#5A3A2E').replace(/#8A6A4A/g,'#3A2E28')+'</g>',W_NIGHT],
+  '南瀛八景':['以前に選ばれた8つの美しい景勝地の中で、1954年に台南県文献委員会は「虎埤泛月」を南瀛八景の第1位に選びました。','<path d="M-20 10L-34 60L-16 50L-6 66L4 20Z" fill="#DB2E27"/><path d="M20 10L34 60L16 50L6 66L-4 20Z" fill="#B8241E"/><circle cy="-10" r="40" fill="#E8C060" stroke="#B8902E" stroke-width="4"/><circle cy="-10" r="30" fill="#1E2A44"/><circle cx="8" cy="-22" r="9" fill="#F8EEB8"/><path d="M-26 0H26V18H-26Z" fill="#2A3E5C"/><ellipse cx="8" cy="8" rx="9" ry="5" fill="#F8EEB8" opacity=".55"/>',W_SKY],
+  '虎月つり橋':['虎頭埤にある吊り橋は、ここの最も有名なランドマークです。','<rect x="-110" y="20" width="220" height="40" fill="'+WATER+'"/><path d="M-70 20V-50M70 20V-50" stroke="#B85A3A" stroke-width="7"/><path d="M-110 4L-70 -50Q0 10 70 -50L110 4" stroke="#8A6A4A" stroke-width="3" fill="none"/><path d="M-110 6Q0 22 110 6" stroke="#B85A3A" stroke-width="5" fill="none"/>'+[-50,-30,-10,10,30,50].map(function(x){return '<path d="M'+x+' '+f1(-50+30*(1-Math.pow(x/70,2)))+'V'+f1(6+8*(1-Math.pow(x/110,2)))+'" stroke="#8A6A4A" stroke-width="1.6"/>'}).join(''),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["虎頭埤風景区","虎頭埤風景区"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-hutoupi';
+var NOTE='おうちの方へ。虎頭埤風景区は新化区中興路にあり、湖畔の遊歩道とつり橋があります。普段は遊泳禁止で、泳げるのは監視員がいる大会のときだけです。料金、駐車場、開園時間は事前にご確認ください。<br>出典は步佈台湾「02-4 虎頭埤」（1846年の記録、欧陽安が造ったという説、1906年の整備、景勝地計画、台湾十二勝、道順と街路樹）、蕃新聞2024年3月21日（虎頭山、500ヘクタールの農地への給水、1954年に虎埤泛月が南瀛八景の首位、180年以上の歴史を持つ台湾初のダム）、自由時報2020年9月24日（1933年の八角亭や遊覧船）、蕃新聞2024年10月14日（第2回遠泳大会、8～75歳、現在もかんがいに利用）、食尚玩家（台南の小さな日月潭、虎月つり橋、公園）。トラの顔、水位の変化、土の塊、道しるべ、泳ぎ方は説明用の例です。地図は実際の縮尺とは異なります。';
+
+
+var GAMES={
+  start:function(area){
+    var art='<path d="M-400 120L40 120L90 60L120 80L160 40L200 76L240 50L300 120L720 120V170H-400Z" fill="'+HILL+'" stroke="'+HILL2+'" stroke-width="1.6"/><rect x="-400" y="120" width="1200" height="60" fill="'+WATER+'"/>'+
+      pavilion(250,124,1.1)+'<path d="M60 140q8 -4 16 0t16 0M170 152q8 -4 16 0t16 0" stroke="#fff" stroke-width="2" fill="none"/><path d="M120 120Q150 132 180 120" stroke="#B85A3A" stroke-width="3" fill="none"/>';
+    setScene(idCard('虎頭埤','台湾初のダム',art,[['虎の頭',100,60,160,52],['ため池',70,104,90,146],['八角亭',270,96,250,104]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：把目、鼻、耳拖到山上，讓山變成トラ頭 */
+  tiger:function(area,i,l){
+    var SL=[{k:'ear',x:104,y:58},{k:'ear',x:216,y:58},{k:'eye',x:132,y:100},{k:'eye',x:188,y:100},{k:'nose',x:160,y:128}].map(function(s){s.on=false;return s});
+    var IT=[{k:'eye',hx:56},{k:'nose',hx:108},{k:'ear',hx:160},{k:'eye',hx:212},{k:'ear',hx:264}].map(function(t){t.x=t.hx;t.y=t.hy=170;t.on=false;return t}),hold=null,off=null,done=false;
+    var NM={eye:'目',nose:'鼻',ear:'耳'};
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0EE"><rect x="-400" y="150" width="1200" height="60" fill="'+WATER+'"/>'+
+      '<path d="M-400 150L40 150L70 90L96 44L124 76L160 66L196 76L224 44L250 90L280 150L720 150Z" fill="'+HILL+'" stroke="'+HILL2+'" stroke-width="2"/><g id="st"></g><g id="sl"></g><g id="it"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),stE=svg.querySelector('#st'),sl=svg.querySelector('#sl'),it=svg.querySelector('#it');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function art(k,x,y){var g='<g transform="translate('+f1(x)+' '+f1(y)+')">';
+      if(k==='eye')return g+'<ellipse rx="11" ry="8" fill="#FFF8E0" stroke="#3A2E28" stroke-width="2"/><ellipse rx="3" ry="7" fill="#2A2020"/></g>';
+      if(k==='nose')return g+'<path d="M-10 -6H10L0 6Z" fill="#E8909A" stroke="#3A2E28" stroke-width="1.6"/><path d="M0 6V12M0 12Q-6 16 -10 12M0 12Q6 16 10 12" stroke="#3A2E28" stroke-width="2" fill="none"/></g>';
+      return g+'<path d="M-12 8L0 -12L12 8Z" fill="#F0A0A8" stroke="#3A2E28" stroke-width="1.6"/></g>'}
+    function draw(){stE.innerHTML=done?'<g stroke="#4A6A30" stroke-width="5" stroke-linecap="round"><path d="M70 120l18 -6M74 134l18 -2M250 120l-18 -6M246 134l-18 -2M150 70l4 10M166 70l-4 10"/></g>':'';
+      sl.innerHTML=SL.map(function(s){return s.on?art(s.k,s.x,s.y):'<circle cx="'+s.x+'" cy="'+s.y+'" r="14" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>'}).join('');
+      it.innerHTML=IT.map(function(t){return t.on?'':art(t.k,t.x,t.y)+(hold===t?'':'<text x="'+t.hx+'" y="190" font-size="12" font-weight="700" fill="#2E5A74" text-anchor="middle"></text>')}).join('');
+      bar.style.width=(done?100:SL.filter(function(s){return s.on}).length/5*90)+'%'}
+    draw();
+    function drop(t){var best=24,s=null;SL.forEach(function(q){if(q.on)return;var d=dist(t,q);if(d<best){best=d;s=q}});
+      if(!s){t.x=t.hx;t.y=t.hy;draw();say(msg,'山の上にある<b>赤い点線で囲まれた範囲</b>にドラッグして移動させた後、手を離してください。',1);return}
+      if(s.k!==t.k){t.x=t.hx;t.y=t.hy;draw();say(msg,'ここは'+NM[t.k]+'はここじゃないよ。トラの'+NM[t.k]+'はどこかな？',1);return}
+      s.on=true;t.on=true;draw();var n=SL.filter(function(q){return q.on}).length;
+      if(n>=5){done=true;draw();lvDone(area,i,l,msg,'タイガーの頭が現れた！');return}
+      say(msg,NM[t.k]+'がついたよ！ あと '+(5-n)+' 個。')}
+    drag(svg,function(tt,p){if(done)return;
+      if(tt==='down'){hold=null;var best=24;IT.forEach(function(t){if(t.on)return;var d=dist(p,t);if(d<best){best=d;hold=t}});if(hold)off={x:p.x-hold.x,y:p.y-hold.y};else say(msg,'以下の<b>目、鼻、または耳</b>を長押しして、山の上にドラッグして移動させてください。',1);return}
+      if(tt==='move'&&hold){hold.x=p.x-off.x;hold.y=p.y-off.y;draw();return}
+      if(tt==='up'&&hold){var t=hold;hold=null;drop(t)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで顔の部品を一つ置く。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var t=IT.filter(function(t){return !t.on})[0],s=SL.filter(function(q){return !q.on&&q.k===t.k})[0];t.x=s.x;t.y=s.y;drop(t)}});
+    later(function(){if(!SL.some(function(s){return s.on}))say(msg,'下にある<b>目</b>を長押しし、山の上にある点線で囲まれた範囲にドラッグして移動させてください。')},6000);
+  },
+
+  /* 第 2 關：大雨水一直漲，一直點土手加高，土手要比水高 */
+  dike:function(area,i,l){
+    var DX=150,BASE=170,h=34,w=12,t=0,RAIN=12,done=false,over=0,R=rnd(8);
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#C8D4DC"><path d="M-400 170L-400 40L30 40L120 170Z" fill="'+HILL+'" stroke="'+HILL2+'" stroke-width="2"/><path d="M720 170L720 30L300 30L210 170Z" fill="'+HILL+'" stroke="'+HILL2+'" stroke-width="2"/>'+
+      '<rect x="-400" y="168" width="1200" height="60" fill="'+SOIL2+'"/><g id="wt"></g><g id="dk"></g><g id="rn"></g><g id="ct"></g><text x="70" y="160" font-size="13" font-weight="700" fill="#3F5A2A" text-anchor="middle">田んぼ</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wt=svg.querySelector('#wt'),dk=svg.querySelector('#dk'),rn=svg.querySelector('#rn'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var wy=BASE-w,hy=BASE-h;
+      wt.innerHTML='<path d="M'+f1(DX+14+ (h>w?0:0))+' '+f1(wy)+'H340V170H'+f1(DX+14)+'Z" fill="'+WATER+'"/>'+(w>=h?'<path d="M'+f1(DX+10)+' '+f1(hy)+'Q'+f1(DX-10)+' '+f1(hy+20)+' '+f1(DX-30)+' 168" stroke="'+WATER2+'" stroke-width="6" fill="none"/>':'');
+      dk.innerHTML='<path d="M'+f1(DX-30-h*.25)+' 170L'+f1(DX-14)+' '+f1(hy)+'H'+f1(DX+14)+'L'+f1(DX+30+h*.25)+' 170Z" fill="'+SOIL+'" stroke="'+SOIL2+'" stroke-width="2"/>'+(done?'':'<path d="M'+f1(DX-14)+' '+f1(hy-4)+'H'+f1(DX+14)+'" stroke="#DB2E27" stroke-width="2" stroke-dasharray="3 3"/>');
+      rn.innerHTML=t<RAIN?[0,1,2,3,4,5,6,7,8,9,10,11].map(function(k){var x=(k*29+t*40)%330,y=((k*37+t*260)%160);return '<path d="M'+f1(x)+' '+f1(y)+'l-3 8" stroke="#5A8AB0" stroke-width="1.6"/>'}).join(''):'<circle cx="270" cy="20" r="12" fill="#F5C850"/>';
+      ct.innerHTML='<rect x="226" y="6" width="88" height="22" rx="11" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="270" y="22" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">'+(t<RAIN?'あと '+Math.ceil(RAIN-t)+' 秒':'やんだ')+'</text>';
+      bar.style.width=(done?100:Math.min(1,t/RAIN)*90)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;t+=dt;
+      if(t<RAIN)w=Math.min(132,w+dt*8);
+      if(w>=h){over+=dt;if(over>.4){over=0;w=Math.max(12,h-6);say(msg,'水が<b>土手を越えて</b>きた！早く土手を<b>高く</b>してくれ。',1)}}
+      if(t>=RAIN&&h>w){done=true;draw();lvDone(area,i,l,msg,'雨が止んだら、土手の方が水よりも高くなっていた！');return false}
+      draw()});
+    drag(svg,function(tt,p){if(done||tt!=='down')return;
+      if(Math.abs(p.x-DX)<44&&p.y>BASE-h-40){h=Math.min(140,h+11);draw();if(h>w&&t<1.5)say(msg,'一箕分の土を運んでいくと、土手が高くなった！水の水位はまだ上がり続けているので、さらに土を追加して高くしていく。')}
+      else say(msg,'中央にある<b>土手</b>をタップして、土をかけて高くしていきます。',1)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで土手を高くする。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();h=Math.min(140,h+30);t=Math.max(t,RAIN);draw()}});
+    later(function(){if(h<=34)say(msg,'ずっと<b>土手を打って</b>いたのに！水の水位がすごく速く上がっていますね。')},2500);
+  },
+
+  /* 第 3 關：點掉用水路裡的土塊，讓水流到 4 塊田んぼ */
+  canal:function(area,i,l){
+    var N={L:{x:282,y:96},A:{x:232,y:96},B:{x:176,y:96},C:{x:126,y:96},D:{x:66,y:96},F1:{x:126,y:36,f:1},F2:{x:176,y:156,f:1},F3:{x:66,y:36,f:1},F4:{x:66,y:156,f:1}};
+    var SG=[['L','A'],['A','B'],['B','C'],['C','D'],['C','F1'],['B','F2'],['D','F3'],['D','F4']].map(function(e){return {a:e[0],b:e[1],f:0,clod:false}});
+    [0,1,3,4,7].forEach(function(k){SG[k].clod=true});
+    var wet={L:true},done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#D8E4C0"><rect x="-400" y="182" width="1200" height="60" fill="#C8D4A8"/><rect x="286" y="-100" width="400" height="400" fill="'+WATER+'"/><text x="300" y="60" font-size="13" font-weight="700" fill="#2E5A74" text-anchor="middle">ため池</text>'+
+      '<g id="fd"></g><g id="ch"></g><g id="cl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fd=svg.querySelector('#fd'),ch=svg.querySelector('#ch'),cl=svg.querySelector('#cl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function mid(g){var a=N[g.a],b=N[g.b];return {x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
+    function draw(){
+      fd.innerHTML=['F1','F2','F3','F4'].map(function(k){var q=N[k];return '<rect x="'+(q.x-22)+'" y="'+(q.y-18)+'" width="44" height="36" rx="3" fill="'+(wet[k]?'#7FB858':'#D8C49C')+'" stroke="'+(wet[k]?LEAF:SOIL2)+'" stroke-width="2"/>'+(wet[k]?'<path d="M'+(q.x-12)+' '+(q.y+8)+'v-10M'+q.x+' '+(q.y+8)+'v-12M'+(q.x+12)+' '+(q.y+8)+'v-10" stroke="#3F7A2A" stroke-width="2"/>':'')}).join('');
+      ch.innerHTML=SG.map(function(g){var a=N[g.a],b=N[g.b];return '<path d="M'+a.x+' '+a.y+'L'+b.x+' '+b.y+'" stroke="#B89A6A" stroke-width="10" stroke-linecap="round"/>'+(g.f>0?'<path d="M'+a.x+' '+a.y+'L'+f1(a.x+(b.x-a.x)*g.f)+' '+f1(a.y+(b.y-a.y)*g.f)+'" stroke="'+WATER2+'" stroke-width="6" stroke-linecap="round"/>':'')}).join('');
+      cl.innerHTML=SG.map(function(g){if(!g.clod)return '';var m=mid(g);return '<g transform="translate('+f1(m.x)+' '+f1(m.y)+')"><path d="M-11 6Q-13 -4 -4 -8Q6 -11 11 -2Q13 7 4 9Z" fill="#8A6A44" stroke="#5A4430" stroke-width="1.4"/></g>'}).join('');
+      bar.style.width=(done?100:['F1','F2','F3','F4'].filter(function(k){return wet[k]}).length/4*90)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;var ch2=false;
+      SG.forEach(function(g){if(wet[g.a]&&!g.clod&&g.f<1){g.f=Math.min(1,g.f+dt*1.6);ch2=true;if(g.f>=1&&!wet[g.b]){wet[g.b]=true;if(N[g.b].f)say(msg,'一つの畑に水が届いた！')}}});
+      if(ch2)draw();
+      if(['F1','F2','F3','F4'].every(function(k){return wet[k]})){done=true;draw();lvDone(area,i,l,msg,'4つの塊田にも水が溜まってきた！');return false}});
+    drag(svg,function(tt,p){if(done||tt!=='down')return;var best=22,q=null;SG.forEach(function(g){if(!g.clod)return;var d=dist(p,mid(g));if(d<best){best=d;q=g}});
+      if(!q){say(msg,'用水路にあるコーヒー色の<b>土塊</b>を見つけて、それを掘り出してください。',1);return}
+      q.clod=false;draw()});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで土をひとかたまり掘る。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();SG.forEach(function(g){g.clod=false})}});
+    later(function(){if(SG.filter(function(g){return g.clod}).length===5)say(msg,'水は右側のため池から流れ出てきて、<b>土塊</b>によって遮られていた。その土塊を取り除いて水を通すようにしよう。')},6000);
+  },
+
+  /* 第 4 關：點路口的路標轉箭頭，指向下一站，帶遊客走到正門 */
+  signs:function(area,i,l){
+    var P={S:{x:40,y:34,n:'新化小'},J1:{x:40,y:100,n:'新化中'},J2:{x:122,y:100,n:'信義路'},J3:{x:204,y:100,n:'新化工高'},J4:{x:204,y:160,n:'冷水埤'},G:{x:286,y:160,n:'正門'}};
+    var DIR={up:-90,right:0,down:90,left:180};
+    var J=[{k:'J1',roads:['up','right','down'],ok:'right'},{k:'J2',roads:['left','up','right'],ok:'right'},{k:'J3',roads:['left','down','right'],ok:'down'},{k:'J4',roads:['up','right','left'],ok:'right'}];
+    J.forEach(function(j,k){j.cur=[0,0,0,0][k]});
+    var done=false,walk=-1;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8ECD8"><rect x="-400" y="182" width="1200" height="60" fill="#C8D0B0"/>'+
+      // 主要路線和岔路
+      '<path d="M40 34V100H204V160H286M40 100V150M122 100V54M204 100H262M204 160H150" stroke="#B8AC90" stroke-width="15" fill="none" stroke-linejoin="round"/><path d="M40 34V100H204V160H286M40 100V150M122 100V54M204 100H262M204 160H150" stroke="#FFFDF6" stroke-width="10" fill="none" stroke-linejoin="round"/>'+
+      [[40,158],[122,48],[270,100],[142,160]].map(function(q){return '<text x="'+q[0]+'" y="'+(q[1]+4)+'" font-size="12" fill="#8A7A70" text-anchor="middle">別の道</text>'}).join('')+
+      [70,100,130,160,184,230,256].map(function(x){return '<circle cx="'+x+'" cy="88" r="5" fill="'+LEAF+'"/>'}).join('')+
+      '<g id="lb"></g><g id="sg"></g><g id="wk"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),lb=svg.querySelector('#lb'),sg=svg.querySelector('#sg'),wk=svg.querySelector('#wk');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var ROUTE=['S','J1','J2','J3','J4','G'];
+    function draw(){
+      lb.innerHTML=Object.keys(P).map(function(k){var q=P[k],up=(k==='S'||k==='J2'||k==='J3');return '<text x="'+Math.min(q.x+(k==='S'?30:0),286)+'" y="'+(k==='J1'?q.y+26:up?q.y-16:q.y+24)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="'+(k==='J1'?'start':k==='G'?'end':'middle')+'" stroke="#E8ECD8" stroke-width="3" paint-order="stroke" '+(k==='J1'?'dx="8"':'')+(k==='G'?' dx="14"':'')+'>'+q.n+'</text>'}).join('');
+      sg.innerHTML=J.map(function(j){var q=P[j.k],a=DIR[j.roads[j.cur]],good=j.roads[j.cur]===j.ok;return '<g transform="translate('+q.x+' '+q.y+')"><circle r="15" fill="#FFF8EC" stroke="'+(done&&good?'#3F6B2E':'#8A6A4A')+'" stroke-width="2"/><g transform="rotate('+a+')"><path d="M-9 0H6M2 -6L9 0L2 6" stroke="#DB2E27" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>'}).join('');
+      if(walk>=0){var k=Math.min(ROUTE.length-2,Math.floor(walk)),f=walk-k,a=P[ROUTE[k]],b=P[ROUTE[k+1]];wk.innerHTML=person(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f+8,.55,'#4A86B8',{hat:true})}else wk.innerHTML='';
+      bar.style.width=(done?100:J.filter(function(j){return j.roads[j.cur]===j.ok}).length/4*90)+'%'}
+    draw();
+    function check(){if(J.every(function(j){return j.roads[j.cur]===j.ok})){done=true;walk=0;draw();
+      anim(function(dt){walk+=dt*1.6;draw();if(walk>=ROUTE.length-1){walk=ROUTE.length-1.001;draw();lvDone(area,i,l,msg,'観光客たちは案内板に従って、虎頭埤の正門に到着しました！');return false}})}}
+    drag(svg,function(tt,p){if(done||tt!=='down')return;var best=24,q=null;J.forEach(function(j){var d=dist(p,P[j.k]);if(d<best){best=d;q=j}});
+      if(!q){say(msg,'交差点にある<b>円形の道路標識</b>を利用して、矢印の向きを変えましょう。',1);return}
+      q.cur=(q.cur+1)%q.roads.length;draw();
+      var nx=P[ROUTE[ROUTE.indexOf(q.k)+1]].n;
+      if(q.roads[q.cur]===q.ok)say(msg,'<b>'+P[q.k].n+'の標識が'+nx+'を向いた！');
+      check()});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで標識を一つ回す。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var j=J.filter(function(j){return j.roads[j.cur]!==j.ok})[0];j.cur=j.roads.indexOf(j.ok);draw();check()}});
+    later(function(){if(!J.some(function(j){return j.cur>0}))say(msg,'左上の<b>新化小</b>から出発。<b>新化中</b>の最初の矢印は<b>信義路</b>に向けよう。')},6000);
+  },
+
+  /* 第 5 關：拖月亮上天空，讓湖上的倒影落在八角亭旁的圈圈 */
+  moon:function(area,i,l){
+    var H=92,M={x:70,y:86},TG={x:196,y:142},hold=false,off=null,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#1E2A44"><rect x="-400" y="'+H+'" width="1200" height="200" fill="#2A3E5C"/><g id="rf"></g>'+
+      '<path d="M-400 '+H+'L20 '+H+'L60 60L90 74L120 50L150 70L190 46L230 76L260 60L300 '+H+'L720 '+H+'" fill="#2E3A30"/><g id="mn"></g>'+
+      '<g transform="translate(240 '+(H+2)+')">'+pavilion(0,0,1).replace(/#B85A3A/,'#5A3A2E').replace(/#8A6A4A/g,'#3A2E28')+'</g>'+
+      '<path d="M40 120q8 -3 16 0t16 0M120 160q8 -3 16 0t16 0M250 170q8 -3 16 0t16 0" stroke="#5A7A9C" stroke-width="1.6" fill="none"/>'+
+      '<g id="tg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rf=svg.querySelector('#rf'),mn=svg.querySelector('#mn'),tg=svg.querySelector('#tg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function refl(){return {x:M.x,y:2*H-M.y}}
+    function draw(){var r=refl();
+      mn.innerHTML='<circle cx="'+f1(M.x)+'" cy="'+f1(M.y)+'" r="22" fill="#F5E8A0" opacity=".25"/><circle cx="'+f1(M.x)+'" cy="'+f1(M.y)+'" r="13" fill="#F8EEB8"/>';
+      rf.innerHTML=r.y>H+4?'<ellipse cx="'+f1(r.x)+'" cy="'+f1(r.y)+'" rx="14" ry="11" fill="#F8EEB8" opacity=".55"/><path d="M'+f1(r.x-16)+' '+f1(r.y-2)+'h32M'+f1(r.x-12)+' '+f1(r.y+4)+'h24" stroke="#2A3E5C" stroke-width="1.6"/>':'';
+      tg.innerHTML=done?'':'<circle cx="'+TG.x+'" cy="'+TG.y+'" r="16" fill="none" stroke="#FFB0A8" stroke-width="2.2" stroke-dasharray="4 3"/>';
+      var d=dist(refl(),TG);bar.style.width=(done?100:Math.max(0,1-d/120)*80)+'%'}
+    draw();
+    drag(svg,function(tt,p){if(done)return;
+      if(tt==='down'){if(dist(p,M)<30){hold=true;off={x:M.x-p.x,y:M.y-p.y}}else say(msg,'<b>月</b>（山の後ろにある黄色いやつ）を長押しして上に引っ張ります。',1);return}
+      if(tt==='move'&&hold){M.x=clamp(p.x+off.x,20,300);M.y=clamp(p.y+off.y,14,H-8);draw();if(dist(refl(),TG)<12){hold=false;done=true;draw();lvDone(area,i,l,msg,'月の反射光が八角亭の横に落ちている！');}return}
+      if(tt==='up'&&hold){hold=false;var d=dist(refl(),TG);if(d<16){done=true;draw();lvDone(area,i,l,msg,'月の反射光が八角亭の横に落ちている！');return}
+        var r=refl();say(msg,r.y<TG.y?'反射像が上に位置してしまっています。月をもっと高く配置すれば、反射像はもっと下に来るはずです。':r.x<TG.x-16?'反射が<b>左側</b>に寄りすぎています。月を少し右に移動させてください。':r.x>TG.x+16?'反射が<b>右側</b>に寄りすぎています。月を少し左に移動させてください。':'反射像が下の方にあまりにも下がりすぎている：月がもう少し低い位置にあるべきだ。',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで月を昇らせる。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();M.x=TG.x;M.y=2*H-TG.y;done=true;draw();lvDone(area,i,l,msg,'月の反射光が八角亭の横に落ちている！')}});
+    later(function(){if(!done)say(msg,'山の後ろにある<b>月</b>を長押しし、上や右にドラッグして、湖面に映る反射像がどのように動くかを見てみてください。')},6000);
+  },
+
+  /* 第 6 關：從上面看，在人的左邊、右邊輪流往下畫（划水），対岸に到着 */
+  swim:function(area,i,l){
+    var SY=168,EY=40,y=SY,need='L',n=0,N=10,st=null,done=false,arm={L:0,R:0},t=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#A8C890"><rect x="-400" y="34" width="1200" height="200" fill="'+WATER+'"/><rect x="-400" y="-100" width="1200" height="128" fill="#A8C890"/><rect x="-400" y="24" width="1200" height="10" fill="#E8DCC0"/>'+
+      '<path d="M110 34V200M210 34V200" stroke="#F0E080" stroke-width="3" stroke-dasharray="4 6"/><rect x="-400" y="186" width="1200" height="60" fill="'+WATER+'"/>'+
+      '<text x="160" y="18" font-size="13" font-weight="700" fill="#3F5A2A" text-anchor="middle">対岸</text><g id="wv"></g><g id="sw"></g><g id="ui"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wv=svg.querySelector('#wv'),sw=svg.querySelector('#sw'),ui=svg.querySelector('#ui');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){
+      wv.innerHTML=[0,1,2,3].map(function(k){var yy=(k*44+t*20)%150+36;return '<path d="M30 '+f1(yy)+'q8 -4 16 0t16 0M250 '+f1(yy+20)+'q8 -4 16 0t16 0" stroke="#fff" stroke-width="1.6" fill="none" opacity=".6"/>'}).join('');
+      var aL=arm.L,aR=arm.R;
+      sw.innerHTML='<g transform="translate(160 '+f1(y)+')"><ellipse cx="0" cy="14" rx="9" ry="16" fill="#DB2E27"/><path d="M-5 28L-7 44M5 28L7 44" stroke="#E8B890" stroke-width="5" stroke-linecap="round"/>'+
+        '<path d="M-8 6Q'+f1(-26)+' '+f1(-14+aL*30)+' '+f1(-16)+' '+f1(-24+aL*40)+'" stroke="#E8B890" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M8 6Q26 '+f1(-14+aR*30)+' 16 '+f1(-24+aR*40)+'" stroke="#E8B890" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+        '<circle r="9" fill="#F5D060" stroke="#C8A030" stroke-width="1.4"/></g>';
+      ui.innerHTML=done?'':'<text x="'+(need==='L'?62:258)+'" y="120" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" stroke="#2E5A74" stroke-width="3" paint-order="stroke">'+(need==='L'?'左手':'右手')+'</text><path d="M'+(need==='L'?62:258)+' 74V104M'+(need==='L'?54:250)+' 96L'+(need==='L'?62:258)+' 106L'+(need==='L'?70:266)+' 96" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>';
+      bar.style.width=(done?100:n/N*90)+'%'}
+    draw();
+    anim(function(dt){t+=dt;arm.L=Math.max(0,arm.L-dt*2);arm.R=Math.max(0,arm.R-dt*2);var ty=SY-(SY-EY)*n/N;y+=(ty-y)*Math.min(1,dt*4);draw();if(done&&Math.abs(y-ty)<1)return false});
+    function stroke(side){if(side!==need){say(msg,'次は'+(need==='L'?'左手':'右手')+'！左右交互にかこう。',1);return}
+      arm[side]=1;n++;need=side==='L'?'R':'L';
+      if(n>=N){done=true;draw();lvDone(area,i,l,msg,'向こう岸に到着しました！');return}
+      if(n===1)say(msg,'引いたぞ！もう一方の手に持ち替えよう。');else if(n===N-3)say(msg,'もうすぐ着くよ、頑張って！')}
+    drag(svg,function(tt,p){if(done)return;
+      if(tt==='down'){st={x:p.x,y:p.y};return}
+      if(tt==='up'&&st){var dx=p.x-st.x,dy=p.y-st.y,s0=st;st=null;
+        if(dy<26||Math.abs(dx)>dy){say(msg,'<b>上から下へ</b>と線を引くのが、正しいスワイミングの方法です。',1);return}
+        stroke(s0.x<160?'L':'R')}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで水をひとかきする。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();stroke(need)}});
+    later(function(){if(!n)say(msg,'人の<b>左側</b>で、指を<b>上から下に</b>動かしてみてください。左手で水をかきます！')},5000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

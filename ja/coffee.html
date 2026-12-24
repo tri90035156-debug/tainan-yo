@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>コーヒーミッション・台南のくだもの</title>
+<meta name="description" content="東山でコーヒーを育てるお兄さんと。パズルで崁頭山の最初のコーヒーの木をつくり、葉っぱをかきわけて赤い実だけをつみ、実をひねって2つの種を見つけ、お日さまでほし、あみをゆすって豆をいる。さいごは175号線を通ってコーヒーまつりへ。">
+<link rel="canonical" href="https://tainanyo.tw/ja/coffee.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/coffee.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/coffee.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/coffee.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/coffee.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/coffee.html">
+<meta property="og:title" content="コーヒーミッション・台南のくだもの">
+<meta property="og:description" content="東山でコーヒーを育てるお兄さんと。パズルで崁頭山の最初のコーヒーの木をつくり、葉っぱをかきわけて赤い実だけをつみ、実をひねって2つの種を見つけ、お日さまでほし、あみをゆすって豆をいる。さいごは175号線を通ってコーヒーまつりへ。">
+<meta property="og:image" content="https://tainanyo.tw/img/coffee.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="コーヒーミッション・台南のくだもの">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"コーヒーミッション","url":"https://tainanyo.tw/ja/coffee.html","description":"東山でコーヒーを育てるお兄さんと。パズルで崁頭山の最初のコーヒーの木をつくり、葉っぱをかきわけて赤い実だけをつみ、実をひねって2つの種を見つけ、お日さまでほし、あみをゆすって豆をいる。さいごは175号線を通ってコーヒーまつりへ。","inLanguage":"ja","image":"https://tainanyo.tw/img/coffee.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/coffee.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"東山（臺南市東山區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"東山區"},"geo":{"@type":"GeoCoordinates","latitude":23.3262,"longitude":120.4036}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>コーヒーミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="東山のコーヒー園の絵地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="緑の実と赤い実を切りかえる"><button type="button" data-era="past" aria-pressed="false">緑の実</button><button type="button" data-era="now" aria-pressed="true">赤い実</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var RED='#C8323A',REDD='#8E1F26',GRN='#8DB24E',BLK='#4A2E22',LEAFC='#4E8A3A',LEAFD='#3C6E2C',BEAN='#C9B27A';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 一顆コーヒーの実。c：red 熟、green 沒熟、black 過熟乾掉
+function cherry(x,y,r,c){var f=c==='green'?GRN:c==='black'?BLK:RED,k=c==='green'?'#5E7A30':c==='black'?'#2A1A12':REDD;
+  return '<g transform="translate('+f1(x)+' '+f1(y)+')"><ellipse rx="'+f1(r)+'" ry="'+f1(r*1.12)+'" fill="'+f+'" stroke="'+k+'" stroke-width="'+f1(r*.1)+'"/><circle cx="'+f1(r*.1)+'" cy="'+f1(r*1)+'" r="'+f1(r*.18)+'" fill="'+k+'"/><path d="M'+f1(-r*.45)+' '+f1(-r*.4)+'Q'+f1(-r*.55)+' 0 '+f1(-r*.35)+' '+f1(r*.35)+'" stroke="#fff" stroke-opacity=".45" stroke-width="'+f1(r*.18)+'" fill="none" stroke-linecap="round"/></g>'}
+// 一顆コーヒー豆（平的那面朝外看得到中間的線）
+function bean(x,y,s,c,rot){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(rot||0)+') scale('+f1(s)+')"><ellipse rx="7" ry="9.5" fill="'+(c||BEAN)+'" stroke="#7A6030" stroke-width=".8"/><path d="M0 -8Q-2.4 -3 0 0Q2.4 3 0 8" stroke="#7A6030" stroke-width="1" fill="none"/></g>'}
+// 咖啡樹（地圖上的小樹）
+function bush(x,y,s,c){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><ellipse rx="10" ry="8" fill="'+LEAFD+'"/><ellipse cx="-2" cy="-2" rx="6" ry="4" fill="'+LEAFC+'"/>';
+  if(c)h+='<circle cx="-4" cy="2" r="1.8" fill="'+c+'"/><circle cx="3" cy="3" r="1.8" fill="'+c+'"/><circle cx="5" cy="-2" r="1.6" fill="'+c+'"/>';return h+'</g>'}
+// リュウガンの木
+function longan(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-3 0L-2 -16H2L3 0Z" fill="#7A5A3A"/><ellipse cy="-26" rx="20" ry="14" fill="#3E6E34"/><ellipse cx="-6" cy="-30" rx="11" ry="7" fill="#4E8A3A"/></g>'}
+var ICON={
+  puzzle:'<path d="M-9 -9H-2Q-2 -12 0 -12Q2 -12 2 -9H9V-2Q12 -2 12 0Q12 2 9 2V9H-9Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  cherry:'<circle cx="-4" cy="3" r="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="5" cy="4" r="4.4" fill="none" stroke="#fff" stroke-width="2"/><path d="M-4 -2Q0 -10 8 -10M5 0Q4 -6 8 -10" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+  bean:'<ellipse cx="-4" rx="5" ry="7.5" fill="none" stroke="#fff" stroke-width="2"/><ellipse cx="5" rx="5" ry="7.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M-4 -6Q-6 0 -4 6M5 -6Q3 0 5 6" stroke="#fff" stroke-width="1.4" fill="none"/>',
+  sun:'<circle r="5" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 -11V-8M0 8V11M-11 0H-8M8 0H11M-8 -8L-6 -6M6 6L8 8M8 -8L6 -6M-6 6L-8 8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+  roast:'<ellipse cy="-1" rx="9" ry="3.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 -1H12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M-4 10Q-6 6 -3 4Q-2 7 0 5Q2 8 4 6Q5 9 3 10" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>',
+  road:'<path d="M-6 -10H6L10 -2L6 10H-6L-10 -2Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-4 -1H4M-4 3H4" stroke="#fff" stroke-width="1.6"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+// 開場的認コーヒーの実圖：一枝コーヒーの実，加上剖開的果子
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F1F0E2" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="170" width="1200" height="60" fill="#D8DDB8"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F1F0E2" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="34" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#F1F0E2" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="188" font-size="14" font-weight="700" fill="#5A6A2E" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：東山的山上，市道175号 彎彎曲曲穿過農園，崁頭山在東北邊；切到「緑の実」，コーヒーの実還是綠的
+var STOPS=[{lv:1,n:'崁頭山',x:640,y:120,k:'mount'},{lv:2,n:'農園',x:420,y:210,k:'farm'},{lv:3,n:'実の中',x:610,y:300,k:'open'},{lv:4,n:'天日干し',x:270,y:410,k:'dry'},{lv:5,n:'豆いり',x:540,y:440,k:'roast'},{lv:6,n:'175号',x:165,y:490,k:'road'}];
+var ROAD='M-60 580C80 540 120 470 250 440S430 410 470 350S380 260 430 225S560 190 620 150S760 70 900 40';
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='mount')return t+'<path d="M-30 14L-6 -22L4 -10L12 -18L32 14Z" fill="#7FA05A" stroke="#4E6E34" stroke-width="1.2"/><path d="M-6 -22L-1 -14L4 -10L7 -14L12 -18" stroke="#fff" stroke-width="1.4" fill="none"/>'+bush(-10,10,.7,RED)+bush(10,10,.7,RED)+'</g>';
+  if(s.k==='farm')return t+longan(-18,12,.8)+bush(4,8,1.3,RED)+bush(20,10,1.1,RED)+'</g>';
+  if(s.k==='open')return t+cherry(-8,2,8,'red')+bean(10,0,.9)+bean(20,2,.9,null,10)+'</g>';
+  if(s.k==='dry')return t+'<rect x="-26" y="-4" width="52" height="14" rx="2" fill="#B88A55" stroke="#7A5530" stroke-width="1"/>'+[-18,-10,-2,6,14].map(function(x,k){return cherry(x+2,2,3.2,k%2?'red':'black')}).join('')+'<circle cx="20" cy="-18" r="7" fill="#F7D35A"/></g>';
+  if(s.k==='roast')return t+'<path d="M-14 12Q-16 4 -10 0Q-8 6 -4 2Q0 8 4 2Q8 6 10 0Q16 4 14 12Z" fill="#F29A3A"/><ellipse cy="-4" rx="18" ry="6" fill="#8A949A" stroke="#5E676C" stroke-width="1"/><path d="M18 -4H32" stroke="#8A6A3A" stroke-width="3" stroke-linecap="round"/>'+bean(-6,-6,.5,'#8A5A32')+bean(4,-6,.5,'#8A5A32')+'</g>';
+  return t+'<path d="M-14 -16H14L20 -4L14 14H-14L-20 -4Z" fill="#fff" stroke="#2E6A80" stroke-width="2"/><text y="3" font-size="12" font-weight="700" fill="#2E6A80" text-anchor="middle">175</text></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#E4E2C4"/>';
+  // 山
+  h+='<path d="M-400 360Q-100 260 120 300Q300 200 480 240Q600 80 760 120Q900 60 1200 100V-300H-400Z" fill="#CFD8A8"/><path d="M400 -300Q560 40 640 100Q720 40 900 60V-300Z" fill="#B8C890"/><g id="trees"></g><g id="past"><g id="frPast"></g></g><g id="now"><g id="frNow"></g></g>';
+  h+='<path d="'+ROAD+'" stroke="#F5EEDC" stroke-width="16" fill="none" stroke-linecap="round"/><path d="'+ROAD+'" stroke="#E0D2B0" stroke-width="2" fill="none" stroke-dasharray="8 8"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||'#E4E2C4')+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('東山',230,270,26,'#7A4A2E','#D8DDB0')+T('市道175号',740,96,15,'#2E6A80','#CFD8A8');
+  h+='<g transform="translate(90 400)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+='<g id="eraT">'+T('',420,575,15,'#6C2024')+'</g>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+24)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+24)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+34)+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function near(x,y,w,hh){return STOPS.some(function(s){return Math.abs(s.x-x)<w&&Math.abs(s.y-y)<hh})}
+function decorate(){
+  var r=rnd(17),t='',p='',q='';
+  for(var x=10;x<820;x+=34)for(var y=60;y<560;y+=30){
+    var cx=x+(r()-.5)*10,cy=y+(r()-.5)*8;
+    if(near(cx,cy,64,62))continue;
+    if(Math.abs(cx-230)<50&&Math.abs(cy-262)<24)continue; // 東山
+    if(Math.abs(cx-740)<50&&Math.abs(cy-90)<18)continue;
+    if(Math.abs(cx-90)<26&&Math.abs(cy-400)<26)continue;
+    if(cy>540&&Math.abs(cx-420)<200)continue;
+    if(r()<.5)continue;
+    if(r()<.12){t+=longan(cx,cy+8,.6);continue}
+    t+=bush(cx,cy,1);
+    q+='<g transform="translate('+f1(cx)+' '+f1(cy)+')"><circle cx="-4" cy="2" r="1.8" fill="'+RED+'"/><circle cx="3" cy="3" r="1.8" fill="'+RED+'"/><circle cx="5" cy="-2" r="1.6" fill="'+RED+'"/></g>';
+    p+='<g transform="translate('+f1(cx)+' '+f1(cy)+')"><circle cx="-4" cy="2" r="1.8" fill="'+GRN+'"/><circle cx="3" cy="3" r="1.8" fill="'+GRN+'"/><circle cx="5" cy="-2" r="1.6" fill="'+GRN+'"/></g>';
+  }
+  map.querySelector('#trees').innerHTML=t;
+  map.querySelector('#frPast').innerHTML=p;
+  map.querySelector('#frNow').innerHTML=q;
+  var e=map.querySelector('#eraT text');
+  new MutationObserver(function(){e.textContent=map.classList.contains('now')?'赤い実をひとつずつとるよ':'緑の実はまだ成長中'}).observe(map,{attributes:true,attributeFilter:['class']});
+  e.textContent='赤い実をひとつずつとるよ';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[25,-45,720,720],kick:'コーヒーミッション',h:'東山の実が赤くなった',
+   html:'<p>秋の台南（タイナン）。<b>東山（ドンシャン）</b>の山でコーヒーの実が<b>赤く</b>なるよ。サクランボに似ているから<b>コーヒーチェリー</b>というんだ。</p><p>毎年<b>10月</b>ごろには<b>コーヒー祭り</b>があるよ。</p><p class="task">農園の<b>お兄さん</b>と赤い実が豆になるまでを見よう。クリアごとにスタンプがもらえるよ！</p>',
+   after:'<p class="note">地図の右上で<b>緑の実と赤い実</b>を見くらべよう。<br>おしらせ：コーヒーにはカフェインが入っているよ。子どもは飲まずに香りを楽しんでね。<br>おうちの方へ：秋に色づき、収穫の最盛期は冬です。無断で農園に入ったり実をとったりしないでください。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・日本統治時代の崁頭山',h:'東山のコーヒーの始まり',
+   html:'<p><ruby>日本統治時代<rt>にほんとうちじだい</rt></ruby>、東山の<b>南勢</b>に住む<b>曽緑波</b>さんは、日本人が開いた<b>コーヒーの試験農場</b>で働いていたよ。</p><p>ふるさとに<b>コーヒーの苗</b>を持ち帰り、<b>崁頭山</b>に植えたのが始まりだよ！</p><p class="note">おうちの方へ：水土保持局の2007年の記事によると、主に南勢・高原村付近の崁頭山、標高500〜800mでアラビカ種を栽培しています。</p>',
+   task:'<b>空きマスのとなり</b>をタップして動かそう。左の絵をお手本に<b>崁頭山のコーヒーの木</b>を作ろう！',game:'slide',stamp:['puzzle','山のパズル'],
+   win:'完成！崁頭山のコーヒーは曽さんが持ち帰った苗から始まったんだ。',
+   why:['曽さんはどこで育て方を習ったの？','日本人の<b>試験農場</b>で習い、<b><ruby>苗<rt>なえ</rt></ruby></b>を持ち帰ったよ。今は標高<b>500〜800m</b>の山で育てているよ。'],
+   q:{t:'東山でコーヒーを植え始めたのは？',o:['日本統治時代','去年','100年後'],a:0,hint:'曽さんが農場で働いたのはいつかな？',
+      e:'正解！<b>日本統治時代</b>に曽さんが<b>崁頭山</b>に苗を植えたよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・秋と冬の農園',h:'葉をよけて赤い実だけ',
+   html:'<p>東山では<b>リュウガンの木</b>の下でよく育てるよ。<b>葉</b>をよけると実が見えるよ。</p><p>同じ枝に<b>赤</b>、<b>緑</b>、乾いた<b>黒</b>の実。<b>赤</b>だけとって、緑は何日か待とう。</p><p class="note">おうちの方へ：リュウガンの木陰での栽培は食力の記事、同じ枝の熟し方や数回に分ける収穫は海外の資料によります。</p>',
+   task:'葉を<b>左右に払って</b>、<b>赤い実を8個</b>タップしてとろう！',game:'pick',stamp:['cherry','赤い実'],
+   win:'赤い実が8個！緑の実も何日かすると赤くなるよ。',
+   why:['なぜ何回もとるの？','赤くなる日はばらばら。<b>真っ赤に熟した実</b>は甘くていい香り。緑の実は草の味がしてしぶいんだ。'],
+   q:{t:'何色がとりごろ？',o:['赤','緑','黒'],a:0,hint:'熟したサクランボは何色？',
+      e:'正解！熟すとサクランボみたいな<b>赤</b>だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・実の中',h:'ひねると種が2つ',
+   html:'<p>赤い実の中には何があるかな？</p><p>平らな面を合わせた<b>種が2つ</b>。これが<b>コーヒー豆</b>だよ！</p>',
+   task:'指2本で<b>ひねる</b>か、1本でぐるっと回して<b>3個</b>開こう！',game:'twist',stamp:['bean','種が2つ'],
+   win:'3個とも開いた！どれも種が2つ、平らな面を合わせているね。',
+   why:['コーヒー豆は本当に豆？','実の中の<b>種</b>だよ。豆に似ているからそう呼ぶんだ！']},
+  {cam:[0,0,300,225],kick:'ステージ4・175号沿いの天日干し',h:'日なたを追いかけよう',
+   html:'<p>とった実を<b>乾かす</b>よ。<b>市道175号</b>沿いでは道ばたに実を干す様子がよく見られるよ。</p><p>皮ごと乾かしてから種を出すのが<b>ナチュラル製法</b>。太陽が動くと木の影も動くよ！</p><p class="note">おうちの方へ：水洗式では皮と果肉を取り除き、発酵させて水で洗ってから乾かします。</p>',
+   task:'<b>干しざる</b>を左右に動かし、影をよけて<b>日なた</b>へ。<b>こげ茶色</b>になるまで干そう！',game:'sun',stamp:['sun','干せた'],
+   win:'こげ茶色でカラカラ！種を取り出せるよ。',
+   why:['なぜ影が動くの？','太陽は朝から午後に<b>東</b>から<b>西</b>へ動いて見えるよ。それにつれて影の向きも変わるんだ。'],
+   q:{t:'ナチュラル製法って？',o:['丸ごと皮つきで干す','皮をむいて干す','冷蔵庫に入れる'],a:0,hint:'さっき赤い実を丸ごと干したかな？',
+      e:'正解！<b>実を丸ごと</b>干して種を出すよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・豆いり',h:'こがさずにふろう',
+   html:'<p>乾かして殻をとった<b><ruby>生豆<rt>なままめ</rt></ruby></b>は<b>うす緑</b>。まだコーヒーの香りはしないよ。</p><p>火で<b>いる</b>と<b>黄色</b>から<b>茶色</b>に。<b>パチパチ</b>鳴り始めるのが<b>1ハゼ</b>だよ！</p><p class="note">火と網は熱いから必ずおとなに任せよう。カフェインが入っているから子どもは香りだけ楽しんでね。<br>おうちの方へ：台湾の食品薬物管理署は子どもにはカフェイン飲料を避けるか減らすようすすめています。1ハゼは約185〜195度で断続的に鳴ります。</p>',
+   task:'火の上で<b>いり網</b>を<b>左右にふり続けて</b>ね。止まるとこげるよ。<b>パチパチ</b>鳴るまで！',game:'roast',stamp:['roast','豆をいったよ'],
+   win:'パチパチ、1ハゼだ！香ばしい茶色の豆を広げて冷ますよ。',
+   why:['なぜふり続けるの？','止めると火に近いほうだけ<b>こげる</b>よ。ふると全部が<b>むらなく</b>焼けるんだ。'],
+   q:{t:'どんな順に色が変わる？',o:['緑→黄色→茶色','茶色→緑','ずっと白'],a:0,hint:'初めの色は？',
+      e:'正解！<b>緑</b>から<b>黄色</b>、そして<b>茶色</b>だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・10月のコーヒー街道',h:'175号でお祭りへ',
+   html:'<p>東山の<b>市道175号</b>は約20キロ。<b>カフェ</b>がたくさんあるから<b>コーヒー街道</b>と呼ばれるよ。</p><p>毎年<b>10月</b>ごろに<b>コーヒー祭り</b>があるよ。いりたての豆を持っていこう！</p><p class="note">おうちの方へ：台南市は2013年にコーヒーの品評会を始めました。東山の祭りは10月ごろ。毎年日程と会場が変わります。事前に確認し、山道では安全運転を。</p>',
+   task:'数字を<b>上下にすべらせる</b>か、上か下をタップしてナビを<b>1、7、5</b>にしよう！',game:'dial',stamp:['road','街道へ'],
+   win:'出発！くねくねの175号を登るとカフェがずらり。コーヒーのいい香り！',
+   why:['なぜコーヒー街道なの？','東山の山を通る175号に<b>コーヒー園</b>や<b>カフェ</b>がたくさんあるからだよ。'],
+   q:{t:'東山のコーヒー祭りはいつ？',o:['10月ごろ','7月','旧正月'],a:0,hint:'このステージの月だよ！',
+      e:'正解！毎年<b>10月</b>ごろだよ。'}},
+  {cam:[25,-45,720,720],kick:'ミッションクリア',h:'赤い実がコーヒーの香りに',
+   html:'<p>崁頭山の苗から始まり、赤い実をとって種を2つ発見。日なたで干し、網をふって豆をいって、175号でお祭りへ。コーヒーの香りがしたら東山の山を思い出してね！</p>',game:'end'}
+];
+
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F2E0',W_LAND='#F1E6CC';
+var WORDS={
+  'コーヒーチェリー':['熟すと赤いサクランボに似るコーヒーの実だよ。','<path d="M-30 -14Q0 -20 30 -12" stroke="#7A5A3A" stroke-width="2.4" fill="none"/>'+cherry(-14,0,8,'red')+cherry(4,2,8,'red')+cherry(20,-2,7,'green'),W_SKY],
+  'リュウガンの木':['東山ではこの果物の木の下でよくコーヒーを育てるよ。',longan(0,0,1)+bush(14,0,.6),W_SKY],
+  'コーヒー豆':['実の中で平らな面を合わせている2つの種だよ。',cherry(-18,0,11,'red')+bean(8,0,1,null,-10)+bean(24,0,1,null,10),W_SKY],
+  'ナチュラル製法':['皮ごと日に干してから種を出す方法だよ。','<circle cx="22" cy="-26" r="10" fill="#F5C842"/><rect x="-36" y="4" width="64" height="10" rx="3" fill="#B88A50"/>'+cherry(-24,0,4,'black')+cherry(-14,0,4,'red')+cherry(-4,0,4,'black')+cherry(6,0,4,'red')+cherry(16,0,4,'black'),W_LAND],
+  '干しざる':['実を干す大きなざる。木の影をよけて日なたに置くよ。','<rect x="-36" y="0" width="72" height="10" rx="3" fill="#B88A50"/>'+cherry(-24,-4,4.5,'red')+cherry(-12,-4,4.5,'red')+cherry(0,-4,4.5,'black')+cherry(12,-4,4.5,'red')+cherry(24,-4,4.5,'black'),W_LAND],
+  '生豆':['干して殻をとったうす緑の豆。まだコーヒーの香りはしないよ。',bean(-8,0,1,'#C9CF9A',-10)+bean(8,0,1,'#C9CF9A',10),W_LAND],
+  '1ハゼ':['豆をいるときに初めてパチパチ鳴ることだよ。',bean(-6,4,1,'#8A5A30',-10)+'<text x="12" y="-8" font-size="10" font-weight="900" fill="#DB2E27">パチッ！</text>',W_LAND],
+  'いり網':['豆をいる網。こげないように火の上で左右にふるよ。','<path d="M-26 -4H18V10Q18 18 -4 18Q-26 18 -26 10Z" fill="#C8C8C0" stroke="#7A7A74" stroke-width="1.4"/><path d="M-20 -4V16M-12 -4V18M-4 -4V18M4 -4V18M12 -4V16" stroke="#9A9A94" stroke-width=".8"/><path d="M18 2H42" stroke="#7A5A3A" stroke-width="4" stroke-linecap="round"/>'+bean(-14,6,.6,'#C9A060')+bean(0,8,.6,'#B88A50')+'<path d="M-14 34Q-10 24 -6 30Q-2 20 2 30Q6 24 8 34Z" fill="#F08A3A"/>',W_LAND],
+  'コーヒー街道':['東山の市道175号のこと。約20キロの道にカフェや農園がならぶよ。','<path d="M-40 34Q-10 20 -14 0T10 -24T34 -40" stroke="#9A9A94" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-40 34Q-10 20 -14 0T10 -24T34 -40" stroke="#fff" stroke-width="1.4" stroke-dasharray="4 4" fill="none"/><rect x="10" y="4" width="26" height="14" rx="3" fill="#2E6AA8"/><text x="23" y="15" font-size="10" font-weight="900" fill="#fff" text-anchor="middle">175</text>'+bush(-26,-10,.5),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0": [["東山区", "台南市東山区"]], "1": [["崁頭山", "台南市東山区 崁頭山"]], "6": [["東山コーヒー街道（市道175号）", "東山コーヒー街道 175号"]]};
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-coffee';
+var NOTE='おうちの方へ：地図の縮尺は実際と異なります。食品薬物管理署は子どもにはカフェイン飲料を避けるか減らすようすすめています。香りをお楽しみください。農園には無断で入ったり実をとったりしないでください。<br>出典：水土保持局（2007年、曽緑波、崁頭山、南勢、高原村、標高と品種）、食力（175号、祭り、リュウガン、天日干し）、微笑台湾・東山コーヒー街道ガイド（収穫、距離）、中国医薬大学・関鍵評論網（実と種）、Coffee Reviewとレッドチェリー計画の報道（熟度、収穫）、TVBS健康（製法、食品薬物管理署の助言）、経理人・食力（焙煎、1ハゼ）。';
+
+
+var GAMES={
+  start:function(area){
+    var art='<path d="M20 70Q90 60 150 74" stroke="#7A5A3A" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+      '<ellipse cx="44" cy="54" rx="20" ry="8" fill="'+LEAFC+'" transform="rotate(-20 44 54)"/><ellipse cx="128" cy="96" rx="20" ry="8" fill="'+LEAFD+'" transform="rotate(25 128 96)"/>'+
+      cherry(66,84,11,'red')+cherry(86,90,11,'red')+cherry(106,84,11,'red')+cherry(96,104,10,'green')+cherry(76,106,10,'red')+
+      '<g transform="translate(236 102)"><ellipse rx="34" ry="38" fill="'+RED+'" stroke="'+REDD+'" stroke-width="2"/><ellipse rx="27" ry="31" fill="#F2D9B0"/></g>'+bean(224,102,2.1)+bean(248,102,2.1,null,180);
+    setScene(idCard('コーヒーの実','東山の秋に赤くなるよ',art,[['赤い実',86,152,86,118],['種は2つ',236,164,236,142],['種が豆だよ',236,62,248,82]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：滑動拼圖，山のパズル的咖啡樹 */
+  slide:function(area,i,l){
+    var S=54,X0=106,Y0=14,b=[0,1,2,3,4,5,6,7,-1],done=false,moves=0,last=-1;
+    var pic='<rect width="162" height="162" fill="#DDEFF4"/><circle cx="130" cy="30" r="14" fill="#F7D35A"/><path d="M-10 110L50 30L80 62L104 40L172 110V170H-10Z" fill="#7FA05A"/><path d="M50 30L62 46L80 62L92 50L104 40" stroke="#fff" stroke-width="3" fill="none"/>'+
+      '<text x="78" y="96" font-size="17" font-weight="900" fill="#fff" text-anchor="middle" font-family="Noto Serif JP,serif">崁頭山</text><rect y="122" width="162" height="40" fill="#B8C890"/>'+
+      [[24,128],[60,134],[100,128],[138,134]].map(function(p){return bush(p[0],p[1],2.2,RED)}).join('')+'<path d="M8 160H154" stroke="#8A6A3A" stroke-width="2"/>';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F1F0E2"><defs><g id="kpic">'+pic+'</g></defs><rect x="-400" y="182" width="1200" height="40" fill="#D8DDB8"/>'+
+      '<text x="51" y="52" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">見本</text><svg x="14" y="60" width="74" height="74" viewBox="0 0 162 162"><use href="#kpic"/></svg><rect x="14" y="60" width="74" height="74" fill="none" stroke="#BD9558" stroke-width="1.4"/>'+
+      '<rect x="'+(X0-4)+'" y="'+(Y0-4)+'" width="'+(S*3+8)+'" height="'+(S*3+8)+'" rx="6" fill="#8A6A3A"/><rect x="'+X0+'" y="'+Y0+'" width="'+(S*3)+'" height="'+(S*3)+'" fill="#5E4A32"/><g id="tl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tl=svg.querySelector('#tl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function nb(c){var r=Math.floor(c/3),q=c%3,o=[];if(r>0)o.push(c-3);if(r<2)o.push(c+3);if(q>0)o.push(c-1);if(q<2)o.push(c+1);return o}
+    function empty(){return b.indexOf(-1)}
+    function swap(c){var e=empty();b[e]=b[c];b[c]=-1}
+    // 從排好的樣子隨便滑幾步打亂（一定解得開）
+    var prev=-1;for(var k=0;k<6;k++){var e=empty(),o=nb(e).filter(function(c){return c!==prev}),c=o[Math.floor(Math.random()*o.length)];prev=e;swap(c)}
+    while(b.every(function(t,c){return c===8||t===c})){swap(nb(empty())[0])}
+    function good(){var n=0;for(var c=0;c<8;c++)if(b[c]===c)n++;return n}
+    function draw(){
+      tl.innerHTML=b.map(function(t,c){if(t<0)return '';var x=X0+(c%3)*S,y=Y0+Math.floor(c/3)*S,sx=(t%3)*S,sy=Math.floor(t/3)*S;
+        return '<svg x="'+x+'" y="'+y+'" width="'+S+'" height="'+S+'" viewBox="'+sx+' '+sy+' '+S+' '+S+'"><use href="#kpic"/></svg><rect x="'+(x+.5)+'" y="'+(y+.5)+'" width="'+(S-1)+'" height="'+(S-1)+'" fill="none" stroke="#FFF8EC" stroke-width="1.6"/>'}).join('');
+      if(!done)bar.style.width=f1(good()/8*100)+'%';
+    }
+    draw();
+    function solved(){return b.slice(0,8).every(function(t,c){return t===c})}
+    function tap(c){
+      if(done)return;var e=empty();
+      if(nb(e).indexOf(c)<0){if(c!==e)say(msg,'<b>空きマスの上下左右</b>のどれかをタップしてね。',1);return}
+      swap(c);moves++;draw();
+      if(solved()){done=true;b[8]=8;draw();bar.style.width='100%';say(msg,'完成！');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1100)}
+      else if(moves===1)say(msg,'動いた！左の見本に合わせて1枚ずつ動かそう。');
+    }
+    svg.addEventListener('pointerdown',function(e){var p=toSvg(svg,e),c=Math.floor((p.x-X0)/S),r=Math.floor((p.y-Y0)/S);if(c<0||c>2||r<0||r>2)return;tap(r*3+c)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterでパズルを完成させる');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();b=[0,1,2,3,4,5,6,-1,7];tap(8);}});
+    later(function(){if(!moves&&!done)say(msg,'暗い<b>空きマス</b>を見つけて、となりをタップしてね。')},8000);
+  },
+
+  /* 第 2 關：左右撥開葉子，只摘赤的コーヒーの実 */
+  pick:function(area,i,l){
+    var C=[{x:66,y:62,c:['red','red','green']},{x:160,y:52,c:['red','green','black']},{x:254,y:64,c:['red','red','black']},{x:104,y:126,c:['green','red','black']},{x:216,y:128,c:['red','red','green']}],
+      N=8,n=0,done=false,st=null,moved=0,raf=0,last=performance.now(),fly=[];
+    C.forEach(function(g){g.o=0;g.k=g.c.map(function(c,j){return {c:c,x:g.x+(j-1)*25,y:g.y+(j===1?8:0),on:1}})});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF1E6"><rect x="-400" y="166" width="1200" height="80" fill="#CDBB8E"/>'+
+      '<path d="M-20 40Q80 30 160 44T340 40M60 60Q80 100 104 120M200 50Q220 100 216 122" stroke="#7A5A3A" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+      '<g id="lb"></g><g id="ck"></g><g id="lf"></g><path d="M134 158H186L180 182H140Z" fill="#B88A55" stroke="#7A5530" stroke-width="1.2"/><g id="bk"></g><g id="fl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ck=svg.querySelector('#ck'),lf=svg.querySelector('#lf'),lb=svg.querySelector('#lb'),bk=svg.querySelector('#bk'),flG=svg.querySelector('#fl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function leaf(x,y,a,c){return '<ellipse cx="'+f1(x)+'" cy="'+f1(y)+'" rx="27" ry="13" fill="'+c+'" stroke="#2C501E" stroke-width=".8" transform="rotate('+a+' '+f1(x)+' '+f1(y)+')"/><path d="M'+f1(x-22)+' '+f1(y)+'H'+f1(x+22)+'" stroke="#2C501E" stroke-width=".8" transform="rotate('+a+' '+f1(x)+' '+f1(y)+')"/>'}
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      C.forEach(function(g){if(g.open&&g.o<1)g.o=Math.min(1,g.o+dt*4)});
+      ck.innerHTML=C.map(function(g){return g.k.filter(function(k){return k.on}).map(function(k){return cherry(k.x,k.y,11,k.c)}).join('')}).join('');
+      var LF=function(g){var d=g.o*44;return leaf(g.x-8-d,g.y+2-g.o*16,-15-g.o*30,LEAFC)+leaf(g.x+8+d,g.y+2-g.o*16,15+g.o*30,LEAFD)};lf.innerHTML=C.filter(function(g){return g.o<.6}).map(LF).join('');lb.innerHTML=C.filter(function(g){return g.o>=.6}).map(LF).join('');
+      fly=fly.filter(function(o){o.t+=dt/.5;return o.t<1});
+      flG.innerHTML=fly.map(function(o){var q=o.t;return cherry(o.x+(160-o.x)*q,o.y+(162-o.y)*q-30*Math.sin(Math.PI*q),9*(1-q*.4),'red')}).join('');
+      bk.innerHTML=n?Array.apply(null,{length:n}).map(function(_,j){return cherry(144+(j%4)*10,162+(j>3?-6:0),5,'red')}).join(''):'';
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function openNear(p){var g=null,bd=40;C.forEach(function(o){var d=Math.hypot(p.x-o.x,p.y-o.y);if(!o.open&&d<bd){bd=d;g=o}});if(g){g.open=1;if(C.filter(function(o){return o.open}).length===1)say(msg,'実が見えたよ！<b>赤い実</b>だけタップ。')}return g}
+    function tap(p){
+      var best=null,bd=22;C.forEach(function(g){g.k.forEach(function(k){if(!k.on)return;var d=Math.hypot(p.x-k.x,p.y-k.y);if(d<bd){bd=d;best={g:g,k:k}}})});
+      if(!best){if(C.some(function(g){return !g.open&&Math.hypot(p.x-g.x,p.y-g.y)<36}))say(msg,'まず葉を<b>左右に払おう</b>。',1);return}
+      if(!best.g.open){say(msg,'葉がじゃまだよ。まず<b>左右に払おう</b>。',1);return}
+      var k=best.k;
+      if(k.c==='green'){say(msg,'まだ<b>緑</b>。もう何日か待とう。',1);return}
+      if(k.c==='black'){say(msg,'<b>乾いて黒い</b>ね。熟しすぎだよ。',1);return}
+      k.on=0;fly.push({x:k.x,y:k.y,t:0});n++;bar.style.width=(n/N*100)+'%';
+      if(n>=N){done=true;say(msg,'とれた！');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1000)}
+      else say(msg,'赤い実がとれた！あと '+(N-n)+' 個。');
+    }
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){st=p;moved=0;return}
+      if(!st)return;
+      if(t==='move'){moved=Math.max(moved,Math.abs(p.x-st.x));if(Math.abs(p.x-st.x)>22){openNear(st)||openNear(p)}return}
+      if(t==='up'){if(moved<10)tap(p);st=null}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterで葉をよけて赤い実をとる');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var g=C.filter(function(o){return o.k.some(function(k){return k.on&&k.c==='red'})})[0];if(!g)return;g.open=1;g.o=1;var k=g.k.filter(function(k){return k.on&&k.c==='red'})[0];tap({x:k.x,y:k.y})}});
+    later(function(){if(!n&&!done&&!C.some(function(g){return g.open}))say(msg,'<b>葉</b>を押して左右にすべらせてね。')},8000);
+  },
+
+  /* 第 3 關：扭開コーヒーの実，種が2つ */
+  twist:function(area,i,l){
+    var CX=160,CY=94,acc=0,NEED=110,n=0,N=3,done=false,open=0,ptrs={},prevA=null,raf=0,last=performance.now(),busy=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6EEDF"><defs><clipPath id="cTop"><rect x="-400" y="-400" width="1200" height="'+(400+CY)+'"/></clipPath><clipPath id="cBot"><rect x="-400" y="'+CY+'" width="1200" height="600"/></clipPath></defs>'+
+      '<rect x="-400" y="156" width="1200" height="120" fill="#C9A774"/><g id="bn"></g><g id="hv"></g><g id="dn"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bn=svg.querySelector('#bn'),hv=svg.querySelector('#hv'),dn=svg.querySelector('#dn');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function half(clip,rot,dx,dy){return '<g transform="translate('+f1(dx)+' '+f1(dy)+') rotate('+f1(rot)+' '+CX+' '+CY+')"><g clip-path="url(#'+clip+')"><ellipse cx="'+CX+'" cy="'+CY+'" rx="46" ry="52" fill="'+RED+'" stroke="'+REDD+'" stroke-width="3"/><ellipse cx="'+CX+'" cy="'+CY+'" rx="38" ry="44" fill="'+(open?'#F2D9B0':RED)+'"/>'+(clip==='cTop'?'<path d="M'+CX+' '+(CY-52)+'Q'+(CX+4)+' '+(CY-64)+' '+(CX+12)+' '+(CY-68)+'" stroke="#6E7A3A" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M'+(CX-26)+' '+(CY-28)+'Q'+(CX-32)+' '+(CY-8)+' '+(CX-26)+' '+(CY+4)+'" stroke="#fff" stroke-opacity=".4" stroke-width="5" fill="none" stroke-linecap="round"/>':'<circle cx="'+(CX+4)+'" cy="'+(CY+48)+'" r="6" fill="'+REDD+'"/>')+'</g></g>'}
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      if(open&&open<1)open=Math.min(1,open+dt*2.5);
+      var tw=Math.min(acc,NEED)*.35;
+      bn.innerHTML=open?bean(CX-14,CY,3,null,0)+bean(CX+14,CY,3,null,180):'';
+      hv.innerHTML=open?half('cTop',-18*open,-40*open,-22*open)+half('cBot',18*open,40*open,22*open):half('cTop',tw,0,0)+half('cBot',-tw,0,0);
+      dn.innerHTML=Array.apply(null,{length:N}).map(function(_,j){return '<circle cx="'+(140+j*20)+'" cy="174" r="6" fill="'+(j<n?'#3F6B2E':'#fff')+'" stroke="#8A6A3A" stroke-width="1.2"/>'}).join('');
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function prog(){bar.style.width=f1((n+(open?0:Math.min(1,acc/NEED)))/N*100)+'%'}
+    function addRot(d){if(busy||done)return;if(Math.abs(d)>1)return;acc+=Math.abs(d)*57.3;prog();if(acc>=NEED)pop()}
+    function pop(){busy=true;open=.01;n++;prog();
+      if(n>=N){done=true;say(msg,'開いた！平らな面を合わせた種が2つ。');later(function(){say(msg,l.win);finish(i)},1300)}
+      else{say(msg,'開いた！平らな面を合わせた<b>種が2つ</b>。これが<b>コーヒー豆</b>だよ。次もひねろう！');later(function(){open=0;acc=0;busy=false;prog()},1600)}}
+    function ang(p){return Math.atan2(p.y-CY,p.x-CX)}
+    svg.style.touchAction='none';
+    svg.addEventListener('pointerdown',function(e){var p=toSvg(svg,e);ptrs[e.pointerId]=p;try{svg.setPointerCapture(e.pointerId)}catch(_){}prevA=null});
+    svg.addEventListener('pointermove',function(e){if(!ptrs[e.pointerId])return;var p=toSvg(svg,e);ptrs[e.pointerId]=p;var k=Object.keys(ptrs);
+      var a;if(k.length>=2){var A=ptrs[k[0]],B=ptrs[k[1]];a=Math.atan2(B.y-A.y,B.x-A.x)}else{if(Math.hypot(p.x-CX,p.y-CY)<12)return;a=ang(p)}
+      if(prevA!==null){var d=a-prevA;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;addRot(d)}prevA=a});
+    ['pointerup','pointercancel'].forEach(function(t){svg.addEventListener(t,function(e){delete ptrs[e.pointerId];prevA=null})});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterで実を1個開く');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!busy){e.preventDefault();acc=NEED;pop()}});
+    later(function(){if(!n&&acc<20&&!done)say(msg,'指1本で<b>円を描く</b>か、2本でふたのように<b>ひねろう</b>。')},8000);
+  },
+
+  /* 第 4 關：拖著干しざる，一直待在有太陽的地方 */
+  sun:function(area,i,l){
+    var T=[64,166,262],tx=160,dry=0,done=false,shadeT=0,raf=0,last=performance.now(),t0=performance.now(),said=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF4F7"><rect x="-400" y="134" width="1200" height="120" fill="#D9C9A0"/><g id="sn"></g><g id="sh"></g>'+T.map(function(x){return longan(x,134,1.5)}).join('')+'<g id="tr"></g><text id="tx" x="160" y="186" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#D9C9A0" stroke-width="4" paint-order="stroke"></text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sn=svg.querySelector('#sn'),sh=svg.querySelector('#sh'),tr=svg.querySelector('#tr'),txt=svg.querySelector('#tx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function mix(q){var a=[200,50,58],b=[74,46,34];return 'rgb('+a.map(function(v,k){return Math.round(v+(b[k]-v)*q)}).join(',')+')'}
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      var q=((now-t0)/1000/16)%1,sx=30+q*260,sy=40-Math.sin(Math.PI*q)*22;
+      sn.innerHTML='<circle cx="'+f1(sx)+'" cy="'+f1(sy)+'" r="13" fill="#F7D35A"/><circle cx="'+f1(sx)+'" cy="'+f1(sy)+'" r="19" fill="#F7D35A" opacity=".3"/>';
+      var S=T.map(function(x){return x+(x-sx)*.4});
+      sh.innerHTML=S.map(function(x){return '<ellipse cx="'+f1(x)+'" cy="152" rx="40" ry="12" fill="#6E6450" opacity=".45"/>'}).join('');
+      var shade=S.some(function(x){return Math.abs(x-tx)<44});
+      if(!done){if(shade){shadeT+=dt;if(shadeT>1.4&&said<3){said++;shadeT=-3;say(msg,'<b>木の影</b>で乾かないよ！日なたに動かそう。',1)}}else{shadeT=0;dry=Math.min(1,dry+dt/9)}
+        bar.style.width=f1(dry*100)+'%';txt.textContent=shade?'日かげ':dry<.5?'干し中…':'もう少し！';
+        if(dry>=1){done=true;txt.textContent='乾いた！';say(msg,'干せた！');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1000)}}
+      var c=mix(dry),h='<rect x="'+f1(tx-40)+'" y="150" width="80" height="14" rx="2" fill="#B88A55" stroke="#7A5530" stroke-width="1.2"/>';
+      for(var k=0;k<8;k++)h+='<circle cx="'+f1(tx-31.5+k*9)+'" cy="'+(k%2?154:156)+'" r="4.6" fill="'+c+'" stroke="#3A2018" stroke-width=".5"/>';
+      tr.innerHTML=h;raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(t,p){if(done||t==='hover'||t==='up')return;tx=Math.max(50,Math.min(270,p.x))});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterで実を乾かす');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();dry=1}});
+    later(function(){if(dry<.1&&!done)say(msg,'<b>左右にドラッグ</b>して影をよけ、<b>明るい場所</b>にざるを置こう。')},8000);
+  },
+
+  /* 第 5 關：拿著いり網在火上一直左右搖 */
+  roast:function(area,i,l){
+    var nx=160,prog=0,burn=0,moveE=0,lastX=160,done=false,cracked=false,raf=0,last=performance.now(),offT=0,pops=[],smoke=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F3EEE4"><rect x="-400" y="150" width="1200" height="120" fill="#8A7A70"/><rect x="104" y="124" width="112" height="28" rx="4" fill="#4A4A4A"/><g id="fi"></g><g id="nt"></g><g id="pp"></g><text id="tx" x="160" y="182" font-size="15" font-weight="700" fill="#fff" text-anchor="middle"></text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fi=svg.querySelector('#fi'),nt=svg.querySelector('#nt'),pp=svg.querySelector('#pp'),txt=svg.querySelector('#tx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var Bp=[[-24,-2],[-12,-5],[0,-3],[12,-6],[24,-2],[-18,4],[-6,3],[6,5],[18,3]];
+    function col(q){var st=[[157,179,106],[217,194,106],[138,90,50]],a,b,t;if(q<.5){a=st[0];b=st[1];t=q/.5}else{a=st[1];b=st[2];t=(q-.5)/.5}return 'rgb('+a.map(function(v,k){return Math.round(v+(b[k]-v)*t)}).join(',')+')'}
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      moveE=moveE*Math.exp(-3*dt);var over=Math.abs(nx-160)<50,moving=moveE>30;
+      if(!done){
+        if(over&&moving){prog=Math.min(1,prog+dt/8);burn=Math.max(0,burn-dt)}
+        else if(over){burn+=dt;if(burn>1.6){burn=0;prog=Math.max(0,prog-.06);smoke=1;say(msg,'煙だ！少し<b>こげた</b>よ。<b>左右にふり続けて</b>ね。',1)}}
+        else{offT+=dt;if(offT>2.5){offT=-4;say(msg,'<b>火</b>の上でふって温めよう。',1)}}
+        if(prog>=.85&&!cracked){cracked=true;say(msg,'パチパチ！1ハゼだよ。もう少しふろう。')}
+        if(cracked&&Math.random()<dt*6)pops.push({x:nx+(Math.random()-.5)*50,y:70,t:0});
+        if(prog>=1){done=true;say(msg,'できた！');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1200)}
+        bar.style.width=f1(prog*100)+'%';
+        txt.textContent=prog<.3?'緑の生豆':prog<.6?'黄色だ':prog<.85?'茶色だ':'1ハゼ！';
+      }
+      smoke=Math.max(0,smoke-dt*.6);
+      var fl='';for(var k=0;k<5;k++){var x=116+k*22,h=14+Math.sin(now/90+k*1.7)*5;fl+='<path d="M'+(x-8)+' 126Q'+(x-6)+' '+f1(126-h)+' '+x+' '+f1(122-h)+'Q'+(x+6)+' '+f1(126-h)+' '+(x+8)+' 126Z" fill="#F29A3A"/><path d="M'+(x-4)+' 126Q'+x+' '+f1(124-h*.6)+' '+(x+4)+' 126Z" fill="#F7D35A"/>'}
+      fi.innerHTML=fl;
+      var c=col(prog),jig=moving?1.5:0,h='<path d="M'+f1(nx+46)+' 88H'+f1(nx+96)+'" stroke="#8A6A3A" stroke-width="5" stroke-linecap="round"/><ellipse cx="'+f1(nx)+'" cy="90" rx="48" ry="14" fill="#C9D2D8" fill-opacity=".5" stroke="#6E777D" stroke-width="2"/>';
+      Bp.forEach(function(b,k){h+=bean(nx+b[0]+(Math.random()-.5)*jig,88+b[1]+(Math.random()-.5)*jig,.85,c,k*40)});
+      h+='<path d="M'+f1(nx-46)+' 90Q'+f1(nx)+' 112 '+f1(nx+46)+' 90" stroke="#6E777D" stroke-width="1.4" fill="none"/>';
+      if(smoke>0)h+='<g opacity="'+f1(smoke)+'"><circle cx="'+f1(nx-10)+'" cy="58" r="10" fill="#9A9A9A"/><circle cx="'+f1(nx+6)+'" cy="46" r="13" fill="#B0B0B0"/></g>';
+      nt.innerHTML=h;
+      pops=pops.filter(function(o){o.t+=dt;return o.t<.6});
+      pp.innerHTML=pops.map(function(o){return '<text x="'+f1(o.x)+'" y="'+f1(o.y-o.t*30)+'" font-size="15" font-weight="900" fill="#DB2E27" text-anchor="middle" opacity="'+f1(1-o.t/.6)+'">パチ</text>'}).join('');
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(t,p){if(done||t==='hover')return;if(t==='down'){lastX=p.x;return}if(t==='move'){var x=Math.max(70,Math.min(250,p.x));moveE+=Math.abs(x-lastX)*3;lastX=x;nx=x}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterで豆をいる');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();prog=1}});
+    later(function(){if(prog<.05&&!done)say(msg,'火の上で<b>左右に何度も</b>ドラッグして網をふろう。')},7000);
+  },
+
+  /* 第 6 關：上下滑數字，在導航上轉出 175 */
+  dial:function(area,i,l){
+    var D=[3,0,8],G=[1,7,5],X=[150,192,234],done=false,drv=0,act=null,acc=0,moved=0,raf=0,last=performance.now();
+    if(D.every(function(d,k){return d===G[k]}))D=[2,0,8];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF2F4"><rect x="-400" y="158" width="1200" height="100" fill="#CFD8A8"/>'+
+      '<path id="rd" d="M-10 176C40 166 70 186 120 176S200 164 240 176S300 184 330 172" stroke="#F5EEDC" stroke-width="9" fill="none"/>'+
+      '<rect x="72" y="24" width="190" height="124" rx="14" fill="#2E3A40"/><text x="167" y="44" font-size="14" font-weight="700" fill="#BFE3F0" text-anchor="middle">どの道？</text>'+
+      '<text x="106" y="102" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">市道</text><g id="wh"></g><g id="car"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wh=svg.querySelector('#wh'),car=svg.querySelector('#car'),rd=svg.querySelector('#rd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){
+      wh.innerHTML=D.map(function(d,k){var x=X[k],ok=d===G[k];return '<rect x="'+(x-18)+'" y="56" width="36" height="78" rx="8" fill="'+(ok?'#3F6B2E':'#46555C')+'"/>'+
+        '<text x="'+x+'" y="72" font-size="13" fill="#9AB0BC" text-anchor="middle">'+((d+1)%10)+'</text><text x="'+x+'" y="106" font-size="32" font-weight="900" fill="#fff" text-anchor="middle">'+d+'</text><text x="'+x+'" y="128" font-size="13" fill="#9AB0BC" text-anchor="middle">'+((d+9)%10)+'</text>'+
+        '<path d="M'+(x-6)+' 54L'+x+' 47L'+(x+6)+' 54Z" fill="#BFE3F0"/><path d="M'+(x-6)+' 136L'+x+' 143L'+(x+6)+' 136Z" fill="#BFE3F0"/>'}).join('');
+      var ok=D.filter(function(d,k){return d===G[k]}).length;if(!done)bar.style.width=f1(ok/3*90)+'%';
+    }
+    draw();
+    var L=rd.getTotalLength?rd.getTotalLength():300;
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      if(done&&drv<1)drv=Math.min(1,drv+dt/1.8);
+      var p=rd.getPointAtLength?rd.getPointAtLength(L*(.05+drv*.9)):{x:20+drv*280,y:176};
+      car.innerHTML='<g transform="translate('+f1(p.x)+' '+f1(p.y-6)+')"><rect x="-12" y="-6" width="24" height="10" rx="3" fill="#DB2E27"/><rect x="-7" y="-11" width="13" height="6" rx="2" fill="#F2B0A8"/><circle cx="-7" cy="5" r="3" fill="#2A2020"/><circle cx="7" cy="5" r="3" fill="#2A2020"/></g>';
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function step(k,d){if(done)return;D[k]=(D[k]+d+10)%10;draw();
+      if(D.every(function(v,j){return v===G[j]})){done=true;bar.style.width='100%';say(msg,'175号、出発！');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},2000)}}
+    function wheelAt(p){for(var k=0;k<3;k++)if(Math.abs(p.x-X[k])<22&&p.y>40&&p.y<150)return k;return -1}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){var w=wheelAt(p);moved=0;if(w<0){act=null;say(msg,'<b>数字</b>をすべらせるか、上下をタップしてね。',1)}else act={k:w,y:p.y};return}
+      if(!act)return;
+      if(t==='move'){var dy=p.y-act.y;moved=Math.max(moved,Math.abs(dy));if(Math.abs(dy)>16){step(act.k,dy<0?1:-1);act.y=p.y}return}
+      if(t==='up'){if(moved<6)step(act.k,p.y<95?1:-1);act=null}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterで市道175号に設定');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();D=[1,7,4];step(2,1)}});
+    later(function(){if(!done&&D.join('')==='308')say(msg,'<b>上にすべらせる</b>と数字が増え、<b>下</b>で減るよ。上の小さな三角もタップできるよ。')},8000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

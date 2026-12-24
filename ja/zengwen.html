@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ダムミッション · 曽文ダム</title>
+<meta name="description" content="台南と嘉義の境にある曽文ダムへ。雨水を追い、強いダムを選んで発電。大雨に備え、泥を流し、山をぬけて水を届けよう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/zengwen.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/zengwen.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/zengwen.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/zengwen.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/zengwen.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/zengwen.html">
+<meta property="og:title" content="ダムミッション · 曽文ダム">
+<meta property="og:description" content="台南と嘉義の境にある曽文ダムへ。雨水を追い、強いダムを選んで発電。大雨に備え、泥を流し、山をぬけて水を届けよう。">
+<meta property="og:image" content="https://tainanyo.tw/img/zengwen.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ダムミッション · 曽文ダム">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"ダムミッション","url":"https://tainanyo.tw/ja/zengwen.html","description":"台南と嘉義の境にある曽文ダムへ。雨水を追い、強いダムを選んで発電。大雨に備え、泥を流し、山をぬけて水を届けよう。","inLanguage":"ja","image":"https://tainanyo.tw/img/zengwen.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/zengwen.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"曾文水庫（臺南市楠西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"楠西區"},"geo":{"@type":"GeoCoordinates","latitude":23.2486,"longitude":120.5359}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>ダムミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="曽文ダムのイラスト地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="満水時と渇水時を切り替える"><button type="button" data-era="now" aria-pressed="true">満水時</button><button type="button" data-era="past" aria-pressed="false">渇水時</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#DCE6C4',MTN='#B5CC95',MTN2='#93B074',WATER='#8EC6E0',WATER2='#5E9EC0',BANK='#D8C49A',DAMC='#C8B490',DAMS='#8A7A5A',ROCK='#B8A88A',MUD='#A8865A',RIVER='#9ECFE0';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 雲：x,y 是中間
+function cloud(x,y,s,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-30 8Q-34 -6 -20 -8Q-16 -22 0 -18Q12 -26 22 -12Q36 -12 32 8Z" fill="'+(c||'#fff')+'" stroke="#B8C4CC" stroke-width="1.4"/></g>'}
+// 雨滴
+function drop(x,y,s,c){return '<path transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')" d="M0 -9Q6 -1 6 3A6 6 0 0 1 -6 3Q-6 -1 0 -9Z" fill="'+(c||'#4E9ED0')+'" stroke="#fff" stroke-width="1.2"/>'}
+// 土と岩のダム的剖面（從旁邊看）：x 是壩底中間，y 是壩底，w 壩底寬，tw 壩頂寬，h 高
+function damSide(x,y,w,tw,h){var s='<path d="M'+f1(x-w/2)+' '+y+'L'+f1(x-tw/2)+' '+(y-h)+'H'+f1(x+tw/2)+'L'+f1(x+w/2)+' '+y+'Z" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.6"/>';
+  // 石頭的點點
+  for(var k=0;k<14;k++){var t=(k*37%100)/100,u=(k*61%100)/100,yy=y-h*u*.9-4,half=(w/2)-(w-tw)/2*((y-yy)/h)-6;if(half<3)continue;s+='<circle cx="'+f1(x+(t*2-1)*half)+'" cy="'+f1(yy)+'" r="'+(k%3?1.8:2.6)+'" fill="#A8946C"/>'}
+  return s}
+// 小山（從旁邊看）
+function hill(x,y,w,h,c){return '<path d="M'+f1(x-w/2)+' '+y+'Q'+f1(x-w/5)+' '+f1(y-h)+' '+x+' '+f1(y-h)+'Q'+f1(x+w/5)+' '+f1(y-h)+' '+f1(x+w/2)+' '+y+'Z" fill="'+(c||MTN)+'"/>'}
+// 水車（從旁邊看）：ang 是轉的角度
+function wheel(x,y,r,ang){var s='<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(ang||0)+')"><circle r="'+r+'" fill="#E8EEF2" stroke="#4A5A6A" stroke-width="2"/>';
+  for(var k=0;k<6;k++)s+='<path d="M0 0L'+f1(r*.95)+' -3Q'+f1(r*.7)+' 4 0 0Z" fill="#6A7A8A" transform="rotate('+(k*60)+')"/>';
+  return s+'<circle r="3" fill="#2A3A4A"/></g>'}
+// 電燈泡
+function lamp(x,y,on){return '<g transform="translate('+x+' '+y+')">'+(on?'<circle r="15" fill="#FFE680" opacity=".55"/>':'')+'<circle cy="-2" r="8" fill="'+(on?'#FFD84A':'#E4E0D8')+'" stroke="#8A7A60" stroke-width="1.4"/><rect x="-4" y="5" width="8" height="6" rx="1" fill="#8A8A90"/></g>'}
+// 隧道口（拱門）
+function portal(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-16 10V-4A16 16 0 0 1 16 -4V10Z" fill="#C8B8A0" stroke="#8A7A5A" stroke-width="1.6"/><path d="M-10 10V-2A10 10 0 0 1 10 -2V10Z" fill="#3A3A40"/></g>'}
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  if(opt.sit)h+='<path d="M-4 -12H8V0M2 -12H12V0" stroke="#5A4E48" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M-9 -11Q-10 -28 0 -30Q10 -28 9 -11Z" fill="'+c+'"/>';
+  else h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/><path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  var hy=opt.sit?-37:-39;
+  h+='<circle cy="'+hy+'" r="7.5" fill="#E8B890"/><circle cx="3" cy="'+(hy-1)+'" r="1.1" fill="#2A2020"/>';
+  if(opt.cap)h+='<path d="M-8 '+(hy-3)+'Q0 '+(hy-13)+' 8 '+(hy-3)+'Z" fill="#2E4A6A"/><path d="M4 '+(hy-3)+'H12" stroke="#2E4A6A" stroke-width="2.4"/>';
+  else if(opt.hair==='gray')h+='<path d="M-7 '+(hy-2)+'Q-6 '+(hy-10)+' 0 '+(hy-9)+'Q6 '+(hy-10)+' 7 '+(hy-2)+'Q2 '+(hy-6)+' -7 '+(hy-2)+'Z" fill="#C8C4C0"/>';
+  else h+='<path d="M-7 '+(hy-2)+'Q-6 '+(hy-9)+' 0 '+(hy-8.5)+'Q6 '+(hy-9)+' 7 '+(hy-2)+'" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  return h+'</g>'}
+// 一段鐵軌（從上面看，橫的）：x1 到 x2，y 是兩條軌的中間，g 是軌距的一半
+var ICON={
+  rain:'<path d="M-9 -2Q-11 -9 -4 -9Q-1 -14 5 -11Q11 -11 10 -4Q11 -2 8 -2Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-5 3L-7 9M1 3L-1 9M7 3L5 9" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  dam:'<path d="M-11 9L-3 -8H3L11 9Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-12 -2H-6M-12 3H-8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+  power:'<path d="M2 -11L-6 1H0L-2 11L7 -2H1Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  spill:'<path d="M-11 -8H11M-11 -8V9H11V-8" fill="none" stroke="#fff" stroke-width="2"/><path d="M-7 -3H7M-7 2H3" stroke="#fff" stroke-width="1.8" stroke-dasharray="2 2"/>',
+  silt:'<path d="M-11 -6Q-5 -10 0 -6Q5 -2 11 -6" stroke="#fff" stroke-width="2" fill="none"/><path d="M-11 9V3Q0 -1 11 3V9Z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="-4" cy="5" r="1.4" fill="#fff"/><circle cx="3" cy="6" r="1.4" fill="#fff"/>',
+  tunnel:'<path d="M-11 10V0A11 11 0 0 1 11 0V10" fill="none" stroke="#fff" stroke-width="2"/><path d="M-5 10V2A5 5 0 0 1 5 2V10" fill="none" stroke="#fff" stroke-width="1.8"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF4F0" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="160" width="1200" height="60" fill="'+MTN+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EEF4F0" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="22" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#EEF4F0" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="184" font-size="14" font-weight="700" fill="#5A4A3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：曽文ダム一帶。ダム的湖在右上（往上游），堤体在中間（柳藤潭），曽文渓往左下流；
+// 堤体左岸的山裡有発電所和排砂トンネル，下游的新トンネル把水送東山方面、烏山頭ダム方面へ。
+// 「満水時」（地圖一開始的樣子）：湖面很大；「渇水時」：湖面變小，露出黃土岸
+var STOPS=[{lv:1,n:'上流の山',x:620,y:110,k:'rain'},{lv:2,n:'ダム',x:440,y:300,k:'dam'},{lv:3,n:'発電所',x:330,y:400,k:'power'},{lv:4,n:'洪水吐き',x:550,y:380,k:'spill'},{lv:5,n:'排砂',x:300,y:270,k:'silt'},{lv:6,n:'新トンネル',x:210,y:495,k:'tunnel'}];
+var LAKE='M418 302Q404 250 450 228Q490 205 520 180Q560 150 610 140Q660 128 700 150Q690 172 640 178Q590 186 560 205Q520 240 488 262Q462 280 452 308Z';
+var LAKE2='M520 182Q500 150 472 132Q462 120 478 116Q506 128 534 172Z';
+var LOW='M432 300Q428 262 462 244Q500 222 530 200Q570 174 610 166Q640 162 646 172Q630 182 596 190Q560 204 530 230Q500 256 476 272Q458 284 452 306Z';
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='rain')return t+hill(0,16,70,40,MTN2)+cloud(0,-24,.7)+drop(-10,0,.6)+drop(8,-4,.6)+'</g>';
+  if(s.k==='dam')return t+'<g transform="rotate(-35)"><rect x="-34" y="-10" width="68" height="20" rx="4" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.6"/><path d="M-30 0H30" stroke="'+DAMS+'" stroke-width="1.2" stroke-dasharray="3 3"/></g></g>';
+  if(s.k==='power')return t+'<circle r="20" fill="'+ROCK+'" stroke="#8A7A5A" stroke-width="1.4"/>'+wheel(0,0,11,15)+'</g>';
+  if(s.k==='spill')return t+'<rect x="-22" y="-12" width="44" height="24" rx="4" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.4"/><path d="M-14 -12V12M0 -12V12M14 -12V12" stroke="'+DAMS+'" stroke-width="2"/><path d="M-7 12V22M7 12V22" stroke="'+WATER2+'" stroke-width="4" stroke-linecap="round"/></g>';
+  if(s.k==='silt')return t+'<ellipse cx="0" cy="8" rx="24" ry="8" fill="'+MUD+'"/>'+portal(0,0,.9)+'</g>';
+  return t+portal(-14,0,.8)+portal(14,4,.8)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 山（一片一片的，示意）
+  [[80,120,260,110],[260,80,300,120],[560,60,360,120],[760,240,300,140],[640,300,260,100],[120,330,280,110],[300,520,260,90],[520,540,320,110],[760,520,280,120],[40,470,240,90],[220,420,180,70]].forEach(function(m){h+=hill(m[0],m[1],m[2],m[3],MTN)});
+  [[200,200,180,70],[680,420,200,80],[420,160,200,80],[60,260,200,70]].forEach(function(m){h+=hill(m[0],m[1],m[2],m[3],MTN2)});
+  // 湖底（渇水時露出來的黃土岸）
+  h+='<path d="'+LAKE+'" fill="'+BANK+'"/><path d="'+LAKE2+'" fill="'+BANK+'"/>';
+  // 曽文渓（堤体下游）
+  h+='<path d="M436 316Q390 380 332 444Q262 520 160 560Q60 600 -300 650" stroke="'+RIVER+'" stroke-width="16" fill="none" stroke-linecap="round"/>';
+  h+='<g id="deco"></g>';
+  // 堤体
+  h+='<g transform="translate(440 306) rotate(-35)"><rect x="-40" y="-11" width="80" height="22" rx="5" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.6"/></g>';
+  // 臺南和嘉義的交界（示意）
+  h+='<path d="M-300 230Q120 250 360 330Q520 380 760 360Q900 350 1100 390" stroke="#8A7A70" stroke-width="2" fill="none" stroke-dasharray="8 6"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('曽文ダム',560,232,24,'#2E6A8E');
+  h+=T('嘉義県',300,200,16,'#5A4E48');
+  h+=T('臺南市',640,470,16,'#5A4E48');
+  h+=T('県と市の境界線（示唆図）',210,272,13,'#8A7A70');
+  h+=T('曽文渓',282,512,16,'#3E7EA8');
+  h+=T('東山方面、烏山頭ダム方面へ',300,578,15,'#6C2024');
+  h+='<g transform="translate(230 140)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+=T('イメージ図です（実際の縮尺ではありません）',430,610,13,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+38)+'" cy="'+(s.y-38)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+38)+'" y="'+(s.y-33.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){
+  // 満水時・広い湖；渇水時：湖面縮小，露出黃土岸
+  var q='<path d="'+LAKE+'" fill="'+WATER+'"/><path d="'+LAKE2+'" fill="'+WATER+'"/>';
+  var p='<path d="'+LOW+'" fill="'+WATER+'"/>';
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'<text x="420" y="84" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">渇水時・湖が縮み岸が見える</text></g><g id="now">'+q+'<text x="420" y="84" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">満水時・広い湖</text></g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[70,-46,700,700],kick:'ダムミッション',h:'山の中の曽文ダム',
+   html:'<p><b>曾文ダム</b>は台南と嘉義の境界にある山中に位置し、<b>曾文渓</b>の上流をせき止めています。<b>ダム</b>とは、雨水を貯めておき、水が不足したときに利用するための大きな水槽のことです。</p><p class="task">ダムで働く人と、山に降った雨が烏山頭に届くまでを追いかけよう。ステージをクリアするたびにスタンプがもらえるよ！</p>',
+   after:'<p class="note">地図の右上隅で<b>満水時／干上がり時</b>を切り替えて、2つの状態を比較してみることができます。<br>ダムのほとりの水は深いので、水辺に近づいたり、手すりに登ったりしないでください。堤体や遊歩道に今日入ることができるかどうかは、出発前に電話で確認してください。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・上流の山',h:'雨水はどこから来る？',
+   html:'<p>おばさんはダムの後ろに広がる山々を指して言いました。「ダムに溜まっている水のほとんどは、これらの山々に降る雨なのよ。」</p><p>雨が山に降ると、山腹を流れ落ちていきます。雨が降った後、その雨水はダムに流れ込むこの一帯の山を<b><ruby>集水域<rt>しゅうすいいき</rt></ruby></b>と呼びます。曾文ダムの集水域は約<b>481平方キロメートル</b>に及び、非常に広大です。</p><p class="note">おうちの方へ：経済部水利署南区水資源局が発表した「曾文ダム排砂トンネル工事計画－使用前の安全再評価に関する総合報告書」（2018年；集水面積は約481平方キロメートル）を参考にしてください。山の形状や雨粒の流れ方が図示されています。</p>',
+   task:'ダムに流れ込む<b>雨粒を4滴</b>探してタップしよう。山頂の向こう側に降った雨は別の所へ流れるから、そのままにしてね。',game:'rain',stamp:['rain','雨水発見'],
+   win:'4滴すべて見つかりました！山頂のこの側で降った雨はすべてダムに流れ込み、山頂の反対側で降った雨は別の小川に流れていきます。',
+   why:['なぜダムは山の中に建設されるのでしょうか？','ダムは、山々から流れ落ちてくる大量の雨水を受け止める役割を果たします。谷の周囲は山に囲まれており、雨水は四方八方から谷に流れ込んできます。その谷の出口にダムを建設することで、水をせき止めて貯水することができるのです。'],
+   q:{t:'どこに降った雨が曾文ダムに流れ込むかな？',o:['その集水域の全域の山々にわたって','湖面にのみ降り注ぐものだけだ。'],a:0,hint:'さっき山の斜面で落ちていた雨粒は、最終的にどこに流れ着いたのでしょうか？',
+      e:'正解！<b>集水域</b>全体で降った雨は、すべてダムへと流れ込みます。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・ダム',h:'土と岩で作るダム',
+   html:'<p>ダムの<b>堤体</b>は、<b>柳藤潭</b>と呼ばれる場所に建設されています。堤体とは、川の水をせき止めるための高い壁のことです。</p><p>この堤体はセメントで固められたものではなく、土と石を積み上げて作られた<b>土と岩のダム</b>です。<b>1967年</b>に工事が始まり、<b>1973年</b>に完成しました。完成までに約6年の時間がかかりました。</p><p class="note">保護者の方へ。水利署南区水資源局の2019年度の安全監測報告によると、ダムは嘉義県の曾文渓本流、柳藤潭の上流にあり、1967年10月31日着工、1973年10月31日完成。同局の排砂トンネルの報告では旧台南県と嘉義県の境に位置し、地名は「柳籐潭」と表記。中央社の2023年10月31日の記事（計画と準備8年、工事6年、嘉義県大埔郷）とウィキペディア「曾文ダム」（土と岩のダム、1959年計画開始）も参照。下が広い理由は水が深いほど押す力が大きいと簡略化しました。高さは資料によって異なるため省略。矢印や3種類のダムの倒れ方と時期は説明用の例です。</p>',
+   task:'水面を上に引っ張って水をいっぱいにしよう。水が深いほど赤い矢印が長くなるよ。どのダムが水をせき止められるかな？',game:'push',stamp:['dam','ダム完成'],
+   win:'水が深くなるほど、より強い力で押し出される。土と岩のダムは上の方が狭く、下の方がはるかに広いため、まるで細長い小山のように見える。',
+   why:['なぜ堤体が柳藤潭の上に建設されたのでしょうか？','ある説によると、<b>1939年</b>にすでにここにダムを建設するという提案が出されていたが、その後戦争のために計画は中断された。<b>1959年</b>に再び計画が始まり、最終的に柳藤潭が選ばれた。'],
+   q:{t:'曾文ダムは何を積み上げて造ったのかな？',o:['セメント','土と石'],a:1,hint:'物語によると、このダムはセメントで固められているわけではないそうです。',
+      e:'正解！土と石を使って築かれた<b>土と岩のダム</b>です。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・発電所',h:'水の落差で発電',
+   html:'<p>堤体の隣にある山の中には、<b><ruby>発電所<rt>はつでんしょ</rt></ruby></b>が隠されています。ダムから水が流れ出すと、高い場所から低い方へと流れ落ち、<b>水車</b>を回転させることで電力が生み出されるのです。</p><p>水面から水車までの高さを、<b><ruby>落差<rt>らくさ</rt></ruby></b>と呼びます。発電された水は、その後<b>烏山頭ダム</b>に送られ、皆さんのために利用されます。</p><p class="note">おうちの方へ：英語版ウィキペディアの「曾文ダム」を参考にすると、発電所は堤体の南側左岸の地下に設置されており、かんがいや生活用水の必要に応じて放水量が決定され、発電は副次的な目的で行われている。台湾事実查核中心の資料によると、発電後の水は烏山頭ダムに送られて再利用され、発電は副産物に過ぎない。発電量や落差については資料によって記載が異なるため、ここでは詳述しない。水車と灯りは説明のための図示である。</p>',
+   task:'<b>水車</b>を上下に動かそう。下げるほど落差が大きくなり、速く回るよ。下の川より低くせずに、<b>電灯を三つ</b>ともつけよう。',game:'head',stamp:['power','点灯'],
+   win:'<b>干ばつ</b>の時期には落差が小さくなり、水車の回転速度も遅くなる（干ばつとは長期間雨が降らず、ダムの水量が減少する状態のことだ）。落差が大きいほど、水が下に流れ落ちる力も強くなる。',
+   why:['曾文ダムは発電のために建設されたのですか？','違います。曾文による発電は<b>ついでに</b>行われるものです。ダムからどれだけの水を放出するかは、人々がどれだけの水を必要とするかによって決まるのです。水を放出する際についでに発電が行われ、発電後の水は再び烏山頭ダムに流れ込むのです。'],
+   q:{t:'ダムの水が減ると水車はどうなる？',o:['回転速度が比較的遅い','かなり速く回っています'],a:0,hint:'水面が下がると、落差は大きくなるのでしょうか、それとも小さくなるのでしょうか？',
+      e:'正解！落差が小さくなると、水車の回転速度も遅くなる。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・洪水吐き',h:'大雨の前に水を放そう',
+   html:'<p>ダムがもうすぐ満杯になりそうです。天気予報では大雨が降るということです。おばさんはこう言いました：「まずは少し水を放出して、スペースを空けなければならない。」</p><p>まず、大雨に備えて空けておくスペースを<b>洪水をためる空間</b>と呼びます。もしダムが満杯でなお雨が続けば、水は<b>洪水吐き</b>を通って流れ出されます。洪水吐きとは、水があまりにも多くなったときに、その水を流し出すための通路のことです。</p><p class="note">おうちの方へ：中央社が2023年9月11日に報じた記事によると（曾文ダムの水位は230メートルの満水水位に近づき、貯水率は99.18％に達した）、9月10日の夜からは、永久河道の放水口および排砂トンネルを通じて調整放水を行い、洪水をためる空間を確保する。洪水吐きの最後にゲートが開いたのは2021年8月のことでした。実際にどれだけの水を放流するかは、水利局が天気予報や上流での降雨状況を考慮して決定するものです。ここの格子、雲、そして排水口は示唆的なものです。</p>',
+   task:'雲が運ぶ雨の目盛りと同じだけ、ダムに空きを作ろう。下の出口を長押しして水を出し、指を離して止めるよ。雨を降らせて確かめよう。2回だよ。',game:'room',stamp:['spill','空間を確保'],
+   win:'2回ともちょうど良かったです！まず場所を空けておくことで、大雨の時でも水をたっぷりと入れることができ、洪水吐きを使う必要がなくなります。',
+   why:['余裕が多すぎるのも、良くないのではないでしょうか？','まずは多量の水を放出してしまうと、雨が止んでもダムが満たされず、水が不足したときには役立たない。だから天気予報を見て、どれだけの水量を確保しておくべきかをしっかり考える必要がある。（これはゲームの発想だ；実際にどれだけの水を放出するかは、水利局が決定することになる。）'],
+   q:{t:'大雨の前に少し水を流すのはなぜ？',o:['ダムをきれいにする','大雨の水をためる空きを作るため'],a:1,hint:'さっきなぜ先に水を流す必要があったのでしょうか？',
+      e:'正解！まずは<b>洪水をためる空間</b>を空けて、大雨の水をためておきます。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・排砂',h:'底から泥を出そう',
+   html:'<p>大雨によって山から流れ落ちた土砂の堆積がダムに運ばれ、堤体の前方の水底に沈みます。ダムの中に沈んだこの土砂の堆積を、<b>土砂の堆積</b>と呼びます。</p><p>曾文ダムが建設された当初、水底には砂を排出するための出口がありませんでした。2009年のモラコット台風では、数え切れないほどの大量の土砂が運ばれてきて、発電用の取水口よりも高く積み上がりました。その後、<b>排砂トンネル</b>が建設され、2018年に完成しました。</p><p class="note">おうちの方へ：水利署南地区水資源局の報告によると、建設時には貯水池底での砂の排出設備が計画されていなかったとのことです。モラコットによって約900万立方メートルの土砂の堆積がもたらされました。ダム前の土砂の堆積面は、永久河道の放水口および発電用の取水口の中心位置をすでに超えている。洪水期間の水力排砂）、行政院が2018年1月28日に発表したプレスリリース（排砂トンネルの完成式典について）；年間約104万立方メートルの砂が排出されます。泥水がどのように流れるか、出口の位置や形状は示唆されているのだ。</p>',
+   task:'台風で濁った水が底に沈み、ダムに近づいてきたよ。出口を一つタップして濁った水を流そう。水が澄んだらもう一度タップして閉じてね。',game:'silt',stamp:['silt','土砂を流す'],
+   win:'泥水が排砂トンネルから排出されました！水がきれいになったらトンネルを閉じ、清潔な水だけをダムに留めておきます。',
+   why:['排砂トンネルはどのようにして砂を排出するのでしょうか？','大雨の際には、ダムの下にあるトンネルを開放し、泥砂を含んだ水を直接堤体の下流に流し出します。これを<b>水力排砂</b>と呼び、つまり水の力を利用して泥砂を流し去るのです。行政院のプレスリリースによると、これによって1年間で非常に多量の泥砂を排除することができるとのことです。'],
+   q:{t:'排砂トンネルの入口はダム湖のどこにあるかな？',o:['ダム湖の深い底の近く','堤体の最上部'],a:0,hint:'泥砂はどこに沈んでいるのでしょうか？',
+      e:'正解！比較的深い場所にあるため、底に沈んだ泥砂を取り出すことができるのだ。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・新トンネル',h:'山をぬけて烏山頭へ',
+   html:'<p>曾文ダムの水は、<b>烏山嶺</b>と呼ばれる山を通って、<b>烏山頭ダム</b>に送られます。山を通して水を運ぶためのトンネルのことを、<b>導水トンネル</b>と呼びます。</p><p>旧いウーシャンリン隧道は、100年以上前の<b>1920年</b>に計画が始まり、建設が行われました。報道によると、<b>2015年</b>からはその隣に新たに<b>新ウーシャンリン隧道</b>が掘られ、その長さは約<b>3.4キロメートル</b>になるとのことです。</p><p class="note">おうちの方へ：自由時報2020年6月15日の報道によると、新しいトンネルの長さは約3.4キロメートルで、楠西の曾文ダムの下流から東山に至る。2015年に建設が始まり、2020年に本体部分の建設が完了しました。1秒間に56立方メートルの水を導入でき、古いトンネルでは約40立方メートルです。地質的な要因により2つのカーブが追加されたため、旧トンネルよりも200メートル以上長くなっています。旧トンネルは1920年に計画され建設が開始されたもので、現在は予備路として使用されています。どちらも東山の西口に接続しています。これらについては、この報道のみが見つかっています。本当にどのように掘削を行うべきか、岩層はどこにあるのか、ここにはその手順が示されています。</p>',
+   task:'山を上から見た図だよ。トンネルの<b>2か所の曲がり角</b>を動かし、東口と西口をつなごう。灰色の岩は崩れやすいから避けてね。',game:'bend',stamp:['tunnel','トンネル開通'],
+   win:'接続成功しました！報道によると、新しいトンネルは地質的な理由から、旧トンネルよりも2つ多くの曲がり角があるため、長さも長くなっているそうです。',
+   why:['既に古いトンネルがあるのに、なぜ新しく掘る必要があるのでしょうか？','旧いトンネルは長い間使用されてきました。報道によると、新しいトンネルでは1秒間に56立方メートルの水を輸送することができ、これは旧トンネルの約40立方メートルを上回る数値です。新しいトンネルが完成した後、旧トンネルは予備として残される予定です。'],
+   q:{t:'曾文ダムの水は烏山嶺を通ってどこに届くかな？',o:['大海','烏山頭ダム'],a:1,hint:'カードの最初の段落を見てみてください。',
+      e:'正解！<b>烏山頭ダム</b>に送られた後、さらに嘉南平野に運ばれます。'}},
+  {cam:[70,-46,700,700],kick:'ミッションクリア',h:'曽文ダム',
+   html:'<p>上流の山でダムに流れ込む雨水を集めてダムを満たし、水の力に最も強い土と岩のダムを見つけ出し、その水車を使って灯りを点けましょう。大雨が来る前に場所を空けておき、排砂トンネルを使って泥水を排出し、最後に新しいトンネルを不安定な岩層の周りを通して建設しましょう。次に楠西を訪れたときには、遠くからこの大きなダムを眺めてみてください。</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F0F4',W_LAND='#EEF2E0';
+var W_LAKE='<path d="M-70 10Q-60 -14 -20 -12Q20 -20 60 -6Q74 6 50 16Q0 26 -50 20Z" fill="'+WATER+'"/>';
+var WORDS={
+  'ダム':['雨水を集めておいた大きな池から、水が不足したときに使うために水を取り出すのだ。',W_LAKE+damSide(64,24,40,8,30),W_SKY],
+  '集水域':['雨が降ると、その雨水はダムに流れ込む、その一帯の山々全体に広がっていきます。',hill(-30,30,140,70,MTN)+hill(40,30,120,50,MTN2)+cloud(-10,-46,.8)+drop(-26,-20,.7)+drop(6,-26,.7),W_SKY],
+  '堤体':['川の水をせき止め、水を貯めておく高い壁。',damSide(10,30,110,16,60)+'<path d="M-80 30V-14H-37L-60 30Z" fill="'+WATER+'"/>',W_SKY],
+  '柳藤潭':['曾文ダムの堤体がある場所は、台南と嘉義の境界を流れる曾文渓上にあります。公式な報告書では柳籐潭と記載されています。',hill(-46,30,100,70,MTN2)+hill(46,30,100,70,MTN2)+'<path d="M-14 30Q0 10 14 30Z" fill="'+RIVER+'"/>',W_SKY],
+  '土と岩のダム':['土と石を使って積み上げられた堤体で、セメントで固められているわけではありません。曾文ダムの堤体もこのタイプです。',damSide(0,30,150,16,64),W_LAND],
+  '発電所':['水流を利用して水車を回し、電力を生み出す場所。曾文の発電所は、堤体の隣にある山のふもとに建てられていた。','<circle r="44" fill="'+ROCK+'"/>'+wheel(0,0,26,20),W_LAND],
+  '水車':['水によって回される輪。水車が回ると、それによって機械が動き、電力が生み出される。',wheel(0,0,40,10),W_SKY],
+  '落差':['水面から水車までの高さのことです。落差が大きいほど、水が下に向かって流れる力も強くなります。','<rect x="-70" y="-40" width="60" height="70" fill="'+WATER+'"/><path d="M0 -40V30" stroke="#DB2E27" stroke-width="3"/><path d="M-8 -40H8M-8 30H8" stroke="#DB2E27" stroke-width="3"/>'+wheel(40,30,14,0),W_SKY],
+  '洪水をためる空間':['大雨が降る前に、雨水を貯めるためのダムの空きスペースを確保しておく必要があります。','<rect x="-50" y="-40" width="100" height="80" fill="none" stroke="#5A4E48" stroke-width="3"/><rect x="-48" y="0" width="96" height="38" fill="'+WATER+'"/><path d="M-48 -2H48" stroke="#DB2E27" stroke-width="2" stroke-dasharray="5 4"/>'+cloud(0,-52,.7),W_SKY],
+  '洪水吐き':['ダムの水が満ち過ぎたときに、水を流し出すための通路。','<rect x="-60" y="-30" width="120" height="50" rx="6" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="2"/><path d="M-30 -30V20M0 -30V20M30 -30V20" stroke="'+DAMS+'" stroke-width="3"/><path d="M-15 20V40M15 20V40" stroke="'+WATER2+'" stroke-width="8" stroke-linecap="round"/>',W_LAND],
+  '土砂の堆積':['大雨によってダムに流され、底に沈んだ泥砂。','<rect x="-70" y="-30" width="140" height="64" fill="'+WATER+'"/><path d="M-70 34V10Q-20 0 30 12Q50 18 70 4V34Z" fill="'+MUD+'"/>',W_SKY],
+  '排砂トンネル':['土砂を堤体の下流に流し出すためのトンネルは、2018年に完成しました。',portal(0,10,2.4)+'<ellipse cx="0" cy="36" rx="50" ry="8" fill="'+MUD+'"/>',W_LAND],
+  '水力排砂':['水の力を利用して、泥砂をダムから流し出すのだ。','<path d="M-70 0Q-30 -14 0 0T70 0" stroke="'+MUD+'" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M40 -12L66 0L40 12" stroke="#6A4E2E" stroke-width="4" fill="none"/>',W_SKY],
+  '導水トンネル':['山を貫通し、水を山の向こう側に運ぶトンネルです。',hill(0,30,170,70,MTN2)+'<path d="M-80 18H80" stroke="'+WATER2+'" stroke-width="7" stroke-dasharray="10 6"/>',W_SKY],
+  '烏山頭ダム':['官田のダムは、曾文ダムから送られてくる水を受け取り、それを嘉南平野に送り出します。',W_LAKE+hill(0,-10,120,30,MTN),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["曽文ダム","曽文ダム"]],"2":[["曽文ダム堤体","曽文ダム 堤体"]],"6":[["烏山頭ダム","烏山頭ダム"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+// 點到線段的距離，和投影在線段上的位置（0～1）
+function segP(p,a,b){var dx=b.x-a.x,dy=b.y-a.y,t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy),0,1);return {d:Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy),t:t}}
+var LEARN='';  // 延伸閱讀頁
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var KEY='tainan-zengwen';
+var NOTE='おうちの方へ：曾文ダムは台南市楠西区と嘉義県大埔郷の境界にある山の中にあり、堤体は嘉義側にあります。ダムの周辺の水は非常に深いので、水辺に近づいたり、手すりに登ったりしないでください。堤体、遊歩道、湖での遊びが今日行えるかどうか、いつ開始するかについては、出発前に電話で確認してください。<br>出典：経済省水利局南地区水資源局による「曾文ダム排砂トンネル工事計画－使用前の安全再検討に関する総合報告書」（2018年）壩址は台南県と嘉義県の境界にある柳籐潭にあります。1973年4月に貯水が開始された。集水面積は約481平方キロメートルです。建設時には、貯水池の底に砂を排出するための設備が計画されていませんでした。モラコット台風によって約9,000万立方メートルの土砂の堆積が発生し、その堆積層の高さは発電用の取水口を超えてしまいました。洪水期間の水力排砂）、行政院が2018年1月28日に発表したプレスリリース（排砂トンネルの完成式典について）；年間約104万立方メートルの砂を排出している。中央社が2023年9月11日に報じたところによると、水位は満水時の230メートルに近づいている。事前に放水を調整し、洪水をためる空間を確保する；洪水吐きが最後に開放されたのは2021年8月のことであり、自由時報は2020年6月15日の報道で、新烏山嶺トンネルの全長は約3.4キロメートルで、2015年に建設が始まり、毎秒56立方メートルの流水量を処理でき、曲がり角も2つ多いと報じている。旧隧道は1920年に計画され建設が開始されたもので、現在は予備施設として使用されている。台湾事実查核中心によると、発電後の水は烏山頭ダムに送られ再利用されており、発電は副次的な産物に過ぎない。ウィキペディアの「曾文ダム」項目や英語版ウィキペディアの「Zengwen Dam」によると、このダムは土と岩のダムで、1967年に建設が始まり、1973年に完成した。計画は1959年に立てられた。発電所は堤体の左岸にある地下に位置しています。1939年、八田與一は柳藤潭にダムを建設することを提案したが、百科事典などでは「ある説がある」とだけ記されている。新烏山嶺トンネルに関するデジタル情報については、ただ一つの報道しか見つかりませんでした。その報道では「と報じられている」と記されていました。ダムの高さ、長さ、貯水量、発電量については、様々な資料で異なる数値が記載されており、ゲーム内ではその数値は記載されていません。雨粒がどのように流れるのか、水の力で動く矢印、三種類のダム、水車と灯り、雨の模様、泥水と出口、トンネルはどのように掘るのか、岩層はどこにあるのか、これらすべてがゲーム用のイメージなのだ。実際にどれだけの水を放流するかは、水利局が決定することになっています。地図は概念図であり、実際の比率を表しているわけではありません。';
+
+
+var GAMES={
+  start:function(area){
+    var art=hill(40,160,220,90,MTN)+hill(150,160,200,110,MTN2)+hill(300,160,220,100,MTN)+
+      '<path d="M-400 112H222L198 160H-400Z" fill="'+WATER+'"/>'+damSide(243,160,94,18,52)+
+      '<path d="M290 160Q300 150 330 152" stroke="'+RIVER+'" stroke-width="6" fill="none"/>';
+    setScene(idCard('曽文ダム','台南と嘉義の境の山',art,[['ダム',266,80,243,114],['湖',96,96,96,132]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：雨落在山上，點會流進ダム的雨滴（山頂另一邊的不算），找出 4 滴 */
+  rain:function(area,i,l){
+    var T=[[-400,120],[-10,95],[30,64],[72,100],[100,128],[118,150],[140,150],[162,128],[190,92],[215,52],[242,92],[268,136],[285,152],[300,152],[340,120],[720,120]];
+    function ty(x){for(var k=1;k<T.length;k++)if(x<=T[k][0]){var a=T[k-1],b=T[k];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return 120}
+    // to：流到哪裡（湖的中間 130、右邊的溪 288、左邊山外 -30）
+    var D=[{x:14,to:-30},{x:62,to:130},{x:92,to:130},{x:170,to:130},{x:198,to:130},{x:232,to:288},{x:260,to:288}],got=0,done=false,sel=-1;
+    D.forEach(function(d){d.y=ty(d.x)-10;d.cx=d.x});
+    var ground='M-400 230L'+T.map(function(p){return p[0]+' '+p[1]}).join('L')+'L720 230Z';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0F4"><rect x="-400" y="160" width="1200" height="60" fill="'+MTN+'"/>'+
+      cloud(96,22,1)+cloud(226,16,.9)+'<path d="'+ground+'" fill="'+MTN+'" stroke="'+MTN2+'" stroke-width="2"/>'+
+      '<path d="M100 128L118 150L140 150L162 128Z" fill="'+WATER+'"/><path d="M262 141L285 152L300 152L322 138Z" fill="'+RIVER+'"/>'+
+      '<text x="131" y="174" font-size="14" font-weight="700" fill="#2E5A7A" text-anchor="middle">曽文ダム</text><text x="292" y="174" font-size="13" font-weight="700" fill="#2E5A7A" text-anchor="middle">別の川</text>'+
+      '<text x="215" y="42" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle" stroke="#E6F0F4" stroke-width="3" paint-order="stroke">山頂</text><text x="36" y="54" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle" stroke="#E6F0F4" stroke-width="3" paint-order="stroke">山頂</text>'+
+      '<path d="M215 52V30M30 64V58" stroke="#8A7A70" stroke-width="1" stroke-dasharray="2 2"/><g id="dg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),dg=svg.querySelector('#dg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';D.forEach(function(d,j){if(d.gone)return;
+      h+=drop(d.cx,d.y,1.3,d.go&&d.to!==130?'#9A9AA0':'#4E9ED0');
+      if(!d.go&&!done)h+='<circle cx="'+f1(d.cx)+'" cy="'+f1(d.y)+'" r="16" fill="none" stroke="'+(sel===j?'#DB2E27':'#fff')+'" stroke-width="'+(sel===j?2.4:1.4)+'" stroke-dasharray="3 3"/>'});
+      dg.innerHTML=h;bar.style.width=(done?100:got/4*90)+'%'}
+    draw();
+    function flow(d){d.go=true;var dir=d.to>d.x?1:-1;
+      anim(function(dt){d.cx+=dir*dt*90;if((dir>0&&d.cx>=d.to)||(dir<0&&d.cx<=d.to)){d.cx=d.to;d.gone=true;draw();return false}d.y=Math.min(ty(d.cx)-8,d.to===130?126:200);draw()})}
+    function pick(j){if(done||j<0)return;var d=D[j];if(d.go)return;flow(d);
+      if(d.to!==130){say(msg,'この雨粒は<b>山頂の反対側</b>に落ち、斜面を伝って他の場所へ流れていき、ダムには入りません。',1);return}
+      got++;draw();
+      if(got>=4){done=true;wait(function(){draw();lvDone(area,i,l,msg,'ダムに流れ込んでいきました！')},900);say(msg,'ダムに流れ込んでいきました！');return}
+      say(msg,'ダムに入ったよ！ あと '+(4-got)+' 滴。')}
+    drag(svg,function(t,p){if(t!=='down'||done)return;var j=-1,bd=26;D.forEach(function(d,m){if(d.go)return;var dd=dist(p,{x:d.cx,y:d.y});if(dd<bd){bd=dd;j=m}});
+      if(j<0){say(msg,'山の斜面の白い点線の丸にある<b>雨粒</b>をタップしよう。',1);return}pick(j)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','左右キーで雨粒を選ぶ。Enterキーで選んだ雨粒を流す。');
+    svg.addEventListener('keydown',function(e){if(done)return;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();var n=D.length;for(var k=0;k<n;k++){sel=(sel+(e.key==='ArrowLeft'?n-1:1)+n)%n;if(!D[sel].go)break}draw()}
+      else if((e.key==='Enter'||e.key===' ')&&sel>=0){e.preventDefault();pick(sel)}});
+    later(function(){if(!done&&!got)say(msg,'<b>山頂</b>がどこにあるかを見てください。山頂とダムの間にある斜面で降った雨だけが、ダムに流れ込むのです。')},8000);
+  },
+
+  /* 第 2 關：按住水面往上拖，水越深箭頭越長；同じ幅、上が広い的壩先後倒下，只有下が広い的撐到滿水 */
+  push:function(area,i,l){
+    var GY=168,TOP=76,lvl=.15,hold=false,done=false,sy=0,sl=0,fellAt=0;
+    var D=[{n:'同じ幅',x:70,f:.45,p:'M63 68H77V168H63Z',L:24,pv:77,face:function(y){return 63},rb:'M58 168Q80 150 104 168Z',
+            w:'<b>上下の幅が同じ</b>ダムが崩れました！その下部が薄すぎて、深い場所で水が及ぼす強い力に抗いきれなかったのです。さらに上に引き上げ続けます。'},
+           {n:'上が広い',x:160,f:.72,p:'M135 68H185L167 168H153Z',L:100,pv:167,face:function(y){return 135+18*(y-68)/100},rb:'M148 168Q170 150 192 168Z',
+            w:'<b>上が広くて下が狭い</b>形状のものも倒れてしまいました！一番下が一番狭いのですが、まさにそこが水の力が最も強く作用する場所なのです。'},
+           {n:'下が広い',x:250,f:9,p:'M245 68H255L285 168H215Z',L:196,pv:285,face:function(y){return 245-30*(y-68)/100}}];
+    D.forEach(function(d){d.ang=0;d.fallen=false;d.wl=0;d.gone=false});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0F4"><rect x="-400" y="'+GY+'" width="1200" height="60" fill="#B8A07A"/>'+
+      '<text x="160" y="30" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle">満水に耐えるのは？</text><g id="pg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pg=svg.querySelector('#pg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function yOf(v){return GY-v*(GY-TOP)}
+    function draw(){var h='',hd=false;
+      // 像三個做實驗的小水槽：左邊一道灰色的槽壁，水夾在槽壁和壩中間
+      D.forEach(function(d){h+='<path d="M'+(d.L-1.5)+' 62V'+GY+'" stroke="#7A8A9A" stroke-width="3" stroke-linecap="round"/>'});
+      D.forEach(function(d,j){var wl=d.fallen?d.wl:lvl,wy=yOf(wl);
+        if(wl>.01)h+='<path d="M'+d.L+' '+f1(wy)+'H'+f1(d.face(wy))+'L'+f1(d.face(GY))+' '+GY+'H'+d.L+'Z" fill="'+WATER+'"/><path d="M'+d.L+' '+f1(wy)+'H'+f1(d.face(wy))+'" stroke="'+WATER2+'" stroke-width="2"/>';
+        if(d.gone)h+='<path d="'+d.rb+'" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.4"/><circle cx="'+(d.pv+4)+'" cy="160" r="3" fill="#A8946C"/><circle cx="'+(d.pv-8)+'" cy="163" r="2.4" fill="#A8946C"/>';
+        else h+='<g transform="rotate('+f1(d.ang)+' '+d.pv+' '+GY+')"><path d="'+d.p+'" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.6"/></g>';
+        if(!d.fallen&&wl>.12){var ay=GY-12,xe=d.face(ay)-3,len=8+wl*30,xs=Math.max(d.L+3,xe-len),sw=2+wl*4;
+          h+='<path d="M'+f1(xs)+' '+ay+'H'+f1(xe-7)+'" stroke="#DB2E27" stroke-width="'+f1(sw)+'" stroke-linecap="round"/><path d="M'+f1(xe-9)+' '+(ay-7)+'L'+f1(xe)+' '+ay+'L'+f1(xe-9)+' '+(ay+7)+'Z" fill="#DB2E27"/>'}
+        if(!d.fallen&&!done&&!hd){hd=true;var mx=(d.L+d.face(wy))/2;
+          h+='<circle cx="'+f1(mx)+'" cy="'+f1(wy)+'" r="16" fill="#fff" fill-opacity=".35" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M'+f1(mx)+' '+f1(wy+7)+'V'+f1(wy-7)+'M'+f1(mx-5)+' '+f1(wy-2)+'L'+f1(mx)+' '+f1(wy-7)+'L'+f1(mx+5)+' '+f1(wy-2)+'" stroke="#DB2E27" stroke-width="2.2" fill="none" stroke-linecap="round"/>'}
+        if(d.fallen)h+='<text x="'+d.x+'" y="56" font-size="15" font-weight="700" fill="#DB2E27" text-anchor="middle">倒れた</text>';
+        if(done&&j===2)h+='<text x="'+d.x+'" y="56" font-size="15" font-weight="700" fill="#3F6B2E" text-anchor="middle">成功</text>';
+        h+='<text x="'+d.x+'" y="184" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">'+d.n+'</text>'});
+      pg.innerHTML=h;bar.style.width=(done?100:lvl*90)+'%'}
+    draw();
+    function fall(d){d.fallen=true;d.wl=lvl;
+      anim(function(dt){d.ang=Math.min(16,d.ang+dt*40);d.wl=Math.max(0,d.wl-dt*.8);if(d.ang>=16)d.gone=true;draw();if(d.gone&&d.wl<=0)return false})}
+    function check(){if(done)return;
+      D.forEach(function(d){if(!d.fallen&&lvl>=d.f){fall(d);fellAt=Date.now();say(msg,d.w)}});
+      if(lvl>=.97&&D[0].fallen&&D[1].fallen){done=true;hold=false;draw();
+        wait(function(){lvDone(area,i,l,msg,'水が満たされても、<b>上は細くて下は広い</b>形をしたダムだけが残って立っている！下部が最も広く、水が及ぼす最大の力にも耐えられる構造になっているのだ。')},700);return}
+      draw()}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){hold=true;sy=p.y;sl=lvl;return}
+      if(t==='move'&&hold){lvl=clamp(sl+(sy-p.y)/(GY-TOP),.1,1);check();return}
+      if(t==='up'&&hold){hold=false;if(done)return;
+        if(lvl<sl-.02)say(msg,'<b>上</b>にドラッグすると、水の量が増えるのです。',1);
+        else if(!D[0].fallen)say(msg,'水の深さがまだ十分ではありません。<b>水面</b>を長押しした状態で、さらに上に引っ張ってください。',1);
+        else if(lvl<.97&&Date.now()-fellAt>3000)say(msg,'まだ満杯ではありません。もう少し上に引っ張って、水を最大限まで入れてください。')}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','三つのダムの前にある水の面高さを、上下のキーを使って調節する');
+    svg.addEventListener('keydown',function(e){if(done)return;
+      if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();lvl=clamp(lvl+(e.key==='ArrowUp'?.05:-.05),.1,1);check()}});
+    later(function(){if(!done&&lvl<.2)say(msg,'水面にある<b>赤い丸</b>を長押しして、上に引っ張ってください。')},7000);
+  },
+
+  /* 第 3 關：上下拖水車，落差越大轉越快，讓 3 盞燈都亮（不能比下流低）；再看渇水時落差變小 */
+  head:function(area,i,l){
+    var WS=34,RV=160,ty=112,ang=0,hold=false,ok=false,done=false,lowMode=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0F4"><rect x="-400" y="172" width="1200" height="60" fill="'+ROCK+'"/>'+
+      '<path d="M150 20H720V172H-400V140L124 140L150 20Z" fill="'+ROCK+'"/><g id="wg"></g>'+
+      '<path d="M124 140L150 20H160L176 172" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.4"/>'+
+      '<rect x="230" y="'+RV+'" width="500" height="12" fill="'+RIVER+'"/><text x="282" y="186" font-size="13" font-weight="700" fill="#2E5A7A" text-anchor="middle">下流</text>'+
+      '<text x="60" y="20" font-size="13" font-weight="700" fill="#2E5A7A" text-anchor="middle" id="wl">ダム</text><g id="hg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wg=svg.querySelector('#wg'),hg=svg.querySelector('#hg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function lit(){var hd=ty-WS;return hd>=100?3:hd>=76?2:hd>=52?1:0}
+    function draw(){
+      wg.innerHTML='<path d="M-400 '+WS+'H'+f1(150-(WS-20)*26/120)+'L124 140H-400Z" fill="'+WATER+'"/>';
+      var n=lit(),low=ty>RV-3,h='';
+      // 水管：ダム底部 → 山裡 → 水車 → 溪
+      h+='<path d="M118 132H210V'+f1(ty)+'" stroke="'+WATER2+'" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M210 '+f1(ty)+'H232V'+RV+'" stroke="'+(low?'#DB2E27':WATER2)+'" stroke-width="6" fill="none" opacity=".8"/>';
+      // 落差
+      h+='<path d="M190 '+WS+'V'+f1(ty)+'" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/><path d="M184 '+WS+'H196M184 '+f1(ty)+'H196" stroke="#DB2E27" stroke-width="2"/><text x="182" y="'+f1((WS+ty)/2+5)+'" font-size="14" font-weight="700" fill="#DB2E27" text-anchor="end" stroke="#E6F0F4" stroke-width="3" paint-order="stroke">落差</text>';
+      h+='<path d="M90 '+WS+'H150" stroke="#DB2E27" stroke-width="1.2" stroke-dasharray="2 3"/>';
+      h+=wheel(210,ty,15,ang);
+      if(!hold&&!ok)h+='<circle cx="210" cy="'+f1(ty)+'" r="24" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/>';
+      if(low)h+='<text x="262" y="'+f1(ty-4)+'" font-size="13" font-weight="700" fill="#DB2E27" text-anchor="middle" stroke="#E6F0F4" stroke-width="3" paint-order="stroke">低すぎ</text>';
+      for(var k=0;k<3;k++)h+=lamp(250+k*25,60,k<n);
+      h+='<text x="275" y="40" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle">電灯</text>';
+      hg.innerHTML=h;bar.style.width=(done?100:ok?70:lit()/3*50)+'%'}
+    anim(function(dt){ang+=dt*(ty-WS)*4;draw()});
+    function check(){if(ok)return;
+      if(ty>RV-3){say(msg,'低すぎます！水車の位置は下流の小川よりも低いため、使われた水は<b>外に流れ出せない</b>のです。もう少し上に移動させてください。',1);return}
+      if(lit()<3){say(msg,'今ついた電灯は '+lit()+' 個。水車をもう少し<b>下げる</b>と落差が大きくなるよ。',1);return}
+      ok=true;draw();say(msg,'3つのランプがすべて点いた！落差が大きいため、水が下に向かって流れる力が強く、水車は非常に速く回転する。<br>では、そのダムの水が減少したときはどうなるのでしょうか？');
+      var b=bigBtn(area,'渇水時を<br>見る');b.addEventListener('click',function(){if(lowMode)return;lowMode=true;b.disabled=true;
+        var t0=0;anim(function(dt){t0+=dt;WS=34+Math.min(1,t0/1.4)*42;if(t0>=1.4){WS=76;wait(function(){done=true;b.remove();draw();lvDone(area,i,l,msg,'水の少ない季節は水面が下がり、落差も小さくなるよ。今ついている電灯は '+lit()+' 個。水車の回転が遅くなったね。')},500);return false}})})}
+    drag(svg,function(t,p){if(ok)return;
+      if(t==='down'){if(dist(p,{x:210,y:ty})<30){hold=true;return}say(msg,'山の中にある<b>水車</b>（赤い点線で囲んである部分）を長押しして、上下にドラッグしてください。',1);return}
+      if(t==='move'&&hold){ty=clamp(p.y,96,170);return}
+      if(t==='up'&&hold){hold=false;wait(check,300)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','上下キーで水車を動かす。Enterキーで電灯を確かめる。');
+    svg.addEventListener('keydown',function(e){if(ok)return;
+      if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();ty=clamp(ty+(e.key==='ArrowUp'?-4:4),96,170)}
+      else if(e.key==='Enter'||e.key===' '){e.preventDefault();check()}});
+    later(function(){if(!ok&&!hold&&ty<130)say(msg,'<b>水車</b>を長押しして<b>下</b>に引っ張ってみて、落差とライトの様子を確認してください。')},7000);
+  },
+
+  /* 第 4 關：雲帶來幾目盛り，按住出口放水空出一樣多的格子，再按「雨を降らす」看看（玩 2 次） */
+  room:function(area,i,l){
+    var R=[{st:9,rain:3},{st:10,rain:5}],r=0,lv=9,hold=false,busy=false,done=false,over=0;
+    var X0=30,X1=188,YB=160,BH=12;
+    function yOf(v){return YB-v*BH}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0F4"><rect x="-400" y="160" width="1200" height="60" fill="'+MTN+'"/>'+
+      '<path d="M-400 28H'+X0+'V'+YB+'H-400Z" fill="'+MTN+'"/><rect x="'+X1+'" y="'+yOf(10)+'" width="18" height="'+(BH*10)+'" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.4"/>'+
+      '<rect x="206" y="'+(YB+2)+'" width="520" height="12" fill="'+RIVER+'"/><text x="262" y="186" font-size="13" font-weight="700" fill="#2E5A7A" text-anchor="middle">下流</text>'+
+      '<text x="197" y="'+(yOf(10)-6)+'" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle">洪水吐き</text>'+
+      '<g id="wg"></g><g id="cg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wg=svg.querySelector('#wg'),cg=svg.querySelector('#cg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var VX=197,VY=146;
+    function draw(){var h='<rect x="'+X0+'" y="'+f1(yOf(Math.min(lv,10)))+'" width="'+(X1-X0)+'" height="'+f1(Math.min(lv,10)*BH)+'" fill="'+WATER+'"/>';
+      for(var k=1;k<10;k++)h+='<path d="M'+X0+' '+yOf(k)+'H'+X1+'" stroke="'+(k<lv-.01?'#fff':'#9AAABB')+'" stroke-width="1.2" stroke-dasharray="3 3"/>';
+      h+='<rect x="'+X0+'" y="'+yOf(10)+'" width="'+(X1-X0)+'" height="'+(BH*10)+'" fill="none" stroke="#5A6A7A" stroke-width="1.6"/>';
+      if(over>0)h+='<path d="M196 '+yOf(10)+'Q214 '+(yOf(10)+20)+' 212 '+YB+'" stroke="'+WATER2+'" stroke-width="'+(4+over*3)+'" fill="none" opacity=".85"/>';
+      if(hold)h+='<path d="M'+(VX+6)+' '+VY+'Q222 '+(VY+4)+' 228 '+(YB+6)+'" stroke="'+WATER2+'" stroke-width="6" fill="none"/>';
+      h+='<circle cx="'+VX+'" cy="'+VY+'" r="10" fill="#6A7A8A" stroke="#fff" stroke-width="2"/><path d="M'+(VX-6)+' '+VY+'H'+(VX+6)+'M'+VX+' '+(VY-6)+'V'+(VY+6)+'" stroke="#fff" stroke-width="2"/>';
+      if(!busy&&!done)h+='<circle cx="'+VX+'" cy="'+VY+'" r="22" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/>';
+      h+='<text x="'+(VX-30)+'" y="'+(VY+4)+'" font-size="13" font-weight="700" fill="#2A2020" text-anchor="end" stroke="'+WATER+'" stroke-width="3" paint-order="stroke">出口</text>';
+      wg.innerHTML=h;
+      var q=R[Math.min(r,1)],c=cloud(262,38,1.1,'#E8ECF0');
+      for(var k=0;k<q.rain;k++)c+='<rect x="250" y="'+(58+k*BH)+'" width="24" height="'+(BH-2)+'" rx="2" fill="'+WATER2+'" opacity=".75"/>';
+      c+='<text x="262" y="42" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">'+q.rain+' 目盛り</text>';
+      cg.innerHTML=done?'':c;bar.style.width=(done?100:r/2*90)+'%'}
+    lv=R[0].st;draw();
+    anim(function(dt){if(hold&&!busy){lv=Math.max(0,lv-dt/.45);draw()}});
+    var rb=bigBtn(area,'雨を降らす');rb.addEventListener('click',rainNow);
+    function rainNow(){if(busy||done)return;hold=false;lv=Math.round(lv);var q=R[r],end=lv+q.rain,t0=0,base=lv;busy=true;rb.disabled=true;
+      anim(function(dt){t0+=dt;var v=base+Math.min(1,t0/1.6)*q.rain;lv=v;over=v>10?(v-10):0;draw();if(t0<1.6)return;
+        wait(function(){
+          if(end>10){say(msg,'空きすぎて水が溢れ出してしまい、<b>洪水吐き</b>を通して流すしかなくなりました。その結果、下流の小川の水量が急激に増えました。もう一度試してみましょう：もう少し多く流してみましょう。',1);reset()}
+          else if(end<10){say(msg,'水がまだたくさん余っている。雨が止んでもダムはまだ満杯になっていない。先に放出した水はもう必要ない（ジェスチャーで示す）。もう一度試してみよう：もう少し少なく放出してみよう。',1);reset()}
+          else{r++;over=0;if(r>=2){done=true;rb.remove();busy=false;draw();lvDone(area,i,l,msg,'ちょうどいい量でいっぱいになりました！');return}
+            say(msg,'ちょうどいい量でいっぱいになりました！もうすぐもっと激しい雨が降ってくるようです。雲がどれだけ雨をもたらすか、見てみましょう。');wait(function(){lv=R[r].st;busy=false;rb.disabled=false;draw()},1400)}},600);
+        return false})}
+    function reset(){wait(function(){lv=R[r].st;over=0;busy=false;rb.disabled=false;draw()},1600)}
+    drag(svg,function(t,p){if(busy||done)return;
+      if(t==='down'){if(dist(p,{x:VX,y:VY})<30){hold=true;draw();return}say(msg,'堤体の下にある<b>放水口</b>（赤い点線で囲まれた部分）を長押しして水を放出してください。',1);return}
+      if(t==='up'&&hold){hold=false;lv=Math.round(lv);draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','ダムの放水口を押して、1段分の水を流し出す');
+    svg.addEventListener('keydown',function(e){if(busy||done)return;if(e.key==='ArrowDown'){e.preventDefault();lv=Math.max(0,Math.round(lv)-1);draw()}});
+    later(function(){if(!r&&lv>=R[0].st&&!busy)say(msg,'雲によって<b>3段階</b>の降雨がもたらされます。現在、ダムにはまだ1段階分の空きスペースがありますが、さらに2段階分を空けるためには、<b>放水口</b>を長押しして水面が2段階下がるのを確認した後に手を離してください。')},8000);
+  },
+
+  /* 第 5 關：泥水沉在水底流向堤体，點對出口（底下的排砂トンネル）排出去，水變清再關起來 */
+  silt:function(area,i,l){
+    var O=[{y:46,n:'洪水吐き'},{y:100,n:'取水口'},{y:150,n:'排砂口'}],OX=216,front=-60,mud=1,open=false,clear=0,done=false,arrived=false,flowT=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0F4"><rect x="-400" y="168" width="1200" height="60" fill="#B8A07A"/>'+
+      '<path d="M-400 36H230L230 168H-400Z" fill="'+WATER+'"/><path d="M-400 162Q0 156 230 160V168H-400Z" fill="'+MUD+'"/>'+
+      '<path d="M228 168L238 30H254L304 168Z" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.4"/>'+
+      '<g id="mg"></g><g id="og"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),mg=svg.querySelector('#mg'),og=svg.querySelector('#og');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function mix(a){var c1=[168,134,90],c2=[94,158,192];return 'rgb('+c1.map(function(v,k){return Math.round(v*a+c2[k]*(1-a))}).join(',')+')'}
+    function draw(){
+      var h='';if(mud>0.02)h+='<path d="M-400 '+f1(168-34*mud)+'Q'+f1(front-40)+' '+f1(168-30*mud)+' '+f1(front)+' '+f1(168-10*mud)+'V168H-400Z" fill="'+MUD+'" opacity=".85"/>';
+      if(open){h+='<path d="M236 154Q270 156 300 170Q320 178 330 176" stroke="'+mix(mud)+'" stroke-width="9" fill="none" stroke-linecap="round"/>'}
+      mg.innerHTML=h;h='';
+      O.forEach(function(o,j){var on=open&&j===2;
+        h+='<circle cx="'+OX+'" cy="'+o.y+'" r="11" fill="'+(on?'#3A3A40':'#6A7A8A')+'" stroke="#fff" stroke-width="2"/>';
+        if(!done)h+='<circle cx="'+OX+'" cy="'+o.y+'" r="20" fill="none" stroke="'+(on?'#DB2E27':'#fff')+'" stroke-width="2" stroke-dasharray="4 3"/>';
+        h+='<text x="'+(OX-26)+'" y="'+(o.y+5)+'" font-size="14" font-weight="700" fill="#2A2020" text-anchor="end" stroke="'+WATER+'" stroke-width="3" paint-order="stroke">'+o.n+(on?'開':'')+'</text>'});
+      og.innerHTML=h;bar.style.width=(done?100:open?60:arrived?30:10)+'%'}
+    draw();
+    anim(function(dt){if(!arrived){front+=dt*80;if(front>=228){front=228;arrived=true;say(msg,'泥水が堤体の前まで流れてきて、<b>水底</b>に沈んでしまいました。出口を一つ開けてみましょう。')}}
+      if(open){flowT+=dt;mud=Math.max(0,mud-dt/3.2);if(mud===0){clear+=dt;if(clear>4&&clear-dt<=4)say(msg,'流れ出てきた水はもう澄んでいます。<b>排砂トンネルの入口</b>を閉じてください。')}}
+      draw()});
+    function pick(j){if(done)return;
+      if(!arrived){say(msg,'泥水がまだ堤体の前に流れてこない、ちょっと待ってください。',1);return}
+      if(open){if(j!==2)return;
+        if(mud>0.12){say(msg,'流れ出てくるのはやはり<b>泥水</b>だ。もう少し待って、水が澄んでくるのを待とう。',1);return}
+        open=false;done=true;draw();lvDone(area,i,l,msg,'閉じられた！泥は排出され、清水だけがダムの中に残る。');return}
+      if(j===0){say(msg,'一番上を開けると、流れ出てくるのは<b>清水</b>で、泥はまだ底に沈んでいます。別のものに取り替えましょう。',1);return}
+      if(j===1){say(msg,'これは<b>発電用の取水口</b>です。泥水はそれよりも低い場所にあり、以前は泥砂がそれよりも高く積もっていました。別のものにしましょう。',1);return}
+      open=true;draw();say(msg,'開いた！泥水が水底にある<b>排砂トンネル</b>から堤体の下流に流れ出した。流れ出てくる水の色を見ていると…。')}
+    drag(svg,function(t,p){if(t!=='down'||done)return;var j=-1,bd=26;O.forEach(function(o,m){var d=dist(p,{x:OX,y:o.y});if(d<bd){bd=d;j=m}});
+      if(j<0){say(msg,'堤体の前にある<b>出口</b>（白い点線で囲まれている）を目印にしてください。',1);return}pick(j)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','堤体の前方にある3つの出口のうち、1、2、3のいずれか1つを選んでください。');
+    svg.addEventListener('keydown',function(e){var n='123'.indexOf(e.key);if(n>=0){e.preventDefault();pick(n)}});
+    later(function(){if(arrived&&!open&&!done)say(msg,'泥水はどこに沈んでいるのでしょうか？<b>一番下</b>にある出口をタップしてください。')},9000);
+  },
+
+  /* 第 6 關：從上面看山，拖隧道的 2 個轉彎點，讓新隧道繞開もろい岩，從東口接到西口 */
+  bend:function(area,i,l){
+    var E={x:276,y:128},W={x:44,y:128},B=[{x:198,y:128},{x:122,y:128}],RK=[{x:160,y:114,r:26},{x:234,y:172,r:15},{x:88,y:98,r:16},{x:240,y:139,r:14}],hold=-1,done=false,sel=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+LAND+'"><rect x="-400" y="170" width="1200" height="60" fill="'+LAND+'"/>'+
+      '<path d="M30 36Q160 18 290 40Q312 110 290 182Q160 196 30 182Q8 110 30 36Z" fill="'+MTN2+'" opacity=".6"/>'+
+      '<path d="M44 66H276" stroke="#8A8A90" stroke-width="7" stroke-linecap="round"/><text x="160" y="56" font-size="13" font-weight="700" fill="#4A4A50" text-anchor="middle">旧トンネル（1920年計画）</text>'+
+      RK.map(function(k){return '<path d="M'+(k.x-k.r)+' '+k.y+'Q'+(k.x-k.r)+' '+(k.y-k.r)+' '+k.x+' '+(k.y-k.r*.9)+'Q'+(k.x+k.r*1.1)+' '+(k.y-k.r)+' '+(k.x+k.r)+' '+(k.y+k.r*.1)+'Q'+(k.x+k.r*.8)+' '+(k.y+k.r)+' '+k.x+' '+(k.y+k.r)+'Q'+(k.x-k.r*1.05)+' '+(k.y+k.r*.9)+' '+(k.x-k.r)+' '+k.y+'Z" fill="#9A9A9E" stroke="#6A6A70" stroke-width="1.4"/>'}).join('')+
+      '<text x="160" y="119" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">もろい岩</text>'+
+      portal(E.x,E.y,.8)+portal(W.x,W.y,.8)+'<text x="'+E.x+'" y="'+(E.y-18)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">東口</text><text x="'+W.x+'" y="'+(W.y-18)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">西口</text>'+
+      '<text x="60" y="160" font-size="13" fill="#5A4E48" text-anchor="middle">烏山頭へ</text><text x="292" y="153" font-size="13" fill="#5A4E48" text-anchor="middle">曽文</text><text x="292" y="168" font-size="13" fill="#5A4E48" text-anchor="middle">ダムから</text><g id="tg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tg=svg.querySelector('#tg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function pts(){return [E,B[0],B[1],W]}
+    function bad(a,b){return RK.some(function(k){return segP(k,a,b).d<k.r+4})}
+    function draw(fill){var P=pts(),h='',nb=0;
+      for(var k=0;k<3;k++){var x=bad(P[k],P[k+1]);if(x)nb++;
+        h+='<path d="M'+f1(P[k].x)+' '+f1(P[k].y)+'L'+f1(P[k+1].x)+' '+f1(P[k+1].y)+'" stroke="'+(x?'#DB2E27':'#6C2024')+'" stroke-width="6" stroke-linecap="round"/>';
+        if(fill)h+='<path d="M'+f1(P[k].x)+' '+f1(P[k].y)+'L'+f1(P[k+1].x)+' '+f1(P[k+1].y)+'" stroke="'+WATER2+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 5"/>'}
+      B.forEach(function(b,j){h+='<circle cx="'+f1(b.x)+'" cy="'+f1(b.y)+'" r="9" fill="#fff" stroke="#6C2024" stroke-width="2.4"/>';
+        if(!done)h+='<circle cx="'+f1(b.x)+'" cy="'+f1(b.y)+'" r="20" fill="none" stroke="'+(sel===j?'#DB2E27':'#BD9558')+'" stroke-width="2" stroke-dasharray="4 3"/>'});
+      tg.innerHTML=h;bar.style.width=(done?100:(3-nb)/3*80)+'%';return nb}
+    draw();
+    function check(){var nb=draw();if(done)return;
+      if(nb){say(msg,'まだ岩に当たる所が'+nb+'か所あるよ。<b>曲がり角</b>を動かして赤い部分を岩から離そう。',1);return}
+      done=true;draw();var t0=0;anim(function(dt){t0+=dt;draw(true);if(t0>1.2)return false});
+      wait(function(){lvDone(area,i,l,msg,'迂回している！水は東側の入口から新しいトンネルに流れ込み、西側の出口から流れ出ていく。')},900)}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var j=-1,bd=28;B.forEach(function(b,m){var d=dist(p,b);if(d<bd){bd=d;j=m}});if(j>=0){hold=j;sel=j;return}say(msg,'トンネル上の<b>曲がり角</b>（金色の点線で囲まれた部分）を長押ししてドラッグしてください。',1);return}
+      if(t==='move'&&hold>=0){B[hold].x=clamp(p.x,62,254);B[hold].y=clamp(p.y,80,176);draw();return}
+      if(t==='up'&&hold>=0){hold=-1;wait(check,250)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','スペースで曲がり角を切り替え、矢印キーで移動。Enterキーでトンネルのつながりを確かめる。');
+    svg.addEventListener('keydown',function(e){if(done)return;var b=B[sel],m={ArrowUp:[0,-6],ArrowDown:[0,6],ArrowLeft:[-6,0],ArrowRight:[6,0]}[e.key];
+      if(m){e.preventDefault();b.x=clamp(b.x+m[0],62,254);b.y=clamp(b.y+m[1],80,176);draw()}
+      else if(e.key===' '){e.preventDefault();sel=1-sel;draw()}
+      else if(e.key==='Enter'){e.preventDefault();check()}});
+    later(function(){if(!done)say(msg,'一つは<b>上</b>に、もう一つは<b>下</b>に移動してみてください。')},9000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

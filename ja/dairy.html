@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>牛乳ミッション · 柳営・八翁</title>
+<meta name="description" content="八翁の牧場で一日体験。乳牛を集めて草を寄せ、暑さをやわらげよう。乳牛の一年やふんの再利用を学び、子牛にミルクをあげよう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/dairy.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/dairy.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/dairy.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/dairy.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/dairy.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/dairy.html">
+<meta property="og:title" content="牛乳ミッション · 柳営・八翁">
+<meta property="og:description" content="八翁の牧場で一日体験。乳牛を集めて草を寄せ、暑さをやわらげよう。乳牛の一年やふんの再利用を学び、子牛にミルクをあげよう。">
+<meta property="og:image" content="https://tainanyo.tw/img/dairy.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="牛乳ミッション · 柳営・八翁">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"牛乳ミッション","url":"https://tainanyo.tw/ja/dairy.html","description":"八翁の牧場で一日体験。乳牛を集めて草を寄せ、暑さをやわらげよう。乳牛の一年やふんの再利用を学び、子牛にミルクをあげよう。","inLanguage":"ja","image":"https://tainanyo.tw/img/dairy.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/dairy.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"柳營（臺南市柳營區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"柳營區"},"geo":{"@type":"GeoCoordinates","latitude":23.2712,"longitude":120.3018}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>牛乳ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="柳営・八翁のイラスト地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="冬と夏を切り替える"><button type="button" data-era="now" aria-pressed="true">冬</button><button type="button" data-era="past" aria-pressed="false">夏</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var GRASS='#A8C878',GRASS2='#7FA858',LAND='#D8DCB0',SOIL='#C8B48C',BARN='#E8D8B8',ROOF='#B85A3A',LEAF='#5E9A48';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// ホルスタイン（從旁邊看）：dir 1 頭朝右、-1 頭朝左；o.wet 淋濕、o.pant 喘氣、o.calf 子牛
+function cowS(x,y,s,dir,o){o=o||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-24 -20Q-30 -6 -26 0" stroke="#3A3434" stroke-width="2" fill="none"/>';
+  h+='<g stroke="#3A3434" stroke-width="5" stroke-linecap="round"><path d="M-16 -10V0M-8 -10V0M12 -10V0M19 -10V0"/></g>';
+  h+='<ellipse cx="0" cy="-22" rx="25" ry="13" fill="#FBFBF6" stroke="#3A3434" stroke-width="1.4"/>';
+  h+='<path d="M-14 -33Q-4 -30 -6 -22Q-12 -16 -20 -22Q-22 -30 -14 -33Z" fill="#2A2626"/><path d="M6 -34Q16 -32 14 -24Q8 -20 3 -26Z" fill="#2A2626"/><path d="M-2 -14Q6 -18 10 -12Q4 -9 -2 -14Z" fill="#2A2626"/>';
+  if(!o.calf)h+='<ellipse cx="-6" cy="-9" rx="7" ry="4" fill="#F2A8B0" stroke="#C8707A" stroke-width="1"/>';
+  h+='<path d="M22 -30L36 -36Q42 -30 40 -22L30 -18Z" fill="#FBFBF6" stroke="#3A3434" stroke-width="1.4"/><ellipse cx="40" cy="-22" rx="5" ry="4" fill="#F2B8BE"/><circle cx="33" cy="-30" r="1.6" fill="#2A2020"/><path d="M28 -34l-6 -4" stroke="#3A3434" stroke-width="2.4" stroke-linecap="round"/>';
+  if(o.wet)h+='<g fill="#5AA0D0">'+[[-12,-36],[2,-38],[14,-36],[-4,-30]].map(function(q){return '<path d="M'+q[0]+' '+q[1]+'q-2 4 0 5q2 -1 0 -5Z"/>'}).join('')+'</g>';
+  if(o.pant)h+='<path d="M44 -20q4 2 8 0M44 -16q4 2 8 0" stroke="#DB2E27" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+  return h+'</g>'}
+// ホルスタイン（從上面看）：ang 頭朝的角度
+function cowT(x,y,ang,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(ang)+') scale('+f1(s||1)+')"><ellipse rx="15" ry="9" fill="#FBFBF6" stroke="#3A3434" stroke-width="1.3"/><path d="M-8 -7Q-2 -4 -4 2Q-10 4 -12 -2Z" fill="#2A2626"/><path d="M4 2Q10 0 9 7Q4 9 2 5Z" fill="#2A2626"/><ellipse cx="17" rx="5.5" ry="4.5" fill="#FBFBF6" stroke="#3A3434" stroke-width="1.2"/><circle cx="21" cy="0" r="2.2" fill="#F2B8BE"/><path d="M15 -4l-2 -4M15 4l-2 4" stroke="#3A3434" stroke-width="1.6"/></g>'}
+// 牛舎（從旁邊看）
+function barn(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-26" y="-24" width="52" height="24" fill="'+BARN+'" stroke="#9A8460" stroke-width="1.4"/><path d="M-32 -22L0 -40L32 -22Z" fill="'+ROOF+'"/><rect x="-8" y="-14" width="16" height="14" fill="#8A6A4A"/></g>'}
+// 一叢ネピアグラス
+function napier(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')" stroke="'+LEAF+'" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M0 0Q-2 -20 -10 -30M0 0Q0 -22 2 -34M0 0Q3 -18 12 -28M0 0Q-6 -10 -16 -14M0 0Q6 -10 16 -12"/></g>'}
+var ICON={
+  cow:'<ellipse cx="-2" cy="2" rx="8" ry="5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M6 -1l5 -3v6l-4 2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M-6 7v4M2 7v4" stroke="#fff" stroke-width="1.8"/><circle cx="-4" cy="1" r="1.6" fill="#fff"/>',
+  robot:'<circle r="8" fill="none" stroke="#fff" stroke-width="2"/><path d="M-11 -10H11" stroke="#fff" stroke-width="2"/><path d="M-6 -12l3 4M0 -12v4M6 -12l-3 4" stroke="#fff" stroke-width="1.4"/><circle cx="-3" cy="0" r="1.4" fill="#fff"/><circle cx="3" cy="0" r="1.4" fill="#fff"/>',
+  fan:'<circle r="2.4" fill="#fff"/><path d="M0 -2Q-2 -10 4 -10Q6 -5 0 -2ZM2 1Q10 0 9 6Q4 7 2 1ZM-2 1Q-6 8 -10 4Q-8 0 -2 1Z" fill="#fff"/><circle r="11" fill="none" stroke="#fff" stroke-width="1.6"/>',
+  calf:'<path d="M-10 6V-2Q-10 -6 -4 -6H6V6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M-10 -1H6" stroke="#fff" stroke-width="1.4"/><path d="M-2 -6V-10H4V-6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M10 -2l-4 2" stroke="#fff" stroke-width="1.8"/>',
+  loop:'<path d="M-8 -6A10 10 0 0 1 9 -3M8 6A10 10 0 0 1 -9 3" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 -3l1 -5M9 -3l-5 -1M-9 3l-1 5M-9 3l5 1" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  bottle:'<rect x="-5" y="-4" width="10" height="14" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M-3 -4V-7H3V-4M0 -7V-11" stroke="#fff" stroke-width="2"/><path d="M-5 3H5" stroke="#fff" stroke-width="1.4"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0E0" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="168" width="1200" height="60" fill="'+GRASS2+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#E6F0E0" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#E6F0E0" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：柳営区八翁一帶。中間是牧場的牧場和牛舎，四周是種ネピアグラス的田；北邊有舊糖鐵和八老爺駅（乳牛の家）；東邊是家畜ふん尿リサイクルセンター。
+// 「冬」天氣涼，牛在外面吃草（地圖一開始的樣子）；「夏」太陽大，牛躲在牛舎裡吹扇風機
+var STOPS=[{lv:1,n:'牧場',x:180,y:400,k:'cow'},{lv:2,n:'牛舎',x:330,y:300,k:'robot'},{lv:3,n:'搾乳待ち',x:480,y:390,k:'fan'},{lv:4,n:'子牛',x:620,y:300,k:'calf'},{lv:5,n:'処理場',x:640,y:470,k:'tank'},{lv:6,n:'八老爺駅',x:330,y:150,k:'station'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='cow')return t+cowS(0,16,.9,1)+'</g>';
+  if(s.k==='robot')return t+barn(0,16,.9)+'</g>';
+  if(s.k==='fan')return t+'<circle r="16" fill="#E8EEF0" stroke="#5A6A74" stroke-width="2"/><path d="M0 -2Q-3 -14 6 -14Q8 -6 0 -2ZM2 1Q14 0 12 8Q5 9 2 1ZM-2 1Q-8 11 -14 5Q-11 0 -2 1Z" fill="#5A8AB0"/></g>';
+  if(s.k==='calf')return t+cowS(0,16,.7,-1,{calf:true})+'</g>';
+  if(s.k==='tank')return t+'<path d="M-30 14V-2Q-30 -16 -16 -16Q-2 -16 -2 -2V14Z" fill="#9AB0A0" stroke="#5A7464" stroke-width="1.6"/><path d="M2 14V-6Q2 -22 18 -22Q32 -22 32 -6V14Z" fill="#9AB0A0" stroke="#5A7464" stroke-width="1.6"/></g>';
+  return t+'<rect x="-24" y="-6" width="48" height="20" fill="#C89A64" stroke="#8A6040" stroke-width="1.6"/><path d="M-30 -4L0 -20L30 -4Z" fill="#6A4A34"/><rect x="-6" y="2" width="12" height="12" fill="#5A3A28"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>',R=rnd(5);
+  // ネピアグラス畑
+  [[-60,500],[60,560],[420,560],[740,600],[760,200],[-80,180]].forEach(function(q){h+='<rect x="'+q[0]+'" y="'+q[1]+'" width="200" height="110" fill="'+GRASS+'" stroke="'+GRASS2+'" stroke-width="2"/>';for(var k=0;k<5;k++)h+='<path d="M'+(q[0]+10)+' '+(q[1]+12+k*22)+'H'+(q[0]+190)+'" stroke="'+GRASS2+'" stroke-width="3" stroke-dasharray="6 6"/>'});
+  // 舊糖鐵（五分車）
+  h+='<path d="M-400 150H1200" stroke="#7A6A5A" stroke-width="6"/><path d="M-400 150H1200" stroke="#E8D8B8" stroke-width="2" stroke-dasharray="4 8"/>';
+  // 路
+  h+='<path d="M-400 240H1200" stroke="#F8F2E4" stroke-width="12"/><path d="M420 -300V900" stroke="#F8F2E4" stroke-width="10"/>';
+  // 牧場和牛舎
+  [[200,320],[260,350],[380,330],[520,300],[560,350],[300,440],[560,420]].forEach(function(q){h+=barn(q[0],q[1],1.1)});
+  // 冬：牛在外面吃草
+  h+='<g id="now">'+[[120,430],[230,470],[400,410],[650,330],[720,380]].map(function(q,k){return cowS(q[0],q[1],.8,k%2?-1:1)}).join('')+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">冬・涼しく牛乳が一番多い</text></g>';
+  // 夏：大太陽，牛躲在牛舎
+  h+='<g id="past"><circle cx="700" cy="80" r="40" fill="#F5B840" opacity=".85"/><g stroke="#F5B840" stroke-width="5" stroke-linecap="round"><path d="M700 20V4M760 80H776M742 38l10 -10M658 38l-10 -10"/></g>'+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">夏・暑く牛乳が減る</text></g>';
+  h+='<path d="M180 400Q260 330 330 300Q420 330 480 390Q560 330 620 300Q680 400 640 470Q480 260 330 150" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('八翁',120,300,28,'#6C2024');
+  h+=T('柳営区',120,320,14,'#8A7A70');
+  h+=T('ネピアグラス畑',520,600,14,'#3F5A2A',GRASS);
+  h+=T('糖鐵（五分車）',600,140,14,'#5A4A3A');
+  h+='<g transform="translate(760 80)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+=T('イメージ図です（実際の縮尺ではありません）',420,640,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'牛乳ミッション',h:'柳営の八翁',
+   html:'<p>台南の<b>柳営</b>は、「<b>牛乳の里</b>」として知られています。<b>八翁</b>にあるこの牧場では、約<b>8,000頭から1万頭</b>の乳牛が飼育されており、台湾における重要な新鮮な牛乳の産地となっています。</p><p>乳牛は<b>暑さを嫌う</b>ため、天気が涼しい<b><ruby>冬<rt>ふゆ</rt></ruby></b>に最も多くの乳を産みます。</p><p class="task">牧場のお兄さんと一日過ごそう。牛を集め、草を寄せて牛を涼しくし、子牛にミルクをあげるよ。ステージをクリアするたびにスタンプがもらえるよ！</p>',
+   after:'<p class="note">地図の右上角で<b>冬／夏</b>を切り替えることができ、乳牛がこれら二つの季節においてどのように見えるかを確認できます。<br>牧場で牛を見に行くときは、牛の真後ろに立たないでください。また、突然大声で叫んで牛を驚かせてはいけません。動物に触れた後は、必ず手を洗ってください。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・牧場',h:'ニュージーランドから来た牛',
+   html:'<p><b>1974年</b>、八翁の牧場は<b>ニュージーランド</b>から<b>240頭</b>の乳牛を購入し、<b>40世帯</b>の農家に分け与えました。1世帯あたり6頭ずつが配られたのです。こうして八翁の地は乳牛を飼育する場所となったのです。</p><p>その後、牛を飼育する家庭が次第に増えていき、八翁はかつて<b>台湾で最大</b>の酪農専門地域でした。</p><p class="note">おうちの方へ：農業部発行の『農政と農情』第177号、2007年号に掲載された「八翁鮮乳が東山コーヒーと出会う」によると、1974年に当該地域の牧場がニュージーランドから240頭の乳牛を輸入し、40世帯の農家に配布したとされています。酪農家の数は95軒に増加し、各軒で120頭以上の牛を飼育しており、これは台湾で最大の酪農専門地域です。TVBSニュース、2025年9月9日の報道によると、八翁はかつて台湾で最大の酪農専門地域でしたが、現在では約50の牧場で8,000頭から10,000頭の牛が飼育されており、柳営は「牛乳の里」としての美称を持っています。牛を追う方法はゲーム用のイメージを使うものだ。</p>',
+   task:'家に<b>牛が6頭</b>やってきたよ！ 牛は指から離れるほうへ歩くよ。後ろに指を置いて、右の牧場の門へ1頭ずつ誘導しよう。',game:'herd',stamp:['cow','牧場に到着'],
+   win:'6頭の牛が牧場に到着しました！今日からは毎日、彼らの世話をしなければなりません。',
+   why:['柳営の乳牛とは、どのような牛なのでしょうか？','それは白と黒の模様を持つ<b>ホルスタイン</b>です。この牛たちは性格が穏やかで、乳量も多いため、台湾で飼育されている乳牛の品種です。'],
+   q:{t:'1974年に八翁の乳牛をどこから買ってきたかな？',o:['オランダ','ニュージーランド','日本'],a:1,hint:'カードの最初の文を見てください。ホルスタインとは牛の種類の名前で、オランダから来たわけではありませんよ。',
+      e:'正解！<b>ニュージーランド</b>から購入したものです。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・牛舎',h:'草を柵のそばに寄せよう',
+   html:'<p>牛は<b>柵</b>の間から頭を出して草を食べます。しかし、食べているうちに、その草を<b>押しやって</b>、もう食べられない場所に移してしまいます。</p><p>八翁は牧場で「<b>えさ寄せロボット</b>」を使用しています。時間とルートを設定しておけば、自動的に動いて草を<b>柵の方に</b>えさ寄せしてくれるので、牛たちはいつでも草を食べることができるのです。</p><p class="note">おうちの方へ：参考：TVBSニュース（中央社）2025-09-09「科技を活用した牛の飼育方法が畜産場の近代化を促進、台南の酪農業に新たな活力をもたらす」（八老爺牧場ではえさ寄せロボットを導入しており、設定した時間やルートに従って草を柵の近くまで運ぶことができ、スマートフォンを使って遠隔操作も可能。畜産場は一年中休むことなく、毎日草を与えなければならない）。草が運ばれていく様子はゲーム用のイメージで示されている。</p>',
+   task:'<b>えさ寄せロボット</b>を草の山の下に動かそう。6か所の草を下から柵の赤い点線まで押し上げて、みんなに食べてもらおう！',game:'push',stamp:['robot','えさ寄せ'],
+   win:'6つの草の山がすべて柵のそばに運ばれ、牛たちは一頭一頭頭を下げて草を食べ始めた！',
+   why:['牛を飼っていると休みが取れるのでしょうか？','だめだ！牧場では<b>1年365日、休む日はない</b>。牛たちは毎日草を食べ、水を飲み、乳を搾られる。また、牛小屋も毎日掃除しなければならない。だからこそ、牧場ではロボットを雇って手助けをしてもらっているのだ。'],
+   q:{t:'えさ寄せロボットは何をするかな？',o:['牛にお風呂をさせる','牛から乳を絞るのを手伝う','草を柵の方に押し戻して、牛が食べられるようにする'],a:2,hint:'さっきあなたが押したものが何だったか考えてみてください。',
+      e:'正解！それは<b>草を柵の方に押し戻した</b>。'}},
+  {cam:[0,0,300,225],era:'past',kick:'ステージ3・搾乳待ち',h:'ぬらしてから風を送ろう',
+   html:'<p>台湾では毎年<b>5月から10月</b>にかけて、気温が高くて湿度も高いです。乳牛は<b>暑さに弱い</b>ため、暑すぎると息切れをしたり、食事ができなくなったりし、<b>乳の量も減少</b>してしまいます。</p><p>搾乳する前に、牛たちは<b>搾乳待機場</b>で並びますが、その時が最も暑いです。牛たちを涼しくするためのコツがあります。まず<b>水をかけて牛たちを濡らし</b>、その後<b>扇風機</b>をつけて風を送ると、風が水を乾かしながら暑さも一緒に取り去ってくれます。</p><p class="note">おうちの方へ：行政院農業委員会畜産試験所が発表した海外調査報告書「乳牛および豚の夏季における熱中症の緩和について」2009年によると、台湾では毎年5月から10月にかけて暑く湿気の多い気候が続き、熱中症が発生しやすい状況にある。ファンシステムが成功するための3つの鍵となる要素は、ファンの位置、風速、そして牛がまず濡れることです。摂乳待機場は、最初にファンを設置するべき場所です。できれば散水システムと組み合わせるとよいでしょう。報道者 2026-05-04（乳牛は冬には乳量が多く、夏には少なくなります）。</p>',
+   task:'上のシャワーを左右に動かして、<b>5頭</b>みんなをぬらそう。次は左の扇風機をタップして、涼しくしてあげてね！',game:'cool',stamp:['fan','暑さ対策'],
+   win:'牛も冷えてきて、もう息を切らさなくなったので、ゆったりと並んで搾乳をすることができる。',
+   why:['なぜまず濡らしてからドライヤーを使うのでしょうか？','風によって水が乾いていくと、牛の体から<b>熱が奪われる</b>。まるで私たちが汗をかいて風を浴びると涼しく感じるのと同じだ。ただ風を浴びせるだけで水をかけなければ、天気が非常に暑いときには、風も熱いままだ。'],
+   q:{t:'乳牛の乳がいちばん多く出る季節は？',o:['暑い夏','冷たい冬','みんな同じだ'],a:1,hint:'乳牛は暑さを恐れるのか、それとも寒さを恐れるのか？',
+      e:'正解！<b>冬</b>という寒い季節には、乳牛が最も多くの乳を産みます。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・子牛',h:'乳牛の一年',
+   html:'<p>乳牛は常に乳を出しているわけではありません。乳牛はまず<b>子牛を産む</b>必要があり、その後で初めて乳を出し始めるのです。</p><p>子牛が生まれた後、約<b>10ヶ月間</b>乳を搾り続け、その後<b>60日間</b>（約2ヶ月間）休憩を取り、次の子牛を産む準備をします。このように年々繰り返されます。</p><p class="note">おうちの方へ：参考報道者 2026-05-04（乳牛は約2歳で初めて妊娠し、妊娠期間は9〜10ヶ月です。授乳期間は10ヶ月で、授乳を停止して60日間経過した後に再び妊娠して授乳を始めます。業者によると、乳牛が乳を出す場合には必ず子牛が生まれるとのことです）。このタイムラインでは1サイクルを12ヶ月として表現しており、これはゲーム用のイメージです。</p>',
+   task:'子牛が生まれてから次の子牛が生まれるまでの1年だよ。<b>乳しぼり10か月</b>と<b>お休み2か月</b>を順番に並べよう！',game:'cycle',stamp:['calf','牛の一年'],
+   win:'子牛を産んでから10ヶ月間乳を搾り、その後2ヶ月間休憩し、再び子牛を産む。順番通りですね！',
+   why:['なぜ乳牛に休息を取らせる必要があるのでしょうか？','乳牛のお腹の中には次の子牛がいるので、<b>搾乳をやめる</b>必要があります。そうすることで体がしっかりと休息し、栄養を子牛に与えることができるのです。休息を取って子牛を産んだ後には、再びたくさんの乳が出るようになります。'],
+   q:{t:'乳が出始める前に、牛は何をするかな？',o:['子牛を産む','たくさんの砂糖を摂る','日光浴をする'],a:0,hint:'タイムラインの両端を見てみてください。',
+      e:'正解！乳牛はまず<b>子牛を産む</b>必要があり、その後で初めて乳が出るのです。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・処理場',h:'牛のふんも宝物',
+   html:'<p>こんなに多くの牛がいるので、毎日たくさんの<b>牛ふん</b>が出ます。八翁は<b>家畜ふん尿リサイクルセンター</b>を建設し、牛ふんを有用的なものに変えています。</p><p>牛糞を発酵させると<b>バイオガス</b>が生成され、これを使って<b><ruby>発電<rt>はつでん</rt></ruby></b>することができる。残りの牛糞は<b>有機肥料</b>として利用し、それを使って<b>ネピアグラス</b>を栽培する。そしてそのネピアグラスをまた刈り取って牛の飼料として使うのだ。こんな風にして、また元の牛のところに戻ってくるのだ！</p><p class="note">おうちの方へ：参考：TVBSニュース（中央社）2025年9月9日（八翁酪農地帯に家畜ふん尿リサイクルセンターが設置され、バイオガス発電、有機肥料の製造、飼料用としてのネピアグラスの栽培などの機能を備えている）。循環システムの図はゲーム用のイメージです。</p>',
+   task:'下の<b>3枚のカード</b>を輪の空いた所に入れよう。牛のふんから始めて、ぐるっと牛に戻ってくるよ！',game:'loop',stamp:['loop','循環の輪'],
+   win:'牛 → 牛糞 → 処理センター → 有機肥料 → ネピアグラス → 牛――しかも電力も余って使える！',
+   why:['ネピアグラスとは何でしょうか？','ネピアグラスは、とても背が高く、成長も速い<b>牧草</b>で、刈り取って牛の飼料にすることができます。柳営の牧場の近くでは、よく広大なネピアグラスの畑が見られます。'],
+   q:{t:'八翁のリサイクルセンターで牛のふんは何に変わるかな？',o:['プラスチック袋','電気と有機肥料','アイスクリーム'],a:1,hint:'循環ループの上に何があるか見てみましょう。',
+      e:'正解！牛糞は、<b>電力</b>および<b>有機肥料</b>に変えることができる。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・八老爺駅',h:'子牛にミルクをあげよう',
+   html:'<p>以前、柳営には広大な<b>サトウキビ畑</b>があり、製糖工場の小さな電車である「<b>五分車</b>」がその畑の中を走っていました。<b>八老爺</b>とは、その五分車が通過する駅のことです。</p><p>隣にある「<b>乳牛の家</b>」はもともと牧場でしたが、2002年からは誰もが訪れて楽しめる場所になりました。乳牛を見たり、小動物に餌をあげたり、牛乳で作られたスイーツを食べたりすることができるのです。</p><p class="note">おうちの方へ：参考：食尚玩家 2023-06-23。「乳牛の家」はもともと牧場でしたが、2002年に台湾がWTOに加盟した後、レジャー観光事業に転換し、旧糖工場の鉄道線路を利用して駅の外観を造り上げたのが「八老爺—乳牛の家」です。新營糖廠で運行されている小さな電車は通称「五分車」と呼ばれており、八老爺駅まで行くことができます。また、「軽旅行2021」では、牛乳を絞る体験、カラーペイント体験、可愛い動物たちがいるエリア、そして自社で製造した牛乳を使ったスナックなどが楽しめます。旧八老爺駅はレンガ造りでしたが、現在の木造の駅舎は観光用の小型列車のために新しく建てられたものです。柳営にはかつて広大なサトウキビ畑があったと、旅行レポートで報じられていた。子牛に授乳するときに子牛が乳瓶を突き飛ばすのは、ゲーム用のイメージです。現在、子牛に餌をあげることができるかどうか、五分車が運行しているかどうかは、出発前に園区に確認してください。</p>',
+   task:'哺乳瓶の先を子牛の口に合わせてね。子牛は元気いっぱい！ 瓶を押しのけたら、口に戻してあげよう。空になるまで飲ませてね。',game:'feed',stamp:['bottle','おなかいっぱい'],
+   win:'子牛はミルクを全部飲み干し、口を舐めながら満足そうな顔をしていました。',
+   why:['乳牛の家では何ができるのでしょうか？','乳牛を見たり、小動物たち（乳牛、羊、ラクダなど）に餌をあげたりすることもできます。また、牧場で自分たちで作った牛乳を使って作られた<b>包子、プリン、アイスキャンディー</b>も食べることができます。牧場を訪れる際には、牛の真後ろに立たないようにし、動物に触れた後は必ず手を洗うことを忘れないでください。'],
+   q:{t:'昔、八老爺駅にはどんな列車が停まったかな？',o:['製糖工場の小さな鉄道、五分車の駅','高速鉄道駅','地下鉄駅'],a:0,hint:'カードの最初の段落を見てみてください。',
+      e:'正解！ここは製糖工場の<b>五分車</b>の駅です。'}},
+  {cam:[40,-40,740,740],kick:'ミッションクリア',h:'柳営の八翁',
+   html:'<p>ニュージーランドから来た6頭の牛を牧場に連れて行き、草を柵のそばに寄せ集め、まず濡らしてから風を当てて牛たちの暑さを取り除きます。乳牛の一年間のスケジュールをしっかりと管理し、牛の糞を循環システムの中で処理し、子牛たちにも一瓶の牛乳を全部飲ませてあげます。冬になったら柳営に来て、一番美味しい新鮮な牛乳を一杯どうぞ！</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字看小圖（共用核心會讀） ---------- */
+var W_SKY='#E6F0E0',W_FARM='#EFE6D0',W_COOL='#E2EEF4';
+function wBottle(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-12" y="-30" width="24" height="40" rx="6" fill="#FFFFFF" stroke="#5A8AB0" stroke-width="2.4"/><rect x="-8" y="-40" width="16" height="10" rx="2" fill="#5A8AB0"/><rect x="-10" y="-12" width="20" height="10" fill="#DCEAF4"/><text y="-3" font-size="8" font-weight="900" fill="#2E5A74" text-anchor="middle">牛乳</text></g>'}
+function wRobot(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-17 -8H17" stroke="#5A5A54" stroke-width="5" stroke-linecap="round"/><circle r="15" fill="#E8B830" stroke="#A8801E" stroke-width="2"/><circle cx="-5" cy="1" r="2.4" fill="#2A2020"/><circle cx="5" cy="1" r="2.4" fill="#2A2020"/><path d="M-4 7q4 3 8 0" stroke="#2A2020" stroke-width="1.4" fill="none"/></g>'}
+function wPile(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><ellipse rx="13" ry="8" fill="#9AB860"/><path d="M-10 -2l4 -6M-3 -3l2 -7M4 -2l3 -6M-6 2l-3 -5M8 2l4 -4" stroke="#6A8A3A" stroke-width="1.6"/></g>'}
+function wFence(x0,x1,y){var h='<path d="M'+x0+' '+y+'H'+x1+'M'+x0+' '+(y-24)+'H'+x1+'" stroke="#6A5A4A" stroke-width="4"/>';for(var x=x0;x<=x1;x+=30)h+='<path d="M'+x+' '+(y-30)+'V'+(y+4)+'" stroke="#6A5A4A" stroke-width="3.4"/>';return h}
+function wHead(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><ellipse cx="0" cy="-6" rx="11" ry="13" fill="#FBFBF6" stroke="#3A3434" stroke-width="1.3"/><path d="M-6 -16Q0 -10 6 -16Q4 -20 -4 -20Z" fill="#2A2626"/><ellipse cx="0" cy="5" rx="7" ry="5" fill="#F2B8BE"/><path d="M-10 -14l-7 -4M10 -14l7 -4" stroke="#3A3434" stroke-width="2.4" stroke-linecap="round"/></g>'}
+function wTrain(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-70 12H70" stroke="#7A6A5A" stroke-width="4"/><rect x="-60" y="-26" width="44" height="30" rx="4" fill="#3E6A8A"/><rect x="-54" y="-20" width="14" height="12" fill="#DCEAF4"/><rect x="-66" y="-34" width="10" height="12" fill="#3E6A8A"/><rect x="-10" y="-14" width="60" height="18" rx="3" fill="#C89A64" stroke="#8A6040" stroke-width="1.6"/>'+
+  [-48,-26,2,36].map(function(c){return '<circle cx="'+c+'" cy="7" r="6" fill="#2A2626"/>'}).join('')+'</g>'}
+var WORDS={
+  '牛乳の里':['柳営の美名。八翁にあるこの牧場では、約8,000頭から1万頭の乳牛が飼育されている。',cowS(-14,30,1.5,1)+wBottle(58,24,1.3),W_SKY],
+  '八翁':['柳営区にある乳牛の飼育場所。1974年にニュージーランドから240頭の乳牛を輸入し、40世帯の農家に配布された。後にこの地域は台湾で最大の酪農専門地域となった。',barn(-30,20,1.4)+cowS(44,30,1,-1),W_SKY],
+  'ホルスタイン':['黒と白の斑模様を持つ乳牛は、ホルスタイン牛とも呼ばれ、気性が穏やかで乳量も多いです。その名前には「オランダ」という言葉が含まれていますが、実際に八翁が飼っている牛はニュージーランドから輸入されたものです。',cowS(-6,30,1.8,1),W_SKY],
+  '柵':['牛を囲む柵です。牛たちはその柵の隙間から頭を出して草を食べています。',wFence(-75,75,10)+wHead(-30,30,1.3)+wHead(30,30,1.3)+wPile(-30,62,1.2)+wPile(30,62,1.2),W_FARM],
+  'えさ寄せロボット':['自分で動く機械です。時間とルートを設定すれば、草を柵の辺まで押し戻してくれます。牧場の人々はスマートフォンを使ってその動きを確認することもできます。',wFence(-70,70,-30)+wPile(-24,10,1.4)+wPile(20,4,1.4)+wRobot(0,46,1.8),W_FARM],
+  '搾乳待機場':['搾乳の前に、牛たちは搾乳場所で並んで待っています。牛たちが密集している場所は最も暑くなるため、ここには最初に扇風機が設置されます。',cowS(-36,40,.9,1,{pant:true})+cowS(30,40,.9,1,{pant:true})+'<g transform="translate(-6 -30) scale(1.5)"><circle r="20" fill="#E8EEF0" stroke="#5A6A74" stroke-width="2.4"/><path d="M0 -2Q-3 -16 7 -16Q9 -7 0 -2ZM2 1Q16 0 14 9Q6 10 2 1ZM-2 1Q-9 12 -16 6Q-12 0 -2 1Z" fill="#5A8AB0"/></g>',W_COOL],
+  '家畜ふん尿リサイクルセンター':['八翁は牛糞や牛尿を有用なものに変える方法を考え出しました。そのバイオガスを使って発電することもでき、有機肥料に加工することもできるのです。',marker({x:0,y:0,k:'tank'})+'<path d="M40 -30l-8 14h8l-6 14" stroke="#E8B830" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',W_SKY],
+  'バイオガス':['牛の糞が発酵する際に出てくるガスを利用して発電することができる。','<path d="M-40 40V0Q-40 -30 0 -30Q40 -30 40 0V40Z" fill="#9AB0A0" stroke="#5A7464" stroke-width="2.4"/>'+[[-14,-48,6],[6,-60,8],[20,-44,5]].map(function(b){return '<circle cx="'+b[0]+'" cy="'+b[1]+'" r="'+b[2]+'" fill="none" stroke="#8AA090" stroke-width="2.4"/>'}).join('')+'<path d="M6 -16l-10 18h10l-8 18" stroke="#E8B830" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',W_SKY],
+  '有機肥料':['牛の糞を使って作られた肥料です。八翁はそれを使ってネピアグラスを栽培しました。','<path d="M-56 40V-14Q-56 -24 -46 -24H-14Q-4 -24 -4 -14V40Z" fill="#C8A878" stroke="#8A6A4A" stroke-width="2.2"/><text x="-30" y="12" font-size="15" font-weight="900" fill="#6A4A2E" text-anchor="middle">肥料</text><path d="M-80 40H80" stroke="#8A6A4A" stroke-width="4"/>'+napier(34,40,1.6),W_FARM],
+  'ネピアグラス':['とても背が高く、成長も非常に速い牧草で、刈り取って牛の餌にすることができます。',napier(-40,40,1.6)+napier(0,40,2)+napier(40,40,1.6)+'<path d="M-70 40H70" stroke="#7FA858" stroke-width="5"/>',W_SKY],
+  '五分車':['製糖工場の小さな列車です。新營製糖工場の五分車は、八老爺駅まで運行していました。',wTrain(0,0,1),W_SKY],
+  '八老爺':['五分車が通過する駅です。現在の木造の駅舎は、観光用の小さな列車のために新しく建てられたものです。旧い八老爺駅舎はレンガ造りでした。','<g transform="scale(1.8)">'+marker({x:0,y:0,k:'station'})+'<path d="M-40 16H40" stroke="#7A6A5A" stroke-width="3"/></g>',W_SKY],
+  '乳牛の家':['八老爺駅の隣にある場所は、もともと牧場でしたが、2002年から一般の人々に開放され、乳牛を見たり、小動物に餌をあげたり、牛乳で作られたスナックを食べたりすることができるようになりました。',marker({x:-30,y:0,k:'station'})+cowS(40,16,.9,-1,{calf:true}),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["柳営八翁酪農地区","柳営 八翁酪農地区"]],"6":[["八老爺駅・乳牛の家","柳営 乳牛の家"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-dairy';
+var NOTE='おうちの方へ：八翁酪農区は柳営区の八翁里にあり、ほとんどが私設の牧場であるため、簡単には中に入ることができません。乳牛の家（八老爺駅）では公開観覧が可能ですが、営業時間や子牛に餌をあげることができるか、五分車が運行しているかどうかは事前に確認しておきましょう。牛の真後ろに立たないようにし、動物に触れた後は必ず手を洗ってください。<br>出典：農業部『農政與農情』第177号 2007年「八翁鮮乳が東山コーヒーと出会う」（1974年にニュージーランドから240頭の乳牛を輸入し、40世帯に配布された。これは台湾最大の酪農専門地域である）、第170号 2006年（オランダ種の乳牛は性格が穏やかで、総乳量が多い）、TVBSニュース（中央社）2025年9月9日（八翁には約50の牧場があり、8,000頭から10,000頭の乳牛が飼育されている。牛乳の里、えさ寄せロボット、家畜ふん尿リサイクルセンターではバイオガス発電や有機肥料の生産、ネピアグラスの栽培も行われている）、報道者2026年5月4日（冬季の12月から3月にかけて乳量が最も多くなる。乳牛の一生は、授乳期が10ヶ月、休乳期が60日で、子牛を産むために初めて乳が出る）、行政院農委會畜産試験所の海外報告2009年（5月から10月にかけて気温が高くなり、扇風機を使って乳牛を湿らせた後、搾乳待機場で搾乳が行われる）、食尚玩家2023年6月23日（乳牛の家はもともと牧場であったが、2002年に転換された。旧糖工場の鉄道や五分車が八老爺駅まで通じている）、軽旅行2021年（乳牛の家の設備や軽食について）。牛を追い立てる方法、草が押しのけられる様子、時間を12ヶ月として表現する方法、循環する円を描く方法、子牛が哺乳瓶をくわえる様子——これらすべてがゲーム用のイメージなのだ。地図は概念図であり、実際の比率を表しているわけではありません。';
+
+
+var GAMES={
+  start:function(area){
+    var art=napier(282,170,1.3)+napier(300,172,1.1)+cowS(150,168,2.2,1);
+    setScene(idCard('ホルスタイン','柳営の牧場の乳牛',art,[['白黒模様',76,76,119,110],['乳房',76,150,137,147],['牧草',272,96,284,130]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：牛會躲開手指，把 6 頭牛趕進右邊牧場的門 */
+  herd:function(area,i,l){
+    var PX=238,PY0=46,PY1=146,GY0=76,GY1=116,R=rnd(3),f=null,done=false,n=0,hint=0;
+    var C=[[50,50],[110,40],[70,110],[140,100],[40,160],[120,160]].map(function(q){return {x:q[0],y:q[1],vx:0,vy:0,ang:R()*360,inn:false,slot:null}});
+    var SL=[[262,64],[290,64],[262,96],[290,96],[262,128],[290,128]];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+GRASS+'"><rect x="-400" y="-100" width="1200" height="400" fill="'+GRASS+'"/>'+
+      [[30,30],[90,140],[180,40],[200,170],[150,80]].map(function(q){return '<path d="M'+q[0]+' '+q[1]+'l3 -6l3 6M'+(q[0]+8)+' '+(q[1]+2)+'l3 -6l3 6" stroke="'+GRASS2+'" stroke-width="1.4" fill="none"/>'}).join('')+
+      '<rect x="'+PX+'" y="'+PY0+'" width="90" height="'+(PY1-PY0)+'" fill="'+SOIL+'"/>'+
+      '<path d="M'+PX+' '+GY0+'V'+PY0+'H330M'+PX+' '+GY1+'V'+PY1+'H330" stroke="#8A6A4A" stroke-width="4" fill="none"/>'+
+      '<text x="'+(PX+40)+'" y="'+(PY0-8)+'" font-size="13" font-weight="700" fill="#3F5A2A" text-anchor="middle">きみの牧場</text><text x="'+(PX-14)+'" y="'+((GY0+GY1)/2+5)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="end">入口 →</text>'+
+      '<g id="cw"></g><g id="fg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cw=svg.querySelector('#cw'),fg=svg.querySelector('#fg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){cw.innerHTML=C.map(function(c){return cowT(c.x,c.y,c.ang,1)}).join('');
+      fg.innerHTML=f&&!done?'<circle cx="'+f1(f.x)+'" cy="'+f1(f.y)+'" r="16" fill="#fff" opacity=".35" stroke="#fff" stroke-width="2"/>':'';
+      bar.style.width=(done?100:n/6*90)+'%'}
+    draw();
+    function blocked(c,nx,ny){var inR=nx>PX-10&&ny>PY0-10&&ny<PY1+10;if(!inR)return false;if(c.x<=PX-10&&ny>GY0+2&&ny<GY1-2)return false;if(c.x>PX-10&&c.y>GY0&&c.y<GY1)return false;return true}
+    function enter(c){c.inn=true;c.slot=SL[n];n++;if(n>=6){done=true;draw();lvDone(area,i,l,msg,'6頭の牛がすべて牧場に入りました！');return}say(msg,'1頭入ったよ！ あと '+(6-n)+' 頭だよ。')}
+    anim(function(dt){
+      C.forEach(function(c){
+        if(c.inn){c.x+=(c.slot[0]-c.x)*Math.min(1,dt*3);c.y+=(c.slot[1]-c.y)*Math.min(1,dt*3);c.ang+=(180-c.ang)*Math.min(1,dt*2);return}
+        if(f){var dx=c.x-f.x,dy=c.y-f.y,d=Math.hypot(dx,dy)||1;if(d<66){var sp0=40+70*(1-d/66);c.vx+=(dx/d*sp0-c.vx)*Math.min(1,dt*8);c.vy+=(dy/d*sp0-c.vy)*Math.min(1,dt*8)}}
+        // 走到門口附近，牛自己會走進去
+        if(c.x>PX-70&&c.x<PX+4&&Math.abs(c.y-(GY0+GY1)/2)<40){c.vx+=60*dt;c.vy+=((GY0+GY1)/2-c.y)*2*dt}
+        c.vx+=(R()-.5)*20*dt;c.vy+=(R()-.5)*20*dt;
+        C.forEach(function(o){if(o===c||o.inn)return;var dx=c.x-o.x,dy=c.y-o.y,d=Math.hypot(dx,dy)||1;if(d<24){c.vx+=dx/d*40*dt;c.vy+=dy/d*40*dt}});
+        var sp=Math.hypot(c.vx,c.vy);if(sp>110){c.vx*=110/sp;c.vy*=110/sp}
+        c.vx*=Math.pow(.4,dt);c.vy*=Math.pow(.4,dt);
+        var nx=clamp(c.x+c.vx*dt,14,306),ny=clamp(c.y+c.vy*dt,14,178);
+        if(blocked(c,nx,ny)){if(!blocked(c,nx,c.y))ny=c.y;else if(!blocked(c,c.x,ny))nx=c.x;else{nx=c.x;ny=c.y}c.vx*=.3;c.vy*=.3}
+        c.x=nx;c.y=ny;if(sp>6)c.ang=Math.atan2(c.vy,c.vx)*180/Math.PI;
+        if(!done&&c.x>PX+12&&c.y>PY0&&c.y<PY1)enter(c)});
+      draw();if(done&&C.every(function(c){return Math.abs(c.x-c.slot[0])<1}))return false});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'||t==='move'){f={x:p.x,y:p.y};if(t==='down'&&!hint&&n===0){hint=1;say(msg,'牛は指を避けます。指を牛の<b>左側</b>に置くと、牛は<b>右側</b>に向かって歩いていきます。')}return}
+      if(t==='up'){f=null}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで牛を1頭牧場に入れる。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var c=C.filter(function(c){return !c.inn})[0];c.x=PX+14;c.y=(GY0+GY1)/2;enter(c)}});
+    later(function(){if(!n)say(msg,'指を使って、ゆっくりと牛の<b>後ろ</b>に近づき、それを右側の<b>ドア</b>の方へ追いやった。')},7000);
+  },
+
+  /* 第 2 關：拖えさ寄せロボット，把被牛推遠的草堆推回柵邊 */
+  push:function(area,i,l){
+    var X=[50,94,138,182,226,270],R=rnd(9),FY=56,LINE=72,RB={x:160,y:170},hold=false,done=false;
+    var G=X.map(function(x){return {x:x+(R()-.5)*12,y:98+R()*54,ok:false}});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8DCC4"><rect x="-400" y="-100" width="1200" height="'+(FY+100)+'" fill="#D8C8A8"/><rect x="-400" y="'+FY+'" width="1200" height="300" fill="#C8BCA8"/>'+
+      '<g id="hd"></g><path d="M-400 '+FY+'H720" stroke="#6A5A4A" stroke-width="4"/>'+X.map(function(x){return '<path d="M'+(x-22)+' '+(FY-24)+'V'+(FY+2)+'" stroke="#6A5A4A" stroke-width="3"/>'}).join('')+'<path d="M-400 '+(FY-24)+'H720" stroke="#6A5A4A" stroke-width="3"/>'+
+      '<path d="M10 '+LINE+'H310" stroke="#DB2E27" stroke-width="2" stroke-dasharray="5 4"/><g id="gs"></g><g id="rb"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),hd=svg.querySelector('#hd'),gs=svg.querySelector('#gs'),rb=svg.querySelector('#rb');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function head(x,eat){var y=eat?FY+4:FY-12;return '<g transform="translate('+f1(x)+' '+y+')"><ellipse cx="0" cy="-6" rx="11" ry="13" fill="#FBFBF6" stroke="#3A3434" stroke-width="1.3"/><path d="M-6 -16Q0 -10 6 -16Q4 -20 -4 -20Z" fill="#2A2626"/><ellipse cx="0" cy="5" rx="7" ry="5" fill="#F2B8BE"/><path d="M-10 -14l-7 -4M10 -14l7 -4" stroke="#3A3434" stroke-width="2.4" stroke-linecap="round"/></g>'}
+    function pile(g){return '<g transform="translate('+f1(g.x)+' '+f1(g.y)+')"><ellipse rx="13" ry="8" fill="#9AB860"/><path d="M-10 -2l4 -6M-3 -3l2 -7M4 -2l3 -6M-6 2l-3 -5M8 2l4 -4" stroke="#6A8A3A" stroke-width="1.6"/></g>'}
+    function draw(){var k=0;hd.innerHTML=X.map(function(x,j){return head(x,G[j].ok)}).join('');
+      gs.innerHTML=G.map(pile).join('');
+      rb.innerHTML='<g transform="translate('+f1(RB.x)+' '+f1(RB.y)+')"><path d="M-17 -8H17" stroke="#5A5A54" stroke-width="5" stroke-linecap="round"/><circle r="15" fill="#E8B830" stroke="#A8801E" stroke-width="2"/><circle cx="-5" cy="1" r="2.4" fill="#2A2020"/><circle cx="5" cy="1" r="2.4" fill="#2A2020"/><path d="M-4 7q4 3 8 0" stroke="#2A2020" stroke-width="1.4" fill="none"/></g>';
+      G.forEach(function(g){if(g.ok)k++});bar.style.width=(done?100:k/6*90)+'%'}
+    draw();
+    function step(){var any=false;G.forEach(function(g){var d=dist(RB,g);if(d<27){var dx=(g.x-RB.x)/(d||1),dy=(g.y-RB.y)/(d||1);g.x=clamp(RB.x+dx*27,16,304);g.y=clamp(RB.y+dy*27,LINE-4,180);any=true}
+        if(!g.ok&&g.y<=LINE+1){g.ok=true;g.y=LINE-3;say(msg,'この牛は食べられるね！ あと '+G.filter(function(q){return !q.ok}).length+' 山だよ。')}});
+      if(!done&&G.every(function(g){return g.ok})){done=true;draw();lvDone(area,i,l,msg,'草の山はすべて柵の方に押し戻されました！');return}draw()}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,RB)<30){hold=true}else say(msg,'黄色の<b>えさ寄せロボット</b>を長押しして引きずっていきます。',1);return}
+      if(t==='move'&&hold){var tx=clamp(p.x,16,304),ty=clamp(p.y,LINE+12,178),k,N=6;for(k=1;k<=N;k++){RB.x+=(tx-RB.x)/(N-k+1);RB.y+=(ty-RB.y)/(N-k+1);step();if(done)return}return}
+      if(t==='up')hold=false});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで草を一山押し戻す。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var g=G.filter(function(g){return !g.ok})[0];g.y=LINE;step()}});
+    later(function(){if(!G.some(function(g){return g.ok}))say(msg,'ロボットを草の茂みの<b>下</b>にドラッグして移動させた後、<b>上</b>に押し上げてください。')},7000);
+  },
+
+  /* 第 3 關：拖灑水頭把 5 頭牛淋濕，再點扇風機，牛涼下來 */
+  cool:function(area,i,l){
+    var X=[86,132,178,224,270],C=X.map(function(x){return {x:x,wet:0,h:1}}),N={x:300},PY=40,FN={x:30,y:96},hold=false,fan=false,rot=0,done=false,warned=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E4DCCC"><rect x="-400" y="150" width="1200" height="60" fill="#B8B0A0"/><path d="M-400 26H720" stroke="#8A7A64" stroke-width="5"/>'+
+      '<path d="M54 '+PY+'H312" stroke="#7A8A94" stroke-width="5" stroke-linecap="round"/><g id="cw"></g><g id="dr"></g><g id="nz"></g><g id="fn"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cw=svg.querySelector('#cw'),dr=svg.querySelector('#dr'),nz=svg.querySelector('#nz'),fnE=svg.querySelector('#fn');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){
+      cw.innerHTML=C.map(function(c){return cowS(c.x-8,150,.72,1,{wet:c.wet>=1,pant:c.h>.35})+(c.h>.15?'<g opacity="'+f1(Math.min(1,c.h))+'" stroke="#E2574C" stroke-width="2" fill="none" stroke-linecap="round"><path d="M'+(c.x-12)+' 104q-3 -5 0 -10t0 -10M'+(c.x)+' 100q-3 -5 0 -10t0 -10M'+(c.x+12)+' 104q-3 -5 0 -10t0 -10"/></g>':'')+
+        '<rect x="'+(c.x-16)+'" y="160" width="32" height="6" rx="3" fill="#fff" opacity=".7"/><rect x="'+(c.x-16)+'" y="160" width="'+f1(32*Math.min(1,c.wet))+'" height="6" rx="3" fill="#5AA0D0"/>'}).join('');
+      dr.innerHTML=hold?[0,1,2,3,4,5].map(function(k){var y=52+((Date.now()/5+k*13)%60);return '<path d="M'+f1(N.x-10+k*4)+' '+f1(y)+'l-1 5" stroke="#5AA0D0" stroke-width="2" stroke-linecap="round"/>'}).join(''):'';
+      nz.innerHTML='<path d="M'+f1(N.x)+' '+PY+'V48" stroke="#5A6A74" stroke-width="5"/><path d="M'+f1(N.x-9)+' 50H'+f1(N.x+9)+'" stroke="#5A6A74" stroke-width="5" stroke-linecap="round"/><circle cx="'+f1(N.x)+'" cy="'+PY+'" r="10" fill="#DB2E27" stroke="#fff" stroke-width="2"/><path d="M'+f1(N.x-4)+' '+PY+'h8M'+f1(N.x-4)+' '+PY+'l2 -2M'+f1(N.x+4)+' '+PY+'l-2 2" stroke="#fff" stroke-width="1.6"/>';
+      fnE.innerHTML='<g transform="translate('+FN.x+' '+FN.y+')"><circle r="22" fill="#E8EEF0" stroke="'+(fan?'#3F6B2E':'#5A6A74')+'" stroke-width="2.6"/><g transform="rotate('+f1(rot)+')"><path d="M0 -2Q-3 -17 7 -17Q10 -7 0 -2ZM2 1Q17 0 14 9Q6 10 2 1ZM-2 1Q-9 13 -16 6Q-13 0 -2 1Z" fill="#5A8AB0"/></g><circle r="3" fill="#2A2020"/></g><text x="'+FN.x+'" y="'+(FN.y+36)+'" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">'+(fan?'作動':'扇風機')+'</text>';
+      var w=C.filter(function(c){return c.wet>=1}).length,cool=C.filter(function(c){return c.h<=.15}).length;bar.style.width=(done?100:w/5*45+cool/5*45)+'%'}
+    draw();
+    anim(function(dt){if(fan)rot+=dt*720;
+      C.forEach(function(c){if(hold&&Math.abs(N.x-c.x)<22&&c.wet<1){c.wet=Math.min(1,c.wet+dt*4.5);if(c.wet>=1){var left=C.filter(function(q){return q.wet<1}).length;say(msg,left?'1頭ぬれたね！ あと '+left+' 頭だよ。':(fan?'5頭の牛までびしょ濡れになってしまった！扇風機が風を送っている……':'5頭の牛まで濡れてしまった！早く左側にある<b>扇風機</b>を使ってください。'))}}
+        if(fan&&c.wet>=1)c.h=Math.max(0,c.h-dt*.45)});
+      if(fan&&!warned&&C.some(function(c){return c.wet<1})){warned=1;say(msg,'扇風機をつけたのに、<b>乾いた牛たち</b>は風を浴びてもまだ暑いままだ。すべての牛たちを<b>濡らして</b>あげよう！',1)}
+      draw();
+      if(!done&&C.every(function(c){return c.h<=.15})){done=true;draw();lvDone(area,i,l,msg,'5頭の牛もすべて冷えてしまいました！');return false}});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,FN)<30){if(!fan){fan=true;if(C.every(function(c){return c.wet>=1}))say(msg,'風が吹くと、水は乾いてしまい、その熱も一緒に持ち去られてしまう……')}return}
+        if(Math.abs(p.y-PY)<26&&p.x>40){hold=true;N.x=clamp(p.x,60,306)}else say(msg,'上の水道管にある<b>赤色のスプリンクラー</b>を長押しし、左右に動かしてください。',1);return}
+      if(t==='move'&&hold){N.x=clamp(p.x,60,306);return}
+      if(t==='up')hold=false});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで牛をぬらして扇風機を回す。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();C.forEach(function(c){c.wet=1});fan=true}});
+    later(function(){if(!C.some(function(c){return c.wet>0}))say(msg,'上にある<b>赤いスプレーヘッド</b>を長押しし、各牛の左側に向かってドラッグしてください。')},6000);
+  },
+
+  /* 第 4 關：把「10ヶ月間、搾乳を続けた」和「2ヶ月間休憩する」拖進時間條，排出乳牛の一年 */
+  cycle:function(area,i,l){
+    var X0=40,CW=20,TY=92,TH=30,done=false,hold=null,off=null;
+    var B=[{t:'10ヶ月間、搾乳を続けた',len:10,c:'#FFF6DC',s:'#D8B860',hx:24,hy:150,at:-1},{t:'2ヶ月間休憩する',len:2,c:'#DCE8F0',s:'#7AA0B8',hx:248,hy:150,at:-1}];
+    B.forEach(function(b){b.x=b.hx;b.y=b.hy});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2EEE2"><rect x="-400" y="182" width="1200" height="60" fill="#D8CCB0"/>'+
+      '<rect x="'+X0+'" y="'+TY+'" width="'+(12*CW)+'" height="'+TH+'" fill="#fff" stroke="#8A7A64" stroke-width="1.6"/>'+
+      Array.from({length:11},function(_,k){return '<path d="M'+(X0+(k+1)*CW)+' '+TY+'v'+TH+'" stroke="#D8CCB0" stroke-width="1"/>'}).join('')+
+      Array.from({length:12},function(_,k){return '<text x="'+(X0+k*CW+CW/2)+'" y="'+(TY+TH+15)+'" font-size="13" fill="#8A7A70" text-anchor="middle">'+(k+1)+'</text>'}).join('')+
+      cowS(X0-2,TY-8,.55,1,{calf:true})+'<text x="'+(X0+10)+'" y="'+(TY-38)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">子牛を産む</text>'+
+      cowS(X0+12*CW+2,TY-8,.55,-1,{calf:true})+'<text x="'+(X0+12*CW-10)+'" y="'+(TY-38)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">次の出産</text>'+
+      '<text x="160" y="'+(TY+TH+15)+'" font-size="12" fill="#8A7A70" text-anchor="middle"></text><g id="bk"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bk=svg.querySelector('#bk');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){bk.innerHTML=B.map(function(b){var w=b.len*CW;return '<g transform="translate('+f1(b.x)+' '+f1(b.y)+')"><rect width="'+w+'" height="'+TH+'" rx="4" fill="'+b.c+'" stroke="'+b.s+'" stroke-width="2"/><text x="'+(w/2)+'" y="20" font-size="'+(b.len>2?15:13)+'" font-weight="700" fill="#2A2020" text-anchor="middle">'+(b.len>2?b.t:'休み')+'</text>'+(b.len>2||b.at>=0?'':'<text x="'+(w/2)+'" y="'+(TH+13)+'" font-size="12" fill="#5A4E48" text-anchor="middle">2か月</text>')+'</g>'}).join('');
+      bar.style.width=(done?100:B.filter(function(b){return b.at>=0}).length*45)+'%'}
+    draw();
+    function home(b){b.at=-1;b.x=b.hx;b.y=b.hy}
+    function drop(b){var cy=b.y+TH/2;if(Math.abs(cy-(TY+TH/2))>30){home(b);draw();return}
+      var st=(b.x-X0)/CW,o=B.filter(function(q){return q!==b&&q.at>=0})[0];
+      // 放得下的位置裡，選離手指最近的
+      var opts=(b.len===10?[0,2]:[0,10]).filter(function(a){return !(o&&a<o.at+o.len&&o.at<a+b.len)}).sort(function(x,y){return Math.abs(st-x)-Math.abs(st-y)});
+      if(!opts.length){home(b);draw();say(msg,'手放せない！上の部分を取り外して、もう一度試してみて。',1);return}
+      var at=opts[0];
+      b.at=at;b.x=X0+at*CW;b.y=TY;draw();
+      if(B.every(function(q){return q.at>=0})){
+        if(B[0].at===0){done=true;draw();lvDone(area,i,l,msg,'並びが正しいです！');return}
+        say(msg,'乳牛は<b>子牛を産んだ</b>後に初めて乳を出すので、子牛を産んだ後はまず<b>搾乳</b>を行う必要があります。一方で、<b>休息</b>は<b>子牛を産む前</b>に行うものです。もう一度整理してみましょう！',1);wait(function(){B.forEach(home);draw()},reduce?200:1400)}
+      else say(msg,'一枚置いたぞ！もう一枚置こう。')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){hold=null;B.forEach(function(b){if(p.x>b.x-6&&p.x<b.x+b.len*CW+6&&p.y>b.y-8&&p.y<b.y+TH+8)hold=b});if(hold){off={x:p.x-hold.x,y:p.y-hold.y};hold.at=-1}else say(msg,'下にある<b>搾乳</b>または<b>休憩</b>の項目を長押しして、タイムラインにドラッグしてください。',1);return}
+      if(t==='move'&&hold){hold.x=p.x-off.x;hold.y=p.y-off.y;draw();return}
+      if(t==='up'&&hold){var b=hold;hold=null;drop(b)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで一つ置く。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var b=B.filter(function(b){return b.at<0})[0];if(!b)return;b.x=X0+(b.len===10?0:10)*CW;b.y=TY;drop(b)}});
+    later(function(){if(B.every(function(b){return b.at<0}))say(msg,'「<b>10ヶ月間搾乳を続けた</b>」という部分を長押しして、上にあるタイムラインの中にドラッグしてください。')},6000);
+  },
+
+  /* 第 5 關：把 3 張卡拖到循環圈的空位，牛 → 牛糞 → 処理場 → 有機肥料 → ネピアグラス → 牛，処理場旁邊還有電気 */
+  loop:function(area,i,l){
+    var CX=118,CY=98,RR=58,done=false,hold=null,off=null,t0=0;
+    function at(a){a=a*Math.PI/180;return {x:CX+RR*Math.cos(a),y:CY+RR*Math.sin(a)}}
+    var S=[{k:'cow',n:'牛',p:at(-90)},{k:'dung',n:'牛糞',p:at(-18)},{k:'plant',n:'処理場',p:at(54)},{k:'fert',n:'有機肥料',p:at(126),slot:1},{k:'grass',n:'ネピアグラス',p:at(198),slot:1},{k:'lamp',n:'電気',p:{x:212,y:150},slot:1}];
+    var D=[{k:'fert',x:248,y:30},{k:'lamp',x:248,y:78},{k:'grass',x:248,y:126}].map(function(d){d.hx=d.x;d.hy=d.y;d.on=false;return d});
+    var HINT={fert:'有機肥料は、<b>植物を育てる</b>ためのものです。それを処理センターとネピアグラスの<b>間に</b>置く必要があります。',grass:'ネピアグラスが成長したら、それを刈り取って<b>牛に与える</b>のです。それを<b>牛の前に置く</b>必要があります。',lamp:'バイオガスを使って<b>発電</b>することができる。電灯は<b>処理センターの隣</b>にある空いた場所に置く。'};
+    function pic(k,x,y){var g='<g transform="translate('+f1(x)+' '+f1(y)+')">';
+      if(k==='cow')return g+cowS(-6,14,.5,1)+'</g>';
+      if(k==='dung')return g+'<path d="M-10 8Q-12 0 -4 -2Q-4 -10 4 -8Q12 -6 10 2Q14 8 6 10H-6Z" fill="#7A5A3A"/></g>';
+      if(k==='plant')return g+'<path d="M-14 10V-2Q-14 -12 -4 -12Q6 -12 6 -2V10Z" fill="#9AB0A0" stroke="#5A7464" stroke-width="1.4"/><path d="M8 10V0Q8 -8 14 -8" stroke="#5A7464" stroke-width="3" fill="none"/></g>';
+      if(k==='fert')return g+'<path d="M-9 10L-11 -6H11L9 10Z" fill="#C8A878" stroke="#8A6A4A" stroke-width="1.4"/><text y="6" font-size="10" font-weight="700" fill="#5A3A20" text-anchor="middle">肥料</text></g>';
+      if(k==='grass')return g+napier(0,12,.7)+'</g>';
+      return g+'<path d="M-7 -2A8 8 0 1 1 7 -2Q4 2 4 6H-4Q-4 2 -7 -2Z" fill="'+(done?'#FFE070':'#F0E8C8')+'" stroke="#8A7A50" stroke-width="1.4"/><rect x="-4" y="7" width="8" height="4" fill="#8A8A84"/>'+(done?'<circle r="16" fill="#FFE070" opacity=".35"/>':'')+'</g>'}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF2E4"><rect x="-400" y="182" width="1200" height="60" fill="'+GRASS2+'"/><circle cx="'+CX+'" cy="'+CY+'" r="'+RR+'" fill="none" stroke="#BD9558" stroke-width="3" stroke-dasharray="6 5" id="ring"/>'+
+      [-54,18,90,162,234].map(function(a){var p=at(a),r=a*Math.PI/180;return '<path d="M0 -6L8 0L0 6Z" fill="#BD9558" transform="translate('+f1(p.x)+' '+f1(p.y)+') rotate('+f1(a+90)+')"/>'}).join('')+
+      '<path d="M'+f1(S[2].p.x+16)+' '+f1(S[2].p.y+2)+'L'+(S[5].p.x-18)+' '+(S[5].p.y-2)+'" stroke="#BD9558" stroke-width="3" stroke-dasharray="4 4"/><text x="'+(S[5].p.x-28)+'" y="'+(S[5].p.y-14)+'" font-size="12" fill="#8A6A3A" text-anchor="middle">バイオガス</text>'+
+      '<g id="st"></g><g id="dk"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),stE=svg.querySelector('#st'),dk=svg.querySelector('#dk'),ring=svg.querySelector('#ring');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){
+      stE.innerHTML=S.map(function(st){var filled=!st.slot||D.some(function(d){return d.k===st.k&&d.on});return '<circle cx="'+f1(st.p.x)+'" cy="'+f1(st.p.y)+'" r="19" fill="'+(filled?'#FFF8EC':'#F4ECDC')+'" stroke="'+(filled?'#8A7A64':'#DB2E27')+'" stroke-width="2" '+(filled?'':'stroke-dasharray="4 3"')+'/>'+(filled?pic(st.k,st.p.x,st.p.y):'<text x="'+f1(st.p.x)+'" y="'+f1(st.p.y+6)+'" font-size="16" font-weight="700" fill="#DB2E27" text-anchor="middle">?</text>')+
+        '<text x="'+f1(st.p.x)+'" y="'+f1(st.p.y+(st.p.y<CY-30?-24:34))+'" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle" stroke="#EEF2E4" stroke-width="3" paint-order="stroke">'+(filled?st.n:'')+'</text>'}).join('');
+      dk.innerHTML=D.map(function(d){return d.on?'':'<g><rect x="'+f1(d.x-26)+'" y="'+f1(d.y-18)+'" width="52" height="40" rx="8" fill="#fff" stroke="#BD9558" stroke-width="1.6"/>'+pic(d.k,d.x,d.y-2)+'<text x="'+f1(d.x)+'" y="'+f1(d.y+18)+'" font-size="11" font-weight="700" fill="#5A4E48" text-anchor="middle">'+({fert:'有機肥料',grass:'ネピアグラス',lamp:'電灯'})[d.k]+'</text></g>'}).join('');
+      bar.style.width=(done?100:D.filter(function(d){return d.on}).length/3*90)+'%'}
+    draw();
+    function put(d,p){var best=30,hit=null;S.forEach(function(st){if(!st.slot)return;var q=dist(p,st.p);if(q<best){best=q;hit=st}});
+      if(!hit){d.x=d.hx;d.y=d.hy;draw();say(msg,'カードを<b>赤い疑問符</b>のある空欄にドラッグして移動させてください。',1);return}
+      if(hit.k!==d.k){d.x=d.hx;d.y=d.hy;draw();say(msg,HINT[d.k],1);return}
+      if(D.some(function(o){return o!==d&&o.on&&o.k===hit.k}))return;
+      d.on=true;draw();
+      if(D.every(function(o){return o.on})){done=true;draw();anim(function(dt){t0+=dt;ring.setAttribute('stroke-dashoffset',f1(-t0*30));if(t0>3)return false});lvDone(area,i,l,msg,'一つの輪を形成しました！電灯も点いたです。');return}
+      say(msg,'正解！ あと '+D.filter(function(o){return !o.on}).length+' 枚だよ。')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){hold=null;D.forEach(function(d){if(!d.on&&Math.abs(p.x-d.x)<30&&Math.abs(p.y-d.y)<24)hold=d});if(hold)off={x:p.x-hold.x,y:p.y-hold.y};else say(msg,'右側にある<b>カード</b>を長押しし、円内の空いた場所にドラッグして移動させてください。',1);return}
+      if(t==='move'&&hold){hold.x=p.x-off.x;hold.y=p.y-off.y;draw();return}
+      if(t==='up'&&hold){var d=hold;hold=null;put(d,{x:d.x,y:d.y})}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーでカードを1枚置く。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var d=D.filter(function(d){return !d.on})[0],st=S.filter(function(s){return s.k===d.k})[0];put(d,st.p)}});
+    later(function(){if(!D.some(function(d){return d.on}))say(msg,'<b>牛糞</b>から始めて、矢印の方向に沿って考えてみましょう。処理センターで作られたものを使って、何を栽培することができるでしょうか？')},7000);
+  },
+
+  /* 第 6 關：按住奶瓶對準子牛的嘴，子牛會頂開，要推回去，餵到喝光 */
+  feed:function(area,i,l){
+    var CXp=214,CYp=152,SC=1.15,MO={x:CXp-40*SC,y:CYp-22*SC},B={x:80,y:100},milk=1,hold=false,off=null,bt=0,bumped=0,done=false,shake=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0E0"><rect x="-400" y="152" width="1200" height="60" fill="'+SOIL+'"/><path d="M-400 96H720M-400 120H720" stroke="#B89A70" stroke-width="5"/>'+
+      [0,60,120,180,240,300].map(function(x){return '<path d="M'+x+' 84V152" stroke="#9A7A50" stroke-width="5"/>'}).join('')+
+      '<g id="cf"></g><g id="mo"></g><g id="bo"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cf=svg.querySelector('#cf'),mo=svg.querySelector('#mo'),bo=svg.querySelector('#bo'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function near(){return dist(B,MO)<15}
+    function draw(){var dx=shake>0?Math.sin(shake*40)*3:0;
+      cf.innerHTML='<g transform="translate('+f1(dx)+' 0)">'+cowS(CXp,CYp,SC,-1,{calf:true})+'</g>';
+      mo.innerHTML=done?'':'<circle cx="'+f1(MO.x)+'" cy="'+f1(MO.y)+'" r="13" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>';
+      // 奶瓶：奶嘴尖端在 B，瓶身往左上斜
+      bo.innerHTML='<g transform="translate('+f1(B.x)+' '+f1(B.y)+') rotate(-20)"><path d="M0 0Q-6 -3 -10 0Q-6 3 0 0Z" fill="#E8A860"/><rect x="-16" y="-5" width="7" height="10" fill="#C8C8C0"/><rect x="-62" y="-11" width="46" height="22" rx="7" fill="#F4F8FA" stroke="#8A9AA4" stroke-width="1.6"/><rect x="'+f1(-62+46*(1-milk))+'" y="-9" width="'+f1(46*milk)+'" height="18" rx="5" fill="#FFFDF4"/><path d="M-50 -11V-6M-40 -11V-6M-30 -11V-6" stroke="#8A9AA4" stroke-width="1.2"/></g>';
+      ct.innerHTML='<rect x="104" y="6" width="112" height="24" rx="12" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="160" y="23" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">残り '+Math.max(0,Math.round(milk*100))+'%</text>';
+      bar.style.width=(done?100:(1-milk)*90)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;if(shake>0)shake=Math.max(0,shake-dt);
+      if(hold&&near()){milk=Math.max(0,milk-dt*.2);bt+=dt;
+        if(bt>1.5){bt=0;off.x-=30;off.y-=6;B.x-=30;B.y-=6;shake=.3;if(!bumped){bumped=1;say(msg,'子牛は力強く飲んでいて、頭で<b>突いた</b>のです！哺乳瓶が押し開けられてしまいました。すぐに<b>元に戻して</b>ください。',1)}}
+        if(milk<=0){done=true;draw();lvDone(area,i,l,msg,'ミルクが全部なくなっちゃった！');return false}}
+      draw()});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var c={x:B.x-20,y:B.y+8};if(dist(p,c)<34||dist(p,B)<22){hold=true;off={x:B.x-p.x,y:B.y-p.y}}else say(msg,'左側の<b>哺乳瓶</b>を長押しし、子牛の口元までドラッグして移動させてください。',1);return}
+      if(t==='move'&&hold){B.x=clamp(p.x+off.x,30,300);B.y=clamp(p.y+off.y,30,170);return}
+      if(t==='up'){hold=false;if(milk>0&&milk<1)say(msg,'<b>哺乳瓶をずっと支えて</b>あげないと、子牛はミルクを飲めないんだよ。',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで子牛にミルクをあげる。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();milk=0;B.x=MO.x;B.y=MO.y;done=true;draw();lvDone(area,i,l,msg,'ミルクが全部なくなっちゃった！')}});
+    later(function(){if(milk>=1)say(msg,'<b>哺乳瓶</b>を長押しし、乳首を子牛の口の横にある<b>赤い破線の円</b>に合わせてください。')},6000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

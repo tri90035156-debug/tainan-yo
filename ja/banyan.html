@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>榕園ミッション・成功大学の榕園</title>
+<meta name="description" content="成功大学の学生さんと1923年に植えたガジュマルの木かげへ。気根をほぐし、別の2本を植えた年をさがそう。礼賢楼の柱を左右対称に並べ、台風の前に枝を支えたら、寝転んで雲を数えよう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/banyan.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/banyan.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/banyan.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/banyan.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/banyan.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/banyan.html">
+<meta property="og:title" content="榕園ミッション・成功大学の榕園">
+<meta property="og:description" content="成功大学の学生さんと1923年に植えたガジュマルの木かげへ。気根をほぐし、別の2本を植えた年をさがそう。礼賢楼の柱を左右対称に並べ、台風の前に枝を支えたら、寝転んで雲を数えよう。">
+<meta property="og:image" content="https://tainanyo.tw/img/banyan.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="榕園ミッション・成功大学の榕園">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"榕園ミッション","url":"https://tainanyo.tw/ja/banyan.html","description":"成功大学の学生さんと1923年に植えたガジュマルの木かげへ。気根をほぐし、別の2本を植えた年をさがそう。礼賢楼の柱を左右対称に並べ、台風の前に枝を支えたら、寝転んで雲を数えよう。","inLanguage":"ja","image":"https://tainanyo.tw/img/banyan.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/banyan.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"成大榕園（臺南市東區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"東區"},"geo":{"@type":"GeoCoordinates","latitude":22.9975,"longitude":120.2175}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>榕園ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="成功大学の榕園のイラスト地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="いまと植えた頃を切り替える"><button type="button" data-era="now" aria-pressed="true">いま</button><button type="button" data-era="past" aria-pressed="false">植えた頃</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var GRASS='#CFE0A8',GRASS2='#BCD494',PATH='#E8D8B4',BARK='#8A6A4A',BARKD='#6A4E36',LEAF='#5E9A48',LEAFD='#4A8438',LEAFL='#78B05A',BRICK='#C8764E',BRICKD='#9A5436',STONE='#F2EADA',SKY='#CFE6F2';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 樹冠：上面圓圓鼓鼓、下面平平的。w 半寬、h 高，cy 是樹冠底
+function crown(cx,cy,w,h,seed,c1,c2){var r=rnd(seed||3),s='<path d="M'+f1(cx-w)+' '+f1(cy)+'Q'+f1(cx-w*1.02)+' '+f1(cy-h*1.05)+' '+f1(cx)+' '+f1(cy-h)+'Q'+f1(cx+w*1.02)+' '+f1(cy-h*1.05)+' '+f1(cx+w)+' '+f1(cy)+'Q'+f1(cx)+' '+f1(cy+h*.12)+' '+f1(cx-w)+' '+f1(cy)+'Z" fill="'+(c1||LEAF)+'"/>';
+  for(var k=0;k<9;k++){var a=Math.PI*(.08+k*.105),bx=cx-Math.cos(a)*w*.78,by=cy-Math.sin(a)*h*.78;s+='<circle cx="'+f1(bx)+'" cy="'+f1(by)+'" r="'+f1(Math.min(w,h)*(.26+r()*.1))+'" fill="'+(k%2?(c2||LEAFL):(c1||LEAF))+'"/>'}
+  s+='<path d="M'+f1(cx-w)+' '+f1(cy)+'Q'+f1(cx)+' '+f1(cy+h*.12)+' '+f1(cx+w)+' '+f1(cy)+'" stroke="'+LEAFD+'" stroke-width="3" fill="none"/>';
+  return s}
+// 從旁邊看的榕樹。o.props：碰到地的支柱根；o.young：剛種下的小樹；o.roots：垂下來的気根
+function banyan(x,y,s,o){o=o||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  if(o.young)return h+'<path d="M-4 0Q-3 -20 0 -34Q3 -20 4 0Z" fill="'+BARK+'"/><path d="M0 -26L-12 -36M0 -30L12 -40" stroke="'+BARK+'" stroke-width="3" stroke-linecap="round"/>'+crown(0,-34,26,22,o.seed||5)+'</g>';
+  h+='<path d="M-22 0Q-12 -8 -12 -30Q-14 -44 -40 -58L-30 -62Q-8 -50 -2 -60L4 -60Q8 -50 32 -64L40 -58Q14 -44 12 -30Q12 -8 22 0Z" fill="'+BARK+'" stroke="'+BARKD+'" stroke-width="1.6" stroke-linejoin="round"/>';
+  h+='<path d="M-6 -6Q-4 -24 -6 -40M6 -8Q4 -24 8 -38" stroke="'+BARKD+'" stroke-width="1.2" fill="none"/>';
+  (o.props||[]).forEach(function(px){h+='<path d="M'+(px-4)+' 0Q'+(px-3)+' -30 '+(px-2)+' -58H'+(px+2)+'Q'+(px+3)+' -30 '+(px+4)+' 0Z" fill="'+BARK+'" stroke="'+BARKD+'" stroke-width="1"/>'});
+  if(o.roots!==false)[-84,-64,-46,-26,24,44,62,86].forEach(function(rx,k){h+='<path d="M'+rx+' -60Q'+(rx+(k%2?2:-2))+' -40 '+rx+' '+(-30+(k%3)*8)+'" stroke="#9A7A58" stroke-width="1.4" fill="none"/>'});
+  h+=crown(0,-60,o.w||112,o.h||72,o.seed||7);
+  return h+'</g>'}
+// 從後面看的人（站著看的你）
+function back(x,y,s,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-14 0Q-14 -26 0 -28Q14 -26 14 0Z" fill="'+(c||'#DB2E27')+'"/><circle cy="-36" r="10" fill="#3A2E28"/></g>'}
+// 從旁邊看的人
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/><path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/><path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  if(opt.hat)h+='<path d="M-9 -45H9L6 -50H-6Z" fill="'+opt.hat+'"/>';
+  return h+'</g>'}
+// 有門廊的老房子（示意）：中間是三角形屋簷和圓柱，兩邊是紅磚的長房子。cols：柱子的 x（以中間為 0）
+function hall(x,y,s,cols){cols=cols||[-36,-12,12,36];var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<rect x="-130" y="-50" width="260" height="50" fill="'+BRICK+'" stroke="'+BRICKD+'" stroke-width="1.4"/><path d="M-136 -50H136L126 -62H-126Z" fill="#7A6A62"/>';
+  [-110,-90,-70,70,90,110].forEach(function(wx){h+='<rect x="'+(wx-6)+'" y="-40" width="12" height="20" rx="5" fill="#F4ECDC" stroke="'+BRICKD+'" stroke-width="1"/>'});
+  h+='<rect x="-54" y="-58" width="108" height="58" fill="'+STONE+'" stroke="#C8B898" stroke-width="1.2"/><path d="M-60 -58L0 -84L60 -58Z" fill="'+STONE+'" stroke="#B8A888" stroke-width="1.6"/><path d="M-44 -62L0 -78L44 -62Z" fill="none" stroke="#C8B898" stroke-width="1"/>';
+  cols.forEach(function(c){h+='<rect x="'+(c-4)+'" y="-56" width="8" height="54" fill="#FFFDF6" stroke="#B8A888" stroke-width="1"/><rect x="'+(c-6)+'" y="-58" width="12" height="4" fill="#E8DCC4"/>'});
+  h+='<rect x="-60" y="-3" width="120" height="5" fill="#D8CCB0"/>';
+  return h+'</g>'}
+// 長長的軍營（植えた頃）
+function barrack(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-80" y="-30" width="160" height="30" fill="'+BRICK+'" stroke="'+BRICKD+'" stroke-width="1.2"/><path d="M-86 -30H86L76 -42H-76Z" fill="#7A6A62"/>'+[-60,-36,-12,12,36,60].map(function(wx){return '<rect x="'+(wx-5)+'" y="-24" width="10" height="14" fill="#F4ECDC"/>'}).join('')+'</g>'}
+// 雲
+function cloud(x,y,s,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><ellipse rx="26" ry="11" fill="'+(c||'#fff')+'"/><circle cx="-10" cy="-8" r="11" fill="'+(c||'#fff')+'"/><circle cx="8" cy="-11" r="13" fill="'+(c||'#fff')+'"/><circle cx="20" cy="-3" r="8" fill="'+(c||'#fff')+'"/></g>'}
+// 拐杖一樣的支撐架（頂端是 Y 字）
+function prop(x,y,len,c){return '<g transform="translate('+f1(x)+' '+f1(y)+')"><path d="M0 0V'+f1(-len)+'" stroke="'+(c||'#B8925A')+'" stroke-width="6" stroke-linecap="round"/><path d="M-9 '+f1(-len-8)+'L0 '+f1(-len)+'L9 '+f1(-len-8)+'" stroke="'+(c||'#B8925A')+'" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'}
+var ICON={
+  shade:'<path d="M-11 -1Q-11 -11 0 -11Q11 -11 11 -1Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M0 -1V10M-6 10H6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+  root:'<path d="M-11 -9H11" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M-6 -9Q-8 0 -6 10M0 -9V10M6 -9Q8 0 6 4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-10 10H4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+  ruler:'<path d="M-11 4H11" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-9 4V0M-3 4V-1M3 4V0M9 4V-1" stroke="#fff" stroke-width="1.6"/><path d="M-3 -4V-11M-6 -8L-3 -11L0 -8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  pillar:'<path d="M-11 -4L0 -11L11 -4Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-6 -2V9M0 -2V9M6 -2V9M-10 10H10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  prop:'<path d="M-10 -6Q0 -10 10 -4" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M2 -6V10M-2 -10L2 -6L6 -10" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  cloud:'<path d="M-9 5H8A4.5 4.5 0 0 0 8 -4A6 6 0 0 0 -3 -5A5 5 0 0 0 -9 5Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF2E0" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="168" width="1200" height="60" fill="'+GRASS+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EAF2E0" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="24" font-size="22" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#EAF2E0" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#4A5A3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：成大光復キャンパス的榕園。中間是ガジュマルの古木，北邊是有門廊的老房子（礼賢楼），南邊是芝生。
+// 「いま」（地圖一開始的樣子）：一片大榕樹；「植えた頃」：1923年，剛種下的榕樹，旁邊是軍營
+var STOPS=[{lv:1,n:'芝生',x:430,y:560,k:'grass'},{lv:2,n:'老木',x:430,y:392,k:'dot'},{lv:3,n:'老木の西',x:240,y:360,k:'gone'},{lv:4,n:'礼賢楼',x:430,y:180,k:'hall'},{lv:5,n:'別の木',x:640,y:440,k:'dot'},{lv:6,n:'木かげ',x:560,y:330,k:'cloud'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='grass')return t+back(-8,14,.7,'#DB2E27')+back(12,14,.6,'#3E7EA8')+'</g>';
+  if(s.k==='gone')return t+'<circle r="16" fill="none" stroke="#8A7A70" stroke-width="2" stroke-dasharray="3 4"/><text y="6" font-size="16" font-weight="700" fill="#8A7A70" text-anchor="middle">?</text></g>';
+  if(s.k==='hall')return t+'</g>';
+  if(s.k==='cloud')return t+cloud(0,0,.7)+'</g>';
+  return t+'<circle r="9" fill="#FFF8EC" stroke="#DB2E27" stroke-width="2"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+GRASS2+'"/>';
+  h+='<rect x="80" y="40" width="680" height="600" rx="24" fill="'+GRASS+'"/>';
+  // 校園的路
+  h+='<path d="M430 660V470M80 250H760M300 250V90M560 250V90" stroke="'+PATH+'" stroke-width="22" fill="none" stroke-linecap="round"/>';
+  h+=hall(430,206,.9,[-36,-12,12,36]);
+  h+='<g id="deco"></g>';
+  // 路線
+  h+='<path d="M430 560Q440 470 430 392Q330 390 240 360Q320 240 430 180Q600 230 640 440Q600 380 560 330" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+GRASS+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('成功大学の榕園',190,520,24,'#6C2024')+T('東区・成功大学',190,542,14,'#5A6A4A');
+  h+='<g transform="translate(200 130)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+=T('イメージ図です（実際の縮尺ではありません）',560,622,12,'#6A7A5A');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+38)+'" cy="'+(s.y-38)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+38)+'" y="'+(s.y-33.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+(s.k==='hall'?46:34))+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){
+  var p='',q='';
+  // いま：一片大榕樹，ガジュマルの古木最大，旁邊有柵
+  q+='<ellipse cx="430" cy="392" rx="110" ry="20" fill="#A8C47E"/><ellipse cx="430" cy="392" rx="64" ry="13" fill="none" stroke="#8A6A4A" stroke-width="2" stroke-dasharray="5 4"/>';
+  q+=banyan(600,300,.75,{seed:11})+banyan(310,450,.6,{seed:4})+banyan(640,440,.8,{seed:9,props:[-60,52]})+banyan(430,392,1.0,{seed:7,props:[-74,-50,58,80]});
+  q+=back(400,580,.7,'#E0A030')+back(462,590,.65,'#8A4AA0');
+  // 植えた頃（1923年）：一棵剛種下的榕樹，旁邊是軍營
+  p+='<rect x="80" y="260" width="680" height="380" rx="24" fill="'+GRASS+'"/>';
+  p+=barrack(220,320,1)+barrack(640,320,1)+banyan(430,392,1.7,{young:1});
+  p+=person(380,430,.7,'#6A7A4A',{hat:'#4A5A3A'})+person(400,430,.7,'#6A7A4A',{hat:'#4A5A3A'})+person(420,430,.7,'#6A7A4A',{hat:'#4A5A3A'})+person(470,432,.7,'#6A7A4A',{hat:'#4A5A3A',dir:-1});
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'<text x="430" y="480" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+GRASS+'" stroke-width="4" paint-order="stroke">1923年、隣は兵舎</text></g><g id="now">'+q+'<text x="610" y="560" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+GRASS+'" stroke-width="4" paint-order="stroke">今は大学の大きな木</text></g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[70,10,700,700],kick:'榕園ミッション',h:'成功大学の榕園',
+   html:'<p>台南の東区にある<b>成功大学</b>には、大きなガジュマルが集まる<b><ruby>榕園<rt>ようえん</rt></ruby></b>があるよ。一番大きな<b>ガジュマルの古木</b>が植えられたのは<b>1923年</b>。もう100年をこえたんだ。</p><p>大学のキャンパスになる前は、軍隊が使う<b>兵営地</b>だったよ。</p><p class="task">大学に通うお姉さんと、榕園を散歩しよう。ステージをクリアするたびにスタンプが1つもらえるよ！</p>',
+   after:'<p class="note">地図の右上で<b>いま</b>と<b>植えた頃</b>を切り替えてみよう。<br>授業のじゃまにならないように静かに歩こう。榕園の芝生や柵の中には入らないでね。木から下がった根も引っぱらないでね。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・芝生',h:'木かげまで歩こう',
+   html:'<p>大学の門を入ると広い芝生があるよ。遠くに見える大きな木が<b>ガジュマルの古木</b>だよ。</p><p>案内役のお姉さんが「新聞には、<b><ruby>樹冠<rt>じゅかん</rt></ruby></b>が<b>きのこのかさ</b>みたいって書いてあったよ。近づくともっと大きく見えるよ」と言ったよ。</p><p class="note"><b>榕園</b>では古木の周りの芝生を踏まず、柵の外から見よう。<br>おうちの方へ：台湾英文新聞（2023年）では樹冠をきのこのかさにたとえ、1923年4月21日の植樹から100年と伝えています。木かげと柵の位置はゲーム用の例です。</p>',
+   task:'画面を<b>長押し</b>して歩こう。近づくと木がどんどん大きくなるよ。<b>木かげ</b>の端で<b>指を離して</b>ね。<b>柵</b>の中には入らないよ。',game:'walk',stamp:['shade','木かげに到着'],
+   win:'木かげに着いたね。涼しい！見上げると、丸い樹冠が大きく広がっているよ。',
+   why:['この大きな木は何歳？','古木がここに植えられたのは<b>1923年</b>。2023年でちょうど100年だよ。植えたとき何歳だったかは資料が少なくてわからないから、ここに来てからの年数を数えるよ。'],
+   q:{t:'ガジュマルの古木を植えたのは何年？',o:['1923年','1966年','2015年'],a:0,hint:'カードのいちばん上のお話を読んでみよう。',
+      e:'正解！<b>1923年</b>に植えたよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・ガジュマルの古木',h:'大きな木のひげをとかそう',
+   html:'<p>近づくと、枝からひげみたいな細いものが何本も垂れているよ。これが<b><ruby>気根<rt>きこん</rt></ruby></b>。枝から生えて空中にぶら下がる根だよ。</p><p>下へ下へと伸びて地面に届くと、土の中に入り、太くなって<b><ruby>支柱根<rt>しちゅうこん</rt></ruby></b>になるよ。</p><p class="note">とかすのはゲームの中だけ。榕園では気根を引いたり、つかまってぶら下がったりせず、見るだけにしよう。<br>おうちの方へ：ウィキペディア「気根」によると、枝から伸びるひげ状の根が地中に入ると幹のような木質の柱になり、1本の木が森のように広がります。結び目はゲームの演出です。</p>',
+   task:'風で4本の<b>気根</b>が絡まったよ。結び目の<b>上</b>に指を置き、<b>下へ</b>とかして1本ずつほどこう。',game:'comb',stamp:['root','気根をほぐした'],
+   win:'4本ともほどけた！土に届いた根は少しずつ太くなり、木を支える柱になるんだ。',
+   why:['どうしてガジュマルにひげが生えるの？','ひげの正体は<b>気根</b>だよ。地面に届いて土に入ると、幹のように太い<b>支柱根</b>になって木を支えるよ。柱が増えると、<b>一本の木が森に</b>見えるほど広がるんだ。'],
+   q:{t:'気根が土に届くとどうなる？',o:['落ちてなくなる','太くなって木を支える柱になる','花が咲く'],a:1,hint:'ほどいた根が土につくとどうなったかな？',
+      e:'正解！木を支える<b>支柱根</b>になるよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・古木の西側',h:'ほかの2本はどこ？',
+   html:'<p><b>1923年</b>、日本の<b><ruby>皇太子<rt>こうたいし</rt></ruby></b>（のちの昭和天皇）がここの<b>兵営地</b>に来て、兵隊の並ぶ<b>観兵式</b>を見たあと、あのガジュマルを植えたよ。</p><p>そのあと日本の<b>皇族</b>（天皇の家族）の2人も、古木の<b>西</b>にガジュマルを1本ずつ植えたよ。古木から約20メートルと約40メートルの所だよ。</p><p class="note">おうちの方へ：台湾英文新聞（2023年）によると、裕仁皇太子は1923年4月21日、将兵をねぎらい観兵式のあとに植樹。1925年に秩父宮雍仁親王、1926年に高松宮宣仁親王が西へ20、40mの所に植えた2本は、写真から現存しないと推定されます。ウィキペディア「国立成功大学榕園」も同様です。年表はゲーム用です。今の西側の様子は現地で見てみてください。</p>',
+   task:'2本目を植えたのは古木の<b>2年</b>後、3本目はさらに<b>1年</b>後。下の年表で2本を植えた年をタップしよう。',game:'years',stamp:['ruler','年を発見'],
+   win:'1925年と1926年、両方見つけたね！でも今、古木の西には…',
+   why:['西の2本はどうしてなくなったの？','いろいろな年の写真を比べると、<b>2本はもうない</b>ようだよ。理由はまだわからないんだ。今、古木のそばにあるガジュマルはあとから育ったものらしいよ。'],
+   q:{t:'西に植えた2本のガジュマルは今どうなった？',o:['もう残っていないらしい','いちばん大きな木になった','台南公園に移された'],a:0,hint:'さっきの年表の上に出た今の様子を思い出そう。',
+      e:'正解！写真を比べると、<b>2本はもうない</b>ようだよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・礼賢楼',h:'左右対称の玄関',
+   html:'<p>榕園のそばには<b>100年以上前</b>に日本軍の<b><ruby>兵舎<rt>へいしゃ</rt></ruby></b>として建てられた建物があるよ。そのあと台湾の軍隊が使い、<b>1966年</b>に成功大学に引き渡されたよ。今は<b><ruby>国定史跡<rt>こくていしせき</rt></ruby></b>なんだ。</p><p>その一つが昔の軍の本部、<b>礼賢楼</b>だよ。いちばん美しいのは丸い柱でひさしを支える<b>ロマネスク様式の玄関</b>なんだ。</p><p class="note">中に入れるか掲示を見てね。授業のじゃまにならないよう静かにしよう。<br>おうちの方へ：台南旅遊網「礼賢楼」は玄関と現在の成功大学芸術研究所を紹介。ウィキペディアによると旧日本軍台湾歩兵第2連隊の指揮棟でした。国定史跡の指定と1966年の移管は大学の発表によります。完成年は1911年、1912年など諸説あります。柱の数や形は一例です。</p>',
+   task:'玄関の左右は同じ形だよ。<b>柱</b>を1本タップしてから、<b>反対側</b>の同じ位置にある柱をタップしよう。3組見つけてね。',game:'pairs',stamp:['pillar','左右対称'],
+   win:'3組見つけた！玄関を真ん中で分けると、左右がぴったり同じだね。',
+   why:['軍の施設がどうして大学になったの？','日本統治時代は日本軍が、そのあとは台湾の軍隊が使っていたよ。<b>1966年</b>に成功大学に渡り、<b>光復キャンパス</b>になったんだ。残った建物は今、大学の学科が使っているよ。'],
+   q:{t:'ここが成功大学に引き渡されたのは何年？',o:['1923年','1966年','2015年'],a:1,hint:'カードのいちばん上のお話を読んでみよう。',
+      e:'正解！<b>1966年</b>に成功大学に引き渡されたよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・もう一本のガジュマル',h:'台風の前に枝を支えよう',
+   html:'<p><b>2015年</b>、<b><ruby>台風<rt>たいふう</rt></ruby></b>で榕園のガジュマルが1本、大きな被害を受けたよ。</p><p>心を痛めた卒業生がみんなで500万台湾ドルを集めて、榕園の大きな木の世話をする<b>樹木保護基金</b>を作ったよ。</p><p class="note">おうちの方へ：台湾英文新聞（2023年）によると2015年の台風ソウデロアで木が傷み、創立記念日に募金が始まりました。ウィキペディアにも卒業生が500万台湾ドルを集めたとあります。どの木がどう傷んだかは両者で異なります。支えの使い方はゲーム用で、榕園の実際の方法とは異なります。</p>',
+   task:'また台風が来るよ。下の<b>支え</b>を枝の下へ動かそう。太い枝ほど重いから、<b>いちばん太い枝から</b>支えてね。',game:'brace',stamp:['prop','枝を支えた'],
+   win:'3本とも支えたね。強い風が吹いても大丈夫！',
+   why:['どうして古木には人の世話が必要なの？','古木も病気になったり台風で傷んだりするよ。<b>1994年</b>に古木が病気になると会社や卒業生が寄付し、2015年の台風のあとには卒業生が<b>樹木保護基金</b>を作ったよ。そのあと大学も古木を登録して定期的に世話をしているんだ。'],
+   q:{t:'2015年の台風のあと、卒業生は何をした？',o:['ガジュマルを切り倒した','寄付を集めて樹木保護基金を作った','榕園を囲んで見えなくした'],a:1,hint:'カードの2番目の段落を見てください。',
+      e:'正解！みんなでお金を出して<b>樹木保護基金</b>を作ったよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・木かげ',h:'寝転んで雲を数えよう',
+   html:'<p>最後にお姉さんが「<b>雲を数えよう</b>！」と言ったよ。</p><p>見上げると、ぎっしり茂った葉の間に小さなすき間があるよ。白い雲がゆっくり横切っていくね。</p><p class="note">芝生に入ったり寝転んだりしていいかは現地の決まりを見てね。柵の中には入らないよ。<br>おうちの方へ：台湾英文新聞（2023年）によると「榕園で雲を数える」はかつて成功大学の十景に選ばれ、のちに台南の名所になりました。この資料だけで確認した一説です。雲と葉のすき間はゲームの演出です。</p>',
+   task:'葉に隠れた雲は見えないよ。<b>葉のすき間</b>に出たらタップして一つと数えよう。5個数えてね。',game:'clouds',stamp:['cloud','雲を数えた'],
+   win:'1、2、3、4、5！雲を5個数えたね！',
+   why:['「榕園で雲を数える」って何？','木の下に寝転んで雲を見ることを<b>榕園で雲を数える</b>と呼ぶんだって。大学が選んだ美しい景色10か所（<b>十景</b>）の一つで、のちに台南の名所になったという話があるよ。'],
+   q:{t:'ガジュマルの下で雲を見上げることを何と呼ぶそう？',o:['榕園で雲を数える','榕園で月を見る','榕園で雨の音を聞く'],a:0,hint:'さっき何をしていたかな？',
+      e:'正解！<b>榕園で雲を数える</b>だよ。'}},
+  {cam:[70,10,700,700],kick:'ミッションクリア',h:'成功大学の榕園',
+   html:'<p>古木の木かげまで歩いて気根をとかし、ほかの2本を植えた年も見つけたね。左右対称の玄関を見て、台風の前に枝を支え、最後は寝転んで雲を数えたよ。成功大学では古木を柵の外から見て、気根は引っ張らないでね。</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F0F2',W_LAND='#EAF2E0',W_WARM='#F4EEDC';
+var WORDS={
+  '榕園':['成功大学の光復キャンパスに大きなガジュマルが集まる所。いちばん大きな木は1923年に植えたよ。',banyan(-40,30,.5,{seed:4})+banyan(36,30,.45,{seed:9})+banyan(0,40,.7,{seed:7}),W_LAND],
+  'ガジュマルの古木':['榕園でいちばん大きなガジュマル。1923年に植えて100年を超えたよ。',banyan(0,60,.8,{props:[-74,58]}),W_LAND],
+  '樹冠':['木の上のほうに枝と葉が広がった部分。古木の樹冠はきのこのかさに似ているよ。',crown(0,30,90,60,7)+'<path d="M-6 30V70M6 30V70" stroke="'+BARK+'" stroke-width="8"/>',W_SKY],
+  '気根':['ひげのように枝から空中に垂れ下がる根。','<path d="M-60 -30H60" stroke="'+BARK+'" stroke-width="12" stroke-linecap="round"/>'+[-44,-24,-4,16,36].map(function(x,k){return '<path d="M'+x+' -26Q'+(x+4)+' 0 '+x+' '+(10+k%2*16)+'" stroke="#9A7A58" stroke-width="2.4" fill="none"/>'}).join(''),W_SKY],
+  '支柱根':['気根が土に入って太くなり、柱のように木を支える根。','<rect x="-80" y="40" width="160" height="20" fill="'+GRASS2+'"/><path d="M-70 -40H70" stroke="'+BARK+'" stroke-width="12" stroke-linecap="round"/><path d="M-30 -36V40M30 -36V40" stroke="'+BARK+'" stroke-width="10"/><path d="M0 -36Q2 -10 0 4" stroke="#9A7A58" stroke-width="2.4" fill="none"/>',W_SKY],
+  '一本の木が森に':['気根からできた柱に支えられてガジュマルが広がり、1本でも森のように見えること。',banyan(0,50,.75,{props:[-80,-56,-30,34,60,84]}),W_LAND],
+  '兵営地':['兵隊が暮らし、訓練する場所。ここは昔、日本軍が使い、そのあと台湾の軍隊が使ったよ。',barrack(0,20,.9)+person(-20,50,.8,'#6A7A4A',{hat:'#4A5A3A'})+person(10,50,.8,'#6A7A4A',{hat:'#4A5A3A'}),W_WARM],
+  '兵舎':['兵隊が暮らしたり働いたりする建物。榕園のそばの古い建物は昔の兵舎だよ。',barrack(0,20,1),W_WARM],
+  '皇太子':['次に天皇になる予定の皇子。1923年、日本の裕仁皇太子がここにガジュマルを植えたよ。',banyan(20,40,.9,{young:1})+person(-24,44,1.2,'#2A3A5A',{hat:'#2A2020'}),W_LAND],
+  '観兵式':['兵隊が整列し、指揮官などが様子を見る行事。','<rect x="-80" y="44" width="160" height="12" fill="'+PATH+'"/>'+[-48,-24,0,24,48].map(function(x){return person(x,44,.9,'#6A7A4A',{hat:'#4A5A3A'})}).join(''),W_WARM],
+  '国定史跡':['国が大切に守ると決めた歴史のある場所。榕園のそばの昔の兵舎もその一つだよ。',hall(0,40,.6),W_SKY],
+  'ロマネスク様式の玄関':['古代ローマの建物のように丸い柱でひさしを支える入口。礼賢楼にあるよ。',hall(0,50,.95).replace(/<rect x="-130"[^>]*>/,''),W_SKY],
+  '光復キャンパス':['成功大学のキャンパスの一つ。軍が使っていた土地が1966年に大学に引き渡されたよ。',hall(0,30,.55)+banyan(0,70,.3,{roots:false}),W_LAND],
+  '樹木保護基金':['古木の世話をするためにみんなで出し合ってためたお金。','<circle cx="-24" cy="20" r="26" fill="#F2C84A" stroke="#C8962A" stroke-width="3"/><text x="-24" y="28" font-size="24" font-weight="900" fill="#8A5A1A" text-anchor="middle">$</text>'+banyan(34,50,.4,{young:1}),W_WARM],
+  '台風':['夏や秋に海から来る大あらし。強い風と雨で枝が折れることがあるよ。',banyan(0,60,.55,{seed:3})+'<path d="M-90 -40Q-40 -60 0 -40M-80 -10Q-30 -30 20 -10" stroke="#7A9AB8" stroke-width="4" fill="none" stroke-linecap="round"/>',W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["成功大学の榕園","成功大学 榕園"]],"2":[["成功大学の榕園","成功大学 榕園"]],"4":[["礼賢楼（成功大学光復キャンパス）","成功大学 礼賢楼"],["大成館（成功大学光復キャンパス）","成功大学 大成館"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+var LEARN='';  // 延伸閱讀頁
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var KEY='tainan-banyan';
+var NOTE='おうちの方へ：榕園は台南市東区にある成功大学光復キャンパス内です。芝生や柵の中には入らず、気根を引いたりぶら下がったりしないでください。授業の妨げにならないよう静かにし、休日や団体での見学は大学の案内をご確認ください。<br>出典：台湾英文新聞（2023年）とウィキペディア「国立成功大学榕園」（1923年4月21日の植樹、別の2本、樹木保護基金）、ウィキペディアの気根と兵舎の項目、台南旅遊網「礼賢楼」、成功大学の発表（兵舎と1966年の移管）。雲を数える風景が大学十景という説は一つの報道に基づきます。建設年、現存棟数、2015年に被害を受けた木は資料により異なります。古木に支柱根があるかは現地確認が必要です。木かげ、柵、気根、年表、柱、支え、雲はゲーム用のイメージです。地図は実際の縮尺とは異なるイメージです。';
+
+
+var GAMES={
+  start:function(area){
+    var art=banyan(160,166,.95,{props:[-74,58]})+back(250,170,.6,'#3E7EA8')+back(272,172,.5,'#DB2E27');
+    setScene(idCard('成大の老ガジュマル','1923年に植えてから100年以上',art,[['樹冠',262,48,214,62],['気根',44,140,99,128]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：按住往前走，越近大樹越大（近大遠小）；走到樹蔭邊邊放開，太近會走進圍欄 */
+  walk:function(area,i,l){
+    var z=0,hold=false,done=false,FY=176;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="96" width="1200" height="140" fill="'+GRASS+'"/><g id="tg"></g><g id="yg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tg=svg.querySelector('#tg'),yg=svg.querySelector('#yg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function geo(){var by=100+60*z,sc=.35+1.25*z;return {by:by,s:sc,shade:by+30*sc,fence:by+13*sc}}
+    function draw(){var g=geo(),inS=g.shade>=FY;
+      tg.innerHTML='<g transform="translate(160 '+f1(g.by)+') scale('+f1(g.s)+')"><ellipse rx="130" ry="30" fill="#9CB872"/><ellipse rx="74" ry="13" fill="none" stroke="#8A6A4A" stroke-width="'+f1(2.4/g.s+.6)+'" stroke-dasharray="6 4"/></g>'+
+        banyan(160,g.by,g.s,{props:[-74,-50,58,80]})+
+        (g.s>.9?'<text x="250" y="'+f1(g.fence+12)+'" font-size="13" font-weight="700" fill="#6A4E36" text-anchor="middle" stroke="'+GRASS+'" stroke-width="3" paint-order="stroke">柵</text>':'');
+      yg.innerHTML=back(160,FY+12,.9,inS?'#A8302A':'#DB2E27')+(!hold&&!done?'<circle cx="160" cy="'+(FY-14)+'" r="26" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/>':'');
+      bar.style.width=(done?100:Math.min(90,z/.85*90))+'%'}
+    draw();
+    anim(function(dt){if(done)return false;if(hold){z=Math.min(1.05,z+dt*(geo().shade>=FY?.08:.16));draw()}});
+    function stop(){var g=geo();
+      if(g.fence>=FY){z=.55;draw();say(msg,'柵の中に入ったよ！木の周りの芝生を踏まないでね。戻ってゆっくり歩こう。',1);return}
+      if(g.shade<FY){say(msg,'まだ日なた。もう一度長押しして木かげに近づこう。',1);return}
+      done=true;draw();lvDone(area,i,l,msg,'ぴったり！柵の外で木かげの端に立てたね。')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){hold=true;draw();return}
+      if(t==='up'&&hold){hold=false;stop();draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで木かげのふちまで歩く。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();z=.84;stop();draw()}});
+    later(function(){if(!done&&!hold&&z===0)say(msg,'画面を長押しすると歩くよ。')},7000);
+  },
+
+  /* 第 2 關：從上往下梳開打結的気根；梳開後自己垂下去，碰到土的會變粗，變成支柱根 */
+  comb:function(area,i,l){
+    var R=[{x:80,long:1},{x:130},{x:190,long:1},{x:240}],cur=null,sy=0,my=0,cx=-99,cy=-99,done=false,n=0,GY=170;
+    R.forEach(function(r){r.w=1.8;r.ok=false});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="'+GY+'" width="1200" height="60" fill="#B89A6A"/><rect x="-400" y="'+GY+'" width="1200" height="6" fill="'+GRASS2+'"/>'+
+      '<rect x="-400" y="-300" width="1200" height="312" fill="'+LEAFD+'"/>'+(function(){var h='';for(var x=-20;x<=340;x+=26)h+='<circle cx="'+x+'" cy="'+(x%52?4:10)+'" r="20" fill="'+(x%52?LEAF:LEAFL)+'"/>';return h})()+'<path d="M-20 22Q160 34 340 18" stroke="'+BARK+'" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M-20 22Q160 34 340 18" stroke="'+BARKD+'" stroke-width="1.4" fill="none" transform="translate(0 6)"/>'+
+      '<g id="rg"></g><g id="cg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rg=svg.querySelector('#rg'),cg=svg.querySelector('#cg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function knot(x){return 'M'+x+' 30Q'+(x+14)+' 44 '+(x-6)+' 56Q'+(x-22)+' 70 '+(x+2)+' 74Q'+(x+20)+' 78 '+(x+8)+' 62Q'+(x-6)+' 50 '+(x-12)+' 80Q'+(x-14)+' 96 '+(x+6)+' 104'}
+    function draw(){var h='';
+      R.forEach(function(r){var end=r.long?GY+2:118;
+        if(!r.ok)h+='<path d="'+knot(r.x)+'" stroke="#9A7A58" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+(!done&&cur!==r?'<circle cx="'+r.x+'" cy="40" r="14" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>':'');
+        else h+='<path d="M'+r.x+' 30V'+end+'" stroke="'+(r.w>4?BARK:'#9A7A58')+'" stroke-width="'+f1(r.w)+'" stroke-linecap="round"/>'+(r.long&&r.w>4?'<path d="M'+(r.x-r.w/2)+' '+(GY+2)+'q-6 4 -10 4M'+(r.x+r.w/2)+' '+(GY+2)+'q6 4 10 4" stroke="'+BARK+'" stroke-width="3" fill="none"/>':'')});
+      rg.innerHTML=h;
+      cg.innerHTML=cur?'<g transform="translate('+f1(cx)+' '+f1(cy)+')"><rect x="-16" y="-6" width="32" height="8" rx="3" fill="#E0A030" stroke="#A8701A" stroke-width="1.2"/>'+[-12,-6,0,6,12].map(function(t){return '<path d="M'+t+' 2V10" stroke="#A8701A" stroke-width="2"/>'}).join('')+'</g>':'';
+      bar.style.width=(done?100:n/4*90)+'%'}
+    draw();
+    function grow(r){anim(function(dt){r.w=Math.min(10,r.w+dt*9);draw();if(r.w>=10)return false})}
+    function combed(r){r.ok=true;n++;cur=null;draw();if(r.long)grow(r);
+      if(n>=4){done=true;wait(function(){lvDone(area,i,l,msg,'4本ともほどけたよ！長い2本は土について太くなり、<b>支柱根</b>になるよ。')},1200);return}
+      say(msg,r.long?'ほどけた！この長い根は土について太くなっていくね。':'ほどけた！短いからまだ空中にあるね。')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var b=null,bd=24;R.forEach(function(r){var d=Math.abs(p.x-r.x);if(!r.ok&&d<bd&&p.y>14&&p.y<120){bd=d;b=r}});
+        if(!b){say(msg,'赤い丸の中の<b>気根</b>を上から下へとかそう。',1);return}
+        cur=b;sy=p.y;my=p.y;cx=p.x;cy=p.y-20;draw();return}
+      if(t==='move'&&cur){cx=p.x;cy=p.y-20;
+        if(Math.abs(p.x-cur.x)>36){cur=null;draw();say(msg,'曲がったね。根に沿って<b>まっすぐ下へ</b>。',1);return}
+        if(p.y<my-16){cur=null;draw();say(msg,'上にとかすと絡まるよ。上から下へとかそう。',1);return}
+        my=Math.max(my,p.y);if(p.y-sy>=58){combed(cur);return}draw();return}
+      if(t==='up'&&cur){cur=null;draw();say(msg,'上から結び目を通り過ぎるまで下へとかそう。',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで気根を1本ほどく。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var r=R.filter(function(x){return !x.ok})[0];if(r)combed(r)}});
+    later(function(){if(!done&&!n)say(msg,'<b>一番左の根</b>を上から下へ引こう。')},7000);
+  },
+
+  /* 第 3 關：時間尺。照線索（晚 2 年、再晚 1 年）點出年份，點錯會說早一點、晚一點；找到後看いま的樣子 */
+  years:function(area,i,l){
+    var Y0=1922,X0=40,DX=40,RY=150,T=[{y:1925,x:170,m:'20m'},{y:1926,x:90,m:'40m'}],k=0,done=false,today=false,pick=-1;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="112" width="1200" height="120" fill="'+GRASS+'"/>'+
+      '<path d="M44 26H8M14 20L8 26L14 32" stroke="#6C2024" stroke-width="2" fill="none" stroke-linecap="round"/><text x="50" y="31" font-size="13" font-weight="700" fill="#6C2024">西</text>'+
+      '<g id="tg"></g><g id="rg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tg=svg.querySelector('#tg'),rg=svg.querySelector('#rg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h=banyan(250,112,.42,{young:0,props:[]})+'<text x="250" y="128" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">古木 1923</text>';
+      T.forEach(function(t,j){var planted=j<k||done;
+        if(planted&&!today)h+=banyan(t.x,112,1.3,{young:1,seed:j+2})+'<text x="'+t.x+'" y="128" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">'+t.y+'</text>';
+        else h+='<ellipse cx="'+t.x+'" cy="106" rx="18" ry="6" fill="none" stroke="#8A7A70" stroke-width="1.6" stroke-dasharray="3 3"/><text x="'+t.x+'" y="100" font-size="15" font-weight="700" fill="#8A7A70" text-anchor="middle">'+(today?'ない？':'?')+'</text><text x="'+t.x+'" y="128" font-size="13" fill="#5A6A4A" text-anchor="middle">西 '+t.m+'</text>'});
+      if(today)h+='<text x="160" y="50" font-size="15" font-weight="900" fill="#2A2020" text-anchor="middle" stroke="'+SKY+'" stroke-width="4" paint-order="stroke">今の古木の西側</text>';
+      tg.innerHTML=h;
+      var r='<rect x="18" y="'+(RY-14)+'" width="284" height="46" rx="8" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.4"/><path d="M'+X0+' '+RY+'H'+(X0+DX*6)+'" stroke="#8A6A4A" stroke-width="2"/>';
+      for(var j=0;j<7;j++){var yr=Y0+j,x=X0+j*DX,on=yr===1923||T.some(function(t,m){return t.y===yr&&(m<k||done)}),bad=j===pick;
+        r+='<path d="M'+x+' '+(RY-6)+'V'+(RY+6)+'" stroke="#8A6A4A" stroke-width="2"/>'+(on?'<circle cx="'+x+'" cy="'+RY+'" r="7" fill="#3F6B2E"/>':bad?'<circle cx="'+x+'" cy="'+RY+'" r="7" fill="none" stroke="#DB2E27" stroke-width="2"/>':'')+
+          '<text x="'+x+'" y="'+(RY+24)+'" font-size="13" font-weight="'+(on?900:400)+'" fill="'+(on?'#3F6B2E':'#2A2020')+'" text-anchor="middle">'+yr+'</text>'}
+      rg.innerHTML=r;bar.style.width=(done?100:k/2*90)+'%'}
+    draw();
+    function choose(j){if(done)return;var yr=Y0+j,t=T[k];pick=-1;
+      if(yr===1923){say(msg,'1923年は古木を植えた年。後の2本を探そう。',1);draw();return}
+      if(T.some(function(q,m){return m<k&&q.y===yr})){say(msg,yr+' 年はもう見つけたよ。',1);return}
+      if(yr!==t.y){pick=j;draw();say(msg,yr<t.y?'早すぎたね。もう少し<b>後</b>だよ。':'遅すぎたね。もう少し<b>前</b>だよ。',1);return}
+      k++;draw();
+      if(k<2){say(msg,'2本目は1925年に西へ約20mの所に植えたよ。3本目は1年後。何年かな？');return}
+      done=true;draw();say(msg,'3本目は1926年に西へ約40mの所に植えたよ。今は…');
+      wait(function(){today=true;draw();lvDone(area,i,l,msg,'今は西側にあの2本は見当たらないね。')},1600)}
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      if(p.y<RY-26){say(msg,'下の<b>年表</b>で年をタップしよう。',1);return}
+      var j=Math.round((p.x-X0)/DX);if(j<0||j>6||Math.abs(p.x-(X0+j*DX))>22){say(msg,'年表の<b>年</b>をタップしよう。',1);return}choose(j)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','1922年から1928年までの年表で、Enterキーを押して次の年を選ぼう。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();choose(T[k].y-Y0)}});
+    later(function(){if(!done&&!k)say(msg,'植えたのは1923年。2年後なら1923に2を足して…')},8000);
+  },
+
+  /* 第 4 關：門廊左右對稱。點一根柱子，再點另一邊一樣位置的那一根，配成一對（3 對） */
+  pairs:function(area,i,l){
+    var CX=[85,115,145,175,205,235],sel=-1,pair={},np=0,done=false,COL=['#DB2E27','#3E7EA8','#E0A030'];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="170" width="1200" height="40" fill="'+GRASS+'"/>'+
+      '<rect x="-20" y="66" width="90" height="104" fill="'+BRICK+'" stroke="'+BRICKD+'" stroke-width="1.4"/><rect x="250" y="66" width="90" height="104" fill="'+BRICK+'" stroke="'+BRICKD+'" stroke-width="1.4"/>'+
+      '<rect x="12" y="92" width="18" height="30" rx="8" fill="#F4ECDC" stroke="'+BRICKD+'" stroke-width="1"/><rect x="290" y="92" width="18" height="30" rx="8" fill="#F4ECDC" stroke="'+BRICKD+'" stroke-width="1"/>'+
+      '<path d="M-26 66H346L336 54H-16Z" fill="#7A6A62"/>'+
+      '<rect x="66" y="64" width="188" height="100" fill="#E8DCC4"/><rect x="96" y="96" width="128" height="68" rx="3" fill="#B8A888"/><rect x="136" y="108" width="48" height="56" rx="20" fill="#6A5444"/>'+
+      '<g id="pd"></g><rect x="58" y="160" width="204" height="6" fill="#D8CCB0"/><rect x="50" y="165" width="220" height="6" fill="#C8BCA0"/><g id="cg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pd=svg.querySelector('#pd'),cg=svg.querySelector('#cg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){
+      pd.innerHTML='<path d="M60 66L160 26L260 66Z" fill="'+(done?'#FFF4C8':STONE)+'" stroke="'+(done?'#BD9558':'#B8A888')+'" stroke-width="'+(done?3:1.8)+'"/><path d="M80 62L160 32L240 62Z" fill="none" stroke="#C8B898" stroke-width="1.2"/><rect x="60" y="64" width="200" height="8" fill="#E8DCC4" stroke="#B8A888" stroke-width="1"/>'+
+        (done?'<path d="M160 20V178" stroke="#6C2024" stroke-width="2" stroke-dasharray="5 4"/>':'');
+      var h='';CX.forEach(function(x,j){var p=pair[j],on=sel===j;
+        h+='<rect x="'+(x-7)+'" y="76" width="14" height="84" fill="'+(on?'#FFE8C8':'#FFFDF6')+'" stroke="'+(p!==undefined?COL[p]:on?'#DB2E27':'#B8A888')+'" stroke-width="'+(p!==undefined||on?2.6:1.2)+'"/><rect x="'+(x-10)+'" y="72" width="20" height="6" fill="#F2EADA" stroke="#B8A888" stroke-width="1"/><rect x="'+(x-10)+'" y="156" width="20" height="5" fill="#F2EADA" stroke="#B8A888" stroke-width="1"/>'+
+          (p!==undefined?'<circle cx="'+x+'" cy="118" r="8" fill="'+COL[p]+'"/><text x="'+x+'" y="123" font-size="13" font-weight="900" fill="#fff" text-anchor="middle">'+(p+1)+'</text>':'')});
+      cg.innerHTML=h;bar.style.width=(done?100:np/3*90)+'%'}
+    draw();
+    function side(j){return j<3?0:1}
+    function hit(j){if(done)return;
+      if(pair[j]!==undefined){say(msg,'もう組になったよ。番号がない柱を探そう。',1);return}
+      if(sel<0||sel===j){sel=sel===j?-1:j;draw();if(sel>=0)say(msg,'選んだのは'+(side(j)?'右':'左')+'の外から<b>'+(side(j)?6-j:j+1)+'</b>本目。<b>反対側</b>の同じ位置の柱をタップしよう。');return}
+      if(side(sel)===side(j)){sel=j;draw();say(msg,'これに替えたよ。<b>反対側</b>と組にしよう。');return}
+      if(sel+j!==5){var a=side(sel)?6-sel:sel+1,b=side(j)?6-j:j+1;sel=-1;draw();say(msg,'違うよ。片方は外から'+a+'本目、もう一方は'+b+'本目。<b>外から真ん中へ</b>数えて位置をそろえよう。',1);return}
+      pair[sel]=pair[j]=np;np++;sel=-1;draw();
+      if(np>=3){done=true;draw();lvDone(area,i,l,msg,'3組そろった！真ん中に線を引くと左右が同じ。これが<b>対称</b>だよ。');return}
+      say(msg,'1組できたね！あと'+(3-np)+'組。')}
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      var b=-1,bd=22;CX.forEach(function(x,j){var d=Math.abs(p.x-x);if(d<bd){bd=d;b=j}});
+      if(b<0||p.y<40||p.y>176){say(msg,'玄関の白い<b>丸柱</b>をタップしよう。',1);return}hit(b)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで左右が対になる柱を選ぶ。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var j=0;j<3;j++)if(pair[j]===undefined){sel=j;hit(5-j);break}}});
+    later(function(){if(!done&&sel<0&&!np)say(msg,'一番左の柱をタップしてから一番右をタップしよう。')},7000);
+  },
+
+  /* 第 5 關：台風要來，把支撐架拖到樹枝下面撐住，要照粗細，先撐最粗的 */
+  brace:function(area,i,l){
+    var GY=172,B=[{w:14,x1:160,y1:98,x2:52,y2:104,tx:72},{w:9,x1:160,y1:86,x2:278,y2:90,tx:256},{w:5,x1:160,y1:122,x2:232,y2:130,tx:212}],PL={x:126,y:166},hold=false,hx=0,hy=0,done=false,n=0,tm=0,windy=1;
+    B.forEach(function(b){b.ok=false});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#C8D8E0"><rect x="-400" y="'+GY+'" width="1200" height="40" fill="'+GRASS+'"/><g id="wg"></g>'+
+      '<path d="M146 '+GY+'Q150 120 148 60H172Q170 120 174 '+GY+'Z" fill="'+BARK+'" stroke="'+BARKD+'" stroke-width="1.6"/>'+crown(160,62,140,52,6)+'<g id="bg"></g><g id="pg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wg=svg.querySelector('#wg'),bg=svg.querySelector('#bg'),pg=svg.querySelector('#pg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function by(b,x){var t=(x-b.x1)/(b.x2-b.x1);return b.y1+(b.y2-b.y1)*t+sway(b)*t}
+    function sway(b){return b.ok?0:Math.sin(tm*3+b.w)*windy*(18-b.w)*.4}
+    function draw(){var h='';
+      B.forEach(function(b){var ey=b.y2+sway(b);h+='<path d="M'+b.x1+' '+b.y1+'Q'+f1((b.x1+b.x2)/2)+' '+f1((b.y1+ey)/2-6)+' '+b.x2+' '+f1(ey)+'" stroke="'+BARK+'" stroke-width="'+b.w+'" fill="none" stroke-linecap="round"/>'+
+        '<circle cx="'+b.x2+'" cy="'+f1(ey-6)+'" r="'+(b.w+6)+'" fill="'+LEAFL+'"/>'+
+        (b.ok?prop(b.tx,GY,GY-by(b,b.tx)-2):(!done&&!hold?'':'<path d="M'+b.tx+' '+(GY-4)+'V'+f1(by(b,b.tx)+10)+'" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" opacity=".8"/>'))});
+      bg.innerHTML=h;
+      var w='';for(var k=0;k<4;k++){var x=((tm*(60+k*20)+k*90)%420)-50;w+='<path d="M'+f1(x)+' '+(30+k*36)+'q20 -8 40 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="'+(windy>1?.9:.5)+'"/>'}wg.innerHTML=w;
+      pg.innerHTML=(n<3?'<g transform="translate('+PL.x+' '+PL.y+')"><path d="M-22 2L22 -4M-22 8L22 2" stroke="#B8925A" stroke-width="5" stroke-linecap="round"/>'+(!hold&&!done?'<circle r="24" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/>':'')+'</g>':'')+
+        (hold?prop(hx,hy+30,30):'');
+      bar.style.width=(done?100:n/3*90)+'%'}
+    draw();
+    anim(function(dt){tm+=dt;draw()});
+    function next(){var m=null;B.forEach(function(b){if(!b.ok&&(!m||b.w>m.w))m=b});return m}
+    function drop(x){var t=null,bd=26;B.forEach(function(b){var d=Math.abs(x-b.tx);if(d<bd){bd=d;t=b}});
+      if(!t){say(msg,'枝の先に近い所の下へ支えを運ぼう。',1);return}
+      if(t.ok){say(msg,'もう支えたよ！',1);return}
+      if(t!==next()){say(msg,'それは細いね。風で折れやすい<b>一番太く重い</b>枝から支えよう。',1);return}
+      t.ok=true;n++;draw();
+      if(n>=3){done=true;windy=2.4;wait(function(){windy=1;lvDone(area,i,l,msg,'強い風が吹いても3本とも折れなかったよ！')},1400);return}
+      say(msg,n===1?'一番太い枝を支えたね。次は2番目に太い枝。':'残りは一番細い枝だよ。')}
+    drag(svg,function(t,p){if(done||n>=3)return;
+      if(t==='down'){if(dist(p,PL)<30){hold=true;hx=p.x;hy=p.y-20;draw()}else say(msg,'下の赤い丸の<b>支え</b>を枝の下へ。',1);return}
+      if(t==='move'&&hold){hx=clamp(p.x,10,310);hy=clamp(p.y-20,40,160);draw();return}
+      if(t==='up'&&hold){hold=false;drop(hx);draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで一番太い枝を支える。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var b=next();if(b)drop(b.tx)}});
+    later(function(){if(!done&&!n)say(msg,'どれが一番太いかな？左の枝だよ。')},8000);
+  },
+
+  /* 第 6 關：躺著往上看，雲飄過樹冠的縫，飄到縫裡才點得到，數 5 個 */
+  clouds:function(area,i,l){
+    var H=[{x:88,y:66,r:32},{x:220,y:58,r:30},{x:160,y:134,r:32}],C=[],n=0,done=false,id=0;
+    function add(x,lane){C.push({x:x,y:lane?134:62,sp:20+(id%3)*4,k:++id,got:0})}
+    add(20,0);add(-80,0);add(-180,0);add(70,1);add(-40,1);add(-150,1);
+    var hole=H.map(function(h){return 'M'+(h.x-h.r)+' '+h.y+'a'+h.r+' '+h.r+' 0 1 0 '+(h.r*2)+' 0a'+h.r+' '+h.r+' 0 1 0 '+(-h.r*2)+' 0Z'}).join('');
+    var leaf='';var r=rnd(12);for(var k=0;k<150;k++){var x=r()*430-55,y=r()*390-100;if(H.some(function(h){return Math.hypot(x-h.x,y-h.y)<h.r+10}))continue;leaf+='<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(8+r()*8)+'" fill="'+(k%2?LEAFL:LEAFD)+'"/>'}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+LEAF+';overflow:visible"><rect x="-400" y="0" width="1200" height="190" fill="#8EC4E8"/><g id="cg"></g>'+
+      '<path d="M-400 -300H800V600H-400Z'+hole+'" fill="'+LEAF+'" fill-rule="evenodd"/>'+leaf+
+      H.map(function(h){return '<circle cx="'+h.x+'" cy="'+h.y+'" r="'+h.r+'" fill="none" stroke="'+LEAFD+'" stroke-width="4"/>'}).join('')+
+      '<path d="M-60 192L-10 180Q80 150 150 172M380 -20L330 10Q270 40 250 100" stroke="'+BARK+'" stroke-width="9" fill="none" stroke-linecap="round"/><g id="ng"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cg=svg.querySelector('#cg'),ng=svg.querySelector('#ng');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function inHole(c){return H.some(function(h){return Math.hypot(c.x-h.x,c.y-h.y)<h.r-6})}
+    function draw(){cg.innerHTML=C.map(function(c){return cloud(c.x,c.y,.62,c.got?'#FFF4C8':'#fff')}).join('');
+      ng.innerHTML=C.filter(function(c){return c.got&&inHole(c)}).map(function(c){return '<circle cx="'+f1(c.x)+'" cy="'+f1(c.y-4)+'" r="10" fill="#DB2E27"/><text x="'+f1(c.x)+'" y="'+f1(c.y+1)+'" font-size="13" font-weight="900" fill="#fff" text-anchor="middle">'+c.got+'</text>'}).join('')+
+        '<text x="160" y="20" font-size="15" font-weight="900" fill="#fff" text-anchor="middle" stroke="'+LEAFD+'" stroke-width="4" paint-order="stroke">雲 '+n+' 個</text>';
+      bar.style.width=(done?100:n/5*90)+'%'}
+    draw();
+    anim(function(dt){C.forEach(function(c){c.x+=c.sp*dt;if(c.x>370){c.x=-50;c.got=0;c.sp=20+(++id%3)*4}});draw()});
+    function count(c){n++;c.got=n;draw();
+      if(n>=5){done=true;lvDone(area,i,l,msg,'5個数えたよ！雲が葉のすき間をゆっくり通っていくね。');return}
+      say(msg,'これで<b>'+n+'個</b>！')}
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      var b=null,bd=30;C.forEach(function(c){var d=dist(p,c);if(d<bd){bd=d;b=c}});
+      if(!b){say(msg,H.some(function(h){return dist(p,h)<h.r})?'まだこのすき間には雲がないよ。少し待とう。':'<b>葉のすき間</b>の雲をタップしよう。',1);return}
+      if(b.got){say(msg,'もう数えたよ！次を待とう。',1);return}
+      if(!inHole(b)){say(msg,'葉に隠れているよ。すき間に出たらタップしよう。',1);return}
+      count(b)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで葉のすき間から雲を数える。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var c=C.filter(function(x){return !x.got&&inHole(x)})[0];if(c)count(c);else say(msg,'今は雲が見えないよ。少し待ってね。',1)}});
+    later(function(){if(!done&&!n)say(msg,'左上のすき間に雲が来たらタップしよう。')},7000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

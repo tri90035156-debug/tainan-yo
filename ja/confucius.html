@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>孔子廟ミッション · 台南の史跡</title>
+<meta name="description" content="先生と全台首学へ。学校と廟を分け、大成殿の柱を移し、皇帝の扁額を読もう。朝5時の祭典や朱砂の印、そろばんにも挑戦！">
+<link rel="canonical" href="https://tainanyo.tw/ja/confucius.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/confucius.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/confucius.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/confucius.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/confucius.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/confucius.html">
+<meta property="og:title" content="孔子廟ミッション · 台南の史跡">
+<meta property="og:description" content="先生と全台首学へ。学校と廟を分け、大成殿の柱を移し、皇帝の扁額を読もう。朝5時の祭典や朱砂の印、そろばんにも挑戦！">
+<meta property="og:image" content="https://tainanyo.tw/img/confucius.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="孔子廟ミッション · 台南の史跡">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"孔子廟ミッション","url":"https://tainanyo.tw/ja/confucius.html","description":"先生と全台首学へ。学校と廟を分け、大成殿の柱を移し、皇帝の扁額を読もう。朝5時の祭典や朱砂の印、そろばんにも挑戦！","inLanguage":"ja","image":"https://tainanyo.tw/img/confucius.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/confucius.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"孔廟・林百貨（臺南市中西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"中西區"},"geo":{"@type":"GeoCoordinates","latitude":22.9905,"longitude":120.2043}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>孔子廟ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="台南の史跡のイラスト地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="ふだんと祭典の日を切り替える"><button type="button" data-era="now" aria-pressed="true">ふだん</button><button type="button" data-era="past" aria-pressed="false">祭典の日</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#E8E0CC',WALL='#C8402E',WALL2='#8A2A1E',ROOF='#7A6A5A',GOLD='#D8A040',LEAF='#5E9A48',WOOD='#8A5A3A';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 紅牆廟殿（從正面看）
+function hall(x,y,s,w){w=w||80;return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="'+(-w/2)+'" y="-34" width="'+w+'" height="34" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.4"/><path d="M'+(-w/2-12)+' -30Q'+(-w/2)+' -34 '+(-w/2+6)+' -46H'+(w/2-6)+'Q'+(w/2)+' -34 '+(w/2+12)+' -30L'+(w/2+14)+' -36Q'+(w/2)+' -38 '+(w/2-4)+' -54H'+(-w/2+4)+'Q'+(-w/2)+' -38 '+(-w/2-14)+' -36Z" fill="'+ROOF+'" stroke="#4A3A2E" stroke-width="1.2"/><rect x="-10" y="-22" width="20" height="22" fill="#5A2A1E"/></g>'}
+// 人（從旁邊看）
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-10 -13Q-11 -30 0 -32Q11 -30 10 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hat?'<path d="M-8 -44H8V-48H-8Z" fill="#3A3434"/><path d="M-14 -46H14" stroke="#3A3434" stroke-width="2"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="#3A2E28"/>';
+  return h+'</g>'}
+var ICON={
+  school:'<path d="M-11 -2L0 -10L11 -2" stroke="#fff" stroke-width="2" fill="none"/><path d="M-8 -2V9H8V-2" stroke="#fff" stroke-width="2" fill="none"/><path d="M-4 3h8" stroke="#fff" stroke-width="1.6"/>',
+  hall:'<path d="M-12 -2Q-6 -4 -4 -10H4Q6 -4 12 -2" stroke="#fff" stroke-width="2" fill="none"/><path d="M-9 -2V9H9V-2" stroke="#fff" stroke-width="2" fill="none"/>',
+  plaque:'<rect x="-11" y="-6" width="22" height="12" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M-6 0h2M-1 0h2M4 0h2" stroke="#fff" stroke-width="2"/>',
+  clock:'<circle r="10" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 0V-7M0 0L4 5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  dot:'<circle r="9" fill="none" stroke="#fff" stroke-width="2"/><circle cy="-3" r="2.6" fill="#fff"/><path d="M-4 4q4 3 8 0" stroke="#fff" stroke-width="1.6" fill="none"/>',
+  abacus:'<rect x="-11" y="-9" width="22" height="18" rx="2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M-11 -3H11" stroke="#fff" stroke-width="1.6"/><circle cx="-5" cy="-6" r="1.8" fill="#fff"/><circle cx="3" cy="2" r="1.8" fill="#fff"/><circle cx="3" cy="6" r="1.8" fill="#fff"/><circle cx="-5" cy="4" r="1.8" fill="#fff"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE0" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="168" width="1200" height="60" fill="#C8B898"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F4EEE0" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#F4EEE0" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#5A3A20" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：台南孔子廟。左邊是「学」（明倫堂），右邊是「廟」（大成殿），四周是紅牆和老樹。
+// 「ふだん」是安靜的孔廟（地圖一開始的樣子）；「祭典の日」秋天早朝，大成殿前排滿參加祭典的人
+var STOPS=[{lv:1,n:'学校',x:130,y:150,k:'school'},{lv:2,n:'大成殿',x:520,y:240,k:'hall'},{lv:3,n:'扁額',x:620,y:170,k:'plaque'},{lv:4,n:'祭典',x:500,y:420,k:'clock'},{lv:5,n:'初めの学び',x:270,y:430,k:'dot'},{lv:6,n:'明倫堂',x:240,y:270,k:'abacus'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='school')return t+'<rect x="-30" y="-10" width="60" height="20" fill="#2A2020" stroke="'+GOLD+'" stroke-width="2"/><text y="5" font-size="12" fill="'+GOLD+'" text-anchor="middle">全台首学</text></g>';
+  if(s.k==='hall')return t+hall(0,16,.5)+'</g>';
+  if(s.k==='plaque')return t+'<rect x="-28" y="-10" width="56" height="20" fill="#2A3A5A" stroke="'+GOLD+'" stroke-width="2"/><text y="5" font-size="11" fill="'+GOLD+'" text-anchor="middle">萬世師表</text></g>';
+  if(s.k==='clock')return t+'<circle r="15" fill="#FFF8EC" stroke="#5A4E48" stroke-width="2"/><path d="M0 0V-10M0 0L7 4" stroke="#2A2020" stroke-width="2.4" stroke-linecap="round"/></g>';
+  if(s.k==='dot')return t+'<circle r="14" fill="#E8B890"/><circle cy="-5" r="3" fill="#DB2E27"/><path d="M-12 -10H12V-16H-12Z" fill="#B8402E"/></g>';
+  return t+hall(0,16,.4,70)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 紅牆
+  h+='<rect x="60" y="100" width="680" height="420" fill="#F0E6D0" stroke="'+WALL+'" stroke-width="10"/><path d="M400 100V520" stroke="'+WALL+'" stroke-width="6"/>';
+  h+=T0('学',230,140)+T0('廟',570,140);
+  h+=hall(240,300,1.2,90)+hall(520,280,1.6,110)+hall(640,420,.9);
+  [[120,460],[340,180],[700,250],[460,480],[150,350]].forEach(function(q){h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="26" fill="'+LEAF+'" opacity=".8"/>'});
+  // ふだん
+  h+='<g id="now"><text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">ふだん・左は学校、右は廟</text></g>';
+  // 祭典の日
+  h+='<g id="past"><rect x="400" y="300" width="340" height="140" fill="#1E2A44" opacity=".25"/>'+[0,1,2,3,4,5].map(function(k){return person(450+k*40,380,.8,k%2?'#4A6A9A':'#C8A040',{hat:true})}).join('')+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">秋の朝・大成殿の前で祭典</text></g>';
+  h+='<path d="M130 150Q330 200 520 240Q580 200 620 170Q560 320 500 420Q380 440 270 430Q240 340 240 270" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('台南孔子廟',420,70,26,'#6C2024');
+  h+=T('中西区',420,90,14,'#8A7A70');
+  h+='<g transform="translate(760 80)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+=T('イメージ図です（実際の縮尺ではありません）',420,640,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+  function T0(t,x,y){return '<text x="'+x+'" y="'+y+'" font-size="22" font-weight="900" fill="'+WALL2+'" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif">'+t+'</text>'}
+}
+function decorate(){}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'孔子廟ミッション',h:'台南孔子廟',
+   html:'<p>台南市中西区の<b><ruby>孔子廟<rt>こうしびょう</rt></ruby></b>は<b>1665年</b>に建てられた、台湾初の孔子廟だよ。<b>全台首学</b>と呼ばれているんだ。</p><p><b><ruby>孔子<rt>こうし</rt></ruby></b>は2000年以上前に活躍した、非常に優れた教師でした。そのため、孔子廟は<b>読書</b>や<b>学校に通う</b>こととも深い関係があります。</p><p class="task">ガイドの先生と孔子廟の門から明倫堂まで歩こう。ステージをクリアするたびにスタンプがもらえるよ！</p>',
+   after:'<p class="note">地図の右上角で<b>通常時／孔子をまつる式典の日</b>を切り替えることができ、孔子廟の二つの様子を見ることができます。<br>孔子廟は静かな場所ですので、話すときは声を小さくしてください。また、史跡には登らないでください。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・学校',h:'左は学校、右は廟',
+   html:'<p><b>伝えられている</b>ところによると、<b>陳永華</b>が鄭成功の息子である<b>鄭経</b>に「<b>聖廟を建て、学校を設立しよう</b>」と勧めたそうです。そのため、ここには孔子を祭る<b>廟</b>がある一方で、学問をする<b><ruby>学校<rt>がっこう</rt></ruby></b>もあるのです。これを「<b>左に学校、右に廟</b>」と呼ぶのです。</p><p>清の時代の初頭には、台湾全土の小学校生たちがここで<b>入学</b>する必要があったため、「<b>全台首学</b>」と呼ばれていました。</p><p class="note">おうちの方へ：永安の観光ガイドページを参考にすると（館内には陳永華の彫像があり、彼が鄭経を説得して「聖廟を建立し、学校を設立するようにした」と記されている。清の時代初期には全台の童生たちが学ぶ場所として利用されていたため、全台首学と呼ばれるようになった。左に学校、右に廟という配置が保たれており、左側には明倫堂が、右側には大成殿が中心となっている）。このガイド情報は単一の情報源に基づいている。</p>',
+   task:'下の<b>4枚のカード</b>を分けよう。勉強に関係するものは左の「学」、孔子をまつるものは右の「廟」に運んでね！',game:'sides',stamp:['school','学校と廟'],
+   win:'分かりました！左側は勉強をする学問の場所で、右側は孔子を祭る廟です。',
+   why:['「全台首学」という額は誰が書いたのでしょうか？','孔子廟の中には「全台首学」と書かれた古い額がありますが、その上には<b>名前が書かれていません</b>。今でも誰が書いたのかわかっていません。'],
+   q:{t:'台南の孔子廟が全台首学と呼ばれるのはなぜ？',o:['昔は台湾中の子どもがここで入学したから','なぜなら、それが最も大きいからです。','なぜなら、それが最新だからです。'],a:0,hint:'カードの2番目の段落を見てください。',
+      e:'正解！清の時代の初めには、<b>台湾全土の童生</b>がここで学ぶことになっていた。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・大成殿',h:'中央に柱のない大広間',
+   html:'<p>右側にある「廟」の中央には、孔子を祭るための<b>大成殿</b>があります。</p><p>大成殿はとても特別です。<b>殿の中には柱がない</b>のです。厚い壁と、壁の外にある<b>並んだ梁</b>によって屋根が支えられているのです。そのため、殿の中は空っぽで、とても広々としています。</p><p class="note">おうちの方へ：永安の観光ガイドページを参考にすると（大成殿は中央に位置し、殿内には柱や回廊がなく、厚い壁の外に並んだ梁によって支えられており、構造が非常に特徴的である）、この情報はガイドウェブサイトという一つの情報源からのみ得られる。実際に現場を訪れれば確認することができる。柱を外に移すというのはゲーム用のイメージに過ぎない。</p>',
+   task:'お堂の真ん中の柱を2本とも壁の外の点線の枠に動かそう。屋根を外から支えると、中が広くなるよ！',game:'pillar',stamp:['hall','広い空間'],
+   win:'屋根はまだ無事です！殿の中は空いているので、たくさんの人が立てるんです。',
+   why:['大成殿の中で誰を祭るのでしょうか？','<b>孔子</b>に敬意を表します。孔子は2000年以上前の教師で、生徒たちに<b>礼儀を持つこと</b>、<b>本を愛読すること</b>を教えました。誰でも学ぶことができたのです（教育において差別はありませんでした）。'],
+   q:{t:'大成殿の屋根は何が支えているかな？',o:['殿の中にはたくさんの柱がある','厚い壁と壁の外にある並んだ梁','風船'],a:1,hint:'さっき柱がどこに移動したか見てみましょう。',
+      e:'正解！<b>厚い壁と壁の外にある並んだ梁</b>によって支えられている。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・扁額',h:'右から左へ読もう',
+   html:'<p>大成殿には歴代の皇帝や総統が書いた額が並んでいるよ。<b>皇帝の扁額</b>のコレクションは台湾一の充実ぶり。2025年に<b>16枚目</b>が掛けられたんだ。</p><p>康熙帝が書いた「<b>万世師表</b>」は、孔子はいつの時代もよい先生という意味だよ。光緒帝は「<b>斯文在茲</b>」と書いたんだ。</p><p class="note">おうちの方へ：参考：NOWnews 2025-11-28（館蔵されている歴代皇帝および国家元首の皇帝の扁額は、台湾で最も完全なコレクションです。康熙帝の「万世師表」、乾隆帝の「与天地参」、光緒帝の「斯文在茲」。2025年に追加された「川流敦化」は16枚目の扁額です）。古い扁額の読み方は、一般的に右から左へと読むのが伝統です。</p>',
+   task:'昔の額は<b>右から左へ</b>読むよ。字のカードを右端から順番に並べて、まず「<b>萬世師表</b>」、次に「<b>斯文在茲</b>」を作ろう。',game:'plaque',stamp:['plaque','扁額をかけた'],
+   win:'2枚とも完成！ 右から左へ「萬世師表」「斯文在茲」と読むよ。',
+   why:['「万世師表」とはどういう意味でしょうか？','「万世」は何世代も先まで、「師表」はお手本になる先生のこと。孔子は<b>いつの時代もよい先生</b>なんだね。'],
+   q:{t:'昔の額はどちらから読むのかな？',o:['左から右へ','下から上へ','右から左へ'],a:2,hint:'「萬」はどちらに置いたかな？',
+      e:'正解！古い額は<b>右から左へ</b>読む。'}},
+  {cam:[0,0,300,225],era:'past',kick:'ステージ4・祭典',h:'朝5時の祭典',
+   html:'<p>300年以上にわたり、孔子廟では毎年<b>春と秋</b>に一度ずつ<b>孔子をまつる式典</b>が行われてきました。秋に行われるこの式典は、多くの場合<b>9月28日</b>（孔子の誕生日）の<b>午前5時</b>、まだ明るくなる前に始まります。</p><p>祭典は古代の儀式に従って行われ、約1時間かかります。参加者は短パンやスリッパを履いてはなりません。</p><p class="note">おうちの方へ：參考：蕃新聞 2019-09-26　（台南の孔子廟では300年以上にわたり、毎年春と秋の2回にわたって祭典が行われている。2019年の秋の祭典は9月28日の午前5時に大成殿で行われ、孔子の誕生日を記念するものであった。儀式は約1時間程度で、短パンやスリッパの着用は禁止されていた）。毎年の日程は孔子廟文化基金会の公告に基づいて決定される。</p>',
+   task:'孔子をまつる日は早起きだよ！ 時計の短い針を5に、長い針を12に動かして、<b>朝5時</b>に合わせよう。',game:'clock',stamp:['clock','朝5時'],
+   win:'午前5時、太鼓の音とともに孔子をまつる式典が始まりました！',
+   why:['なぜ孔子をまつる式典は9月28日に行われるのでしょうか？','9月28日は<b>孔子の誕生日</b>であり、同時に台湾では<b>教師の日</b>でもあります。この日に孔子に感謝し、私たちを教えてくれた先生方にも感謝しましょう。'],
+   q:{t:'秋に孔子をまつる式典は何時ごろ始まるかな？',o:['夜9時','正午12時','午前5時'],a:2,hint:'さっきあなたがダイヤルした時計を見てください。',
+      e:'正解！<b>朝の5時に</b>始まります。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・初めの学び',h:'朱砂をつけて帽子をかぶろう',
+   html:'<p>孔子廟文化祭には「<b>啓蒙の儀式</b>」というものがあります。<b>小学校1年生</b>になる生徒たちの額には、赤い<b>朱砂</b>が塗られます。これを「<b>朱砂による知恵の授与</b>」と呼び、彼らが賢くなり、本を愛読するようにと祈願されます。その後、<b>状元帽</b>をかぶらせてもらいます。</p><p class="note">おうちの方へ：参考：蕃新聞 2019-09-26（孔子廟文化節「啓蒙大典－朱砂による知恵の啓発」、市長が小学1年生に朱砂を塗り、状元帽を授与；申込みには定員があります）。眉間に朱砂を塗るのはゲーム用のイメージです。毎年開催されるか、申込み方法については、孔子廟文化基金会の公告に従ってください。</p>',
+   task:'緊張して頭が動いているね。筆でおでこの真ん中の赤い点線の丸をねらって、タップしよう！',game:'dot',stamp:['dot','朱砂の点'],
+   win:'朱砂をしっかりと塗り、状元帽をかぶってください！学校で楽しく過ごし、ますます賢くなりますように。',
+   why:['「状元」とは何でしょうか？','昔、学者たちは試験を受け、<b>第一位</b>になる者を「狀元」と呼びました。狀元帽をかぶらせることは、子供たちの学業が順調でありますようにという祈りを込めたものです。'],
+   q:{t:'新入生のおでこに朱砂をつけるとき、どんな願いをこめるかな？',o:['とても背が高い','賢くなり、本を読むのが好きになる','とても速く走れる'],a:1,hint:'カードを見てみてください。',
+      e:'正解！彼らが<b>賢くなり、本を愛読するように</b>なることを祈ります。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・明倫堂',h:'そろばんをはじこう',
+   html:'<p>左側にある「学」という文字の中央には、<b>明倫堂</b>があります。これはかつて勉強や授業を行っていた場所です。</p><p>古代には、学者たちは「<b>六芸</b>」を学ばなければなりませんでした：<b>礼</b>（礼儀作法）、<b>楽</b>（音楽）、<b>射</b>（射撃）、<b>御</b>（馬車の操縦）、<b>書</b>（書道）、<b>数</b>（算数）です。孔子廟の文化祭では、子供たちも六芸を体験する機会があります。</p><p class="note">おうちの方へ：永安の観光ガイドページ（左学では明倫堂を中心に紹介されている）や、蕃新聞2019年9月26日の記事（孔子廟文化祭「孔学聖祭・典伝六芸」で礼、楽、射、御、書、数の学習が行われた）を参考にすると、そろばんを使って「数」を体験することは、ゲーム用のイメージに該当すると言えるでしょう。</p>',
+   task:'<b>六芸</b>の「数」に挑戦！ 孔子廟が建った年の<b>1665</b>を<b>そろばん</b>で表そう。上の珠は1個で5、下の珠は1個で1。タップして真ん中の棒に寄せよう。',game:'abacus',stamp:['abacus','1665年'],
+   win:'その通りです、1665年です！台南の孔子廟はちょうどその年に建てられたのです。',
+   why:['明倫堂の「明倫」とはどういう意味でしょうか？','「倫」とは、人と人との付き合い方の道理のことで、例えば親に孝行したり、先生を尊敬したりすることです。「明倫」とは、<b>人とどのように上手く付き合うかを学ぶ</b>ことを意味します。'],
+   q:{t:'六芸に含まれないものはどれ？',o:['アーチェリー','字を書く','テレビゲームで遊ぶ'],a:2,hint:'礼、楽、射、御、書、数。',
+      e:'正解！ 六芸には<b>テレビゲーム</b>はなかったね。'}},
+  {cam:[40,-40,740,740],kick:'ミッションクリア',h:'台南孔子廟',
+   html:'<p>左に学校、右に廟を配置し、大成殿の柱を壁の外に移し、二枚の皇帝の扁額を右から左に並べ、午前五時に行われる孔子をまつる式典のための時計の針を合わせ、新入生に朱砂を塗ってあげ、さらにそろばんを使って「1665」という数字を表示させましょう。そして、全台首学を静かに一周しましょう！</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字看小圖（共用核心會放大縮小到圓的中間） ---------- */
+var W_SKY='#E6F0F2',W_LAND='#F4EEE0',W_WARM='#F6E2DA';
+// 小朋友的臉（初めの学び大典），hat：戴状元帽，dot：額頭有朱砂
+function wKid(hat,dot){return '<path d="M-40 70Q-40 46 0 44Q40 46 40 70Z" fill="#4A86B8"/><circle r="40" fill="#F0C8A0"/><path d="M-40 -8Q-36 -46 0 -44Q36 -46 40 -8Q20 -30 0 -28Q-20 -30 -40 -8Z" fill="#2A2020"/><path d="M-20 -8h10M10 -8h10" stroke="#2A2020" stroke-width="2.4" stroke-linecap="round"/><circle cx="-15" cy="2" r="3" fill="#2A2020"/><circle cx="15" cy="2" r="3" fill="#2A2020"/><path d="M-8 18q8 6 16 0" stroke="#A8504A" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+  (dot?'<circle cy="-18" r="5" fill="#DB2E27"/>':'')+(hat?'<path d="M-30 -40H30L24 -62H-24Z" fill="#B8402E" stroke="#7A2418" stroke-width="1.4"/><path d="M-44 -50H-30M30 -50H44" stroke="#2A2020" stroke-width="4" stroke-linecap="round"/><circle cy="-52" r="5" fill="'+GOLD+'"/>':'')}
+// 匾：底色、字
+function wBian(t,bg,w){w=w||110;return '<rect x="'+(-w/2)+'" y="-20" width="'+w+'" height="40" rx="3" fill="'+bg+'" stroke="'+GOLD+'" stroke-width="4"/><text y="9" font-size="24" font-weight="900" fill="'+GOLD+'" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif">'+t+'</text>'}
+var WORDS={
+  '全台首学':['清の時代の初めには、台湾全土の小学校生たちはすべて台南の孔子廟で学ぶことになっており、そのため「全台首学」と呼ばれていました。この古い額には名前が書かれておらず、誰が書いたのかは分かりません。',wBian('全台首学','#2A2020',130)+hall(0,90,1.1,90),W_LAND],
+  '孔子':['2000年以上前に人々を教えるのが非常に上手だった先生。孔子廟とは、孔子を祭る場所のことです。',person(0,60,2.4,'#8A5A3A',{hat:1}),W_WARM],
+  '陳永華':['伝えられるところによると、彼が鄭成功の息子である鄭経に「聖人の廟を建て、学校を設立せよ」と勧めたことで、台南孔子廟が誕生したという。',person(0,60,2.4,'#4A5A7A',{hat:1}),W_WARM],
+  '左に学校、右に廟':['孔子廟の一方には学問を修めるための「学」（明倫堂）があり、もう一方には孔子を祭るための「廟」（大成殿）があります。',hall(-38,46,1,58)+hall(38,46,1,58)+'<text x="-38" y="-16" font-size="30" font-weight="900" fill="'+WALL2+'" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif">学</text><text x="38" y="-16" font-size="30" font-weight="900" fill="'+WALL2+'" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif">廟</text>',W_LAND],
+  '大成殿':['孔子廟の右側にある「廟」の中央には、孔子を祭るための大殿があります。',hall(0,40,1.8,90),W_SKY],
+  '並んだ梁':['大成殿の壁の外側にあって屋根を支えている木々。厚い壁と並んだ梁によって支えられており、殿の内部には柱が使われていない。','<path d="M-110 -40Q-50 -44 -30 -70H30Q50 -44 110 -40L116 -48Q60 -52 40 -78H-40Q-60 -52 -116 -48Z" fill="'+ROOF+'" stroke="#4A3A2E" stroke-width="1.4"/><rect x="-88" y="-40" width="176" height="8" fill="'+GOLD+'"/><rect x="-88" y="-32" width="16" height="88" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.4"/><rect x="72" y="-32" width="16" height="88" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.4"/><path d="M-116 56L-82 -30M116 56L82 -30" stroke="'+WOOD+'" stroke-width="9" stroke-linecap="round"/>',W_SKY],
+  '皇帝の扁額':['皇帝と大統領が書いた扁額です。台南の孔子廟にあるこの皇帝の扁額は、台湾で最も完全な形で保存されており、2025年には16枚目の扁額が掲げられる予定です。','<g transform="translate(0 -26)">'+wBian('表師世萬','#2A3A5A')+'</g><g transform="translate(0 26)">'+wBian('茲在文斯','#2A3A5A')+'</g>',W_LAND],
+  '万世師表':['康熙帝が書いた額です。その意味は、「孔子は永遠に優れた師である」ということです。古代には、額は右から左へと読まれていました。',wBian('表師世萬','#2A3A5A'),W_LAND],
+  '孔子をまつる式典':['孔子を祭る祭典。台南の孔子廟では、毎年春と秋にそれぞれ一度ずつ行われます。秋の祭典は、通常9月28日の午前5時に始まります。',hall(0,10,1.2,100)+[-60,-30,0,30,60].map(function(x,k){return person(x,70,.9,k%2?'#4A6A9A':'#C8A040',{hat:true})}).join(''),W_SKY],
+  '朱砂':['赤いものです。入学式の際に、新入生の額に塗られ、「朱砂による知恵の授与」と呼ばれ、彼らが賢くなり、本を愛読するようにと祈願されます。',wKid(0,1),W_WARM],
+  '状元帽':['啓蒙の儀式で一年生に授与される帽子です。昔、試験で一番の成績を取った人を「状元」と呼んでいました。',wKid(1,1),W_WARM],
+  '明倫堂':['孔子廟の左側にある「学」という施設は、かつて勉強や授業が行われていた場所です。',hall(0,40,1.6,90),W_LAND],
+  '六芸':['古代において、学者が習得すべき六つの技能とは、礼、楽、射、御、書、数でした。','<g font-size="24" font-weight="900" fill="'+WALL2+'" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif">'+['礼儀','音楽','射る','お','本','数'].map(function(c,k){var x=(k%3-1)*54,y=k<3?-26:26;return '<circle cx="'+x+'" cy="'+y+'" r="25" fill="#FFF8EC" stroke="'+GOLD+'" stroke-width="2"/><text x="'+x+'" y="'+(y+8)+'">'+c+'</text>'}).join('')+'</g>',W_WARM],
+  'そろばん':['古代に計算を行うために使われていた道具です。横棒の上にあるビーズは5を、下にあるビーズは1を表していました。','<rect x="-94" y="-70" width="188" height="140" rx="6" fill="#E8D4B0" stroke="'+WOOD+'" stroke-width="6"/><path d="M-94 -28H94" stroke="'+WOOD+'" stroke-width="5"/>'+[-60,-20,20,60].map(function(x){var h='<path d="M'+x+' -66V66" stroke="#8A6A4A" stroke-width="2.4"/><ellipse cx="'+x+'" cy="-54" rx="15" ry="7" fill="#8A5A3A" stroke="#4A2A1A" stroke-width="1.2"/>';for(var j=0;j<4;j++)h+='<ellipse cx="'+x+'" cy="'+(10+j*14)+'" rx="15" ry="7" fill="#8A5A3A" stroke="#4A2A1A" stroke-width="1.2"/>';return h}).join(''),W_LAND]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["台南孔子廟","台南孔子廟"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-confucius';
+var NOTE='おうちの方へ：台南の孔子廟は中西区にあり、とても静かな場所です。話すときは声を落としてください。また、史跡に登ったりしないでください。秋の祭典はほとんどが9月28日の朝に行われます。孔子廟文化祭の開幕式に参加するには事前に申し込む必要があり、毎年の日程は孔子廟文化基金会が発表する通知に従います。<br>出典：NOWnews 2025-11-28（1665年に創建された台湾で最初の孔子廟、全台首学であり、皇帝の扁額も台湾で最も完全な形で保存されている。「万世師表」「与天地參」「斯文在茲」「川流敦化」といった銘文が第16面に刻まれている）、永安旅遊導覽頁（陳永華が鄭経立を説得してこの聖廟に学校を設立させた。全台首学という扁額には落款がない。清の初期には台湾中の童生たちがここで学んでいた。左に学校、右に廟があり、明倫堂や大成殿の内部には柱がなく、壁の外に並んだ梁によって支えられている）、蕃新聞 2019-09-26（春秋の二つの祭典が行われ、9月28日の朝5時には大成殿で秋祭が執り行われた。約1時間の祭典であり、短パンやスリッパの着用は禁止されていた。啓蒙の儀式では朱砂を使って知恵を授け、状元帽も授与された。また、六芸も行われた）。カードの分類、柱の移動、文字カード、時計、朱砂を塗る位置の決定、そろばん――これらすべてがゲーム用のイメージなのだ。地図は概念図であり、実際の比率を表しているわけではありません。';
+
+
+var GAMES={
+  start:function(area){
+    var art=hall(110,168,1.3,90)+hall(232,168,1.1,70)+'<rect x="130" y="40" width="64" height="22" fill="#2A2020" stroke="'+GOLD+'" stroke-width="2"/><text x="162" y="56" font-size="13" font-weight="700" fill="'+GOLD+'" text-anchor="middle">全台首学</text>';
+    setScene(idCard('台南孔子廟','台湾初の孔子廟',art,[['扁額',72,46,130,52],['大成殿',70,98,100,120],['明倫堂',264,96,236,130]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：4 張卡拖到左邊「学」或右邊「廟」 */
+  sides:function(area,i,l){
+    var CD=[{t:'明倫堂',s:'授業',side:0},{t:'大成殿',s:'孔子をまつる',side:1},{t:'学校を建てる',s:'陳永華の言葉',side:0},{t:'廟を建てる',s:'陳永華の言葉',side:1}];
+    [76,236,156,316].forEach(function(x,k){CD[k].hx=x-38;CD[k].hy=164;CD[k].x=CD[k].hx;CD[k].y=CD[k].hy;CD[k].on=false});
+    var hold=null,off=null,done=false,put=[[],[]];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE0"><rect x="-400" y="182" width="1200" height="60" fill="#C8B898"/>'+
+      '<rect x="14" y="16" width="136" height="120" rx="8" fill="#EFE6D2" stroke="'+WALL2+'" stroke-width="2"/><rect x="170" y="16" width="136" height="120" rx="8" fill="#F6E2DA" stroke="'+WALL2+'" stroke-width="2"/>'+
+      '<text x="82" y="44" font-size="22" font-weight="900" fill="'+WALL2+'" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif">学</text><text x="82" y="62" font-size="12" fill="#5A4E48" text-anchor="middle">左・学ぶ所</text>'+
+      '<text x="238" y="44" font-size="22" font-weight="900" fill="'+WALL2+'" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif">廟</text><text x="238" y="62" font-size="12" fill="#5A4E48" text-anchor="middle">右・孔子をまつる所</text><g id="cd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cdE=svg.querySelector('#cd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function card(c){return '<g transform="translate('+f1(c.x)+' '+f1(c.y)+')"><rect x="-34" y="-15" width="68" height="30" rx="6" fill="#fff" stroke="'+(c.on?'#3F6B2E':'#BD9558')+'" stroke-width="1.8"/><text y="0" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">'+c.t+'</text><text y="12" font-size="10" fill="#8A7A70" text-anchor="middle">'+c.s+'</text></g>'}
+    function draw(){cdE.innerHTML=CD.map(card).join('');bar.style.width=(done?100:CD.filter(function(c){return c.on}).length/4*90)+'%'}
+    draw();
+    function drop(c){var side=c.x<160?0:1;if(c.y>140){c.x=c.hx;c.y=c.hy;draw();say(msg,'上にある「<b>学</b>」または「<b>廟</b>」の枠にドラッグして移動してください。',1);return}
+      if(side!==c.side){c.x=c.hx;c.y=c.hy;draw();say(msg,c.side?'「'+c.t+'」は孔子をまつるから<b>廟</b>のほうだよ。':'「'+c.t+'」は勉強に関係するから<b>学</b>のほうだよ。',1);return}
+      c.on=true;put[side].push(c);c.x=side?238:82;c.y=86+(put[side].length-1)*34;draw();
+      if(CD.every(function(q){return q.on})){done=true;draw();lvDone(area,i,l,msg,'学校と寺院はすでに分けられています！');return}
+      say(msg,'正解です！')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){hold=null;CD.forEach(function(c){if(!c.on&&Math.abs(p.x-c.x)<36&&Math.abs(p.y-c.y)<18)hold=c});if(hold)off={x:p.x-hold.x,y:p.y-hold.y};else say(msg,'下にある<b>カード</b>を長押ししてください。',1);return}
+      if(t==='move'&&hold){hold.x=p.x-off.x;hold.y=p.y-off.y;draw();return}
+      if(t==='up'&&hold){var c=hold;hold=null;drop(c)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーでカードを1枚置く。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var c=CD.filter(function(q){return !q.on})[0];c.x=c.side?238:82;c.y=90;drop(c)}});
+    later(function(){if(!CD.some(function(c){return c.on}))say(msg,'「明倫堂」は授業を行う場所です。それを左側の「<b>学</b>」の方にドラッグして移動してください。')},6000);
+  },
+
+  /* 第 2 關：把大成殿裡的 2 根柱子拖到牆外，變成並んだ梁 */
+  pillar:function(area,i,l){
+    var P=[{x:126,hx:126,sx:44,on:false},{x:194,hx:194,sx:276,on:false}],hold=null,off=null,done=false,PY=[66,160];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE0"><rect x="-400" y="160" width="1200" height="60" fill="#C8B898"/>'+
+      '<path d="M40 64Q100 60 120 36H200Q220 60 280 64L286 56Q230 52 210 26H110Q90 52 34 56Z" fill="'+ROOF+'" stroke="#4A3A2E" stroke-width="1.4"/><rect x="62" y="64" width="196" height="8" fill="'+GOLD+'"/>'+
+      '<rect x="62" y="72" width="16" height="88" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.4"/><rect x="242" y="72" width="16" height="88" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.4"/>'+
+      '<g id="sl"></g><g id="pp"></g><g id="pl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sl=svg.querySelector('#sl'),pp=svg.querySelector('#pp'),pl=svg.querySelector('#pl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){sl.innerHTML=P.map(function(q){return q.on?'<path d="M'+q.sx+' 160L'+(q.sx<160?70:250)+' 74" stroke="'+WOOD+'" stroke-width="9" stroke-linecap="round"/>':'<rect x="'+(q.sx-12)+'" y="72" width="24" height="88" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/><text x="'+q.sx+'" y="182" font-size="12" font-weight="700" fill="#DB2E27" text-anchor="middle">並んだ梁</text>'}).join('');
+      pl.innerHTML=P.map(function(q){return q.on?'':'<rect x="'+f1(q.x-7)+'" y="72" width="14" height="88" fill="#9A2A1E" stroke="#5A1A10" stroke-width="1.4"/>'}).join('');
+      pp.innerHTML=done?[0,1,2,3,4].map(function(k){return person(104+k*28,160,.6,k%2?'#4A86B8':'#C85A3A')}).join(''):'';
+      bar.style.width=(done?100:P.filter(function(q){return q.on}).length/2*90)+'%'}
+    draw();
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){hold=null;P.forEach(function(q){if(!q.on&&Math.abs(p.x-q.x)<22&&p.y>66&&p.y<164)hold=q});if(hold)off=p.x-hold.x;else say(msg,'殿内の赤い<b>柱子</b>を長押しして、横に引っ張ってください。',1);return}
+      if(t==='move'&&hold){hold.x=clamp(p.x-off,20,300);draw();return}
+      if(t==='up'&&hold){var q=hold;hold=null;var best=null;P.forEach(function(o){if(!o.on&&Math.abs(q.x-o.sx)<24)best=o});
+        if(best&&best!==q&&!q.on){var tmp=q.sx;q.sx=best.sx;best.sx=tmp}
+        if(Math.abs(q.x-q.sx)<24){q.on=true;draw();if(P.every(function(o){return o.on})){done=true;draw();lvDone(area,i,l,msg,'殿の中が空いたぞ！')}else say(msg,'並んだ梁になってしまいましたが、屋根にはまだ問題ありません！もう一本移動させましょう。')}
+        else{q.x=q.hx;draw();say(msg,'壁の<b>外側</b>にある赤い破線の枠にドラッグして移動させてください。',1)}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで柱を1本動かす。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var q=P.filter(function(o){return !o.on})[0];q.on=true;draw();if(P.every(function(o){return o.on})){done=true;draw();lvDone(area,i,l,msg,'殿の中が空いたぞ！')}}});
+    later(function(){if(!P.some(function(q){return q.on}))say(msg,'左側にあるその<b>柱</b>を長押しし、左側の壁の外にある点線で囲まれた範囲にドラッグして移動させてください。')},6000);
+  },
+
+  /* 第 3 關：字卡拖到匾上，右から左へ排出「万世師表」「斯文在茲」 */
+  plaque:function(area,i,l){
+    var BIAN_WORDS=['萬世師表','斯文在茲'],w=0,SX=[100,140,180,220],SY=52,slot=[null,null,null,null],T=[],hold=null,off=null,done=false,busy=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE0"><rect x="-400" y="182" width="1200" height="60" fill="#C8B898"/>'+
+      '<rect x="74" y="28" width="172" height="48" rx="4" fill="#2A3A5A" stroke="'+GOLD+'" stroke-width="4"/><path d="M74 28L60 18M246 28L260 18" stroke="'+GOLD+'" stroke-width="3"/>'+
+      '<path d="M236 94H84" stroke="#DB2E27" stroke-width="2"/><path d="M90 88L82 94L90 100" stroke="#DB2E27" stroke-width="2" fill="none"/><text x="160" y="112" font-size="13" font-weight="700" fill="#DB2E27" text-anchor="middle">右から読もう</text><g id="sl"></g><g id="tl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sl=svg.querySelector('#sl'),tl=svg.querySelector('#tl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function deal(){var chs=BIAN_WORDS[w].split(''),ord=[2,0,3,1];slot=[null,null,null,null];T=ord.map(function(k,j){return {c:chs[k],hx:64+j*64,hy:154,x:64+j*64,y:154,at:-1}})}
+    function tile(t){return '<g transform="translate('+f1(t.x)+' '+f1(t.y)+')"><rect x="-17" y="-17" width="34" height="34" rx="4" fill="'+(t.at>=0?'transparent':'#FFF8EC')+'" stroke="'+(t.at>=0?'none':'#BD9558')+'" stroke-width="1.8"/><text y="9" font-size="24" font-weight="900" fill="'+(t.at>=0?GOLD:'#2A2020')+'" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif">'+t.c+'</text></g>'}
+    function draw(){sl.innerHTML=SX.map(function(x,k){return slot[k]?'':'<rect x="'+(x-16)+'" y="'+(SY-16)+'" width="32" height="32" rx="3" fill="none" stroke="'+GOLD+'" stroke-width="1.4" stroke-dasharray="3 3"/>'}).join('');
+      tl.innerHTML=T.map(tile).join('');bar.style.width=(done?100:(w*4+T.filter(function(t){return t.at>=0}).length)/8*90)+'%'}
+    deal();draw();
+    function check(){if(slot.some(function(v){return !v}))return;var rtl=slot.map(function(t){return t.c}).reverse().join(''),ltr=slot.map(function(t){return t.c}).join('');
+      if(rtl===BIAN_WORDS[w]){if(w===0){busy=true;say(msg,'「萬世師表」ができた！ 次は「<b>斯文在茲</b>」だよ。');wait(function(){w=1;deal();busy=false;draw()},reduce?200:1300)}else{done=true;draw();lvDone(area,i,l,msg,'二枚の額もすべて並べられました！')}return}
+      say(msg,ltr===BIAN_WORDS[w]?'これは<b>左</b>から右へと読むものです！昔の額には、<b>右側</b>から読み始めるのが習慣でした。一番右に最初の文字を配置するのです。':'もう一度。いちばん<b>右</b>に置くのは「'+BIAN_WORDS[w].charAt(0)+'」だよ。',1);
+      busy=true;wait(function(){T.forEach(function(t){t.at=-1;t.x=t.hx;t.y=t.hy});slot=[null,null,null,null];busy=false;draw()},reduce?200:1400)}
+    drag(svg,function(tt,p){if(done||busy)return;
+      if(tt==='down'){hold=null;T.forEach(function(t){if(Math.abs(p.x-t.x)<20&&Math.abs(p.y-t.y)<20)hold=t});if(hold){if(hold.at>=0){slot[hold.at]=null;hold.at=-1}off={x:p.x-hold.x,y:p.y-hold.y}}else say(msg,'以下の<b>テキストカード</b>を長押ししてください。',1);return}
+      if(tt==='move'&&hold){hold.x=p.x-off.x;hold.y=p.y-off.y;draw();return}
+      if(tt==='up'&&hold){var t=hold;hold=null;var best=24,k=-1;SX.forEach(function(x,j){if(slot[j])return;var d=Math.hypot(t.x-x,t.y-SY);if(d<best){best=d;k=j}});
+        if(k<0){t.x=t.hx;t.y=t.hy;draw();return}t.at=k;slot[k]=t;t.x=SX[k];t.y=SY;draw();check()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで扁額を1枚並べる。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!busy){e.preventDefault();var chs=BIAN_WORDS[w].split('');T.forEach(function(t){var k=3-chs.indexOf(t.c);t.at=k;slot[k]=t;t.x=SX[k];t.y=SY});draw();check()}});
+    later(function(){if(!T.some(function(t){return t.at>=0}))say(msg,'最初の字「<b>萬</b>」は額のいちばん<b>右</b>に置こう。')},6000);
+  },
+
+  /* 第 4 關：撥時鐘的短針、長針到 5 點整 */
+  clock:function(area,i,l){
+    var C={x:160,y:96},R=66,H=240,M=180,hold=null,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#2A3450"><rect x="-400" y="168" width="1200" height="60" fill="#3A3434"/><circle cx="40" cy="30" r="2" fill="#fff"/><circle cx="280" cy="40" r="2" fill="#fff"/><circle cx="260" cy="150" r="1.6" fill="#fff"/>'+
+      '<circle cx="'+C.x+'" cy="'+C.y+'" r="'+R+'" fill="#FFF8EC" stroke="'+GOLD+'" stroke-width="4"/>'+
+      [1,2,3,4,5,6,7,8,9,10,11,12].map(function(n){var a=(n*30-90)*Math.PI/180;return '<text x="'+f1(C.x+Math.cos(a)*(R-14))+'" y="'+f1(C.y+Math.sin(a)*(R-14)+5)+'" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">'+n+'</text>'}).join('')+
+      '<g id="hd"></g><text x="40" y="160" font-size="13" font-weight="700" fill="#E8E0CC" text-anchor="middle">早朝</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function tip(a,L){var r=(a-90)*Math.PI/180;return {x:C.x+Math.cos(r)*L,y:C.y+Math.sin(r)*L}}
+    function draw(){var h=tip(H,36),m=tip(M,54);
+      hd.innerHTML='<path d="M'+C.x+' '+C.y+'L'+f1(m.x)+' '+f1(m.y)+'" stroke="#4A6A9A" stroke-width="5" stroke-linecap="round"/><path d="M'+C.x+' '+C.y+'L'+f1(h.x)+' '+f1(h.y)+'" stroke="#DB2E27" stroke-width="8" stroke-linecap="round"/><circle cx="'+C.x+'" cy="'+C.y+'" r="6" fill="#2A2020"/>'+
+        '<circle cx="'+f1(h.x)+'" cy="'+f1(h.y)+'" r="9" fill="#DB2E27" opacity=".35"/><circle cx="'+f1(m.x)+'" cy="'+f1(m.y)+'" r="9" fill="#4A6A9A" opacity=".35"/>';
+      bar.style.width=(done?100:0)+'%'}
+    draw();
+    function ang(p){var a=Math.atan2(p.y-C.y,p.x-C.x)*180/Math.PI+90;return (a+360)%360}
+    function diff(a,b){var d=Math.abs(a-b)%360;return Math.min(d,360-d)}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var dh=dist(p,tip(H,36)),dm=dist(p,tip(M,54));if(Math.min(dh,dm)>26&&dist(p,C)>R){say(msg,'時計の<b>針</b>を長押しして動かします。',1);return}hold=dh<dm?'h':'m';return}
+      if(t==='move'&&hold){if(hold==='h')H=ang(p);else M=ang(p);draw();return}
+      if(t==='up'&&hold){hold=null;var okH=diff(H,150)<14,okM=diff(M,0)<14;
+        if(okH&&okM){H=150;M=0;done=true;draw();lvDone(area,i,l,msg,'午前5時ちょうどです！');return}
+        say(msg,okH?'短針が正しい位置に来ました！<b>長針</b>は<b>12</b>の位置を指していなければなりません。':okM?'長針が<b>5</b>を指すように合わせてください。<b>短針</b>（赤色で、比較的短い方）も<b>5</b>を指すようにしてください。':'5時ちょうど：赤い<b>短針</b>が<b>5</b>を指し、青い<b>長針</b>が<b>12</b>を指しています。',!(okH||okM))}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで時計を5時に合わせる。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();H=150;M=0;done=true;draw();lvDone(area,i,l,msg,'午前5時ちょうどです！')}});
+    later(function(){if(!done)say(msg,'赤い<b>秒針</b>の先端を長押しし、<b>5</b>の位置まで回します。')},6000);
+  },
+
+  /* 第 5 關：小朋友頭會動，用毛筆點額頭中間 */
+  dot:function(area,i,l){
+    var t=0,done=false,F={x:150,y:104},miss=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE0"><rect x="-400" y="176" width="1200" height="60" fill="#C8B898"/><g id="kid"></g><g id="br"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),kid=svg.querySelector('#kid'),br=svg.querySelector('#br');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function face(){return {x:F.x+(done?0:Math.sin(t*1.6)*12),y:F.y+(done?0:Math.sin(t*2.3)*5)}}
+    function draw(){var f=face(),tg={x:f.x,y:f.y-18};
+      kid.innerHTML='<path d="M'+f1(f.x-40)+' 176Q'+f1(f.x-40)+' '+f1(f.y+48)+' '+f1(f.x)+' '+f1(f.y+46)+'Q'+f1(f.x+40)+' '+f1(f.y+48)+' '+f1(f.x+40)+' 176Z" fill="#4A86B8"/>'+
+        '<circle cx="'+f1(f.x)+'" cy="'+f1(f.y)+'" r="40" fill="#F0C8A0"/><path d="M'+f1(f.x-40)+' '+f1(f.y-8)+'Q'+f1(f.x-36)+' '+f1(f.y-46)+' '+f1(f.x)+' '+f1(f.y-44)+'Q'+f1(f.x+36)+' '+f1(f.y-46)+' '+f1(f.x+40)+' '+f1(f.y-8)+'Q'+f1(f.x+20)+' '+f1(f.y-30)+' '+f1(f.x)+' '+f1(f.y-28)+'Q'+f1(f.x-20)+' '+f1(f.y-30)+' '+f1(f.x-40)+' '+f1(f.y-8)+'Z" fill="#2A2020"/>'+
+        '<path d="M'+f1(f.x-20)+' '+f1(f.y-8)+'h10M'+f1(f.x+10)+' '+f1(f.y-8)+'h10" stroke="#2A2020" stroke-width="2.4" stroke-linecap="round"/><circle cx="'+f1(f.x-15)+'" cy="'+f1(f.y+2)+'" r="3" fill="#2A2020"/><circle cx="'+f1(f.x+15)+'" cy="'+f1(f.y+2)+'" r="3" fill="#2A2020"/><path d="M'+f1(f.x-8)+' '+f1(f.y+18)+'q8 6 16 0" stroke="#A8504A" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+        (done?'<circle cx="'+f1(tg.x)+'" cy="'+f1(tg.y)+'" r="5" fill="#DB2E27"/><path d="M'+f1(f.x-30)+' '+f1(f.y-40)+'H'+f1(f.x+30)+'L'+f1(f.x+24)+' '+f1(f.y-62)+'H'+f1(f.x-24)+'Z" fill="#B8402E" stroke="#7A2418" stroke-width="1.4"/><path d="M'+f1(f.x-44)+' '+f1(f.y-50)+'H'+f1(f.x-30)+'M'+f1(f.x+30)+' '+f1(f.y-50)+'H'+f1(f.x+44)+'" stroke="#2A2020" stroke-width="4" stroke-linecap="round"/><circle cx="'+f1(f.x)+'" cy="'+f1(f.y-52)+'" r="5" fill="'+GOLD+'"/>':'<circle cx="'+f1(tg.x)+'" cy="'+f1(tg.y)+'" r="10" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="3 3"/>');
+      br.innerHTML=done?'':'<g transform="translate(262 120) rotate(30)"><rect x="-4" y="-40" width="8" height="40" fill="'+WOOD+'"/><path d="M-5 0Q0 14 5 0Z" fill="#DB2E27"/></g><circle cx="262" cy="160" r="12" fill="#C8302A" stroke="#7A2418" stroke-width="1.4"/><text x="262" y="184" font-size="12" font-weight="700" fill="#5A4E48" text-anchor="middle">朱砂</text>';
+      bar.style.width=(done?100:0)+'%'}
+    draw();
+    anim(function(dt){t+=dt;draw();if(done)return false});
+    drag(svg,function(tt,p){if(done||tt!=='down')return;var f=face(),tg={x:f.x,y:f.y-18},d=dist(p,tg);
+      if(d<22){done=true;draw();lvDone(area,i,l,msg,'なんて正確な当て方なんだ！');return}
+      miss++;say(msg,d<60?'あと少しでできた！<b>額の真ん中</b>にある赤い点線の輪にポイントを当ててください。':'子供の<b>額</b>に触れてください。彼の頭は動くので、もう少し待ってから触れてください。',1)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで朱砂をつける。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();done=true;draw();lvDone(area,i,l,msg,'なんて正確な当て方なんだ！')}});
+    later(function(){if(!done)say(msg,'子供たちの額にある<b>赤い点線</b>を正確に見定めて、1回タップしてください。')},6000);
+  },
+
+  /* 第 6 關：そろばん1665年：點橫樑上面撥 5，點下面加 1 */
+  abacus:function(area,i,l){
+    var X=[100,140,180,220],BY=62,G=[1,6,6,5],V=X.map(function(){return {up:false,c:0}}),done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE0"><rect x="-400" y="182" width="1200" height="60" fill="#C8B898"/>'+
+      '<rect x="66" y="20" width="188" height="140" rx="6" fill="#E8D4B0" stroke="'+WOOD+'" stroke-width="6"/><path d="M66 '+BY+'H254" stroke="'+WOOD+'" stroke-width="5"/>'+X.map(function(x){return '<path d="M'+x+' 24V156" stroke="#8A6A4A" stroke-width="2.4"/>'}).join('')+
+      '<g id="bd"></g><text x="40" y="44" font-size="12" font-weight="700" fill="#5A4E48" text-anchor="middle">1個で5</text><text x="40" y="110" font-size="12" font-weight="700" fill="#5A4E48" text-anchor="middle">1個で1</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bd=svg.querySelector('#bd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function bead(x,y,on){return '<ellipse cx="'+x+'" cy="'+f1(y)+'" rx="15" ry="7" fill="'+(on?'#B8402E':'#8A5A3A')+'" stroke="#4A2A1A" stroke-width="1.2"/>'}
+    function val(k){return (V[k].up?5:0)+V[k].c}
+    function draw(){var h='';X.forEach(function(x,k){var v=V[k];h+=bead(x,v.up?BY-10:32,v.up);
+        for(var j=0;j<4;j++){var on=j<v.c;h+=bead(x,on?BY+10+j*14:BY+44+j*14,on)}
+        h+='<text x="'+x+'" y="176" font-size="16" font-weight="900" fill="'+(val(k)===G[k]?'#3F6B2E':'#2A2020')+'" text-anchor="middle">'+val(k)+'</text>'});
+      bd.innerHTML=h;var ok=X.filter(function(x,k){return val(k)===G[k]}).length;bar.style.width=(done?100:ok/4*90)+'%'}
+    draw();
+    function check(){if(X.every(function(x,k){return val(k)===G[k]})){done=true;draw();lvDone(area,i,l,msg,'1665にダイヤルしました！')}}
+    drag(svg,function(t,p){if(done||t!=='down')return;var k=-1,best=20;X.forEach(function(x,j){if(Math.abs(p.x-x)<best){best=Math.abs(p.x-x);k=j}});
+      if(k<0||p.y<20||p.y>160){say(msg,'そろばんの上の<b>珠</b>を動かす。',1);return}
+      if(p.y<BY)V[k].up=!V[k].up;else V[k].c=(V[k].c+1)%5;draw();check()});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーでそろばんで1665を表す。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();V.forEach(function(v,k){v.up=G[k]>=5;v.c=G[k]%5});draw();check()}});
+    later(function(){if(V.every(function(v){return !v.up&&!v.c}))say(msg,'1番目は〈b1です：一番左の列にある〈b横棒の下に触れて、1つ押し込んでください。')},6000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

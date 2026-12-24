@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Star Mission · Nanxi</title>
+<meta name="description" content="Walk down Star Fruit Road with a grower. Cut a star, hang traps, bag the fruit, pick up fallen fruit and check the harvest before it goes overseas.">
+<link rel="canonical" href="https://tainanyo.tw/en/starfruit.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/starfruit.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/starfruit.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/starfruit.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/starfruit.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/starfruit.html">
+<meta property="og:title" content="Star Mission · Nanxi">
+<meta property="og:description" content="Walk down Star Fruit Road with a grower. Cut a star, hang traps, bag the fruit, pick up fallen fruit and check the harvest before it goes overseas.">
+<meta property="og:image" content="https://tainanyo.tw/img/starfruit.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Star Mission · Nanxi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Star Mission","url":"https://tainanyo.tw/en/starfruit.html","description":"Walk down Star Fruit Road with a grower. Cut a star, hang traps, bag the fruit, pick up fallen fruit and check the harvest before it goes overseas.","inLanguage":"en","image":"https://tainanyo.tw/img/starfruit.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/starfruit.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"楠西（臺南市楠西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"楠西區"},"geo":{"@type":"GeoCoordinates","latitude":23.1736,"longitude":120.4857}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Star Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Nanxi illustrated map"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Fruit and Bloom"><button type="button" data-era="now" aria-pressed="true">Fruit</button><button type="button" data-era="past" aria-pressed="false">Bloom</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var GRASS='#CFE0A8',LEAF='#5E9A48',LEAF2='#4A7E3A',SOIL='#C8A878';
+var YEL='#F4CC3E',YEL2='#C89A1E',GRN='#9CC452',GRN2='#6E9A30';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 橫躺的star fruit（從旁邊看，看得到 3 條ridge）：x,y 是中心，c 是顏色
+function sfruit(x,y,s,c,rot){c=c||YEL;var d=c===YEL?YEL2:GRN2;
+  return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+(rot||0)+') scale('+f1(s||1)+')"><path d="M-32 0Q-28 -15 -8 -15Q16 -16 30 -6Q35 0 30 6Q16 16 -8 15Q-28 15 -32 0Z" fill="'+c+'" stroke="'+d+'" stroke-width="1.6"/>'+
+    '<path d="M-30 0Q0 -2 32 0M-27 -8Q0 -13 30 -4M-27 8Q0 13 30 4" stroke="'+d+'" stroke-width="1.4" fill="none" opacity=".8"/><path d="M-32 0H-38" stroke="#7A5A30" stroke-width="2.4" stroke-linecap="round"/></g>'}
+// 切開的一片：五個角的星星
+function star(x,y,r,c){var p='';for(var k=0;k<10;k++){var a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.5:r;p+=(k?'L':'M')+f1(x+Math.cos(a)*rr)+' '+f1(y+Math.sin(a)*rr)}
+  return '<path d="'+p+'Z" fill="'+(c||'#F8DC60')+'" stroke="'+YEL2+'" stroke-width="1.6" stroke-linejoin="round"/><path d="'+p.replace(/[\d.]+ [\d.]+/g,function(m){var q=m.split(' ');return f1(x+(q[0]-x)*.7)+' '+f1(y+(q[1]-y)*.7)})+'Z" fill="none" stroke="#FBEBA0" stroke-width="1.2"/>'+
+    '<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(r*.12)+'" fill="#E8B830"/>'}
+// 從上面看的star fruit樹（果園）
+function treeTop(x,y,r,bags){var h='<circle cx="'+f1(x+3)+'" cy="'+f1(y+4)+'" r="'+r+'" fill="#000" opacity=".12"/><circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+r+'" fill="'+LEAF+'"/><circle cx="'+f1(x-r*.3)+'" cy="'+f1(y-r*.3)+'" r="'+f1(r*.55)+'" fill="#6EAA56"/>';
+  if(bags)for(var k=0;k<4;k++){var a=k*1.6+.4;h+='<rect x="'+f1(x+Math.cos(a)*r*.55-3)+'" y="'+f1(y+Math.sin(a)*r*.55-4)+'" width="6" height="8" rx="1.5" fill="#FFFDF4" stroke="#C8BFA8" stroke-width=".6"/>'}
+  return h}
+// 從旁邊看的star fruit樹（地圖用）：bags＝掛著白色Bags，flowers＝開著小花
+function treeSide(x,y,s,mode){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M0 0V-14" stroke="#7A5A3A" stroke-width="4"/><ellipse cy="-24" rx="20" ry="14" fill="'+LEAF+'"/><ellipse cx="-6" cy="-28" rx="10" ry="7" fill="#6EAA56"/>';
+  if(mode==='bag')h+='<rect x="-12" y="-20" width="5" height="7" rx="1" fill="#FFFDF4"/><rect x="4" y="-18" width="5" height="7" rx="1" fill="#FFFDF4"/><rect x="-3" y="-30" width="5" height="7" rx="1" fill="#FFFDF4"/>';
+  if(mode==='flower')h+='<circle cx="-10" cy="-20" r="2" fill="#E87AA0"/><circle cx="6" cy="-17" r="2" fill="#E87AA0"/><circle cx="1" cy="-31" r="2" fill="#E87AA0"/><circle cx="12" cy="-27" r="2" fill="#E87AA0"/>';
+  return h+'</g>'}
+// Bags（套在star fruit外面）
+function bag(x,y,w,h){return '<path d="M'+f1(x-w/2)+' '+f1(y)+'H'+f1(x+w/2)+'L'+f1(x+w/2-2)+' '+f1(y+h)+'H'+f1(x-w/2+2)+'Z" fill="#FFFDF4" stroke="#BFB49A" stroke-width="1.4"/><path d="M'+f1(x-w/2+5)+' '+f1(y+8)+'V'+f1(y+h-6)+'" stroke="#E8E0CC" stroke-width="1.4"/>'}
+// 小蛾
+function moth(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M0 0L-9 -6Q-11 2 -2 3ZM0 0L9 -6Q11 2 2 3Z" fill="#8A6A4E" stroke="#5A4232" stroke-width=".8"/><ellipse rx="1.6" ry="4" fill="#4A3424"/></g>'}
+// insect trap（掛著的小Traps）
+function trap(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M0 -14V-8" stroke="#5A4E48" stroke-width="1.4"/><path d="M-9 -8H9L7 8H-7Z" fill="#F2E8A8" stroke="#A8984E" stroke-width="1.4"/><path d="M-11 -8H11" stroke="#C8B860" stroke-width="3" stroke-linecap="round"/><circle cy="1" r="2.4" fill="#5A4232"/></g>'}
+// 從旁邊看的人
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hat?'<path d="M-15 -42L0 -52L15 -42Z" fill="#E8D8A8" stroke="#B8A070" stroke-width="1"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  return h+'</g>'}
+var ICON={
+  star:'<path d="M0 -11L3 -4L10.5 -3.5L4.8 1.5L6.5 9L0 5L-6.5 9L-4.8 1.5L-10.5 -3.5L-3 -4Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  trap:'<path d="M0 -12V-6" stroke="#fff" stroke-width="2"/><path d="M-8 -6H8L6 8H-6Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cy="1" r="2" fill="#fff"/>',
+  bag:'<path d="M-7 -8H7L6 10H-6Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-4 -8L0 -12L4 -8" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  bucket:'<path d="M-9 -4H9L7 10H-7Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="-3" cy="-8" r="3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="4" cy="-9" r="2.6" fill="none" stroke="#fff" stroke-width="1.8"/>',
+  basket:'<path d="M-11 -2H11L8 10H-8Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-7 -2Q0 -14 7 -2" fill="none" stroke="#fff" stroke-width="2"/><path d="M-5 3H5" stroke="#fff" stroke-width="1.6"/>',
+  check:'<circle cx="-2" cy="-2" r="7" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M3 3L10 10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M-5 -2L-2 1L2 -5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2F4E6" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="168" width="1200" height="60" fill="'+GRASS+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F2F4E6" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#F2F4E6" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="185" font-size="14" font-weight="700" fill="#4A6A2E" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Nanxi灣丘里一帶。188 Yindao Road (star fruit road)從西邊的Nanxi街上，彎彎曲曲往東邊山上的梅嶺；路兩旁都是star fruit園。
+// 「Fruit」star fruit樹掛著白色Bags（地圖一開始的樣子）；「Bloom」10 月，樹上開著小花
+var STOPS=[{lv:1,n:'Fruit Road',x:380,y:300,k:'road'},{lv:2,n:'Traps',x:230,y:170,k:'trap'},{lv:3,n:'Bagging',x:560,y:160,k:'bag'},{lv:4,n:'Pick up',x:640,y:340,k:'fall'},{lv:5,n:'Harvest',x:470,y:450,k:'pick'},{lv:6,n:'Packing',x:190,y:420,k:'pack'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='road')return t+sfruit(0,0,.9)+'</g>';
+  if(s.k==='trap')return t+treeSide(-12,14,1)+trap(16,-2,1.2)+'</g>';
+  if(s.k==='bag')return t+treeSide(0,16,1.3,'bag')+'</g>';
+  if(s.k==='fall')return t+treeSide(-8,10,1)+sfruit(14,10,.35,'#C8A040',20)+sfruit(-22,12,.35,'#B89038',-30)+sfruit(4,14,.3,'#C8A040',70)+'</g>';
+  if(s.k==='pick')return t+'<path d="M-20 0H20L15 16H-15Z" fill="#C8955A" stroke="#8A6A3A" stroke-width="1.5"/>'+sfruit(-7,-2,.4)+sfruit(8,-3,.4,YEL,-20)+'</g>';
+  return t+'<rect x="-28" y="-14" width="56" height="28" rx="3" fill="#E8DCC0" stroke="#A89470" stroke-width="2"/><path d="M-32 -14L0 -28L32 -14Z" fill="#B8664A"/><rect x="-10" y="0" width="20" height="14" fill="#8A6A4A"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+GRASS+'"/>';
+  // 東邊是山（往梅嶺），西邊是Nanxi街上
+  h+='<path d="M560 -300Q700 -100 860 -60Q1000 -40 1200 -120V-300Z" fill="#A8C888"/><path d="M700 -300Q820 -150 1200 -200V-300Z" fill="#8AB070"/>';
+  h+='<path d="M780 -300Q760 200 900 900H1200V-300Z" fill="#B8D498"/><path d="M880 -300Q860 300 1000 900H1200V-300Z" fill="#9CC080"/>';
+  h+='<g id="trees"></g>';
+  // 188 Yindao Road (star fruit road)
+  h+='<path d="M-400 380Q0 360 120 330Q300 280 420 300Q560 320 660 250Q760 180 900 120Q1050 60 1200 40" stroke="#F4EEDC" stroke-width="24" fill="none" stroke-linecap="round"/>';
+  h+='<path d="M-400 380Q0 360 120 330Q300 280 420 300Q560 320 660 250Q760 180 900 120Q1050 60 1200 40" stroke="#D8CCA8" stroke-width="2" fill="none" stroke-dasharray="10 10"/>';
+  h+='<path d="M380 300Q300 230 230 170Q400 120 560 160Q640 250 640 340Q560 420 470 450Q320 460 190 420" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||GRASS)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Nanxi',90,268,30,'#6C2024');
+  h+=T('Nanxi District, Wanqiu Li',90,290,14,'#8A7A70');
+  h+=T('188 Yindao Road (star fruit road)',520,350,14,'#6A5A3A');
+  h+=T('Heading for Meiling →',830,180,15,'#4A6A2E');
+  h+='<g transform="translate(760 470)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',420,640,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var r=rnd(37),base='',p='',q='';
+  function free(x,y){var ry=x<420?330-(x-120)*.1:x<660?300-(x-420)*.2:252-(x-660)*.55;if(Math.abs(y-ry)<34)return false;if(Math.abs(x-90)<70&&Math.abs(y-268)<40)return false;if(Math.abs(x-520)<90&&Math.abs(y-346)<22)return false;return STOPS.every(function(s){return Math.abs(s.x-x)>66||Math.abs(s.y-y)>66})}
+  for(var y=40;y<620;y+=62)for(var x=-60;x<800;x+=70){var xx=x+(r()-.5)*16+(y%124?35:0),yy=y+(r()-.5)*12;if(r()<.2||!free(xx,yy))continue;
+    base+=treeSide(xx,yy,.9);p+=treeSide(xx,yy,.9,'flower');q+=treeSide(xx,yy,.9,'bag')}
+  map.querySelector('#trees').innerHTML=base+'<g id="past">'+p+'<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+GRASS+'" stroke-width="4" paint-order="stroke">October: flowers close at night</text></g><g id="now">'+q+'<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+GRASS+'" stroke-width="4" paint-order="stroke">Fruit in white paper coats</text></g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'Star Mission',h:'Star Fruit Road',
+   html:'<p>Nanxi is the place in Taiwan where the most star fruit is cultivated. In 2023, over one-third of all star fruit plantations in Taiwan were located in Nanxi.</p><p>On Nanxi Street, heading towards <b>Meiling</b> along <b>188 Lane</b>, star fruit gardens can be seen on both sides of the road, and locals call it <b>Star Fruit Road</b>. The area passing through <b>Wanqiu Li</b> is known as “the last star fruit village“.</p><p class="task">Join a star fruit grower. Learn to spot the fruit, hang traps, put on bags and get the harvest ready to ship overseas. Earn a stamp for each level!</p>',
+   after:'<p class="note">In the upper right corner of the map, you can switch between <b>when the fruit is ripe / when the flowers bloom</b> to see the two different appearances of the star fruit garden.<br>Most of the star fruit plantations are private properties. Without the owner’s permission, do not enter or pick fruits. On Route 188, there are many vehicles, so please keep to the sides when walking.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Fruit Road',h:'Slice a star',
+   html:'<p>The grower holds up a yellow <b>star fruit</b>. See the five raised edges? Each one is a <b>ridge</b>, like the top of a roof.</p><p>Therefore, the star fruit is also known as <b>wulianzi</b> and <b>wulengzi</b>. Its origin is likely in <b>Malaysia</b>, and it was introduced to Taiwan during the <b>Qing dynasty</b>.</p><p class="note">For grown-ups: See the entry “Understanding Star Fruit” on the Agricultural Knowledge Portal. Star fruit is also known as wulianzi or wulengzi; its place of origin is uncertain, but it is likely Malaysia. Taiwan introduced it during the Qing dynasty. Initially, it was cultivated in the northern regions, and later its cultivation areas expanded to Zhanghua, Yuanlin, and Erlin. The cutting direction should follow the game illustration instructions.</p>',
+   task:'The fruit is lying on its side. Which swipe makes a star, up and down or side to side? Cut <b>three stars</b>!',game:'slice',stamp:['star','Star slice'],
+   win:'I cut out three stars! I cut them one by one, and each piece turned out to be a five-pointed star.',
+   why:['Why are the cuts shaped like stars?','The star fruit has <b>5 ridges</b>; when viewed from the side, they appear as protruding edges. When it is <b>cut into slices</b>, each slice contains 5 pointed corners, resembling a <b>star</b>. Hence the English name “star fruit” – literally “fruit in the shape of a star”.'],
+   q:{t:'What’s another name for star fruit?',o:['wulianzi','trigone fruit','moon fruit'],a:0,hint:'Count how many ribs the star fruit has.',
+      e:'That’s right! The star fruit is also called <b>wulianzi</b> because it has five ridges.'}},
+  {cam:[0,0,300,225],era:'past',kick:'Level 2 · Traps',h:'Hang the insect traps',
+   html:'<p>In <b>October</b>, tiny flowers bloom, then give way to little fruit. That’s when a visitor arrives, the <b>star fruit flower moth</b>.</p><p>The moth lays eggs on the fruit. Hungry caterpillars hatch and burrow inside. The grower hangs an <b>insect trap</b> with a scent called a <b>sex pheromone</b>. It smells like a female moth. Males fly in and can’t get out.</p><p class="note">For grown-ups: See Issue 45 of the ”Tainan District Agricultural Newsletter” published by the Tainan District Agricultural Improvement Station, 2003: In Nanxi, the plants begin to bloom and produce small fruits around October. The Pink Leafroller is the most serious pest of star fruit. Its eggs are laid on the surface of the fruit, and the larvae bore into the flesh. Place 4 to 8 sex pheromone traps per square meter, at intervals of about 15 meters. The attractants can be used for 6 to 8 months; it is necessary to use them on a long-term basis over a large area. The circular area defined by the insect trap represents the game illustration.</p>',
+   task:'Tap an empty spot to hang an <b>insect trap</b>. Each circle shows how far it reaches. Drag the four traps until every tree is inside a circle.',game:'traps',stamp:['trap','Traps hung'],
+   win:'Every tree is now inside the circle! The male moths flew into the box one by one.',
+   why:['What’s the use of catching male moths?','Once the male moth is caught, the female moth cannot find it, and <b>no more moth babies</b> will be born, so the number of insects gradually decreases. The insect trap <b>does not contain any pesticides</b>, making it safer for both humans and the environment.'],
+   q:{t:'What goes inside the insect trap?',o:['Pesticides','The smell of the female moth','sugar syrup'],a:1,hint:'Take a look at the card to find out why male moths fly inside it.',
+      e:'That’s right! It is the <b>odor of the female moth</b>, known as sex pheromone.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Bagging',h:'Paper coats for star fruit',
+   html:'<p>When each fruit is about <b>5 cm</b> long, it’s time for <b>bagging</b>. Slip a paper bag over the whole fruit.</p><p>In this way, <b>leafrollers</b> and <b>fruit flies</b> are unable to lay eggs on the fruits. By <b>December</b>, most of the star fruits in Nanxi have been covered with these protective layers.</p><p class="note">For grown-ups: See Issue 45 of the “Tainan District Agricultural Newsletter” published by the Tainan District Agricultural Improvement Station in 2003: When the fruit length is about 5 centimeters, carry out fruit thinning and bagging to prevent the Spodoptera litura moth, as well as the Oriental fruit fly and other pests; make sure the bag is sealed tightly to prevent shell insects from entering; by December, most star fruits have already been bagged. The appearance of the paper bag and the method of folding its opening are illustrated in the game illustration.</p>',
+   task:'Drag a paper bag up over a fruit. Pull both sides of the opening toward the stem to seal it. Cover all <b>three</b> fruit!',game:'bagging',stamp:['bag','Fruit bagged'],
+   win:'All 3 star fruits were wrapped in paper, and the openings of the bags were tightly sealed.',
+   why:['Why is it necessary to seal the opening of the bag tightly?','If the opening of the bag is not sealed properly, small insects like <b>shell bugs</b> can crawl in through the cracks and hide inside the bag to suck the juice from the star fruit. Therefore, it is essential to <b>seal the bag tightly</b>.'],
+   q:{t:'How big should a star fruit be when you put a bag around it?',o:['It’s still the time to spend money.','It has already turned yellow','About 5 centimeters'],a:2,hint:'Look at the first sentence on the card.',
+      e:'That’s right! Bagging is carried out when the plant has reached a height of about <b>5 centimeters</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Pick up',h:'Pick up fallen fruit',
+   html:'<p>Many <b>fallen fruit</b> had fallen under the tree—fruits that had dropped from the trees. Some of these fallen fruits even contained <b>small insects</b>.</p><p>Small insects grow inside the fallen fruit, transform into moths, and then fly to the next batch of star fruit to lay eggs. That’s why the auntie said that it’s essential to <b>clean up</b> all the fallen fruit – this process is called <b>orchard cleanup</b>.</p><p class="note">For grown-ups: See Issue 45 of the “Tainan District Agricultural Newsletter” published by the Tainan District Agricultural Improvement Station in 2003: “The population of Nanxi flower-leaf moths peaks in December, and a large number of these insects originate from fallen fruit. Removing fallen fruit or damaged crops is the most effective way to reduce the insect population in the fields – it’s simple, safe, and effective.” The fact that the bag gets heavier and heavier the more you fill it, and that dragging it becomes slower and slower, is precisely what the game illustration illustrates.</p>',
+   task:'Drag the bag over <b>fallen fruit</b>. It slows down as it fills up. Empty it into the bucket at the top, then collect the rest. There are 12 in all!',game:'gather',stamp:['bucket','Orchard clean'],
+   win:'All the fallen fruit has been picked up! There’s no place for little insects to grow up in.',
+   why:['Why is it necessary to pick up the fallen fruit?','The insects inside the fallen fruit will grow into moths and fly to the next batch of star fruit to lay eggs. Studies have found that the largest number of moths appear in Nanxi during <b>December</b>, and many of them originate from the <b>fallen fruit</b>. By picking up the fallen fruit, without using pesticides, the number of insects can be significantly reduced.'],
+   q:{t:'Why pick up all the fallen fruit?',o:['Insects in the fallen fruit grow into moths','The fallen fruit tastes very good.','The clothes are to be taken out and dried on the ground.'],a:0,hint:'Think about what lives inside those fallen fruits.',
+      e:'That’s right! The insects inside the fallen fruit will grow up and turn into <b>moths</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Harvest',h:'A daily orchard walk',
+   html:'<p>Around the <b>lunar new year</b>, star fruit is in its most abundant supply. On the same tree, the star fruit does <b>not ripen all at once</b>; one fruit may turn yellow today, while another ripens the next day.</p><p>Therefore, during the harvesting period, the auntie would come to the orchard <b>every day</b> to inspect each fruit individually and only pick those that had turned <b>yellow</b>. The ridges of the star fruit are very easy to <b>scratch</b>, so it is necessary to handle them with care.</p><p class="note">For grown-ups: See the news reports on the upstream and downstream industries regarding the 2017 season (around the Lunar New Year, it is the peak production period for star fruit in China, with a harvest period lasting up to nine months; since the ripeness of star fruit varies, daily inspections are necessary throughout the harvest season, and fruits must be carefully selected and picked one by one by hand; due to their unusual shape, these fruits are prone to damage). Additionally, refer to the information on Zhanghua Tourist Fruit Garden on the Agricultural Knowledge Portal (choose the fruits that have already turned golden yellow and pick them together with their containers). To determine the ripeness, check the color from the bottom of the paper bag and observe how many fruits turn yellow each day—these are the game illustration indicators.</p>',
+   task:'Check the tips under the bags. Tap the <b>yellow</b> ones to pick them. Leave the green ones. Tap <b>Next day</b> when you’re done. Visit for three days!',game:'patrol',stamp:['basket','Daily check'],
+   win:'After three days of picking, I only picked the ones that had turned yellow—the basket was filled to the brim!',
+   why:['Why do we have to pick star fruit one by one by hand?','For star fruit from the same tree, <b>the ripening times vary</b>, and machines are unable to distinguish between them; moreover, the ribs of the star fruit are very <b>prone to damage</b>. Therefore, it can only be done by humans who <b>inspect each fruit daily</b>, checking them one by one and picking them carefully.'],
+   q:{t:'Why do growers check the orchard every day?',o:['The star fruit will run away.','The fruit ripens at different times','My aunt enjoys taking walks.'],a:1,hint:'Think about it: weren’t all those things that were yellow just now from the same batch?',
+      e:'That’s right! Star fruit <b>does not ripen all at once</b>; new fruits turn yellow every day.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Packing',h:'Check before shipping abroad',
+   html:'<p>Nanxi is Taiwan’s largest star fruit <b>export</b> region, and many star fruits are sent to distant places such as <b>the United States</b> and <b>Canada</b>.</p><p>Before shipping fruit overseas, inspectors open a few boxes and look at the <b>stem end</b> of each fruit. Even one insect means the whole batch needs <b>fumigation</b>, a gas treatment that kills pests.</p><p class="note">For grown-ups: See the reports from upstream and downstream sources: in 2025 (Nanxi is Taiwan’s largest star fruit export region, with its main markets being the United States and Canada, along with a small amount of sales to Hong Kong), and in 2017 (before export, samples were inspected to check for any insects at the stem end; thereafter, each fruit was individually bagged, packed into boxes, and stored in cold storage). If pests are detected during inspection, the entire batch must be sent for fumigation; Tainan District Agricultural Improvement Station, 2003 (products can be exported to Europe and the United States after undergoing low-temperature inspection and treatment). Deciding which boxes to select and which one contains insects is simply for the game.</p>',
+   task:'Tap any <b>three of the 12 boxes</b> to open them. Tap the <b>stem end</b> inside the dotted red circle to check for insects.',game:'sample',stamp:['check','Sample checked'],
+   win:'The random inspections are complete! This batch will first be sent for fumigation and then stored in the refrigerator before being shipped abroad.',
+   why:['Why isn’t every box opened?','There were too many boxes, and opening each one would take a lot of time; moreover, the star fruit was also prone to damage. Therefore, we selected a few boxes for <b>random inspection</b>. Since none of the samples selected had any problems, it seemed that this entire batch was fine. However, if we found even one insect in a sample, <b>the entire batch</b> would have to be dealt with accordingly.'],
+   q:{t:'What happens if inspectors find even one bug?',o:['Just throw that one away.','It’s okay, just send it directly.','The whole batch must be fumigated'],a:2,hint:'Take a look at the instructions on the card.',
+      e:'That’s right! The entire batch needs to be sent for fumigation.'}},
+  {cam:[40,-40,740,740],kick:'Mission complete',h:'Star Fruit Road',
+   html:'<p>You cut out stars with five corners, installed the insect trap, wrapped the star fruit in paper, picked up the fallen fruit, made daily rounds of the garden to pick the yellow star fruit, and also carefully selected those star fruits that were going to be exported. In autumn and winter, visit Nanxi and take a walk along Star Fruit Road, which is numbered 188!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F2E0',W_LAND='#F1E6CC';
+var WORDS={
+  'star fruit':['This yellowish fruit has 5 protruding <b>ridges</b>, and when cut open, it looks like a star. Nanxi is the place in Taiwan where the most star fruits are grown.',sfruit(-10,0,1)+star(18,4,9),W_SKY],
+  'ridge':['Long, protruding edges, similar to the ridges on a roof. A star fruit has five such ridges.',sfruit(0,0,1),W_SKY],
+  'wulianzi':['Another name for the star fruit is <b>wulengzi</b>, because it has five ridges.',star(0,0,10),W_LAND],
+  'wulengzi':['Star fruit is also called by another name because it has five ribs.',star(0,0,10),W_LAND],
+  'star fruit flower moth':['It is a type of small moth. This moth lays eggs on star fruit; once the larvae hatch, they bore into the fruit flesh and feed on it, causing the star fruit to rot.',moth(0,0,1),W_SKY],
+  'insect trap':['A small box hung in the orchard. The box contained the scent of female moths; male moths, attracted by this scent, would fly into it and get caught.',trap(0,0,1),W_SKY],
+  'sex pheromone':['A special odor emitted by the insects. The insect trap uses the scent of female moths to lure male moths inside.',trap(0,0,1)+'<path d="M8 -6Q12 -10 16 -6T24 -6M8 0Q12 -4 16 0T24 0" stroke="#DB2E27" stroke-width=".8" fill="none"/>'+moth(30,-4,.7),W_SKY],
+  'bagging':['Wrap the entire star fruit in a paper bag. This way, leafrollers and fruit flies will not be able to lay eggs on it.',bag(0,0,22,30),W_SKY],
+  'fallen fruit':['Fruits that have fallen from the trees. Some of these fallen fruits still contain small insects inside.','<rect x="-40" y="10" width="80" height="16" fill="#B49A70"/>'+sfruit(-12,6,.8,null,20)+sfruit(14,8,.8,null,-30),W_SKY],
+  'orchard cleanup':['Pick up all the fallen fruit. This way, insects won’t grow inside it and turn into moths, which could then damage the star fruit.','<path d="M-22 -6H22L18 22H-18Z" fill="#C8A878" stroke="#8A6A4A" stroke-width="1.4"/>'+sfruit(-6,-8,.6)+sfruit(8,-10,.6,null,30),W_LAND],
+  'stem end':['The end of the star fruit that is attached to the stem. Before going abroad, check whether there are any small insects on the stem end.',sfruit(0,0,1)+'<circle cx="-20" cy="0" r="8" fill="none" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="2 2"/>',W_SKY],
+  'fumigation':['Special gases are used to kill the insects. Once a single insect is found in star fruit exported abroad, the entire batch must be sent for fumigation.','<rect x="-26" y="-10" width="52" height="34" rx="3" fill="#C8A878" stroke="#8A6A4A" stroke-width="1.4"/><path d="M-14 -16Q-20 -24 -12 -30Q-4 -36 -10 -44M4 -16Q-2 -24 6 -30Q14 -36 8 -44" stroke="#9AA6AA" stroke-width="4" fill="none" stroke-linecap="round"/>',W_LAND]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Wanqiu, Nanxi (Route 188, Star Fruit Road)","Wanqiu, Nanxi District, Tainan"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-starfruit';
+var NOTE='For grown-ups: Most of the star fruit plantations in Nanxi are private properties. Without the owner’s permission, it is not allowed to enter or pick fruits. There are many motor vehicles on Route 188, so pedestrians should walk along the sides of the road.<br>Sources: Upstream and Downstream News Market 2025: In 2023, 378 hectares in Taiwan and 138 hectares in Nanxi were dedicated to star fruit production, making these areas the largest export regions for this crop. Wanqiu Li is the last star fruit village, and the 188th lane is named Star Fruit Road. Its main exports go to the United States and Canada. In addition, there were also the Upstream and Downstream News Fairs in 2017 (which were particularly active around the Lunar New Year). When the ripeness is uneven, it is necessary to conduct daily inspections and manually pick the fruits one by one, which makes them prone to damage. Before export, sample inspections are conducted on the stem end; if insects are found, the entire batch is subjected to fumigation. According to the 45th issue of the ”Tainan District Agricultural Newsletter” published by the Tainan District Agricultural Improvement Station in 2003, Nanxi has the largest cultivation area in the province; Flowers appear and small fruits are produced around October; Flower Princess Leafroller Moth; Place 4 to 8 sex pheromone traps per square meter. The bagging should be about 5 centimeters in length, and the seal must be tight; By December, most of them had already undergone bagging. Remove the fallen fruit; It can undergo low-temperature quarantine for export to Europe and the United States); the Agricultural Knowledge Portal (information on wulianzi and wulengzi); It is originally from Malaysia and was introduced during the Qing dynasty. Zhanghua Tourist Orchard offers golden-colored fruits that can be picked directly in the bag; Xie Qingchang, among others, published ”Chinese Horticulture” in 1985, which mentions that these flowers bloom during the day and close at night. The direction of cutting, the range of the insect trap, how to fold the bag opening, the increasing slowness of filling the bag, how many yellow spots appear each day, and which box contains insects—all these are simply for the game. Maps are schematic representations and do not reflect actual proportions.';
+
+
+var GAMES={
+  start:function(area){
+    var art=sfruit(112,104,1.9)+star(252,100,34)+'<path d="M196 100H214" stroke="#BD9558" stroke-width="2" stroke-dasharray="3 3"/><path d="M210 95L216 100L210 105" fill="none" stroke="#BD9558" stroke-width="2"/>';
+    setScene(idCard('Star fruit','Nanxi leads Taiwan',art,[['Ridges',96,62,118,79],['Star slice',252,52,252,66],['Stem',44,150,42,106]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：star fruit橫躺，手指上下劃過才Star slice（左右劃會切成長條），切出 3 顆 */
+  slice:function(area,i,l){
+    var CX=160,CY=92,X0=78,X1=242,Y0=54,Y1=130,cuts=[],cur=null,done=false,long=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6F0E2"><rect x="-400" y="170" width="1200" height="60" fill="#E2D2B4"/>'+
+      '<rect x="40" y="128" width="240" height="26" rx="6" fill="#D8B07A" stroke="#A8804E" stroke-width="2"/><path d="M52 141H268" stroke="#C89A62" stroke-width="1.4"/>'+
+      '<g id="fr"></g><g id="sl"></g><g id="ln"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fr=svg.querySelector('#fr'),sl=svg.querySelector('#sl'),ln=svg.querySelector('#ln'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var SX=[100,160,220];
+    function draw(){fr.innerHTML=sfruit(CX,CY,2.6)+cuts.map(function(x){return '<path d="M'+f1(x)+' '+(Y0+4)+'V'+(Y1-4)+'" stroke="#8A6A20" stroke-width="2.4"/>'}).join('')+
+        (long?'<path d="M84 '+CY+'Q160 '+(CY-4)+' 238 '+CY+'" stroke="#8A6A20" stroke-width="2.4" fill="none"/><g transform="translate(160 162)"><path d="M-70 0Q-60 -9 0 -9Q60 -9 72 0Q60 7 0 7Q-60 7 -70 0Z" fill="#F8DC60" stroke="'+YEL2+'" stroke-width="1.4"/></g>':'');
+      sl.innerHTML=cuts.map(function(x,k){return star(SX[k],26,16)}).join('');
+      ln.innerHTML=cur&&cur.length>1?'<path d="M'+f1(cur[0].x)+' '+f1(cur[0].y)+'L'+f1(cur[cur.length-1].x)+' '+f1(cur[cur.length-1].y)+'" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="5 4" opacity=".8"/>':'';
+      ct.innerHTML=cuts.length?'':'<text x="160" y="30" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle">Which way makes a star?</text>';
+      bar.style.width=(done?100:cuts.length/3*90)+'%'}
+    draw();
+    function cut(a,b){var dx=Math.abs(b.x-a.x),dy=Math.abs(b.y-a.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+      if(dy>=dx){// 上下劃
+        if(Math.min(a.y,b.y)>Y0+8||Math.max(a.y,b.y)<Y1-8||mx<X0+6||mx>X1-6){say(msg,'You need to draw from the <b>top</b> to the <b>bottom</b> of the star fruit, covering the entire fruit.',1);return}
+        if(cuts.some(function(x){return Math.abs(x-mx)<18})){say(msg,'We’ve cut here; let’s move to the <b>side</b> and cut another piece there.',1);return}
+        long=0;cuts.push(mx);draw();
+        if(cuts.length>=3){done=true;draw();lvDone(area,i,l,msg,'The 3rd star!');return}
+        say(msg,cuts.length===1?'<b>Slice up and down,</b> and you’ll get a <b>star</b>! Count them – there are 5 corners. Slice it into two more pieces.':'Another star! Cut one more slice.')}
+      else{// 左右劃
+        if(Math.min(a.x,b.x)>X0+20||Math.max(a.x,b.x)<X1-20||my<Y0||my>Y1){say(msg,'The finger needs to <b>move across the entire surface</b>, from one side to the other.',1);return}
+        long++;draw();say(msg,'<b>Slice it from side to side,</b> and what you get is <b>a long strip</b>—you won’t be able to see any stars at all. Try it in a different direction!',1)}}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){cur=[p];return}
+      if(t==='move'&&cur){cur.push(p);draw();return}
+      if(t==='up'&&cur){var a=cur[0];cur=null;draw();if(dist(a,p)<30){say(msg,'Keep the finger pressed down, <b>slide</b> it across the entire star fruit, and then release it.',1);return}cut(a,p)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to slice the fruit from top to bottom.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var x=[110,160,210].filter(function(v){return !cuts.some(function(c){return Math.abs(c-v)<18})})[0];cut({x:x,y:40},{x:x,y:146})}});
+    later(function(){if(!done&&!cuts.length&&!long)say(msg,'Place the finger on the <b>top</b> of the star fruit, then slide it <b>down</b> across the entire fruit before releasing it on the cutting board.')},8000);
+  },
+
+  /* 第 2 關：點空地掛insect trap，每個Traps的圓圈要合起來蓋住每一trees樹（只有 4 個） */
+  traps:function(area,i,l){
+    var TR=[],R=44,MAX=4,box=[],grab=-1,done=false,full=0,moths=[];
+    [70,130,190,250].forEach(function(x){[48,98,148].forEach(function(y){TR.push({x:x,y:y})})});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#D8E8B8"><rect x="-400" y="170" width="1200" height="60" fill="#C8DCA0"/>'+
+      '<path d="M-400 73H720M-400 123H720" stroke="#E4EEC8" stroke-width="6" opacity=".7"/><g id="cv"></g><g id="tr"></g><g id="bx"></g><g id="mo"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cv=svg.querySelector('#cv'),tr=svg.querySelector('#tr'),bx=svg.querySelector('#bx'),mo=svg.querySelector('#mo'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function cov(t){return box.some(function(b){return dist(b,t)<=R})}
+    function left(){return TR.filter(function(t){return !cov(t)}).length}
+    function draw(){cv.innerHTML=box.map(function(b){return '<circle cx="'+f1(b.x)+'" cy="'+f1(b.y)+'" r="'+R+'" fill="#F2E8A8" opacity=".35" stroke="#A8984E" stroke-width="1.6" stroke-dasharray="5 4"/>'}).join('');
+      tr.innerHTML=TR.map(function(t){var c=cov(t);var h=treeTop(t.x,t.y,15);for(var k=0;k<3;k++)h+='<circle cx="'+f1(t.x-6+k*6)+'" cy="'+f1(t.y-4+(k%2)*8)+'" r="1.8" fill="#E87AA0"/>';
+        return h+(c?'':'<circle cx="'+t.x+'" cy="'+t.y+'" r="19" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>')}).join('');
+      bx.innerHTML=box.map(function(b){return trap(b.x,b.y+4,1.1)}).join('');
+      mo.innerHTML=moths.map(function(m){return moth(m.x,m.y,.9)}).join('');
+      var n=left();ct.innerHTML='<rect x="96" y="2" width="128" height="22" rx="11" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="160" y="18" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">Traps '+box.length+'/4 ·'+(n?'Outside — '+n+' trees':'All safe')+'</text>';
+      bar.style.width=(done?100:(TR.length-n)/TR.length*90)+'%'}
+    draw();
+    function check(){if(!left()){done=true;draw();
+        TR.forEach(function(t,k){if(k%3===0){var b=box.reduce(function(a,c){return dist(c,t)<dist(a,t)?c:a});moths.push({x:t.x+(k%2?-30:30),y:t.y-40,tx:b.x,ty:b.y,t:0})}});
+        anim(function(dt){moths.forEach(function(m){m.t=Math.min(1,m.t+dt*.8);m.x+=(m.tx-m.x)*m.t*.2;m.y+=(m.ty-m.y)*m.t*.2});draw();if(moths.every(function(m){return m.t>=1})){moths=[];draw();return false}});
+        lvDone(area,i,l,msg,'Every tree is now inside the circle!');return true}
+      return false}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var k=-1,best=24;box.forEach(function(b,j){var d=dist(b,p);if(d<best){best=d;k=j}});
+        if(k>=0){grab=k;return}
+        if(box.length>=MAX){full++;say(msg,'There are only <b>4</b> boxes! Hold down one of the boxes and drag it to another location.',1);return}
+        box.push({x:clamp(p.x,16,304),y:clamp(p.y,30,166)});grab=box.length-1;draw();
+        if(box.length===1)say(msg,'One is already hung up! With the tree inside the circle, moths can’t get through.');return}
+      if(t==='move'&&grab>=0){box[grab].x=clamp(p.x,16,304);box[grab].y=clamp(p.y,30,166);draw();return}
+      if(t==='up'&&grab>=0){grab=-1;draw();if(check())return;
+        var n=left();if(box.length===MAX)say(msg,'Trees still outside the dotted red circle: '+n+' . Drag the trap between four trees to protect them together.',1);
+        else if(box.length>1)say(msg,'Outside — '+n+' trees are outside. Hang another trap.')}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to hang a trap.');
+    var KS=[[100,73],[220,73],[100,123],[220,123]];
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();box=KS.map(function(q){return {x:q[0],y:q[1]}});draw();check()}});
+    later(function(){if(!done&&!box.length)say(msg,'Tap the <b>empty space</b> between the two rows of trees, and a box will appear.')},7000);
+  },
+
+  /* 第 3 關：拖Bags往上套住小star fruit，再把袋口左右兩邊往中間拖，折起來封緊（3 顆） */
+  bagging:function(area,i,l){
+    var FR=[{x:70},{x:160},{x:250}],PILE={x:160,y:156},TOP=48,BH=60,hold=null,flap=null,done=false;
+    FR.forEach(function(f){f.bag=false;f.L=false;f.R=false});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0DA"><rect x="-400" y="170" width="1200" height="60" fill="'+GRASS+'"/>'+
+      '<path d="M-400 30Q0 26 160 32Q300 38 720 30" stroke="#7A5A3A" stroke-width="7" fill="none" stroke-linecap="round"/>'+
+      '<ellipse cx="20" cy="22" rx="16" ry="7" fill="'+LEAF+'" transform="rotate(-20 20 22)"/><ellipse cx="118" cy="22" rx="16" ry="7" fill="#6EAA56" transform="rotate(15 118 22)"/><ellipse cx="206" cy="24" rx="16" ry="7" fill="'+LEAF+'" transform="rotate(-10 206 24)"/><ellipse cx="300" cy="22" rx="16" ry="7" fill="#6EAA56" transform="rotate(20 300 22)"/>'+
+      '<g id="fr"></g><g id="pl"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fr=svg.querySelector('#fr'),pl=svg.querySelector('#pl'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function sealed(f){return f.bag&&f.L&&f.R}
+    function nDone(){return FR.filter(sealed).length}
+    function flapPath(x,side,fold,fx){// 袋口的一邊：沒折是往外翹的耳朵，折好了貼在果柄上
+      var e=side<0?x-20:x+20;if(fold)return '<path d="M'+e+' '+TOP+'L'+(x-side*2)+' '+(TOP-4)+'L'+(x-side*2)+' '+(TOP+8)+'Z" fill="#F4EEDC" stroke="#BFB49A" stroke-width="1.2"/>';
+      var tx=fx!==undefined?fx:e+side*10;return '<path d="M'+e+' '+TOP+'L'+f1(tx)+' '+(TOP-12)+'L'+f1(e-side*12)+' '+TOP+'Z" fill="#FFFDF4" stroke="#BFB49A" stroke-width="1.4"/>'}
+    function draw(){fr.innerHTML=FR.map(function(f){var h='<path d="M'+f.x+' 32V'+(TOP+2)+'" stroke="#7A5A30" stroke-width="2.4"/>'+sfruit(f.x,TOP+28,.7,GRN,90);
+        if(f.bag){h+=bag(f.x,TOP,40,BH);
+          h+=flapPath(f.x,-1,f.L,flap&&flap.f===f&&flap.s<0?flap.x:undefined)+flapPath(f.x,1,f.R,flap&&flap.f===f&&flap.s>0?flap.x:undefined);
+          if(sealed(f))h+='<rect x="'+(f.x-9)+'" y="'+(TOP-1)+'" width="18" height="5" rx="2" fill="#DB2E27"/>';
+          else if(!flap){if(!f.L)h+='<circle cx="'+(f.x-26)+'" cy="'+(TOP-6)+'" r="12" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>';if(!f.R)h+='<circle cx="'+(f.x+26)+'" cy="'+(TOP-6)+'" r="12" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>'}}
+        return h}).join('');
+      var left=FR.filter(function(f){return !f.bag}).length;
+      pl.innerHTML=left&&!hold?bag(PILE.x-4,PILE.y-18,34,30)+bag(PILE.x+4,PILE.y-14,34,30)+'<text x="'+PILE.x+'" y="'+(PILE.y+30)+'" font-size="13" font-weight="700" fill="#4A6A2E" text-anchor="middle">Bags</text>':'';
+      hd.innerHTML=hold?bag(hold.x,hold.y-30,40,BH):'';
+      bar.style.width=(done?100:(FR.filter(function(f){return f.bag}).length+nDone())/6*90)+'%'}
+    draw();
+    function after(f){draw();var n=nDone();if(n>=3){done=true;draw();lvDone(area,i,l,msg,'All 3 of them have been properly fitted and sealed.');return}
+      if(sealed(f))say(msg,'Sealed! Scale insects can’t get in. '+(n<3?'Bag the next fruit.':''));
+      else if(f.L||f.R)say(msg,'One side is already folded! Drag the other side towards the <b>middle</b> as well.');
+      else say(msg,'It’s caught! The opening of the bag is still open; just drag the <b>left and right sides</b> towards the center of the fruit stalk and fold them together.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){// 先看是不是袋口的耳朵，再看Bags堆
+        var best=24,hit=null;FR.forEach(function(f){if(!f.bag)return;[-1,1].forEach(function(sd){if(sd<0?f.L:f.R)return;var d=dist(p,{x:f.x+sd*26,y:TOP-6});if(d<best){best=d;hit={f:f,s:sd,x:f.x+sd*30}}})});
+        if(hit){flap=hit;draw();return}
+        if(FR.some(function(f){return !f.bag})&&dist(p,PILE)<34){if(FR.some(function(f){return f.bag&&!sealed(f)})){say(msg,'First, seal the opening of the bag <b>tightly</b> after placing the first item inside, and then insert the next one.',1);return}hold={x:p.x,y:p.y};draw();return}
+        if(FR.some(function(f){return f.bag&&!sealed(f)}))say(msg,'Hold down the ear located within the <b>red dotted line</b> next to the bag opening and drag it <b>towards the center</b>.',1);
+        else say(msg,'Hold down the <b>paper bag</b> below and drag it up to where the small star fruit is located.',1);return}
+      if(t==='move'){if(hold){hold.x=p.x;hold.y=p.y;draw()}
+        else if(flap){var f=flap.f,sd=flap.s;flap.x=sd<0?clamp(p.x,f.x-34,f.x):clamp(p.x,f.x,f.x+34);
+          if(Math.abs(p.x-f.x)<7){if(sd<0)f.L=true;else f.R=true;flap=null;after(f);return}draw()}return}
+      if(t==='up'){if(hold){var h=hold;hold=null;var k=null;FR.forEach(function(f){if(!f.bag&&Math.abs(h.x-f.x)<32&&h.y<TOP+60)k=f});
+          if(k){k.bag=true;after(k)}else{draw();say(msg,'Drag the paper bag to the position of a <b>small star fruit</b> and cover it from below.',1)}}
+        else if(flap){flap=null;draw();say(msg,'It is necessary to drag to the <b>middle</b> of the stem before it can be bent.',1)}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to bag a fruit.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var f=FR.filter(function(f){return !sealed(f)})[0];f.bag=f.L=f.R=true;after(f)}});
+    later(function(){if(!done&&!FR.some(function(f){return f.bag}))say(msg,'Hold down the <b>paper bag</b> below and drag it to the <b>small star fruit</b> on the left before releasing it.')},7000);
+  },
+
+  /* 第 4 關：拖著袋子收fallen fruit，裝越多越重、拖得越慢；裝滿 5 顆要拖去Bucket倒掉 */
+  gather:function(area,i,l){
+    var P=[[52,78],[92,118],[70,156],[128,70],[118,150],[160,108],[200,152],[206,74],[238,118],[270,82],[256,156],[160,160]],
+      F=P.map(function(q,k){return {x:q[0],y:q[1],r:(k*67)%180-90,got:false,w:k%3===0}}),
+      BK={x:160,y:30},CAP=5,sack={x:160,y:122},tgt=null,n=0,got=0,done=false,fullMsg=0;
+    sack.x=40;sack.y=110;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#D8C8A0"><rect x="-400" y="170" width="1200" height="60" fill="#C8B48C"/>'+
+      '<circle cx="-6" cy="30" r="40" fill="'+LEAF+'" opacity=".9"/><circle cx="326" cy="34" r="40" fill="'+LEAF+'" opacity=".9"/><circle cx="330" cy="150" r="36" fill="'+LEAF2+'" opacity=".85"/><circle cx="-10" cy="160" r="34" fill="'+LEAF2+'" opacity=".85"/>'+
+      '<g id="bk"></g><g id="fa"></g><g id="sk"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bk=svg.querySelector('#bk'),fa=svg.querySelector('#fa'),sk=svg.querySelector('#sk'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){bk.innerHTML='<path d="M'+(BK.x-20)+' '+(BK.y-12)+'H'+(BK.x+20)+'L'+(BK.x+15)+' '+(BK.y+14)+'H'+(BK.x-15)+'Z" fill="#5A86A8" stroke="#3A5E7E" stroke-width="1.6"/><ellipse cx="'+BK.x+'" cy="'+(BK.y-12)+'" rx="20" ry="4" fill="#3A5E7E"/>'+
+        (n>=CAP&&!done?'<circle cx="'+BK.x+'" cy="'+BK.y+'" r="26" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/>':'')+'<text x="'+(BK.x+28)+'" y="'+(BK.y+4)+'" font-size="13" font-weight="700" fill="#2A2020">Bucket</text>';
+      fa.innerHTML=F.map(function(f){return f.got?'':sfruit(f.x,f.y,.42,'#C8A040',f.r)+(f.w?'<path d="M'+(f.x+8)+' '+(f.y-5)+'q3 -4 6 0" stroke="#C83A2E" stroke-width="2" fill="none" stroke-linecap="round"/>':'')}).join('');
+      var z=1+n*.09;sk.innerHTML='<g transform="translate('+f1(sack.x)+' '+f1(sack.y)+') scale('+f1(z)+')"><path d="M-14 -10Q-18 12 -10 16H10Q18 12 14 -10Z" fill="#E8DCC0" stroke="#A89470" stroke-width="1.6"/><path d="M-14 -10Q0 -16 14 -10" stroke="#A89470" stroke-width="2" fill="none"/>'+
+        '<text y="8" font-size="11" font-weight="700" fill="#6C2024" text-anchor="middle">'+n+'/'+CAP+'</text></g>'+(!tgt&&!done&&got===0?'<circle cx="'+f1(sack.x)+'" cy="'+f1(sack.y)+'" r="24" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>':'');
+      ct.innerHTML='<rect x="232" y="164" width="80" height="22" rx="11" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="272" y="180" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">Found '+got+'/12</text>';
+      bar.style.width=(done?100:got/12*90)+'%'}
+    draw();
+    function pick(f){f.got=true;n++;got++;
+      if(got>=12){done=true;draw();lvDone(area,i,l,msg,'All 12 pieces of fallen fruit have been picked up.');return}
+      if(n>=CAP){fullMsg++;say(msg,'The <b>bag</b> is <b>full</b> – it’s so heavy! Drag it to the <b>bucket</b> above and pour it out.')}
+      else if(n===1)say(msg,'It’s inside now! The bag has become a bit heavier, so it <b>takes a bit longer</b> to drag it.');
+      draw()}
+    function dump(){if(!n)return;n=0;say(msg,'It poured into the bucket, and the bag became <b>lighter</b> again! Keep picking up the pieces.');draw()}
+    anim(function(dt){if(done)return false;if(tgt){var k=clamp(.5-n*.08,.07,.5),a=1-Math.pow(1-k,dt*60);sack.x+=(tgt.x-sack.x)*a;sack.y+=(tgt.y-sack.y)*a;
+        F.forEach(function(f){if(!f.got&&!done&&dist(f,sack)<18){if(n<CAP)pick(f);else if(!fullMsg){fullMsg++;say(msg,'The bag is <b>full</b> and can’t hold any more! First, drag the contents to the <b>bucket</b> above and pour it out.',1)}}});
+        if(n&&dist(sack,BK)<26)dump();draw()}});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,sack)<34*(1+n*.09)){tgt={x:p.x,y:p.y};draw()}else say(msg,'Hold down the <b>bag</b> first, then drag it while moving.',1);return}
+      if(t==='move'&&tgt){tgt.x=clamp(p.x,14,306);tgt.y=clamp(p.y,20,172);return}
+      if(t==='up'){tgt=null;draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to pick up a fallen fruit.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();if(n>=CAP){dump();return}var f=F.filter(function(f){return !f.got})[0];sack.x=f.x;sack.y=f.y;pick(f)}});
+    later(function(){if(!done&&!got)say(msg,'Hold down the <b>bag</b> on the left (marked by the red dotted line) and drag it to the fallen fruit.')},7000);
+  },
+
+  /* 第 5 關：一天一天巡園，只摘那天變黃的star fruit（綠的明天再來），巡 3 天 */
+  patrol:function(area,i,l){
+    var P=[[58,86],[100,58],[112,118],[156,84],[204,58],[212,120],[258,88],[62,128]],RD=[0,1,2,1,0,2,1,2],
+      F=P.map(function(q,k){return {x:q[0],y:q[1],d:RD[k],got:false,fly:0}}),day=0,done=false,basket=0,early=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF2F6"><rect x="-400" y="170" width="1200" height="60" fill="'+GRASS+'"/>'+
+      '<path d="M150 170V120M170 170V120M150 130L110 104M170 128L214 104" stroke="#7A5A3A" stroke-width="8" stroke-linecap="round"/>'+
+      '<ellipse cx="160" cy="88" rx="150" ry="66" fill="'+LEAF+'"/><ellipse cx="120" cy="70" rx="70" ry="36" fill="#6EAA56"/><ellipse cx="220" cy="100" rx="60" ry="30" fill="'+LEAF2+'"/>'+
+      '<g id="fr"></g><g id="bs"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fr=svg.querySelector('#fr'),bs=svg.querySelector('#bs'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var btn=bigBtn(area,'Next day');
+    function ripe(f){return f.d<=day}
+    function draw(){fr.innerHTML=F.map(function(f){if(f.got)return '';var c=ripe(f)?YEL:GRN,d=ripe(f)?YEL2:GRN2;
+        return '<path d="M'+f.x+' '+(f.y-24)+'V'+(f.y-15)+'" stroke="#7A5A30" stroke-width="2"/><path d="M'+(f.x-9)+' '+(f.y+10)+'Q'+(f.x-8)+' '+(f.y+30)+' '+f.x+' '+(f.y+33)+'Q'+(f.x+8)+' '+(f.y+30)+' '+(f.x+9)+' '+(f.y+10)+'Z" fill="'+c+'" stroke="'+d+'" stroke-width="1.6"/>'+bag(f.x,f.y-16,22,30)}).join('');
+      bs.innerHTML='<path d="M136 156H184L178 176H142Z" fill="#C8955A" stroke="#8A6A3A" stroke-width="1.5"/>'+F.filter(function(f){return f.got}).map(function(f,k){return sfruit(146+(k%4)*9,154-Math.floor(k/4)*6,.28,YEL,-20+k*10)}).join('');
+      ct.innerHTML='<rect x="8" y="6" width="74" height="24" rx="12" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="45" y="23" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">Day '+(day+1)+'</text>';
+      bar.style.width=(done?100:F.filter(function(f){return f.got}).length/F.length*90)+'%'}
+    draw();
+    function todayLeft(){return F.filter(function(f){return !f.got&&ripe(f)}).length}
+    function pick(f){f.got=true;draw();var left=todayLeft();
+      if(F.every(function(f){return f.got})){done=true;btn.remove();draw();lvDone(area,i,l,msg,'The ones from day 3 have also been picked all.');return}
+      say(msg,left?'Picked! Still '+left+'  yellow fruit left.':'All the yellow fruit is picked. Tap <b>Next day</b> to check again tomorrow.')}
+    btn.addEventListener('click',function(){if(done)return;if(todayLeft()){say(msg,'Yellow fruit left today:  '+todayLeft()+' . Pick them before they get too ripe tomorrow.',1);return}
+      day++;draw();var nw=todayLeft();say(msg,'Day '+(day+1)+'. Another '+nw+'  turned yellow!')});
+    drag(svg,function(t,p){if(done||t!=='down')return;var k=null,best=24;F.forEach(function(f){if(f.got)return;var d=dist(p,{x:f.x,y:f.y+4});if(d<best){best=d;k=f}});
+      if(!k)return;if(!ripe(k)){early++;say(msg,'This one is still <b>green</b>; it isn’t ripe yet. If you pick it, it will be sour. I’ll come back to check it tomorrow!',1);return}pick(k)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to pick today’s yellow fruit.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var f=F.filter(function(f){return !f.got&&ripe(f)})[0];if(f)pick(f);else{day++;draw()}}});
+    later(function(){if(!done&&!F.some(function(f){return f.got}))say(msg,'Look for the star fruit with a <b>yellow tail</b> sticking out from under the paper bag – tap it.')},7000);
+  },
+
+  /* 第 6 關：12 箱蓋著的star fruit，自己挑 3 箱點開Boxes，再點stem end看有沒Bugs */
+  sample:function(area,i,l){
+    var B=[];[67,129,191,253].forEach(function(x){[52,100,148].forEach(function(y){B.push({x:x,y:y,open:false,bug:false})})});
+    var nOpen=0,look=null,seen=false,done=false,TD={x:100,y:104};
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEE8DC"><rect x="-400" y="172" width="1200" height="60" fill="#C8BCA4"/>'+
+      '<rect x="30" y="168" width="260" height="8" fill="#A8804E"/><g id="bx"></g><g id="ov"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bx=svg.querySelector('#bx'),ov=svg.querySelector('#ov'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){bx.innerHTML=B.map(function(b){var h='<rect x="'+(b.x-28)+'" y="'+(b.y-21)+'" width="56" height="42" rx="3" fill="'+(b.open?'#F4E8CC':'#D8B888')+'" stroke="#A8804E" stroke-width="1.6"/>';
+        if(b.open)h+=sfruit(b.x-6,b.y-4,.36)+sfruit(b.x+8,b.y+6,.36,YEL,15)+'<text x="'+b.x+'" y="'+(b.y+18)+'" font-size="11" font-weight="700" fill="'+(b.bug?'#DB2E27':'#3F6B2E')+'" text-anchor="middle">'+(b.bug?'Bugs':b.ok?'Clean':'')+'</text>';
+        else h+='<path d="M'+(b.x-28)+' '+(b.y-8)+'H'+(b.x+28)+'" stroke="#B8945E" stroke-width="1.2"/><text x="'+b.x+'" y="'+(b.y+10)+'" font-size="12" font-weight="700" fill="#6A4A2E" text-anchor="middle">star fruit</text>';
+        return h}).join('');
+      if(look){var b=look;ov.innerHTML='<rect x="-400" y="-100" width="1200" height="400" fill="#FFF8EC" opacity=".94"/>'+sfruit(180,104,2.3)+
+          (seen?'<circle cx="'+TD.x+'" cy="'+TD.y+'" r="26" fill="#fff" stroke="#5A4E48" stroke-width="3"/><path d="M'+(TD.x-14)+' '+TD.y+'H'+(TD.x+10)+'" stroke="#7A5A30" stroke-width="5" stroke-linecap="round"/>'+
+            (b.bug?'<path d="M'+(TD.x-4)+' '+(TD.y+8)+'q4 -6 8 0q4 6 8 0" stroke="#C83A2E" stroke-width="3.2" fill="none" stroke-linecap="round"/>':'')+'<path d="M'+(TD.x+18)+' '+(TD.y+18)+'L'+(TD.x+32)+' '+(TD.y+32)+'" stroke="#5A4E48" stroke-width="5" stroke-linecap="round"/>'
+          :'<circle cx="'+TD.x+'" cy="'+TD.y+'" r="22" fill="none" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="4 3"/><text x="'+TD.x+'" y="'+(TD.y+40)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">stem end</text>')+
+          '<text x="160" y="28" font-size="15" font-weight="700" fill="#2A2020" text-anchor="middle">Box '+nOpen+'</text>'}
+      else ov.innerHTML='';
+      ct.innerHTML=look?'':'<rect x="110" y="2" width="100" height="22" rx="11" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="160" y="18" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">Boxes '+nOpen+'3 boxes</text>';
+      bar.style.width=(done?100:(nOpen-(look&&!seen?1:0))/3*90)+'%'}
+    draw();
+    function openBox(b){nOpen++;b.open=true;b.bug=nOpen===2;look=b;seen=false;draw();say(msg,'It’s open! Tap the <b>stem end</b> (red dotted line) on the left side of the star fruit to check if there are any insects inside.')}
+    function inspect(){var b=look;seen=true;b.ok=!b.bug;draw();
+      if(b.bug)say(msg,'There is a <b>small insect</b> at the stem end! This entire batch needs to be sent for <b>fumigation</b>.');else say(msg,'The stem end was clean and free of any insects.');
+      wait(function(){look=null;draw();
+        if(nOpen>=3){done=true;draw();lvDone(area,i,l,msg,'Three boxes were selected, and a small insect was found at the stem end of the second box; therefore, the entire batch needed to be sent for fumigation.');return}
+        say(msg,nOpen===1?'Select another <b>box</b> and tap it.':'I’ve found the little bug; let’s take out one last <b>box</b> and give it a try.')},reduce?300:1600)}
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      if(look){if(seen)return;if(dist(p,TD)<30)inspect();else say(msg,'Cut off the stem end of the star fruit <b>on the left</b> (the end connected to the fruit stalk).',1);return}
+      var k=null,best=30;B.forEach(function(b){var d=dist(p,b);if(d<best){best=d;k=b}});if(!k)return;
+      if(k.open){say(msg,'I’ve already checked this box; please pick <b>another one</b> instead.',1);return}openBox(k)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to check one box.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();if(look){if(!seen)inspect();return}openBox(B.filter(function(b){return !b.open})[0])}});
+    later(function(){if(!done&&!nOpen)say(msg,'Just <b>pick any one</b> of the boxes and open it for inspection.')},7000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shrine Mission · Koxinga Shrine</title>
+<meta name="description" content="See how Koxinga Shrine changed over the years. Turn a torii gate into a stone archway, find the plaque’s characters in a grid and rebuild the shrine. Walk quietly to Taifei Shrine and change the museum sign next door.">
+<link rel="canonical" href="https://tainanyo.tw/en/koxinga.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/koxinga.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/koxinga.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/koxinga.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/koxinga.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/koxinga.html">
+<meta property="og:title" content="Shrine Mission · Koxinga Shrine">
+<meta property="og:description" content="See how Koxinga Shrine changed over the years. Turn a torii gate into a stone archway, find the plaque’s characters in a grid and rebuild the shrine. Walk quietly to Taifei Shrine and change the museum sign next door.">
+<meta property="og:image" content="https://tainanyo.tw/img/koxinga.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shrine Mission · Koxinga Shrine">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Shrine Mission","url":"https://tainanyo.tw/en/koxinga.html","description":"See how Koxinga Shrine changed over the years. Turn a torii gate into a stone archway, find the plaque’s characters in a grid and rebuild the shrine. Walk quietly to Taifei Shrine and change the museum sign next door.","inLanguage":"en","image":"https://tainanyo.tw/img/koxinga.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/koxinga.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"延平郡王祠（臺南市中西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"中西區"},"geo":{"@type":"GeoCoordinates","latitude":22.9878,"longitude":120.2078}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Shrine Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map of Koxinga Shrine"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Then and Now"><button type="button" data-era="past" aria-pressed="false">Then</button><button type="button" data-era="now" aria-pressed="true">Now</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var YARD='#EFE6D6',PATH='#D8CCB8',STONE='#B8B0A4',STONE2='#7E766C',WALL='#F1E4CC',WALL2='#9A7C58',ROOF='#C46A3A',ROOF2='#8A3A24',PILLAR='#B23A2E',GREEN='#7FA65A',CON='#B4AEA6',CON2='#7E7870',STEEL='#5A5E66';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 一個人（從前面看）：x 腳的中間，y 腳底，s 大小，c 衣服顏色
+function person(x,y,s,c){var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  g+='<path d="M-4 0V-12M4 0V-12" stroke="#4A3A30" stroke-width="3" stroke-linecap="round"/><path d="M-7 -12Q-8 -28 0 -29Q8 -28 7 -12Z" fill="'+(c||'#6C2024')+'"/>';
+  g+='<circle cy="-35" r="6.5" fill="#F2D2B4" stroke="#8A6A50" stroke-width=".8"/>';
+  return g+'</g>'}
+// 志工阿公（白頭髮、背心）
+function agong(x,y,s){return person(x,y,s,'#3F6B2E')+'<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-6 -38Q0 -45 6 -38" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>'}
+// torii gate（石頭的，示意，和林百貨同一種畫法）：x 中間，y 柱子底，s 大小
+function torii(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-12 0V-34M12 0V-34" stroke="'+STONE+'" stroke-width="5"/><path d="M-12 0V-34M12 0V-34" stroke="'+STONE2+'" stroke-width="1" opacity=".5"/><rect x="-17" y="-28" width="34" height="4" fill="'+STONE+'" stroke="'+STONE2+'" stroke-width=".8"/><rect x="-21" y="-39" width="42" height="5" rx="1" fill="'+STONE+'" stroke="'+STONE2+'" stroke-width=".8"/></g>'}
+// Now的Arch（示意）：torii gate的兩根柱子，中間一塊刻字的石板，沒有最上面的橫梁
+function paifang(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-12 0V-34M12 0V-34" stroke="'+STONE+'" stroke-width="5"/><path d="M-12 0V-34M12 0V-34" stroke="'+STONE2+'" stroke-width="1" opacity=".5"/><rect x="-17" y="-28" width="34" height="4" fill="'+STONE+'" stroke="'+STONE2+'" stroke-width=".8"/><rect x="-9" y="-36" width="18" height="8" fill="#D8D2C8" stroke="'+STONE2+'" stroke-width=".8"/><path d="M-6 -32H6" stroke="'+STONE2+'" stroke-width="1.2" stroke-dasharray="2 1.5"/></g>'}
+// 祠的房子（示意，不畫細部）：x 中間，y 地面，w 寬，h 牆高
+function hall(x,y,w,h){var r=h*.55;return '<rect x="'+f1(x-w/2)+'" y="'+f1(y-h)+'" width="'+w+'" height="'+h+'" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="2"/>'+
+  '<path d="M'+f1(x-w/2-12)+' '+f1(y-h)+'Q'+f1(x-w/2+4)+' '+f1(y-h-r*.4)+' '+f1(x-w/2+14)+' '+f1(y-h-r)+'H'+f1(x+w/2-14)+'Q'+f1(x+w/2-4)+' '+f1(y-h-r*.4)+' '+f1(x+w/2+12)+' '+f1(y-h)+'Z" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="2"/>'+
+  '<rect x="'+f1(x-w*.12)+'" y="'+f1(y-h*.62)+'" width="'+f1(w*.24)+'" height="'+f1(h*.62)+'" fill="#7A3A2A" stroke="'+ROOF2+'" stroke-width="1.4"/>'+
+  [-.36,.36].map(function(k){return '<rect x="'+f1(x+w*k-3)+'" y="'+f1(y-h)+'" width="6" height="'+h+'" fill="'+PILLAR+'"/>'}).join('')}
+function tree(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M0 0V-18" stroke="#7A5A3E" stroke-width="5"/><circle cy="-30" r="18" fill="'+GREEN+'"/><circle cx="-10" cy="-22" r="11" fill="#6A9248"/></g>'}
+var ICON={
+  torii:'<path d="M-11 -8H11" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M-8 -2H8" stroke="#fff" stroke-width="2"/><path d="M-6 -8V11M6 -8V11" stroke="#fff" stroke-width="2.4"/><path d="M-12 -12L-6 -16M12 -12L6 -16" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+  plaque:'<rect x="-11" y="-7" width="22" height="13" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M-6 -1H-2M2 -1H6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-8 -7L-4 -12M8 -7L4 -12" stroke="#fff" stroke-width="1.6"/>',
+  rebar:'<path d="M-10 -5H10M-10 4H10M-5 -10V10M4 -10V10" stroke="#fff" stroke-width="1.8"/><circle cx="-5" cy="-5" r="2" fill="#fff"/><circle cx="4" cy="4" r="2" fill="#fff"/>',
+  step:'<path d="M-6 -2Q-9 -9 -5 -11Q-1 -11 -2 -4Z" fill="#fff"/><path d="M3 9Q0 2 4 0Q8 0 7 7Z" fill="#fff"/><path d="M-10 -12Q0 -16 10 -12" stroke="#fff" stroke-width="1.4" fill="none" stroke-dasharray="2 2"/>',
+  sign:'<rect x="-11" y="-9" width="22" height="9" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M-6 -9L-3 -13M6 -9L3 -13" stroke="#fff" stroke-width="1.4"/><path d="M-8 11V3H8V11" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 0V8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Koxinga Shrine從大門往裡走（不是真實比例）。下面是Kaishan Rd.，往上依序是Arch、Sanchuan Gate、Main hall、Rear hall；右邊是Museum（位置示意）。
+// 「Then」：Japan時代的開山Shinto shrine，資料說有torii gate，位置和樣子是示意（torii gate原本是哪座Shinto shrine的說法不一），其他房子的樣子也是示意；那時候還沒有Museum。「Now」：地圖一開始的樣子。
+var STOPS=[{lv:1,n:'Arch',x:326,y:476,k:'torii'},{lv:2,n:'Gate',x:400,y:345,k:'plaque'},{lv:3,n:'Main hall',x:400,y:228,k:'rebar'},{lv:4,n:'Rear hall',x:400,y:112,k:'step'},{lv:5,n:'Museum',x:640,y:322,k:'sign'}];
+function marker(s){return '<g transform="translate('+s.x+' '+s.y+')"><circle r="21" fill="#DB2E27" stroke="#fff" stroke-width="3"/><g transform="scale(1.3)">'+ICON[s.k]+'</g></g>'}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+YARD+'"/>';
+  // 下面的Kaishan Rd.
+  h+='<rect x="-400" y="548" width="1600" height="400" fill="#CFC6B8"/><path d="M-400 548H1200" stroke="#B8AE9E" stroke-width="3"/>';
+  [100,240,560,700].forEach(function(x){h+='<path d="M'+x+' 590h40" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'});
+  // 中間的步道（中軸）
+  h+='<rect x="372" y="60" width="56" height="490" fill="'+PATH+'"/>';
+  // 兩邊的Hallway
+  h+='<rect x="236" y="150" width="34" height="230" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="2"/><rect x="530" y="150" width="34" height="230" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="2"/>';
+  // 樹
+  [[120,300],[150,470],[90,170],[660,480],[720,170]].forEach(function(t){h+=tree(t[0],t[1],1.3)});
+  // Rear hall、Main hall、Sanchuan Gate（示意）
+  h+=hall(400,140,220,50)+hall(400,252,170,62)+hall(400,368,150,40);
+  h+='<g id="deco"></g>';
+  // 比例提醒：放在靠圓心的地方
+  h+='<text x="400" y="300" font-size="13" fill="#5A4E48" text-anchor="middle" stroke="'+YARD+'" stroke-width="4" paint-order="stroke">Picture map, not to scale</text>';
+  h+='<text x="400" y="580" font-size="15" font-weight="700" fill="#5A4E48" text-anchor="middle">Kaishan Rd.</text>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+30)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+30)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+40)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var lab=function(t){return '<text x="440" y="60" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="'+YARD+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  // Then：Japan時代的開山Shinto shrine，入口是石torii gate
+  var p=torii(400,520,2.2)+lab('Then · Kaizan Shrine');
+  // Now：torii gate改成的Arch，右邊有Museum
+  var q=paifang(400,520,2.2)+lab('Now · Koxinga Shrine')+
+    '<rect x="586" y="280" width="112" height="70" fill="#E8E2D8" stroke="#8A8076" stroke-width="2"/><rect x="580" y="272" width="124" height="10" fill="#C9C0B4" stroke="#8A8076" stroke-width="1.4"/>'+
+    [600,628,656,684].map(function(x){return '<rect x="'+x+'" y="294" width="14" height="18" fill="#8EA6B4"/>'}).join('')+'<rect x="630" y="322" width="22" height="28" fill="#6A5E52"/>';
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'</g><g id="now">'+q+'</g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[140,20,600,600],kick:'Shrine Mission',h:'A shrine with many faces',
+   html:'<p>People in Tainan were grateful to <b>Koxinga</b> (Zheng Chenggong) for driving out the Dutch. One story says they built <b>Kaishan Wang Temple</b> to honor him after his death in <b>1662</b>.</p><p>That little temple changed many times. Today it’s <b>Koxinga Shrine</b> on Kaishan Road. Its Chinese name recalls a title the Ming emperor Yongli gave him in 1655, Prince of Yanping. A shrine honors ancestors or people who did great things. A volunteer will show you around.</p><p class="task">Walk with your guide from the stone archway to the rear hall, then visit the museum next door. Earn a stamp for every level you finish!</p>',
+   after:'<p class="note">Switch between <b>Then</b> and <b>Now</b> at the top right of the map. During the Japanese period, this was Kaizan Shrine. Records mention a torii gate. Its shape and location here are for illustration.<br>Speak softly around people at prayer. Check opening hours before you visit.<br>For grown-ups: See the Ministry of the Interior’s religious map for the 1655 title and the Ministry of Education’s dictionary entry on ancestral shrines.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Stone archway',h:'A new gateway from a torii',
+   html:'<p>Just inside the entrance, the first thing you see is a <b>stone archway</b>.</p><p>Under Japanese rule this became <b>Kaizan Shrine</b>, described as the first <b>Shinto shrine</b> the Japanese set up in Taiwan. After the war, in <b>1947</b>, a stone <b>torii gate</b> from that period became this archway. People disagree about which shrine the gate came from.</p><p class="note">For grown-ups: The Ministry of the Interior’s religious map and the National Cultural Memory Bank describe Kaizan Shrine as Taiwan’s first Shinto shrine. The map, the ministry’s 100 Religious Sites and Yam News (2024) date the conversion to 1947. The latter ministry guide and Wikipedia mention removing the top beam. Yam News and Wikipedia trace the torii to Tainan Shrine. Comparing measurements and old mortises, a 2022 study by Tsai also suggests Tainan Shrine’s outer grounds. Only the abstract was consulted, so the origin remains open.</p>',
+   task:'One account says workers removed the top beam of the torii. Hold the top <b>beam</b> and lift it straight up past the gold dotted line. Then set it down in the box on the right.',game:'lift',stamp:['torii','New gateway'],
+   win:'With the top beam off, the torii became an archway. A researcher thinks both columns were made from the original gate’s stone.',
+   why:['How can we tell the columns came from a torii?','An article about Tainan Municipal Museum says researchers found marks left by a <b>mortise</b> on the columns. A mortise is a slot for joining pieces of stone or wood. Those marks were a clue that the stones came from a torii.'],
+   q:{t:'What was this stone archway originally?',o:['A stone torii from the Japanese period','A city gate from the Qing dynasty','A stone bridge'],a:0,hint:'What did you lift off the top? What kind of gate has one at a Shinto shrine?',
+      e:'Right! The archway was made from a stone <b>torii gate</b> from the Japanese period.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Sanchuan Gate',h:'Craftsmen from Fuzhou',
+   html:'<p>Keep walking and you’ll reach the entrance to the shrine, <b>Sanchuan Gate</b>.</p><p>In <b>1874</b>, <b>Shen Baozhen</b>, a Qing official, came to Taiwan. He sent the emperor a <b>petition</b> asking to build a shrine for Koxinga. In <b>1875</b> the court agreed. Workers and materials came from <b>Fuzhou</b>, the capital of Fujian across the sea. By August that year, the shrine was finished in <b>Fuzhou style</b>.</p><p>Today, a <b>plaque</b> above Sanchuan Gate reads <b>\u524d\u7121\u53e4\u4eba</b>. It means “No one before could match him.”</p><p class="note">For grown-ups: For the 1874 request, 1875 approval, August completion and Fuzhou workers, materials and style, see the ministry’s religious map, the National Cultural Memory Bank and Taiwan Tourism. Wikipedia describes Fuzhou across the Taiwan Strait. The ministry’s 100 Religious Sites and Wikipedia describe the plaque. Taiwan Tourism and the map mention the shrine’s name carved in stone. The letter grid is fictional. Look for the plaque and see whether Sanchuan Gate and the courtyard gate are the same when you visit.</p>',
+   task:'Your guide hid two phrases in the grid. Hold the first character and slide to the last. Find <b>\u524d\u7121\u53e4\u4eba</b> on the plaque, then <b>\u5ef6\u5e73\u90e1\u738b\u7960</b>, the shrine’s name.',game:'grid',stamp:['plaque','Plaque found'],
+   win:'You found both! The plaque says \u524d\u7121\u53e4\u4eba and the stone bears the shrine’s name.',
+   why:['Why call it Fuzhou style?','Records say the workers and all the materials came from Fuzhou in 1875. They built the shrine the way they would back home, in <b>Fuzhou style</b>.'],
+   q:{t:'Where did the workers and materials come from in 1875?',o:['Japan','Fuzhou','Taipei'],a:1,hint:'What style of building did the story mention?',
+      e:'Right! Both the workers and materials came from <b>Fuzhou</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Main hall',h:'Rebuilt in 1963',
+   html:'<p>After the war the Shinto shrine closed and this place became Koxinga Shrine again.</p><p>Starting in <b>1963</b>, builders used <b>reinforced concrete</b> to rebuild the shrine like a palace in northern China. That’s the shrine you see today. Records say the artist <b>Yang Ying-feng</b> made the statue of Koxinga in the main hall.</p><p class="note">For grown-ups: The ministry’s religious map and the National Central Library’s Taiwan Memory describe the postwar change. Both and the National Cultural Memory Bank date the palace-style rebuilding to 1963. The map and Wikipedia mention reinforced concrete. The map, 100 Religious Sites and Wikipedia credit Yang Ying-feng with the statue. Dates differ, so none is given. Tying steel bars before pouring concrete illustrates a common building method. The scene is imaginary.</p>',
+   task:'Builders usually tie the steel bars first and pour concrete afterward. Tap all 9 crossings to tie the bars. Hold the screen to pour, then let go at the <b>gold dotted line</b>.',game:'pour',stamp:['rebar','Shrine rebuilt'],
+   win:'Concrete poured! Today’s Koxinga Shrine is built of reinforced concrete.',
+   why:['What did the artist use as a model for the statue?','One account says Yang Ying-feng used a portrait of Koxinga in a museum as his model for the cement statue.'],
+   q:{t:'When did work on today’s shrine begin?',o:['1875','2023','1963'],a:2,hint:'Think back to pouring concrete. When did the story say rebuilding began?',
+      e:'Right! Work on the shrine you see today began in <b>1963</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Rear hall',h:'Quiet steps to Taifei Shrine',
+   html:'<p>Behind the main hall is the rear hall. In its center, <b>Taifei Shrine</b> honors Koxinga’s mother, <b>Lady Tagawa</b>. There’s another shrine on each side.</p><p>People often come here to pray. Step lightly and speak softly so you won’t disturb them.</p><p class="note">For grown-ups: The ministry’s 100 Religious Sites, religious map and the National Cultural Memory Bank’s Kaizan Shrine postcard notes identify the middle shrine to Lady Tagawa and the two side shrines. The map says one honors Zhu Shugui and his five consorts, the other Koxinga’s grandson and his wife. The ministry guide also mentions the grandson. Read the names on the doors to see which is on each side. The hallway, visitors and footsteps are game features.</p>',
+   task:'Slowly drag <b>your guide</b> down the hallway to Taifei Shrine in the middle of the rear hall. Move too fast and your footsteps may disturb people at prayer.',game:'tiptoe',stamp:['step','Quiet steps'],
+   win:'You reached Taifei Shrine without disturbing anyone at prayer.',
+   why:['Who is honored in the two side shrines?','Records say <b>Prince Ningjing Shrine</b> honors Zhu Shugui and his five consorts. <b>Jianguo Shrine</b> honors Koxinga’s grandson. When you visit, check the names on the doors to see which is on the left and which is on the right.'],
+   q:{t:'Who does Taifei Shrine in the middle of the rear hall honor?',o:['Koxinga’s mother','Koxinga’s teacher','A general'],a:0,hint:'Which member of Koxinga’s family did the story mention at Taifei Shrine?',
+      e:'Right! Taifei Shrine honors Koxinga’s mother.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Museum',h:'A museum with three names',
+   html:'<p>Next door is a museum full of objects from long ago. Work began in <b>1963</b>. Its first name was <b>Tainan Folk Museum</b>.</p><p>In <b>2003</b> it became <b>Koxinga Museum</b>. Later it closed for repairs. On <b>December 22, 2023</b>, it reopened with a new name, <b>Tainan Municipal Museum</b>.</p><p class="note">For grown-ups: The ministry’s religious map and Wikipedia give the 1963 and 2003 names. Yam News (2024) and Wikipedia date the reopening to Dec. 22, 2023. Central News Agency (Oct. 1, 2022) describes the location beside the shrine and a collection of nearly 5,000 items. The layout, signs and timeline are game features. Check hours and admission before visiting.</p>',
+   task:'The museum’s 3 signs got mixed up! Drag each one into the box above its year on the timeline.',game:'timeline',stamp:['sign','Names in order'],
+   win:'All signs in place! The Folk Museum became Koxinga Museum, then today’s Tainan Municipal Museum.',
+   why:['How many objects did the museum collect?','Central News Agency says Koxinga Museum had almost 5,000 items in its collection.'],
+   q:{t:'What’s the museum called today?',o:['Koxinga Museum','Tainan Municipal Museum','Folk Museum'],a:1,hint:'Which sign did you put above 2023?',
+      e:'Right! Today it’s <b>Tainan Municipal Museum</b>.'}},
+  {cam:[140,20,600,600],kick:'Mission complete',h:'Koxinga Shrine through the years',
+   html:'<p>You took a beam off a torii to make an archway, circled the plaque’s words at Sanchuan Gate, tied steel bars, poured concrete and walked quietly to Taifei Shrine. You even sorted the museum’s three names by year.</p><p>The little <b>Kaishan Wang Temple</b> that local people built became a shrine built by workers from Fuzhou in 1875, then Kaizan Shrine under Japanese rule. Work on today’s shrine began in 1963. In <b>2010</b> it became Tainan’s ninth registered <b>historic building</b>.</p><p>A story says a plum tree at the shrine was a favorite of Koxinga’s. It even appeared on postcards during the Japanese period. Next time you visit, ask your guide if it’s still there!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色] ---------- */
+var W_YARD='#F3ECE0',W_SKY='#E6EEF2',W_DARK='#E6E0D8';
+var WORDS={
+  'Kaishan Wang Temple':['A small temple local people built to honor Koxinga. This is how Koxinga Shrine began.','<rect x="-90" y="30" width="180" height="30" fill="'+PATH+'"/>'+hall(0,30,70,34)+person(-50,30,1.2,'#5A4E48')+person(50,30,1.2,'#8A5A3A'),W_YARD],
+  'Shen Baozhen':['A Qing official who came to Taiwan in 1874 and asked the emperor to build a shrine for Koxinga.','<rect x="-90" y="40" width="180" height="20" fill="'+PATH+'"/>'+person(0,40,2,'#4A5E8A')+'<path d="M-14 -38H14L10 -46H-10Z" fill="#2A2020"/><circle cy="-48" r="3" fill="#DB2E27"/>',W_YARD],
+  'petition':['A written request sent to the emperor.','<rect x="-46" y="-34" width="92" height="64" rx="3" fill="#FBF3E0" stroke="#BD9558" stroke-width="2"/>'+[-22,-8,6,20].map(function(y){return '<path d="M-32 '+y+'H32" stroke="#8A7A70" stroke-width="3" stroke-linecap="round"/>'}).join('')+'<path d="M40 30L58 -10" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>',W_YARD],
+  'Fuzhou style':['A way of building used in Fuzhou. In 1875 the workers and materials for the shrine came from there.','<path d="M-90 30Q0 -10 90 30V60H-90Z" fill="#8EB4D0"/><path d="M-40 10L40 10L30 22H-30Z" fill="#8A5A3A"/><path d="M-6 10V-24" stroke="#5A4E48" stroke-width="3"/><path d="M-4 -22L24 4H-4Z" fill="#fff" stroke="#8A7A70"/><rect x="-28" y="-2" width="14" height="10" fill="#C8A878"/>',W_SKY],
+  'Sanchuan Gate':['The entrance to Koxinga Shrine. A plaque there says no one before could match him.',hall(0,50,120,50)+'<rect x="-22" y="-16" width="44" height="14" fill="#2A2020" stroke="#BD9558" stroke-width="2"/>',W_YARD],
+  'plaque':['A large sign with writing on it, hung over a door or on a wall.','<rect x="-70" y="-26" width="140" height="52" rx="4" fill="#2A2020" stroke="#BD9558" stroke-width="4"/><text y="10" font-size="28" font-weight="900" fill="#E8C27A" text-anchor="middle">Unmatched in history</text>',W_YARD],
+  'Shinto shrine':['A place of worship in Japan’s Shinto tradition. This site became Kaizan Shrine under Japanese rule.','<rect x="-90" y="30" width="180" height="30" fill="#D8CCB8"/>'+torii(-40,30,1.6)+'<rect x="18" y="0" width="44" height="30" fill="#E8DCC8" stroke="'+STONE2+'" stroke-width="1.4"/><path d="M8 2L40 -20L72 2Z" fill="#7E6A58" stroke="#5A4A3E" stroke-width="1.4"/>',W_YARD],
+  'torii gate':['A gateway at the entrance to a Shinto shrine. A stone torii from the Japanese period became the archway at Koxinga Shrine.','<rect x="-90" y="40" width="180" height="20" fill="#D8CCB8"/>'+torii(0,40,2.2),W_YARD],
+  'stone archway':['A gateway with no doors to open or close. The one at Koxinga Shrine was made from a torii in 1947.','<rect x="-90" y="40" width="180" height="20" fill="#D8CCB8"/>'+paifang(0,40,2.2),W_YARD],
+  'mortise':['A slot cut in stone or wood so two pieces can fit together.','<rect x="-60" y="-20" width="50" height="40" fill="'+STONE+'" stroke="'+STONE2+'" stroke-width="2"/><rect x="-26" y="-8" width="16" height="16" fill="#8A8278"/><rect x="10" y="-8" width="56" height="16" fill="'+STONE+'" stroke="'+STONE2+'" stroke-width="2"/><path d="M-4 0H6" stroke="#DB2E27" stroke-width="2.4"/><path d="M2 -5L-4 0L2 5" stroke="#DB2E27" stroke-width="2.4" fill="none"/>',W_DARK],
+  'reinforced concrete':['Builders tie steel bars into a frame and pour in concrete made with cement, sand, stones and water. That’s how today’s Koxinga Shrine was built.','<rect x="-50" y="-40" width="100" height="80" fill="'+CON+'" stroke="'+CON2+'" stroke-width="2"/>'+[-25,0,25].map(function(v){return '<path d="M'+v+' -40V40M-50 '+v+'H50" stroke="'+STEEL+'" stroke-width="3" opacity=".7"/>'}).join(''),W_DARK],
+  'Yang Ying-feng':['The Taiwanese artist credited with making the statue of Koxinga in the main hall.','<rect x="-90" y="40" width="180" height="20" fill="'+PATH+'"/><rect x="-30" y="30" width="60" height="10" fill="#8A7A70"/><path d="M-20 30Q-24 -10 0 -12Q24 -10 20 30Z" fill="#C8B898" stroke="#7E766C" stroke-width="2"/><circle cy="-24" r="12" fill="#D8CCB8" stroke="#7E766C" stroke-width="2"/>',W_YARD],
+  'Taifei Shrine':['The shrine in the center of the rear hall. It honors Lady Tagawa, Koxinga’s mother.',hall(0,50,110,50)+'<rect x="-26" y="-14" width="52" height="16" fill="#fff" stroke="#BD9558" stroke-width="2"/><text y="-1" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">Taifei</text>',W_YARD],
+  'historic building':['An old building registered by the government for protection. Koxinga Shrine became Tainan’s ninth in 2010.',hall(0,50,130,56)+'<rect x="-44" y="16" width="88" height="22" rx="3" fill="#fff" stroke="#BD9558" stroke-width="2"/><text y="32" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">Historic</text>',W_YARD]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Koxinga Shrine","Koxinga Shrine, Tainan"]],"1":[["Koxinga Shrine","Koxinga Shrine, Tainan"]],"5":[["Tainan Municipal Museum","Tainan Municipal Museum, Koxinga Shrine"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-koxinga';
+var NOTE='For grown-ups: Koxinga Shrine stands on Kaishan Road in West Central District beside Tainan Municipal Museum. In 2010 it became Tainan’s ninth registered historic building. Please keep voices low around worshippers. Check opening hours and museum admission before visiting.<br>Sources: The Ministry of the Interior’s religious heritage guides, the national memory archive, National Central Library postcards and Taiwan Tourism Administration cover Kaishan Wang Temple, the 1874 petition, the Fuzhou-style shrine of 1875, Kaizan Shrine, the 1947 gateway, the 1963 rebuilding, Taifei Shrine and Yang Ying-feng’s statue. Yam News (November 28, 2024) and CNA (October 1, 2022) cover the stone posts and museum history. The abstract of a 2022 study in issue 60 of the heritage conservation journal suggests the stones may have come from a different torii gate at Tainan Shrine. See also the Ministry of Education dictionary and Wikipedia on the shrine and Fuzhou. The gate, word grid, building steps, corridor and timeline are game illustrations. The construction sequence is a general example. The map is not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var b=el('<button class="big" type="button">Go</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：torii gate最上面的橫梁卡在兩根柱子上，要先直直往上抬過虛線（往旁邊拉會卡住），再放到右邊地上的框框。拿掉以後變成stone archway（示意） */
+  lift:function(area,i,l){
+    var B0={x:110,y:59},b={x:110,y:59},hold=false,lifted=false,done=false,ofs={x:0,y:0},sx=0,stuck=false,tries=0;
+    var LINE=34,BOX={x0:188,x1:304,y0:154,y1:176},BW=110,BH=10;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6EEF2"><rect x="-400" y="150" width="1200" height="100" fill="#D8CCB8"/><path d="M-400 150H800" stroke="#A89878" stroke-width="2"/>'+
+      agong(262,150,1.15)+
+      '<g id="lb"></g><g id="fx"></g><g id="cols"></g><g id="bm"></g><g id="hg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fx=svg.querySelector('#fx'),cols=svg.querySelector('#cols'),bm=svg.querySelector('#bm'),hg=svg.querySelector('#hg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function beam(x,y,glow){return '<rect x="'+f1(x-BW/2-4)+'" y="'+f1(y-BH/2)+'" width="'+(BW+8)+'" height="'+BH+'" rx="1.5" fill="'+STONE+'" stroke="'+(glow?'#DB2E27':STONE2)+'" stroke-width="'+(glow?2:1)+'"/>'}
+    function draw(){
+      var h='<rect x="76" y="64" width="9" height="86" fill="'+STONE+'" stroke="'+(done?'#3F6B2E':STONE2)+'" stroke-width="'+(done?2:1)+'"/><rect x="135" y="64" width="9" height="86" fill="'+STONE+'" stroke="'+(done?'#3F6B2E':STONE2)+'" stroke-width="'+(done?2:1)+'"/>'+
+        '<rect x="66" y="78" width="88" height="7" fill="'+STONE+'" stroke="'+STONE2+'" stroke-width="1"/>';
+      cols.innerHTML=h;h='';
+      svg.querySelector('#lb').innerHTML='<text x="110" y="182" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">'+(done?'Stone archway':'Shinto gate')+'</text>';
+      if(!done){h+='<path d="M40 '+LINE+'H180" stroke="#BD9558" stroke-width="2" stroke-dasharray="5 4"/>';
+        h+='<rect x="'+BOX.x0+'" y="'+BOX.y0+'" width="'+(BOX.x1-BOX.x0)+'" height="'+(BOX.y1-BOX.y0)+'" rx="4" fill="none" stroke="#BD9558" stroke-width="2" stroke-dasharray="5 4"/>'}
+      fx.innerHTML=h;
+      bm.innerHTML=done?beam((BOX.x0+BOX.x1)/2,166,false):beam(b.x,b.y,!hold&&!lifted);
+      hg.innerHTML=hold?'<circle cx="'+f1(b.x+ofs.x)+'" cy="'+f1(b.y+ofs.y)+'" r="4" fill="#DB2E27"/>':'';
+      bar.style.width=(done?100:lifted?60:clamp((B0.y-b.y)/(B0.y-LINE),0,1)*50)+'%'}
+    draw();
+    function place(){done=true;hold=false;draw();lvDone(area,i,l,msg,'In place! With the top beam off, the torii becomes a stone archway.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){
+        if(Math.abs(p.x-b.x)<=BW/2+8&&Math.abs(p.y-b.y)<=22){hold=true;stuck=false;tries++;ofs={x:p.x-b.x,y:p.y-b.y};sx=p.x;draw();return}
+        say(msg,'Hold the top beam inside the red outline.',1);return}
+      if(t==='move'&&hold){
+        if(!lifted){
+          if(Math.abs(p.x-sx)>22&&!stuck){stuck=true;say(msg,'Stuck on the posts! Lift <b>straight up</b> first.',1)}
+          b.y=clamp(p.y-ofs.y,LINE-2,B0.y);
+          if(b.y<=LINE){lifted=true;say(msg,'It’s free! Move it into the gold frame on the ground to the right.')}
+        }else{b.x=clamp(p.x-ofs.x,50,270);b.y=clamp(p.y-ofs.y,20,170)}
+        draw();return}
+      if(t==='up'&&hold){hold=false;
+        if(lifted&&b.x>BOX.x0+10&&b.x<BOX.x1-10&&b.y>BOX.y0-26){place();return}
+        if(lifted)say(msg,'Aim for the gold frame on the ground to the right. Lift again.',1);
+        else if(!stuck)say(msg,'It fell back onto the posts. Lift above the gold line.',1);
+        b.x=B0.x;b.y=B0.y;lifted=false;draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to lift off the top beam of the torii gate.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();place()}});
+    later(function(){if(!tries)say(msg,'Lift the top beam <b>straight up</b> past the gold line. Then move it right.')},8000);
+  },
+
+  /* 第 2 關：Word grid。手指按住一個字，同一排一格一格滑過去，圈出「Unmatched in history」和「Koxinga Shrine」（前面多一個明也算） */
+  grid:function(area,i,l){
+    var G=['\u798f\u5dde\u524d\u7121\u53e4\u4eba','\u6c88\u8446\u6968\u958b\u5c71\u5edf','\u660e\u5ef6\u5e73\u90e1\u738b\u7960','\u81fa\u5357\u5e2b\u5085\u6750\u6599'],C=34,X0=58,Y0=30,sel=[],found=[],hold=false,done=false,tries=0;
+    var T=[{w:['\u524d\u7121\u53e4\u4eba'],ok:false,n:'\u524d\u7121\u53e4\u4eba'},{w:['\u5ef6\u5e73\u90e1\u738b\u7960','\u660e\u5ef6\u5e73\u90e1\u738b\u7960'],ok:false,n:'\u5ef6\u5e73\u90e1\u738b\u7960'}];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6EEDC"><rect x="'+(X0-8)+'" y="'+(Y0-8)+'" width="'+(C*6+16)+'" height="'+(C*4+16)+'" rx="8" fill="#2A2020" stroke="#BD9558" stroke-width="3"/>'+
+      '<g id="hl"></g><g id="ch"></g><text x="160" y="186" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">Word grid</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),hl=svg.querySelector('#hl'),ch=svg.querySelector('#ch');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var h='';G.forEach(function(row,r){row.split('').forEach(function(c,k){h+='<text x="'+(X0+k*C+C/2)+'" y="'+(Y0+r*C+C/2+7)+'" font-size="20" font-weight="900" fill="#E8C27A" text-anchor="middle" font-family="Noto Serif,serif">'+c+'</text>'})});ch.innerHTML=h;
+    function cellAt(p){var k=Math.floor((p.x-X0)/C),r=Math.floor((p.y-Y0)/C);if(p.x<X0-10||p.x>X0+C*6+10||p.y<Y0-10||p.y>Y0+C*4+10)return null;return {r:clamp(r,0,3),k:clamp(k,0,5)}}
+    function draw(){var h='';
+      found.forEach(function(q){h+='<rect x="'+(X0+q.k0*C+2)+'" y="'+(Y0+q.r*C+3)+'" width="'+((q.k1-q.k0+1)*C-4)+'" height="'+(C-6)+'" rx="14" fill="#3F6B2E" opacity=".85"/>'});
+      if(sel.length){var a=Math.min(sel[0].k,sel[sel.length-1].k),b=Math.max(sel[0].k,sel[sel.length-1].k);
+        h+='<rect x="'+(X0+a*C+2)+'" y="'+(Y0+sel[0].r*C+3)+'" width="'+((b-a+1)*C-4)+'" height="'+(C-6)+'" rx="14" fill="#DB2E27" opacity=".8"/>'}
+      hl.innerHTML=h;bar.style.width=(done?100:found.length/2*90)+'%'}
+    draw();
+    function word(){var ks=sel.map(function(q){return q.k}).sort(function(a,b){return a-b});return ks.map(function(k){return G[sel[0].r][k]}).join('')}
+    function check(){var w=word(),r=sel[0].r,ks=sel.map(function(q){return q.k}),k0=Math.min.apply(null,ks),k1=Math.max.apply(null,ks);sel=[];
+      if(w.length<2){say(msg,'Hold the first character and <b>keep your finger down</b> as you slide to the last.',1);draw();return}
+      var hit=null;T.forEach(function(t){if(!t.ok&&t.w.indexOf(w)>=0)hit=t});
+      if(hit){hit.ok=true;found.push({r:r,k0:k0,k1:k1});draw();
+        if(T[0].ok&&T[1].ok){done=true;draw();lvDone(area,i,l,msg,'You circled '+w+'! You found both the words on the plaque and the shrine’s name.');return}
+        say(msg,'You circled '+w+'! '+(T[0].ok?'Now find the shrine’s name, <b>\u5ef6\u5e73\u90e1\u738b\u7960</b>.':'Now find the words on the plaque, <b>\u524d\u7121\u53e4\u4eba</b>.'));return}
+      var pre=null,over=null;T.forEach(function(t){if(t.ok)return;t.w.forEach(function(x){if(x.indexOf(w)===0)pre=t;if(w.indexOf(x)>=0)over=t})});
+      if(T.some(function(t){return t.ok&&t.w.indexOf(w)>=0}))say(msg,'You already circled this one. Find the other one.',1);
+      else if(over)say(msg,'You went too far! Stop at the last character of '+over.n+' and let go.',1);
+      else if(pre)say(msg,'Keep going. There are more characters after '+w+'. Slide a few more squares.',1);
+      else say(msg,'You circled '+w+'. Try a different row. Look for '+(T[0].ok?'\u5ef6\u5e73\u90e1\u738b\u7960':'\u524d\u7121\u53e4\u4eba')+'.',1);
+      draw()}
+    drag(svg,function(t,p){if(done)return;var c=cellAt(p);
+      if(t==='down'){if(!c){say(msg,'Hold a character and slide across the grid.',1);return}tries++;hold=true;sel=[c];draw();return}
+      if(t==='move'&&hold&&c){var last=sel[sel.length-1];if(c.r!==sel[0].r||c.k===last.k)return;
+        if(sel.length>1&&c.k===sel[sel.length-2].k){sel.pop();draw();return}
+        var dir=sel.length>1?sel[1].k-sel[0].k:c.k-last.k;if(Math.abs(c.k-last.k)===1&&c.k-last.k===dir)sel.push(c);draw();return}
+      if(t==='up'&&hold){hold=false;if(sel.length)check()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to circle the next word.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      if(!T[0].ok){sel=[0,0,0,0].map(function(_,j){return {r:0,k:2+j}})}else{sel=[1,2,3,4,5].map(function(k){return {r:2,k:k}})}check()}});
+    later(function(){if(!tries)say(msg,'Look for <b>\u524d\u7121\u53e4\u4eba</b> on the top row. Hold <b>\u524d</b>, slide right to <b>\u4eba</b> and let go.')},8000);
+  },
+
+  /* 第 3 關：reinforced concrete（一般的蓋法，示意）。先點 9 個鋼筋交叉的地方綁起來，再按住灌混凝土，到金色虛線就放開（太多會溢出來） */
+  pour:function(area,i,l){
+    var XS=[128,160,192],YS=[64,100,136],N=[],lev=0,pouring=false,spill=0,done=false,taps=0,F={x0:96,x1:224,y0:34,y1:166},LO=.74,HI=.95,MARK=.86;
+    XS.forEach(function(x){YS.forEach(function(y){N.push({x:x,y:y,ok:false})})});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EFE6D6"><rect x="-400" y="166" width="1200" height="80" fill="#C8B898"/>'+
+      '<rect x="'+(F.x0-6)+'" y="'+(F.y0-4)+'" width="'+(F.x1-F.x0+12)+'" height="'+(F.y1-F.y0+4)+'" fill="#D8B888" stroke="#8A6A3A" stroke-width="2"/><rect x="'+F.x0+'" y="'+F.y0+'" width="'+(F.x1-F.x0)+'" height="'+(F.y1-F.y0)+'" fill="#F6EEDC"/>'+
+      '<rect x="34" y="96" width="50" height="70" fill="'+CON+'" stroke="'+CON2+'" stroke-width="2"/><rect x="48" y="120" width="20" height="46" fill="#8A8076"/><path d="M24 96Q40 92 46 80H84V96Z" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="2"/><path d="M84 80H232Q238 92 254 96" fill="none" stroke="'+ROOF2+'" stroke-width="2" stroke-dasharray="5 4" opacity=".7"/>'+
+      '<g id="cc"></g><g id="rb"></g><g id="fx"></g>'+agong(262,166,1.1)+'<text x="44" y="186" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">Sketch</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cc=svg.querySelector('#cc'),rb=svg.querySelector('#rb'),fx=svg.querySelector('#fx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function tied(){return N.filter(function(n){return n.ok}).length}
+    function draw(){var H=F.y1-F.y0,top=F.y1-lev*H,h='';
+      if(lev>0)h+='<rect x="'+F.x0+'" y="'+f1(top)+'" width="'+(F.x1-F.x0)+'" height="'+f1(lev*H)+'" fill="'+CON+'"/><path d="M'+F.x0+' '+f1(top)+'H'+F.x1+'" stroke="'+CON2+'" stroke-width="2"/>';
+      if(spill>0)h+='<path d="M'+(F.x0-6)+' '+(F.y0-4)+'Q'+(F.x0-20)+' 90 '+(F.x0-26)+' 164H'+(F.x0-6)+'Z" fill="'+CON+'" opacity="'+f1(spill)+'"/><path d="M'+(F.x1+6)+' '+(F.y0-4)+'Q'+(F.x1+20)+' 90 '+(F.x1+26)+' 164H'+(F.x1+6)+'Z" fill="'+CON+'" opacity="'+f1(spill)+'"/>';
+      cc.innerHTML=h;h='';
+      var op=lev>0?.35:1;
+      XS.forEach(function(x){h+='<path d="M'+x+' '+(F.y0+4)+'V'+(F.y1-4)+'" stroke="'+STEEL+'" stroke-width="4" opacity="'+op+'"/>'});
+      YS.forEach(function(y){h+='<path d="M'+(F.x0+4)+' '+y+'H'+(F.x1-4)+'" stroke="'+STEEL+'" stroke-width="4" opacity="'+op+'"/>'});
+      N.forEach(function(n){if(n.ok)h+='<path d="M'+(n.x-5)+' '+(n.y-5)+'L'+(n.x+5)+' '+(n.y+5)+'M'+(n.x+5)+' '+(n.y-5)+'L'+(n.x-5)+' '+(n.y+5)+'" stroke="#DB2E27" stroke-width="2.4" opacity="'+op+'"/>';
+        else if(!done)h+='<circle cx="'+n.x+'" cy="'+n.y+'" r="9" fill="none" stroke="#BD9558" stroke-width="2" stroke-dasharray="3 2"/>'});
+      rb.innerHTML=h;h='';
+      if(tied()===9&&!done){var my=F.y1-MARK*H;h+='<path d="M'+(F.x0-10)+' '+f1(my)+'H'+(F.x1+10)+'" stroke="#BD9558" stroke-width="2.4" stroke-dasharray="6 4"/>';
+        if(pouring)h+='<path d="M160 6V'+f1(top)+'" stroke="'+CON+'" stroke-width="8"/><rect x="146" y="0" width="28" height="10" fill="#8A8076"/>'}
+      fx.innerHTML=h;
+      bar.style.width=(done?100:tied()/9*45+clamp(lev/MARK,0,1)*45)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;
+      if(pouring){lev+=dt*.46;if(lev>HI){pouring=false;spill=1;say(msg,'Too much! Try again. Let go at the <b>gold line</b>.',1);
+          wait(function(){lev=0;spill=0;draw()},900)}draw()}});
+    function tie(n){n.ok=true;taps++;draw();
+      if(tied()===9)say(msg,'All 9 tied! <b>Hold</b> to pour concrete and release at the gold line.');
+      else say(msg,'Ties: '+tied()+' done.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){
+        if(tied()<9){var b=null,bd=22;N.forEach(function(n){if(n.ok)return;var d=dist(p,n);if(d<bd){bd=d;b=n}});
+          if(b){tie(b);return}
+          say(msg,'Tap where the bars <b>cross</b> in a gold circle to tie them.',1);return}
+        if(spill>0)return;pouring=true;draw();return}
+      if(t==='up'&&pouring){pouring=false;draw();
+        if(lev>=LO&&lev<=HI){done=true;draw();lvDone(area,i,l,msg,'Just right! Concrete covers the bars. It gets strong as it hardens.');return}
+        if(lev<LO)say(msg,'Still below the gold line. Hold to pour a little more.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to tie one joint. Once all are tied, press Enter again to pour the concrete.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      var n=N.filter(function(x){return !x.ok})[0];if(n){tie(n);return}lev=MARK;done=true;draw();lvDone(area,i,l,msg,'Concrete poured!')}});
+    later(function(){if(!taps)say(msg,'First tap each gold circle to tie the bars where they cross.')},8000);
+  },
+
+  /* 第 4 關：Rear hall（示意）。按住阿公慢慢拖，從長廊走到中間的Taifei Shrine門口；拖太快會發出腳步聲，要放慢 */
+  tiptoe:function(area,i,l){
+    var a={x:46,y:170},GOAL={x:160,y:100},SIDE=[{x:88,y:100},{x:232,y:100}],hold=false,done=false,ofs={x:0,y:0},v=0,lt=0,lp=null,noise=0,steps=[],walked=0,tries=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F3ECE0"><rect x="-400" y="80" width="1200" height="200" fill="'+PATH+'"/>'+
+      '<rect x="40" y="34" width="240" height="46" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="2"/><path d="M28 34Q40 26 48 16H272Q280 26 292 34Z" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="2"/>';
+    [88,160,232].forEach(function(x,k){s+='<rect x="'+(x-15)+'" y="48" width="30" height="32" fill="#7A3A2A" stroke="'+ROOF2+'" stroke-width="1.4"/>';
+      s+=k===1?'<rect x="134" y="35" width="52" height="15" fill="#fff" stroke="#BD9558" stroke-width="1.6"/><text x="160" y="47" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">Taifei</text>':'<rect x="'+(x-18)+'" y="37" width="36" height="11" fill="#fff" stroke="#BD9558" stroke-width="1.4"/><path d="M'+(x-10)+' 42.5H'+(x+10)+'" stroke="#8A7A70" stroke-width="1.6" stroke-dasharray="3 3"/>'});
+    s+=person(262,150,1,'#8A5A3A')+person(280,156,.9,'#5E8AB4')+'<text x="270" y="176" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">Visitors</text>'+
+      '<text x="60" y="186" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">Hallway</text><g id="ft"></g><g id="ag"></g><g id="hg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ft=svg.querySelector('#ft'),ag=svg.querySelector('#ag'),hg=svg.querySelector('#hg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var D0=dist(a,GOAL);
+    function draw(){
+      ft.innerHTML=steps.map(function(q){return '<ellipse cx="'+f1(q.x)+'" cy="'+f1(q.y)+'" rx="2.4" ry="3.4" fill="#A89878" opacity=".7"/>'}).join('');
+      ag.innerHTML=agong(a.x,a.y,1);
+      var h='';if(!hold&&!done)h+='<circle cx="'+f1(a.x)+'" cy="'+f1(a.y-20)+'" r="24" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>';
+      if(!done)h+='<circle cx="'+GOAL.x+'" cy="'+GOAL.y+'" r="14" fill="none" stroke="#BD9558" stroke-width="2" stroke-dasharray="4 3"/>';
+      if(noise>0)h+='<text x="'+f1(a.x+18)+'" y="'+f1(a.y-4)+'" font-size="15" font-weight="900" fill="#DB2E27" opacity="'+f1(noise)+'">Thud</text>';
+      hg.innerHTML=h;
+      bar.style.width=(done?100:clamp(1-dist(a,GOAL)/D0,0,1)*90)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;if(noise>0){noise=Math.max(0,noise-dt*.8);draw()}});
+    function arrive(){done=true;hold=false;a={x:GOAL.x,y:GOAL.y};draw();lvDone(area,i,l,msg,'At Taifei Shrine, your guide whispers, “People come here to honor Koxinga’s mother.”')}
+    drag(svg,function(t,p){if(done)return;var now=performance.now();
+      if(t==='down'){if(dist(p,{x:a.x,y:a.y-20})<28){hold=true;tries++;ofs={x:p.x-a.x,y:p.y-a.y};v=0;lt=now;lp=p;draw();return}
+        say(msg,'Slowly drag <b>your guide</b> inside the red circle.',1);return}
+      if(t==='move'&&hold){var dt=Math.max(1,now-lt),d=dist(p,lp);v=v*.6+(d/dt*1000)*.4;lt=now;lp=p;
+        if(v>230&&walked>12){hold=false;noise=1;draw();say(msg,'Too fast! Loud steps disturb people praying. Walk slowly and softly.',1);return}
+        var nx=clamp(p.x-ofs.x,30,290),ny=clamp(p.y-ofs.y,GOAL.y,172),md=Math.hypot(nx-a.x,ny-a.y);walked+=md;
+        if(!steps.length||dist(steps[steps.length-1],{x:nx,y:ny})>14){steps.push({x:nx,y:ny});if(steps.length>18)steps.shift()}
+        a={x:nx,y:ny};
+        if(dist(a,GOAL)<18){arrive();return}
+        draw();return}
+      if(t==='up'&&hold){hold=false;draw();
+        var sd=null;SIDE.forEach(function(q){if(dist(a,q)<26)sd=q});
+        if(sd)say(msg,'Check the signs. Taifei Shrine is in the middle of the rear hall.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to move your guide slowly toward Taifei Shrine.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();arrive()}});
+    later(function(){if(!tries)say(msg,'Slowly drag <b>your guide</b> from the bottom left to Taifei Shrine in the middle.')},8000);
+  },
+
+  /* 第 5 關：Museum的名字（示意）。上面三塊名字牌順序亂了，按住拖到下面年份線上對的年份框框（1963、2003、2023） */
+  timeline:function(area,i,l){
+    var Y=[{y:'1963',x:70},{y:'2003',x:160},{y:'2023',x:250}],SY=98,LY=130,CW=84,CH=42;
+    var NM=[['Tainan','Folk Mus.'],['Koxinga','Museum'],['Tainan','Mun. Mus.']],FULL=['Tainan Folk Museum','Koxinga Museum','Tainan Municipal Museum'];
+    var C=[{n:2,hx:70},{n:0,hx:160},{n:1,hx:250}].map(function(c){c.x=c.hx;c.y=36;c.on=-1;c.miss=0;return c}),hold=null,done=false,tries=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6EEF2"><rect x="-400" y="168" width="1200" height="80" fill="#C8B898"/>'+
+      '<path d="M26 '+LY+'H288" stroke="#6C2024" stroke-width="3"/><path d="M282 '+(LY-6)+'L292 '+LY+'L282 '+(LY+6)+'" fill="none" stroke="#6C2024" stroke-width="3"/>'+
+      Y.map(function(q){return '<circle cx="'+q.x+'" cy="'+LY+'" r="5" fill="#DB2E27"/><text x="'+q.x+'" y="'+(LY+24)+'" font-size="16" font-weight="900" fill="#DB2E27" text-anchor="middle">'+q.y+'</text>'}).join('')+
+      '<text x="160" y="185" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">Timeline</text><g id="sl"></g><g id="cd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sl=svg.querySelector('#sl'),cd=svg.querySelector('#cd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function placed(){return C.filter(function(c){return c.on>=0}).length}
+    function card(c){var ok=c.on>=0,up=c===hold;
+      return '<g transform="translate('+f1(c.x)+' '+f1(c.y)+')"><rect x="'+(-CW/2)+'" y="'+(-CH/2)+'" width="'+CW+'" height="'+CH+'" rx="5" fill="#2A2020" stroke="'+(ok?'#3F6B2E':up?'#DB2E27':'#BD9558')+'" stroke-width="'+(ok||up?3:2)+'"/>'+
+        '<text y="-3" font-size="15" font-weight="700" fill="#E8C27A" text-anchor="middle">'+NM[c.n][0]+'</text><text y="15" font-size="15" font-weight="700" fill="#E8C27A" text-anchor="middle">'+NM[c.n][1]+'</text></g>'}
+    function draw(){
+      sl.innerHTML=Y.map(function(q,k){var f=C.some(function(c){return c.on===k});return f?'':'<rect x="'+(q.x-CW/2-2)+'" y="'+(SY-CH/2-2)+'" width="'+(CW+4)+'" height="'+(CH+4)+'" rx="6" fill="#fff" fill-opacity=".5" stroke="#BD9558" stroke-width="2" stroke-dasharray="5 4"/>'}).join('')+
+        Y.map(function(q){return '<path d="M'+q.x+' '+(SY+CH/2+2)+'V'+(LY-5)+'" stroke="#BD9558" stroke-width="2"/>'}).join('');
+      cd.innerHTML=C.filter(function(c){return c!==hold}).map(card).join('')+(hold?card(hold):'');
+      bar.style.width=(done?100:placed()/3*90)+'%'}
+    draw();
+    function lock(c,k){c.on=k;c.x=Y[k].x;c.y=SY;draw();
+      if(placed()===3){done=true;draw();lvDone(area,i,l,msg,'All three! The Folk Museum of 1963 became the Koxinga Museum in 2003. It reopened as <b>Tainan Municipal Museum</b> in 2023.');return}
+      say(msg,'Correct! In '+Y[k].y+' it was called <b>'+FULL[c.n]+'</b>. Signs left: '+(3-placed())+'.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var b=null,bd=1e9;C.forEach(function(c){if(c.on>=0)return;if(Math.abs(p.x-c.x)>CW/2+6||Math.abs(p.y-c.y)>CH/2+8)return;var d=dist(p,c);if(d<bd){bd=d;b=c}});
+        if(b){hold=b;tries++;b.x=clamp(p.x,44,276);b.y=clamp(p.y-20,24,150);draw();return}
+        say(msg,'Drag a <b>sign</b> that’s still at the top into a box below.',1);return}
+      if(t==='move'&&hold){hold.x=clamp(p.x,44,276);hold.y=clamp(p.y-20,24,150);draw();return}
+      if(t==='up'&&hold){var c=hold;hold=null;var k=-1,kd=56;Y.forEach(function(q,j){var d=dist(c,{x:q.x,y:SY});if(d<kd){kd=d;k=j}});
+        if(k>=0&&k===c.n&&!C.some(function(x){return x.on===k})){lock(c,k);return}
+        c.x=c.hx;c.y=36;draw();
+        if(k<0){say(msg,'Use the <b>gold box</b> above the year.',1);return}
+        c.miss++;
+        say(msg,c.miss>1?'<b>'+FULL[c.n]+'</b> was the name in '+Y[c.n].y+'. Drag it above '+Y[c.n].y+'.':Y[k].y+' was a different year. It wasn’t called '+FULL[c.n]+'. Check the story for its name that year.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to match the next sign to its year.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var c=C.filter(function(x){return x.on<0})[0];if(c)lock(c,c.n)}});
+    later(function(){if(!tries)say(msg,'Which name did it have in <b>1963</b>? Drag that sign to the box above 1963.')},8000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

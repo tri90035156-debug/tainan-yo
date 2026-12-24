@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>媽祖ミッション・中西区の祀典大天后宮</title>
+<meta name="description" content="祀典大天后宮で施琅の手紙を開き、王の屋敷が媽祖廟に変わる様子を見よう。4つの殿と古い石碑を調べ、記録どおりに扁額を作ったら、媽祖の神輿を担いで町を一周しよう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/matsu.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/matsu.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/matsu.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/matsu.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/matsu.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/matsu.html">
+<meta property="og:title" content="媽祖ミッション・中西区の祀典大天后宮">
+<meta property="og:description" content="祀典大天后宮で施琅の手紙を開き、王の屋敷が媽祖廟に変わる様子を見よう。4つの殿と古い石碑を調べ、記録どおりに扁額を作ったら、媽祖の神輿を担いで町を一周しよう。">
+<meta property="og:image" content="https://tainanyo.tw/img/matsu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="媽祖ミッション・中西区の祀典大天后宮">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"媽祖ミッション","url":"https://tainanyo.tw/ja/matsu.html","description":"祀典大天后宮で施琅の手紙を開き、王の屋敷が媽祖廟に変わる様子を見よう。4つの殿と古い石碑を調べ、記録どおりに扁額を作ったら、媽祖の神輿を担いで町を一周しよう。","inLanguage":"ja","image":"https://tainanyo.tw/img/matsu.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/matsu.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"赤崁樓・武廟（臺南市中西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"中西區"},"geo":{"@type":"GeoCoordinates","latitude":22.9973,"longitude":120.2027}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>媽祖ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="中西区の祀典大天后宮のイラスト地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="ふだんと行列の日を切り替える"><button type="button" data-era="now" aria-pressed="true">ふだん</button><button type="button" data-era="past" aria-pressed="false">行列の日</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#EDE4D0',PLAZA='#E4D6B8',WALL='#C8402E',WALL2='#8A2A1E',ROOF='#6A5A4E',ROOF2='#3A2E28',GOLD='#D8A040',WOOD='#8A5A3A',ROAD='#F8F2E4',STONE='#9A968E',PAPER='#FBF3E0';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 人（從旁邊看）
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.old?'<path d="M-7 -42Q-6 -48 0 -47.5Q6 -48 7 -42" fill="#D8D4CC"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="#3A2E28"/>';
+  return h+'</g>'}
+// 廟的一座殿（正面看）：cx 中間，y 地面，w 寬，h 牆高
+function hall(cx,y,w,h,o){o=o||{};var r=Math.max(10,h*.42),g='<g'+(o.op!==undefined?' opacity="'+o.op+'"':'')+'>';
+  var ghost=o.ghost;
+  g+='<rect x="'+f1(cx-w/2)+'" y="'+f1(y-h)+'" width="'+f1(w)+'" height="'+f1(h)+'" fill="'+(ghost?'none':WALL)+'" stroke="'+(ghost?'#8A7A70':WALL2)+'" stroke-width="'+(ghost?1.4:1.8)+'"'+(ghost?' stroke-dasharray="4 3"':'')+'/>';
+  if(!ghost){g+='<rect x="'+f1(cx-w*.14)+'" y="'+f1(y-h*.7)+'" width="'+f1(w*.28)+'" height="'+f1(h*.7)+'" fill="#B8302A" stroke="#6A1A12" stroke-width="1.4"/><path d="M'+f1(cx)+' '+f1(y-h*.7)+'V'+y+'" stroke="#6A1A12" stroke-width="1.2"/>';
+    g+='<path d="M'+f1(cx-w*.36)+' '+f1(y-h)+'V'+y+'M'+f1(cx+w*.36)+' '+f1(y-h)+'V'+y+'" stroke="'+WALL2+'" stroke-width="3"/>'}
+  // 屋頂：兩頭翹起來
+  g+='<path d="M'+f1(cx-w/2-10)+' '+f1(y-h)+'L'+f1(cx-w/2+6)+' '+f1(y-h-r)+'H'+f1(cx+w/2-6)+'L'+f1(cx+w/2+10)+' '+f1(y-h)+'Z" fill="'+(ghost?'none':ROOF)+'" stroke="'+(ghost?'#8A7A70':ROOF2)+'" stroke-width="'+(ghost?1.4:1.8)+'"'+(ghost?' stroke-dasharray="4 3"':'')+'/>';
+  if(!ghost)g+='<path d="M'+f1(cx-w/2+6)+' '+f1(y-h-r)+'Q'+f1(cx-w/2-2)+' '+f1(y-h-r)+' '+f1(cx-w/2-4)+' '+f1(y-h-r-4)+'M'+f1(cx+w/2-6)+' '+f1(y-h-r)+'Q'+f1(cx+w/2+2)+' '+f1(y-h-r)+' '+f1(cx+w/2+4)+' '+f1(y-h-r-4)+'" stroke="'+ROOF2+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  return g+'</g>'}
+// 普通的大房子（王の屋敷，示意）：灰瓦、白牆
+function mansion(cx,y,w,h){return '<rect x="'+f1(cx-w/2)+'" y="'+f1(y-h)+'" width="'+w+'" height="'+h+'" fill="#F2EAD8" stroke="#8A7A62" stroke-width="1.8"/><rect x="'+f1(cx-w*.12)+'" y="'+f1(y-h*.66)+'" width="'+f1(w*.24)+'" height="'+f1(h*.66)+'" fill="'+WOOD+'" stroke="#5A3A20" stroke-width="1.4"/>'+
+  '<path d="M'+f1(cx-w/2-8)+' '+f1(y-h)+'L'+f1(cx)+' '+f1(y-h-h*.5)+'L'+f1(cx+w/2+8)+' '+f1(y-h)+'Z" fill="#7A7A80" stroke="#4A4A50" stroke-width="1.8"/>'}
+// 神輿（從旁邊看，兩個人抬）
+function sedan(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">'+person(-22,0,.6,'#DB2E27')+person(22,0,.6,'#DB2E27')+
+  '<path d="M-34 -22H34" stroke="'+WOOD+'" stroke-width="3" stroke-linecap="round"/><rect x="-11" y="-34" width="22" height="20" fill="'+GOLD+'" stroke="#8A5A20" stroke-width="1.4"/><path d="M-15 -34L0 -44L15 -34Z" fill="#B8302A" stroke="#6A1A12" stroke-width="1.2"/><circle cy="-46" r="2.4" fill="'+GOLD+'"/></g>'}
+// 匾（正面）：bc 枠、fc 地色、tc 文字的顏色
+function plaque(cx,cy,w,h,bc,fc,tc,txt){var b=Math.max(4,h*.2);return '<rect x="'+f1(cx-w/2)+'" y="'+f1(cy-h/2)+'" width="'+f1(w)+'" height="'+f1(h)+'" rx="3" fill="'+bc+'" stroke="#3A2E28" stroke-width="1.4"/>'+
+  '<rect x="'+f1(cx-w/2+b)+'" y="'+f1(cy-h/2+b)+'" width="'+f1(w-2*b)+'" height="'+f1(h-2*b)+'" fill="'+fc+'" stroke="#3A2E28" stroke-width="1"/>'+
+  (txt?'<text x="'+f1(cx)+'" y="'+f1(cy+h*.16)+'" font-size="'+f1(Math.min(h*.44,(w-2*b)/(txt.length*1.15)))+'" font-weight="900" fill="'+tc+'" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" letter-spacing="'+f1(Math.min(h*.1,(w-2*b)/(txt.length*1.15)*.15))+'">'+txt+'</text>':'')}
+// 石碑（正面）
+function stele(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-9" y="-30" width="18" height="30" rx="2" fill="#B8B4AA" stroke="#6A6660" stroke-width="1.4"/>'+[-4,0,4].map(function(c){return '<path d="M'+c+' -25V-6" stroke="#6A6660" stroke-width="1.2" stroke-dasharray="2 2"/>'}).join('')+'</g>'}
+var ICON={
+  scroll:'<rect x="-8" y="-9" width="16" height="18" fill="none" stroke="#fff" stroke-width="2"/><path d="M-11 -9H11M-11 9H11" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M3 -5V5M-2 -5V5" stroke="#fff" stroke-width="1.4"/>',
+  hall:'<path d="M-12 -2L-8 -9H8L12 -2Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-9 -2V9H9V-2M-3 9V3H3V9" fill="none" stroke="#fff" stroke-width="1.8"/>',
+  plaque:'<rect x="-11" y="-7" width="22" height="14" rx="1" fill="none" stroke="#fff" stroke-width="2"/><path d="M-6 0H-2M2 0H6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+  sedan:'<path d="M-12 4H12" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="-5" y="-5" width="10" height="9" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M-7 -5L0 -10L7 -5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M-8 4V9M8 4V9" stroke="#fff" stroke-width="1.8"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE0" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="168" width="1200" height="60" fill="#C8B898"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F4EEE0" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="22" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#F4EEE0" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#5A3A20" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：中西区的祀典大天后宮。四座殿一座接一座（四進），廟の前的巷子通到民族路的媽祖廟門。
+// 方向、巷子和街道的樣子都是示意（沒有查到可靠的平面圖，所以不畫指北針）。
+// 「ふだん」（地圖一開始的樣子）：お参り；「行列の日」：2024 年迎媽祖，神輿和陣頭從廟スタート（示意）
+var STOPS=[{lv:1,n:'廟の前',x:240,y:470,k:'gate'},{lv:2,n:'拝殿の石碑',x:520,y:330,k:'stele'},{lv:3,n:'正殿',x:240,y:240,k:'plaque'},{lv:4,n:'民族路の門',x:520,y:560,k:'sedan'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='gate')return t+hall(0,16,46,22)+'</g>';
+  if(s.k==='stele')return t+stele(-10,16,1)+stele(12,16,1)+'</g>';
+  if(s.k==='plaque')return t+plaque(0,0,56,22,GOLD,'#2A2020','#fff','')+'<path d="M-14 0H14" stroke="'+GOLD+'" stroke-width="3" stroke-dasharray="6 4"/></g>';
+  return t+sedan(0,16,.8)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 民族路和通到廟の前的巷子
+  h+='<path d="M-400 600H1200" stroke="'+ROAD+'" stroke-width="30"/><path d="M390 470V600" stroke="'+ROAD+'" stroke-width="16"/>';
+  h+='<text x="160" y="606" font-size="15" fill="#8A7A70" text-anchor="middle">民族路</text>';
+  // 門
+  h+='<path d="M360 590V556M420 590V556" stroke="#B8302A" stroke-width="5"/><path d="M352 556H428L420 546H360Z" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="1.6"/>';
+  // 廟：四座殿一座接一座
+  h+='<rect x="290" y="110" width="200" height="370" fill="'+PLAZA+'" stroke="'+WALL2+'" stroke-width="2"/>';
+  [[420,'三川殿'],[330,'拝殿'],[240,'正殿'],[150,'後殿']].forEach(function(q){h+='<rect x="305" y="'+(q[0]-26)+'" width="170" height="44" rx="3" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="2"/><path d="M305 '+(q[0]-4)+'H475" stroke="'+ROOF2+'" stroke-width="2"/><text x="390" y="'+(q[0]+3)+'" font-size="15" fill="#F4EEE0" text-anchor="middle">'+q[1]+'</text>'});
+  h+='<g id="deco"></g>';
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('祀典大天后宮',575,226,18,'#6C2024');
+  h+=T('中西区',575,246,14,'#8A7A70');
+  h+=T('イメージ図です（実際の縮尺ではありません）',575,272,13,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+40)+'" cy="'+(s.y-30)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+40)+'" y="'+(s.y-25.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+40)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){
+  var lab=function(t){return '<text x="390" y="90" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  // ふだん：三三兩兩お参り
+  var q=lab('ふだんは媽祖にお参り')+person(370,470,.9,'#4A86B8')+person(410,472,.9,'#E8A040',{old:1});
+  // 行列の日：神輿從廟スタート，走過巷子（2024 年，示意）
+  var p=lab('お祭りで神輿が出発')+sedan(330,505,1)+sedan(450,505,1)+sedan(390,560,.9);
+  [300,320,460,480,350,430].forEach(function(x,k){p+=person(x,k<4?545:470,.8,['#DB2E27','#E8A040','#3A6A8A'][k%3])});
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'</g><g id="now">'+q+'</g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[105,30,570,570],kick:'媽祖ミッション',h:'府城の大きな媽祖廟',
+   html:'<p>中西区の<b>祀典大天后宮</b>は、海の女神<b><ruby>媽祖<rt>まそ</rt></ruby></b>のために台湾で初めて政府が建てた廟だよ。大媽祖廟とも呼ばれる史跡なんだ。<b><ruby>祀典<rt>してん</rt></ruby></b>は、役人が決まった時にお参りする廟に選ばれたという意味だよ。</p><p class="task">ボランティアのおじさんと廟の前から正殿へ。お祭りの日、媽祖のおみこしはどこへ行くのかな？ステージをクリアするたびにスタンプが1つもらえるよ！</p>',
+   after:'<p class="note">お参りのじゃまにならないように小声で話そう。地図の右上で<b>ふだん</b>と<b>行列の日</b>を切り替えてみよう。行列の絵は2024年のイメージだよ。<br>おうちの方へ：開門時間と撮影の可否は、事前に廟にご確認ください。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・廟の前',h:'王府が媽祖廟に変身',
+   html:'<p>「ここは昔、<b>王の屋敷</b>だったんだよ」とおじさんが小声で教えてくれたよ。「明の時代の<b>寧靖王</b>が住んでいたんだ」</p><p>清の時代の初めに台湾を攻め取った<b>施琅</b>は、王の屋敷を媽祖廟に変えたいと皇帝に手紙を書いたんだ。</p><p class="note">おうちの方へ：王府の改築と台湾初の官立媽祖廟については観光署、台南旅遊網、ウィキペディア「祀典大天后宮」を参照。改築年は1683年と1684年の説があり、鄭氏時代にすでに天妃宮があったとする研究者もいるため、清の初めとしました。手紙の形や文面は創作です。</p>',
+   task:'施琅の手紙は巻いてあるよ。右にある赤い木の<b>軸</b>を押さえて左へ引き、手紙を広げよう。縦書きの字は右の列から読むよ。',game:'scroll',stamp:['scroll','王府から廟へ'],
+   win:'手紙が開いた！王の屋敷が媽祖廟に生まれ変わったよ。今の大天后宮だね。',
+   why:['どうして王の屋敷が媽祖廟になったの？','明の<b>寧靖王</b>が住んだ屋敷を、清の初めに<b>施琅</b>が媽祖廟に変えたいと皇帝に願い出たんだ。観光署によると、台湾の人々は媽祖を深く信じていたよ。施琅はこの廟があればみんなが安心して、清の支配を受け入れてくれると考えたんだって。'],
+   q:{t:'大天后宮がある場所に、昔住んでいたのはだれ？',o:['寧靖王の屋敷','施琅の家','漁師の家'],a:0,hint:'おじさんが最初に話していたね。だれの屋敷だったかな？',
+      e:'正解！明の<b>寧靖王</b>の屋敷だったよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・殿を一つずつ',h:'4つの殿と古い石碑',
+   html:'<p>おじさんが「大天后宮には手前から<b>三川殿</b>、拝殿、正殿、後殿と4つのお堂が並んでいるよ。この造りを<b>四進</b>というんだ」と教えてくれたよ。</p><p>観光署によると、拝殿の両側の壁には石碑が2枚はめこまれているよ。一つは<b>施琅</b>が建てた<b>平台紀略碑</b>。新聞によると、どちらも台湾と澎湖でとても古い石碑で、2026年に古物に指定されたんだ。</p><p class="note">おうちの方へ：配置は観光署とウィキペディアを参照。観光署は拝殿の石碑を施琅が1685年に建てた、台湾に現存する最古の清代の碑としています。2026年7月の自由時報と聯合報は2枚を台湾・澎湖で2番目と3番目に古い碑と報じており、順位は省きました。透ける仕掛けはゲーム用です。</p>',
+   task:'手前のお堂がじゃまで奥が見えないね。いちばん前のお堂を<b>長押し</b>すると、透けて次のお堂が見えるよ。一つずつ奥を見てみよう。',game:'halls',stamp:['hall','4つの殿'],
+   win:'三川殿、拝殿、正殿、後殿。4つのお堂が奥へと並ぶ、これが<b>四進</b>だよ。',
+   why:['どうして四進というの？','「進」は奥に進むということ。大天后宮では、<b>三川殿</b>、拝殿、正殿、後殿と4つのお堂を通って奥へ進むから、四進というよ。'],
+   q:{t:'三川殿、拝殿、正殿、後殿が並ぶ造りを何という？',o:['三川','四進','二つの回廊'],a:1,hint:'お堂は全部でいくつ？おじさんは何進と言っていたかな？',
+      e:'正解！4つのお堂が並ぶので<b>四進</b>だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・正殿',h:'焼けた扁額をもう一度',
+   html:'<p>正殿の真ん中にまつられているのは<b>媽祖</b>だよ。左右の神像を置く小部屋には、片方に<b>水仙尊王</b>、もう片方に四海龍王がいるという説があるんだ。</p><p>見上げると、はりにたくさんの<b><ruby>扁額<rt>へんがく</rt></ruby></b>がかかっているよ。一説では、清の皇帝から贈られたものは嘉慶年間の大火で焼けてしまい、今あるものの多くは元の姿を写した<b><ruby>複製<rt>ふくせい</rt></ruby></b>なんだって。</p><p class="note">おうちの方へ：左右の神像、嘉慶年間の火災と複製の話はウィキペディア「祀典大天后宮」のみで確認できたため一説としました。「海国安瀾」はそこに挙げられた焼失した御額の一つです。色と見本は創作です。著名人からの多数の寄贈については観光署を参照。</p>',
+   task:'新しい扁額はまだ作りかけ。右の<b>見本</b>を見て、枠、地、文字をタップし、同じ色にしよう。',game:'copy',stamp:['plaque','扁額の復元'],
+   win:'枠も地も文字も見本と同じになったね。元のものをそっくりに作るのが<b>複製</b>だよ。',
+   why:['どうして媽祖廟にほかの神さまもいるの？','一説では、正殿の横の<b>水仙尊王</b>の像は、台南の水仙宮が取りこわされたときに運ばれてきたんだって。でも、それより前からここに水仙尊王をまつっていたという話もあるよ。'],
+   q:{t:'一説では、正殿の媽祖の左右にいる神さまはだれ？',o:['土地の神さまと縁結びの神さま','関羽と孔子','水仙尊王と四海龍王'],a:2,hint:'最初の段落を読もう。媽祖の両側にいるのはだれかな？',
+      e:'正解！<b>水仙尊王</b>と四海龍王という説があるよ。'}},
+  {cam:[0,0,300,225],era:'past',kick:'ステージ4・媽祖の行列',h:'6年ぶりの媽祖の行列',
+   html:'<p>「2024年9月、台南の旧市街で媽祖を迎えるお祭りがあったよ。ニュースによると6年ぶりだったんだ」とおじさん。</p><p>媽祖は<b><ruby>神輿<rt>みこし</rt></ruby></b>に乗って町の廟を訪ねる<b>巡行</b>に出るよ。事前の報道では神輿が約50基、芸を見せる<b><ruby>陣頭<rt>じんとう</rt></ruby></b>が約100組。初日は大天后宮を出発して、大きな<b>民族路の門</b>と中山路の<b>開隆宮</b>を通り、大天后宮に戻る予定だったよ。</p><p class="note">おうちの方へ：中央社とYam天空新聞（2024年9月25日）が報じた台南400の迎媽祖は、9月28・29日に6年ぶりの開催。神輿約50基、陣頭約100組、初日43か所、翌日30か所の廟を訪ねるという数字は事前の予定です。道順や小さな廟の位置と数はゲーム用です。</p>',
+   task:'大天后宮の前の<b>神輿</b>を押さえて、道を1マスずつ進もう。民族路の門と開隆宮を通り、小さな廟に5か所以上寄ってから大天后宮に戻ろう。',game:'route',stamp:['sedan','廟に到着'],
+   win:'神輿が大天后宮に帰ってきたよ！報道によると、2024年は初日に43か所、翌日も30か所の廟を訪ねる予定だったんだ。',
+   why:['いくつの廟を訪ねるの？','2024年の事前のニュースでは、初日に43か所、翌日に30か所の予定だったよ。神輿で一つずつ訪ねるから2日かかるんだね。'],
+   q:{t:'台南の旧市街で媽祖を迎える行列は毎年あるの？',o:['毎年ある','2024年は6年ぶりだった','100年に1回だけ'],a:1,hint:'おじさんは最初に何年ぶりだと言っていたかな？',
+      e:'正解！ニュースによると2024年の行列は6年ぶりだったよ。'}},
+  {cam:[105,30,570,570],kick:'ミッションクリア',h:'祀典大天后宮',
+   html:'<p>施琅の手紙を広げ、王の屋敷が媽祖廟になる様子を見たね。お堂を長押しして四進や平台紀略碑を見て、扁額を複製し、神輿で廟に帰ってきたよ。今度中西区に行ったら、大天后宮にそっと入ってみよう。</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體文字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 地色]：圖會自動縮放到圓的中間 ---------- */
+var W_BG='#F4EEE0',W_SKY='#EEF0EA';
+var WORDS={
+  '媽祖':['大天后宮の正殿の真ん中にいる女神さまだよ。たくさんの人がお参りに来るよ。','<rect x="-40" y="-10" width="80" height="60" fill="#B8302A"/><path d="M-22 40Q-24 -2 0 -6Q24 -2 22 40Z" fill="'+GOLD+'"/><circle cy="-16" r="13" fill="#E8C890"/><path d="M-14 -28H14L10 -36H-10Z" fill="'+GOLD+'" stroke="#8A5A20"/>',W_BG],
+  '寧靖王':['明の王族で、名前は朱術桂。今の大天后宮はこの人の屋敷だったよ。',person(0,40,2,'#6C2024')+'<path d="M-12 -46H12L8 -56H-8Z" fill="'+GOLD+'"/>',W_BG],
+  '王の屋敷':['王が暮らす大きな家のこと。大天后宮は昔、寧靖王の屋敷だったよ。',mansion(0,40,120,50),W_SKY],
+  '施琅':['清の水軍を率いた提督だよ。台湾を攻め取った後、王の屋敷を媽祖廟に変えたいと皇帝に願い出たよ。',person(0,40,2,'#3A5A8A')+'<path d="M-50 40Q-30 30 -10 40" stroke="#4E9ED0" stroke-width="4" fill="none"/>',W_SKY],
+  '三川殿':['大天后宮のいちばん手前にある、最初のお堂だよ。',hall(0,40,140,50),W_BG],
+  '四進':['4つのお堂が奥へと並ぶ造りだよ。大天后宮では三川殿、拝殿、正殿、後殿の順に並んでいるよ。',[0,1,2,3].map(function(k){return '<rect x="-34" y="'+(-56+k*30)+'" width="68" height="22" rx="3" fill="'+ROOF+'" stroke="'+ROOF2+'"/><text x="0" y="'+(-40+k*30)+'" font-size="13" fill="#fff" text-anchor="middle">'+['後殿','正殿','拝殿','三川殿'][k]+'</text>'}).join(''),W_BG],
+  '平台紀略碑':['施琅が建て、拝殿の壁にはめこまれた石碑だよ。2026年に古物に指定されたよ。','<rect x="-80" y="-50" width="160" height="100" fill="'+WALL+'"/>'+stele(0,40,2.6),W_BG],
+  '扁額':['廟の高いところにかける、お祝いの言葉などを書いた大きな板。大天后宮にはいろいろな人が贈った扁額があるよ。',plaque(0,0,150,52,GOLD,'#2A2020','#fff','海國安瀾'),W_BG],
+  '複製':['元のものとそっくりに、もう一つ作ることだよ。','<g opacity=".45">'+plaque(-30,-14,110,38,GOLD,'#2A2020','#fff','')+'</g>'+plaque(30,18,110,38,GOLD,'#2A2020','#fff','')+'<path d="M-2 -6L18 4" stroke="#DB2E27" stroke-width="3"/>',W_BG],
+  '水仙尊王':['一説では、正殿の横にある神像はもともと台南の水仙宮のものだったんだって。','<rect x="-46" y="-50" width="92" height="96" rx="6" fill="#6A1A12"/><path d="M-20 40Q-22 0 0 -4Q22 0 20 40Z" fill="#4A6A8A"/><circle cy="-14" r="12" fill="#E8C890"/>',W_BG],
+  '祀典':['国が決まった時にお祭りをする廟の一覧に入れたことだよ。1720年だったという説もあるよ。',hall(0,40,140,50)+plaque(0,-40,96,34,GOLD,'#2A2020','#fff','祀典'),W_BG],
+  '神輿':['神さまを乗せてかつぐものだよ。迎媽祖では約50基が出る予定と報じられたよ。',sedan(0,40,2.2),W_SKY],
+  '陣頭':['神輿といっしょに歩きながら芸を見せる人たちだよ。約100組が参加する予定と報じられたよ。',person(-50,40,1.4,'#DB2E27')+person(0,40,1.4,'#E8A040')+person(50,40,1.4,'#3A6A8A')+'<circle cx="0" cy="-30" r="10" fill="none" stroke="'+GOLD+'" stroke-width="3"/>',W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["祀典大天后宮","台南 祀典大天后宮"]],"1":[["祀典大天后宮","台南 祀典大天后宮"]],"4":[["開隆宮","台南 開隆宮"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-matsu';
+var NOTE='おうちの方へ：祀典大天后宮は中西区の祀典武廟や赤崁楼の近くにあります。お参りの邪魔にならないよう静かにし、開門時間や撮影の可否は事前に廟にお問い合わせください。媽祖の行列は毎年ではありません。次回の日程は廟の案内をご覧ください。<br>出典：交通部観光署と台南旅遊網（寧靖王の屋敷と廟の由来）、ウィキペディア「祀典大天后宮」（四進、神々、石碑、扁額）、自由時報と聯合報（2026年7月2日、石碑2基）、中央社とYamニュース（2024年9月25日、6年ぶりの9月28・29日の行列予定）。改築年は1683年と1684年の説があり、清の初めとしました。正殿の左右の神々や扁額の焼失は一つの資料に基づく説です。手紙の文面、扁額の色、通りや小さな廟はイメージです。地図は実際の縮尺とは異なるイメージです。';
+
+
+var GAMES={
+  start:function(area){
+    var art=hall(160,168,190,58)+person(48,168,1,'#4A86B8')+person(276,168,1,'#E8A040',{old:1,dir:-1});
+    setScene(idCard('祀典大天后宮','台湾初の官立の媽祖廟',art,[['三川殿',70,70,104,108],['お参り',262,96,276,126]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：按住木軸往左拖，把捲起來的信攤開（直排的文字從右邊讀），攤開以後王府が媽祖廟に変身 */
+  scroll:function(area,i,l){
+    var R0=262,RMIN=84,rx=R0,hold=false,done=false,moved=0;
+    var COLS=['我是施琅','請皇帝答應','把寧靖王的','王府改成','媽祖廟'];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE0"><rect x="-400" y="172" width="1200" height="60" fill="#C8B898"/>'+
+      '<text x="176" y="22" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">施琅が皇帝に出した手紙（イメージ）</text><g id="pg"></g>'+
+      '<g id="tr" opacity="0"><rect x="-400" y="-100" width="1200" height="400" fill="#F4EEE0"/><rect x="-400" y="172" width="1200" height="60" fill="#C8B898"/>'+
+        '<g id="m0">'+mansion(160,172,170,62)+'<text x="160" y="40" font-size="18" font-weight="900" fill="#5A4E48" text-anchor="middle">寧靖王の屋敷</text></g>'+
+        '<g id="m1" opacity="0">'+hall(160,172,180,62)+person(52,172,1,'#4A86B8')+person(270,172,1,'#E8A040',{dir:-1})+'<text x="160" y="40" font-size="18" font-weight="900" fill="#6C2024" text-anchor="middle">媽祖廟に</text></g></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pg=svg.querySelector('#pg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';
+      // 攤開的紙
+      h+='<rect x="'+f1(rx)+'" y="36" width="'+f1(276-rx)+'" height="116" fill="'+PAPER+'" stroke="#BD9558" stroke-width="1.4"/>';
+      COLS.forEach(function(c,k){var x=250-k*38;if(rx>x-12)return;
+        c.split('').forEach(function(ch,j){h+='<text x="'+x+'" y="'+(58+j*18)+'" font-size="16" font-weight="700" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif">'+ch+'</text>'})});
+      // 右邊固定的木軸、左邊會動的木軸
+      h+='<rect x="272" y="30" width="10" height="128" rx="4" fill="'+WOOD+'" stroke="#5A3A20" stroke-width="1.2"/>';
+      h+='<rect x="'+f1(rx-7)+'" y="30" width="14" height="128" rx="5" fill="#B8302A" stroke="#6A1A12" stroke-width="1.4"/><circle cx="'+f1(rx)+'" cy="28" r="5" fill="'+GOLD+'"/><circle cx="'+f1(rx)+'" cy="160" r="5" fill="'+GOLD+'"/>';
+      if(!done){h+='<circle cx="'+f1(rx)+'" cy="94" r="'+(hold?13:11)+'" fill="#DB2E27" stroke="#fff" stroke-width="2.4"/>';
+        if(!hold)h+='<circle cx="'+f1(rx)+'" cy="94" r="21" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/><path d="M'+f1(rx-30)+' 94H'+f1(rx-46)+'M'+f1(rx-40)+' 88L'+f1(rx-47)+' 94L'+f1(rx-40)+' 100" stroke="#DB2E27" stroke-width="2.4" fill="none" stroke-linecap="round"/>'}
+      pg.innerHTML=h;bar.style.width=(done?100:(R0-rx)/(R0-RMIN)*90)+'%'}
+    draw();
+    function check(){if(done)return;
+      if(rx<=RMIN+6){done=true;rx=RMIN;draw();say(msg,'開いたね！右から「私、施琅は寧靖王の屋敷を媽祖廟に変える許可を皇帝にお願いします」と読むよ。');
+        var tr=svg.querySelector('#tr'),m0=svg.querySelector('#m0'),m1=svg.querySelector('#m1'),t=0;
+        wait(function(){anim(function(dt){t+=dt;var a=Math.min(1,t/.5),b=clamp((t-1)/1.2,0,1);tr.setAttribute('opacity',f1(a));m0.setAttribute('opacity',f1(1-b));m1.setAttribute('opacity',f1(b));
+          if(b>=1){wait(function(){lvDone(area,i,l,msg,'王の屋敷が媽祖廟になったよ！')},400);return false}})},1400);return}
+      if(rx>R0-20)say(msg,'軸を<b>左</b>へ動かすと手紙が開くよ。',1);
+      else say(msg,'まだ字があるよ。赤い軸を<b>左</b>の端まで動かそう。',1)}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(Math.abs(p.x-rx)<26&&p.y>20&&p.y<170){hold=true;draw();return}
+        say(msg,'点線の中の赤い<b>軸</b>を左へ引こう。',1);return}
+      if(t==='move'&&hold){rx=clamp(p.x,RMIN,R0);moved=1;draw();return}
+      if(t==='up'&&hold){hold=false;draw();check()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','左キーで軸を左に動かし、手紙を開く。');
+    svg.addEventListener('keydown',function(e){if(done)return;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();rx=clamp(rx+(e.key==='ArrowLeft'?-14:14),RMIN,R0);moved=1;draw();if(rx<=RMIN+6)check()}});
+    later(function(){if(!done&&!moved)say(msg,'赤い<b>軸</b>をゆっくり左へ引こう。')},8000);
+  },
+
+  /* 第 2 關：從前面看四座殿，按住最前面那一座等它變透明，看到後面那一座；拝殿要先點牆上的石碑 */
+  halls:function(area,i,l){
+    var H=[{n:'三川殿',w:250,y:170,h:52},{n:'拝殿',w:212,y:142,h:44},{n:'正殿',w:176,y:118,h:38},{n:'後殿',w:142,y:96,h:32}];
+    var ST=[{x:74,y:124},{x:246,y:124}],seen=false,ghost=[0,0,0,0],holdT=null,hp=null,prog=0,done=false,tries=0;
+    H.forEach(function(q){q.r=Math.max(10,q.h*.42)});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF0EA"><rect x="-400" y="170" width="1200" height="60" fill="#D8CCAE"/><g id="hg"></g><g id="rg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),hg=svg.querySelector('#hg'),rg=svg.querySelector('#rg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function front(){for(var k=0;k<4;k++)if(!ghost[k])return k;return 4}
+    function draw(){var h='',f=front();
+      for(var k=3;k>=0;k--){var q=H[k];h+=hall(160,q.y,q.w,q.h,{ghost:ghost[k]});
+        if(k===1&&ghost[0])ST.forEach(function(t){h+=stele(t.x,t.y+18,1.2)+(!seen?'<circle cx="'+t.x+'" cy="'+t.y+'" r="21" fill="none" stroke="#fff" stroke-width="2.6" stroke-dasharray="5 3"/>':'')})}
+      // 已經看過的殿：寫上第幾進
+      for(var k=0;k<4;k++)if(ghost[k]){var q=H[k];h+='<text x="160" y="'+(q.y-4)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EEF0EA" stroke-width="4" paint-order="stroke">'+(k+1)+'棟目・'+q.n+'</text>'}
+      if(f<4&&!done&&!holdT&&!(f===1&&!seen)){var q=H[f];h+='<circle cx="160" cy="'+f1(q.y-q.h*.45)+'" r="20" fill="none" stroke="#fff" stroke-width="2.6" stroke-dasharray="5 3"/>'}
+      hg.innerHTML=h;bar.style.width=(done?100:(ghost.reduce(function(a,b){return a+b},0)+(seen?.5:0))/4.5*90)+'%'}
+    function ring(){rg.innerHTML=hp&&holdT?'<circle cx="'+f1(hp.x)+'" cy="'+f1(hp.y)+'" r="18" fill="none" stroke="#fff" stroke-width="6"/><circle cx="'+f1(hp.x)+'" cy="'+f1(hp.y)+'" r="18" fill="none" stroke="#DB2E27" stroke-width="4" stroke-dasharray="'+f1(113*prog)+' 200" transform="rotate(-90 '+f1(hp.x)+' '+f1(hp.y)+')"/>':''}
+    draw();
+    function inHall(k,p){var q=H[k];return Math.abs(p.x-160)<=q.w/2+10&&p.y>=q.y-q.h-q.r-4&&p.y<=q.y+4}
+    var MSG=['<b>三川殿</b>が透けて拝殿が見えた！左右の壁の石碑をタップしよう。','拝殿が透けたよ。奥の正殿に媽祖がいるよ。正殿を長押ししよう。','正殿の奥に後殿が見えたね。長押しして四つ数えよう。'];
+    function complete(k){ghost[k]=1;holdT=null;hp=null;ring();draw();
+      if(k<3){say(msg,MSG[k]);return}
+      done=true;draw();wait(function(){lvDone(area,i,l,msg,'後殿が最後。全部で四つだよ！')},500)}
+    function stop(){if(holdT){holdT();holdT=null}hp=null;prog=0;ring();draw()}
+    drag(svg,function(t,p){if(done)return;var f=front();
+      if(t==='down'){
+        if(f===1&&!seen){var hit=ST.some(function(st){return dist(p,st)<24});
+          if(hit){seen=true;draw();say(msg,'観光署によると、一つは<b>施琅</b>が建てた<b>平台紀略碑</b>だよ。次は拝殿を長押しして奥を見よう。');return}
+          if(inHall(1,p)){say(msg,'まず両側の白い点線の<b>石碑</b>をタップしよう。',1);return}}
+        for(var k=f+1;k<4;k++)if(inHall(k,p)&&!inHall(f,p)){say(msg,'奥は隠れているよ。<b>手前の建物</b>から長押ししよう。',1);return}
+        if(!inHall(f,p)){say(msg,'白い点線の近くにある<b>手前の建物</b>を長押ししよう。',1);return}
+        hp=p;prog=0;tries++;var tt=0;holdT=anim(function(dt){tt+=dt;prog=Math.min(1,tt/.8);ring();if(prog>=1){complete(f);return false}});draw();return}
+      if(t==='move'&&hp&&dist(p,hp)>30){stop();say(msg,'赤い輪が一周するまで<b>動かさず</b>押そう。',1);return}
+      if(t==='up'&&hp){stop();say(msg,'<b>もう少し長く</b>押そう。赤い輪が一周したら離してね。',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで手前の建物を透明にする。Sキーで石碑を見る。');
+    svg.addEventListener('keydown',function(e){if(done)return;var f=front();
+      if(e.key==='s'||e.key==='S'){if(f===1&&!seen){e.preventDefault();seen=true;draw();say(msg,'観光署によると、壁の石碑の一つは<b>施琅</b>が建てた<b>平台紀略碑</b>だよ。')}return}
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();if(f===1&&!seen){say(msg,'まずSキーで壁の石碑を見よう。',1);return}complete(f)}});
+    later(function(){if(!tries)say(msg,'赤い輪が一周するまで一番手前の建物を<b>長押し</b>しよう。')},8000);
+  },
+
+  /* 第 3 關：正殿抬頭看匾，照右邊見本小卡的樣子，按三個按鈕換枠、地、文字的顏色，做出一模一樣的複製匾 */
+  copy:function(area,i,l){
+    var B=[['#8A5A3A','木の色'],['#D8A040','金色'],['#3A6A8A','青']],F=[['#B8302A','赤'],['#2A2020','黒'],['#3A6A8A','青']],TX=[['#F4EEE0','白'],['#D8A040','金色'],['#2A2020','黒']];
+    var GOAL=[1,1,1],cur=[2,0,2],done=false,taps=0;
+    var PARTS=[{n:'枠',x:100,y:102,L:B},{n:'地',x:160,y:102,L:F},{n:'文字',x:220,y:102,L:TX}];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#7A2A1E"><rect x="-400" y="172" width="1200" height="60" fill="#5A3A2A"/>'+
+      // 樑
+      '<rect x="-400" y="4" width="1200" height="8" fill="#5A2A1A"/>'+
+      // 左右兩邊的龕
+      [62,258].map(function(x){return '<rect x="'+(x-22)+'" y="124" width="44" height="48" rx="6" fill="#4A1A10" stroke="'+GOLD+'" stroke-width="1.6"/><path d="M'+(x-10)+' 172Q'+(x-11)+' 150 '+x+' 148Q'+(x+11)+' 150 '+(x+10)+' 172Z" fill="#4A6A8A"/><circle cx="'+x+'" cy="142" r="6" fill="#E8C890"/>'}).join('')+
+      // 中間：媽祖（示意）和供桌
+      '<path d="M140 172Q138 140 160 136Q182 140 180 172Z" fill="'+GOLD+'"/><circle cx="160" cy="128" r="9" fill="#E8C890"/><path d="M150 120H170L166 113H154Z" fill="'+GOLD+'" stroke="#8A5A20"/>'+
+      '<rect x="120" y="164" width="80" height="8" fill="'+WOOD+'"/>'+
+      // 見本小卡
+      '<text x="268" y="22" font-size="13" font-weight="700" fill="#F4EEE0" text-anchor="middle">見本</text>'+plaque(268,46,80,34,B[GOAL[0]][0],F[GOAL[1]][0],TX[GOAL[2]][0],'海國安瀾')+
+      '<g id="pq"></g><g id="bt"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pq=svg.querySelector('#pq'),bt=svg.querySelector('#bt');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function ok(k){return cur[k]===GOAL[k]}
+    function draw(){var n=0;[0,1,2].forEach(function(k){if(ok(k))n++});
+      pq.innerHTML=plaque(122,46,170,54,B[cur[0]][0],F[cur[1]][0],TX[cur[2]][0],'海國安瀾');
+      var h='';if(!done)PARTS.forEach(function(q,k){var c=q.L[cur[k]][0];
+        h+='<circle cx="'+q.x+'" cy="'+q.y+'" r="18" fill="#FFF8EC" stroke="'+(ok(k)?'#3F6B2E':'#BD9558')+'" stroke-width="2.4"/><circle cx="'+q.x+'" cy="'+(q.y-5)+'" r="7" fill="'+c+'" stroke="#3A2E28" stroke-width="1"/><text x="'+q.x+'" y="'+(q.y+13)+'" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">'+q.n+'</text>'+
+          (ok(k)?'<path d="M'+(q.x+12)+' '+(q.y-18)+'l4 4l8 -9" stroke="#3F6B2E" stroke-width="3" fill="none"/>':'')});
+      bt.innerHTML=h;bar.style.width=(done?100:n/3*90)+'%'}
+    draw();
+    function press(k){if(done)return;taps++;cur[k]=(cur[k]+1)%3;draw();var q=PARTS[k];
+      if(ok(0)&&ok(1)&&ok(2)){done=true;draw();wait(function(){lvDone(area,i,l,msg,'見本と同じになったよ！')},500);return}
+      if(ok(k))say(msg,q.n+'は正解！'+q.L[cur[k]][1]+'だね。ほかの部分も見よう。');
+      else say(msg,q.n+'を'+q.L[cur[k]][1]+'にしたよ。見本の'+q.n+'は何色？もう一度タップしてね。',1)}
+    drag(svg,function(t,p){if(done||t!=='down')return;var k=-1,bd=26;PARTS.forEach(function(q,m){var d=dist(p,q);if(d<bd){bd=d;k=m}});
+      if(k>=0){press(k);return}
+      if(Math.abs(p.x-122)<90&&p.y>14&&p.y<78){say(msg,'扁額は高すぎるよ。下の<b>丸</b>を押して枠、地、文字の色を替えよう。',1);return}
+      say(msg,'<b>枠</b>、<b>地</b>、<b>文字</b>を押して色を替え、右上の見本と比べよう。',1)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','見本に合わせよう。1で枠、2で地、3で文字の色を変える。金の枠と文字、黒い地だよ。');
+    svg.addEventListener('keydown',function(e){var n='123'.indexOf(e.key);if(n>=0){e.preventDefault();press(n)}});
+    later(function(){if(!taps)say(msg,'まず<b>枠</b>の丸を押そう。枠は何色になるかな？')},8000);
+  },
+
+  /* 第 4 關：按住神輿沿著街道一格一格拖，經過門和開隆宮、沿路拜訪小廟，再回到媽祖廟 */
+  route:function(area,i,l){
+    var XS=[50,105,160,215,270],YS=[40,98,156],N=[];
+    YS.forEach(function(y,r){XS.forEach(function(x,c){N.push({x:x,y:y,r:r,c:c})})});
+    var HOME=6,GATE=11,KL=4,SMALL=[0,2,7,8,10,13,14],path=[HOME],hold=false,done=false,moved=0,needLit=5;
+    function adj(a,b){return Math.abs(N[a].r-N[b].r)+Math.abs(N[a].c-N[b].c)===1}
+    function lit(){return SMALL.filter(function(k){return path.indexOf(k)>=0}).length}
+    var roads='';N.forEach(function(a,k){N.forEach(function(b,m){if(m>k&&adj(k,m))roads+='<path d="M'+a.x+' '+a.y+'L'+b.x+' '+b.y+'" stroke="'+ROAD+'" stroke-width="14" stroke-linecap="round"/>'})});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E4D8BC"><rect x="-400" y="182" width="1200" height="60" fill="#E4D8BC"/>'+roads+
+      '<text x="160" y="178" font-size="13" font-weight="700" fill="#8A7A70" text-anchor="middle">民族路</text>'+
+      '<text x="292" y="98" font-size="13" font-weight="700" fill="#8A7A70" text-anchor="middle" transform="rotate(90 292 98)">中山路</text>'+
+      '<g id="mg"></g><g id="pg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),mg=svg.querySelector('#mg'),pgE=svg.querySelector('#pg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function mini(x,y,on){return '<g transform="translate('+x+' '+y+')">'+(on?'<circle r="15" fill="'+GOLD+'" opacity=".5"/>':'')+'<rect x="-8" y="-4" width="16" height="10" fill="'+(on?WALL:'#B8AFA0')+'" stroke="'+(on?WALL2:'#8A8070')+'" stroke-width="1.2"/><path d="M-11 -4L-6 -10H6L11 -4Z" fill="'+(on?ROOF:'#9A9488')+'"/></g>'}
+    function draw(){var h='';
+      SMALL.forEach(function(k){h+=mini(N[k].x,N[k].y,path.indexOf(k)>=0)});
+      var g=N[GATE];h+='<g transform="translate('+g.x+' '+g.y+')"><path d="M-12 8V-8M12 8V-8" stroke="#B8302A" stroke-width="3"/><path d="M-16 -8H16L12 -14H-12Z" fill="'+ROOF+'"/>'+(path.indexOf(GATE)>=0?'<circle r="17" fill="none" stroke="'+GOLD+'" stroke-width="3"/>':'')+'</g><text x="'+g.x+'" y="'+(g.y-18)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#E4D8BC" stroke-width="3" paint-order="stroke">門</text>';
+      var kl=N[KL];h+='<g transform="translate('+kl.x+' '+kl.y+') scale(1.3)">'+mini(0,0,path.indexOf(KL)>=0)+'</g><text x="'+(kl.x-4)+'" y="'+(kl.y+26)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#E4D8BC" stroke-width="3" paint-order="stroke">開隆宮</text>';
+      var hm=N[HOME];h+='<g transform="translate('+hm.x+' '+(hm.y-2)+')"><rect x="-14" y="-6" width="28" height="14" fill="'+WALL+'" stroke="'+WALL2+'" stroke-width="1.4"/><path d="M-19 -6L-12 -14H12L19 -6Z" fill="'+ROOF+'" stroke="'+ROOF2+'"/></g><text x="'+hm.x+'" y="'+(hm.y-20)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#E4D8BC" stroke-width="3" paint-order="stroke">媽祖廟</text>';
+      mg.innerHTML=h;
+      var d='M'+path.map(function(k){return N[k].x+' '+N[k].y}).join('L');
+      var c=N[path[path.length-1]];
+      pgE.innerHTML='<path d="'+d+'" stroke="#DB2E27" stroke-width="4" fill="none" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round"/>'+sedan(c.x,c.y+12,.42)+
+        (!done&&!hold?'<circle cx="'+c.x+'" cy="'+c.y+'" r="21" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>':'');
+      var n=Math.min(lit(),needLit)+(path.indexOf(GATE)>=0?1:0)+(path.indexOf(KL)>=0?1:0);bar.style.width=(done?100:n/(needLit+2)*90)+'%'}
+    draw();
+    function step(k){var cur=path[path.length-1];if(!adj(cur,k))return;
+      if(path.length>1&&k===path[path.length-2]){path.pop();moved=1;draw();return}
+      if(k===HOME&&path.length>1){path.push(k);draw();
+        var g=path.indexOf(GATE)>=0,kk=path.indexOf(KL)>=0,n=lit();
+        if(g&&kk&&n>=needLit){done=true;hold=false;draw();wait(function(){lvDone(area,i,l,msg,'大天后宮に帰ったよ！小さな廟を '+n+' か所訪ねたよ。')},500);return}
+        path.pop();draw();
+        say(msg,!g?'戻る前に<b>民族路の門</b>を通ろう。':!kk?'戻る前に中山路の<b>開隆宮</b>に寄ろう。':'小さな廟に寄ったのはまだ '+n+' か所。遠回りして<b>5か所以上</b>寄ろう。',1);return}
+      if(path.indexOf(k)>=0){say(msg,'そこは通ったよ。別の道を行こう。',1);return}
+      path.push(k);moved=1;draw();
+      if(k===GATE)say(msg,'<b>民族路の門</b>を通ったよ！');
+      else if(k===KL)say(msg,'中山路の<b>開隆宮</b>に着いたよ！');
+      else if(SMALL.indexOf(k)>=0)say(msg,'小さな廟に寄ったよ。これで '+lit()+' か所だね。')}
+    drag(svg,function(t,p){if(done)return;var c=N[path[path.length-1]];
+      if(t==='down'){if(dist(p,c)<28){hold=true;draw();return}
+        say(msg,'赤い点線の<b>神輿</b>を道に沿って動かそう。',1);return}
+      if(t==='move'&&hold){var best=-1,bd=26;N.forEach(function(q,k){if(!adj(path[path.length-1],k))return;var d=dist(p,q);if(d<bd){bd=d;best=k}});if(best>=0)step(best);return}
+      if(t==='up'&&hold){hold=false;draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','矢印キーで神輿を通りに沿って一つ進める。');
+    svg.addEventListener('keydown',function(e){if(done)return;var m={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(!m)return;e.preventDefault();
+      var c=N[path[path.length-1]],r=c.r+m[0],cc=c.c+m[1];if(r<0||r>2||cc<0||cc>4)return;step(r*5+cc)});
+    later(function(){if(!moved)say(msg,'まず<b>神輿</b>を下の<b>民族路の門</b>まで運ぼう。')},8000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星の実ミッション · 楠西</title>
+<meta name="description" content="農家の人と楠西のスターフルーツ街道へ。星の形に切り、虫とり箱をつるして袋かけ。落ちた実を拾い、毎日の見回りや出荷前の検査をしよう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/starfruit.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/starfruit.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/starfruit.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/starfruit.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/starfruit.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/starfruit.html">
+<meta property="og:title" content="星の実ミッション · 楠西">
+<meta property="og:description" content="農家の人と楠西のスターフルーツ街道へ。星の形に切り、虫とり箱をつるして袋かけ。落ちた実を拾い、毎日の見回りや出荷前の検査をしよう。">
+<meta property="og:image" content="https://tainanyo.tw/img/starfruit.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="星の実ミッション · 楠西">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"星の実ミッション","url":"https://tainanyo.tw/ja/starfruit.html","description":"農家の人と楠西のスターフルーツ街道へ。星の形に切り、虫とり箱をつるして袋かけ。落ちた実を拾い、毎日の見回りや出荷前の検査をしよう。","inLanguage":"ja","image":"https://tainanyo.tw/img/starfruit.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/starfruit.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"楠西（臺南市楠西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"楠西區"},"geo":{"@type":"GeoCoordinates","latitude":23.1736,"longitude":120.4857}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>星の実ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="楠西のイラスト地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="実の季節と花の季節を切り替える"><button type="button" data-era="now" aria-pressed="true">実の季節</button><button type="button" data-era="past" aria-pressed="false">花の季節</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var GRASS='#CFE0A8',LEAF='#5E9A48',LEAF2='#4A7E3A',SOIL='#C8A878';
+var YEL='#F4CC3E',YEL2='#C89A1E',GRN='#9CC452',GRN2='#6E9A30';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 橫躺的スターフルーツ（從旁邊看，看得到 3 條かど）：x,y 是中心，c 是顏色
+function sfruit(x,y,s,c,rot){c=c||YEL;var d=c===YEL?YEL2:GRN2;
+  return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+(rot||0)+') scale('+f1(s||1)+')"><path d="M-32 0Q-28 -15 -8 -15Q16 -16 30 -6Q35 0 30 6Q16 16 -8 15Q-28 15 -32 0Z" fill="'+c+'" stroke="'+d+'" stroke-width="1.6"/>'+
+    '<path d="M-30 0Q0 -2 32 0M-27 -8Q0 -13 30 -4M-27 8Q0 13 30 4" stroke="'+d+'" stroke-width="1.4" fill="none" opacity=".8"/><path d="M-32 0H-38" stroke="#7A5A30" stroke-width="2.4" stroke-linecap="round"/></g>'}
+// 切開的一片：五個角的星星
+function star(x,y,r,c){var p='';for(var k=0;k<10;k++){var a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.5:r;p+=(k?'L':'M')+f1(x+Math.cos(a)*rr)+' '+f1(y+Math.sin(a)*rr)}
+  return '<path d="'+p+'Z" fill="'+(c||'#F8DC60')+'" stroke="'+YEL2+'" stroke-width="1.6" stroke-linejoin="round"/><path d="'+p.replace(/[\d.]+ [\d.]+/g,function(m){var q=m.split(' ');return f1(x+(q[0]-x)*.7)+' '+f1(y+(q[1]-y)*.7)})+'Z" fill="none" stroke="#FBEBA0" stroke-width="1.2"/>'+
+    '<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(r*.12)+'" fill="#E8B830"/>'}
+// 從上面看的スターフルーツ樹（果園）
+function treeTop(x,y,r,bags){var h='<circle cx="'+f1(x+3)+'" cy="'+f1(y+4)+'" r="'+r+'" fill="#000" opacity=".12"/><circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+r+'" fill="'+LEAF+'"/><circle cx="'+f1(x-r*.3)+'" cy="'+f1(y-r*.3)+'" r="'+f1(r*.55)+'" fill="#6EAA56"/>';
+  if(bags)for(var k=0;k<4;k++){var a=k*1.6+.4;h+='<rect x="'+f1(x+Math.cos(a)*r*.55-3)+'" y="'+f1(y+Math.sin(a)*r*.55-4)+'" width="6" height="8" rx="1.5" fill="#FFFDF4" stroke="#C8BFA8" stroke-width=".6"/>'}
+  return h}
+// 從旁邊看的スターフルーツ樹（地圖用）：bags＝掛著白色紙袋，flowers＝開著小花
+function treeSide(x,y,s,mode){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M0 0V-14" stroke="#7A5A3A" stroke-width="4"/><ellipse cy="-24" rx="20" ry="14" fill="'+LEAF+'"/><ellipse cx="-6" cy="-28" rx="10" ry="7" fill="#6EAA56"/>';
+  if(mode==='bag')h+='<rect x="-12" y="-20" width="5" height="7" rx="1" fill="#FFFDF4"/><rect x="4" y="-18" width="5" height="7" rx="1" fill="#FFFDF4"/><rect x="-3" y="-30" width="5" height="7" rx="1" fill="#FFFDF4"/>';
+  if(mode==='flower')h+='<circle cx="-10" cy="-20" r="2" fill="#E87AA0"/><circle cx="6" cy="-17" r="2" fill="#E87AA0"/><circle cx="1" cy="-31" r="2" fill="#E87AA0"/><circle cx="12" cy="-27" r="2" fill="#E87AA0"/>';
+  return h+'</g>'}
+// 紙袋（套在スターフルーツ外面）
+function bag(x,y,w,h){return '<path d="M'+f1(x-w/2)+' '+f1(y)+'H'+f1(x+w/2)+'L'+f1(x+w/2-2)+' '+f1(y+h)+'H'+f1(x-w/2+2)+'Z" fill="#FFFDF4" stroke="#BFB49A" stroke-width="1.4"/><path d="M'+f1(x-w/2+5)+' '+f1(y+8)+'V'+f1(y+h-6)+'" stroke="#E8E0CC" stroke-width="1.4"/>'}
+// 小蛾
+function moth(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M0 0L-9 -6Q-11 2 -2 3ZM0 0L9 -6Q11 2 2 3Z" fill="#8A6A4E" stroke="#5A4232" stroke-width=".8"/><ellipse rx="1.6" ry="4" fill="#4A3424"/></g>'}
+// 虫とり箱（掛著的小箱）
+function trap(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M0 -14V-8" stroke="#5A4E48" stroke-width="1.4"/><path d="M-9 -8H9L7 8H-7Z" fill="#F2E8A8" stroke="#A8984E" stroke-width="1.4"/><path d="M-11 -8H11" stroke="#C8B860" stroke-width="3" stroke-linecap="round"/><circle cy="1" r="2.4" fill="#5A4232"/></g>'}
+// 從旁邊看的人
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hat?'<path d="M-15 -42L0 -52L15 -42Z" fill="#E8D8A8" stroke="#B8A070" stroke-width="1"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  return h+'</g>'}
+var ICON={
+  star:'<path d="M0 -11L3 -4L10.5 -3.5L4.8 1.5L6.5 9L0 5L-6.5 9L-4.8 1.5L-10.5 -3.5L-3 -4Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  trap:'<path d="M0 -12V-6" stroke="#fff" stroke-width="2"/><path d="M-8 -6H8L6 8H-6Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cy="1" r="2" fill="#fff"/>',
+  bag:'<path d="M-7 -8H7L6 10H-6Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-4 -8L0 -12L4 -8" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  bucket:'<path d="M-9 -4H9L7 10H-7Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="-3" cy="-8" r="3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="4" cy="-9" r="2.6" fill="none" stroke="#fff" stroke-width="1.8"/>',
+  basket:'<path d="M-11 -2H11L8 10H-8Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-7 -2Q0 -14 7 -2" fill="none" stroke="#fff" stroke-width="2"/><path d="M-5 3H5" stroke="#fff" stroke-width="1.6"/>',
+  check:'<circle cx="-2" cy="-2" r="7" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M3 3L10 10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M-5 -2L-2 1L2 -5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2F4E6" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="168" width="1200" height="60" fill="'+GRASS+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F2F4E6" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#F2F4E6" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="185" font-size="14" font-weight="700" fill="#4A6A2E" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：楠西灣丘里一帶。188 縣道（スターフルーツ路）從西邊的楠西街上，彎彎曲曲往東邊山上的梅嶺；路兩旁都是スターフルーツ園。
+// 「実の季節」スターフルーツ樹掛著白色紙袋（地圖一開始的樣子）；「花の季節」10 月，樹上開著小花
+var STOPS=[{lv:1,n:'果物の道',x:380,y:300,k:'road'},{lv:2,n:'虫とり箱',x:230,y:170,k:'trap'},{lv:3,n:'袋かけ',x:560,y:160,k:'bag'},{lv:4,n:'実拾い',x:640,y:340,k:'fall'},{lv:5,n:'収穫',x:470,y:450,k:'pick'},{lv:6,n:'包装場',x:190,y:420,k:'pack'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='road')return t+sfruit(0,0,.9)+'</g>';
+  if(s.k==='trap')return t+treeSide(-12,14,1)+trap(16,-2,1.2)+'</g>';
+  if(s.k==='bag')return t+treeSide(0,16,1.3,'bag')+'</g>';
+  if(s.k==='fall')return t+treeSide(-8,10,1)+sfruit(14,10,.35,'#C8A040',20)+sfruit(-22,12,.35,'#B89038',-30)+sfruit(4,14,.3,'#C8A040',70)+'</g>';
+  if(s.k==='pick')return t+'<path d="M-20 0H20L15 16H-15Z" fill="#C8955A" stroke="#8A6A3A" stroke-width="1.5"/>'+sfruit(-7,-2,.4)+sfruit(8,-3,.4,YEL,-20)+'</g>';
+  return t+'<rect x="-28" y="-14" width="56" height="28" rx="3" fill="#E8DCC0" stroke="#A89470" stroke-width="2"/><path d="M-32 -14L0 -28L32 -14Z" fill="#B8664A"/><rect x="-10" y="0" width="20" height="14" fill="#8A6A4A"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+GRASS+'"/>';
+  // 東邊是山（往梅嶺），西邊是楠西街上
+  h+='<path d="M560 -300Q700 -100 860 -60Q1000 -40 1200 -120V-300Z" fill="#A8C888"/><path d="M700 -300Q820 -150 1200 -200V-300Z" fill="#8AB070"/>';
+  h+='<path d="M780 -300Q760 200 900 900H1200V-300Z" fill="#B8D498"/><path d="M880 -300Q860 300 1000 900H1200V-300Z" fill="#9CC080"/>';
+  h+='<g id="trees"></g>';
+  // 188 縣道（スターフルーツ路）
+  h+='<path d="M-400 380Q0 360 120 330Q300 280 420 300Q560 320 660 250Q760 180 900 120Q1050 60 1200 40" stroke="#F4EEDC" stroke-width="24" fill="none" stroke-linecap="round"/>';
+  h+='<path d="M-400 380Q0 360 120 330Q300 280 420 300Q560 320 660 250Q760 180 900 120Q1050 60 1200 40" stroke="#D8CCA8" stroke-width="2" fill="none" stroke-dasharray="10 10"/>';
+  h+='<path d="M380 300Q300 230 230 170Q400 120 560 160Q640 250 640 340Q560 420 470 450Q320 460 190 420" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||GRASS)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('楠西',90,268,30,'#6C2024');
+  h+=T('楠西区・灣丘里',90,290,14,'#8A7A70');
+  h+=T('188 縣道（スターフルーツ路）',520,350,14,'#6A5A3A');
+  h+=T('梅嶺へ向かって',830,180,15,'#4A6A2E');
+  h+='<g transform="translate(760 470)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+=T('イメージ図です（実際の縮尺ではありません）',420,640,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){
+  var r=rnd(37),base='',p='',q='';
+  function free(x,y){var ry=x<420?330-(x-120)*.1:x<660?300-(x-420)*.2:252-(x-660)*.55;if(Math.abs(y-ry)<34)return false;if(Math.abs(x-90)<70&&Math.abs(y-268)<40)return false;if(Math.abs(x-520)<90&&Math.abs(y-346)<22)return false;return STOPS.every(function(s){return Math.abs(s.x-x)>66||Math.abs(s.y-y)>66})}
+  for(var y=40;y<620;y+=62)for(var x=-60;x<800;x+=70){var xx=x+(r()-.5)*16+(y%124?35:0),yy=y+(r()-.5)*12;if(r()<.2||!free(xx,yy))continue;
+    base+=treeSide(xx,yy,.9);p+=treeSide(xx,yy,.9,'flower');q+=treeSide(xx,yy,.9,'bag')}
+  map.querySelector('#trees').innerHTML=base+'<g id="past">'+p+'<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+GRASS+'" stroke-width="4" paint-order="stroke">10月・昼に咲き夜に閉じる花</text></g><g id="now">'+q+'<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+GRASS+'" stroke-width="4" paint-order="stroke">白い紙の服を着た実</text></g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'星の実ミッション',h:'楠西のスターフルーツ街道',
+   html:'<p><b>楠西</b>は、台湾で最も多くの<b>スターフルーツ</b>が栽培されている地域です。2023年時点で、台湾全体のスターフルーツ園のうち、<b>3分の1</b>以上が楠西にあります。</p><p>楠西街から<b>梅嶺</b>方面へ向かう<b>188号線</b>沿いには、両側ともにスターフルーツの果樹園が広がっており、地元の人々はこの道を<b>スターフルーツ路</b>と呼んでいます。この道が通る<b>灣丘里</b>は、「最後のスターフルーツの村」と呼ばれています。</p><p class="task">農家の人とスターフルーツを観察し、虫とり箱をつるして袋をかけ、海外に送る準備をしよう。ステージをクリアするたびにスタンプがもらえるよ！</p>',
+   after:'<p class="note">地図の右上角で<b>結果時／開花時</b>を切り替えることができ、スターフルーツの園の二つの様子を見ることができます。<br>スターフルーツの園はほとんどが個人が所有している果樹園なので、所有者の許可なく中に入ったり、果実を摘んだりしてはいけません。188号線では車が多いので、歩くときは路肩を歩くようにしてください。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・果物の道',h:'星の形に切ろう',
+   html:'<p>農家のおばさんが黄色い<b>スターフルーツ</b>を見せてくれました。屋根のてっぺんのように出っぱった<b>かど</b>が5本あるね。</p><p>そのため、スターフルーツは<b>五斂子</b>や<b>五稜子</b>とも呼ばれています。スターフルーツの原産地はおそらく<b>マレーシア</b>であり、清の時代》に台湾に伝わったとされています。</p><p class="note">おうちの方へ：農業知識情報サイト「スターフルーツについて」を参考にしてください（スターフルーツは五斂子、五稜子とも呼ばれます。原産地ははっきりしていませんが、おおむねマレーシアと考えられています。台湾では清の時代に導入され、当初は北部で栽培されていましたが、後に彰化、員林、二林にも広がりました）。切る方向はゲーム用のイメージに従ってください。</p>',
+   task:'まな板の上の実を縦に切る？横に切る？星の形になる向きを見つけて、<b>星を3枚</b>切ろう！',game:'slice',stamp:['star','星の形'],
+   win:'3つの星を切り取りました！一枚一枚丁寧に切り取っていき、どの一枚も5つの角を持つ星でした。',
+   why:['なぜ切り開くと星の形になるのでしょうか？','スターフルーツには<b>5本の稜</b>があり、側面から見ると、一本一本が突き出ているように見えます。これを<b>一枚一枚に切る</b>と、各スライスには5つの尖った角があり、まるで<b>星</b>のようです。そのため、英語では「star fruit」と呼ばれ、「星の果実」という意味になります。'],
+   q:{t:'スターフルーツの別名は？',o:['五斂子','トライアングルフルーツ','ムーンフルーツ'],a:0,hint:'スターフルーツにはいくつの稜があるか数えてみましょう。',
+      e:'正解！スターフルーツは、5本の稜があることから<b>五斂子</b>とも呼ばれています。'}},
+  {cam:[0,0,300,225],era:'past',kick:'ステージ2・虫とり箱',h:'虫とり箱をつるそう',
+   html:'<p><b><ruby>秋<rt>あき</rt></ruby></b>の10月、花が散って小さな実ができるころ、<b>スターフルーツの花につくハマキガ</b>が飛んできます。</p><p>ガは実に卵を産み、幼虫が中にもぐって食べてしまいます。そこで<b>虫とり箱</b>をつるします。中にはメスのにおいをまねた<b>性フェロモン</b>が入っています。オスは入ると外に出られません。</p><p class="note">おうちの方へ：台南区農業改良場が発行する『台南区農業専訊』第45号、2003年によると、楠西では約10月に開花して小さな果実を結ぶとされている。花姫巻葉蛾はスターフルーツにとって最も深刻な害虫であり、卵は果実の表面に産み付けられ、幼虫は果肉の中に侵入します。性フェロモンを使った誘虫器は、1平方メートルあたり4つから8つを約15メートルの間隔で設置します。誘引餌は6ヶ月から8ヶ月間使用できるため、長期にわたって広範囲にわたって使用する必要があります。虫とり箱の円形の範囲がゲーム用のイメージです。</p>',
+   task:'空いている所をタップして<b>虫とり箱</b>をつるそう。丸はガをつかまえる範囲。4個の箱を動かし、全部の木を丸の中に入れてね。',game:'traps',stamp:['trap','箱をつるした'],
+   win:'すべての木が円の中に入っている！オスの蛾たちが一匹ずつ箱の中に飛び込んでいく。',
+   why:['オスの蛾を捕まえることに何の意味があるのでしょうか？','オスの蛾が捕まってしまうと、メスの蛾はオスを見つけることができず、<b>蛾の子供を産むことができなく</b>なり、その結果、虫の数はどんどん減っていきます。虫とり箱の中には<b>農薬が含まれていない</b>ため、人間にも環境にも比較的安全です。'],
+   q:{t:'虫とり箱には何が入っているかな？',o:['農薬','メスの蛾の匂い','糖水'],a:1,hint:'カードを見てみてください。なぜオスの蛾が中に入っていくのかを。',
+      e:'正解！それは<b>メスの蛾が放つ匂い</b>で、性フェロモンと呼ばれています。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・袋かけ',h:'実に紙の服を着せよう',
+   html:'<p><b><ruby>実<rt>み</rt></ruby></b>が約5cmになったら<b>袋かけ</b>。紙袋で実を丸ごと包みます。</p><p>このようにして、巻葉蛾や果実バエは果実に卵を産むことができなくなります。12月になると、楠西のスターフルーツのほとんどが紙の「衣」をまとっている状態になります。</p><p class="note">おうちの方へ：台南区農業改良場が発行する『台南区農業専訊』第45号、2003年号を参考にすると、果実の長さが約5センチメートルになった時点で果実を間引いて袋かけを行うと、カイガシラモドキやその他の害虫を防ぐことができる。また、封をしっかりとしておかないと甲虫などが侵入してしまうので注意が必要だ。12月になるとスターフルーツのほとんどが袋かけされている。紙袋の形状や折り方については、ゲーム用のイメージを参考にしてください。</p>',
+   task:'紙袋を下から実にかぶせ、袋の口の両端を中央の軸に寄せて閉じよう。<b>3個</b>とも包んでね！',game:'bagging',stamp:['bag','袋をかけた'],
+   win:'3個のスターフルーツすべてに紙の袋を被せ、袋の口もしっかりと封じてありました！',
+   why:['なぜ袋の口をしっかりと閉じなければならないのでしょうか？','袋の口には縫い目があるため、<b>介殻虫</b>のような小さな虫がその縫い目から中に入り込み、袋の中でスターフルーツの汁を吸うのです。そのため、袋の口は必ず<b>しっかりと閉じて</b>おく必要があります。'],
+   q:{t:'スターフルーツがどのくらいの大きさになったら袋をかけるかな？',o:['やはり花を咲かせる時期だ','もう黄色くなってしまった','約5センチメートル'],a:2,hint:'カードの最初の文を見てみてください。',
+      e:'正解！約〈b5センチメートルの位置で袋かけを行います。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・実拾い',h:'落ちた実を拾おう',
+   html:'<p>木の下にはたくさんの<b>落ちた実</b>が落ちていました。それらは木から落ちてきた果実なのです。その中には、<b>小さな虫</b>が住んでいるものもありました。</p><p>小さな虫たちは落ちた実の中で成長し、蛾になってから次に実るスターフルーツに飛んで行って卵を産みます。だからおばさんは、「落ちた実は必ず<b>きれいに拾い取る</b>必要がある」と言います。これを<b>果樹園のそうじ</b>と呼ぶのです。</p><p class="note">おうちの方へ：台南区農業改良場が発行する『台南区農業専訊』第45号（2003年）によると、楠西の花姫巻葉蛾は12月にピークを迎え、その多くの虫は以前に落ちた実から発生している。落ちた実や被害を受けた実を除去することが、田んぼ内の虫の数を減らすのに最も効果的であり、簡単で安全かつ効果的な方法である。袋を重くしていくほど、引っ張るのが遅くなるというのは、ゲーム用のイメージそのものである。</p>',
+   task:'袋を<b>落ちた実</b>の上に動かして集めよう。重くなると動きが遅くなるよ。いっぱいになったら上のバケツにあけて、全部で12個拾おう！',game:'gather',stamp:['bucket','そうじ完了'],
+   win:'落ちた実をすべてきれいに拾い集めた！そうすれば小虫たちは成長する場所を失うのだ。',
+   why:['なぜ落ちた実を必ず拾わなければならないのでしょうか？','落ちた実の中にいる虫は成長して蛾になり、次に収穫されるスターフルーツに卵を産みに行きます。研究によると、楠西では<b>12月</b>に蛾が最も多く、その多くが<b>落ちた実</b>の中から生まれているのです。落ちた実を拾い集めるだけで、農薬を使わなくても虫の数を大幅に減らすことができます。'],
+   q:{t:'落ちた実を残さず拾うのはなぜ？',o:['実の中の虫が育ってガになるから','落ちた実はとても美味しいです。','地面に広げて洗濯物を干すのだ。'],a:0,hint:'落ちた実の中に何が住んでいるのか考えてみてください。',
+      e:'正解！落ちた実の中の虫は、大きくなって<b>蛾</b>になるのだ。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・収穫',h:'毎日1回見回ろう',
+   html:'<p><b>農暦年</b>前後は、スターフルーツが最も多くなる時期です。同じ木についているスターフルーツでも、<b>一緒に熟すことはありません</b>。今日はこの実が黄色くなり、明日には別の実が熟します。</p><p>そのため、収穫する際には、おばさんが<b>毎日</b>果樹園を回って、一つ一つ確認し、<b>黄色くなってから</b>収穫するのです。スターフルーツの棱はとても<b>傷つきやすい</b>ので、丁寧に扱う必要があります。</p><p class="note">おうちの方へ：2017年に開催された「上下游新聞市集」を参考にすると（農暦年前後は国内でスターフルーツの生産が盛んな時期であり、収穫期間は最大9ヶ月に及ぶ。スターフルーツの熟度が一定ではないため、収穫期間中は毎日巡回して、一つ一つ手作業で選別して収穫する必要がある。形が特異であるため、傷つきやすい）、農業知識情報サイトに掲載されている彰化の観光果樹園の情報によると（すでに金黄色になった果実を選び、袋ごとに摘むこと）、紙袋の下面から果実の色を確認し、毎日何個か黄色くなっているかを観察することがゲーム用のイメージとして利用されている。</p>',
+   task:'袋の下から出た先が<b>黄色</b>ならタップして収穫。緑はまだだよ。とり終えたら<b>翌日へ</b>を押して3日間見回ろう。',game:'patrol',stamp:['basket','毎日見回り'],
+   win:'3日間かけて回収しました。一つ一つが黄色くなってから収穫したので、バスケットはいっぱいになりました！',
+   why:['なぜスターフルーツは一つ一つ手で摘まなければならないのでしょうか？','同じ木に実っているスターフルーツでも、<b>熟する時期が異なる</b>ため、機械ではそれを判別することができません。また、スターフルーツの突起部分は<b>傷つきやすい</b>ので、人が<b>毎日巡回</b>し、一つ一つを確認しながら丁寧に収穫するしかありません。'],
+   q:{t:'毎日果樹園を見て回るのはなぜ？',o:['スターフルーツは逃げてしまうんです','実が一度に熟さないから','おばさんは散歩するのが好きです。'],a:1,hint:'さっき毎日見ていた黄色いものは、同じものだったのではないでしょうか。',
+      e:'正解！スターフルーツは<b>一緒に熟すことはない</b>ので、毎日新しい果実が黄色くなっていきます。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・包装場',h:'海外に送る前に検査',
+   html:'<p>楠西は台湾で最大のスターフルーツの<b>輸出</b>産地であり、多くのスターフルーツが遠く離れた<b>アメリカ</b>や<b>カナダ</b>に輸出されています。</p><p>輸出前にいくつかの箱を選び、実の<b>へた</b>に虫がいないか調べます。1匹でもいたら全部まとめて<b>くん蒸</b>に回します。ガスで虫を退治する方法です。</p><p class="note">おうちの方へ：参考「上下游新聞市集2025」（楠西は台湾で最大のスターフルーツ輸出地域であり、主にアメリカやカナダに輸出されており、少量は香港にも輸出されている）、および「2017年の情報」（輸出前にはへたに虫がいないかサンプル検査を行い、その後一つ一つに袋かけをして箱詰めし、冷蔵庫に入れる）。検疫で虫が発見された場合、そのロット全体をくん蒸しなければならない。また、台南区農業改良場では2003年に、低温度検疫処理を経て欧米への輸出が可能になった。どの箱を選ぶか、どの箱に虫がいるかはゲーム用のイメージによって決まるのだ。</p>',
+   task:'12箱から<b>3箱</b>選んでタップ。赤い点線の輪の中の<b>へた</b>をタップして虫がいないか見よう。',game:'sample',stamp:['check','検査完了'],
+   win:'抽出検査が終わりました！このロットはまずくん蒸してから冷蔵庫に入れれば、海外に送ることができます。',
+   why:['なぜすべての箱が開けられているわけではないのでしょうか？','箱が多すぎるため、一つ一つ開けるのにかなりの時間がかかり、スターフルーツも傷つきやすい。そこでいくつかの箱を選んで<b>抽出検査</b>を行ったところ、抽出されたものには問題がなく、このロットにはおそらく問題がないと思われる。しかし、一つだけ虫が見つかったため、<b>全ロット</b>を再度処理する必要があった。'],
+   q:{t:'検査で虫が1匹でも見つかったらどうなる？',o:['その一つを捨ててしまえばいいのだ。','大丈夫です、そのまま送ってください。','出荷する分をまとめてくん蒸する'],a:2,hint:'カードに書かれている説明を見てください。',
+      e:'正解！<b>全量</b>をくん蒸する必要があります。'}},
+  {cam:[40,-40,740,740],kick:'ミッションクリア',h:'楠西のスターフルーツ街道',
+   html:'<p>五角形の星を切り出し、虫とり箱を設置し、スターフルーツに紙の衣をつけ、落ちた実をきれいに掃除し、毎日庭を回って黄色いスターフルーツを摘み取り、さらに海外に出荷するスターフルーツも厳しく選別しました。秋になって楠西を訪れたら、188号線沿いにあるスターフルーツの道を散策してみてください！</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F2E0',W_LAND='#F1E6CC';
+var WORDS={
+  'スターフルーツ':['黄色いこの果物には、5本の突起した〈稜〉があり、切ると星のように見えます。楠西は台湾で最も多くスターフルーツが栽培されている地域です。',sfruit(-10,0,1)+star(18,4,9),W_SKY],
+  'かど':['屋根の棟木のように、突き出た長い辺があります。スターフルーツには5本の稜があります。',sfruit(0,0,1),W_SKY],
+  '五斂子':['スターフルーツには5本の稜があるため、<b>五稜子</b>とも呼ばれています。',star(0,0,10),W_LAND],
+  '五稜子':['スターフルーツには5本の稜があるため、別名でも呼ばれています。',star(0,0,10),W_LAND],
+  'スターフルーツの花につくハマキガ':['小さな蛾の一種です。この蛾はスターフルーツに卵を産み、孵化した幼虫が果肉の中に入り込んで食べ始めると、スターフルーツは腐ってしまいます。',moth(0,0,1),W_SKY],
+  '虫とり箱':['果樹園に掛けられた小さな箱です。その箱の中にはメスの蛾の匂いが入っており、オスの蛾はその匂いを嗅いで中に飛び込んでしまい、捕まってしまうのです。',trap(0,0,1),W_SKY],
+  '性フェロモン':['虫から放たれる特有の匂いを利用して、虫とり箱はメスの蛾の匂いでオスの蛾を中に誘い込むのだ。',trap(0,0,1)+'<path d="M8 -6Q12 -10 16 -6T24 -6M8 0Q12 -4 16 0T24 0" stroke="#DB2E27" stroke-width=".8" fill="none"/>'+moth(30,-4,.7),W_SKY],
+  '袋かけ':['スターフルーツを紙袋で丸ごと包んでください。そうすることで、巻葉蛾や果実バエが卵を産み付けるのを防ぐことができます。',bag(0,0,22,30),W_SKY],
+  '落ちた実':['木から落ちてきた果実。その中には、小さな虫が住んでいるものもある。','<rect x="-40" y="10" width="80" height="16" fill="#B49A70"/>'+sfruit(-12,6,.8,null,20)+sfruit(14,8,.8,null,-30),W_SKY],
+  '果樹園のそうじ':['落ちた実をきれいに掃除しておけば、小虫たちがその中で成長して蛾になり、新しいスターフルーツを害することはありません。','<path d="M-22 -6H22L18 22H-18Z" fill="#C8A878" stroke="#8A6A4A" stroke-width="1.4"/>'+sfruit(-6,-8,.6)+sfruit(8,-10,.6,null,30),W_LAND],
+  'へた':['スターフルーツの果柄がついている部分です。出国する前に、へたに小さな虫がいないか確認する必要があります。',sfruit(0,0,1)+'<circle cx="-20" cy="0" r="8" fill="none" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="2 2"/>',W_SKY],
+  'くん蒸':['特別なガスを使って小さな虫を殺すのだ。海外に出荷されたスターフルーツで一匹の虫が見つかっただけで、その全量をくん蒸しなければならない。','<rect x="-26" y="-10" width="52" height="34" rx="3" fill="#C8A878" stroke="#8A6A4A" stroke-width="1.4"/><path d="M-14 -16Q-20 -24 -12 -30Q-4 -36 -10 -44M4 -16Q-2 -24 6 -30Q14 -36 8 -44" stroke="#9AA6AA" stroke-width="4" fill="none" stroke-linecap="round"/>',W_LAND]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["楠西区湾丘里（県道188号スターフルーツ街道）","台南市楠西区湾丘里"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-starfruit';
+var NOTE='おうちの方へ：楠西のスターフルーツ園のほとんどは個人が所有している果樹園であり、所有者の許可なく中に入ったり果実を摘んだりすることはできません。188号線沿いには車が多いため、歩くときは路肩を歩く必要があります。<br>出典：上下游新聞市集2025（2023年には台湾全土でスターフルーツが378ヘクタール、楠西で138ヘクタールの面積で栽培されており、これらは最大の輸出産地です。）灣丘里は最後のスターフルーツの村であり、188番地の道はスターフルーツ路と呼ばれています。輸出は主にアメリカやカナダに依存しています。また、「上下流ニュースマーケット2017」では、農暦年前後に多くの製品が出回ります。成熟度が均一でないため、毎日巡回して手作業で一つ一つ収穫する必要があり、傷つけやすい；輸出前にへたを抽出して検査し、虫が見つかった場合はそのロット全体をくん蒸する。）台南区農業改良場『台南区農業専訊』第45号 2003年（楠西の栽培面積は全省で最も広い。）10月頃に開花し、小さな実を結びます。花姫巻葉蛾性フェロモンを使った虫誘引器は、1分間に4つから8つずつ放出されます。約5センチメートルの幅で袋かけを行い、口をしっかりと閉じてください。12月にはほとんどが袋かけされていました。落ちた実を除去する；欧米向けの低温検疫下での輸出が可能であるほか、農業に関する情報サイト（五斂子、五稜子なども掲載されている）も存在する。主にマレーシアが原産地で、清の時代に中国に導入された。彰化の観光果樹園では、金黄色の果実を袋に入れた状態で販売されています。また、謝慶昌らによる1985年の『中国園芸』には、「昼間は花が咲き、夜になると花が閉じる」と記されています。切る方向、虫とり箱の範囲、袋を折る位置、袋をいっぱいにするのがどんどん遅くなること、毎日何個黄色くなるか、どの箱に虫がいるか——これらすべてがゲーム用のイメージなのだ。地図は概念図であり、実際の比率を表しているわけではありません。';
+
+
+var GAMES={
+  start:function(area){
+    var art=sfruit(112,104,1.9)+star(252,100,34)+'<path d="M196 100H214" stroke="#BD9558" stroke-width="2" stroke-dasharray="3 3"/><path d="M210 95L216 100L210 105" fill="none" stroke="#BD9558" stroke-width="2"/>';
+    setScene(idCard('スターフルーツ','楠西は生産量台湾一',art,[['5つの角',96,62,118,79],['星の形',252,52,252,66],['へた',44,150,42,106]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：スターフルーツ橫躺，手指上下劃過才星の形（左右劃會切成長條），切出 3 顆 */
+  slice:function(area,i,l){
+    var CX=160,CY=92,X0=78,X1=242,Y0=54,Y1=130,cuts=[],cur=null,done=false,long=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6F0E2"><rect x="-400" y="170" width="1200" height="60" fill="#E2D2B4"/>'+
+      '<rect x="40" y="128" width="240" height="26" rx="6" fill="#D8B07A" stroke="#A8804E" stroke-width="2"/><path d="M52 141H268" stroke="#C89A62" stroke-width="1.4"/>'+
+      '<g id="fr"></g><g id="sl"></g><g id="ln"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fr=svg.querySelector('#fr'),sl=svg.querySelector('#sl'),ln=svg.querySelector('#ln'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var SX=[100,160,220];
+    function draw(){fr.innerHTML=sfruit(CX,CY,2.6)+cuts.map(function(x){return '<path d="M'+f1(x)+' '+(Y0+4)+'V'+(Y1-4)+'" stroke="#8A6A20" stroke-width="2.4"/>'}).join('')+
+        (long?'<path d="M84 '+CY+'Q160 '+(CY-4)+' 238 '+CY+'" stroke="#8A6A20" stroke-width="2.4" fill="none"/><g transform="translate(160 162)"><path d="M-70 0Q-60 -9 0 -9Q60 -9 72 0Q60 7 0 7Q-60 7 -70 0Z" fill="#F8DC60" stroke="'+YEL2+'" stroke-width="1.4"/></g>':'');
+      sl.innerHTML=cuts.map(function(x,k){return star(SX[k],26,16)}).join('');
+      ln.innerHTML=cur&&cur.length>1?'<path d="M'+f1(cur[0].x)+' '+f1(cur[0].y)+'L'+f1(cur[cur.length-1].x)+' '+f1(cur[cur.length-1].y)+'" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="5 4" opacity=".8"/>':'';
+      ct.innerHTML=cuts.length?'':'<text x="160" y="30" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle">縦に切る？横に切る？</text>';
+      bar.style.width=(done?100:cuts.length/3*90)+'%'}
+    draw();
+    function cut(a,b){var dx=Math.abs(b.x-a.x),dy=Math.abs(b.y-a.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+      if(dy>=dx){// 上下劃
+        if(Math.min(a.y,b.y)>Y0+8||Math.max(a.y,b.y)<Y1-8||mx<X0+6||mx>X1-6){say(msg,'スターフルーツの<b>上</b>から<b>下</b>まで、全体をなぞっていくのです。',1);return}
+        if(cuts.some(function(x){return Math.abs(x-mx)<18})){say(msg,'ここを切り取って、<b>その横</b>にもう一片切り取りましょう。',1);return}
+        long=0;cuts.push(mx);draw();
+        if(cuts.length>=3){done=true;draw();lvDone(area,i,l,msg,'3つ目の星！');return}
+        say(msg,cuts.length===1?'<b>上から下まで切る</b>と、<b>星</b>ができあがりました！数えてみると、5つの角があります。もう2回切れば完成です。':'また一つ星ができた！もう一枚切りましょう。')}
+      else{// 左右劃
+        if(Math.min(a.x,b.x)>X0+20||Math.max(a.x,b.x)<X1-20||my<Y0||my>Y1){say(msg,'指は<b>全体を使って</b>、一方からもう一方へと動かさなければなりません。',1);return}
+        long++;draw();say(msg,'<b>左右に切る</b>と、<b>長い一本のもの</b>ができてしまい、星が見えなくなってしまいます。方向を変えて試してみてください！',1)}}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){cur=[p];return}
+      if(t==='move'&&cur){cur.push(p);draw();return}
+      if(t==='up'&&cur){var a=cur[0];cur=null;draw();if(dist(a,p)<30){say(msg,'指を押し続けながら、スターフルーツ全体を<b>なぞる</b>ように動かしてから指を離します。',1);return}cut(a,p)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで上から下へ切る。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var x=[110,160,210].filter(function(v){return !cuts.some(function(c){return Math.abs(c-v)<18})})[0];cut({x:x,y:40},{x:x,y:146})}});
+    later(function(){if(!done&&!cuts.length&&!long)say(msg,'指をスターフルーツの<b>上</b>に当てて、<b>下</b>に向かってスターフルーツ全体をなでていき、まな板の上で指を離します。')},8000);
+  },
+
+  /* 第 2 關：點空地掛虫とり箱，每個箱的圓圈要合起來蓋住每一本樹（只有 4 個） */
+  traps:function(area,i,l){
+    var TR=[],R=44,MAX=4,box=[],grab=-1,done=false,full=0,moths=[];
+    [70,130,190,250].forEach(function(x){[48,98,148].forEach(function(y){TR.push({x:x,y:y})})});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#D8E8B8"><rect x="-400" y="170" width="1200" height="60" fill="#C8DCA0"/>'+
+      '<path d="M-400 73H720M-400 123H720" stroke="#E4EEC8" stroke-width="6" opacity=".7"/><g id="cv"></g><g id="tr"></g><g id="bx"></g><g id="mo"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cv=svg.querySelector('#cv'),tr=svg.querySelector('#tr'),bx=svg.querySelector('#bx'),mo=svg.querySelector('#mo'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function cov(t){return box.some(function(b){return dist(b,t)<=R})}
+    function left(){return TR.filter(function(t){return !cov(t)}).length}
+    function draw(){cv.innerHTML=box.map(function(b){return '<circle cx="'+f1(b.x)+'" cy="'+f1(b.y)+'" r="'+R+'" fill="#F2E8A8" opacity=".35" stroke="#A8984E" stroke-width="1.6" stroke-dasharray="5 4"/>'}).join('');
+      tr.innerHTML=TR.map(function(t){var c=cov(t);var h=treeTop(t.x,t.y,15);for(var k=0;k<3;k++)h+='<circle cx="'+f1(t.x-6+k*6)+'" cy="'+f1(t.y-4+(k%2)*8)+'" r="1.8" fill="#E87AA0"/>';
+        return h+(c?'':'<circle cx="'+t.x+'" cy="'+t.y+'" r="19" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>')}).join('');
+      bx.innerHTML=box.map(function(b){return trap(b.x,b.y+4,1.1)}).join('');
+      mo.innerHTML=moths.map(function(m){return moth(m.x,m.y,.9)}).join('');
+      var n=left();ct.innerHTML='<rect x="96" y="2" width="128" height="22" rx="11" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="160" y="18" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">箱 '+box.length+'／4・'+(n?'外にあと '+n+' 本':'全部カバー')+'</text>';
+      bar.style.width=(done?100:(TR.length-n)/TR.length*90)+'%'}
+    draw();
+    function check(){if(!left()){done=true;draw();
+        TR.forEach(function(t,k){if(k%3===0){var b=box.reduce(function(a,c){return dist(c,t)<dist(a,t)?c:a});moths.push({x:t.x+(k%2?-30:30),y:t.y-40,tx:b.x,ty:b.y,t:0})}});
+        anim(function(dt){moths.forEach(function(m){m.t=Math.min(1,m.t+dt*.8);m.x+=(m.tx-m.x)*m.t*.2;m.y+=(m.ty-m.y)*m.t*.2});draw();if(moths.every(function(m){return m.t>=1})){moths=[];draw();return false}});
+        lvDone(area,i,l,msg,'すべての木が円の中に入っている！');return true}
+      return false}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var k=-1,best=24;box.forEach(function(b,j){var d=dist(b,p);if(d<best){best=d;k=j}});
+        if(k>=0){grab=k;return}
+        if(box.length>=MAX){full++;say(msg,'<b>4つ</b>だけの箱があります！箱を1つ長押しして、他の場所にドラッグしてください。',1);return}
+        box.push({x:clamp(p.x,16,304),y:clamp(p.y,30,166)});grab=box.length-1;draw();
+        if(box.length===1)say(msg,'一つ掛け終わりました！円の中にある木の上に掛ければ、蛾は飛んでこられなくなります。');return}
+      if(t==='move'&&grab>=0){box[grab].x=clamp(p.x,16,304);box[grab].y=clamp(p.y,30,166);draw();return}
+      if(t==='up'&&grab>=0){grab=-1;draw();if(check())return;
+        var n=left();if(box.length===MAX)say(msg,'赤い点線の外にある木はあと'+n+' 本。4本の木の真ん中に箱を動かして一度に守ろう。',1);
+        else if(box.length>1)say(msg,'外にあと '+n+' 本が円の外だよ。もう一つ仕掛けよう。')}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで虫とり箱をつるす。');
+    var KS=[[100,73],[220,73],[100,123],[220,123]];
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();box=KS.map(function(q){return {x:q[0],y:q[1]}});draw();check()}});
+    later(function(){if(!done&&!box.length)say(msg,'二列の木の間にある<b>空き地</b>にポイントを合わせると、箱が掛かるようになります。')},7000);
+  },
+
+  /* 第 3 關：拖紙袋往上套住小スターフルーツ，再把袋口左右兩邊往中間拖，折起來封緊（3 顆） */
+  bagging:function(area,i,l){
+    var FR=[{x:70},{x:160},{x:250}],PILE={x:160,y:156},TOP=48,BH=60,hold=null,flap=null,done=false;
+    FR.forEach(function(f){f.bag=false;f.L=false;f.R=false});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0DA"><rect x="-400" y="170" width="1200" height="60" fill="'+GRASS+'"/>'+
+      '<path d="M-400 30Q0 26 160 32Q300 38 720 30" stroke="#7A5A3A" stroke-width="7" fill="none" stroke-linecap="round"/>'+
+      '<ellipse cx="20" cy="22" rx="16" ry="7" fill="'+LEAF+'" transform="rotate(-20 20 22)"/><ellipse cx="118" cy="22" rx="16" ry="7" fill="#6EAA56" transform="rotate(15 118 22)"/><ellipse cx="206" cy="24" rx="16" ry="7" fill="'+LEAF+'" transform="rotate(-10 206 24)"/><ellipse cx="300" cy="22" rx="16" ry="7" fill="#6EAA56" transform="rotate(20 300 22)"/>'+
+      '<g id="fr"></g><g id="pl"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fr=svg.querySelector('#fr'),pl=svg.querySelector('#pl'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function sealed(f){return f.bag&&f.L&&f.R}
+    function nDone(){return FR.filter(sealed).length}
+    function flapPath(x,side,fold,fx){// 袋口的一邊：沒折是往外翹的耳朵，折好了貼在果柄上
+      var e=side<0?x-20:x+20;if(fold)return '<path d="M'+e+' '+TOP+'L'+(x-side*2)+' '+(TOP-4)+'L'+(x-side*2)+' '+(TOP+8)+'Z" fill="#F4EEDC" stroke="#BFB49A" stroke-width="1.2"/>';
+      var tx=fx!==undefined?fx:e+side*10;return '<path d="M'+e+' '+TOP+'L'+f1(tx)+' '+(TOP-12)+'L'+f1(e-side*12)+' '+TOP+'Z" fill="#FFFDF4" stroke="#BFB49A" stroke-width="1.4"/>'}
+    function draw(){fr.innerHTML=FR.map(function(f){var h='<path d="M'+f.x+' 32V'+(TOP+2)+'" stroke="#7A5A30" stroke-width="2.4"/>'+sfruit(f.x,TOP+28,.7,GRN,90);
+        if(f.bag){h+=bag(f.x,TOP,40,BH);
+          h+=flapPath(f.x,-1,f.L,flap&&flap.f===f&&flap.s<0?flap.x:undefined)+flapPath(f.x,1,f.R,flap&&flap.f===f&&flap.s>0?flap.x:undefined);
+          if(sealed(f))h+='<rect x="'+(f.x-9)+'" y="'+(TOP-1)+'" width="18" height="5" rx="2" fill="#DB2E27"/>';
+          else if(!flap){if(!f.L)h+='<circle cx="'+(f.x-26)+'" cy="'+(TOP-6)+'" r="12" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>';if(!f.R)h+='<circle cx="'+(f.x+26)+'" cy="'+(TOP-6)+'" r="12" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>'}}
+        return h}).join('');
+      var left=FR.filter(function(f){return !f.bag}).length;
+      pl.innerHTML=left&&!hold?bag(PILE.x-4,PILE.y-18,34,30)+bag(PILE.x+4,PILE.y-14,34,30)+'<text x="'+PILE.x+'" y="'+(PILE.y+30)+'" font-size="13" font-weight="700" fill="#4A6A2E" text-anchor="middle">紙袋</text>':'';
+      hd.innerHTML=hold?bag(hold.x,hold.y-30,40,BH):'';
+      bar.style.width=(done?100:(FR.filter(function(f){return f.bag}).length+nDone())/6*90)+'%'}
+    draw();
+    function after(f){draw();var n=nDone();if(n>=3){done=true;draw();lvDone(area,i,l,msg,'3つともすべて装着され、しっかりと封じられました！');return}
+      if(sealed(f))say(msg,'ぴったり閉じたよ！ カイガラムシも入れないね。'+(n<3?'次の実にも袋をかけよう。':''));
+      else if(f.L||f.R)say(msg,'一方を折りました！もう一方も<b>中央</b>に向かってドラッグしてください。');
+      else say(msg,'捕まえた！袋の口はまだ開いているので、<b>左右の端</b>を中央にある果柄の方に引っ張って、折り込んでいきましょう。')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){// 先看是不是袋口的耳朵，再看紙袋堆
+        var best=24,hit=null;FR.forEach(function(f){if(!f.bag)return;[-1,1].forEach(function(sd){if(sd<0?f.L:f.R)return;var d=dist(p,{x:f.x+sd*26,y:TOP-6});if(d<best){best=d;hit={f:f,s:sd,x:f.x+sd*30}}})});
+        if(hit){flap=hit;draw();return}
+        if(FR.some(function(f){return !f.bag})&&dist(p,PILE)<34){if(FR.some(function(f){return f.bag&&!sealed(f)})){say(msg,'まず、すでに被せてあるものを取り出し、袋の口を<b>しっかりと封じて</b>から、次のものを被せていきます。',1);return}hold={x:p.x,y:p.y};draw();return}
+        if(FR.some(function(f){return f.bag&&!sealed(f)}))say(msg,'袋口の横にある<b>赤い点線で囲まれた</b>部分を長押しし、<b>中央</b>に向かって引っ張ってください。',1);
+        else say(msg,'下にある<b>紙袋</b>を長押しし、小さなスターフルーツの方にドラッグして移動させてください。',1);return}
+      if(t==='move'){if(hold){hold.x=p.x;hold.y=p.y;draw()}
+        else if(flap){var f=flap.f,sd=flap.s;flap.x=sd<0?clamp(p.x,f.x-34,f.x):clamp(p.x,f.x,f.x+34);
+          if(Math.abs(p.x-f.x)<7){if(sd<0)f.L=true;else f.R=true;flap=null;after(f);return}draw()}return}
+      if(t==='up'){if(hold){var h=hold;hold=null;var k=null;FR.forEach(function(f){if(!f.bag&&Math.abs(h.x-f.x)<32&&h.y<TOP+60)k=f});
+          if(k){k.bag=true;after(k)}else{draw();say(msg,'紙袋を<b>スターフルーツ</b>の位置までドラッグして移動し、下から上に向かって被せていきます。',1)}}
+        else if(flap){flap=null;draw();say(msg,'<b>中央</b>までドラッグして移動させなければ、折ることができません。',1)}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで実に袋をかける。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var f=FR.filter(function(f){return !sealed(f)})[0];f.bag=f.L=f.R=true;after(f)}});
+    later(function(){if(!done&&!FR.some(function(f){return f.bag}))say(msg,'下にある<b>紙袋</b>を長押しし、左側にある<b>小さなスターフルーツ</b>の方にドラッグして移動させた後、手を離してください。')},7000);
+  },
+
+  /* 第 4 關：拖著袋子收落ちた実，裝越多越重、拖得越慢；裝滿 5 顆要拖去バケツ倒掉 */
+  gather:function(area,i,l){
+    var P=[[52,78],[92,118],[70,156],[128,70],[118,150],[160,108],[200,152],[206,74],[238,118],[270,82],[256,156],[160,160]],
+      F=P.map(function(q,k){return {x:q[0],y:q[1],r:(k*67)%180-90,got:false,w:k%3===0}}),
+      BK={x:160,y:30},CAP=5,sack={x:160,y:122},tgt=null,n=0,got=0,done=false,fullMsg=0;
+    sack.x=40;sack.y=110;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#D8C8A0"><rect x="-400" y="170" width="1200" height="60" fill="#C8B48C"/>'+
+      '<circle cx="-6" cy="30" r="40" fill="'+LEAF+'" opacity=".9"/><circle cx="326" cy="34" r="40" fill="'+LEAF+'" opacity=".9"/><circle cx="330" cy="150" r="36" fill="'+LEAF2+'" opacity=".85"/><circle cx="-10" cy="160" r="34" fill="'+LEAF2+'" opacity=".85"/>'+
+      '<g id="bk"></g><g id="fa"></g><g id="sk"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bk=svg.querySelector('#bk'),fa=svg.querySelector('#fa'),sk=svg.querySelector('#sk'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){bk.innerHTML='<path d="M'+(BK.x-20)+' '+(BK.y-12)+'H'+(BK.x+20)+'L'+(BK.x+15)+' '+(BK.y+14)+'H'+(BK.x-15)+'Z" fill="#5A86A8" stroke="#3A5E7E" stroke-width="1.6"/><ellipse cx="'+BK.x+'" cy="'+(BK.y-12)+'" rx="20" ry="4" fill="#3A5E7E"/>'+
+        (n>=CAP&&!done?'<circle cx="'+BK.x+'" cy="'+BK.y+'" r="26" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/>':'')+'<text x="'+(BK.x+28)+'" y="'+(BK.y+4)+'" font-size="13" font-weight="700" fill="#2A2020">バケツ</text>';
+      fa.innerHTML=F.map(function(f){return f.got?'':sfruit(f.x,f.y,.42,'#C8A040',f.r)+(f.w?'<path d="M'+(f.x+8)+' '+(f.y-5)+'q3 -4 6 0" stroke="#C83A2E" stroke-width="2" fill="none" stroke-linecap="round"/>':'')}).join('');
+      var z=1+n*.09;sk.innerHTML='<g transform="translate('+f1(sack.x)+' '+f1(sack.y)+') scale('+f1(z)+')"><path d="M-14 -10Q-18 12 -10 16H10Q18 12 14 -10Z" fill="#E8DCC0" stroke="#A89470" stroke-width="1.6"/><path d="M-14 -10Q0 -16 14 -10" stroke="#A89470" stroke-width="2" fill="none"/>'+
+        '<text y="8" font-size="11" font-weight="700" fill="#6C2024" text-anchor="middle">'+n+'/'+CAP+'</text></g>'+(!tgt&&!done&&got===0?'<circle cx="'+f1(sack.x)+'" cy="'+f1(sack.y)+'" r="24" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>':'');
+      ct.innerHTML='<rect x="232" y="164" width="80" height="22" rx="11" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="272" y="180" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">拾った '+got+'／12</text>';
+      bar.style.width=(done?100:got/12*90)+'%'}
+    draw();
+    function pick(f){f.got=true;n++;got++;
+      if(got>=12){done=true;draw();lvDone(area,i,l,msg,'12個もの落ちた実をすべて拾い上げました！');return}
+      if(n>=CAP){fullMsg++;say(msg,'袋子が<b>いっぱい</b>になってしまい、とても重い！上にある<b>バケツ</b>にドラッグして移動させて中身を捨てよう。')}
+      else if(n===1)say(msg,'入れました！袋の重さが少し増えたので、引っ張るときも<b>少し遅く</b>なります。');
+      draw()}
+    function dump(){if(!n)return;n=0;say(msg,'バケツに入れたら、袋の重さがまた<b>軽く</b>なった！引き続き拾い集めよう。');draw()}
+    anim(function(dt){if(done)return false;if(tgt){var k=clamp(.5-n*.08,.07,.5),a=1-Math.pow(1-k,dt*60);sack.x+=(tgt.x-sack.x)*a;sack.y+=(tgt.y-sack.y)*a;
+        F.forEach(function(f){if(!f.got&&!done&&dist(f,sack)<18){if(n<CAP)pick(f);else if(!fullMsg){fullMsg++;say(msg,'袋子が<b>いっぱい</b>になってしまい、もう入りきらない！まず上にある<b>バケツ</b>にドラッグして移動させて、中身を捨てよう。',1)}}});
+        if(n&&dist(sack,BK)<26)dump();draw()}});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,sack)<34*(1+n*.09)){tgt={x:p.x,y:p.y};draw()}else say(msg,'まず<b>袋子</b>を長押ししてから、引っ張って移動させてください。',1);return}
+      if(t==='move'&&tgt){tgt.x=clamp(p.x,14,306);tgt.y=clamp(p.y,20,172);return}
+      if(t==='up'){tgt=null;draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで落ちた実を一つ拾う。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();if(n>=CAP){dump();return}var f=F.filter(function(f){return !f.got})[0];sack.x=f.x;sack.y=f.y;pick(f)}});
+    later(function(){if(!done&&!got)say(msg,'左側の<b>袋</b>（赤い点線で囲まれた部分）を長押しし、落ちた実の上にドラッグして移動させてください。')},7000);
+  },
+
+  /* 第 5 關：一天一天巡園，只摘那天變黃的スターフルーツ（綠的明天再來），巡 3 天 */
+  patrol:function(area,i,l){
+    var P=[[58,86],[100,58],[112,118],[156,84],[204,58],[212,120],[258,88],[62,128]],RD=[0,1,2,1,0,2,1,2],
+      F=P.map(function(q,k){return {x:q[0],y:q[1],d:RD[k],got:false,fly:0}}),day=0,done=false,basket=0,early=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF2F6"><rect x="-400" y="170" width="1200" height="60" fill="'+GRASS+'"/>'+
+      '<path d="M150 170V120M170 170V120M150 130L110 104M170 128L214 104" stroke="#7A5A3A" stroke-width="8" stroke-linecap="round"/>'+
+      '<ellipse cx="160" cy="88" rx="150" ry="66" fill="'+LEAF+'"/><ellipse cx="120" cy="70" rx="70" ry="36" fill="#6EAA56"/><ellipse cx="220" cy="100" rx="60" ry="30" fill="'+LEAF2+'"/>'+
+      '<g id="fr"></g><g id="bs"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fr=svg.querySelector('#fr'),bs=svg.querySelector('#bs'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var btn=bigBtn(area,'翌日へ');
+    function ripe(f){return f.d<=day}
+    function draw(){fr.innerHTML=F.map(function(f){if(f.got)return '';var c=ripe(f)?YEL:GRN,d=ripe(f)?YEL2:GRN2;
+        return '<path d="M'+f.x+' '+(f.y-24)+'V'+(f.y-15)+'" stroke="#7A5A30" stroke-width="2"/><path d="M'+(f.x-9)+' '+(f.y+10)+'Q'+(f.x-8)+' '+(f.y+30)+' '+f.x+' '+(f.y+33)+'Q'+(f.x+8)+' '+(f.y+30)+' '+(f.x+9)+' '+(f.y+10)+'Z" fill="'+c+'" stroke="'+d+'" stroke-width="1.6"/>'+bag(f.x,f.y-16,22,30)}).join('');
+      bs.innerHTML='<path d="M136 156H184L178 176H142Z" fill="#C8955A" stroke="#8A6A3A" stroke-width="1.5"/>'+F.filter(function(f){return f.got}).map(function(f,k){return sfruit(146+(k%4)*9,154-Math.floor(k/4)*6,.28,YEL,-20+k*10)}).join('');
+      ct.innerHTML='<rect x="8" y="6" width="74" height="24" rx="12" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="45" y="23" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">'+(day+1)+'日目</text>';
+      bar.style.width=(done?100:F.filter(function(f){return f.got}).length/F.length*90)+'%'}
+    draw();
+    function todayLeft(){return F.filter(function(f){return !f.got&&ripe(f)}).length}
+    function pick(f){f.got=true;draw();var left=todayLeft();
+      if(F.every(function(f){return f.got})){done=true;btn.remove();draw();lvDone(area,i,l,msg,'3日目分もすべて摘み取り終えました！');return}
+      say(msg,left?'とれた！黄色い実はあと'+left+' 個。':'黄色い実は全部とれたよ。<b>翌日へ</b>を押して、明日また見回ろう。')}
+    btn.addEventListener('click',function(){if(done)return;if(todayLeft()){say(msg,'今日の黄色い実はあと '+todayLeft()+' 個。今とらないと明日には熟しすぎるよ。',1);return}
+      day++;draw();var nw=todayLeft();say(msg,''+(day+1)+'日目。新たに'+nw+' 個が黄色くなった！')});
+    drag(svg,function(t,p){if(done||t!=='down')return;var k=null,best=24;F.forEach(function(f){if(f.got)return;var d=dist(p,{x:f.x,y:f.y+4});if(d<best){best=d;k=f}});
+      if(!k)return;if(!ripe(k)){early++;say(msg,'これはまだ<b>緑色</b>で、まだ熟していません。摘んでしまうと酸っぱくなるので、明日また見に来ましょう！',1);return}pick(k)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで今日黄色くなった実をとる。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var f=F.filter(function(f){return !f.got&&ripe(f)})[0];if(f)pick(f);else{day++;draw()}}});
+    later(function(){if(!done&&!F.some(function(f){return f.got}))say(msg,'探してみてください。紙袋の下から<b>黄色い尾</b>を出しているスターフルーツを見つけて、それをタップしてください。')},7000);
+  },
+
+  /* 第 6 關：12 箱蓋著的スターフルーツ，自己挑 3 箱點開検査，再點へた看有沒虫あり */
+  sample:function(area,i,l){
+    var B=[];[67,129,191,253].forEach(function(x){[52,100,148].forEach(function(y){B.push({x:x,y:y,open:false,bug:false})})});
+    var nOpen=0,look=null,seen=false,done=false,TD={x:100,y:104};
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEE8DC"><rect x="-400" y="172" width="1200" height="60" fill="#C8BCA4"/>'+
+      '<rect x="30" y="168" width="260" height="8" fill="#A8804E"/><g id="bx"></g><g id="ov"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bx=svg.querySelector('#bx'),ov=svg.querySelector('#ov'),ct=svg.querySelector('#ct');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){bx.innerHTML=B.map(function(b){var h='<rect x="'+(b.x-28)+'" y="'+(b.y-21)+'" width="56" height="42" rx="3" fill="'+(b.open?'#F4E8CC':'#D8B888')+'" stroke="#A8804E" stroke-width="1.6"/>';
+        if(b.open)h+=sfruit(b.x-6,b.y-4,.36)+sfruit(b.x+8,b.y+6,.36,YEL,15)+'<text x="'+b.x+'" y="'+(b.y+18)+'" font-size="11" font-weight="700" fill="'+(b.bug?'#DB2E27':'#3F6B2E')+'" text-anchor="middle">'+(b.bug?'虫あり':b.ok?'合格':'')+'</text>';
+        else h+='<path d="M'+(b.x-28)+' '+(b.y-8)+'H'+(b.x+28)+'" stroke="#B8945E" stroke-width="1.2"/><text x="'+b.x+'" y="'+(b.y+10)+'" font-size="12" font-weight="700" fill="#6A4A2E" text-anchor="middle">スターフルーツ</text>';
+        return h}).join('');
+      if(look){var b=look;ov.innerHTML='<rect x="-400" y="-100" width="1200" height="400" fill="#FFF8EC" opacity=".94"/>'+sfruit(180,104,2.3)+
+          (seen?'<circle cx="'+TD.x+'" cy="'+TD.y+'" r="26" fill="#fff" stroke="#5A4E48" stroke-width="3"/><path d="M'+(TD.x-14)+' '+TD.y+'H'+(TD.x+10)+'" stroke="#7A5A30" stroke-width="5" stroke-linecap="round"/>'+
+            (b.bug?'<path d="M'+(TD.x-4)+' '+(TD.y+8)+'q4 -6 8 0q4 6 8 0" stroke="#C83A2E" stroke-width="3.2" fill="none" stroke-linecap="round"/>':'')+'<path d="M'+(TD.x+18)+' '+(TD.y+18)+'L'+(TD.x+32)+' '+(TD.y+32)+'" stroke="#5A4E48" stroke-width="5" stroke-linecap="round"/>'
+          :'<circle cx="'+TD.x+'" cy="'+TD.y+'" r="22" fill="none" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="4 3"/><text x="'+TD.x+'" y="'+(TD.y+40)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">へた</text>')+
+          '<text x="160" y="28" font-size="15" font-weight="700" fill="#2A2020" text-anchor="middle">'+nOpen+'箱目の実</text>'}
+      else ov.innerHTML='';
+      ct.innerHTML=look?'':'<rect x="110" y="2" width="100" height="22" rx="11" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="160" y="18" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle">検査 '+nOpen+'3箱</text>';
+      bar.style.width=(done?100:(nOpen-(look&&!seen?1:0))/3*90)+'%'}
+    draw();
+    function openBox(b){nOpen++;b.open=true;b.bug=nOpen===2;look=b;seen=false;draw();say(msg,'開けました！スターフルーツの左側にある<b>へた</b>（赤い点線で囲まれた部分）を指でつまんで、小虫がいないか確認してください。')}
+    function inspect(){var b=look;seen=true;b.ok=!b.bug;draw();
+      if(b.bug)say(msg,'へたには<b>小虫</b>がいました！この一批はすべて<b>くん蒸</b>する必要があります。');else say(msg,'へたはきれいで、小虫は一匹もいませんでした。');
+      wait(function(){look=null;draw();
+        if(nOpen>=3){done=true;draw();lvDone(area,i,l,msg,'3箱分けて抽出したのですが、2箱目のへたに小さな虫がいました。このロットはすべてくん蒸する必要があります。');return}
+        say(msg,nOpen===1?'もう一箱選んで、タップしてください。':'小さな虫を見つけたので、最後に残っている<b>一箱</b>だけを取り出してみよう。')},reduce?300:1600)}
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      if(look){if(seen)return;if(dist(p,TD)<30)inspect();else say(msg,'スターフルーツの<b>左側</b>のへたを取り除きます（果柄につながっている部分です）。',1);return}
+      var k=null,best=30;B.forEach(function(b){var d=dist(p,b);if(d<best){best=d;k=b}});if(!k)return;
+      if(k.open){say(msg,'この箱はもう見たから、<b>他の箱</b>を選ぼう。',1);return}openBox(k)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで1箱調べる。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();if(look){if(!seen)inspect();return}openBox(B.filter(function(b){return !b.open})[0])}});
+    later(function(){if(!done&&!nOpen)say(msg,'どの<b>箱</b>でも構いませんので、開けて抽出検査を行ってください。')},7000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

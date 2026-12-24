@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ナツメミッション・台南のくだもの</title>
+<meta name="description" content="南化でナツメを育てるおばさんと、畑の一年を過ごそう。色見本でうす緑の実を選び、てんびんで重さを分けるよ。地面から30センチの所で幹を切り、夏の夜には明かりをつけよう。午前と午後にさく花を組み合わせて、台風が来る前にネットをかけよう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/jujube.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/jujube.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/jujube.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/jujube.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/jujube.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/jujube.html">
+<meta property="og:title" content="ナツメミッション・台南のくだもの">
+<meta property="og:description" content="南化でナツメを育てるおばさんと、畑の一年を過ごそう。色見本でうす緑の実を選び、てんびんで重さを分けるよ。地面から30センチの所で幹を切り、夏の夜には明かりをつけよう。午前と午後にさく花を組み合わせて、台風が来る前にネットをかけよう。">
+<meta property="og:image" content="https://tainanyo.tw/img/jujube.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ナツメミッション・台南のくだもの">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"ナツメミッション","url":"https://tainanyo.tw/ja/jujube.html","description":"南化でナツメを育てるおばさんと、畑の一年を過ごそう。色見本でうす緑の実を選び、てんびんで重さを分けるよ。地面から30センチの所で幹を切り、夏の夜には明かりをつけよう。午前と午後にさく花を組み合わせて、台風が来る前にネットをかけよう。","inLanguage":"ja","image":"https://tainanyo.tw/img/jujube.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/jujube.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"南化（臺南市南化區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"南化區"},"geo":{"@type":"GeoCoordinates","latitude":23.0894,"longitude":120.5378}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>ナツメミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="南化のナツメ園の絵地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="昼と夏の夜を切りかえる"><button type="button" data-era="now" aria-pressed="true">昼</button><button type="button" data-era="past" aria-pressed="false">夏の夜</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var SKY='#F3ECE0',FIELD='#E6E2C0',HILL='#A9C48A',HILL2='#8DB070',NIGHT='#1E2742',WOOD='#7A5236',WOOD2='#4E3424',LEAF='#5E8E4A',LEAF2='#76A55C',
+    DG='#3F7A32',LG='#BFDC8C',YL='#E9D66A',GROUND='#C9B48E';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 一顆ナツメ：x y 中間，s 大小，c 顏色
+function zao(x,y,s,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M0 -9V-12" stroke="'+WOOD2+'" stroke-width="1.6" stroke-linecap="round"/><ellipse cy="0" rx="8" ry="9" fill="'+(c||LG)+'" stroke="#4E6A32" stroke-width="1"/><ellipse cx="-3" cy="-3.5" rx="2" ry="3" fill="#fff" opacity=".55"/></g>'}
+// 一棵棗樹：x 樹幹底，y 地面，s 大小；o.fr 果子 [[dx,dy,顏色],...]，o.fl 花苞（數量），o.cut 切る過只剩樹頭
+function zTree(x,y,s,o){o=o||{};var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  g+='<path d="M-4 0Q-3 -18 -2 -30L2 -30Q3 -18 4 0Z" fill="'+WOOD+'"/>';
+  if(o.cut)return g+'<ellipse cy="-30" rx="2.4" ry="1" fill="#E8C89A"/></g>';
+  g+='<path d="M0 -26L-14 -40M0 -26L13 -42" stroke="'+WOOD+'" stroke-width="2.4" stroke-linecap="round"/>';
+  g+='<ellipse cy="-46" rx="30" ry="20" fill="'+LEAF+'"/><ellipse cx="-12" cy="-52" rx="16" ry="11" fill="'+LEAF2+'"/><ellipse cx="12" cy="-50" rx="14" ry="10" fill="'+LEAF2+'"/>';
+  (o.fr||[]).forEach(function(f){g+=zao(f[0],f[1],.6,f[2])});
+  for(var k=0;k<(o.fl||0);k++){var a=k*2.4;g+='<circle cx="'+f1(Math.cos(a)*(10+k%3*7))+'" cy="'+f1(-46+Math.sin(a)*(6+k%3*4))+'" r="1.8" fill="#F6F0C0" stroke="#B8A850" stroke-width=".5"/>'}
+  return g+'</g>'}
+// 一個人（從旁邊看）：x 腳的中間，y 腳底，s 大小，c 衣服顏色；o.hat 戴斗笠
+function person(x,y,s,c,o){o=o||{};var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  g+='<path d="M-4 0V-12M4 0V-12" stroke="#4A3A30" stroke-width="3" stroke-linecap="round"/><path d="M-7 -12Q-8 -28 0 -29Q8 -28 7 -12Z" fill="'+(c||'#6C2024')+'"/>';
+  g+='<circle cy="-35" r="6.5" fill="#F2D2B4" stroke="#8A6A50" stroke-width=".8"/><path d="M-6.5 -36Q-6 -43 0 -43Q6 -43 6.5 -36Q3 -39 0 -39Q-3 -39 -6.5 -36Z" fill="#3A2A22"/>';
+  if(o.hat)g+='<path d="M-13 -39L0 -48L13 -39Z" fill="#E8D49A" stroke="#A8884A" stroke-width="1"/>';
+  return g+'</g>'}
+// 路燈（夜の照明用）：x y 燈頭，a 方向（0＝往下，正的往右轉），on 亮著
+function lamp(x,y,a,on){var g='<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+(-a)+')"><rect x="-7" y="-4" width="14" height="10" rx="3" fill="#D8D2C4" stroke="#6A6258" stroke-width="1.2"/><rect x="-5" y="5" width="10" height="3" rx="1.5" fill="'+(on?'#FFF3B0':'#9A948A')+'"/></g>';return g}
+function cone(x,y,a,len,c){var r=Math.PI/180,h=18*r,b=a*r,p1=[x+Math.sin(b-h)*len,y+Math.cos(b-h)*len],p2=[x+Math.sin(b+h)*len,y+Math.cos(b+h)*len];
+  return '<path d="M'+f1(x)+' '+f1(y)+'L'+f1(p1[0])+' '+f1(p1[1])+'L'+f1(p2[0])+' '+f1(p2[1])+'Z" fill="'+(c||'#FFF3B0')+'" opacity=".45"/>'}
+// 蜜蜂
+function bee(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><ellipse cx="-2" cy="-5" rx="4" ry="3" fill="#fff" opacity=".85"/><ellipse cx="2" cy="-5" rx="4" ry="3" fill="#fff" opacity=".85"/><ellipse rx="6" ry="4" fill="#F2C230" stroke="#4A3A20" stroke-width=".8"/><path d="M-1 -4V4M2.5 -3.5V3.5" stroke="#4A3A20" stroke-width="1.6"/></g>'}
+// 網的花紋（每張圖自己放 defs）
+function netDefs(id){return '<defs><pattern id="'+id+'" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0L7 7M7 0L0 7" stroke="#F4F4F0" stroke-width=".9" opacity=".9"/></pattern></defs>'}
+var ICON={
+  pick:'<path d="M-9 0H9L6 10H-6Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="-3" cy="-4" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="4" cy="-5" r="4" fill="none" stroke="#fff" stroke-width="2"/>',
+  scale:'<path d="M0 -10V9M-7 9H7M-10 -6H10" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-10 -6L-13 2H-7ZM10 -6L7 2H13Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>',
+  saw:'<path d="M-11 2H6L10 -3H-11Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-10 2l2 3l2 -3l2 3l2 -3l2 3l2 -3" stroke="#fff" stroke-width="1.4" fill="none"/><path d="M6 -3V-9H11V-3" fill="none" stroke="#fff" stroke-width="2"/>',
+  bulb:'<path d="M-5 4Q-9 0 -9 -4A9 9 0 1 1 9 -4Q9 0 5 4Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-4 7H4M-3 10H3" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  flower:'<circle r="2.6" fill="#fff"/><path d="M0 -4V-10M3.8 -1.2L9.5 -3M2.4 3.2L6 8M-2.4 3.2L-6 8M-3.8 -1.2L-9.5 -3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+  net:'<path d="M-10 10V-4Q0 -12 10 -4V10" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-10 0L0 10L10 0M-10 6L-4 0L6 10M10 6L4 0L-6 10" stroke="#fff" stroke-width="1.2" fill="none"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖（不是真實比例）：南化山邊的一片棗園。左下採收，左上集荷場，中間老樹，右夜の照明、開花，右下網室。
+// 「昼」（一開始的樣子）；「夏の夜」天黑，棗園裡的燈亮著。
+var STOPS=[{lv:1,n:'実をつむ',x:170,y:430,k:'pick'},{lv:2,n:'集荷場',x:130,y:200,k:'scale'},{lv:3,n:'古い木',x:350,y:300,k:'saw'},{lv:4,n:'夜の照明',x:540,y:250,k:'bulb'},{lv:5,n:'開花',x:620,y:420,k:'flower'},{lv:6,n:'網室',x:430,y:510,k:'net'}];
+var LAMPS=[[470,200],[540,170],[610,200],[500,310],[590,320]];
+function marker(s){return '<g transform="translate('+s.x+' '+s.y+')"><circle r="21" fill="#DB2E27" stroke="#fff" stroke-width="3"/><g transform="scale(1.3)">'+ICON[s.k]+'</g></g>'}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+FIELD+'"/>';
+  // 山
+  h+='<path d="M-400 -300V40Q-200 -40 0 30Q160 -60 330 10Q480 -50 640 20Q760 -40 1200 10V-300Z" fill="'+HILL+'"/><path d="M500 -300V-10Q640 -80 780 -10Q900 40 1200 -20V-300Z" fill="'+HILL2+'" opacity=".8"/>';
+  h+='<path d="M720 -300Q800 200 760 900L1200 900V-300Z" fill="'+HILL+'"/>';
+  // 路
+  h+='<path d="M-100 330Q120 320 260 350Q420 380 560 360Q700 340 900 380" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M130 200Q150 270 260 350" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>';
+  // 一排排棗樹
+  for(var r=0;r<4;r++)for(var c=0;c<7;c++){var x=200+c*70+(r%2)*30,y=170+r*95;if(Math.abs(x-130)<60&&Math.abs(y-200)<60)continue;if(x>380&&x<520&&y>440)continue;if(STOPS.some(function(q){return Math.abs(q.x-x)<48&&y-q.y>-30&&y-q.y<80}))continue;h+=zTree(x,y,1.05,{fr:[[-12,-42,LG],[10,-40,LG],[0,-54,DG]]})}
+  // 集荷場
+  h+='<rect x="60" y="150" width="140" height="70" fill="#E8DCC8" stroke="'+WOOD2+'" stroke-width="2"/><path d="M50 152L130 112L210 152Z" fill="#9AA4AC" stroke="#5A646C" stroke-width="2"/><rect x="104" y="180" width="52" height="40" fill="#6A5A4A"/>';
+  // 網室
+  h+='<rect x="380" y="455" width="150" height="80" fill="#DDE6D2" stroke="#8A9A80" stroke-width="2"/>'+netDefs('mapnet')+'<rect x="380" y="455" width="150" height="80" fill="url(#mapnet)"/>';
+  // 燈柱
+  LAMPS.forEach(function(p){h+='<path d="M'+p[0]+' '+(p[1]+60)+'V'+p[1]+'" stroke="#6A6258" stroke-width="3"/>'+lamp(p[0],p[1],0,0)});
+  h+='<g id="deco"></g>';
+  h+='<text x="400" y="600" font-size="13" fill="#5A6A74" text-anchor="middle" stroke="'+FIELD+'" stroke-width="4" paint-order="stroke">イメージ図です（実際の縮尺ではありません）</text>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+30)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+30)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+40)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){
+  var lab=function(t,c,bg){return '<text x="400" y="96" font-size="16" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="'+bg+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  var q='<circle cx="120" cy="60" r="26" fill="#F7D774"/>'+person(230,452,1.1,'#5E8AB4',{hat:1})+lab('1月の昼、実が熟したよ','#6C2024',FIELD);
+  var p='<rect x="-400" y="-300" width="1600" height="1200" fill="'+NIGHT+'" opacity=".62"/><circle cx="120" cy="60" r="22" fill="#F6EEC8"/><circle cx="130" cy="54" r="20" fill="#3A4466"/>';
+  LAMPS.forEach(function(l){p+='<circle cx="'+l[0]+'" cy="'+(l[1]+40)+'" r="46" fill="#FFF3B0" opacity=".22"/>'+lamp(l[0],l[1],0,1)});
+  p+=lab('夏の夜、明かりをつける園も','#FFF3D6',NIGHT);
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'</g><g id="now">'+q+'</g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[0,-50,760,760],kick:'ナツメミッション',h:'南化のナツメ',
+   html:'<p>台南の<b>南化（ナンホア）</b>は山のふもと。地元の農家の組合によると、昼と夜の気温の差が大きく、水もたっぷり。1月には<b>ナツメ</b>が食べごろだよ。</p><p>ナツメ農家のおばさんと果樹園へ行こう。まず実をつんでから、1年かけてどう育つのか見てみよう。</p><p class="task">おばさんと1月の収穫から次の収穫までをたどろう。ステージをクリアするたびに、スタンプが1つもらえるよ。</p>',
+   after:'<p class="note">地図の右上で<b>昼</b>と<b>夏の夜</b>を切りかえよう。夏の夜に明かりをつける園もあるよ。<br>台南では、だいたい12月から次の年の3月までが収穫の時期だよ。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・1月の果樹園',h:'色を見てつもう',
+   html:'<p>1月、木には丸い<b>ナツメ</b>がいっぱい。こい緑、うすい緑、もう黄色い実もあるよ。</p><p>「遠くに送るなら<b>うすい緑</b>だよ」とおばさん。こい緑はまだ早いし、黄色い実は甘いけど、すぐにいたんでしまうんだって。</p><p class="note">おとなの方へ　高雄区農業改良場の台湾ナツメの収穫時期に関する報告によると、黄色いほど熟して甘くなり、日持ちが短くなります。『豊年』2008年は、収穫適期の皮は緑から薄緑で、へたの周りがなめらかでしわがないとしています。色見本はゲーム用で、多くの農家は目で判断します。</p>',
+   task:'下の<b>色見本</b>をおさえて実に重ねよう。輪と同じ<b>うすい緑</b>の実だけを4つつもう。',game:'pick',stamp:['pick','実をつんだ'],
+   win:'うすい緑の実を4つつめたね。日に当てずに、早く運ぼう。',
+   why:['ナツメの食べごろはどうわかる？','黄色いほど熟して甘いけれど、早くいたむよ。緑がこいとその反対。<b>へた</b>のまわりも見てね。つるっとして、しわがなければつみごろだよ。'],
+   q:{t:'遠くに送るなら、どの色をつむ？',o:['こい緑','うすい緑','まっ黄色'],a:1,hint:'色見本の輪は何色だった？',
+      e:'正解！<b>うすい緑</b>の実は長もちするよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・集荷場',h:'重さで分けよう',
+   html:'<p>つんだ実は<b><ruby>集荷場<rt>しゅうかじょう</rt></ruby></b>へ。1つずつ<b>重さ</b>をはかって<b><ruby>選別<rt>せんべつ</rt></ruby></b>し、同じくらいの重さの実を1つの箱に入れるよ。</p><p>おばさんがてんびんを出してくれたよ。自分でくらべてみよう。</p><p class="note">おとなの方へ　前述の報告では、集荷場で機械を使って重さで分け、傷のある実は人の手で取り除いています。楠西のある園では重さで8段階に分けますが（自由時報、2026年）、園により異なります。てんびんはゲーム用です。南化区農会に集荷場や選別機があるかは未確認です。</p>',
+   task:'2つの実を<b>てんびん</b>にのせよう。下がるほうが重いよ。下の3つのわくに<b>重い順</b>に入れてね。',game:'grade',stamp:['scale','分けた'],
+   win:'できたね！いちばん重い実が最初のわくだよ。選別機も1つずつ重さをはかって分けるんだ。',
+   why:['ナツメはどこへ行くの？','台湾中で食べられるほか、<b>日本</b>にも送るよ。2022年の報道では、南化のナツメを日本へ送る前に、1.2℃で14日間冷やす決まりだったんだって。'],
+   q:{t:'てんびんで下がるほうの実は？',o:['重い','軽い','同じ重さ'],a:0,hint:'重い実はお皿を下におすよ。',
+      e:'正解！下がるほうが<b>重い</b>よ。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・2月の古い木',h:'幹を切ろう',
+   html:'<p>収穫が終わった2月に、おばさんがびっくりすることをするよ。木の幹を<b>のこぎりで切る</b>んだ！</p><p>これが<b><ruby>幹<rt>みき</rt></ruby>の更新</b>。地面から<b>30 cm</b>くらいの高さで切るよ。1か月たつと切り口の下から<b><ruby>新芽<rt>しんめ</rt></ruby></b>が出るよ。2～3本を残して、新しい幹に育てるんだ。</p><p class="note">おとなの方へ　農糧署の2014年の報告では、収穫後に地上30 cmで切り、約1か月後に新しい枝を2～3本残します。『豊年』2007年は2～3月の幹の更新と新芽への接ぎ木を紹介しています。太さで選ぶのはゲーム上の工夫です。</p>',
+   task:'<b>のこぎり</b>を上下に動かして、ものさしの<b>30 cm</b>に合わせて「切る」をおそう。芽が出たら<b>太い順</b>に3本タップして残そう。',game:'saw',stamp:['saw','幹を切った'],
+   win:'幹を切って新芽を3本選べたね。新しい幹になって、冬にはまた実をつけるよ。',
+   why:['どうして木を切るの？','ナツメの花がさくのは<b>その年にのびた枝</b>。毎年、収穫後に古い幹を切って、新しい枝を育てるよ。育てたい種類の枝を新芽につなぐ「接ぎ木」もするんだ。'],
+   q:{t:'幹を切るのは地面からどれくらいの高さ？',o:['30 cm','3メートル','木のてっぺん'],a:0,hint:'ものさしのどの数字に合わせた？',
+      e:'正解！地面から<b>30 cm</b>くらいだよ。'}},
+  {cam:[0,0,300,225],era:'past',kick:'ステージ4・6月末の夜',h:'明かりをつけよう',
+   html:'<p>6月の終わりには<b><ruby>夜<rt>よる</rt></ruby>の照明</b>を使う園もあるよ。暗くなったらランプをつけて、木を照らすんだ。</p><p>毎晩、<b>40日</b>ほど続けると、花が早くさくよ。実が熟すのも1か月以上早まるんだ！</p><p class="note">おとなの方へ　前述の報告では、6月20～25日ごろから日没後に40日間照明を当てます。毎晩6～9時間の照明で収穫が35～40日早まり、蛍光灯が最も経済的でした。2017年には台南の関廟、玉井、南化で実施例がありました。現在の南化での実施は現地での確認が必要です。ランプの形と回し方はゲーム用です。</p>',
+   task:'<b>ランプ</b>をタップして向きを変えよう。4つとも木に光を当ててから「点灯」をおしてね。',game:'lamp',stamp:['bulb','点灯した'],
+   win:'40晩たったら、枝につぼみがいっぱい！',
+   why:['なぜ夜に照らすの？','実を<b>早く熟させる</b>ためだよ。夜に照らすと枝のふしが増えて早く花がさき、1か月以上早く収穫できるんだ。'],
+   q:{t:'夜に果樹園を照らすのは何のため？',o:['実を早く熟させる','どろぼうを追いはらう','夜景を楽しんでもらう'],a:0,hint:'40晩照らしたら、木に何が出てきた？',
+      e:'正解！光で実が<b>早く熟す</b>んだよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・7月の花',h:'2種類の花を組み合わせよう',
+   html:'<p>7月、ナツメの小さな花がいっぱい。<b>午前中</b>にさく種類と、<b>午後</b>にさく種類があるよ。</p><p>両方あると、ミツバチや<b>クロバエ</b>が飛び回って<b><ruby>受粉<rt>じゅふん</rt></ruby></b>を手伝い、実がたくさんなるよ。ここは午前中にさく木ばかり。おばさんは午後にさく枝を接ぎ木するよ。</p><p class="note">おとなの方へ　午前と午後に開花する品種を一緒に植えるか、授粉用の枝を接ぎ木します。香りのある花に主にミツバチ、ハエ、クロバエが花粉を運びます。前述の報告と新品種「高雄11号・珍蜜」の紹介を参照。開花はおよそ6～8月。木の配置と枝の数はゲーム用です。</p>',
+   task:'午後にさく枝は<b>2本</b>だけ。木をタップして接ぎ木しよう。<b>どの木</b>にも、自分か上下左右のとなりに午後の花があるようにね。',game:'mix',stamp:['flower','花を合わせた'],
+   win:'どの木の近くにも両方の花がそろったね！ミツバチが飛び回って、花が散ると小さな実ができたよ。',
+   why:['どうして2種類の花がいるの？','ナツメの花は、花粉を出す時と受け取れる時がちがうよ。午前と午後にさく木を一緒に育てると、虫が花粉を運んで、実がたくさんなるんだ。'],
+   q:{t:'ナツメの受粉を手伝うのは？',o:['ミツバチとクロバエ','小鳥','風車'],a:0,hint:'花のまわりを飛んでいたのはだれ？',
+      e:'正解！<b>ミツバチとクロバエ</b>が受粉を手伝うよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・10月の網室',h:'台風の前に網をかけよう',
+   html:'<p>10月、枝には小さな実がいっぱい。でも<b><ruby>台風<rt>たいふう</rt></ruby></b>が来るよ。<b>ミバエ</b>や小鳥も実をねらっているんだ。</p><p>おばさんの果樹園は網でおおう<b><ruby>網室<rt>もうしつ</rt></ruby></b>だよ。台風が来る前に網を引き上げよう。</p><p class="note">おとなの方へ　実がつくとミカンコミバエや野鳥を防ぐため網をかけます。台風警報の際は先に網をかけ、通過後に外し、実がついたら収穫が終わるまで再びかけます。農糧署と前述の報告を参照。開花と結実の7～11月は台風の時期でもあります。網の引き方はゲーム用です。</p>',
+   task:'地面の<b>網</b>を引き上げ、屋根の<b>点線</b>をこえたらはなそう。3列ともおおってね。',game:'net',stamp:['net','網をかけた'],
+   win:'全部おおえたね！台風が過ぎて、ミバエも小鳥も入れない。冬になると、またナツメが熟すよ。',
+   why:['網は何を防ぐの？','<b>ミバエ</b>や<b>野鳥</b>が入るのを防ぎ、台風からも守るよ。花がさいて実がなる7～11月は台風が多い時期なんだ。'],
+   q:{t:'果樹園の網で防げるものは？',o:['ミバエと小鳥','太陽','月'],a:0,hint:'ナツメを食べに来たのは？',
+      e:'正解！網で<b>ミバエと小鳥</b>を防げるよ。'}},
+  {cam:[0,-50,760,760],kick:'ミッションクリア',h:'南化のナツメ',
+   html:'<p>おばさんと1年を過ごしたね。1月は色を見てつみ、重さで分けたよ。2月に幹を切り、6月の夜に明かりをつけ、7月に花を組み合わせ、10月は台風の前に網をかけたね。冬にはまた実が熟したよ。</p><p>ナツメのあだ名は<b>台湾リンゴ</b>。昔は小さくて味もいまひとつ。何代にもわたって育て方や品種を工夫し、大きくて甘くなったんだ。</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#F3ECE0',W_LEAF='#DCE8CC',W_NIGHT='#2A3454',W_SOIL='#EFE4D0';
+function wGround(c){return '<rect x="-90" y="44" width="180" height="16" fill="'+(c||GROUND)+'"/>'}
+var WORDS={
+  'ナツメ':['台南の冬のくだもの。緑色で丸く、かむとシャキッ。正式にはインドナツメと呼ばれるよ。',zao(-26,4,3.6,LG)+zao(30,10,3,LG),W_LEAF],
+  '台湾リンゴ':['ナツメのあだ名。「台湾の青リンゴ」とも呼ばれるよ。',zao(0,4,5,LG),W_LEAF],
+  'へた':['実と枝がつながるところ。まわりにしわがなく、なめらかなら食べごろだよ。',zao(0,14,5.2,LG)+'<circle cy="-36" r="16" fill="none" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="4 3"/>',W_LEAF],
+  '集荷場':['農家がつんだくだものを持ちより、種類や重さで分けて箱づめするところ。',wGround()+'<rect x="-60" y="-4" width="120" height="48" fill="#E8DCC8" stroke="'+WOOD2+'" stroke-width="2"/><path d="M-70 -2L0 -36L70 -2Z" fill="#9AA4AC" stroke="#5A646C" stroke-width="2"/><rect x="-20" y="14" width="40" height="30" fill="#6A5A4A"/>',W_SOIL],
+  '選別':['実を重さで分け、同じくらいのものを同じ箱に入れること。','<rect x="-80" y="0" width="48" height="36" fill="#C89A5A" stroke="'+WOOD2+'" stroke-width="1.6"/><rect x="-24" y="0" width="48" height="36" fill="#C89A5A" stroke="'+WOOD2+'" stroke-width="1.6"/><rect x="32" y="0" width="48" height="36" fill="#C89A5A" stroke="'+WOOD2+'" stroke-width="1.6"/>'+zao(-56,-10,2.2)+zao(0,-8,1.8)+zao(56,-6,1.4),W_SOIL],
+  '幹の更新':['毎年、収穫後にナツメの幹を切って、新しい枝がのびるようにすること。',wGround()+zTree(0,44,2.2,{cut:1})+'<path d="M-40 -10H40" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="5 4"/>',W_LEAF],
+  '新芽':['出たばかりのやわらかい枝。2～3本残して新しい幹に育てるよ。',wGround()+zTree(0,44,2.2,{cut:1})+'<path d="M-2 -20Q-24 -40 -30 -56M2 -20Q4 -44 2 -62M3 -20Q26 -38 32 -54" stroke="'+LEAF2+'" stroke-width="5" fill="none" stroke-linecap="round"/>',W_LEAF],
+  '夜の照明':['夏の夜に光を当てると、花が早くさき、実が1か月以上早く熟すよ。','<rect x="-90" y="-60" width="180" height="120" fill="'+NIGHT+'"/>'+wGround('#3A3A2A')+cone(-40,-40,40,110)+'<path d="M-40 44V-40" stroke="#9A948A" stroke-width="3"/>'+lamp(-40,-40,40,1)+zTree(30,44,1.4,{}),W_NIGHT],
+  '受粉':['花のめしべに花粉がつくこと。実がなるために大切だよ。',zTree(0,60,2,{fl:9})+bee(34,-50,2.2),W_LEAF],
+  'クロバエ':['ナツメの花に飛んできて、花粉を運ぶハエの仲間。','<g transform="scale(3.4)"><ellipse cx="-3" cy="-4" rx="4" ry="2.6" fill="#fff" opacity=".85"/><ellipse cx="3" cy="-4" rx="4" ry="2.6" fill="#fff" opacity=".85"/><ellipse rx="5" ry="3.4" fill="#2E8A7A" stroke="#1E4A40" stroke-width=".6"/><circle cx="5" r="2.4" fill="#8A2A22"/></g>',W_LEAF],
+  '網室':['果樹園を網でおおったもの。ミバエや野鳥、台風から実を守るよ。',netDefs('wnet')+wGround()+zTree(-30,44,1.4,{})+zTree(30,44,1.4,{})+'<rect x="-76" y="-40" width="152" height="84" fill="url(#wnet)" stroke="#8A9A80" stroke-width="2"/>',W_LEAF],
+  'ミバエ':['実を食べていためる小さな虫。農家は網で防いでいるよ。',zao(-20,10,4,LG)+'<g transform="translate(40 -30) scale(3)"><ellipse cx="-3" cy="-4" rx="4" ry="2.4" fill="#fff" opacity=".85"/><ellipse cx="3" cy="-4" rx="4" ry="2.4" fill="#fff" opacity=".85"/><ellipse rx="5" ry="3" fill="#C8862A" stroke="#5A3A1A" stroke-width=".6"/><circle cx="5" r="2.2" fill="#B23A2A"/></g>',W_LEAF]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["台南市南化区","台南市南化区"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-jujube';
+var NOTE='おとなの方へ　台南の収穫期はおよそ12月から翌年3月です。玉井、楠西、関廟で多く、南化でも栽培されています。果物狩りは開放日と予約の要否を事前に確認してください。果樹園は農家の仕事場です。無断で入ったり実を取ったりしないでください。<br>出典　邱祝櫻・顔昌瑞の台湾ナツメの生産時期と産業に関する報告（高雄区農業改良場、2017年。熟度、重量選別、午前・午後の開花型、ミツバチとクロバエの受粉、夜間照明、網での防除、7～11月の台風、品種改良と台湾リンゴの名）。呉宝芬『農政与農情』259号（2014年。地上30 cmで切り1か月後に2～3本残す方法、網の着脱）。郝秀花・温宏治のアザミウマ防除の記事（『豊年』2007年。2～3月の更新と接ぎ木、10月の網）。邱祝櫻の品種育成記事（『豊年』2008年。へたの周りのしわ）と高雄11号「珍蜜」の紹介（『農政与農情』264号、2014年）。NOWnews 2024年1月25日（南化区農会の寒暖差、水、収穫期の話）、公共テレビ2022年12月15日（日本向けは1.2℃で14日間冷蔵）、自由時報2026年1月2日（栽培面積と重量選別）。色見本、てんびん、ランプ、網、木の並びはゲーム用で、地図は実際の縮尺とは異なります。';
+
+
+var GAMES={
+  start:function(area){
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：1 月的棗園。按住色見本（淺綠的圓圈）拖到果子上放開：淺綠的採進籃子，深綠、黃的說明為什麼不採 */
+  pick:function(area,i,l){
+    var F=[{x:66,y:92,c:DG},{x:100,y:62,c:LG},{x:132,y:104,c:YL},{x:162,y:60,c:DG},{x:172,y:112,c:LG},{x:208,y:72,c:LG},{x:242,y:102,c:DG},{x:100,y:136,c:YL},{x:216,y:134,c:LG}],
+        RC={x:118,y:168},BK={x:214,y:172},hold=false,cx=RC.x,cy=RC.y,n=0,done=false,tries=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="176" width="1200" height="80" fill="'+GROUND+'"/>'+
+      '<path d="M152 178Q154 150 155 128L165 128Q166 150 168 178Z" fill="'+WOOD+'"/><ellipse cx="160" cy="96" rx="124" ry="64" fill="'+LEAF+'"/><ellipse cx="110" cy="80" rx="54" ry="34" fill="'+LEAF2+'"/><ellipse cx="214" cy="84" rx="50" ry="32" fill="'+LEAF2+'"/>'+
+      '<path d="M196 168H232L228 186H200Z" fill="#C89A5A" stroke="'+WOOD2+'" stroke-width="1.4"/>'+
+      '<text x="160" y="22" font-size="14" font-weight="700" fill="#5A4E48" text-anchor="middle">1月の果樹園</text>'+
+      '<g id="fr"></g><g id="cd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fr=svg.querySelector('#fr'),cd=svg.querySelector('#cd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';
+      F.forEach(function(f){if(!f.got)h+=zao(f.x,f.y,1.25,f.c)});
+      for(var k=0;k<n;k++)h+=zao(BK.x-12+k*8,BK.y-6-(k%2)*3,.8,LG);
+      fr.innerHTML=h;
+      cd.innerHTML=done?'':'<circle cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="16" fill="none" stroke="#fff" stroke-width="10"/><circle cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="16" fill="none" stroke="'+LG+'" stroke-width="7"/><circle cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="21" fill="none" stroke="#6A7A50" stroke-width="1"/>'+
+        (hold?'':'<text x="'+f1(cx-26)+'" y="'+f1(cy+5)+'" font-size="13" font-weight="700" fill="#4E6A32" text-anchor="end">色見本</text>');
+      bar.style.width=(done?100:n/4*90)+'%'}
+    draw();
+    function judge(f){
+      if(!f){say(msg,'輪のまん中に<b>実</b>を合わせて、はなしてね。',1);return}
+      if(f.c===DG){say(msg,'輪より<b>こい色</b>だね。まだ青いから、あと何日か木に残そう。',1);return}
+      if(f.c===YL){say(msg,'もう<b>黄色</b>だね。甘いけれど長もちしないから、遠くへは送れないよ。',1);return}
+      f.got=true;n++;draw();
+      if(n>=4){done=true;draw();lvDone(area,i,l,msg,'うすい緑のナツメでかごがいっぱい！');return}
+      say(msg,'見本と同じ<b>うすい緑</b>。かごに入れたよ。あと '+(4-n)+' つ。')}
+    function near(c){var b=null,bd=22;F.forEach(function(f){var d=dist(c,f);if(!f.got&&d<bd){bd=d;b=f}});return b}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){tries++;if(dist(p,{x:cx,y:cy})<28){hold=true;cx=p.x;cy=p.y-24;draw();return}
+        say(msg,'下の<b>色見本</b>（うすい緑の輪）をおさえて、実に重ねよう。',1);return}
+      if(t==='move'&&hold){cx=clamp(p.x,20,300);cy=clamp(p.y-24,30,176);draw();return}
+      if(t==='up'&&hold){hold=false;var f=near({x:cx,y:cy});cx=RC.x;cy=RC.y;draw();judge(f)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','ナツメの木。Enterでうすい緑の実を1つつむ');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();judge(F.filter(function(f){return !f.got&&f.c===LG})[0])}});
+    later(function(){if(!tries)say(msg,'木の下のうすい緑の<b>色見本</b>を実に重ね、はなして色をくらべよう。')},8000);
+  },
+
+  /* 第 2 關：集荷場。拖兩顆ナツメ上天平比重，再照重い到軽い放進 3 個格子（重量每次打亂） */
+  grade:function(area,i,l){
+    var W=[48,42,36].sort(function(){return Math.random()-.5}),TAG=[['#DB2E27','赤い点'],['#3A6FB0','青い点'],['#E8B83A','黄色い点']],
+        TB=[{x:50,y:166},{x:90,y:166},{x:130,y:166}],SL=[{x:192,y:164,n:'重い'},{x:238,y:164,n:''},{x:284,y:164,n:'軽い'}],
+        Z=W.map(function(w,k){return {w:w,k:k,at:'t'+k}}),hold=-1,hx=0,hy=0,ang=0,done=false,tries=0,told='';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="176" width="1200" height="80" fill="#D8C8A8"/><rect x="-400" y="172" width="1200" height="6" fill="#B89A6A"/>'+
+      '<path d="M160 56V150M140 150H180" stroke="#6A6258" stroke-width="4" stroke-linecap="round"/>'+
+      SL.map(function(q,k){return '<rect x="'+(q.x-20)+'" y="'+(q.y-16)+'" width="40" height="30" rx="3" fill="#C89A5A" stroke="'+WOOD2+'" stroke-width="1.4"/><text x="'+q.x+'" y="'+(q.y-24)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">'+(k+1)+(q.n?' '+q.n:'')+'</text>'}).join('')+
+      '<text x="90" y="138" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">つんだ実</text>'+
+      '<text x="160" y="22" font-size="14" font-weight="700" fill="#5A4E48" text-anchor="middle">集荷場のてんびん</text>'+
+      '<g id="bl"></g><g id="zz"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bl=svg.querySelector('#bl'),zz=svg.querySelector('#zz'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function ends(){var r=ang*Math.PI/180;return [{x:160-62*Math.cos(r),y:56+62*Math.sin(r)},{x:160+62*Math.cos(r),y:56-62*Math.sin(r)}]}
+    function pos(a){var e=ends();if(a==='L')return {x:e[0].x,y:e[0].y+30};if(a==='R')return {x:e[1].x,y:e[1].y+30};if(a[0]==='s')return SL[+a[1]];return TB[+a[1]]}
+    function who(a){return Z.filter(function(z){return z.at===a})[0]}
+    function fruit(x,y,k){return zao(x,y-6,1.5,LG)+'<circle cx="'+f1(x+7)+'" cy="'+f1(y)+'" r="4" fill="'+TAG[k][0]+'" stroke="#fff" stroke-width="1"/>'}
+    function target(){var L=who('L'),R=who('R');if(L&&R)return L.w>R.w?12:-12;if(L)return 12;if(R)return -12;return 0}
+    function draw(){var e=ends(),h='<path d="M'+f1(e[0].x)+' '+f1(e[0].y)+'L'+f1(e[1].x)+' '+f1(e[1].y)+'" stroke="#6A6258" stroke-width="4" stroke-linecap="round"/><circle cx="160" cy="56" r="4" fill="#6A6258"/>';
+      e.forEach(function(q){h+='<path d="M'+f1(q.x)+' '+f1(q.y)+'L'+f1(q.x-18)+' '+f1(q.y+30)+'M'+f1(q.x)+' '+f1(q.y)+'L'+f1(q.x+18)+' '+f1(q.y+30)+'" stroke="#8A8278" stroke-width="1.2"/><path d="M'+f1(q.x-24)+' '+f1(q.y+30)+'Q'+f1(q.x)+' '+f1(q.y+40)+' '+f1(q.x+24)+' '+f1(q.y+30)+'Z" fill="#B8B2A6" stroke="#6A6258" stroke-width="1.4"/>'});
+      bl.innerHTML=h;h='';
+      Z.forEach(function(z){if(z.k===hold)return;var q=pos(z.at);h+=fruit(q.x,q.y,z.k)});
+      zz.innerHTML=h;hd.innerHTML=hold>=0?fruit(hx,hy,hold):'';
+      bar.style.width=(done?100:Z.filter(function(z){return z.at[0]==='s'}).length/3*90)+'%'}
+    draw();
+    anim(function(dt){var tg=target();if(Math.abs(tg-ang)>.2){ang+=(tg-ang)*Math.min(1,dt*(reduce?30:6));draw()}
+      else if(tg!==ang){ang=tg;draw()}
+      var L=who('L'),R=who('R'),key=L&&R?L.k+'-'+R.k:'';
+      if(key&&key!==told&&Math.abs(tg-ang)<1){told=key;var hv=L.w>R.w?L:R;say(msg,(hv===L?'左':'右')+'が下がったよ。<b>'+TAG[hv.k][1]+'</b>の実が重いよ。'+'ほかの実とくらべるか、下のわくに入れよう。')}
+      if(!key)told=''});
+    function check(){if(Z.some(function(z){return z.at[0]!=='s'}))return;
+      var ok=Z.every(function(z){return Z.every(function(o){return o===z||(+z.at[1]<+o.at[1])===(z.w>o.w)})});
+      if(ok){done=true;draw();lvDone(area,i,l,msg,'重い順に並んだよ！');return}
+      say(msg,'おしい！2つをてんびんでくらべて、<b>いちばん重い実</b>を最初のわくに入れよう。',1)}
+    function drop(k,a){var o=who(a);if(o&&o.k!==k)o.at=Z[k].at;Z[k].at=a;draw();check()}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){tries++;var best=-1,bd=24;Z.forEach(function(z){var q=pos(z.at),d=dist(p,{x:q.x,y:q.y-6});if(d<bd){bd=d;best=z.k}});
+        if(best<0){say(msg,'<b>ナツメ</b>をおさえて、てんびんのお皿にのせよう。',1);return}
+        hold=best;hx=p.x;hy=p.y-14;draw();return}
+      if(t==='move'&&hold>=0){hx=clamp(p.x,14,306);hy=clamp(p.y-14,30,180);draw();return}
+      if(t==='up'&&hold>=0){var k=hold,c={x:hx,y:hy},best=null,bd=30;hold=-1;
+        ['L','R','s0','s1','s2','t0','t1','t2'].forEach(function(a){var q=pos(a),d=dist(c,q);if(d<bd){bd=d;best=a}});
+        if(!best){draw();say(msg,'てんびんの<b>お皿</b>か、下の<b>わく</b>に入れよう。',1);return}
+        drop(k,best)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','てんびんと3つのわく。Enterでナツメを重い順に並べる');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      Z.slice().sort(function(a,b){return b.w-a.w}).forEach(function(z,r){z.at='s'+r});draw();check()}});
+    later(function(){if(!tries)say(msg,'左下の<b>ナツメ</b>をてんびんのお皿にのせよう。左右に1つずつのせると、どっちが下がるかな？')},8000);
+  },
+
+  /* 第 3 關：2 月。上下拖切る子對準尺上 30 cm，按「切る」；1か月後冒出 5 枝新芽，點 3 枝粗的綁紅帶留下 */
+  saw:function(area,i,l){
+    var G=172,CM=2,sy=78,phase=0,fall=0,done=false,tries=0,A=[-64,-32,0,32,64],TH=[1,0,1,1,0],keep=[0,0,0,0,0],CY=G-30*CM,b=null;
+    var ruler='<rect x="96" y="'+(G-120)+'" width="16" height="120" fill="#F2E2B0" stroke="#A8884A" stroke-width="1.2"/>';
+    for(var k=0;k<=6;k++)ruler+='<path d="M96 '+(G-k*20)+'h9" stroke="#6A5A3A" stroke-width="1.4"/><text x="90" y="'+(G-k*20+5)+'" font-size="13" font-weight="700" fill="#6A5A3A" text-anchor="end">'+(k*10)+'</text>';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="'+G+'" width="1200" height="80" fill="'+GROUND+'"/>'+ruler+
+      '<text x="104" y="'+(G-128)+'" font-size="13" font-weight="700" fill="#6A5A3A" text-anchor="middle">cm</text>'+
+      '<text x="214" y="22" font-size="14" font-weight="700" fill="#5A4E48" text-anchor="middle">2月・収穫後の木</text>'+
+      '<g id="tr"></g><g id="sw"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tr=svg.querySelector('#tr'),sw=svg.querySelector('#sw');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function cm(){return Math.round((G-sy)/CM)}
+    function tip(k,r){var a=A[k]*Math.PI/180;return {x:160+Math.sin(a)*r,y:CY-Math.cos(a)*r}}
+    function draw(){var h='<path d="M152 '+G+'V'+CY+'H168V'+G+'Z" fill="'+WOOD+'"/>';
+      if(phase<2){h+='<g transform="rotate('+f1(fall*80)+' 168 '+CY+') translate(0 '+f1(fall*30)+')" opacity="'+f1(1-fall)+'"><path d="M152 '+CY+'V60H168V'+CY+'Z" fill="'+WOOD+'"/><path d="M160 76L128 52M160 70L194 46" stroke="'+WOOD+'" stroke-width="5" stroke-linecap="round"/><ellipse cx="160" cy="44" rx="62" ry="28" fill="'+LEAF+'"/><ellipse cx="136" cy="38" rx="28" ry="16" fill="'+LEAF2+'"/><ellipse cx="190" cy="40" rx="24" ry="14" fill="'+LEAF2+'"/></g>'}
+      else{h+='<ellipse cx="160" cy="'+CY+'" rx="8" ry="2.4" fill="#E8C89A"/>';
+        A.forEach(function(a,k){if(phase===3&&!keep[k])return;var t=tip(k,58),m=tip(k,30);
+          h+='<path d="M'+f1(160+a/16)+' '+(CY+4)+'Q'+f1(m.x)+' '+f1(m.y+6)+' '+f1(t.x)+' '+f1(t.y)+'" stroke="'+LEAF2+'" stroke-width="'+(TH[k]?6:2.2)+'" fill="none" stroke-linecap="round"/><ellipse cx="'+f1(t.x)+'" cy="'+f1(t.y-4)+'" rx="5" ry="8" fill="'+LEAF+'" transform="rotate('+a+' '+f1(t.x)+' '+f1(t.y-4)+')"/>';
+          if(keep[k])h+='<circle cx="'+f1(m.x)+'" cy="'+f1(m.y)+'" r="4" fill="#DB2E27"/><path d="M'+f1(m.x)+' '+f1(m.y)+'l-6 7M'+f1(m.x)+' '+f1(m.y)+'l6 7" stroke="#DB2E27" stroke-width="2.4" stroke-linecap="round"/>'})}
+      tr.innerHTML=h;
+      sw.innerHTML=phase===0?'<path d="M124 '+f1(sy)+'H198L204 '+f1(sy-8)+'H124Z" fill="#C8CCD0" stroke="#5A646C" stroke-width="1.2"/><path d="M124 '+f1(sy)+'l4 4l4 -4l4 4l4 -4l4 4l4 -4l4 4l4 -4l4 4l4 -4l4 4l4 -4l4 4l4 -4l4 4l4 -4l4 4l4 -4" stroke="#5A646C" stroke-width="1" fill="none"/><rect x="200" y="'+f1(sy-14)+'" width="22" height="14" rx="5" fill="#B5553C" stroke="#6A2A1A" stroke-width="1.2"/><text x="230" y="'+f1(sy+5)+'" font-size="15" font-weight="700" fill="#6C2024">'+cm()+' cm</text>':
+        (phase>=2?'<text x="214" y="44" font-size="15" font-weight="700" fill="#3F6B2E" text-anchor="middle">1か月後</text>':'');
+      bar.style.width=(done?100:phase<2?10:30+keep.filter(Boolean).length*20)+'%'}
+    draw();
+    function cut(){tries++;var c=cm();
+      if(c>33){say(msg,'高すぎるよ。今は '+c+' cm。少し下げて<b>30</b>に合わせよう。',1);return}
+      if(c<27){say(msg,'低すぎるよ。今は '+c+' cm。少し上げて<b>30</b>に合わせよう。',1);return}
+      phase=1;if(b)b.remove();say(msg,'30 cmで切れたね！');
+      anim(function(dt){fall=Math.min(1,fall+dt/(reduce?.1:.9));draw();
+        if(fall>=1){phase=2;draw();say(msg,'1か月後、切り口の下に<b>新芽</b>が5本出たよ。<b>太い順</b>に3本タップして、赤いリボンを結んで残そう。');return false}})}
+    function pickS(k){tries++;
+      if(keep[k]){say(msg,'もう赤いリボンがついているよ。');return}
+      if(!TH[k]){say(msg,'これは<b>細い</b>ね。太くて強い芽を選ぼう。',1);return}
+      keep[k]=1;draw();var n=keep.filter(Boolean).length;
+      if(n>=3){phase=3;done=true;draw();lvDone(area,i,l,msg,'太い芽を3本残して、細い芽を切ったよ。');return}
+      say(msg,'リボンを結んだよ。あと '+(3-n)+' 本。')}
+    b=bigBtn(area,'切る');b.addEventListener('click',function(){if(phase===0)cut()});
+    drag(svg,function(t,p){if(done)return;
+      if(phase===0){if(t==='down'||t==='move'){if(t==='down')tries++;if(p.x>60)sy=clamp(p.y,56,166),draw()}return}
+      if(phase===2&&t==='down'){var best=-1,bd=24;A.forEach(function(a,k){[30,44,58].forEach(function(r){var d=dist(p,tip(k,r));if(d<bd){bd=d;best=k}})});
+        if(best<0){say(msg,'<b>新芽</b>を1本タップしよう。',1);return}pickS(best)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','木とものさし。上下キーでのこぎりを動かし、Enterで切るか新芽を選ぶ');
+    svg.addEventListener('keydown',function(e){if(done)return;
+      if(phase===0&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();sy=clamp(sy+(e.key==='ArrowUp'?-2:2),56,166);draw();return}
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();if(phase===0){sy=CY;cut()}else if(phase===2)pickS(keep.findIndex(function(v,k){return !v&&TH[k]}))}});
+    later(function(){if(tries<2)say(msg,'絵を<b>上下になぞる</b>とのこぎりが動くよ。右の数字が<b>30 cm</b>になったら「切る」をおそう。')},8000);
+  },
+
+  /* 第 4 關：6 月底晚上。夜の照明轉方向（每點一下轉 45 度），4 盞燈的光都照到棗樹，再按「点灯」連照 40 天 */
+  lamp:function(area,i,l){
+    var G=174,T=[{x:70,y:114},{x:160,y:114},{x:250,y:114}],L=[{x:28,y:44,a:135},{x:115,y:40,a:90},{x:205,y:40,a:0},{x:292,y:44,a:45}],night=0,phase=0,done=false,tries=0,b=null;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+NIGHT+'"><rect x="-400" y="'+G+'" width="1200" height="80" fill="#3A3A2A"/>'+
+      '<circle cx="74" cy="22" r="9" fill="#F6EEC8"/><circle cx="79" cy="19" r="8" fill="'+NIGHT+'"/>'+
+      L.map(function(q){return '<path d="M'+q.x+' '+G+'V'+(q.y+4)+'" stroke="#9A948A" stroke-width="3"/>'}).join('')+
+      '<g id="cn"></g><g id="tr"></g><g id="lp"></g><g id="tx"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cn=svg.querySelector('#cn'),tr=svg.querySelector('#tr'),lp=svg.querySelector('#lp'),tx=svg.querySelector('#tx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function norm(a){while(a>180)a-=360;while(a<=-180)a+=360;return a}
+    function hit(q){return T.some(function(t){var g=Math.atan2(t.x-q.x,t.y-q.y)*180/Math.PI;return Math.abs(norm(q.a-g))<=23})}
+    function nHit(){return L.filter(hit).length}
+    function draw(){var h='';L.forEach(function(q){h+=cone(q.x,q.y+4,q.a,120,phase?'#FFF3B0':hit(q)?'#FFF3B0':'#8A8A9A')});cn.innerHTML=h;
+      h='';var fl=Math.round(night/40*14);T.forEach(function(t){h+=zTree(t.x,G,1.3,{fl:fl})});tr.innerHTML=h;
+      h='';L.forEach(function(q){h+=lamp(q.x,q.y,q.a,phase||hit(q));if(!phase&&!hit(q))h+='<circle cx="'+q.x+'" cy="'+q.y+'" r="16" fill="none" stroke="#FF7A6A" stroke-width="1.6" stroke-dasharray="4 3"/>'});lp.innerHTML=h;
+      tx.innerHTML='<text x="170" y="24" font-size="15" font-weight="700" fill="#FFF3D6" text-anchor="middle">'+(phase?''+Math.max(1,Math.round(night))+'晩目':'6月末の夜')+'</text>';
+      bar.style.width=(done?100:phase?50+night/40*40:nHit()/4*50)+'%'}
+    draw();
+    function turn(k){tries++;var q=L[k];q.a=norm(q.a-45);draw();
+      say(msg,hit(q)?'木に光が当たったよ。'+(nHit()<4?'あと '+(4-nHit())+' つ。':'4つとも当たったよ。「点灯」をおそう。'):'木に当たっていないよ。もう一度タップして回そう。',!hit(q))}
+    function on(){tries++;if(phase)return;var m=4-nHit();
+      if(m){say(msg,'あと '+m+' つ木に当たっていないよ。赤い点線の輪のランプをタップして木を照らそう。',1);return}
+      phase=1;if(b)b.remove();say(msg,'点灯！暗くなると、毎晩明かりがつくよ……');
+      anim(function(dt){night=Math.min(40,night+dt*(reduce?200:14));draw();
+        if(night>=40){done=true;draw();lvDone(area,i,l,msg,'40晩たつと、つぼみがいっぱい！');return false}})}
+    b=bigBtn(area,'点灯');b.addEventListener('click',on);
+    drag(svg,function(t,p){if(t!=='down'||phase)return;var best=-1,bd=28;L.forEach(function(q,k){var d=dist(p,q);if(d<bd){bd=d;best=k}});
+      if(best<0){say(msg,'上の<b>ランプ</b>をタップして回そう。',1);return}turn(best)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','果樹園のランプ。Enterで木のほうに向ける');
+    svg.addEventListener('keydown',function(e){if(phase)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var k=L.findIndex(function(q){return !hit(q)});if(k>=0)turn(k);else on()}});
+    later(function(){if(!tries)say(msg,'上の<b>ランプ</b>をタップして、光がどこを向くか見てね。木に当たると黄色に光るよ。')},8000);
+  },
+
+  /* 第 5 關：7 月開花。6 棵午前花的樹排兩排，只有 2 枝午後花的枝條：點樹接上去，每一棵自己或上下左右要有午後的花 */
+  mix:function(area,i,l){
+    var X=[80,160,240],Y=[96,176],N=['上の左','上の中央','上の右','下の左','下の中央','下の右'],g=[0,0,0,0,0,0],done=false,tries=0,bx=0,by=0,bt=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="176" width="1200" height="80" fill="'+GROUND+'"/>'+
+      '<circle cx="86" cy="18" r="4" fill="#F6F0C0" stroke="#B8A850" stroke-width="1"/><text x="94" y="23" font-size="13" font-weight="700" fill="#5A4E48">午前</text>'+
+      '<circle cx="176" cy="18" r="4.5" fill="#F0903A" stroke="#A8582A" stroke-width="1"/><text x="184" y="23" font-size="13" font-weight="700" fill="#5A4E48">午後</text>'+
+      '<g id="tr"></g><g id="bb"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tr=svg.querySelector('#tr'),bb=svg.querySelector('#bb');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function c(k){return {x:X[k%3],y:Y[k<3?0:1]-44}}
+    function nb(k){var r=k<3?0:1,q=k%3,o=[k];if(q>0)o.push(k-1);if(q<2)o.push(k+1);o.push(r?k-3:k+3);return o}
+    function cov(k){return nb(k).some(function(j){return g[j]})}
+    function cnt(){return g.filter(Boolean).length}
+    function draw(){var h='';
+      for(var k=0;k<6;k++){var p=c(k);h+=zTree(X[k%3],Y[k<3?0:1],.95,{fl:done?0:10,fr:done?[[-10,-44,LG],[8,-48,LG],[0,-38,LG]]:[]});
+        if(g[k])h+='<path d="M'+(p.x+6)+' '+(p.y+6)+'L'+(p.x+24)+' '+(p.y-10)+'" stroke="'+WOOD+'" stroke-width="2.4"/>'+[[24,-12],[19,-16],[28,-6],[22,-4]].map(function(d){return '<circle cx="'+(p.x+d[0])+'" cy="'+(p.y+d[1])+'" r="3.2" fill="#F0903A" stroke="#A8582A" stroke-width=".8"/>'}).join('');
+        if(cnt()&&cov(k)&&!done)h+='<circle cx="'+(p.x-26)+'" cy="'+(p.y-14)+'" r="7" fill="#3F6B2E"/><path d="M'+(p.x-29.5)+' '+(p.y-14)+'l2.5 2.5l4.5 -5" stroke="#fff" stroke-width="1.8" fill="none"/>'}
+      tr.innerHTML=h;
+      bb.innerHTML=bt>0?bee(bx,by,1.3)+bee(320-bx,190-by-30,1.1):'';
+      bar.style.width=(done?100:g.filter(function(v,k){return cov(k)}).length/6*90)+'%'}
+    draw();
+    function win(){done=true;bt=1;var t=0;
+      anim(function(dt){t+=dt*(reduce?6:1);bx=40+t*110%240;by=60+Math.sin(t*5)*30;draw();
+        if(t>2.2){bt=0;draw();lvDone(area,i,l,msg,'ミツバチが花粉を運んで、全部の木に実がついたよ！');return false}})}
+    function tapT(k){tries++;
+      if(g[k]){g[k]=0;draw();say(msg,'枝を外したよ。あと '+(2-cnt())+' 本。');return}
+      if(cnt()>=2){say(msg,'2本ともつけたよ。場所を変えるには、<b>接ぎ木した木</b>をタップして外そう。',1);return}
+      g[k]=1;draw();
+      if(cnt()<2){say(msg,'オレンジ色の花の枝を1本つけたよ。チェックのついた木は近くに両方の花があるよ。もう1本つけよう。');return}
+      var miss=[];for(var j=0;j<6;j++)if(!cov(j))miss.push(N[j]);
+      if(!miss.length){win();return}
+      say(msg,'<b>'+miss.join('、')+'</b>の木と上下左右のとなりには午後の花がないよ。接ぎ木した木をタップして外し、場所を変えよう。',1)}
+    drag(svg,function(t,p){if(t!=='down'||done)return;var best=-1,bd=34;for(var k=0;k<6;k++){var d=dist(p,c(k));if(d<bd){bd=d;best=k}}
+      if(best<0){say(msg,'<b>ナツメの木</b>をタップして午後にさく枝をつけよう。',1);return}tapT(best)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','2列の木。Enterで午後にさく枝をつける');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();g=[0,1,0,0,1,0];draw();win()}});
+    later(function(){if(!tries)say(msg,'<b>ナツメの木</b>をタップすると午後にさくオレンジ色の花がつくよ。枝は2本だけ。どこならいちばんたくさんの木に届くかな？')},8000);
+  },
+
+  /* 第 6 關：10 月網室。按住每一排的網上緣往上拉，拉過棚頂虛線才放開（不夠高會滑下來），3 排都蓋好，颱風過去 */
+  net:function(area,i,l){
+    var G=172,TOP=50,B=[{x0:22,x1:104,t:G},{x0:118,x1:200,t:G},{x0:214,x1:296,t:G}],hold=-1,done=false,tries=0,tt=0,rain=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCE4EA">'+netDefs('gnet')+'<rect x="-400" y="'+G+'" width="1200" height="80" fill="'+GROUND+'"/>'+
+      B.map(function(q){return zTree((q.x0+q.x1)/2,G,1.15,{fr:[[-12,-40,DG],[10,-44,DG],[0,-52,DG]]})}).join('')+
+      '<path d="M18 '+TOP+'H300" stroke="#DB2E27" stroke-width="2" stroke-dasharray="6 4"/>'+
+      [22,104,118,200,214,296].map(function(x){return '<path d="M'+x+' '+G+'V'+TOP+'" stroke="#8A8278" stroke-width="3"/>'}).join('')+
+      '<text x="160" y="24" font-size="14" font-weight="700" fill="#5A4E48" text-anchor="middle">10月・台風が来るよ</text>'+
+      '<g id="nt"></g><g id="bg"></g><g id="rn"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),nt=svg.querySelector('#nt'),bg=svg.querySelector('#bg'),rn=svg.querySelector('#rn');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function nDone(){return B.filter(function(q){return q.ok}).length}
+    function draw(){var h='';
+      B.forEach(function(q,k){var w=q.x1-q.x0;
+        if(q.t<G-6)h+='<rect x="'+q.x0+'" y="'+f1(q.t)+'" width="'+w+'" height="'+f1(G-q.t)+'" fill="#E8F0E4" opacity=".35"/><rect x="'+q.x0+'" y="'+f1(q.t)+'" width="'+w+'" height="'+f1(G-q.t)+'" fill="url(#gnet)" stroke="#6A7A60" stroke-width="1"/>';
+        if(!q.ok)h+='<rect x="'+(q.x0-2)+'" y="'+f1(q.t-6)+'" width="'+(w+4)+'" height="10" rx="5" fill="#E8ECE4" stroke="#6A7A60" stroke-width="1.4"/>'+(q.t>=G-2&&k!==hold?'<text x="'+((q.x0+q.x1)/2)+'" y="'+(G+15)+'" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">網</text>':'')});
+      nt.innerHTML=h;h='';
+      if(!done)B.forEach(function(q,k){if(q.ok)return;var cx=(q.x0+q.x1)/2;for(var j=0;j<3;j++){var a=tt*3+j*2.1+k;h+='<circle cx="'+f1(cx+Math.cos(a)*24)+'" cy="'+f1(118+Math.sin(a*1.3)*16)+'" r="2.4" fill="#C8862A" stroke="#5A3A1A" stroke-width=".6"/>'}});
+      bg.innerHTML=h;h='';
+      if(rain>0){for(var j=0;j<26;j++){var x=(j*37+rain*300)%340-10,y=(j*53+rain*500)%160+20;h+='<path d="M'+f1(x)+' '+f1(y)+'l-6 12" stroke="#6E9AC0" stroke-width="1.6"/>'}}
+      rn.innerHTML=h;
+      bar.style.width=(done?100:nDone()/3*90)+'%'}
+    draw();
+    anim(function(dt){tt+=dt;if(!done)draw()});
+    function lock(k){B[k].ok=true;B[k].t=TOP;draw();
+      if(nDone()>=3){done=true;draw();say(msg,'3列ともおおえたよ。台風が来た……');var r=0;
+        anim(function(dt){r+=dt/(reduce?.2:1.6);rain=r;draw();if(r>=1){rain=0;draw();lvDone(area,i,l,msg,'台風が過ぎたよ。網の中の実はみんな無事！');return false}});return}
+      say(msg,'この列はできたよ！あと '+(3-nDone())+' 列。')}
+    function slide(k){var q=B[k];anim(function(dt){q.t=Math.min(G,q.t+dt*(reduce?2000:260));draw();if(q.t>=G)return false})}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){tries++;var best=-1;B.forEach(function(q,k){if(!q.ok&&p.x>q.x0-8&&p.x<q.x1+8&&Math.abs(p.y-q.t)<30)best=k});
+        if(best<0){var inb=B.some(function(q){return !q.ok&&p.x>q.x0-8&&p.x<q.x1+8});say(msg,inb?'網の<b>いちばん上の丸めたところ</b>をおさえて引き上げよう。':'この列はもうおおったよ。ほかの列をやろう。',1);return}
+        hold=best;return}
+      if(t==='move'&&hold>=0){B[hold].t=clamp(p.y,TOP-8,G);draw();return}
+      if(t==='up'&&hold>=0){var k=hold;hold=-1;
+        if(B[k].t<=TOP+6){lock(k);return}
+        say(msg,'網がすべり落ちたよ。屋根の<b>赤い点線</b>をこえてからはなそう。',1);slide(k)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','網室。Enterで次の列の網を引き上げる');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var k=B.findIndex(function(q){return !q.ok});if(k>=0)lock(k)}});
+    later(function(){if(!tries)say(msg,'地面に丸めてある<b>網</b>をおさえて上に引こう。赤い点線をこえてからはなしてね。')},8000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>稲刈りミッション・台南のお米</title>
+<meta name="description" content="菁寮でお米をつくるおじいちゃんと、古い町なみから田んぼへ。白い布を藍のかめにひたして菁寮の名前のひみつを知り、穂をもち上げて実のつまった稲穂をさがし、コンバインで田んぼをかろう。脱穀おけでもみを落とし、もみほし場でならしてほして、さいごは白いお米になるまでこすります。">
+<link rel="canonical" href="https://tainanyo.tw/ja/rice.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/rice.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/rice.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/rice.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/rice.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/rice.html">
+<meta property="og:title" content="稲刈りミッション・台南のお米">
+<meta property="og:description" content="菁寮でお米をつくるおじいちゃんと、古い町なみから田んぼへ。白い布を藍のかめにひたして菁寮の名前のひみつを知り、穂をもち上げて実のつまった稲穂をさがし、コンバインで田んぼをかろう。脱穀おけでもみを落とし、もみほし場でならしてほして、さいごは白いお米になるまでこすります。">
+<meta property="og:image" content="https://tainanyo.tw/img/rice.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="稲刈りミッション・台南のお米">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"稲刈りミッション","url":"https://tainanyo.tw/ja/rice.html","description":"菁寮でお米をつくるおじいちゃんと、古い町なみから田んぼへ。白い布を藍のかめにひたして菁寮の名前のひみつを知り、穂をもち上げて実のつまった稲穂をさがし、コンバインで田んぼをかろう。脱穀おけでもみを落とし、もみほし場でならしてほして、さいごは白いお米になるまでこすります。","inLanguage":"ja","image":"https://tainanyo.tw/img/rice.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/rice.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"菁寮（臺南市後壁區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"後壁區"},"geo":{"@type":"GeoCoordinates","latitude":23.3748,"longitude":120.3615}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>稲刈りミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="後壁・菁寮の田んぼの絵地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="田植えと稲刈りを切りかえる"><button type="button" data-era="past" aria-pressed="false">田植え</button><button type="button" data-era="now" aria-pressed="true">稲刈り</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var GOLD='#E2B23C',GOLDD='#B98A24',PALE='#DCD39A',LEAFC='#5E9A46',STEM='#A89A3A';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 一支稲穂：(x,y) 是穗的頂端，ang 是方向（0 往上，越大越往右下垂），full 飽滿
+function ear(x,y,ang,s,full){
+  var dx=Math.sin(ang),dy=-Math.cos(ang),px=-dy,py=dx,L=(full?44:38)*s,h='';
+  h+='<path d="M'+f1(x)+' '+f1(y)+'L'+f1(x+dx*L)+' '+f1(y+dy*L)+'" stroke="'+STEM+'" stroke-width="'+f1(1.4*s)+'"/>';
+  for(var k=1;k<=9;k++){var t=k/9.5,cx=x+dx*L*t,cy=y+dy*L*t,side=k%2?1:-1,o=(full?3.4:2.4)*s,gx=cx+px*o*side,gy=cy+py*o*side,a=Math.atan2(dy,dx)*57.3+side*25;
+    h+='<ellipse cx="'+f1(gx)+'" cy="'+f1(gy)+'" rx="'+f1((full?4:3)*s)+'" ry="'+f1((full?2.3:1.3)*s)+'" fill="'+(full?GOLD:PALE)+'" stroke="'+GOLDD+'" stroke-width="'+f1(.4*s)+'" transform="rotate('+f1(a)+' '+f1(gx)+' '+f1(gy)+')"/>'}
+  return h;
+}
+// 一叢稻子（地圖上的小圖）
+function clump(x,y,s,gold){
+  var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')">';
+  [-6,-2,2,6].forEach(function(d){h+='<path d="M0 0Q'+f1(d*.6)+' -8 '+d+' -16" stroke="'+(gold?STEM:LEAFC)+'" stroke-width="1.4" fill="none"/>';if(gold)h+=ear(d,-16,(d<0?-1.9:1.9),.32,true)});
+  return h+'</g>';
+}
+// 一粒米：st 0 もみ（有もみがら）、1 玄米、2 白米
+function grain(x,y,s,st){
+  var c=['#D9A93A','#D2B07C','#FBF8F0'][st],k=['#9A7420','#A8875A','#CFC6B2'][st],h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')"><ellipse rx="10" ry="17" fill="'+c+'" stroke="'+k+'" stroke-width="1"/>';
+  if(st===0)h+='<path d="M0 -17V17M-5 -15Q-7.5 0 -5 15M5 -15Q7.5 0 5 15" stroke="'+k+'" stroke-width=".7" fill="none"/><path d="M0 -17V-21" stroke="'+k+'" stroke-width="1.2"/>';
+  if(st===1)h+='<path d="M-4 12Q0 17 4 12Z" fill="#E9D3A6" stroke="#B8945E" stroke-width=".8"/><path d="M-6 -6Q-7 2 -5 8" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" fill="none"/>';
+  if(st===2)h+='<path d="M-5 -8Q-7 0 -5 8" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  return h+'</g>';
+}
+// コンバイン（往右開，前面黃色的是割刀）
+function combine(x,y,a,s){
+  return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(a)+') scale('+(s||1)+')">'+
+    '<rect x="-17" y="-13" width="30" height="5" rx="2" fill="#4A4A4A"/><rect x="-17" y="8" width="30" height="5" rx="2" fill="#4A4A4A"/>'+
+    '<rect x="-16" y="-10" width="28" height="20" rx="3" fill="#E2574C" stroke="#9A2A22" stroke-width="1"/>'+
+    '<rect x="-12" y="-7" width="10" height="9" rx="1.5" fill="#BFE3F0" stroke="#9A2A22" stroke-width=".8"/><circle cx="6" cy="0" r="3" fill="#C9402F"/>'+
+    '<path d="M13 -15H19V15H13Z" fill="#F2C94C" stroke="#A88420" stroke-width="1"/><path d="M19 -13H22M19 -8H22M19 -3H22M19 2H22M19 7H22M19 12H22" stroke="#A88420" stroke-width="1.4"/></g>';
+}
+// 脱穀おけ（木頭桶子）
+function tub(x,y,s){
+  return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')"><path d="M-32 -14H32L26 14H-26Z" fill="#A8774A" stroke="#6E4A2A" stroke-width="1.2"/><path d="M-30 -5H30M-28 6H28" stroke="#6E4A2A" stroke-width="2"/><path d="M-32 -14H32" stroke="#6E4A2A" stroke-width="2.4"/></g>';
+}
+// もみ干し場上的もみかき
+function rakeArt(x,y,s){
+  return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')"><path d="M0 0V-34" stroke="#8A6A3A" stroke-width="2.6" stroke-linecap="round"/><path d="M-13 0H13" stroke="#6E4A2A" stroke-width="3.4" stroke-linecap="round"/><path d="M-11 0V5M-5.5 0V5M0 0V5M5.5 0V5M11 0V5" stroke="#6E4A2A" stroke-width="1.8" stroke-linecap="round"/></g>';
+}
+var ICON={
+  cloth:'<path d="M-8 -8H8V7Q4 10 0 7Q-4 4 -8 7Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-10 -9H10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
+  ear:'<path d="M-7 10Q-5 -4 3 -8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="#fff"><ellipse cx="0" cy="-5" rx="2.6" ry="1.6" transform="rotate(30 0 -5)"/><ellipse cx="4" cy="-3" rx="2.6" ry="1.6" transform="rotate(70 4 -3)"/><ellipse cx="6" cy="1" rx="2.6" ry="1.6" transform="rotate(80 6 1)"/><ellipse cx="6.5" cy="5.5" rx="2.6" ry="1.6" transform="rotate(95 6.5 5.5)"/><ellipse cx="2" cy="1" rx="2.6" ry="1.6" transform="rotate(60 2 1)"/></g>',
+  combine:'<rect x="-10" y="-3" width="13" height="9" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><rect x="-7" y="-9" width="6" height="6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M7 -7V10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M3 1H7" stroke="#fff" stroke-width="2"/><circle cx="-6" cy="8.5" r="2" fill="#fff"/><circle cx="0" cy="8.5" r="2" fill="#fff"/>',
+  tub:'<path d="M-9 -1H9L6 9H-6Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-3 -3L3 -11" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="-6" cy="-6" r="1.4" fill="#fff"/><circle cx="7" cy="-5" r="1.4" fill="#fff"/><circle cx="1" cy="-7" r="1.2" fill="#fff"/>',
+  rake:'<path d="M0 -10V4M-8 4H8M-8 4V9M-3 4V9M3 4V9M8 4V9" stroke="#fff" stroke-width="2.1" stroke-linecap="round" fill="none"/>',
+  bowl:'<path d="M-10 0H10A10 9 0 0 1 -10 0Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-6.5 0Q-4 -6 0 -2.5Q4 -7 6.5 0" fill="none" stroke="#fff" stroke-width="1.8"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+// 開場的認稲穂圖：大大的稲穂，加上幾個認得出它的特徵
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2F1E4" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="172" width="1200" height="60" fill="#E4DAB4"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F2F1E4" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="34" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#F2F1E4" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="190" font-size="14" font-weight="700" fill="#7A5A20" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：後壁菁寮一帶，老街在十字路口旁邊，四周都是稻田；「田植え」田裡有水和苗，「稲刈り」一片金黃
+var STOPS=[{lv:1,n:'菁寮老街',x:300,y:200,k:'street'},{lv:2,n:'10月の田',x:530,y:170,k:'ear'},{lv:3,n:'稲刈り機',x:630,y:330,k:'combine'},{lv:4,n:'手刈り',x:440,y:330,k:'tub'},{lv:5,n:'天日干し',x:250,y:400,k:'yard'},{lv:6,n:'精米所',x:500,y:450,k:'mill'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='street'){[-1,0,1].forEach(function(k){t+='<rect x="'+(k*16-7)+'" y="-6" width="14" height="18" fill="#F3E6CC" stroke="#9A7A55" stroke-width="1"/><path d="M'+(k*16-9)+' -6L'+(k*16)+' -14L'+(k*16+9)+' -6Z" fill="#8A5A3A"/><rect x="'+(k*16-3)+'" y="3" width="6" height="9" fill="#9A7A55"/>'});return t+'<path d="M26 -10V14" stroke="#8A6A3A" stroke-width="1.6"/><rect x="27" y="-8" width="10" height="16" fill="#2F5590"/></g>'}
+  if(s.k==='ear')return t+clump(-16,14,1.8,true)+clump(16,14,1.8,true)+clump(0,12,2.2,true)+'</g>';
+  if(s.k==='combine')return t+combine(0,2,0,1.1)+'</g>';
+  if(s.k==='tub')return t+tub(0,6,.8)+'<path d="M-6 -24L2 -6M2 -24L6 -6" stroke="'+STEM+'" stroke-width="2"/>'+ear(2,-6,2.6,.4,true)+'</g>';
+  if(s.k==='yard')return t+'<rect x="-26" y="-6" width="52" height="20" rx="3" fill="#E8C55A" stroke="#B98A24" stroke-width="1"/>'+rakeArt(14,6,.8)+'</g>';
+  return t+'<rect x="-18" y="-10" width="36" height="22" rx="2" fill="#E9E4DA" stroke="#8A8070" stroke-width="1.2"/><path d="M-22 -9L0 -22L22 -9Z" fill="#7A8A96"/><rect x="-5" y="2" width="10" height="10" fill="#8A8070"/><path d="M14 4H24V12H14Z" fill="#F3E6CC" stroke="#9A7A55" stroke-width=".8"/></g>';
+}
+function buildMap(){
+  var h='<defs><pattern id="pSeed" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#A9D3CC"/><path d="M4 6V2.5M4 4.2L2.4 2.6M4 4.2L5.6 2.6" stroke="#4E9A3A" stroke-width="1"/></pattern>'+
+    '<pattern id="pGold" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#E8C55A"/><path d="M2 6Q4 2 6.5 3" stroke="#C4952C" stroke-width="1" fill="none"/></pattern></defs>';
+  h+='<rect x="-400" y="-300" width="1600" height="1200" fill="#E4DBBE"/><g id="trees"></g>';
+  // 十字路口和老街前的路
+  h+='<path d="M-400 262H1200M360 -300V900" stroke="#F3EBD8" stroke-width="16"/>';
+  // 菁寮聖十字架天主堂（尖尖的屋頂）
+  h+='<g transform="translate(170 214)"><rect x="-14" y="-6" width="28" height="18" fill="#F1ECE2" stroke="#9A8C7A" stroke-width="1.2"/><path d="M-16 -6L0 -38L16 -6Z" fill="#8A9AA6" stroke="#6A7A86" stroke-width="1"/><path d="M0 -46V-36M-4 -42H4" stroke="#6A5E50" stroke-width="1.6"/></g>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||'#E4DBBE')+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('菁寮',390,118,26,'#7A4A2E')+T('天主堂',170,250,14,'#6A5E50');
+  h+='<g transform="translate(110 476)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+='<g id="past"><g id="frPast"></g>'+T('田植えは水を入れて緑の苗を植えるよ',420,540,15,'#6C2024')+'</g>';
+  h+='<g id="now"><g id="frNow"></g>'+T('稲刈りのころは一面金色',420,540,15,'#6C2024')+'</g>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+24)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+24)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+34)+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function near(x,y,w,hh){return STOPS.some(function(s){return Math.abs(s.x-x)<w&&Math.abs(s.y-y)<hh})}
+function decorate(){
+  var t='',p='',q='';
+  for(var x=-40;x<840;x+=50)for(var y=-40;y<620;y+=40){
+    var cx=x+25,cy=y+20;
+    if(near(cx,cy,62,60))continue;
+    if(Math.abs(cy-262)<28||Math.abs(cx-360)<30)continue; // 路
+    if(Math.abs(cx-170)<46&&Math.abs(cy-214)<56)continue; // 天主堂
+    if(Math.abs(cx-390)<62&&Math.abs(cy-110)<26)continue; // 菁寮
+    if(Math.abs(cx-110)<30&&Math.abs(cy-476)<30)continue;
+    if(cy>516&&cy<566&&Math.abs(cx-420)<200)continue; // 季節的字
+    t+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="46" height="36" rx="3" fill="#C9B98C"/>';
+    p+='<rect x="'+(x+5)+'" y="'+(y+5)+'" width="40" height="30" rx="2" fill="url(#pSeed)"/>';
+    q+='<rect x="'+(x+5)+'" y="'+(y+5)+'" width="40" height="30" rx="2" fill="url(#pGold)"/>';
+  }
+  map.querySelector('#trees').innerHTML=t;
+  map.querySelector('#frPast').innerHTML=p;
+  map.querySelector('#frNow').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[100,0,620,620],kick:'稲刈りミッション',h:'田んぼが金色に',
+   html:'<p>秋、台南（タイナン）の北にある<b>後壁（ホウビー）</b>の田んぼが金色になったよ。年に2回目の稲を<b><ruby>二期稲<rt>にきいね</rt></ruby></b>というよ。</p><p>後壁の<b>菁寮（ジンリャオ）</b>は田んぼに囲まれた古い村。いつも食べるご飯もこんな田んぼから来るんだ。</p><p class="task"><b>おじいちゃん</b>と金色の稲を刈り、干して白米にしよう。ひと粒がお茶わんに届くまで、クリアごとにスタンプがもらえるよ！</p>',
+   after:'<p class="note">地図の右上で<b>田植えと稲刈り</b>を見くらべよう。<br>おうちの方へ：後壁の二期稲は10月に穂が出て11月中旬に収穫します。天気や台風で時期は変わります。農家の田んぼには入らないでください。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・菁寮老街',h:'菁寮の名前のひみつ',
+   html:'<p><b>菁寮老街</b>には<ruby>日本統治時代<rt>にほんとうちじだい</rt></ruby>の木の家が残るよ。結婚の準備がここで全部そろったので<b>嫁入り道具の通り</b>と呼ばれたんだ。</p><p>一説では昔、<b>菁仔</b>という植物で布を染める<b>青い染料</b>を作ったよ。ここを<b>菁仔寮</b>と呼び、やがて<b>菁寮</b>になったそうだよ。</p><p class="note">住んでいる人がいるので静かに歩き、勝手に家に入らないでね。<br>おうちの方へ：地名の説は旅行案内によるもので、公的・学術的な裏づけは未確認です。近くの<b>菁寮聖十字架天主堂</b>はドイツの建築家ベームの設計で1955〜60年ごろ建設。2025年に台風で被災したので公開時間をご確認ください。</p>',
+   task:'<b>白い布</b>を下の<b>染めがめ</b>につけて引き上げよう。<b>4回</b>くり返してね！',game:'dye',stamp:['cloth','青い布'],
+   win:'4回で白い布が青くなった！昔は菁仔でこうして染めたんだ。',
+   why:['なぜ嫁入り道具の通りなの？','<b>府城（フーチェン）</b>や<b>嘉義</b>へ続く道に、金細工、引き菓子、布の店があったよ。結婚にいるものを一度に買えたんだ。'],
+   q:{t:'一説では菁寮の「菁」は何のこと？',o:['青い染料を作る植物','魚','山'],a:0,hint:'さっきの染めがめは何色？',
+      e:'正解！青い染料になる<b>菁仔</b>をたくさん育てたので<b>菁仔寮</b>と呼ばれたという説だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・10月の田んぼ',h:'おじぎする稲',
+   html:'<p>夏に田んぼに水を入れて緑の<b><ruby>苗<rt>なえ</rt></ruby></b>を植えるよ。<b>10月</b>に<b><ruby>稲穂<rt>いなほ</rt></ruby></b>が出て、<b>もみ</b>の中にお米がつまると重くなるよ。</p><p>「実るほど<b>頭を下げる</b>稲穂かな」。中身がつまると重くて垂れ、空っぽだと軽くて上を向くよ。</p><p class="note">おうちの方へ：二期作は5月1日〜9月30日に植え、同じ年に収穫する稲作です。2024年10月末、後壁の無米楽地区では約7割に穂が出ていました。</p>',
+   task:'稲穂を<b>持ち上げて</b>指を<b>はなそう</b>。重いかな？実のつまった穂を<b>3本</b>見つけよう！',game:'lift',stamp:['ear','実った穂'],
+   win:'3本見つけた！はなすとすぐ垂れるよ。お米がぎっしり！',
+   why:['二期稲ってなに？','暖かい台南では<b>年に2回</b>作れるよ。春に植えて夏に刈るのが<b><ruby>一期稲<rt>いっきいね</rt></ruby></b>、夏に植えて秋に刈るのが<b>二期稲</b>だよ。']},
+  {cam:[0,0,300,225],kick:'ステージ3・11月中旬の稲刈り',h:'田んぼを全部刈ろう',
+   html:'<p>11月中旬、金色の穂が垂れたら収穫だ！おじいちゃんが<b>コンバイン</b>を呼んだよ。</p><p>走りながら稲を刈り、<b>もみ</b>を落として機械の中に集めるよ。<b>わら</b>は田んぼに残すんだ。</p><p class="note">おうちの方へ：2024年に台風コンレイが近づいた際、後壁では稲が倒れる前に早めに刈った農家もありました。</p>',
+   task:'指を押したまま動かすと機械がついてくるよ。1列ずつ往復して<b>金色の稲を全部刈ろう</b>！',game:'reap',stamp:['combine','刈れた'],
+   win:'機械はもみでいっぱい！田んぼには短い切り株だけ残ったよ。',
+   why:['台風の前に急ぐのはなぜ？','重くなった稲が風で<b>倒れて</b>水につかるとお米が傷むよ。だから台風の前に<b>早めに刈る</b>ことがあるんだ。'],
+   q:{t:'稲刈りの合図は？',o:['穂が金色になって垂れる','まだ緑のうち','田植えの直後'],a:0,hint:'中身がつまった穂はどうなった？',
+      e:'正解！<b>金色</b>の穂が重くて<b>垂れたら</b>刈りごろだよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・昔の稲刈り',h:'たたいてもみを落とそう',
+   html:'<p>機械がないころは近所で<b>助け合った</b>よ。今日はうち、明日はとなり。お金をもらわず交代で働くのが<b>手間がえ</b>だよ。</p><p>手で刈った稲をひと束ずつ<b><ruby>脱穀<rt>だっこく</rt></ruby>おけ</b>に打ちつけると、もみが中に落ちたよ。</p><p class="note">おうちの方へ：脱穀おけはもみとわらを分ける農具で、台湾民俗文物館に所蔵されています。菁寮の近くには今も稲刈りご飯を出す店があります。</p>',
+   task:'<b>稲の束</b>を押しておけのふちに<b>勢いよくふり下ろそう</b>。<b>6回</b>当ててね！',game:'slam',stamp:['tub','もみが落ちた'],
+   win:'6回当たった！もみがおけにざあっと落ちて手にはわらだけ。',
+   why:['なぜ助け合うの？','稲が実ると待ったなし。家族だけでは手で刈りきれないので近所で<b>手間がえ</b>をして順番に刈ったよ。'],
+   q:{t:'稲刈りご飯をふるまった相手は？',o:['手伝った近所の人','通りすがりの人','自分の家族だけ'],a:0,hint:'お金をもらわず手伝ったのは？',
+      e:'正解！家の人がてんびん棒で食事を運び、手伝った<b>近所の人</b>にふるまったのが<b>稲刈りご飯</b>だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・もみ干し場',h:'広げて日に干そう',
+   html:'<p>とれたてのもみは<b>しめって</b>いるよ。早く乾かさないと<b>カビ</b>が生えるよ。</p><p>昔は<b>もみ干し場</b>に広げ、<b>もみかき</b>でならして裏返したよ。全部に日が当たるよう、日ざしが強い日は何度も返したんだ。</p><p class="note">おうちの方へ：現在は多くが乾燥機で水分14〜15％になるまで乾かします。天日干しを続ける小規模農家もあります。</p>',
+   task:'<b>もみかき</b>で真ん中の山を<b>平らに広げよう</b>。金色に光ったら乾いたよ！',game:'rake',stamp:['rake','乾いたもみ'],
+   win:'平らに広げたら全部に日が当たってピカピカに乾いたよ！',
+   why:['山のままではだめ？','下に日が当たらず<b>しめったまま</b>だとカビが生えるよ。<b>うすく</b>広げてよく返すと早く乾くんだ。'],
+   q:{t:'収穫したらすぐに乾かすのはなぜ？',o:['カビを防ぐため','白くするため','重くするため'],a:0,hint:'ずっとぬれているとどうなる？',
+      e:'正解！<b>カビ</b>が生えないようにすぐ日光や乾燥機で乾かそう。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・精米所',h:'もみから白米へ',
+   html:'<p>乾いたもみは<b><ruby>精米所<rt>せいまいじょ</rt></ruby></b>へ。かたい<b>もみがら</b>をむくと茶色い<b><ruby>玄米<rt>げんまい</rt></ruby></b>が出てくるよ。</p><p>玄米の外の<b>米ぬか</b>を機械で少しずつけずると<b><ruby>白米<rt>はくまい</rt></ruby></b>になるよ。</p>',
+   task:'指で<b>行ったり来たりこすって</b>、もみがら、米ぬかの順にとろう。<b>3粒</b>とも白米にしてね！',game:'rub',stamp:['bowl','白米ができた'],
+   win:'3粒とも白米だ！おじいちゃんが新米を炊いたよ。いい香り！',
+   why:['米ぬかはどこへ？','とれた<b>米ぬか</b>は動物の<b>えさ</b>に使えるよ。'],
+   q:{t:'白米と玄米の違いは？',o:['白米は米ぬかをけずったもの','白米は別の植物','玄米はまだ実っていない'],a:0,hint:'最初はもみがら。次にとれたのは？',
+      e:'正解！<b>玄米</b>から<b>米ぬか</b>をけずると<b>白米</b>だよ。'}},
+  {cam:[100,0,620,620],kick:'ミッションクリア',h:'ひと粒が届くまで',
+   html:'<p>菁寮老街から出発し、実った穂を見つけ、機械で刈り、おけで脱穀。日に干して白米にしたね。ご飯を食べるとき、ひと粒にかかわった大勢の人を思い出してね。</p>',game:'end'}
+];
+
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F2E0',W_LAND='#F1E6CC',W_GOLD='#F6E9C4';
+function w_people(){return '<g fill="#8A6A4A"><circle cx="-14" cy="-14" r="6"/><path d="M-22 14V0Q-22 -6 -14 -6Q-6 -6 -6 0V14Z"/><circle cx="14" cy="-14" r="6"/><path d="M6 14V0Q6 -6 14 -6Q22 -6 22 0V14Z"/></g><path d="M-6 2H6" stroke="#DB2E27" stroke-width="3" stroke-linecap="round"/>'}
+var WORDS={
+  '二期稲':['年に2回目の稲で秋に刈るよ。暖かい台南では年に2回作れるんだ。',clump(-12,0,1,true)+clump(12,2,1,true),W_GOLD],
+  '一期稲':['年に1回目の稲。春に植えて夏に刈るよ。',clump(-12,0,1)+clump(12,2,1),W_SKY],
+  '嫁入り道具の通り':['菁寮老街の別名。結婚に必要なものが全部買えたよ。','<path d="M-40 10V-10L-28 -18L-16 -10V10ZM-16 10V-12L-2 -20L12 -12V10ZM12 10V-8L24 -16L36 -8V10Z" fill="#C8A878" stroke="#8A6A4A" stroke-width="1.4"/><rect x="-32" y="-2" width="8" height="12" fill="#6A4A30"/><rect x="-6" y="-4" width="8" height="14" fill="#6A4A30"/><rect x="20" y="-2" width="8" height="12" fill="#6A4A30"/>',W_LAND],
+  '菁仔':['昔、菁寮で育てたという植物。布を染める<b>青い染料</b>を作ったそうだよ。','<path d="M0 30V-6" stroke="#5E8A3A" stroke-width="3"/><path d="M0 0Q-18 -6 -22 -20Q-6 -18 0 -4M0 -6Q16 -14 22 -28Q6 -24 0 -10M0 10Q-14 6 -20 -4Q-6 -4 0 8" fill="#7DB357"/><path d="M20 10Q24 18 20 24Q16 18 20 10Z" fill="#2E5AA8"/>',W_SKY],
+  '染めがめ':['布を染める大きなかめ。つけて引き上げるとだんだん青くなるよ。','<path d="M-26 -10H26L20 26H-20Z" fill="#8A6A4A"/><ellipse cx="0" cy="-10" rx="26" ry="6" fill="#2E5AA8"/><path d="M6 -40V-10" stroke="#5A8AC8" stroke-width="10"/>',W_LAND],
+  '苗':['芽が出たばかりの小さな稲。夏に田んぼに水を入れて1本ずつ植えるよ。','<rect x="-46" y="4" width="92" height="20" fill="#A9CFD8"/>'+[-30,-10,10,30].map(function(x){return '<path d="M'+x+' 10V-6M'+x+' 6L'+(x-6)+' -4M'+x+' 6L'+(x+6)+' -4" stroke="#6AAA48" stroke-width="2" stroke-linecap="round"/>'}).join(''),W_SKY],
+  '稲穂':['稲の先にもみがならぶところ。実ると重くなっておじぎするよ。',ear(-8,-20,30,1,true)+ear(10,-18,40,1,true),W_GOLD],
+  'もみ':['まだ殻をかぶったお米だよ。',grain(-12,0,1,0)+grain(0,4,1,0)+grain(12,0,1,0),W_GOLD],
+  'コンバイン':['走りながら稲を刈り、もみを落として集める機械だよ。',combine(0,0,0,1),W_GOLD],
+  '手間がえ':['今日はうち、明日はとなりと、お金をもらわず交代で手伝うこと。',w_people(),W_GOLD],
+  '脱穀おけ':['木の大きなおけ。稲の束を打ちつけるともみが中に落ちるよ。',tub(0,0,1),W_GOLD],
+  'もみ干し場':['カビを防ぐため、とれたもみを広げて日に干す広場だよ。','<rect x="-44" y="4" width="88" height="20" fill="#D8C8A8"/><path d="M-36 6H36" stroke="#E8C060" stroke-width="5"/><circle cx="26" cy="-24" r="9" fill="#F5C842"/>',W_SKY],
+  'もみかき':['もみをうすく平らに広げて乾かす道具だよ。',rakeArt(0,0,1),W_GOLD],
+  '精米所':['もみを白米にする工場だよ。','<path d="M-34 24V-6L-14 -18V-6L6 -18V-6L26 -18V24Z" fill="#B8B0A0" stroke="#7A7268" stroke-width="1.4"/><rect x="-6" y="6" width="12" height="18" fill="#6A6258"/>'+grain(-24,14,.8,2)+grain(16,14,.8,2),W_SKY],
+  'もみがら':['もみの外のかたい殻。中には玄米があるよ。',grain(0,0,1,0),W_GOLD],
+  '玄米':['もみがらをとった茶色いお米だよ。',grain(0,0,1,1),W_GOLD],
+  '米ぬか':['玄米の外の層。けずると白米になるよ。米ぬかは動物のえさにもなるよ。',grain(-14,0,1,1)+'<path d="M-4 0H6M2 -4L6 0L2 4" stroke="#8A6A4A" stroke-width="1.4" fill="none"/>'+grain(16,0,1,2),W_GOLD]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0": [["後壁区", "台南市後壁区"]], "1": [["菁寮老街", "菁寮老街"], ["菁寮聖十字架天主堂", "菁寮聖十字架天主堂"]]};
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-rice';
+var NOTE='おうちの方へ：地図の縮尺は実際と異なります。収穫日は毎年変わります。田んぼには入らないでください。<br>出典：公共テレビ（2024年10月29日、後壁の出穂・収穫と台風）、農業部農業知識入口網（二期作、乾燥と水分）、蕃薯藤旅遊・微笑台湾（地名と藍染め）、微笑台湾（老街、嫁入り道具、交通、『無米楽』）、淡江時報952号・世界宗教博物館（天主堂）、Getty AAT（コンバイン）、台湾デジタルアーカイブ・台湾民俗文物館（脱穀おけ）、中時新聞網（2019年9月27日）・Bring You（手間がえと食事）、微笑台湾（もみ干しと乾燥機）、農業部（精米とえさ）。';
+
+
+var GAMES={
+  start:function(area){
+    var art='<path d="M70 190Q78 120 100 52" stroke="#8A9A3A" stroke-width="4" fill="none"/><path d="M74 160Q40 120 30 84Q56 118 78 146Z" fill="'+LEAFC+'"/><path d="M84 120Q112 100 136 104Q110 112 88 130Z" fill="#6FAA52"/>'+ear(100,52,2.1,2,true)+grain(258,104,2,0);
+    setScene(idCard('稲穂','後壁・菁寮の二期稲は11月に収穫',art,[['実るとおじぎ',118,166,150,84],['もみの粒',250,166,258,140],['長い葉',36,70,44,100]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：把白布往下拖進染めがめ泡一泡，再拉上來 */
+  dye:function(area,i,l){
+    var C=['#F6F3EA','#C9D7E6','#97B0D0','#6585B4','#2F5590'],n=0,N=4,done=false,held=false,cy=26,off=0,sub=false,rise=false,raf=0,drops=[],last=performance.now();
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF2F4"><rect x="-400" y="166" width="1200" height="100" fill="#CDB894"/>'+
+      '<path d="M52 18V166M268 18V166" stroke="#8A6A3A" stroke-width="4"/><path d="M40 18H280" stroke="#8A6A3A" stroke-width="5" stroke-linecap="round"/>'+
+      '<ellipse cx="160" cy="112" rx="56" ry="11" fill="#1F3A66"/><ellipse cx="160" cy="112" rx="50" ry="8" fill="#2C4A7A"/><g id="cl"></g>'+
+      '<path d="M104 112V172Q160 186 216 172V112Q160 126 104 112Z" fill="#A8774A" stroke="#6E4A2A" stroke-width="1.4"/><path d="M106 132Q160 146 214 132M106 154Q160 168 214 154" stroke="#6E4A2A" stroke-width="2.4" fill="none"/>'+
+      '<text x="160" y="150" font-size="16" font-weight="700" fill="#FFF8EC" text-anchor="middle">染めがめ</text><g id="dr"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cl=svg.querySelector('#cl'),dr=svg.querySelector('#dr');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){cl.innerHTML='<path d="M160 18V'+f1(cy)+'" stroke="#6E4A2A" stroke-width="1.6"/><rect x="134" y="'+f1(cy)+'" width="52" height="64" rx="2" fill="'+C[n]+'" stroke="#9AA6B0" stroke-width="1"/><path d="M130 '+f1(cy)+'H190" stroke="#8A6A3A" stroke-width="4" stroke-linecap="round"/>'}
+    function check(){
+      if(cy>=88&&!sub){sub=true;for(var k=0;k<8;k++)drops.push({x:120+Math.random()*80,y:110,vx:(Math.random()-.5)*60,vy:-60-Math.random()*50,c:'#4A6FA5'})}
+      if(sub&&cy<=44)dip();
+    }
+    function dip(){
+      sub=false;n++;bar.style.width=(n/N*100)+'%';
+      for(var k=0;k<6;k++)drops.push({x:140+Math.random()*40,y:cy+64,vx:0,vy:10+Math.random()*30,c:C[n]});
+      if(n>=N){done=true;held=false;rise=true;say(msg,'4回で染まった！');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1200)}
+      else say(msg,['1回で水色だ！もう一度。','青くなった！あと2回。','もっと青いよ！あと1回。'][n-1]);
+    }
+    (function loop(now){var dt=Math.min(60,now-last)/1000;last=now;
+      if(rise&&!held){cy=Math.max(26,cy-150*dt);check();if(cy<=26)rise=false}
+      drops=drops.filter(function(d){d.vy+=300*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;return d.y<170});
+      dr.innerHTML=drops.map(function(d){return '<circle cx="'+f1(d.x)+'" cy="'+f1(d.y)+'" r="2" fill="'+d.c+'"/>'}).join('');
+      draw();raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){if(p.x>124&&p.x<196&&p.y>cy-12&&p.y<cy+72){held=true;rise=false;off=p.y-cy}else say(msg,'上の<b>白い布</b>を下に動かそう。',1);return}
+      if(!held)return;
+      if(t==='move'){cy=Math.max(26,Math.min(100,p.y-off));check();return}
+      if(t==='up'){held=false;rise=true;if(!sub&&cy<80&&cy>30)say(msg,'<b>もっと深く</b>、布全体を青い水につけよう。',1)}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterで布を1回つける');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();cy=26;sub=true;dip()}});
+    later(function(){if(!n&&!done)say(msg,'<b>白い布</b>を下に動かして全部つけたら上に引こう。')},8000);
+  },
+
+  /* 第 2 關：把稲穂往上托再放開，飽滿的會重重垂下去 */
+  lift:function(area,i,l){
+    var X=[48,104,160,216,272],F=[1,1,1,0,0].sort(function(){return Math.random()-.5}),n=0,N=3,done=false,held=null,raf=0,last=performance.now();
+    var S=X.map(function(x,k){var f=F[k];return {x:x,full:f,rest:f?2.2:.45,a:f?2.2:.45,v:0,max:0,ok:0}});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF1F4"><rect x="-400" y="150" width="1200" height="120" fill="#B9A36A"/>';
+    X.forEach(function(x){s+='<path d="M'+x+' 176Q'+(x-22)+' 130 '+(x-30)+' 104Q'+(x-14)+' 132 '+(x+2)+' 170Z" fill="#8FA24E"/><path d="M'+x+' 176Q'+(x+20)+' 136 '+(x+30)+' 116Q'+(x+16)+' 140 '+(x+2)+' 172Z" fill="#9AAE56"/>'});
+    s+='<g id="st"></g><g id="ok"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),stG=svg.querySelector('#st'),okG=svg.querySelector('#ok');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function tip(o){return {x:o.x+Math.sin(o.a)*8,y:66}}
+    (function loop(now){var dt=Math.min(40,now-last)/1000;last=now;var h='';
+      S.forEach(function(o){
+        if(o!==held){var r=o.rest+.04*Math.sin(now/650+o.x),k=o.full?36:90,c=o.full?4.5:7;o.v+=(-k*(o.a-r)-c*o.v)*dt;o.a+=o.v*dt}
+        var t=tip(o);h+='<path d="M'+o.x+' 176Q'+f1(o.x+Math.sin(o.a)*2)+' 120 '+f1(t.x)+' '+t.y+'" stroke="'+STEM+'" stroke-width="2.6" fill="none"/>'+ear(t.x,t.y,o.a,1.4,o.full);
+      });
+      stG.innerHTML=h;raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function release(o){
+      if(!o.full){say(msg,'軽いね。はなすと<b>上を向く</b>よ。中は空っぽだね。',1);return}
+      if(o.max<.6){say(msg,'<b>もっと高く</b>上げてからはなそう。',1);return}
+      if(o.full){if(o.ok){say(msg,'もう調べたよ。別の穂を見よう。');return}
+        o.ok=1;n++;bar.style.width=(n/N*100)+'%';okG.insertAdjacentHTML('beforeend','<circle cx="'+o.x+'" cy="164" r="9" fill="#fff" stroke="#3F6B2E" stroke-width="2"/><path d="M'+(o.x-4)+' 164L'+(o.x-1)+' 167L'+(o.x+5)+' 160" stroke="#3F6B2E" stroke-width="2.2" fill="none" stroke-linecap="round"/>');
+        if(n>=N){done=true;say(msg,'重くて垂れたよ！');later(function(){say(msg,l.win);finish(i)},1200)}
+        else say(msg,'重い！お米がつまって<b>垂れた</b>よ。あと '+(N-n)+' 本。')}
+    }
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=null;S.forEach(function(o){var q=tip(o),L=o.full?62:53,cx=q.x+Math.sin(o.a)*L*.5,cy=q.y-Math.cos(o.a)*L*.5;if(Math.hypot(p.x-cx,p.y-cy)<28||Math.hypot(p.x-q.x,p.y-q.y)<16)held=o});
+        if(held){held.v=0;held.max=0;held.a0=held.a}else say(msg,'黄色い粒のある<b>稲穂</b>を押して上げよう。',1);return}
+      if(!held)return;
+      if(t==='move'){var q=tip(held),a=Math.atan2(p.x-q.x,-(p.y-q.y));held.a=Math.max(-.3,Math.min(2.6,a));held.max=Math.max(held.max,Math.abs(held.a-held.a0));return}
+      if(t==='up'){var o=held;held=null;o.v=0;release(o)}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterで実った穂を1本上げる');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var o=S.filter(function(o){return o.full&&!o.ok})[0];if(o){o.max=1;o.a=.3;release(o)}}});
+    later(function(){if(!n&&!done)say(msg,'<b>稲穂</b>を高く上げてはなそう。重くて垂れるかな？軽くて上を向くかな？')},8000);
+  },
+
+  /* 第 3 關：拖著コンバイン，把整片田割完 */
+  reap:function(area,i,l){
+    var CO=14,RO=6,X0=20,Y0=40,CW=20,CH=18,cells=[],cut=0,TOT=CO*RO,done=false,pos={x:40,y:168},ang=0,tgt=null,raf=0,last=performance.now();
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8F0F2"><defs><pattern id="rG" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#E8C55A"/><path d="M2 7Q4 2 6.5 3" stroke="#C4952C" stroke-width="1.1" fill="none"/></pattern>'+
+      '<pattern id="rS" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#D5C48E"/><path d="M2 5V3M4.5 5V3" stroke="#A88E50" stroke-width=".9"/></pattern></defs>'+
+      '<rect x="-400" y="154" width="1200" height="120" fill="#A88E5E"/><rect x="'+(X0-6)+'" y="'+(Y0-6)+'" width="'+(CO*CW+12)+'" height="'+(RO*CH+12)+'" rx="4" fill="#9A845A"/><g id="cl"></g><g id="cb"></g>'+
+      '<text x="160" y="182" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">あぜ道</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cl=svg.querySelector('#cl'),cb=svg.querySelector('#cb');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    for(var r=0;r<RO;r++)for(var c=0;c<CO;c++){var e=document.createElementNS(NS,'rect');e.setAttribute('x',X0+c*CW);e.setAttribute('y',Y0+r*CH);e.setAttribute('width',CW+.5);e.setAttribute('height',CH+.5);e.setAttribute('fill','url(#rG)');cl.appendChild(e);cells.push({e:e,cut:0})}
+    function cutAt(x,y){var c=Math.floor((x-X0)/CW),r=Math.floor((y-Y0)/CH);if(c<0||c>=CO||r<0||r>=RO)return;var o=cells[r*CO+c];if(o.cut)return;o.cut=1;cut++;o.e.setAttribute('fill','url(#rS)')}
+    function progress(){bar.style.width=Math.min(100,cut/(TOT*.95)*100)+'%';
+      if(!done&&cut>=TOT*.95){done=true;cells.forEach(function(o){if(!o.cut){o.cut=1;o.e.setAttribute('fill','url(#rS)')}});cut=TOT;bar.style.width='100%';say(msg,'全部刈れた！');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1000)}}
+    var said=0;
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      if(tgt&&!done){var dx=tgt.x-pos.x,dy=tgt.y-pos.y,d=Math.hypot(dx,dy);
+        if(d>2){var st=Math.min(d,170*dt);pos.x+=dx/d*st;pos.y+=dy/d*st;var want=Math.atan2(dy,dx),da=want-ang;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;ang+=da*Math.min(1,dt*10)}
+        pos.x=Math.max(14,Math.min(306,pos.x));pos.y=Math.max(28,Math.min(176,pos.y));
+        var fx=pos.x+Math.cos(ang)*23,fy=pos.y+Math.sin(ang)*23,px=-Math.sin(ang),py=Math.cos(ang);
+        [-17,-8.5,0,8.5,17].forEach(function(o){cutAt(fx+px*o,fy+py*o)});
+        progress();
+        if(!said&&cut>TOT*.4){said=1;say(msg,'もうすぐ半分！まだ<b>金色</b>のところはどこ？')}
+      }
+      cb.innerHTML=combine(pos.x,pos.y,ang*57.3,1.3);raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'||t==='move')tgt={x:p.x,y:p.y};
+      if(t==='up')tgt=null;
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterで1列刈る');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var r=0;r<RO;r++){var row=cells.slice(r*CO,r*CO+CO);if(row.some(function(o){return !o.cut})){for(var c=0;c<CO;c++)cutAt(X0+c*CW+5,Y0+r*CH+5);pos={x:X0+CO*CW-10,y:Y0+r*CH+CH/2};break}}progress()}});
+    later(function(){if(!cut&&!done)say(msg,'<b>田んぼ</b>を押したまま色をぬるように1列ずつ往復しよう。')},7000);
+  },
+
+  /* 第 4 關：抓著稻子用力往下甩，打在脱穀おけ上 */
+  slam:function(area,i,l){
+    var n=0,N=6,done=false,held=false,hx=160,hy=40,off=0,armed=true,hist=[],parts=[],raf=0,last=performance.now(),shake=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF0E6"><rect x="-400" y="168" width="1200" height="100" fill="#C2AA72"/>'+
+            '<g id="tb"><ellipse id="gr" cx="160" cy="124" rx="4" ry="3" fill="'+GOLD+'"/><path d="M92 122H228L214 178H106Z" fill="#A8774A" stroke="#6E4A2A" stroke-width="1.4"/><path d="M98 140H222M102 158H218" stroke="#6E4A2A" stroke-width="2.4"/><path d="M92 122H228" stroke="#6E4A2A" stroke-width="4" stroke-linecap="round"/>'+
+      '<text x="160" y="153" font-size="16" font-weight="700" fill="#FFF8EC" text-anchor="middle">脱穀おけ</text></g><g id="bd"></g><g id="pt"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bd=svg.querySelector('#bd'),pt=svg.querySelector('#pt'),tb=svg.querySelector('#tb'),gr=svg.querySelector('#gr');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function bundle(){var h='',left=1-n/N;
+      for(var k=-3;k<=3;k++){var x=hx+k*4;h+='<path d="M'+f1(x)+' '+f1(hy-24)+'L'+f1(x+k*2)+' '+f1(hy+22)+'" stroke="#C9B060" stroke-width="2"/>'}
+      h+='<rect x="'+f1(hx-12)+'" y="'+f1(hy-8)+'" width="24" height="7" rx="3" fill="#8A6A3A"/>';
+      for(k=-3;k<=3;k++){if(Math.abs(k)>left*3.5+.5)continue;h+=ear(hx+k*6,hy+20,Math.PI+k*.12,.9,true)}
+      return h+'<circle cx="'+f1(hx)+'" cy="'+f1(hy-4)+'" r="7" fill="#F1C9A5" stroke="#C8946A" stroke-width="1"/>'}
+    function hit(){
+      armed=false;n++;bar.style.width=(n/N*100)+'%';shake=.25;
+      for(var k=0;k<14;k++)parts.push({x:hx+(Math.random()-.5)*30,y:124,vx:(Math.random()-.5)*120,vy:-80-Math.random()*90});
+      gr.setAttribute('rx',f1(6+n*8));gr.setAttribute('ry',f1(3+n*1.2));
+      if(n>=N){done=true;held=false;say(msg,'全部落ちた！');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1100)}
+      else say(msg,['当たった！もみが入った。<b>高く上げて</b>もう一度！','いいね！もう一度！','半分だよ！','手元のもみが減ってきたよ。','最後の1回！'][n-1]);
+    }
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      if(!held&&!done&&hy>40)hy=Math.max(40,hy-160*dt);
+      if(done&&hy>40)hy=Math.max(40,hy-160*dt);
+      parts=parts.filter(function(p){p.vy+=400*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;return p.y<126||p.vy<0});
+      pt.innerHTML=parts.map(function(p){return '<ellipse cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" rx="2.4" ry="1.4" fill="'+GOLD+'"/>'}).join('');
+      if(shake>0){shake-=dt;tb.setAttribute('transform','translate('+f1(Math.sin(now/20)*2*shake/.25)+' 0)')}else tb.removeAttribute('transform');
+      bd.innerHTML=bundle();raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(t,p,e){
+      if(done)return;
+      if(t==='down'){if(Math.abs(p.x-hx)<34&&p.y>hy-34&&p.y<hy+70){held=true;off=p.y-hy;hist=[{y:hy,t:performance.now()}]}else say(msg,'上の<b>稲の束</b>を押してふり下ろそう。',1);return}
+      if(!held)return;
+      if(t==='move'){var ny=Math.max(24,Math.min(82,p.y-off)),now=performance.now();hx=Math.max(124,Math.min(196,p.x));hy=ny;hist.push({y:hy,t:now});hist=hist.filter(function(h){return now-h.t<120});
+        if(hy<46&&!armed)armed=true;
+        if(armed&&hy+58>=118){var h0=hist[0],v=(hy-h0.y)/Math.max(.016,(now-h0.t)/1000);
+          if(v>260)hit();else{armed=false;say(msg,'ゆっくりだと落ちないよ。<b>高く上げて</b>、<b>すばやく</b>ふり下ろそう！',1)}}
+        return}
+      if(t==='up'){held=false;if(!armed&&!done&&n<N)armed=true}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterでおけに1回打ちつける');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();hit()}});
+    later(function(){if(!n&&!done)say(msg,'上の<b>稲の束</b>を<b>すばやく</b>下に引いておけのふちに当てよう。')},8000);
+  },
+
+  /* 第 5 關：用もみかき把一堆穀子推開、推平，曬乾 */
+  rake:function(area,i,l){
+    var CO=10,RO=4,X0=20,Y0=50,W=28,H=26,a=[],w=[],done=false,raf=0,last=performance.now(),prev=-1,pt=null,held=false,said=0,R=[],M=[];
+    for(var k=0;k<CO*RO;k++){a[k]=0;w[k]=1}
+    [[3,1],[4,1],[5,1],[6,1],[3,2],[4,2],[5,2],[6,2]].forEach(function(c){a[c[1]*CO+c[0]]=5});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2ECDD"><rect x="-400" y="162" width="1200" height="100" fill="#CBB991"/>'+
+      '<circle cx="290" cy="24" r="13" fill="#F7D35A"/><path d="M290 4V0M290 48V44M270 24H266M314 24H310" stroke="#F7D35A" stroke-width="2.4" stroke-linecap="round"/>'+
+      '<rect x="'+(X0-6)+'" y="'+(Y0-6)+'" width="'+(CO*W+12)+'" height="'+(RO*H+12)+'" rx="4" fill="#DCD3C2" stroke="#BFB39C" stroke-width="1.2"/><g id="gc"></g><g id="mo"></g><g id="rk"></g>'+
+      '<text x="160" y="184" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#CBB991" stroke-width="4" paint-order="stroke">もみ干し場</text><text id="dt" x="20" y="34" font-size="14" font-weight="700" fill="#6C2024"></text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),gc=svg.querySelector('#gc'),mo=svg.querySelector('#mo'),rk=svg.querySelector('#rk'),dtx=svg.querySelector('#dt');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    for(k=0;k<CO*RO;k++){var c=k%CO,r=Math.floor(k/CO),e=document.createElementNS(NS,'rect');e.setAttribute('x',X0+c*W+1);e.setAttribute('y',Y0+r*H+1);e.setAttribute('width',W-2);e.setAttribute('height',H-2);e.setAttribute('rx','4');gc.appendChild(e);R.push(e);
+      var m=document.createElementNS(NS,'ellipse');m.setAttribute('cx',X0+c*W+W/2);m.setAttribute('cy',Y0+r*H+H/2);mo.appendChild(m);M.push(m)}
+    function col(q){var A=[150,118,46],B=[236,198,92];return 'rgb('+A.map(function(v,j){return Math.round(v+(B[j]-v)*q)}).join(',')+')'}
+    function cellAt(p){var c=Math.floor((p.x-X0)/W),r=Math.floor((p.y-Y0)/H);if(c<0||c>=CO||r<0||r>=RO)return -1;return r*CO+c}
+    function stats(){var ok=0,mx=0,sa=0,sw=0,ex=0;for(var k=0;k<CO*RO;k++){if(a[k]>=.3)ok++;mx=Math.max(mx,a[k]);ex+=Math.max(0,a[k]-1.9);sa+=a[k];sw+=a[k]*w[k]}return {ok:ok,mx:mx,ex:ex,wet:sw/sa}}
+    (function loop(now){var dt=Math.min(60,now-last)/1000;last=now;
+      for(var k=0;k<CO*RO;k++){if(a[k]>.05)w[k]=Math.max(0,w[k]-dt*(a[k]<=1.7?.085:.01));
+        R[k].setAttribute('fill',col(1-w[k]));R[k].setAttribute('opacity',f1(a[k]<.05?0:Math.min(1,.3+a[k]*.7)));
+        var big=a[k]>1.7;M[k].setAttribute('rx',f1(big?Math.min(16,6+a[k]*1.1):0));M[k].setAttribute('ry',f1(big?Math.min(12,4+a[k]*.8):0));M[k].setAttribute('fill',col((1-w[k])*.7))}
+      if(!done){var S=stats(),sp=S.ok>=32&&S.mx<=1.9,sf=sp?1:Math.min(.98,.5*Math.min(1,S.ok/32)+.5*(1-S.ex/24.8)),df=Math.max(0,Math.min(1,(1-S.wet)/.88));
+        bar.style.width=f1((sf*.5+(sp?df:0)*.5)*100)+'%';
+        dtx.textContent=S.wet>.6?'しめっている':S.wet>.3?'もう少し':'乾いた';
+        if(sp&&!said){said=1;say(msg,'平らだ！<b>うすく</b>広げると乾くよ。もう一度かいて<b>裏返して</b>もいいよ。')}
+        if(!sp&&said===0&&S.mx>1.9&&S.ok>=26){said=-1;say(msg,'まだ<b>厚い山</b>があるよ。広げよう。',1)}
+        if(sp&&S.wet<.12){done=true;rk.innerHTML='';say(msg,'ピカピカに乾いた！');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1100)}}
+      raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=true;prev=cellAt(p)}
+      if(t==='up'){held=false;rk.innerHTML='';prev=-1;return}
+      if(t==='hover')return;
+      rk.innerHTML=rakeArt(p.x,p.y+4,1.1);
+      var cur=cellAt(p);
+      if(cur>=0){w[cur]=Math.max(0,w[cur]-.012);
+        if(prev>=0&&cur!==prev&&a[prev]>a[cur]){var d=(a[prev]-a[cur])*.5;a[prev]-=d;a[cur]+=d;w[prev]=Math.max(0,w[prev]-.03)}}
+      prev=cur;
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterでもみを広げる');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<CO*RO;k++){a[k]=1;w[k]=Math.min(w[k],.1)}}});
+    later(function(){if(!said&&!done)say(msg,'真ん中の<b>もみ</b>を押して<b>外へ</b>動かそう。いろんな向きに押して平らにしよう。')},7000);
+  },
+
+  /* 第 6 關：在もみ上來回搓，搓掉もみがら、磨掉米ぬか */
+  rub:function(area,i,l){
+    var G=[{x:80},{x:160},{x:240}],Y=92,NEED=400,n=0,done=false,cur=null,lp=null,acc=0,parts=[],raf=0,last=performance.now(),NAME=['もみ','玄米','白米'];
+    G.forEach(function(g){g.p=0;g.st=0});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F3EEE4"><rect x="-400" y="152" width="1200" height="120" fill="#C9A774"/><g id="gr"></g><g id="pt"></g><g id="lb"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),grG=svg.querySelector('#gr'),ptG=svg.querySelector('#pt'),lb=svg.querySelector('#lb');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function paintG(){grG.innerHTML=G.map(function(g){var q=g.st<2?g.p/NEED:0,wob=cur===g?Math.sin(performance.now()/30)*1.5:0;
+        return grain(g.x+wob,Y,2.6,g.st)+(q>0?'<circle cx="'+g.x+'" cy="'+Y+'" r="50" fill="none" stroke="#EADFD3" stroke-width="3"/><path d="M'+g.x+' '+(Y-50)+'A50 50 0 '+(q>.5?1:0)+' 1 '+f1(g.x+Math.sin(q*6.283)*50)+' '+f1(Y-Math.cos(q*6.283)*50)+'" stroke="#DB2E27" stroke-width="3" fill="none"/>':'')}).join('');
+      lb.innerHTML=G.map(function(g){return '<text x="'+g.x+'" y="172" font-size="16" font-weight="700" fill="'+(g.st===2?'#3F6B2E':'#6C2024')+'" text-anchor="middle" stroke="#C9A774" stroke-width="4" paint-order="stroke">'+NAME[g.st]+'</text>'}).join('')}
+    function prog(){var t=0;G.forEach(function(g){t+=g.st*NEED+(g.st<2?g.p:0)});bar.style.width=f1(t/(G.length*2*NEED)*100)+'%'}
+    function adv(g){
+      g.st++;g.p=0;
+      if(g.st===1)say(msg,'もみがらがとれて<b>玄米</b>に！もう一度こすって<b>米ぬか</b>をとろう。');
+      else{n++;if(n>=N()){done=true;cur=null;say(msg,'3粒とも白米になった！');later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1100)}
+        else say(msg,'<b>白米</b>だ！あと '+(N()-n)+' 粒。')}
+      prog();
+    }
+    function N(){return G.length}
+    (function loop(now){var dt=Math.min(50,now-last)/1000;last=now;
+      parts=parts.filter(function(p){p.vy+=260*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=dt*2;return p.y<154});
+      ptG.innerHTML=parts.map(function(p){return p.k?'<circle cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" r="1.6" fill="#C8A878"/>':'<path d="M'+f1(p.x)+' '+f1(p.y)+'l5 '+f1(Math.sin(p.r)*3)+'" stroke="#C99A2E" stroke-width="2" stroke-linecap="round"/>'}).join('');
+      paintG();raf=requestAnimationFrame(loop)})(last);
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function hitG(p){var r=null;G.forEach(function(g){if(g.st<2&&Math.abs(p.x-g.x)<36&&Math.abs(p.y-Y)<54)r=g});return r}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){cur=hitG(p);lp=p;if(!cur)say(msg,G.every(function(g){return g.st===2})?'':'<b>もみ</b>を押して行ったり来たりこすろう。',1);return}
+      if(t==='up'){cur=null;return}
+      if(t!=='move'||!cur)return;
+      if(hitG(p)!==cur){lp=p;return}
+      var d=Math.hypot(p.x-lp.x,p.y-lp.y);lp=p;cur.p+=d;acc+=d;
+      if(acc>14){acc=0;parts.push({x:cur.x+(Math.random()-.5)*30,y:Y+(Math.random()-.5)*50,vx:(Math.random()-.5)*80,vy:-30,r:Math.random()*3,k:cur.st})}
+      if(cur.p>=NEED){var g=cur;adv(g);if(g.st===2)cur=null}
+      prog();
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterで1層とる');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var g=G.filter(function(o){return o.st<2})[0];if(g)adv(g)}});
+    later(function(){if(!n&&!done&&G[0].st+G[1].st+G[2].st===0)say(msg,'<b>もみ</b>を1粒押して<b>左右にこすろう</b>。赤い輪がいっぱいになると1枚とれるよ。')},7000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

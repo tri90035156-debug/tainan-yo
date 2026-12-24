@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>王爺ミッション・北門の南鯤鯓代天府</title>
+<meta name="description" content="おじいちゃんと南鯤鯓代天府へ。牌楼をくぐり、屋根の剪黏を直したら、順番に正殿に入って五府千歳に会おう。絵の続きを描き、王船を折り、里帰りする神さまを迎えよう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/nankunshen.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/nankunshen.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/nankunshen.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/nankunshen.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/nankunshen.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/nankunshen.html">
+<meta property="og:title" content="王爺ミッション・北門の南鯤鯓代天府">
+<meta property="og:description" content="おじいちゃんと南鯤鯓代天府へ。牌楼をくぐり、屋根の剪黏を直したら、順番に正殿に入って五府千歳に会おう。絵の続きを描き、王船を折り、里帰りする神さまを迎えよう。">
+<meta property="og:image" content="https://tainanyo.tw/img/nankunshen.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="王爺ミッション・北門の南鯤鯓代天府">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"王爺ミッション","url":"https://tainanyo.tw/ja/nankunshen.html","description":"おじいちゃんと南鯤鯓代天府へ。牌楼をくぐり、屋根の剪黏を直したら、順番に正殿に入って五府千歳に会おう。絵の続きを描き、王船を折り、里帰りする神さまを迎えよう。","inLanguage":"ja","image":"https://tainanyo.tw/img/nankunshen.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/nankunshen.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"南鯤鯓（臺南市北門區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"北門區"},"geo":{"@type":"GeoCoordinates","latitude":23.2868,"longitude":120.133}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>王爺ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="北門の南鯤鯓代天府のイラスト地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="ふだんと進香の日を切り替える"><button type="button" data-era="now" aria-pressed="true">ふだん</button><button type="button" data-era="past" aria-pressed="false">進香の日</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#E8E0CC',PLAZA='#EFE6D2',RED='#C8402E',RED2='#8A2A1E',ROOF='#7A5A4A',GOLD='#D8A040',WOOD='#8A5A3A',WOOD2='#5E3A22',LEAF='#5E9A48',WATER='#8EC5E0';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 五門式木牌楼（從前的樣子）：x,y 是地面中間
+function paifang(x,y,s){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">',P=[[-100,78],[-62,96],[-22,116],[22,116],[62,96],[100,78]];
+  P.forEach(function(p){h+='<rect x="'+(p[0]-4.5)+'" y="'+(-p[1])+'" width="9" height="'+p[1]+'" rx="2" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="1.2"/><rect x="'+(p[0]-7)+'" y="-6" width="14" height="6" rx="1.5" fill="#B8A88A"/>'});
+  function roof(a,b,t){return '<rect x="'+a+'" y="'+(t+4)+'" width="'+(b-a)+'" height="7" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="1"/><path d="M'+(a-12)+' '+(t-4)+'Q'+((a+b)/2)+' '+(t+6)+' '+(b+12)+' '+(t-4)+'L'+(b+4)+' '+(t+4)+'H'+(a-4)+'Z" fill="'+ROOF+'" stroke="#4A3A30" stroke-width="1"/><path d="M'+(a-4)+' '+(t-3)+'H'+(b+4)+'" stroke="#4A3A30" stroke-width="2"/>'}
+  h+=roof(-100,-62,-86)+roof(62,100,-86)+roof(-62,-22,-104)+roof(22,62,-104)+roof(-22,22,-126);
+  h+='<rect x="-14" y="-118" width="28" height="12" fill="#2A3A6A" stroke="'+GOLD+'" stroke-width="1.2"/>';
+  return h+'</g>'}
+// 廟的正面（三川殿／正殿）：x,y 是台基中間；o.fig：剪黏小人物
+function hall(x,y,s,o){o=o||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<rect x="-74" y="-8" width="148" height="8" fill="#B8A88A"/><rect x="-62" y="-52" width="124" height="44" fill="#F2E2C8"/>';
+  [-58,-30,30,58].forEach(function(px){h+='<rect x="'+(px-4)+'" y="-52" width="8" height="44" fill="'+RED+'"/>'});
+  h+='<rect x="-16" y="-44" width="32" height="36" fill="'+RED2+'"/><path d="M0 -44V-8" stroke="'+GOLD+'" stroke-width="1.2"/><circle cx="-5" cy="-26" r="1.6" fill="'+GOLD+'"/><circle cx="5" cy="-26" r="1.6" fill="'+GOLD+'"/>';
+  h+='<path d="M-84 -50Q0 -40 84 -50L70 -70Q0 -62 -70 -70Z" fill="'+ROOF+'" stroke="#4A3A30" stroke-width="1.2"/>';
+  h+='<path d="M-66 -72Q0 -66 66 -72" stroke="'+RED2+'" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-66 -72Q-76 -76 -80 -88M66 -72Q76 -76 80 -88" stroke="'+RED2+'" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  if(o.fig)h+='<circle cx="-30" cy="-78" r="4" fill="#3E8A5A"/><circle cx="-30" cy="-84" r="2.6" fill="#F0C030"/><circle cx="0" cy="-80" r="4.6" fill="#2E6AA8"/><circle cx="0" cy="-87" r="3" fill="#E8B890"/><circle cx="30" cy="-78" r="4" fill="#C8402E"/><circle cx="30" cy="-84" r="2.6" fill="#F0C030"/>';
+  return h+'</g>'}
+// 香炉（有三隻腳，冒著煙）
+function burner(x,y,s,lit){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<path d="M-14 0L-10 -8M14 0L10 -8M0 0V-8" stroke="#8A6A2A" stroke-width="3" stroke-linecap="round"/><path d="M-20 -26H20Q22 -8 0 -6Q-22 -8 -20 -26Z" fill="'+GOLD+'" stroke="#8A6A2A" stroke-width="1.6"/><rect x="-23" y="-30" width="46" height="5" rx="2" fill="#B8862E"/><path d="M-20 -30Q-26 -38 -18 -40M20 -30Q26 -38 18 -40" stroke="#B8862E" stroke-width="3" fill="none"/>';
+  if(lit!==false)h+='<path d="M-4 -32Q-10 -44 -2 -52Q6 -60 0 -70M6 -32Q2 -42 8 -48" stroke="#C8C0B8" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>';
+  return h+'</g>'}
+// 從旁邊看的人
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hat?'<path d="M-9 -43Q0 -52 9 -43Z" fill="'+opt.hat+'"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  if(opt.flag)h+='<path d="M10 -22V-62" stroke="#6A4A2A" stroke-width="2"/><path d="M10 -62L28 -56L10 -48Z" fill="'+opt.flag+'"/>';
+  return h+'</g>'}
+// 王船：赤色船身、船眼、帆
+function boat(x,y,s,o){o=o||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<path d="M-46 -18H46L38 0H-34Z" fill="'+RED+'" stroke="'+RED2+'" stroke-width="1.6"/><path d="M-46 -18L-54 -28L-40 -22Z" fill="'+RED+'"/><path d="M-38 -12H34" stroke="'+GOLD+'" stroke-width="2"/>';
+  h+='<circle cx="-30" cy="-9" r="4" fill="#fff"/><circle cx="-29" cy="-9" r="2" fill="'+K+'"/>';
+  h+='<path d="M0 -18V-62" stroke="'+WOOD2+'" stroke-width="2.4"/><path d="M2 -60Q22 -40 2 -22Z" fill="#F4E4B0" stroke="#B8A070" stroke-width="1"/><path d="M-2 -56Q-20 -40 -2 -24Z" fill="#F0D890" stroke="#B8A070" stroke-width="1"/><path d="M0 -62L14 -66L0 -70Z" fill="'+GOLD+'"/>';
+  return h+'</g>'}
+// 小神轎
+function sedan(x,y,s,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-22 -4H22" stroke="'+WOOD2+'" stroke-width="3" stroke-linecap="round"/><rect x="-10" y="-22" width="20" height="18" rx="2" fill="'+(c||RED)+'" stroke="'+RED2+'" stroke-width="1.2"/><path d="M-14 -22L0 -32L14 -22Z" fill="'+GOLD+'" stroke="#8A6A2A" stroke-width="1"/><rect x="-5" y="-18" width="10" height="10" fill="#F4E4B0"/></g>'}
+// 小廟（分出去的廟）
+function minitemple(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-16" y="-18" width="32" height="18" fill="#F2E2C8" stroke="#B8A88A" stroke-width="1"/><rect x="-5" y="-14" width="10" height="14" fill="'+RED2+'"/><path d="M-22 -16Q0 -12 22 -16L16 -26Q0 -23 -16 -26Z" fill="'+ROOF+'"/><path d="M-16 -27Q-20 -29 -22 -33M16 -27Q20 -29 22 -33" stroke="'+RED2+'" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>'}
+// サンゴ石砌的牆（灰白、有洞洞）
+function stonewall(x,y,w,h,seed){var r=rnd(seed||5),s='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#B8B0A0"/>';
+  for(var j=0;j<h;j+=16)for(var i=(j/16)%2?-10:0;i<w;i+=22){var a=Math.max(x,x+i)+1,c=Math.min(x+i+22,x+w)-a-1;if(c<4)continue;
+    s+='<rect x="'+f1(a)+'" y="'+f1(y+j+1)+'" width="'+f1(c)+'" height="'+Math.min(14,h-j-1)+'" rx="3" fill="'+(r()<.5?'#E4DED0':'#D6CEBC')+'"/>';
+    for(var k=0;k<3;k++)s+='<circle cx="'+f1(a+2+r()*(c-4))+'" cy="'+f1(y+j+3+r()*10)+'" r="'+f1(.8+r()*1.2)+'" fill="#9A9284"/>'}
+  return s}
+// 剪黏的陶器のかけら（不規則的小片）
+function shard(cx,cy,r,c,seed){var g=rnd(seed||7),d='';for(var k=0;k<6;k++){var a=k/6*Math.PI*2+g()*.5,rr=r*(.8+g()*.3);d+=(k?'L':'M')+f1(cx+Math.cos(a)*rr)+' '+f1(cy+Math.sin(a)*rr)}
+  return '<path d="'+d+'Z" fill="'+c+'" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M'+f1(cx-r*.4)+' '+f1(cy-r*.3)+'l'+f1(r*.35)+' '+f1(-r*.2)+'" stroke="#fff" stroke-width="1.4" opacity=".7" stroke-linecap="round"/>'}
+// 彩色的花紋：花、雲、葉
+function motif(k,x,y,s){var t='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  if(k==='花')return t+'<circle cx="0" cy="-6" r="5" fill="#E26A5A"/><circle cx="6" cy="0" r="5" fill="#E26A5A"/><circle cx="0" cy="6" r="5" fill="#E26A5A"/><circle cx="-6" cy="0" r="5" fill="#E26A5A"/><circle r="4" fill="#F5C842"/></g>';
+  if(k==='雲')return t+'<path d="M-10 4Q-14 -4 -6 -6Q-4 -12 4 -9Q12 -10 11 -2Q14 6 4 5Z" fill="#6A9AC8" stroke="#fff" stroke-width="1.2"/><path d="M-4 0Q0 -4 4 0" stroke="#fff" stroke-width="1.4" fill="none"/></g>';
+  return t+'<path d="M-10 6Q-8 -10 10 -8Q8 8 -10 6Z" fill="#4E9A5A"/><path d="M-8 4L8 -6" stroke="#E4F0D8" stroke-width="1.4"/></g>'}
+var ICON={
+  gate:'<path d="M-10 10V-3M-4 10V-6M4 10V-6M10 10V-3" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-13 -3H-2M2 -3H13M-6 -7Q0 -12 6 -7" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>',
+  shard:'<path d="M-10 -4L-2 -10L4 -3L-3 4Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 2L10 -1L11 7L4 10Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M-10 6L-4 8L-7 12Z" fill="#fff"/>',
+  hall:'<path d="M-12 -2Q0 1 12 -2L9 -8Q0 -6 -9 -8Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M-8 -1V10H8V-1M-3 10V3H3V10" fill="none" stroke="#fff" stroke-width="1.8"/>',
+  wall:'<rect x="-11" y="-9" width="10" height="7" rx="1.5" fill="none" stroke="#fff" stroke-width="1.7"/><rect x="1" y="-9" width="10" height="7" rx="1.5" fill="none" stroke="#fff" stroke-width="1.7"/><rect x="-5" y="1" width="10" height="7" rx="1.5" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="-6" cy="-5.5" r="1" fill="#fff"/><circle cx="6" cy="-5.5" r="1" fill="#fff"/><circle cx="0" cy="4.5" r="1" fill="#fff"/>',
+  boat:'<path d="M-11 3H11L8 9H-8Z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path d="M0 3V-11M1 -10Q9 -4 1 1" stroke="#fff" stroke-width="1.8" fill="none"/>',
+  flame:'<path d="M0 -11Q8 -3 5 4Q3 9 0 9Q-3 9 -5 4Q-8 -3 0 -11Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-9 11H9" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6EEE0" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="168" width="1200" height="60" fill="'+PLAZA+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F6EEE0" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="22" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#F6EEE0" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#5A4A3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：北門南鯤鯓代天府。南邊是從前的木牌楼，往北走過廟埕、三川殿、正殿，正殿後方是金銭壁；東邊是大鯤園。
+// 「ふだん」（地圖一開始的樣子）；「進香の日」廟埕擠滿進香的隊伍、神轎和旗子
+var STOPS=[{lv:1,n:'牌楼',x:400,y:530,k:'gate'},{lv:2,n:'三川殿',x:400,y:390,k:'roof'},{lv:3,n:'正殿',x:400,y:255,k:'hall'},{lv:4,n:'金銭壁',x:400,y:120,k:'wall'},{lv:5,n:'大鯤園',x:650,y:300,k:'garden'},{lv:6,n:'香炉',x:295,y:450,k:'burner'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='gate')return t+paifang(0,16,.42)+'</g>';
+  if(s.k==='roof')return t+hall(0,20,.55,{fig:1})+'</g>';
+  if(s.k==='hall')return t+hall(0,20,.62)+'</g>';
+  if(s.k==='wall')return t+'<g transform="translate(-34 -14)">'+stonewall(0,0,68,28,3)+'</g></g>';
+  if(s.k==='garden')return t+'<ellipse cx="-6" cy="6" rx="38" ry="16" fill="'+WATER+'"/><path d="M14 -6H34M18 -6V8M30 -6V8" stroke="'+RED2+'" stroke-width="3"/><path d="M10 -6Q24 -18 38 -6Z" fill="'+ROOF+'"/>'+boat(-10,6,.28)+'</g>';
+  return t+burner(0,16,.9)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 魚塭和田（廟的四周）
+  [[-200,-100],[-200,180],[-200,460],[880,-100],[880,180],[880,460]].forEach(function(p){h+='<rect x="'+p[0]+'" y="'+p[1]+'" width="260" height="240" rx="6" fill="#A8CCD8" stroke="#D8CCA8" stroke-width="10"/>'});
+  // 廟區的圍牆和廟埕
+  h+='<rect x="250" y="60" width="300" height="520" rx="8" fill="'+PLAZA+'" stroke="#D0BC98" stroke-width="5"/>';
+  h+='<path d="M400 580V60" stroke="#E2D4B8" stroke-width="26"/>';
+  h+='<rect x="280" y="150" width="240" height="40" fill="#E2D4B8"/>';
+  // 大鯤園
+  h+='<rect x="560" y="200" width="200" height="200" rx="14" fill="#CFE0B0" stroke="#A8C088" stroke-width="4"/>';
+  h+='<g id="deco"></g>';
+  // 路線
+  h+='<path d="M400 530L400 390L400 255L400 120Q560 140 650 300Q500 470 295 450" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('南鯤鯓代天府',630,440,24,'#6C2024');
+  h+=T('北門区・槺榔山',630,462,14,'#8A7A70');
+  h+='<g transform="translate(720 90)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  h+=T('イメージ図です（実際の縮尺ではありません）',650,640,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+38)+'" cy="'+(s.y-38)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+38)+'" y="'+(s.y-33.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){
+  var r=rnd(29),p='',q='',C=['#C8402E','#3E7EA8','#E0A030','#5E9A48','#8A4AA0'];
+  // ふだん：廟埕上幾個人
+  [[350,505],[470,450],[330,330],[480,320]].forEach(function(a,k){q+=person(a[0],a[1],.6,C[k%5],{dir:k%2?-1:1})});
+  // 進香の日：一隊一隊的人、旗子、神轎
+  for(var k=0;k<16;k++){var x=290+r()*220,y=300+r()*230;if(Math.abs(x-400)<30)x+=60;if(Math.abs(x-295)<40&&Math.abs(y-450)<50)continue;p+=person(x,y,.55,C[k%5],{dir:r()<.5?-1:1,flag:k%4===0?C[(k+2)%5]:0})}
+  p+=sedan(340,520,.9)+sedan(470,500,.9,'#3E7EA8');
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'<text x="650" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">各地の廟から神様が里帰り</text></g><g id="now">'+q+'<text x="650" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">ふだんのお参り</text></g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[90,-10,660,660],kick:'王爺ミッション',h:'南鯤鯓代天府',
+   html:'<p><b>北門</b>の<b>南鯤鯓代天府</b>にまつられているのは、李・池・呉・朱・范の5人の王爺。わざわいを追いはらう神さまで、合わせて<b>五府千歳</b>と呼ぶよ。</p><p>今の廟は北門の<b>槺榔山</b>にあるよ。各地の廟から神さまの像を連れてお参りに来ることを<b><ruby>進香<rt>しんこう</rt></ruby></b>というんだ。</p><p class="task">お参りに来たおじいちゃんと、廟の前から正殿を通って大鯤園まで歩こう。ステージをクリアするたびにスタンプが1つもらえるよ！</p>',
+   after:'<p class="note">地図の右上で<b>ふだん</b>と<b>進香の日</b>を切り替えてみよう。<br>お参りする人のじゃまにならないように、小さな声で話そう。廟の中のものにはさわらないでね。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・牌楼',h:'行列に続いて牌楼をくぐろう',
+   html:'<p>昔、廟の前には通り口が5つある大きな<b><ruby>牌楼<rt>はいろう</rt></ruby></b>があったよ。<b>1983年</b>に大きな<b>ヒノキ</b>12本で造ったんだ。ニュースではアジアでいちばん大きな木の牌楼と紹介されたよ。</p><p>2025年7月に<b>台風ダナス</b>で倒れてしまったんだ。昔の姿を見てみよう。進香の行列といっしょにくぐるよ！</p><p class="note">おうちの方へ：NOWnews（2025年）によると、1983年に紅ヒノキ12本で造った五門式木造牌楼が台風ダナスで倒れました。撤去や修理で見られない場合があるので、事前に廟へご確認ください。行列に続く場面はイメージです。</p>',
+   task:'行列は進んだり止まったりするよ。最後尾の赤い点線の中の<b>自分</b>を押さえて、前のおじいちゃんに続こう。<b>ぶつからない</b>ように、<b>はぐれない</b>ように、牌楼をくぐろう！',game:'follow',stamp:['gate','牌楼を通過'],
+   win:'牌楼をくぐって廟の前の広場に着いたよ！',
+   why:['廟はずっとここにあったの？','ちがうよ！言い伝えでは、<b>1662年</b>にまず海辺の<b>南鯤鯓の砂州</b>に建てたんだ。波でこわれたので<b>1817年</b>に今の<b>槺榔山</b>へ移すことを決めたよ。<b>1822年</b>に完成して<b>代天府</b>と名づけたんだ。'],
+   q:{t:'昔の大きな牌楼は何で造ったの？',o:['ヒノキ','鉄','セメント'],a:0,hint:'カードを見てね。どんな木を12本使ったかな？',
+      e:'正解！大きな<b>ヒノキ</b>12本だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・三川殿',h:'屋根の剪黏を直そう',
+   html:'<p>広場を渡ると<b>三川殿</b>だよ。廟の入り口から最初に見えるお堂だよ。</p><p>屋根のいちばん高いところを走る線が<b>屋根の棟</b>だよ。三国志の登場人物、ツルに乗った仙人、孫悟空がいるよ！小さな磁器のかけらを貼って作る<b><ruby>剪黏<rt>せんねん</rt></ruby></b>という飾りなんだ。</p><p class="note">お参りのじゃまにならないように小さな声で話そう。<br>おうちの方へ：屋根の人物はNOWnews（2025年）を参照。中央社（2025年10月29日）は台風ダナスと7月28日の大雨による棟の崩落、剪黏と泥塑の損傷、文化部長による三川殿と正殿の視察を報道。修理中は見えないことがあります。人物や補修の絵はイメージです。</p>',
+   task:'屋根の人形のかけらが3枚足りないよ。すき間の<b>色</b>と<b>大きさ</b>を見て、下から<b>ぴったり合う</b>かけらをドラッグしよう！',game:'mosaic',stamp:['shard','剪黏の修理'],
+   win:'3枚ともはまった！人形が元どおりになったよ！',
+   why:['屋根の剪黏に何があったの？','2025年の夏、<b><ruby>台風<rt>たいふう</rt></ruby></b>と<b>大雨</b>で<b>屋根の棟</b>が一部くずれ、<b>剪黏</b>もこわれたよ。見に来た文化部長は、直すときに前より<b>もっとよく</b>したいと話したよ。'],
+   q:{t:'剪黏は何を貼り合わせて作るの？',o:['陶器のかけら','紙','プラスチック'],a:0,hint:'さっき何をはめたかな？',
+      e:'正解！<b>磁器のかけら</b>を貼り合わせるよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・正殿',h:'一人ずつ正殿に入ろう',
+   html:'<p>正殿にまつられているのは<b>五府千歳</b>だよ。順番に李、池、呉、朱、范。仲のよい5人が<b>兄弟になる約束</b>をしたという言い伝えがあるんだ。</p><p>お参りする人がたくさんいるよ。列に並んで、一人ずつゆっくり入ろう。</p><p class="note">正殿では静かにしてお参りの人に道をあけよう。写真は廟の人に聞いてからね。<br>おうちの方へ：NOWnews（2025年）では李大亮、池夢彪、呉孝寛、朱叔裕、范承業の5人です。隋末の兄弟の誓いと池王爺が疫病の粉を飲んで顔が黒くなった話は伝説です。行列はゲーム用です。</p>',
+   task:'正殿の入り口に立てるのは一人だけ。明かりが<b>緑</b>になったら<b>列の先頭の人</b>をタップしよう。早すぎると入り口がつまっちゃうよ。5人とも中に入れてね。',game:'queue',stamp:['hall','順番に正殿へ'],
+   win:'5人ともゆっくり正殿に入れたね。だれも押し合わなかったよ！',
+   why:['池王爺の顔が黒いのはなぜ？','<b>疫病の神</b>がみんなを病気にする<b>疫病の粉</b>をまこうとしたんだ。<b>池王爺</b>はそのすきに粉を全部飲みこんで、顔が黒くなったよ。だから池王爺の像は黒い顔をしている、という<b>言い伝え</b>だよ。'],
+   q:{t:'南鯤鯓の五府千歳の名字はどれ？',o:['張、王、陳、林、黄','李、池、呉、朱、范','趙、銭、孫、李、周'],a:1,hint:'カードの5人の名前を順番に見よう。',
+      e:'正解！<b>李、池、呉、朱、范</b>だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・金銭壁',h:'模様の続きを描こう',
+   html:'<p>正殿の裏に回ると、<b>澎湖</b>から来た<b>サンゴ石</b>で造った<b>金銭壁</b>があるよ。報道によると、<b>金運</b>と<b>長生き</b>の願いがこもっているんだ。</p><p>木のはりを見上げると、きれいな<b><ruby>彩色<rt>さいしき</rt></ruby></b>が見えるよ。有名な絵師の<b>潘麗水</b>が描いたんだ。よく見ると模様が同じ順番でくり返しているよ。</p><p class="note">壁と絵にはさわらず、静かに見よう。<br>おうちの方へ：NOWnews（2025年）に金銭壁の意味や澎湖産のサンゴ石、潘麗水によるはりの彩色の紹介があります。ゲームの模様は創作です。本物の絵は現地で見上げてみてください。</p>',
+   task:'はりの模様が何か所か消えたよ。前の模様が<b>どんな順番</b>で並ぶか見て、下の<b>花、雲、葉</b>をタップして一つずつうめよう！',game:'pattern',stamp:['wall','絵の修理'],
+   win:'全部うまったよ！くり返しの順番どおりだね。',
+   why:['どうして金銭壁というの？','報道によると、正殿の裏の壁は<b>金運</b>と<b>長生き</b>を表すので<b>金銭壁</b>と呼ぶんだって。<b>サンゴ石</b>には小さな穴がいっぱい。見に行ったらさわらずに観察しよう。'],
+   q:{t:'金銭壁に使われているのは何の石？',o:['大理石','サンゴ石','赤レンガ'],a:1,hint:'澎湖から来た何という石かな？カードを見てね。',
+      e:'正解！<b>サンゴ石</b>だよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・大鯤園',h:'王船を折ろう',
+   html:'<p>廟の横にある<b>大鯤園</b>は約6ヘクタール。建築家の<b>漢宝徳</b>が<b>江南</b>地方の庭園をお手本に設計したよ。文化館では廟の歴史や宝物を見ることができるよ。</p><p>おじいちゃんが<b>言い伝え</b>を教えてくれたよ。昔、<b>五府千歳</b>を乗せた<b><ruby>王船<rt>おうせん</rt></ruby></b>が南鯤鯓の浜に流れ着いたんだ。漁師たちが岸に迎え、草ぶきの小屋を建ててまつったのが廟の始まりだって。</p><p class="note">おうちの方へ：NOWnews（2025年）は庭園と文史館、明末の王船の伝説を紹介。開園は8時から17時で月・火曜休園と報じています。Taipei Times（2019年）は北門沖で座礁したと伝え、伝説には諸説あります。王船の展示の有無は現地でご確認ください。折り紙はゲーム用です。</p>',
+   task:'紙を1枚使って小さな<b>王船</b>を折ろう！毎回、点線が2本出るよ。<b>正しい線をタップ</b>すると紙が折れるよ。',game:'fold',stamp:['boat','王船を折った'],
+   win:'小さな王船が折れたよ。大鯤園の池に浮かべてみよう！',
+   why:['どうして廟の始まりは船だといわれるの？','<b>言い伝え</b>では、船で来た五府千歳を漁師たちが草ぶきの小屋にまつったんだ。浜に流れ着いたという話も、沖で<b>座礁した</b>という話もあるよ。座礁は浅いところに船が引っかかって動けなくなることだよ。'],
+   q:{t:'言い伝えでは五府千歳はどうやって南鯤鯓に来たの？',o:['列車で来た','船で流れ着いた','山から歩いて来た'],a:1,hint:'さっき何を折ったかな？',
+      e:'正解！<b>船</b>で流れ着いたという言い伝えだよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・香炉',h:'分香と里帰りの進香',era:'past',
+   html:'<p>広場に戻ると大にぎわい！各地には南鯤鯓から<b>分香</b>した廟がたくさんあるよ。新しい神像を大きな<b>香炉</b>の上にかざして、灰を少し持ち帰り、新しい廟を建てるんだ。</p><p>神さまの誕生日には、像を連れて南鯤鯓へ<b>進香</b>に戻るよ。神さまの力を充電するみたいだね。お祝いの芸を見せる<b><ruby>陣頭<rt>じんとう</rt></ruby></b>も何百組と集まるよ。</p><p class="note">進香の日は人が多いので大人と手をつなごう。神輿やお参りの人に道をあけてね。<br>おうちの方へ：Taipei Times（2019年）は香炉の上に像をかざし灰を持ち帰る分香、誕生日の里帰りによる「充電」、数百組の陣頭を紹介。炎や充電はゲームの演出です。日程は毎年変わるため事前に廟へご確認ください。</p>',
+   task:'まず<b>大きな香炉をタップ</b>して新しい廟4か所に分香しよう。1年たって神さまの誕生日だよ！それぞれの廟の<b><ruby>神輿<rt>みこし</rt></ruby></b>を大香炉まで運んで充電しよう。',game:'incense',stamp:['flame','進香に戻った'],
+   win:'4か所の廟がみんな進香に戻ったよ。火が全部ともったね！',
+   why:['分香した廟が戻ってくるのはなぜ？','報道によると、神さまの<b>誕生日</b>には、分香した廟が神さまを連れて元の廟に里帰りするよ。力を<b>充電</b>するみたいだね。だからその日は南鯤鯓が進香の行列や陣頭でいっぱいになるよ。'],
+   q:{t:'分香した廟が神さまを連れて帰るのはいつ？',o:['毎晩','雨の日','神さまの誕生日'],a:2,hint:'「なぜか」を考えてみてください。',
+      e:'正解！<b>神さまの誕生日</b>だよ。'}},
+  {cam:[90,-10,660,660],kick:'ミッションクリア',h:'南鯤鯓代天府',
+   html:'<p>昔の牌楼を行列とくぐり、屋根の剪黏を直し、並んで正殿に入ったね。はりの模様を完成させ、王船を折り、里帰りした神さまの充電も手伝ったよ。北門の南鯤鯓で五府千歳の廟を見てみよう！</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F0F2',W_LAND='#F4EADA';
+var WORDS={
+  '五府千歳':['南鯤鯓にまつられている李、池、呉、朱、范の5人の王爺だよ。兄弟の約束をしたと伝わっているよ。',person(-36,24,1,RED,{hat:'#2A2020'})+person(-18,24,1,'#2A2A2A',{hat:'#2A2020'})+person(0,24,1,'#3E7EA8',{hat:'#2A2020'})+person(18,24,1,'#5E9A48',{hat:'#2A2020'})+person(36,24,1,'#E0A030',{hat:'#2A2020'}),W_LAND],
+  '槺榔山':['今の南鯤鯓代天府がある場所。1817年に海辺の砂州からここへ移すことになったよ。',hall(0,24,.5),W_LAND],
+  '進香':['分香した廟が神さまを連れて元の廟にお参りに戻ることだよ。',sedan(0,10,1.8),W_LAND],
+  '牌楼':['廟の前にある大きな門のような建物。南鯤鯓の木の牌楼には通り口が5つあったけれど、2025年の台風で倒れたよ。',paifang(0,50,.42),W_SKY],
+  'ヒノキ':['大きく育つ木の一種。昔の牌楼には太いヒノキが12本使われていたよ。','<rect x="-12" y="-36" width="24" height="72" rx="4" fill="'+WOOD+'"/><ellipse cx="0" cy="-36" rx="12" ry="5" fill="#D8B888"/><ellipse cx="0" cy="-36" rx="6" ry="2.4" fill="none" stroke="'+WOOD+'"/>',W_LAND],
+  '三川殿':['廟の正門から入るといちばん先に見えるお堂だよ。',hall(0,30,.6,{fig:1}),W_SKY],
+  '屋根の棟':['屋根のいちばん高いところを真ん中に沿って走る線だよ。',hall(0,40,.6,{fig:1})+'<path d="M-44 -6Q0 -2 44 -6" stroke="#DB2E27" stroke-width="2.4" fill="none" stroke-dasharray="4 3"/>',W_SKY],
+  '剪黏':['磁器のかけらを一つずつ貼って、屋根に飾る立体的な人や動物を作る技だよ。',shard(-16,-8,12,'#3E8A5A',3)+shard(10,-14,9,'#F0C030',5)+shard(14,10,13,RED,7)+shard(-12,16,9,'#2E6AA8',9),W_SKY],
+  '金銭壁':['正殿の裏にあるサンゴ石の壁だよ。金運と長生きを表すといわれているよ。',stonewall(-44,-24,88,48,4),W_LAND],
+  'サンゴ石':['小さな穴がいっぱいある灰白色の石。金銭壁には澎湖のサンゴ石を使ったよ。',stonewall(-26,-18,52,32,8),W_LAND],
+  '彩色':['木のはりに絵の具で描いた絵だよ。南鯤鯓では絵師の潘麗水が描いたよ。','<rect x="-48" y="-14" width="96" height="28" fill="#6A3A2A"/>'+motif('花',-32,0,.9)+motif('雲',-10,0,.9)+motif('葉',12,0,.9)+motif('花',34,0,.9),W_LAND],
+  '大鯤園':['廟のそばにある江南地方の庭をお手本にした大きな庭園だよ。中には文化館があるよ。','<ellipse cx="-6" cy="14" rx="44" ry="16" fill="'+WATER+'"/><path d="M14 -6H40M18 -6V14M36 -6V14" stroke="'+RED2+'" stroke-width="3"/><path d="M8 -6Q27 -22 46 -6Z" fill="'+ROOF+'"/>',W_SKY],
+  '王船':['昔、五府千歳を乗せて南鯤鯓の海辺に流れ着いたと伝わる船だよ。',boat(0,20,.9),W_SKY],
+  '分香':['新しい廟を建てるとき、元の廟の香炉の上に神像をかざして灰を少し持ち帰ることだよ。',burner(-20,22,1.1)+minitemple(30,22,1.1),W_LAND],
+  '陣頭':['廟の祭りで芸を見せる一団だよ。南鯤鯓では神さまの誕生日に何百組もお祝いに来るよ。',person(-24,24,1,RED,{flag:'#E0A030'})+person(4,24,1,'#3E7EA8',{flag:RED})+person(30,24,1,'#5E9A48'),W_LAND]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["南鯤鯓代天府","南鯤鯓代天府"]],"5":[["大鯤園","南鯤鯓 大鯤園"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-nankunshen';
+var NOTE='おうちの方へ：北門の南鯤鯓代天府は国定史跡です。廟の中では静かにし、物には触れないでください。2025年7月の台風ダナスで木造の牌楼が倒れ、屋根の剪黏も傷みました。修理中の可能性があります。2025年の報道では大鯤園は8時から17時、月・火曜休園です。お出かけ前にご確認ください。<br>出典：NOWnews（2025年、五府千歳、廟の歴史、工芸、庭園）、中央社（2025年10月29日、台風被害）、Taipei Times（2019年5月4日、船の伝承、分香、進香、陣頭）。1662年の創建や王船の伝説には諸説があります。行列、修理、模様、折り紙、分香や里帰りの場面はゲーム用のイメージです。地図は実際の縮尺とは異なるイメージです。';
+
+
+var GAMES={
+  start:function(area){
+    var art=hall(160,150,1.1,{fig:1})+burner(52,166,1)+person(268,166,.9,'#3E7EA8',{hat:'#E8D8A8',dir:-1})+person(292,166,.75,'#C8402E',{dir:-1});
+    setScene(idCard('南鯤鯓代天府','北門の五府千歳をまつる廟',art,[['剪黏',258,58,193,62],['三川殿',66,72,96,100],['香炉',40,124,50,136]]));
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：隊伍走走停停，按住最後面的「你」跟著おじいちゃん牌楼を通過；太近會擋住、太遠會跟丟 */
+  follow:function(area,i,l){
+    var G=152,Lx=96,Y=40,END=296,grab=false,walk=true,tm=0,done=false,go0=false,warnFar=0,warnNear=0,lost=0;
+    var s='<svg class="mini" viewBox="20 20 290 172" style="background:#EEF2F2"><rect x="-400" y="'+G+'" width="1200" height="60" fill="'+PLAZA+'"/><path d="M-400 '+(G+14)+'H720" stroke="#E2D4B8" stroke-width="8"/>'+
+      paifang(170,G,.9)+'<g id="pp"></g><g id="ui"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pp=svg.querySelector('#pp'),ui=svg.querySelector('#ui');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var gap=Lx-Y,ok=gap<=78;
+      pp.innerHTML=person(Lx+56,G,.9,'#5E9A48',{flag:'#E0A030'})+person(Lx+28,G,.9,'#3E7EA8')+person(Lx,G,.95,'#8A6A4A',{hat:'#E8D8A8'})+person(Y,G,.85,'#DB2E27');
+      ui.innerHTML='<text x="'+f1(Math.min(Lx,266))+'" y="'+(G-67)+'" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle" stroke="#EEF2F2" stroke-width="3" paint-order="stroke">おじいちゃん</text>'+
+        '<text x="'+f1(Y)+'" y="'+(G-42)+'" font-size="14" font-weight="900" fill="#DB2E27" text-anchor="middle" stroke="#EEF2F2" stroke-width="3" paint-order="stroke">きみ</text>'+
+        (!grab&&!done?'<circle cx="'+f1(Y)+'" cy="'+(G-20)+'" r="24" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/>':'')+
+        (go0&&!done?'<path d="M'+f1(Y+8)+' '+(G+6)+'H'+f1(Lx-8)+'" stroke="'+(ok?'#3F6B2E':'#DB2E27')+'" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 5"/>':'');
+      bar.style.width=(done?100:clamp((Y-40)/(250-40),0,1)*90)+'%'}
+    draw();
+    function reset(){Lx=96;Y=40;grab=false;walk=true;tm=0;go0=false;warnFar=0;draw()}
+    function check(){if(!done&&Y>=250&&Lx>=END-1){done=true;grab=false;draw();lvDone(area,i,l,msg,'ぶつからず、はぐれず、一緒に門を通れたね！')}}
+    anim(function(dt){if(done)return false;if(!go0)return;
+      tm+=dt;if(walk&&tm>1.7){walk=false;tm=0}else if(!walk&&tm>1.1){walk=true;tm=0}
+      if(walk&&Lx<END)Lx=Math.min(END,Lx+30*dt);
+      var gap=Lx-Y;
+      if(gap>104){lost++;say(msg,'おじいちゃんが見えなくなったよ！最初に戻って、おじいちゃんが歩いたら一緒に歩こう。',1);reset();return}
+      if(gap>78&&!warnFar){warnFar=1;say(msg,'おじいちゃんが遠いよ！<b>追いつこう</b>！',1)}
+      if(gap<70&&warnFar){warnFar=0;say(msg,'いいね！おじいちゃんが止まったら止まろう。')}
+      check();draw()});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(Math.abs(p.x-Y)<30&&p.y>G-60&&p.y<G+20){grab=true;if(!go0){go0=true;say(msg,'おじいちゃんが出発！少し間をあけてついて行こう。')}draw()}else say(msg,'一番後ろの赤い点線の<b>自分</b>を押さえよう。',1);return}
+      if(t==='move'&&grab){var nx=clamp(p.x,10,Lx-24);
+        if(p.x>Lx-24){if(!warnNear){warnNear=1;say(msg,'近すぎるよ！おじいちゃんを押さずに進むのを待とう。',1)}}else warnNear=0;
+        Y=nx;check();draw();return}
+      if(t==='up'){grab=false;draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで行列について行く。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();go0=true;Lx=END;Y=262;check()}});
+    later(function(){if(!done&&!go0)say(msg,'左の赤い丸の<b>自分</b>を右へ動かし、おじいちゃんについて行こう。')},6000);
+  },
+
+  /* 第 2 關：剪黏人物缺了 3 片，看顏色和大小，拖一模一樣的瓷片補上 */
+  mosaic:function(area,i,l){
+    var YEL='#F0C030',GRN='#3E8A5A',BLU='#2E6AA8';
+    var GP=[{x:160,y:38,c:YEL,n:'黄',r:9},{x:148,y:84,c:GRN,n:'緑',r:15},{x:216,y:58,c:RED,n:'赤',r:12}];
+    var SH=[{c:GRN,r:9},{c:YEL,r:15},{c:RED,r:12},{c:YEL,r:9},{c:BLU,r:12},{c:GRN,r:15}];
+    SH.forEach(function(h,k){h.hx=50+k*44;h.hy=162;h.x=h.hx;h.y=h.hy;h.used=false;h.seed=k*3+2});
+    var hold=null,done=false,n=0;
+    var s='<svg class="mini" viewBox="20 10 280 166" style="background:#E6F0F2">'+
+      '<rect x="-400" y="118" width="1200" height="30" fill="'+ROOF+'"/><path d="M-400 128H720M-400 138H720" stroke="#5E4638" stroke-width="1.2"/><rect x="-400" y="110" width="1200" height="10" rx="3" fill="'+RED2+'"/>'+
+      '<rect x="-400" y="146" width="1200" height="60" fill="#E8D8BC"/><path d="M-400 146H720" stroke="#B89A70" stroke-width="2"/>'+
+      // 武將（示意）：腳、袍子、頭、頭盔、旗子
+      '<path d="M152 110V96M168 110V96" stroke="#5A3A2A" stroke-width="6" stroke-linecap="round"/>'+
+      '<path d="M128 100L136 64Q160 56 184 64L192 100Z" fill="'+GRN+'"/>'+shard(140,92,7,'#2E7048',11)+shard(176,90,8,'#4E9A68',12)+shard(170,72,7,'#2E7048',13)+shard(136,72,6,'#4E9A68',14)+
+      '<circle cx="160" cy="52" r="10" fill="#F2C8A0"/><circle cx="156" cy="51" r="1.4" fill="'+K+'"/><circle cx="164" cy="51" r="1.4" fill="'+K+'"/><path d="M155 57Q160 60 165 57" stroke="#8A3A28" stroke-width="1.6" fill="none"/>'+
+      '<path d="M148 44Q160 26 172 44Z" fill="'+YEL+'"/>'+
+      '<path d="M198 106V36" stroke="'+WOOD2+'" stroke-width="3"/><path d="M200 38L236 54L200 76Z" fill="'+RED+'"/>'+shard(208,48,5,'#E8705A',15)+
+      '<text x="160" y="18" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle">屋根の武将</text>'+
+      '<g id="gp"></g><g id="sh"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),gp=svg.querySelector('#gp'),sh=svg.querySelector('#sh');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){gp.innerHTML=GP.map(function(g){return g.fill?shard(g.x,g.y,g.r,g.c,g.seed):'<circle cx="'+g.x+'" cy="'+g.y+'" r="'+g.r+'" fill="#4A3A30"/><circle cx="'+g.x+'" cy="'+g.y+'" r="'+(g.r+3)+'" fill="none" stroke="'+g.c+'" stroke-width="2.6" stroke-dasharray="3 2.4"/>'}).join('');
+      sh.innerHTML=SH.map(function(h){return h.used?'':shard(h.x,h.y,h.r,h.c,h.seed)}).join('');
+      bar.style.width=(done?100:n/3*90)+'%'}
+    draw();
+    function back(h){h.x=h.hx;h.y=h.hy}
+    function drop(h){var g=null,best=30;GP.forEach(function(q){var d=dist(h,q);if(!q.fill&&d<best){best=d;g=q}});
+      if(!g){back(h);if(h.y<140)say(msg,'黒い<b>すき間</b>にかけらを運ぼう。',1);return}
+      if(h.c!==g.c){back(h);say(msg,'色が違うよ。ここは'+g.n+'色だよ。',1);return}
+      if(h.r>g.r){back(h);say(msg,'大きすぎたよ。もう少し<b>小さい</b>'+g.n+'色のかけらを探そう。',1);return}
+      if(h.r<g.r){back(h);say(msg,'小さすぎたよ。もう少し<b>大きい</b>'+g.n+'色のかけらを探そう。',1);return}
+      h.used=true;g.fill=true;g.seed=h.seed;n++;
+      if(n>=3){done=true;draw();lvDone(area,i,l,msg,'ぴったり！色も大きさも合ったね。');return}
+      say(msg,'色も大きさもぴったり！あと'+(3-n)+'か所。')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var b=null,bd=26;SH.forEach(function(h){var d=dist(p,{x:h.hx,y:h.hy});if(!h.used&&d<bd){bd=d;b=h}});
+        if(!b){say(msg,'下の<b>陶器のかけら</b>をすき間に運ぼう。',1);return}hold=b;hold.x=p.x;hold.y=p.y-16;draw();return}
+      if(t==='move'&&hold){hold.x=p.x;hold.y=p.y-16;draw();return}
+      if(t==='up'&&hold){var h=hold;hold=null;drop(h);draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで陶器のかけらを一つはめる。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var g=GP.filter(function(q){return !q.fill})[0],h=SH.filter(function(x){return !x.used&&x.c===g.c&&x.r===g.r})[0];h.x=g.x;h.y=g.y;drop(h);draw()}});
+    later(function(){if(!done&&!n)say(msg,'かぶとの黄色いすき間は小さいね。下から同じかけらを運ぼう。')},7000);
+  },
+
+  /* 第 3 關：正殿門口一次只能站一個人，燈變緑才點排最前面的人進去（點太快會擠在門口） */
+  queue:function(area,i,l){
+    var G=152,DOOR=236,Q=[],busy=false,done=false,inN=0,crowd=0;
+    for(var k=0;k<5;k++)Q.push({x:150-k*28,tx:150-k*28,c:['#3E7EA8','#E0A030','#5E9A48','#8A4AA0','#C8402E'][k],o:1,walk:false});
+    var s='<svg class="mini" viewBox="28 44 274 162" style="background:#F2EADA"><rect x="-400" y="'+G+'" width="1200" height="60" fill="'+PLAZA+'"/>'+
+      hall(236,G,.95)+'<path d="M206 82V96" stroke="#5A3A2A" stroke-width="1.4"/><g id="lp"></g><g id="pp"></g><g id="ui"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),lp=svg.querySelector('#lp'),pp=svg.querySelector('#pp'),ui=svg.querySelector('#ui');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){lp.innerHTML='<circle cx="206" cy="104" r="9" fill="'+(busy?'#DB2E27':'#4CAF50')+'" stroke="#5A3A2A" stroke-width="1.4"/><text x="206" y="126" font-size="13" font-weight="700" fill="'+(busy?'#DB2E27':'#3F6B2E')+'" text-anchor="middle" stroke="#F2EADA" stroke-width="3" paint-order="stroke">'+(busy?'待つ':'進む')+'</text>';
+      pp.innerHTML=Q.map(function(q){return q.o>0?'<g opacity="'+f1(q.o)+'">'+person(q.x,G,.9,q.c,{dir:1})+'</g>':''}).join('');
+      var f=Q.filter(function(q){return !q.walk&&q.o>0})[0];
+      ui.innerHTML=f&&!done&&!busy?'<circle cx="'+f1(f.x)+'" cy="'+(G-22)+'" r="22" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/>':'';
+      bar.style.width=(done?100:inN/5*90)+'%'}
+    draw();
+    anim(function(dt){var ch=false;
+      Q.forEach(function(q){
+        if(q.walk){if(q.x<DOOR){q.x=Math.min(DOOR,q.x+60*dt)}else{q.o=Math.max(0,q.o-dt*1.6);if(q.o===0){q.walk=false;inN++;busy=false;
+            if(inN>=5&&!done){done=true;draw();lvDone(area,i,l,msg,crowd?'5人とも入ったよ！':'5人とも押し合わずにゆっくり正殿に入れたね！')}}}ch=true}
+        else if(q.o>0&&q.x<q.tx){q.x=Math.min(q.tx,q.x+50*dt);ch=true}});
+      if(ch)draw();if(done)return false});
+    function send(){var f=Q.filter(function(q){return !q.walk&&q.o>0})[0];if(!f)return;
+      if(busy){crowd++;say(msg,'まだ入り口に人がいるよ。ぶつからないように、中に入って青信号になるまで待とう。',1);return}
+      busy=true;f.walk=true;Q.forEach(function(q){if(!q.walk&&q.o>0)q.tx+=28});
+      say(msg,inN===0?'入っていくよ！通っている間は赤信号だよ。':'いいね、ゆっくりね。');draw()}
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      var b=null,bd=26;Q.forEach(function(q){var d=dist(p,{x:q.x,y:G-22});if(q.o>0&&!q.walk&&d<bd){bd=d;b=q}});
+      var f=Q.filter(function(q){return !q.walk&&q.o>0})[0];
+      if(!b){say(msg,'赤い点線の<b>先頭の人</b>をタップしよう。',1);return}
+      if(b!==f){say(msg,'順番にね。<b>先頭の人</b>をタップしよう。',1);return}
+      send()});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','青信号になったらEnterキーで次の人を入れる。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();send()}});
+    later(function(){if(!done&&!inN&&!busy)say(msg,'青信号だ！<b>先頭の人</b>をタップしよう。')},6000);
+  },
+
+  /* 第 4 關：橫樑上的彩色花紋缺了幾格，看規律點下面的花、雲、葉補上 */
+  pattern:function(area,i,l){
+    var ROWS=[{y:57,seq:['花','雲','葉','花','雲','葉','花','雲','葉'],bl:[2,4,7]},{y:103,seq:['雲','花','花','雲','花','花','雲','花','花'],bl:[3,7]}];
+    var TODO=[];ROWS.forEach(function(r,ri){r.got={};r.bl.forEach(function(b){TODO.push({r:ri,k:b})})});
+    var CH=[{k:'花',x:100},{k:'雲',x:160},{k:'葉',x:220}],at=0,done=false,miss=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2E8D8"><rect x="-400" y="132" width="1200" height="70" fill="#E8D8BC"/>'+
+      ROWS.map(function(r){return '<rect x="26" y="'+(r.y-19)+'" width="268" height="38" rx="4" fill="#6A3A2A" stroke="'+GOLD+'" stroke-width="2"/>'}).join('')+
+      '<text x="160" y="20" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle">廟のはり</text><g id="cl"></g><g id="ch"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cl=svg.querySelector('#cl'),chg=svg.querySelector('#ch');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function cx(k){return 48+k*28}
+    function draw(){var h='';ROWS.forEach(function(r,ri){r.seq.forEach(function(m,k){var blank=r.bl.indexOf(k)>=0&&!r.got[k],cur=!done&&TODO[at]&&TODO[at].r===ri&&TODO[at].k===k;
+        if(blank)h+='<rect x="'+(cx(k)-12)+'" y="'+(r.y-13)+'" width="24" height="26" rx="4" fill="#8A5A42" stroke="'+(cur?'#FFF8EC':'#C8A888')+'" stroke-width="'+(cur?2.6:1.4)+'" stroke-dasharray="3 2.4"/>'+(cur?'<text x="'+cx(k)+'" y="'+(r.y+5)+'" font-size="14" font-weight="900" fill="#FFF8EC" text-anchor="middle">?</text>':'');
+        else h+=motif(m,cx(k),r.y,1)})});
+      cl.innerHTML=h;
+      chg.innerHTML=done?'':CH.map(function(c){return '<circle cx="'+c.x+'" cy="155" r="22" fill="#FFF8EC" stroke="#BD9558" stroke-width="2"/>'+motif(c.k,c.x,152,1.3)+'<text x="'+c.x+'" y="187" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle">'+c.k+'</text>'}).join('');
+      bar.style.width=(done?100:at/TODO.length*90)+'%'}
+    draw();
+    function pick(k){var t=TODO[at],r=ROWS[t.r],need=r.seq[t.k];
+      if(k!==need){miss++;say(msg,'ここは'+k+'ではなさそう。前を見てね。'+(t.r===0?'上は<b>花、雲、葉</b>のくり返し。':'下は<b>雲、花、花</b>のくり返し。'),1);return}
+      r.got[t.k]=1;at++;
+      if(at>=TODO.length){done=true;draw();lvDone(area,i,l,msg,'完成！同じ模様がくり返し並んだね。');return}
+      say(msg,TODO[at].r!==t.r?'上は完成！下は別の並び方だよ。':'正解！次を埋めよう。');draw()}
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      var b=null,bd=28;CH.forEach(function(c){var d=dist(p,{x:c.x,y:155});if(d<bd){bd=d;b=c}});
+      if(!b){say(msg,'下の花、雲、葉を選んで、はてな印を埋めよう。',1);return}
+      pick(b.k)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで模様のすき間を一つ埋める。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var t=TODO[at];pick(ROWS[t.r].seq[t.k])}});
+    later(function(){if(!done&&!at)say(msg,'はてな印の前は花、雲…。次は何かな？')},7000);
+  },
+
+  /* 第 5 關：照虛線摺紙船：每一步點對的那一條虛線（點錯的會說為什麼） */
+  fold:function(area,i,l){
+    var S=[
+      {p:'M100 30H220V150H100Z',L:[{a:[92,90],b:[228,90],ok:1},{a:[160,22],b:[160,66],no:'それだと細すぎるよ。まず上下を合わせて半分に折ろう。'}],ok:'半分に折れたね！次は<b>上の二つの角</b>。'},
+      {p:'M100 60H220V150H100Z',L:[{a:[160,60],b:[100,110],ok:1,c:1},{a:[160,60],b:[220,110],ok:1,c:2},{a:[92,130],b:[228,130],no:'下のふちは後でね。先に<b>上の二つの角</b>を折ろう。'}],ok:'両方の角を折ったね！<b>下のふち</b>を上へ折ろう。'},
+      {p:'M100 110L160 60L220 110V150H100Z',L:[{a:[92,130],b:[228,130],ok:1},{a:[160,64],b:[160,104],no:'それだと平らになるよ。<b>下のふち</b>を折ろう。'}],ok:'紙の帽子だ！最後に真ん中をタップして両側を広げよう。'},
+      {p:'M100 110L160 60L220 110V130H100Z',pull:1}
+    ];
+    var st=0,c1=0,c2=0,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0E4"><rect x="-400" y="156" width="1200" height="60" fill="'+WATER+'"/><path d="M-400 160H720" stroke="#fff" stroke-width="1.4" opacity=".6"/>'+
+      '<path d="M268 120H304M274 120V156M298 120V156" stroke="'+RED2+'" stroke-width="3"/><path d="M262 120Q286 102 310 120Z" fill="'+ROOF+'"/><g id="pa"></g><g id="ln"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pa=svg.querySelector('#pa'),ln=svg.querySelector('#ln');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var PAPER='#E8705A',PAPER2='#C8503E';
+    function draw(){var cs=S[st],h='';
+      if(done){h=boat(160,158,1.5)}
+      else{var pth=cs.p;if(st===1&&(c1||c2))pth='M100 '+(c1?110:60)+'L160 60L220 '+(c2?110:60)+'V150H100Z';
+        h='<path d="'+pth+'" fill="'+PAPER+'" stroke="'+PAPER2+'" stroke-width="2" stroke-linejoin="round"/>';
+        if(st>=2||c1)h+='<path d="M100 110L160 60L160 110Z" fill="'+PAPER2+'" opacity=".35"/>';
+        if(st>=2||c2)h+='<path d="M220 110L160 60L160 110Z" fill="'+PAPER2+'" opacity=".35"/>';
+        if(st===3)h+='<rect x="100" y="110" width="120" height="20" fill="'+PAPER2+'" opacity=".45"/><circle cx="160" cy="100" r="24" fill="none" stroke="#2A2020" stroke-width="2.2" stroke-dasharray="4 3"/><text x="160" y="105" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">ここ</text>'}
+      pa.innerHTML=h;
+      ln.innerHTML=done||cs.pull?'':cs.L.map(function(L){if(L.c&&(L.c===1?c1:c2))return '';return '<path d="M'+L.a[0]+' '+L.a[1]+'L'+L.b[0]+' '+L.b[1]+'" stroke="#2A2020" stroke-width="2.4" stroke-dasharray="6 4"/>'}).join('');
+      bar.style.width=(done?100:st/4*90)+'%'}
+    draw();
+    function segD(p,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((p.x-a[0])*dx+(p.y-a[1])*dy)/(dx*dx+dy*dy),0,1);return Math.hypot(p.x-a[0]-t*dx,p.y-a[1]-t*dy)}
+    function fold(L){var cs=S[st];
+      if(!L.ok){say(msg,L.no,1);return}
+      if(L.c){if(L.c===1)c1=1;else c2=1;if(!(c1&&c2)){say(msg,'一つ折ったね！<b>もう一方の角</b>もね。');draw();return}}
+      say(msg,cs.ok);st++;draw()}
+    function pull(){done=true;draw();lvDone(area,i,l,msg,'広げたら舟になったよ！')}
+    drag(svg,function(t,p){if(done||t!=='down')return;var cs=S[st];
+      if(cs.pull){if(dist(p,{x:160,y:100})<32)pull();else say(msg,'<b>真ん中</b>の丸をタップして広げよう。',1);return}
+      var b=null,bd=22;cs.L.forEach(function(L){if(L.c&&(L.c===1?c1:c2))return;var d=segD(p,L.a,L.b);if(d<bd){bd=d;b=L}});
+      if(!b){say(msg,'紙の<b>点線</b>をタップしよう。',1);return}
+      fold(b)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで紙の舟を次の手順まで折る。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var cs=S[st];if(cs.pull){pull();return}var L=cs.L.filter(function(x){return x.ok&&!(x.c&&(x.c===1?c1:c2))})[0];fold(L)}});
+    later(function(){if(!done&&!st)say(msg,'横と縦の点線があるね。どちらで折ると長い舟になるかな？')},7000);
+  },
+
+  /* 第 6 關：點大香炉分香火給四間新廟；神明生日到了，把每間廟的神轎拖回大香炉充電 */
+  incense:function(area,i,l){
+    var B={x:160,y:96},T=[{x:46,y:130},{x:274,y:130},{x:104,y:182},{x:216,y:182}],given=0,phase=0,done=false,hold=null,fly=null,charge=null;
+    T.forEach(function(t){t.lit=0;t.ok=0});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6EEE0"><rect x="-400" y="140" width="1200" height="70" fill="'+PLAZA+'"/>'+
+      burner(160,130,1.6)+'<g id="tp"></g><g id="fx"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tp=svg.querySelector('#tp'),fx=svg.querySelector('#fx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function flame(x,y,on,s){return '<path transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')" d="M0 -12Q8 -3 5 4Q3 8 0 8Q-3 8 -5 4Q-8 -3 0 -12Z" fill="'+(on?'#F5A030':'#B8B0A8')+'" stroke="'+(on?'#DB2E27':'#8A8078')+'" stroke-width="1.4"/>'}
+    function draw(){var h='';
+      T.forEach(function(t){h+=minitemple(t.x,t.y,1.3);
+        if(t.lit)h+=flame(t.x,t.y-50,phase===0||t.ok);
+        if(phase===1&&!t.ok&&hold!==t&&charge!==t)h+=sedan(t.x+(t.x<160?24:-24),t.y-2,.7);
+        if(!done&&phase===1&&!t.ok&&hold!==t&&charge!==t)h+='<circle cx="'+t.x+'" cy="'+(t.y-22)+'" r="24" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>'});
+      if(phase===0&&!done&&!fly)h+='<circle cx="'+B.x+'" cy="'+B.y+'" r="34" fill="none" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="5 4"/>';
+      tp.innerHTML=h;
+      var f='';if(fly)f+=flame(fly.x,fly.y,true,1.2);
+      if(hold)f+=sedan(hold.hx,hold.hy,1.1);
+      if(charge)f+=sedan(B.x+30,B.y+30,1.1)+'<circle cx="'+B.x+'" cy="'+B.y+'" r="'+f1(20+charge.t*24)+'" fill="#F5C842" opacity="'+f1(.5-charge.t*.4)+'"/>';
+      fx.innerHTML=f;
+      bar.style.width=(done?100:(given+T.filter(function(t){return t.ok}).length)/8*90)+'%'}
+    draw();
+    anim(function(dt){var ch=false;
+      if(fly){fly.t+=dt*1.8;var t=T[fly.k],u=Math.min(1,fly.t);fly.x=B.x+(t.x-B.x)*u;fly.y=(B.y-30)+(t.y-50-(B.y-30))*u-Math.sin(u*Math.PI)*30;
+        if(fly.t>=1){t.lit=1;fly=null;
+          if(given>=4){say(msg,'4か所にお香が届いたね！1年後、神様の誕生日に光が弱くなったよ。');wait(function(){phase=1;draw();say(msg,'廟の<b>神輿</b>を大きな香炉まで戻して、力をもらおう！')},1400)}}ch=true}
+      if(charge){charge.t+=dt*1.4;if(charge.t>=1){charge.ok=1;charge=null;var n=T.filter(function(t){return t.ok}).length;
+          if(n>=4){done=true;draw();lvDone(area,i,l,msg,'元気になったね！四つの廟が光っているよ。');return false}
+          say(msg,'力をもらって神輿が帰ったよ！あと '+(4-n)+' か所。')}ch=true}
+      if(ch)draw()});
+    function give(){if(fly||given>=4)return;fly={k:given,t:0,x:B.x,y:B.y-30};given++;if(given===1)say(msg,'香を分けたね！新しい廟の数だけタップしよう。');draw()}
+    function back(t){if(charge){say(msg,'前の神輿が力をもらうまで待とう。',1);return false}charge=t;charge.t=0;draw();return true}
+    drag(svg,function(t,p){if(done)return;
+      if(phase===0){if(t!=='down')return;if(dist(p,B)<40)give();else if(!fly)say(msg,'まず中央の大きな<b>香炉</b>をタップして香を分けよう。',1);return}
+      if(t==='down'){var b=null,bd=30;T.forEach(function(q){var d=dist(p,{x:q.x,y:q.y-22});if(!q.ok&&q!==charge&&d<bd){bd=d;b=q}});
+        if(!b){say(msg,'赤い点線の廟を押さえ、神輿を大きな香炉へ運ぼう。',1);return}hold=b;b.hx=p.x;b.hy=p.y-18;draw();return}
+      if(t==='move'&&hold){hold.hx=p.x;hold.hy=p.y-18;draw();return}
+      if(t==='up'&&hold){var h=hold;hold=null;if(dist({x:h.hx,y:h.hy},B)<46)back(h);else say(msg,'中央の<b>香炉</b>のそばまで運ぼう。',1);draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで香を分け、神輿を連れ戻す。');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();if(phase===0)give();else{var q=T.filter(function(x){return !x.ok&&x!==charge})[0];if(q)back(q)}}});
+    later(function(){if(!done&&!given)say(msg,'中央の赤い点線で煙が出ている香炉をタップしよう。')},6000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

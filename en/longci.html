@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Moon Mission · Niupu, Longci</title>
+<meta name="description" content="Hike through Longci. Carve gullies with rain, build an earth dam, weave a chair seat and make bamboo charcoal. Find the town’s name and light up the hill.">
+<link rel="canonical" href="https://tainanyo.tw/en/longci.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/longci.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/longci.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/longci.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/longci.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/longci.html">
+<meta property="og:title" content="Moon Mission · Niupu, Longci">
+<meta property="og:description" content="Hike through Longci. Carve gullies with rain, build an earth dam, weave a chair seat and make bamboo charcoal. Find the town’s name and light up the hill.">
+<meta property="og:image" content="https://tainanyo.tw/img/longci.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Moon Mission · Niupu, Longci">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Moon Mission","url":"https://tainanyo.tw/en/longci.html","description":"Hike through Longci. Carve gullies with rain, build an earth dam, weave a chair seat and make bamboo charcoal. Find the town’s name and light up the hill.","inLanguage":"en","image":"https://tainanyo.tw/img/longci.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/longci.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"龍崎（臺南市龍崎區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"龍崎區"},"geo":{"@type":"GeoCoordinates","latitude":22.9284,"longitude":120.4108}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Moon Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Niupu, Longci illustrated map"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Now and Before"><button type="button" data-era="now" aria-pressed="true">Now</button><button type="button" data-era="past" aria-pressed="false">Before</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var MUD='#C9C3B5',MUD2='#A8A091',LAND='#D8DCB0',LEAF='#5E9A48',BAM='#7FAE4E',BAM2='#4E7E2E',WATER='#7EB8D6';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 一叢竹子（從旁邊看）
+function bamboo(x,y,s,c){c=c||BAM;var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  [-8,0,8].forEach(function(dx,k){var t=-52-k%2*10;h+='<path d="M'+dx+' 0L'+(dx+k-1)+' '+t+'" stroke="'+c+'" stroke-width="3.4" stroke-linecap="round"/>';
+    for(var j=-12;j>t;j-=13)h+='<path d="M'+(dx-2.4)+' '+j+'h4.8" stroke="'+BAM2+'" stroke-width="1.2"/>';
+    h+='<path d="M'+(dx+k-1)+' '+t+'q8 2 12 8M'+(dx+k-1)+' '+(t+6)+'q-9 0 -13 6" stroke="'+LEAF+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>'});
+  return h+'</g>'}
+// bamboo charcoal kiln（從旁邊看的土窯）
+function kilnArt(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-30 0Q-30 -34 0 -36Q30 -34 30 0Z" fill="#B88A64" stroke="#8A6040" stroke-width="1.6"/><rect x="14" y="-50" width="8" height="20" fill="#8A6040"/><path d="M-8 0V-12Q0 -18 8 -12V0Z" fill="#4A3020"/></g>'}
+// 路牌
+function signArt(x,y,t,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M0 0V-26" stroke="#8A6A4A" stroke-width="3"/><rect x="-20" y="-40" width="40" height="16" rx="2" fill="#E8D8B0" stroke="#8A6A4A" stroke-width="1.4"/>'+(t?'<text y="-28" font-size="11" font-weight="700" fill="#5A3A20" text-anchor="middle">'+t+'</text>':'')+'</g>'}
+var ICON={
+  rain:'<path d="M-9 -2Q-11 -9 -4 -9Q-2 -13 3 -11Q9 -12 9 -5Q12 -2 8 0H-8Z" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M-5 4l-2 5M1 4l-2 5M7 4l-2 5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  dam:'<path d="M-11 -6Q0 -2 11 -6" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M-12 2H12" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M-8 8q4 -3 8 0t8 0" stroke="#fff" stroke-width="1.6" fill="none"/>',
+  weave:'<path d="M-8 -10V10M0 -10V10M8 -10V10" stroke="#fff" stroke-width="2"/><path d="M-11 -5H11M-11 3H11" stroke="#fff" stroke-width="3.4" stroke-dasharray="6 2"/>',
+  kiln:'<path d="M-11 8Q-11 -8 0 -9Q11 -8 11 8Z" fill="none" stroke="#fff" stroke-width="2"/><path d="M5 -8V-13" stroke="#fff" stroke-width="2.4"/><path d="M-3 8V3Q0 0 3 3V8" stroke="#fff" stroke-width="1.6" fill="none"/>',
+  sign:'<path d="M0 11V-2" stroke="#fff" stroke-width="2"/><rect x="-11" y="-10" width="22" height="9" rx="1.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M-6 -5.5h4M2 -5.5h4" stroke="#fff" stroke-width="1.6"/>',
+  light:'<circle r="4" fill="#fff"/><path d="M0 -11V-7M0 7V11M-11 0H-7M7 0H11M-8 -8l3 3M5 5l3 3M8 -8l-3 3M-5 5l-3 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2ECDF" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="168" width="1200" height="60" fill="'+MUD2+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F2ECDF" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#F2ECDF" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Longci District。西南邊是Niupu的mudstone惡地（Moon World）和Irrigation pond ditches，往南流進Erren River；中間是Bamboo；北邊是Longchuan；東邊是Qiding（Bamboo Charcoal Museum、Huxingshan Park）。
+// “Now」Niupu有Lake、坡上種了樹（地圖一開始的樣子）；“Before」整片光禿禿，溪裡都是泥沙
+var STOPS=[{lv:1,n:'Badlands',x:140,y:400,k:'rain'},{lv:2,n:'Dam',x:300,y:480,k:'dam'},{lv:3,n:'Bamboo',x:420,y:310,k:'bamboo'},{lv:4,n:'Kiln',x:610,y:370,k:'kiln'},{lv:5,n:'Longchuan',x:430,y:140,k:'sign'},{lv:6,n:'Tiger Hill',x:650,y:190,k:'light'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='rain')return t+'<path d="M-30 14L-16 -12L-6 -2L6 -20L20 0L30 14Z" fill="'+MUD+'" stroke="'+MUD2+'" stroke-width="1.6"/><path d="M-16 -10V12M6 -18V12M18 -2V12" stroke="'+MUD2+'" stroke-width="1.6"/></g>';
+  if(s.k==='dam')return t+'<ellipse cx="-8" cy="-4" rx="20" ry="10" fill="'+WATER+'"/><path d="M12 -14Q16 0 12 14" stroke="#9A7A50" stroke-width="7" fill="none" stroke-linecap="round"/></g>';
+  if(s.k==='bamboo')return t+bamboo(-8,16,.5)+bamboo(10,18,.45)+'</g>';
+  if(s.k==='kiln')return t+kilnArt(0,14,.7)+'</g>';
+  if(s.k==='sign')return t+signArt(0,16,'Longchuan',.9)+'</g>';
+  return t+'<circle r="13" fill="#FFE070" opacity=".5"/><circle r="7" fill="#FFD040"/><circle cx="-18" cy="8" r="5" fill="#8AD0F0"/><circle cx="18" cy="6" r="5" fill="#F08AC0"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  var R=rnd(7);
+  // Niupu的mudstone山（Now、Before都有，Before更大片）
+  var hills='';[[60,330],[120,440],[200,380],[60,520],[220,560],[150,620],[0,420]].forEach(function(q){hills+='<path d="M'+(q[0]-60)+' '+(q[1]+30)+'L'+(q[0]-30)+' '+(q[1]-26)+'L'+(q[0]-10)+' '+(q[1]-8)+'L'+(q[0]+10)+' '+(q[1]-34)+'L'+(q[0]+36)+' '+(q[1]-4)+'L'+(q[0]+60)+' '+(q[1]+30)+'Z" fill="'+MUD+'" stroke="'+MUD2+'" stroke-width="2"/><path d="M'+(q[0]-30)+' '+(q[1]-22)+'V'+(q[1]+26)+'M'+(q[0]+10)+' '+(q[1]-30)+'V'+(q[1]+26)+'" stroke="'+MUD2+'" stroke-width="1.6"/>'});
+  h+=hills;
+  // Bamboo（中間、北邊）
+  for(var k=0;k<14;k++){var bx=330+R()*360,by=230+R()*90;h+=bamboo(bx,by,.42+R()*.15)}
+  for(k=0;k<8;k++){h+=bamboo(330+R()*200,40+R()*60,.4)}
+  // Irrigation pond ditches：從Niupu往南流進Erren River
+  h+='<path d="M250 300Q300 420 300 520Q300 600 340 680" stroke="'+WATER+'" stroke-width="10" fill="none"/>';
+  h+='<path d="M-400 690Q200 660 400 690T1200 680" stroke="'+WATER+'" stroke-width="26" fill="none"/>';
+  // Now：earth dam、小湖、坡上種了樹
+  h+='<g id="now"><ellipse cx="282" cy="470" rx="34" ry="20" fill="'+WATER+'"/><path d="M314 452Q322 474 314 496" stroke="#9A7A50" stroke-width="8" fill="none" stroke-linecap="round"/>'+
+    [[110,470],[170,500],[40,470],[200,430],[90,560],[180,600]].map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="12" fill="'+LEAF+'" opacity=".85"/>'}).join('')+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Now: dams and trees bring back green</text></g>';
+  // Before：溪裡塞滿泥沙，一片光禿禿
+  h+='<g id="past"><path d="M250 300Q300 420 300 520Q300 600 340 680" stroke="#B8A888" stroke-width="12" fill="none"/>'+
+    [[110,470],[200,450],[60,580]].map(function(q){return '<path d="M'+(q[0]-40)+' '+(q[1]+20)+'L'+(q[0]-14)+' '+(q[1]-20)+'L'+(q[0]+14)+' '+(q[1]-6)+'L'+(q[0]+40)+' '+(q[1]+20)+'Z" fill="'+MUD+'" stroke="'+MUD2+'" stroke-width="2"/>'}).join('')+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Before: bare hills and muddy streams</text></g>';
+  // 路、聚落
+  h+='<path d="M-400 250Q300 230 500 210T1200 200" stroke="#F8F2E4" stroke-width="12" fill="none"/><path d="M600 210Q620 300 640 420T660 700" stroke="#F8F2E4" stroke-width="10" fill="none"/>';
+  h+='<g fill="#E0CBAA" stroke="#B8A27E" stroke-width="2"><rect x="690" y="300" width="28" height="24"/><rect x="726" y="306" width="30" height="22"/><rect x="380" y="180" width="26" height="22"/><rect x="470" y="186" width="28" height="22"/></g>';
+  h+='<path d="M140 400Q220 470 300 480Q380 400 420 310Q540 330 610 370Q520 240 430 140Q560 150 650 190" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Niupu',150,300,28,'#6C2024');
+  h+=T('Qiding',730,280,26,'#6C2024');
+  h+=T('Longchuan',540,100,22,'#6C2024');
+  h+=T('Longci District',730,300,14,'#8A7A70');
+  h+=T('Irrigation pond ditches',350,560,14,'#2E5A74');
+  h+=T('Erren River',560,700,16,'#2E5A74');
+  h+='<g transform="translate(760 80)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',420,640,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'Moon Mission',h:'Niupu in Longci',
+   html:'<p><b>Longci</b>, located in the southeasternmost part of Tainan City, is the district with the smallest population in Tainan. In <b>Niupu</b> here, there is a stretch of gray, bare mountains. The gullies on the mountains resemble the surface of the moon, and locals call this area the ”<b>Moon World</b>”.</p><p>Longci is also a “<b>home of bamboo</b>“ where bamboo grows in abundance.</p><p class="task">Join a hiker on a trail from the bare hills of Moon World to a mountain that glows at night. Earn a stamp for each level!</p>',
+   after:'<p class="note">In the upper right corner of the map, you can switch between <b>today / before the renovation</b> to see how Niupu looked in these two different states.<br>The mudstone becomes very slippery and prone to collapse after it rains, so do not attempt to climb slopes without designated paths. For the Air Mountain Ceremony held on winter evenings, you must park your vehicle before taking the shuttle bus.</p>',
+   game:'start'},
+  {cam:[0,240,300,225],era:'past',kick:'Level 1 · Badlands',h:'Rain cuts deep grooves',
+   html:'<p>The mountains in <b>Niupu</b> are composed of <b>mudstone</b>. Mudstone is very young and not very cohesive; it <b>disintegrates immediately upon contact with water</b> and is then carried away by the rainwater.</p><p>On these bare slopes, about <b>6 to 8 centimeters</b> of soil are eroded away each year. This type of soil in Taiwan is <b>the most prone to being washed away</b>. Rainwater carves out gullies, turning the mountains into something that resembles the Moon World.</p><p class="note">For grown-ups: See the 136th issue of “Agricultural Policies and Conditions” published by the Ministry of Agriculture in 2003, titled “Creating Opportunities from Barren Lands — A Demonstration of the eco-friendly engineering approach for dealing with mudstone in the irrigation pond areas of Tainan County” (Mudstone has poor cohesion, disintegrates rapidly when exposed to water, and contains soluble salts that are washed away with rainwater during the rainy season; The annual erosion depth on these exposed slopes is about 6–8 centimeters, making the soil there the most susceptible to erosion in Taiwan. In Issue 144 of 2004, it was stated that “not a single blade of grass grows there, resulting in the characteristic landscape of the Moon World.”The shape of the gutter is a simplified game model.</p>',
+   task:'Tap along the top of the hill to make it rain. Watch the rain carve a groove. Try <b>5 different spots</b>!',game:'gully',stamp:['rain','Rain gullies'],
+   win:'When the rain stopped and the sun came out, the mudstone became dry and hard, and cracks appeared in it.',
+   why:['Why are there so few plants on the mountains in the Moon World?','Mudstone contains a large amount of <b>salinity</b>, so the soil easily disperses. Every time it rains, a layer of soil on the slope is washed away. As the soil is continuously eroded, it becomes difficult for grass to grow, leaving the mountains bare.'],
+   q:{t:'What happens when water touches mudstone?',o:['It becomes harder','They quickly dispersed and were washed away by the water.','Many grasses have grown there.'],a:1,hint:'Think about what has appeared on the mountains after it just rained.',
+      e:'That’s right! When mudstone comes into contact with water, it will <b>quickly disperse</b> and be washed away by the water.'}},
+  {cam:[150,330,300,225],era:'past',kick:'Level 2 · Dam',h:'Dam the narrowest spot',
+   html:'<p>The soil from the mountains has been continuously washed into the stream, causing it to become blocked with silt. Since <b>1998,</b> the <b>Soil and Water Conservation Bureau</b> has been working on finding solutions for the <b>Irrigation Pond Gully Stream</b> in Niupu.</p><p>An <b>earth dam</b> stops mud and holds water. Several built in the valley formed little lakes. Working with nature this way is called <b>eco-friendly engineering</b>. Look for the <b>pavilion in the water</b> above a drainpipe.</p><p class="note">For grown-ups: See the 144th issue of “Agricultural Policy and Conditions” published by the Ministry of Agriculture in 2004, titled “Niupu Mudstone Soil and Water Conservation Education Park” (The Zhaigouxi stream is an upstream tributary of the Erren River, with a catchment area of about 330 hectares). Starting from 1998, eco-friendly engineering was used to construct earth dams and earth embankments, and vegetation was planted on the exposed slopes, transforming the barren land into an oasis. The pavilion in the water makes use of the space above the drainage vertical pipe opening of the earth dam to build a pavilion. It opened in 2004.) The part that is covered in the narrowest area is the result of the game’s design—it requires less soil in those narrow areas.</p>',
+   task:'Draw a line across the valley to build an <b>earth dam</b>. There’s only a little soil. Find the narrowest spot!',game:'dam',stamp:['dam','Dam built'],
+   win:'The earth dam is completed! Water from upstream gradually accumulates, forming a small lake, and the silt is also trapped behind the dam.',
+   why:['What did Niupu become after the earth dam was completed?','Water and sediment are blocked and do not continue flowing downstream. Later, trees and grass were planted on the bare slopes, and Niupu gradually turned into a <b>oasis</b>, attracting many wild animals and plants.'],
+   q:{t:'What does the earth dam in Niupu Valley do?',o:['It traps sediment and retains water.','Let the big ship pass by.','Build a house to live in'],a:0,hint:'Let’s see what has appeared behind the earth dam after it is completed.',
+      e:'That’s right! An earth dam can <b>prevent sediment from flowing downstream</b> and also <b>store water</b>.'}},
+  {cam:[270,200,300,225],kick:'Level 3 · Bamboo',h:'Weave over and under',
+   html:'<p>Leaving the Moon World, <b>bamboo forests</b> can be seen along the roadsides. Longci is rich in bamboo and thus enjoys the reputation of being the “<b>home of bamboo</b>”.</p><p>In the past, Longci was the main production area for <b>bamboo and rattan furniture</b> in Taiwan: bamboo was used to form the frame of the chairs, and then thin rattan strips were woven <b>up and down</b> to create the seat surface.</p><p class="note">For grown-ups: See this Taiwan English news article from September 21, 2023: “Roaming the home of bamboo in Taiwan: Exploring the unique landforms and geology of Longci in Tainan” (The area is covered in bamboo forests, hence its reputation as the “home of bamboo”; Longci used to be the main supplier of bamboo and rattan furniture in the whole province). The up-and-down weaving pattern on the chair seat is a simplified game model design.</p>',
+   task:'The first row is done. Weave the rattan over and under the bamboo. Tap the squares where it goes <b>over</b>. Reverse the pattern each row!',game:'weave',stamp:['weave','Seat woven'],
+   win:'All 4 rows have been carefully arranged! They are stacked one on top of the other in an interlaced pattern, ensuring that the seat surface is both sturdy and breathable.',
+   why:['Why are they arranged in a staggered up-and-down pattern?','When placed one on top of the other, the vertical and horizontal elements will <b>get stuck together</b>, ensuring they remain in place once sat on. By reversing the arrangement of each row, the entire structure becomes very secure.'],
+   q:{t:'What nickname did Longci earn for its bamboo?',o:['The Pineapple Kingdom','Wind City','home of bamboo'],a:2,hint:'Let’s take a look at the first paragraph of the card.',
+      e:'That’s right! Longci is the “<b>home of bamboo</b>”.'}},
+  {cam:[460,260,300,225],kick:'Level 4 · Kiln',h:'Turn bamboo into charcoal',
+   html:'<p>In the <b>Bamboo Charcoal Story Museum</b> located in <b>Qiding,</b> there is a rare <b>bamboo charcoal kiln</b>.</p><p>Put the bamboo into the kiln to burn it, but make sure the fire does not burn too fiercely. You need to <b>reduce the size of the air inlet</b> so that there is less air. In this way, the bamboo will not be burned to ash, but will slowly be “smoked” into black <b>bamboo charcoal</b>.</p><p class="note">For grown-ups: See the 210th issue of “Agricultural Policies and Conditions” published by the Ministry of Agriculture in 2009, titled “The Fragrance of Bamboo Charcoal Is Truly Delectable” (The bamboo charcoal culture park of the Longci Township farmers’ association was jointly established by the Forestry Research Institute through industry-university cooperation. Two bamboo charcoal kilns are available for visitors to see; guided tours on the process of burning bamboo charcoal are also provided, in addition to the opportunity to make bamboo charcoal soap and deodorizing bags). Additionally, visit the “Bamboo Charcoal Story Museum” on the Tainan Tourism Website to learn more about bamboo charcoal kilns, including how they are constructed, ignited, and used. First increase the temperature, then reduce it (hypoxic carbonization) – refer to general studies on earthen kilns. The heat bar and the time displayed are part of the game illustration.</p>',
+   task:'Pull the <b>air inlet</b> down to heat the kiln. When the heat hits the red line, push it up. Leave just a tiny gap so the bamboo slowly turns to charcoal.',game:'kiln',stamp:['kiln','Charcoal'],
+   win:'The bamboo has been transformed into shiny, black bamboo charcoal.',
+   why:['What can bamboo charcoal be used for?','Bamboo charcoal contains many invisible holes that allow it to absorb odors. At the Bamboo Charcoal Storytelling Museum, people can use bamboo charcoal to make bamboo charcoal soap and deodorizing packets.'],
+   q:{t:'Why leave only a small gap for air when making bamboo charcoal?',o:['Prevent smoke from escaping','With less air present, the bamboo doesn’t burn into ash.','Let the furnace cool down'],a:1,hint:'Think about what happened to the bamboo when the air inlet was opened too wide just now.',
+      e:'That’s right! With less air, the bamboo does not <b>turn to ash</b>, but instead turns into bamboo charcoal due to lack of oxygen.'}},
+  {cam:[280,30,300,225],kick:'Level 5 · Longchuan',h:'How Longci got its name',
+   html:'<p>Longci once had two large settlements, <b>Longchuan</b> (&#x9f8d;&#x8239;) and <b>Qiding</b> (&#x5d0e;&#x9802;).</p><p><b>One story</b> says people joined the <b>first character</b> of each name during the Japanese period. That gave the area its name, <b>Longci</b>.</p><p class="note">For grown-ups: See Taiwan English News, September 21, 2023. (One theory suggests that the place name is derived from the first characters of the larger settlements within the area, “Longchuan” and “Qiding”). Some sources mention that the merger took place in 1920; however, since the original text is not available, I have only noted “Japanese period” and “one theory suggests…”</p>',
+   task:'Tap the <b>first character</b> on each old sign to make a new name!',game:'name',stamp:['sign','Longci puzzle'],
+   win:'The first characters of Longchuan and Qiding make Longci!',
+   why:['What can you see in Longchuan?','<b>Longchuanwo</b> is a great spot to watch the <b>sunrise</b>. In November 2022, Longchuan and part of Niupu joined the Siraya National Scenic Area.'],
+   q:{t:'One story says Longci got its name from which two places?',o:['Longchuan and Qiding','Longshan and Qijiao','Longchuan and Niupu'],a:0,hint:'Look at those two old road signs just now.',
+      e:'Right! One story says the names were <b>Longchuan</b> and <b>Qiding</b>.'}},
+  {cam:[500,80,300,225],kick:'Level 6 · Tiger Hill',h:'A hill that glows at night',
+   html:'<p>On winter nights, Huxingshan Park in Qiding lights up for the <b>Longci Light Festival</b>, also called Kongshan Festival.</p><p>Since winter <b>2019</b>, artists have placed their works along the mountain trails, in the river valleys, and on the observation decks, where they light up one by one after dark. More than <b>100,000 people</b> come to see them every year.</p><p class="note">For grown-ups: See Visionary Urban Studies, December 25, 2024: The 6th edition was held at Huxing Mountain Park, attracting over 100,000 visitors in 2023. The park features numerous steep slopes and staircases; moreover, ”Beautiful Ladies 2026” – the 7th edition of the ”Call of the Mountains and Forests” exhibition – is on display from March 1, 2026, from 17:30 to 22:00 at night. A total of 14 artworks are scattered along the paths, in the river valleys, and on the observation decks. Private vehicles are prohibited; free shuttle buses are available at the parking lot of Wenheng Hall. In the game, the representations of these works are merely drawings, not actual objects; The exhibition dates and the artworks presented vary from year to year.</p>',
+   task:'It’s dark! Hold your finger on the screen and move it like a flashlight. Find <b>5 works of art</b> hidden in the bamboo and light them up!',game:'light',stamp:['light','Hill lit up'],
+   win:'All five pieces of art are glowing! The entire mountain is emitting light.',
+   why:['How do I get to the Empty Mountain Ceremony?','The exhibition venue is located on the mountain, and <b>cars are not allowed to drive up there</b>. You must first park your car in the <b>Wenheng Hall</b> parking lot at the foot of the mountain and then take the free <b>shuttle bus</b> to the venue. There are many steep slopes and stairs on the mountain, so make sure to wear suitable footwear.'],
+   q:{t:'When can you see the Longci Light Festival?',o:['midsummer noon','Typhoon weather','winter nights'],a:2,hint:'The artwork only comes to life when it gets dark.',
+      e:'That’s right! The ritual in the empty mountains is held on <b>winter nights</b>.'}},
+  {cam:[40,-40,740,740],kick:'Mission complete',h:'Niupu in Longci',
+   html:'<p>You let the rainwater carve out 5 ridges in the Moon World, built an earth dam in the narrowest part of the valley, woven the bamboo strips into the frames of the chairs, converted the bamboo into bamboo charcoal, and used these materials to form the name Longci. You also found 5 luminous artworks in the dark mountains. When winter comes to Longci, you can admire the Moon World during the day and the night-time rituals in the empty mountains at night!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F2E0',W_LAND='#F1E6CC',W_MOON='#DCD8CE';
+var WORDS={
+  'Moon World':['The mountains, gray and bare, were covered with ridges that resembled the surface of the moon.','<path d="M-46 24L-30 -8L-20 4L-6 -24L8 2L20 -12L34 10L46 24Z" fill="#B8B4A8"/><path d="M-26 0L-24 22M-8 -18L-6 22M6 -2L8 22M20 -8L22 22" stroke="#9A968C" stroke-width="1.4"/>',W_MOON],
+  'home of bamboo':['Longci is rich in bamboo, which is why it has the beautiful nickname “home of bamboo”.',bamboo(-12,0,1)+bamboo(12,4,.9),W_SKY],
+  'mudstone':['Stone formed when mudstone hardens. The mudstone in Niupu disintegrates upon contact with water and is carried away by the rainwater.','<path d="M-40 20L-20 -14L0 -4L20 -20L40 20Z" fill="#B8B4A8"/><path d="M-6 -30V-20M2 -34V-24M10 -30V-20" stroke="#7EB8D6" stroke-width="2.4" stroke-linecap="round"/><path d="M-10 20Q0 26 12 20" stroke="#9A8A6A" stroke-width="3" fill="none"/>',W_MOON],
+  'earth dam':['A dam built using earth piles. It prevents sediment from flowing downstream and also retains water, turning it into a small lake.','<path d="M-46 -10Q-20 -4 -10 10L10 10Q20 -4 46 -10V24H-46Z" fill="#B8B4A8"/><path d="M-30 -2Q-20 4 -12 6V10H-30Z" fill="#7EB6CC"/><path d="M-12 10H12V-2H-12Z" fill="#9A8A6A"/>',W_SKY],
+  'eco-friendly engineering':['When carrying out engineering projects, we should follow the principles of nature; for example, using earth dams to retain silt and planting grass on bare slopes.','<path d="M-46 24L-20 -10L10 0L46 24Z" fill="#B8B4A8"/><path d="M-30 6L-28 0M-22 2L-20 -4M-12 0L-10 -6M0 2L2 -4M12 6L14 0" stroke="#6AAA48" stroke-width="2.4" stroke-linecap="round"/>',W_SKY],
+  'pavilion in the water':['Above the drainage pipes of the earth dam, there is a pavilion called pavilion in the water.','<rect x="-46" y="8" width="92" height="20" fill="#7EB6CC"/><path d="M-20 -6L0 -22L20 -6Z" fill="#8A5A3A"/><path d="M-14 -6V8M14 -6V8" stroke="#8A5A3A" stroke-width="3"/><rect x="-18" y="6" width="36" height="4" fill="#9A8A6A"/>',W_SKY],
+  'bamboo and rattan furniture':['Chairs and tables made by using bamboo as the framework and fine rattan strips for weaving. In the past, Longci was the main production area for such items.','<path d="M-20 -30V24M18 -30V24M-20 -4H18M-20 24H-20" stroke="#B8902E" stroke-width="4" stroke-linecap="round"/>'+(function(){var h='';for(var k=0;k<4;k++)h+='<path d="M-18 '+(-26+k*6)+'H16" stroke="#D8B860" stroke-width="2.4"/>';return h})()+'<path d="M-20 -4L-26 24M18 -4L24 24" stroke="#B8902E" stroke-width="4" stroke-linecap="round"/>',W_LAND],
+  'bamboo charcoal kiln':['An earthen kiln that turns bamboo into charcoal with very little air. Qiding has a rare example.',kilnArt(0,0,1),W_LAND],
+  'bamboo charcoal':['Bamboo is slowly transformed into black charcoal in a kiln with very little air; its surface is covered with numerous invisible tiny holes.','<g transform="rotate(-20)"><rect x="-34" y="-7" width="68" height="14" rx="4" fill="#2A2622"/><path d="M-12 -7V7M12 -7V7" stroke="#4A4440" stroke-width="2"/></g>',W_LAND],
+  'air inlet':['Holes in the bottom of the furnace that allow air to enter. If these holes are made smaller, less air will flow in, and the bamboo will not be burned to ash.',kilnArt(0,0,1)+'<circle cx="0" cy="-4" r="10" fill="none" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="3 2"/>',W_LAND],
+  'Longci Light Festival':['On winter nights, artworks glow among the bamboo at Huxingshan Park in Qiding, Longci.',bamboo(-10,0,1,'#3E5A44')+'<circle cx="10" cy="-10" r="9" fill="#F5D060" opacity=".9"/><circle cx="-18" cy="-20" r="5" fill="#F5D060" opacity=".8"/>','#2A3040']
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Niupu Mudstone Soil and Water Conservation Park","Niupu Mudstone Soil and Water Conservation Park"]],"4":[["Bamboo Charcoal Museum","Longci Bamboo Charcoal Museum"]],"6":[["Huxingshan Park","Huxingshan Park, Longci"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在“減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-longci';
+var NOTE='For grown-ups: The Niupu Mudstone Soil and Water Conservation Education Park is located in Niupu Li, Longci District. The mudstone becomes very slippery and prone to collapse after rain, so it is recommended to use the designated walkways. The Kongshan Festival (Longci Light Festival) is held on winter evenings at Huxing Mountain Park. Vehicles are not allowed to enter the exhibition area; visitors must park at the Wenheng Hall parking lot and take shuttle buses to the venue. The dates and exhibits vary each year, so please check the details before attending.<br>Sources: Ministry of Agriculture, “Agricultural Policies and Conditions,” Issue 136, 2003: “Creating New Land from Barren Areas — A Demonstration of Eco-friendly Engineering for the Mudstone Areas of Pizigou Creek in Tainan County” (Mudstone disintegrates rapidly when exposed to water, contains soluble salts, and experiences annual erosion of about 6–8 centimeters); Issue 144, 2004: “Niupu Mudstone Soil and Water Conservation Education Park” (Pizigou Creek; eco-friendly engineering measures such as earth dams, earth embankments, and vegetation were implemented starting in 1998; the park was officially opened in 2004); Issue 210, 2009: “The Fragrance of Bamboo Is Truly Delectable” (home of bamboo, two bamboo charcoal kilns operated by the Longci Township farmers’ association, bamboo charcoal soaps, and deodorizing products); Tainan Tourism Network, “Bamboo Charcoal Story Museum”; Taiwan English News, September 21, 2023 (The place name is said to be derived from “dragon boat” and “hill top”; home of bamboo and rattan furniture, as well as a major source of bamboo); 1111 Business News Network, December 13, 2022 (Incorporated into the Siraya National Scenic Area in 2022; Dragon Boat Nest Sunrise); Vision City Studies, December 25, 2024, and Meili Jia Ren, 2026 (The Air Mountain Festival is held at Huxing Mountain Park, attracting over 100,000 visitors; night exhibitions and shuttle services are also available). The shape of the gutter, the covering at the narrowest part, the weaving pattern of the seat surface, the temperature strip, and the overall appearance of the work are all simplified for the game. Maps are schematic representations and do not reflect actual proportions.';
+
+
+var GAMES={
+  start:function(area){
+    var art='<path d="M-400 170L20 170L50 120L70 132L96 84L120 100L146 60L172 76L196 50L220 92L246 110L266 170Z" fill="'+MUD+'" stroke="'+MUD2+'" stroke-width="1.6"/>'+
+      '<path d="M50 124V168M96 88V168M146 64V168M196 54V168M220 94V168" stroke="'+MUD2+'" stroke-width="1.6"/><path d="M120 120l6 8l-5 6l7 8M168 110l-6 9l5 7" stroke="#8A8274" stroke-width="1.2" fill="none"/>'+
+      bamboo(282,168,.9)+bamboo(304,170,.8)+'<ellipse cx="236" cy="160" rx="26" ry="7" fill="'+WATER+'"/>';
+    setScene(idCard('Moon World','Niupu’s mudstone hills',art,[['Rock',70,62,96,92],['Gullies',150,140,146,120],['Bamboo',286,92,286,120],['Lake',230,128,236,158]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：點山的上緣下一場雨，雨水沖出一條溝；5 個不同的地方 */
+  gully:function(area,i,l){
+    var RG=[[14,170],[40,128],[62,112],[84,82],[108,92],[134,58],[160,44],[186,62],[208,52],[232,86],[256,104],[280,132],[306,170]],G=[],done=false,dry=0,R=rnd(11);
+    function ry(x){for(var k=1;k<RG.length;k++)if(x<=RG[k][0]){var a=RG[k-1],b=RG[k],t=(x-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*t}return 170}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCE4EA"><path d="M-400 170L'+RG.map(function(q){return q[0]+' '+q[1]}).join('L')+'L720 170V300H-400Z" fill="'+MUD+'" stroke="'+MUD2+'" stroke-width="1.6"/>'+
+      '<rect x="-400" y="168" width="1200" height="60" fill="'+MUD2+'"/><g id="gl"></g><g id="ck"></g><g id="sk"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),gl=svg.querySelector('#gl'),ck=svg.querySelector('#ck'),sk=svg.querySelector('#sk');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function cloud(x){return '<g transform="translate('+f1(x)+' 18)"><path d="M-22 6Q-26 -6 -12 -6Q-8 -16 4 -12Q18 -14 18 -2Q26 2 18 8H-18Z" fill="#8A9AA8"/></g>'}
+    function draw(){
+      gl.innerHTML=G.map(function(g){var n=Math.max(2,Math.round(g.pts.length*g.len));return '<polyline points="'+g.pts.slice(0,n).map(function(q){return f1(q[0])+','+f1(q[1])}).join(' ')+'" stroke="#857C6C" stroke-width="'+f1(3+2*g.len)+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}).join('');
+      var grow=G.filter(function(g){return g.len<1})[0];
+      sk.innerHTML=(grow?cloud(grow.x)+[0,1,2,3,4].map(function(k){var dx=-14+k*7,y=30+((Date.now()/6+k*17)%40);return '<path d="M'+f1(grow.x+dx)+' '+f1(y)+'l-2 7" stroke="#5A8AB0" stroke-width="2" stroke-linecap="round"/>'}).join(''):'')+
+        (dry>0?'<g opacity="'+f1(Math.min(1,dry))+'"><circle cx="276" cy="30" r="15" fill="#F5B840"/><path d="M276 8v-6M298 30h6M292 14l4 -4M260 14l-4 -4" stroke="#F5B840" stroke-width="2.4" stroke-linecap="round"/></g>':'');
+      ck.innerHTML=dry>0?'<g opacity="'+f1(Math.min(1,dry))+'" stroke="#857C6C" stroke-width="1.2" fill="none">'+[[70,140],[118,120],[170,100],[214,130],[250,150],[150,150],[96,156]].map(function(q){return '<path d="M'+q[0]+' '+q[1]+'l5 6l-4 5l6 6M'+(q[0]+5)+' '+(q[1]+6)+'l7 -2"/>'}).join('')+'</g>':'';
+      bar.style.width=(done?100:G.length/5*90)+'%'}
+    draw();
+    function add(x){var y0=ry(x)+3,pts=[[x,y0]],cx=x;for(var y=y0+10;y<168;y+=10){cx+=(R()-.5)*6;pts.push([cx,y])}pts.push([cx,169]);G.push({x:x,pts:pts,len:0});draw();
+      if(G.length<5)say(msg,'The rain cut a groove in the mudstone! Try '+(5-G.length)+' more.');}
+    anim(function(dt){var busy=false;G.forEach(function(g){if(g.len<1){g.len=Math.min(1,g.len+dt*1.2);busy=true}});
+      if(G.length>=5&&!busy&&!done){dry=Math.min(1,dry+dt*1.2);if(dry>=1){done=true;draw();lvDone(area,i,l,msg,'Five ridges have all been washed out!');return false}}
+      draw()});
+    drag(svg,function(t,p){if(done||G.length>=5||t!=='down')return;
+      if(p.x<36||p.x>284||p.y<ry(p.x)-30||p.y>ry(p.x)+34){say(msg,'Tap the <b>top edge of the mountain</b> (where the gray mountain meets the sky).',1);return}
+      var near=G.some(function(g){return Math.abs(g.x-p.x)<26});
+      if(near){say(msg,'There’s already a ditch here; it’s better to go <b>somewhere else</b> where it’s raining.',1);return}
+      add(p.x)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to make it rain.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&G.length<5){e.preventDefault();var x=[60,104,148,196,244].filter(function(x){return !G.some(function(g){return Math.abs(g.x-x)<26})})[0];add(x)}});
+    later(function(){if(!G.length)say(msg,'The <b>top edge of the mountain</b>… where the next rain will fall.')},6000);
+  },
+
+  /* 第 2 關：從上面看溪谷，畫一條線橫過溪谷蓋earth dam；要找最窄的地方 */
+  dam:function(area,i,l){
+    var done=false,p0=null,p1=null,DX=0,lake=0,LIM=66;
+    function cy(x){return 96+10*Math.sin((x-40)/50)}
+    function hw(x){return Math.min(70,15+.005*(x-200)*(x-200))}
+    function edge(sg){var a=[];for(var x=-200;x<=520;x+=10)a.push(f1(x)+' '+f1(cy(x)+sg*hw(x)));return a}
+    var top=edge(-1),bot=edge(1);
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+MUD+'"><rect x="-400" y="-100" width="1200" height="400" fill="'+MUD+'"/>'+
+      [[30,20],[96,170],[250,24],[300,168],[150,14],[60,176]].map(function(q){return '<path d="M'+(q[0]-14)+' '+q[1]+'l6 -10l4 6l6 -8l6 12" stroke="'+MUD2+'" stroke-width="1.4" fill="none"/>'}).join('')+
+      '<path d="M'+top.join('L')+'L'+bot.slice().reverse().join('L')+'Z" fill="#B8A888" stroke="'+MUD2+'" stroke-width="2"/>'+
+      '<g id="lk"></g><path d="M'+edge(0).join('L')+'" stroke="'+WATER+'" stroke-width="4" fill="none"/>'+
+      '<text x="40" y="'+f1(cy(40)+5)+'" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle" stroke="#B8A888" stroke-width="3" paint-order="stroke">Upstream</text><text x="292" y="'+f1(cy(292)+5)+'" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle" stroke="#B8A888" stroke-width="3" paint-order="stroke">Out →</text>'+
+      '<g id="ln"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),lk=svg.querySelector('#lk'),ln=svg.querySelector('#ln');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){
+      if(done){var xs=[],x;for(x=DX;x>=DX-(DX+200)*lake;x-=6)xs.push(x);
+        var tp=xs.map(function(x){return f1(x)+' '+f1(cy(x)-hw(x)+3)}),bt=xs.slice().reverse().map(function(x){return f1(x)+' '+f1(cy(x)+hw(x)-3)});
+        lk.innerHTML=xs.length>1?'<path d="M'+tp.join('L')+'L'+bt.join('L')+'Z" fill="'+WATER+'" opacity=".9"/>':'';
+        ln.innerHTML='<path d="M'+f1(DX)+' '+f1(cy(DX)-hw(DX)-8)+'V'+f1(cy(DX)+hw(DX)+8)+'" stroke="#9A7A50" stroke-width="10" stroke-linecap="round"/>'}
+      else ln.innerHTML=p0&&p1?'<path d="M'+f1(p0.x)+' '+f1(p0.y)+'L'+f1(p1.x)+' '+f1(p1.y)+'" stroke="#9A7A50" stroke-width="6" stroke-linecap="round" stroke-dasharray="8 5"/><circle cx="'+f1(p0.x)+'" cy="'+f1(p0.y)+'" r="5" fill="#9A7A50"/>':'';
+      bar.style.width=(done?50+50*lake:0)+'%'}
+    draw();
+    function judge(a,b){var L=dist(a,b),xm=(a.x+b.x)/2,c=cy(xm),h=hw(xm);
+      if(L<12)return;
+      var lo=Math.min(a.y,b.y),hi=Math.max(a.y,b.y);
+      if(Math.abs(a.x-b.x)>40||lo>c-h+3||hi<c+h-3){say(msg,'The line should be drawn from <b>one side</b> of the valley (the gray slope) to <b>the other side</b>, crossing the entire valley.',1);return}
+      if(L>LIM){say(msg,'The valley here is too wide; the soil isn’t enough to reach the other side. Let’s look for a spot that is <b>narrower</b>.',1);return}
+      done=true;DX=xm;draw();say(msg,'The earth dam is finished! Look behind the dam…');
+      anim(function(dt){lake=Math.min(1,lake+dt*.6);draw();if(lake>=1){lvDone(area,i,l,msg,'The water accumulated and formed a small lake!');return false}})}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){p0={x:p.x,y:p.y};p1={x:p.x,y:p.y};draw();return}
+      if(t==='move'&&p0){p1={x:p.x,y:p.y};draw();return}
+      if(t==='up'&&p0){var a=p0,b={x:p.x,y:p.y};p0=null;p1=null;draw();judge(a,b)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to build a dam at the narrowest point.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();judge({x:200,y:cy(200)-hw(200)-6},{x:200,y:cy(200)+hw(200)+6})}});
+    later(function(){if(!done)say(msg,'Place the finger on the <b>gray slope</b> on one side of the valley, drag it to the slope on the other side, and then release it.')},6000);
+  },
+
+  /* 第 3 關：竹藤椅面，橫的藤條一上一下；點這一排藤條要壓在上面的格子 */
+  weave:function(area,i,l){
+    var X=[88,120,152,184,216,248],Y=[52,84,116,148],r=1,O=Y.map(function(){return X.map(function(){return false})}),done=false;
+    X.forEach(function(x,c){O[0][c]=c%2===0});
+    function need(rr,c){return (rr+c)%2===0}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2E6CC"><rect x="-400" y="174" width="1200" height="60" fill="#D8C49C"/>'+
+      '<rect x="62" y="30" width="212" height="140" rx="8" fill="#F8EEDA" stroke="#8A6A3A" stroke-width="7"/><g id="wv"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wv=svg.querySelector('#wv');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function hz(y,x1,x2){return '<rect x="'+x1+'" y="'+(y-9)+'" width="'+(x2-x1)+'" height="18" fill="#B98A4A" stroke="#8A6030" stroke-width="1"/>'}
+    function draw(){var h='',last=done?3:r;
+      for(var k=0;k<=last;k++)h+=hz(Y[k],66,270);
+      X.forEach(function(x){h+='<rect x="'+(x-8)+'" y="34" width="16" height="132" fill="#E2C27E" stroke="#B0904E" stroke-width="1"/>'});
+      for(k=0;k<=last;k++)X.forEach(function(x,c){if(O[k][c])h+=hz(Y[k],x-9,x+9)});
+      if(!done)h+='<rect x="64" y="'+(Y[r]-13)+'" width="208" height="26" rx="5" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="5 4"/>';
+      wv.innerHTML=h;
+      var n=0;for(k=1;k<4;k++)X.forEach(function(x,c){if(O[k][c])n++});bar.style.width=(done?100:n/9*90)+'%'}
+    draw();
+    function hit(c){if(O[r][c])return;
+      if(!need(r,c)){say(msg,'This row of rattan strips should be <b>placed at the bottom</b>. Look at the previous row: in the previous row, this section was located at the top, so in this row, it should be moved to the bottom instead.',1);return}
+      O[r][c]=true;draw();
+      if(X.every(function(x,cc){return O[r][cc]||!need(r,cc)})){
+        if(r>=3){done=true;draw();lvDone(area,i,l,msg,'All 4 rows have been arranged!');return}
+        r++;draw();say(msg,'This row is ready! The next row should be <b>the opposite</b> of this one.')}}
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      var best=22,cc=-1,rr=-1;Y.forEach(function(y,k){X.forEach(function(x,c){var d=Math.hypot(p.x-x,p.y-y);if(d<best){best=d;cc=c;rr=k}})});
+      if(cc<0){say(msg,'The points where the straight bamboo strips and the horizontal rattan strips <b>cross</b> each other.',1);return}
+      if(rr!==r){say(msg,'First, let’s create this row with a <b>red dashed line frame</b>.',1);return}
+      hit(cc)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to weave one square.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var c=X.findIndex(function(x,cc){return need(r,cc)&&!O[r][cc]});hit(c)}});
+    later(function(){if(r===1&&!O[1].some(function(v){return v}))say(msg,'Look at the first row: The rattan strips are placed <b>above</b> the first bamboo strip. In the second row, the strips start from the second bamboo strip and are also placed above them.')},7000);
+  },
+
+  /* 第 4 關：bamboo charcoal kiln，air inlet先拉開讓窯熱起來，到紅線再推到只剩Small gap悶燒 */
+  kiln:function(area,i,l){
+    var open=0,heat=0,ph=1,g2=0,prog=0,ash=0,hold=false,done=false,warn='',T0=96,TL=64,SX=262;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8EEF0"><rect x="-400" y="160" width="1200" height="60" fill="#B89A78"/>'+
+      '<path d="M40 162Q40 60 130 56Q220 60 220 162Z" fill="#B88A64" stroke="#8A6040" stroke-width="2"/><rect x="186" y="26" width="16" height="40" fill="#8A6040"/>'+
+      '<path d="M72 150Q72 92 130 90Q188 92 188 150Z" fill="#5A3A28"/><g id="bm"></g><g id="fr"></g><g id="sm"></g>'+
+      '<rect x="'+(SX-14)+'" y="'+(T0-4)+'" width="28" height="'+(TL+12)+'" rx="4" fill="#6A4A34"/><g id="vt"></g><g id="th"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bm=svg.querySelector('#bm'),fr=svg.querySelector('#fr'),sm=svg.querySelector('#sm'),vt=svg.querySelector('#vt'),th=svg.querySelector('#th');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function mix(a,b,t){var A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),f=function(sh){return Math.round(((A>>sh)&255)*(1-t)+((B>>sh)&255)*t)};return 'rgb('+f(16)+','+f(8)+','+f(0)+')'}
+    function draw(){var hy=T0+open*TL,col=ash>.5?mix('#2A2622','#B8B4AC',Math.min(1,(ash-.5)*2)):mix('#D8B470','#2A2622',prog);
+      bm.innerHTML=[86,100,114,128,142,156,170].map(function(x,k){return '<rect x="'+(x-4)+'" y="'+(100+k%2*4)+'" width="8" height="'+(48-k%2*4)+'" rx="3" fill="'+col+'"/>'}).join('');
+      var fl=Math.min(1,.15+open*.9+(ph===1?heat*.3:0));
+      fr.innerHTML=heat>0||open>0?'<path d="M108 152Q114 '+f1(140-28*fl)+' 122 146Q130 '+f1(132-34*fl)+' 138 146Q146 '+f1(138-26*fl)+' 152 152Z" fill="#F5A040" opacity="'+f1(.4+.6*fl)+'"/>':'';
+      sm.innerHTML=[0,1,2].map(function(k){var y=18-k*12-((Date.now()/40)%12);return '<circle cx="'+f1(194+k*4)+'" cy="'+f1(y)+'" r="'+f1(6+k*2)+'" fill="'+(ph===2&&open<.32?'#C8D4DC':'#8A8A8A')+'" opacity="'+f1(.25+.4*Math.min(1,heat))+'"/>'}).join('');
+      vt.innerHTML='<rect x="'+(SX-10)+'" y="'+T0+'" width="20" height="'+f1(hy-T0)+'" fill="#1A1210"/>'+(open>.02?'<rect x="'+(SX-8)+'" y="'+T0+'" width="16" height="'+f1(hy-T0)+'" fill="#F5A040" opacity="'+f1(.3+.5*open)+'"/>':'')+
+        (ph===2&&!done?'<rect x="'+(SX-16)+'" y="'+f1(T0+.05*TL)+'" width="32" height="'+f1(.25*TL)+'" fill="none" stroke="#3F6B2E" stroke-width="2" stroke-dasharray="3 2"/><text x="'+(SX-20)+'" y="'+f1(T0+.2*TL)+'" font-size="12" font-weight="700" fill="#3F6B2E" text-anchor="end">Small gap</text>':'')+
+        '<rect x="'+(SX-12)+'" y="'+f1(hy)+'" width="24" height="'+f1(T0+TL+4-hy)+'" fill="#9A9A92" stroke="#5A5A54" stroke-width="1.4"/><circle cx="'+SX+'" cy="'+f1(hy)+'" r="11" fill="#DB2E27" stroke="#fff" stroke-width="2"/><path d="M'+(SX-4)+' '+f1(hy-2)+'l4 4l4 -4" stroke="#fff" stroke-width="1.8" fill="none"/>'+
+        '<text x="'+SX+'" y="'+(T0-12)+'" font-size="12" font-weight="700" fill="#2A2020" text-anchor="middle">air inlet</text>';
+      var th1=40,th2=150,hh=(th2-th1)*Math.min(1,heat);
+      th.innerHTML='<rect x="296" y="'+th1+'" width="10" height="'+(th2-th1)+'" rx="5" fill="#fff" stroke="#8A7A70" stroke-width="1.2"/><rect x="296" y="'+f1(th2-hh)+'" width="10" height="'+f1(hh)+'" rx="5" fill="#E2574C"/><path d="M290 '+(th1+8)+'H312" stroke="#DB2E27" stroke-width="2.4"/><text x="301" y="'+(th2+14)+'" font-size="12" font-weight="700" fill="#5A4E48" text-anchor="middle">Heat</text>'+
+        (ph===2?'<text x="130" y="178" font-size="13" font-weight="700" fill="#FFF8EC" text-anchor="middle">Charcoal '+Math.round(prog*100)+'%</text>':'');
+      bar.style.width=(done?100:ph===1?heat*40:40+prog*50)+'%'}
+    draw();
+    function tell(k,t,a){if(warn!==k){warn=k;say(msg,t,a)}}
+    anim(function(dt){if(done)return false;
+      if(ph===1){heat=clamp(heat+dt*(open*.5-.08),0,1);if(heat>=.93){heat=1;ph=2;tell('hot','It’s hot enough now! Push the air inlet <b>upward</b> until only <b>a very narrow gap</b> remains (the green dashed line).')}
+        else if(open<.3)tell('cold','The furnace is still cold. Pull the red handle <b>down</b> to open the air inlet and let air flow in.');
+        else tell('warm','Air flowed inside, the fire became stronger, and the furnace gradually began to heat up…')}
+      else{
+        g2+=dt;
+        if(open>.3){if(g2<1.8){draw();return}ash=Math.min(1,ash+dt*.35);prog=Math.max(0,prog-dt*.05);tell('ash','There’s too much air; the fire is too intense—the bamboo is almost <b>burning to ashes</b>! Push it up a bit and reduce the intensity.',1)}
+        else if(open<.05){heat=Math.max(.6,heat-dt*.1);tell('out','If you close them all, the fire will <b>go out</b>. Leave <b>a tiny gap</b> open.',1)}
+        else{ash=Math.max(0,ash-dt*.2);prog=Math.min(1,prog+dt*.24);tell('ok','By the way! As the air becomes thinner, the bamboo gradually turns black. Keep it this way…');
+          if(prog>=1){done=true;draw();lvDone(area,i,l,msg,'The bamboo has been compressed into bamboo charcoal!');return false}}}
+      draw()});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var hy=T0+open*TL;if(Math.hypot(p.x-SX,p.y-hy)<26||(Math.abs(p.x-SX)<20&&p.y>T0-10&&p.y<T0+TL+10)){hold=true;open=clamp((p.y-T0)/TL,0,1)}else say(msg,'Hold down the red handle of the <b>air inlet</b> on the right and drag it up and down.',1);return}
+      if(t==='move'&&hold){open=clamp((p.y-T0)/TL,0,1);return}
+      if(t==='up')hold=false});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to make bamboo charcoal.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();heat=1;ph=2;prog=1;open=.15;done=true;draw();lvDone(area,i,l,msg,'The bamboo has been compressed into bamboo charcoal!')}});
+  },
+
+  /* 第 5 關：兩塊老路牌各點一個字（第一個字），拼出“\u9f8d\u5d0e」 */
+  name:function(area,i,l){
+    var B=[{t:'\u9f8d\u8239',x:88,y:70,pick:-1},{t:'\u5d0e\u9802',x:232,y:70,pick:-1}],done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEAF0"><rect x="-400" y="160" width="1200" height="60" fill="#C8B890"/>'+
+      bamboo(20,162,.7)+bamboo(306,164,.7)+'<g id="bd"></g><g id="nw"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bd=svg.querySelector('#bd'),nw=svg.querySelector('#nw');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function cx(b,k){return b.x-18+k*36}
+    function draw(){
+      bd.innerHTML=B.map(function(b){return '<path d="M'+(b.x-30)+' 40V14M'+(b.x+30)+' 40V14" stroke="#8A6A4A" stroke-width="2"/><rect x="'+(b.x-42)+'" y="44" width="84" height="52" rx="4" fill="#C8A878" stroke="#8A6A4A" stroke-width="2"/>'+
+        [0,1].map(function(k){var on=b.pick===k;return '<rect x="'+(cx(b,k)-16)+'" y="54" width="32" height="32" rx="4" fill="'+(on?'#FFE9A8':'#E8D8B0')+'" stroke="'+(on?'#DB2E27':'#A8885A')+'" stroke-width="'+(on?2.4:1.2)+'"/><text x="'+cx(b,k)+'" y="78" font-size="22" font-weight="900" fill="#4A2E18" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">'+b.t.charAt(k)+'</text>'}).join('')}).join('');
+      var a=B[0].pick===0?'\u9f8d':'',c=B[1].pick===0?'\u5d0e':'';
+      nw.innerHTML='<path d="M160 160V136" stroke="#8A6A4A" stroke-width="3"/><rect x="112" y="104" width="96" height="40" rx="5" fill="'+(done?'#FFF3C8':'#F8F0DC')+'" stroke="'+(done?'#DB2E27':'#8A6A4A')+'" stroke-width="2"/>'+
+        '<rect x="122" y="110" width="34" height="28" rx="3" fill="none" stroke="#BD9558" stroke-width="1.4" stroke-dasharray="3 2"/><rect x="164" y="110" width="34" height="28" rx="3" fill="none" stroke="#BD9558" stroke-width="1.4" stroke-dasharray="3 2"/>'+
+        '<text x="139" y="132" font-size="22" font-weight="900" fill="#6C2024" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">'+a+'</text><text x="181" y="132" font-size="22" font-weight="900" fill="#6C2024" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">'+c+'</text>';
+      bar.style.width=(done?100:((B[0].pick===0)+(B[1].pick===0))/2*90)+'%'}
+    draw();
+    function pick(b,k){if(done)return;
+      if(k!==0){say(msg,'“'+b.t.charAt(k)+'” is the second character. Try the <b>first</b> one instead.',1);return}
+      if(b.pick===0)return;b.pick=0;draw();
+      if(B[0].pick===0&&B[1].pick===0){done=true;draw();lvDone(area,i,l,msg,'It’s spelled out: <b>Longci</b>!');return}
+      say(msg,'“'+b.t.charAt(0)+'” is on the new sign! Pick the first character from the <b>other sign</b>.')}
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      var best=22,bb=null,kk=-1;B.forEach(function(b){[0,1].forEach(function(k){var d=Math.hypot(p.x-cx(b,k),p.y-70);if(d<best){best=d;bb=b;kk=k}})});
+      if(!bb){say(msg,'Tap the text inside the <b>old road sign</b>.',1);return}
+      pick(bb,kk)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to pick one character.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var b=B.filter(function(b){return b.pick!==0})[0];pick(b,0)}});
+    later(function(){if(B[0].pick<0&&B[1].pick<0)say(msg,'Tap the first character on the left sign, Longchuan.')},6000);
+  },
+
+  /* 第 6 關：黑黑的山裡，手指按住當手電筒，照到作品就亮起來；找到 5 件 */
+  light:function(area,i,l){
+    var A=[{x:72,y:76,c:'#FFD040',k:0},{x:150,y:118,c:'#8AD0F0',k:1},{x:238,y:66,c:'#F08AC0',k:2},{x:214,y:142,c:'#A8E070',k:3},{x:104,y:150,c:'#FFA860',k:4}].map(function(a){a.on=false;return a}),fx=-999,fy=-999,done=false,n=0,dark=1;
+    function art(a,dim){var c=dim?'#5A6478':a.c,g='<g transform="translate('+a.x+' '+a.y+')">';
+      if(a.k===0)g+='<circle r="12" fill="none" stroke="'+c+'" stroke-width="4"/><circle r="4" fill="'+c+'"/>';
+      else if(a.k===1)g+='<path d="M0 -14L4 -4L14 0L4 4L0 14L-4 4L-14 0L-4 -4Z" fill="'+c+'"/>';
+      else if(a.k===2)g+='<path d="M0 12Q-14 2 -10 -6Q-6 -12 0 -6Q6 -12 10 -6Q14 2 0 12Z" fill="'+c+'"/>';
+      else if(a.k===3)g+='<path d="M-12 8Q-6 -10 0 8Q6 -10 12 8" stroke="'+c+'" stroke-width="4" fill="none" stroke-linecap="round"/>';
+      else g+='<rect x="-9" y="-12" width="18" height="22" rx="8" fill="'+c+'"/><path d="M0 -12V-18" stroke="'+c+'" stroke-width="2"/>';
+      return g+'</g>'}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#141A2C"><rect x="-400" y="-100" width="1200" height="400" fill="#2A3450"/>'+
+      '<path d="M-400 120Q40 60 120 90Q200 40 280 80Q330 70 720 110V300H-400Z" fill="#3A4660"/>'+
+      bamboo(40,170,.9,'#4A5A48')+bamboo(186,172,.9,'#4A5A48')+bamboo(276,170,.85,'#4A5A48')+bamboo(126,172,.7,'#4A5A48')+
+      '<g id="dm">'+A.map(function(a){return art(a,true)}).join('')+'</g>'+
+      '<defs><mask id="lmk"><rect x="-400" y="-100" width="1200" height="400" fill="#fff"/><circle id="hole" cx="-999" cy="-999" r="32" fill="#000"/></mask></defs>'+
+      '<rect id="ov" x="-400" y="-100" width="1200" height="400" fill="#080C18" opacity=".93" mask="url(#lmk)"/><rect id="gd" x="-400" y="168" width="1200" height="60" fill="#2E3850"/><g id="lt"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),hole=svg.querySelector('#hole'),ov=svg.querySelector('#ov'),gd=svg.querySelector('#gd'),lt=svg.querySelector('#lt'),lastD=-1;
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function mix(a,b,t){var A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),f=function(sh){return Math.round(((A>>sh)&255)*(1-t)+((B>>sh)&255)*t)};return 'rgb('+f(16)+','+f(8)+','+f(0)+')'}
+    // 圓裡、遊戲圖外面的天空和地面，跟著一起變暗變亮
+    function shade(){if(lastD===dark)return;lastD=dark;svg.style.background=mix('#2A3450','#080C18',.93*dark);gd.setAttribute('fill',mix('#2E3850','#080C18',.93*dark));fitStage()}
+    function draw(){hole.setAttribute('cx',f1(fx));hole.setAttribute('cy',f1(fy));ov.setAttribute('opacity',f1(.93*dark));shade();
+      lt.innerHTML=A.map(function(a){return a.on?'<circle cx="'+a.x+'" cy="'+a.y+'" r="24" fill="'+a.c+'" opacity=".28"/>'+art(a,false):''}).join('');
+      bar.style.width=(done?100:n/5*90)+'%'}
+    draw();
+    function lightUp(a){if(a.on)return;a.on=true;n++;draw();
+      if(n>=5){done=true;fx=fy=-999;anim(function(dt){dark=Math.max(.25,dark-dt*.8);draw();if(dark<=.25)return false});lvDone(area,i,l,msg,'All 5 pieces of artwork have been lit up!');return}
+      say(msg,'You lit up a work of art! Just '+(5-n)+' to go.')}
+    function shine(p){fx=p.x;fy=p.y;var best=24,hit=null;A.forEach(function(a){if(a.on)return;var d=dist(p,a);if(d<best){best=d;hit=a}});draw();if(hit)lightUp(hit)}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'||t==='move'){shine(p);return}
+      if(t==='up'){fx=fy=-999;draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to find an artwork.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();lightUp(A.filter(function(a){return !a.on})[0])}});
+    later(function(){if(!n)say(msg,'Hold down the <b>finger</b> and move it slowly over the dark mountain to see what is illuminated.')},6000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

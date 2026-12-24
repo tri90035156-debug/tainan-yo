@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>城門ミッション・大南門と南門公園</title>
+<meta name="description" content="台湾でただ一つ残る大南門の甕城へ。三和土を固め、半月形の壁に外門を開け、東郭門の石で城門を直そう。碑林に石碑を立てたら、昔の写真を見て2階建ての門楼を建て直そう。">
+<link rel="canonical" href="https://tainanyo.tw/ja/danammen.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/danammen.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/danammen.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/danammen.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/danammen.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/danammen.html">
+<meta property="og:title" content="城門ミッション・大南門と南門公園">
+<meta property="og:description" content="台湾でただ一つ残る大南門の甕城へ。三和土を固め、半月形の壁に外門を開け、東郭門の石で城門を直そう。碑林に石碑を立てたら、昔の写真を見て2階建ての門楼を建て直そう。">
+<meta property="og:image" content="https://tainanyo.tw/img/danammen.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="城門ミッション・大南門と南門公園">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"城門ミッション","url":"https://tainanyo.tw/ja/danammen.html","description":"台湾でただ一つ残る大南門の甕城へ。三和土を固め、半月形の壁に外門を開け、東郭門の石で城門を直そう。碑林に石碑を立てたら、昔の写真を見て2階建ての門楼を建て直そう。","inLanguage":"ja","image":"https://tainanyo.tw/img/danammen.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/danammen.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"大南門（臺南市中西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"中西區"},"geo":{"@type":"GeoCoordinates","latitude":22.9869,"longitude":120.2035}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>城門ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="大南門と南門公園のイラスト地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="清の時代といまを切り替える"><button type="button" data-era="past" aria-pressed="false">清の時代</button><button type="button" data-era="now" aria-pressed="true">いま</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var SKY='#DCEAF0',STONE='#CFC6B6',STONE2='#8E857A',STONE3='#B5AA98',TRI='#E4D7BE',TRI2='#B39E7C',WALLW='#F4EEE4',ROOF='#C8643A',ROOF2='#8E3E22',
+    WOOD='#A0703E',WOOD2='#6E4A26',GRASS='#B7D08F',GRASS2='#8FB06A',GROUND='#E6DCC8',YARD='#EDE4D2',CITY='#E9DFC9',SEPIA='#B89A72';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 大南門の正面（イメージ）：城臺（石頭的台子＋拱門）寬 60～260、地面 y=170；o.f1、o.f2：一樓、二樓有沒有蓋；o.c：只畫線條（老照片用的顏色）
+function platform(c){var s=c?'fill="none" stroke="'+c+'" stroke-width="2"':'fill="'+STONE+'" stroke="'+STONE2+'" stroke-width="1.6"';
+  var g='<rect x="60" y="104" width="200" height="66" '+s+'/>';
+  if(!c)[118,132,146,160].forEach(function(y){g+='<path d="M60 '+y+'H260" stroke="'+STONE3+'" stroke-width="1"/>'});
+  return g+'<path d="M144 170V140A16 16 0 0 1 176 140V170Z" '+(c?'fill="none" stroke="'+c+'" stroke-width="2"':'fill="#4A3E36"')+'/>'}
+function floor1(c){var s=c?'fill="none" stroke="'+c+'" stroke-width="2"':'',g='';
+  g+='<rect x="92" y="80" width="136" height="24" '+(c?s:'fill="'+WALLW+'" stroke="#B8A88E" stroke-width="1.2"')+'/>';
+  if(!c)[100,124,148,172,196,220].forEach(function(x){g+='<path d="M'+x+' 82V104" stroke="'+ROOF2+'" stroke-width="2.4"/>'});
+  g+='<path d="M70 84Q90 82 100 68H220Q230 82 250 84Q236 80 226 80H94Q84 80 70 84Z" '+(c?s:'fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="1.4"')+'/>';
+  return g}
+function floor2(c){var s=c?'fill="none" stroke="'+c+'" stroke-width="2"':'',g='';
+  g+='<rect x="118" y="50" width="84" height="18" '+(c?s:'fill="'+WALLW+'" stroke="#B8A88E" stroke-width="1.2"')+'/>';
+  if(!c)[126,146,174,194].forEach(function(x){g+='<path d="M'+x+' 52V68" stroke="'+ROOF2+'" stroke-width="2.2"/>'});
+  g+='<path d="M98 54Q114 52 122 36H198Q206 52 222 54Q210 50 202 50H118Q110 50 98 54Z" '+(c?s:'fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="1.4"')+'/>';
+  if(!c)g+='<path d="M126 36H194" stroke="'+ROOF2+'" stroke-width="2.4"/>';
+  return g}
+function gate(o){o=o||{};return platform()+(o.f1===false?'':floor1())+(o.f2===false?'':floor2())}
+function ground(c){return '<rect x="-400" y="170" width="1200" height="60" fill="'+(c||GROUND)+'"/>'}
+var ICON={
+  wall:'<path d="M-11 9V-4H11V9Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-11 2H11M-4 -4V2M4 2V9" stroke="#fff" stroke-width="1.4"/><path d="M-11 -4V-8H-6V-4M-2 -4V-8H3V-4M7 -4V-8H11V-4" fill="none" stroke="#fff" stroke-width="1.6"/>',
+  moon:'<path d="M-10 -8V0A10 10 0 0 0 10 0V-8" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M-12 -8H12" stroke="#fff" stroke-width="2"/><circle cx="-6" cy="6" r="2" fill="#fff"/>',
+  stone:'<rect x="-11" y="-7" width="13" height="6" rx="1" fill="none" stroke="#fff" stroke-width="1.8"/><rect x="-4" y="1" width="15" height="6" rx="1" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M5 -9L9 -4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+  stele:'<path d="M-6 8V-6Q-6 -10 0 -10Q6 -10 6 -6V8Z" fill="none" stroke="#fff" stroke-width="2"/><path d="M-10 9H10" stroke="#fff" stroke-width="2.2"/><path d="M-2 -5V5M2 -5V5" stroke="#fff" stroke-width="1.2"/>',
+  tower:'<path d="M-11 -1Q-6 -2 -5 -6H5Q6 -2 11 -1Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M-7 -6L-4 -10H4L7 -6" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="-8" y="2" width="16" height="7" fill="none" stroke="#fff" stroke-width="1.8"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：今度は上看。上是城内，中間橫的是城壁，大南門在城壁上；城門外面圍一圈半月形的外城（甕城），外門開在旁邊。
+// 「以前」：清の時代，城壁連成一整圈；「いま」：南門公園，城壁只剩一小段，公園裡有碑林（示意）
+var STOPS=[{lv:1,n:'城壁',x:250,y:180,k:'wall'},{lv:2,n:'甕城',x:430,y:250,k:'moon'},{lv:3,n:'門の通路',x:329,y:311,k:'stone'},{lv:4,n:'碑林',x:200,y:330,k:'stele'},{lv:5,n:'門楼',x:400,y:140,k:'tower'}];
+function marker(s){return '<g transform="translate('+s.x+' '+s.y+')"><circle r="19" fill="#DB2E27" stroke="#fff" stroke-width="3"/><g transform="scale(1.2)">'+ICON[s.k]+'</g></g>'}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+GROUND+'"/>';
+  h+='<g id="deco"></g>';
+  // 甕城（半月形的外城）和城門：以前、いま都在
+  h+='<path d="M300 180V240A100 100 0 0 0 500 240V180Z" fill="'+YARD+'"/><path d="M300 180V240A100 100 0 0 0 500 240V180" fill="none" stroke="'+STONE2+'" stroke-width="14" stroke-linejoin="round"/><path d="M300 180V240A100 100 0 0 0 500 240V180" fill="none" stroke="'+STONE+'" stroke-width="9"/>';
+  h+='<g transform="translate(329 311) rotate(45)"><rect x="-14" y="-9" width="28" height="18" fill="#6A5A48"/></g>';
+  h+='<rect x="370" y="166" width="60" height="28" rx="3" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="2.5"/><path d="M376 180H424" stroke="'+ROOF2+'" stroke-width="2"/>';
+  var T=function(t,x,y,sz,c,st){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="'+(st||'#FFF8EC')+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('イメージ図です（実際の縮尺ではありません）',430,420,14,'#6A5A48');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+26)+'" cy="'+(s.y-22)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+26)+'" y="'+(s.y-17.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text>'+T(s.n,s.x,s.y+40,16,'#6C2024')+'</g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function decorate(){
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  function wall(x1,x2){return '<path d="M'+x1+' 180H'+x2+'" stroke="'+TRI2+'" stroke-width="16" stroke-linecap="round"/><path d="M'+x1+' 180H'+x2+'" stroke="'+TRI+'" stroke-width="10" stroke-linecap="round"/>'}
+  // いま：南門公園（樹、草地）、城壁只剩一小段、碑林亭（示意）
+  var q='<rect x="120" y="120" width="680" height="400" rx="40" fill="'+GRASS+'" stroke="'+GRASS2+'" stroke-width="3"/>';
+  [[170,260],[640,320],[180,420],[560,200],[720,200],[740,420],[560,440],[300,470]].forEach(function(p){q+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="20" fill="'+GRASS2+'"/>'});
+  q+=wall(140,300)+'<rect x="164" y="304" width="72" height="46" rx="6" fill="#D8C9AE" stroke="'+WOOD2+'" stroke-width="2.5"/>'+T('南門公園',520,468,18,'#3E5A2A');
+  // 以前：清の時代的府城，城壁連成一整排
+  var p='<rect x="-400" y="-300" width="1600" height="480" fill="'+CITY+'"/>'+wall(-300,300)+wall(500,1100)+T('城内',520,120,18,'#6C2024')+T('城外',570,400,18,'#6A5A48');
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'</g><g id="now">'+q+'</g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[100,20,540,540],kick:'城門ミッション',h:'台湾に一つだけ残る甕城',
+   html:'<p>昔、台南は<b>府城</b>と呼ばれ、まわりの城壁にいくつもの門があったよ。<b><ruby>大南門<rt>だいなんもん</rt></ruby></b>もその一つ。<b>寧南門</b>とも呼ばれ、今は<b>南門公園</b>の中にあるんだ。</p><p>大南門の外には、半月の形の城壁がもう一つあるよ。こうして門を囲んだ所を<b><ruby>甕城<rt>おうじょう</rt></ruby></b>というんだ。台湾に残っているのはここだけだよ。</p><p class="task">公園のボランティアさんと、城壁から甕城、門の通り道、石碑の並ぶ場所へ。最後は門の上を見上げよう。ステージをクリアするたびにスタンプが1つもらえるよ！</p>',
+   after:'<p class="note">地図の右上で<b>清の時代</b>と<b>いま</b>を切り替えてみよう。昔の長く続く城壁と今の南門公園を見比べよう。<br>公園に入れる時間や城壁に上がれる時間は、出かける前に聞いてね。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・城壁',h:'木の柵から三和土の壁へ',era:'past',
+   html:'<p><b>1725年</b>、<b>府城</b>を築く工事が始まったよ。最初は<b>木の柵</b>で囲み、<b>1736年</b>には門を石造りに替えたんだ。</p><p><b>1788年</b>には、城壁を<b><ruby>三和土<rt>たたき</rt></ruby></b>という材料で造るようになったよ。</p><p>市のサイトにある先生の<b>授業用の資料</b>では、カキの殻を焼いた貝灰、糖みつ、もち米の汁を混ぜて三和土を作ったそうだよ。</p><p>ふつうは板で枠を作り、土を1層ずつ入れて、<b>木のきね</b>で何度も打ち固めるよ。</p><p class="note">おうちの方へ：1725年の木柵は自由時報（2025年2月15日）、ウィキペディア「寧南門」、台南400の授業案、1736年の石門は自由時報、中央通信社（2021年2月9日）、ウィキペディアを参照。1788年の三和土への変更はウィキペディア、軽旅行、公共電視（2025年8月）によります。配合は授業案だけで確認。用途をセメント、砂、水の混合物にたとえた説明から、砂とセメントを誤答にしました。木枠で層ごとに固める一般的な工法はウィキペディア「三合土」と英語版「Rammed earth」によります。当時の現場の工法は未確認で、柵や壁の変化、3層、きねの形は例です。</p>',
+   task:'上の五つから正しい材料を三つタップして桶に入れよう。次に木枠の中で盛り上がった所をタップして、1層ずつ平らに打ち固めよう。',game:'mix',stamp:['wall','土の壁'],
+   win:'木の柵が三和土の壁に変わったね！資料に出てきた材料は貝灰、糖みつ、もち米の汁。ふつうは1層ずつ打ち固めるよ。',
+   why:['どうして三和土に替えて、1層ずつたたくの？','「軽旅行」によると、前の土の城壁は台南の春や夏の雨で傷みやすく、1788年に三和土に替えたんだ。三和土を1層ずつ打ち固めると、とても硬くなって水にも強くなるよ。'],
+   q:{t:'三和土の壁はふつうどうやって造る？',o:['一度に全部流し込む','1層ずつ打ち固める','水で洗い流す'],a:1,hint:'木枠の中で何層打ち固めたかな？',
+      e:'正解！<b>1層ずつ</b>打ち固めると丈夫な壁になるよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・甕城',h:'外門はどこに開ける？',
+   html:'<p>門の外を半月形の城壁でもう一度囲んだ所を<b>甕城</b>、または<b>月城</b>というよ。上から見ると内側は四角くて外側は半月形だよ。</p><p>資料によると、<b>大南門</b>の甕城では外門と内門が一直線に並んでいないそうだよ。</p><p class="note">おうちの方へ：内側の長方形、外側の半月形、「月城」の別名は台南400の授業案と中央通信社、半月形は軽旅行と台南旅遊網の英語版でも確認。台湾に唯一残る甕城という説明はウィキペディア、中央通信社、授業案によります。門のずれは授業案と英語版ウィキペディアに記述があり、後者では防御のためとしています。形や外門の位置は例です。現地で確かめてみてください。</p>',
+   task:'まず真下に外門を開けると、外から内門が丸見えだね。資料では大南門の並び方は違うそうだよ。別の丸を選んで外門を開け、内門が外から見えないようにしよう。',game:'moon',stamp:['moon','外門完成'],
+   win:'横に外門を開けたら内門が見えなくなったね。町に入るには道を曲がるよ。',
+   why:['どうして甕城というの？','甕は水やお酒を入れる大きなかめだよ。授業の資料では、敵が外門を通っても、かめのような狭い所に囲まれて守りやすかったそうだよ。半月形だから<b>月城</b>ともいうよ。'],
+   q:{t:'大南門の外門と内門はどう並んでいる？',o:['一直線には並んでいない','一直線に並んでいる','上下に重なる'],a:0,hint:'外門を真下に開けたとき、外から内門が見えたかな？',
+      e:'正解！資料によると二つの門は<b>一直線には並ばず</b>、曲がって町に入るよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・門の通路',h:'東郭門の石で門を直そう',
+   html:'<p>日本統治時代、府城の城壁や門がたくさん取り壊されたよ。大南門もずいぶん古くなり、甕城の門の通路が崩れてしまったんだ。</p><p><b>1927年</b>、大南門の修理が始まったよ。取り壊した<b>東郭門</b>の材料も一部使ったんだ。</p><p class="note">おうちの方へ：日本統治時代の城壁の撤去や門の傷みはウィキペディアと自由時報（2024年4月15日）を参照。大正初期の写真で既に甕城の破損がわかります。1927年7月の修理開始と東郭門の材料の再利用は中央通信社とウィキペディアによります。石の長さやすき間の位置は一例です。</p>',
+   task:'左に<b>東郭門</b>から外した長さの違う石が五つあるよ。石を押さえ、門の同じ長さのすき間まで運んで離そう。3か所を埋めると石が二つ余るよ。',game:'patch',stamp:['stone','城門修理'],
+   win:'3か所とも直った！1927年に大南門を修理して、2年後には隣に公園もできたよ。',
+   why:['そのあと城壁や門はどうなったの？','日本統治時代に町を整えたとき、城壁や門の多くが取り壊されたよ。大南門は少しだけ残ったうちの一つ。<b>1929年</b>に隣に<b>南門公園</b>ができたよ。'],
+   q:{t:'1927年に大南門の修理に使った材料の一部はどこから来た？',o:['海辺で拾った','取り壊した東郭門から','日本から運んだ'],a:1,hint:'左にあった石はどの門から外したかな？',
+      e:'正解！取り壊した<b>東郭門</b>の材料を一部使ったよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・碑林',h:'各地から集まった石碑',
+   html:'<p>公園のあずまやに古い石碑がたくさん並んでいるよ。ここを<b><ruby>碑林<rt>ひりん</rt></ruby></b>というんだ。</p><p>日本統治時代の<b>1935年</b>、台南のあちこちから古い石碑をここに集めたよ。今では<b>60基以上</b>あるんだ。</p><p class="note">おうちの方へ：1935年に石碑を集めたことは公共電視（2024年2月1日）、ウィキペディア、軽旅行を参照。公共電視は62基、Spectral Codexは63基としているので、ここでは60基以上としました。古い石碑に触れたり登ったりしないようお伝えください。運び方、道、車はゲーム用です。</p>',
+   task:'台南各地の石碑を1台ずつ車で南門公園の碑林へ運ぶよ。車は自分で走るから、分かれ道に着く前に道しるべをタップして矢印を碑林に向けよう。3基とも届けてね。',game:'stele',stamp:['stele','石碑を集めた'],
+   win:'石碑が3基とも着いた！1935年に台南の各地から古い石碑を集めたよ。今は60基以上あるね。',
+   why:['なぜ古い石碑には触らないの？','とても古い石碑だよ。手の汗や油で石が汚れると、刻んだ文字が読みにくくなることがあるよ。見るだけにして、登らないでね。'],
+   q:{t:'今、南門の碑林には古い石碑がどれくらいある？',o:['たった3基','1,000基以上','60基以上'],a:2,hint:'お話の2段落目を見てみよう。',
+      e:'正解！今の碑林には<b>60基以上</b>の古い石碑があるよ。'}},
+  {cam:[0,0,420,316],kick:'ステージ5・門楼',h:'門楼を建て直そう',
+   html:'<p>門の上に建つ建物を<b><ruby>門楼<rt>もんろう</rt></ruby></b>というよ。大南門の門楼は2階建てだよ。</p><p><b>1963年</b>の台風で古い門楼が倒れてしまったよ。十数年たって、みんながもとの姿に建て直したんだ。</p><p class="note">おうちの方へ：2階建ての門楼はウィキペディア、軽旅行、授業案を参照。1963年の暴風雨での倒壊は中央通信社も伝えています。もとの姿への再建はウィキペディアでは1975年着工、1977年再建、授業案では1977年、中央通信社では1975年と違いがあるので、十数年後としました。古い写真と各階の三つの候補はゲーム用に描いたものです。</p>',
+   task:'門を長押しして古い写真で門楼の姿を見よう。指を離したら、右の三つから同じ形をタップしてね。屋根と軒を見比べて、1階、2階の順に建てよう。',game:'rebuild',stamp:['tower','楼閣を再建'],
+   win:'2階建ての門楼がもとの姿に戻ったね！',
+   why:['大南門は今、どんな史跡なの？','<b>2023年</b>、大南門と府城に残るほかの門や城壁が一緒に<b><ruby>国定史跡<rt>こくていしせき</rt></ruby></b>になったよ。国が大切に守ると決めた史跡だよ。'],
+   q:{t:'門楼が倒れたあと、みんなはどうした？',o:['もとの姿に建て直した','高いビルを建てた','そのままにする'],a:0,hint:'古い写真を見ながら、どんな形に建て直したかな？',
+      e:'正解！<b>門楼</b>をもとの姿に建て直したよ。'}},
+  {cam:[100,20,540,540],kick:'ミッションクリア',h:'大南門の300年',
+   html:'<p>三和土を作って1層ずつ打ち固め、木の柵を城壁に替えたね。甕城の横に外門を開け、東郭門の石で門を直し、各地の古い石碑を碑林に集めたよ。最後は古い写真を見て2階建ての門楼を再建。今度南門公園で半月形の甕城を探して、曲がった道を歩いてみよう。</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6EFF2',W_PAPER='#F4ECD8',W_GRASS='#E4EDD5';
+function wGate(o){return '<g transform="translate(-112 -78) scale(.7)">'+ground()+gate(o)+'</g>'}
+function wMoon(){return '<rect x="-80" y="-60" width="160" height="30" fill="'+CITY+'"/><path d="M-50 -30V0A50 50 0 0 0 50 0V-30Z" fill="'+YARD+'" stroke="'+STONE2+'" stroke-width="8" stroke-linejoin="round"/><path d="M-80 -30H80" stroke="'+STONE2+'" stroke-width="8"/><rect x="-12" y="-36" width="24" height="12" fill="'+ROOF+'"/><rect x="38" y="20" width="18" height="10" fill="#6A5A48" transform="rotate(-45 47 25)"/>'}
+function wStele(x,top){return '<g transform="translate('+x+' 0)"><path d="M-14 40V'+(top==='r'?'-30Q-14 -42 0 -42Q14 -42 14 -30':'-40H14')+'V40Z" fill="#B8B0A2" stroke="#6E665C" stroke-width="2"/><path d="M-5 -26V30M5 -26V30" stroke="#6E665C" stroke-width="2" stroke-dasharray="4 3"/></g>'}
+var WORDS={
+  '府城':['台南の昔の名前。清の時代の1725年から町を囲む壁や門を造り始めたよ。','<circle r="48" fill="'+CITY+'" stroke="'+TRI2+'" stroke-width="7"/><rect x="-8" y="40" width="16" height="12" fill="'+ROOF+'"/><rect x="-8" y="-52" width="16" height="12" fill="'+ROOF+'"/><rect x="40" y="-8" width="12" height="16" fill="'+ROOF+'"/>',W_PAPER],
+  '大南門':['府城の門の一つ。今は南門公園にあり、台湾で唯一、甕城が残る門だよ。',wGate(),W_SKY],
+  '寧南門':['大南門の別の名前。門の上に「寧南門」の3文字が刻まれているよ。',wGate(),W_SKY],
+  '南門公園':['1929年に大南門の隣にできた公園。','<circle r="46" fill="'+GRASS+'" stroke="'+GRASS2+'" stroke-width="3"/><circle cx="-18" cy="-10" r="11" fill="'+GRASS2+'"/><circle cx="16" cy="-16" r="11" fill="'+GRASS2+'"/><circle cx="4" cy="18" r="11" fill="'+GRASS2+'"/>',W_GRASS],
+  '甕城':['城門の外にもう一つ壁を造って囲んだ所。台湾では大南門に半月形の甕城が一つだけ残っているよ。',wMoon(),W_PAPER],
+  '月城':['甕城の別の名前。大南門では外側が半月形だから月城というよ。',wMoon()+'<path d="M64 -50A14 14 0 1 0 74 -26A11 11 0 1 1 64 -50Z" fill="#E8C766"/>',W_PAPER],
+  '木の柵':['木を並べて造る囲い。1725年、府城は最初に木の柵で囲まれたよ。','<rect x="-80" y="40" width="160" height="12" fill="'+GROUND+'"/>'+[-60,-40,-20,0,20,40,60].map(function(x){return '<path d="M'+(x-7)+' 42V-28L'+x+' -40L'+(x+7)+' -28V42Z" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="2"/>'}).join('')+'<path d="M-72 -6H72M-72 22H72" stroke="'+WOOD2+'" stroke-width="4"/>',W_PAPER],
+  '木のきね':['土の壁を造るときに何度もたたいて固める長い木の棒。','<rect x="-70" y="22" width="140" height="22" fill="'+TRI+'" stroke="'+TRI2+'" stroke-width="2"/><rect x="-5" y="-52" width="10" height="58" rx="3" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="2"/><rect x="-18" y="4" width="36" height="18" rx="5" fill="'+WOOD2+'"/><path d="M-30 14l-10 -6M30 14l10 -6" stroke="#8A7A70" stroke-width="3" stroke-linecap="round"/>',W_PAPER],
+  '三和土':['1788年から府城の城壁に使った材料。授業の資料によると貝灰、糖みつ、もち米の汁を混ぜて作ったよ。','<rect x="-70" y="-40" width="140" height="80" rx="4" fill="'+TRI+'" stroke="'+TRI2+'" stroke-width="3"/>'+[[-40,-20],[10,-26],[44,-6],[-20,14],[30,24],[-50,26]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#FFFFFF"/><circle cx="'+(p[0]+12)+'" cy="'+(p[1]+6)+'" r="2.5" fill="#C9A86A"/>'}).join(''),W_PAPER],
+  '東郭門':['取り壊された府城の門。1927年に大南門を直すとき、材料の一部を再利用したよ。','<rect x="-60" y="-20" width="120" height="56" fill="'+STONE+'" stroke="'+STONE2+'" stroke-width="2.5" stroke-dasharray="7 5"/><path d="M-14 36V8A14 14 0 0 1 14 8V36" fill="none" stroke="'+STONE2+'" stroke-width="2.5" stroke-dasharray="5 4"/><rect x="-50" y="40" width="30" height="10" fill="'+STONE+'" stroke="'+STONE2+'"/><rect x="10" y="40" width="40" height="10" fill="'+STONE+'" stroke="'+STONE2+'"/>',W_SKY],
+  '碑林':['石碑がたくさん並ぶ所。1935年、台南の各地から南門公園に集めたよ。今は60基以上あるよ。',wStele(-40,'r')+wStele(0,'f')+wStele(40,'r')+'<rect x="-70" y="40" width="140" height="8" fill="'+STONE2+'"/>',W_PAPER],
+  '門楼':['城門の上に建つ建物。大南門の門楼は2階建てだよ。',wGate(),W_SKY],
+  '国定史跡':['国が大切に守ると決めた史跡。大南門は2023年に府城のほかの門や城壁と一緒に選ばれたよ。',wGate(),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["大南門（南門公園）","台南 大南門"]],"4":[["南門公園の碑林","南門公園 碑林"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+// 點：找離手指最近、而且在 r 裡面的
+function nearest(list,p,r){var b=null,bd=r;list.forEach(function(o){var d=dist(o,p);if(d<=bd){bd=d;b=o}});return b}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-danammen';
+var NOTE='おうちの方へ：大南門（寧南門）は台南市中西区の南門公園内にあります。2023年1月に他の門や城壁と合わせて、国定史跡<b>台湾府城城門および城壁遺構</b>になりました。公園と門楼の開放時間は事前にご確認ください。碑林の石碑には触れたり登ったりしないでください。<br>出典：中央社（2021年2月9日）、ウィキペディアの寧南門と大南門の項目、台南400の授業案、軽旅行「南門公園」、自由時報（2024・2025年）、公共テレビ（2024・2025年）、Spectral Codexの南門公園の石碑紹介。三和土の配合は授業案だけに基づきます。二つの門が一直線に並ばないという記述は2件あり、現地でもご確認ください。門楼の再建年は1975年と1977年、石碑の数は62基と63基の説があります。配置、石材、石碑、古い写真はゲーム用のイメージです。地図は実際の縮尺とは異なるイメージです。';
+
+
+var GAMES={
+  start:function(area){
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'" role="img" aria-label="大南門の正面（イメージ）">'+ground(GRASS)+gate()+
+      '<text x="160" y="24" font-size="17" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="'+SKY+'" stroke-width="4" paint-order="stroke">台南 大南門</text>'+
+      '<text x="160" y="186" font-size="13" font-weight="700" fill="#3E5A2A" text-anchor="middle">今の南門公園</text></svg>';
+    setScene(s);
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：上五樣東西，點對的三樣倒進桶子（セメント、砂倒不進去）；
+     再把三和土倒進木板框，一層一層用木のきね打結實：點鬆土高起來的地方，高的要多打幾下，打平到虛線才倒下一層（三層，示意）；
+     三層都打好，木の柵就一段一段土の壁 */
+  mix:function(area,i,l){
+    var I=[{k:'su',n:'糖みつ',x:40,c:'#B86A2A'},{k:'ce',n:'セメント',x:100},{k:'oy',n:'貝灰',x:160,c:'#ECEAE4'},{k:'sa',n:'砂',x:220},{k:'ri',n:'もち米',x:280,c:'#F8F3E2'}];
+    I.forEach(function(o){o.y=58});
+    var phase='pick',got=0,done=false,cv=0;
+    // 打結實：6 格，每格高出虛線 1～3 下；一層 22 高，共 3 層
+    var NL=3,LH=22,STEP=8,COL=[85,115,145,175,205,235],layer=0,hi=[],ram=null,ramT=0,hits=0;
+    var HSET=[[2,1,3,1,2,3],[3,2,1,2,1,3],[1,3,2,3,2,1]];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'">'+ground()+'<g id="bg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bg=svg.querySelector('#bg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function jar(o){var g='';
+      if(o.k==='ce')g+='<path d="M'+(o.x-17)+' '+(o.y-16)+'H'+(o.x+17)+'L'+(o.x+19)+' '+(o.y+18)+'H'+(o.x-19)+'Z" fill="#A4A4A0" stroke="#6A6A66" stroke-width="1.6"/><path d="M'+(o.x-12)+' '+(o.y-6)+'H'+(o.x+12)+'" stroke="#6A6A66" stroke-width="1.4"/>';
+      else if(o.k==='sa'){g+='<path d="M'+(o.x-18)+' '+(o.y+18)+'Q'+(o.x-20)+' '+(o.y-4)+' '+(o.x-10)+' '+(o.y-14)+'L'+(o.x-4)+' '+(o.y-20)+'H'+(o.x+4)+'L'+(o.x+10)+' '+(o.y-14)+'Q'+(o.x+20)+' '+(o.y-4)+' '+(o.x+18)+' '+(o.y+18)+'Z" fill="#E2CD98" stroke="#9A8452" stroke-width="1.6"/>';
+        [[-8,2],[4,-4],[8,8],[-2,10],[-10,12]].forEach(function(d){g+='<circle cx="'+(o.x+d[0])+'" cy="'+(o.y+d[1])+'" r="1.6" fill="#9A8452"/>'})}
+      else g+='<path d="M'+(o.x-9)+' '+(o.y-20)+'H'+(o.x+9)+'V'+(o.y-14)+'Q'+(o.x+19)+' '+(o.y-10)+' '+(o.x+18)+' '+(o.y+4)+'Q'+(o.x+16)+' '+(o.y+18)+' '+o.x+' '+(o.y+18)+'Q'+(o.x-16)+' '+(o.y+18)+' '+(o.x-18)+' '+(o.y+4)+'Q'+(o.x-19)+' '+(o.y-10)+' '+(o.x-9)+' '+(o.y-14)+'Z" fill="'+o.c+'" stroke="#8A6A3A" stroke-width="1.6"/>';
+      return '<g opacity="'+(o.used?.3:1)+'">'+g+'</g><text x="'+o.x+'" y="'+(o.y+38)+'" font-size="15" font-weight="700" fill="#5A4E48" text-anchor="middle">'+o.n+'</text>'}
+    function bucket(x,y,lv){return '<path d="M'+(x-24)+' '+(y-18)+'H'+(x+24)+'L'+(x+19)+' '+(y+20)+'H'+(x-19)+'Z" fill="#8E857A" stroke="#5A544C" stroke-width="1.8"/>'+(lv>0?'<path d="M'+(x-22)+' '+f1(y-16+ (3-lv)*4)+'H'+(x+22)+'L'+(x+21)+' '+f1(y-10+(3-lv)*4)+'H'+(x-21)+'Z" fill="'+TRI+'"/>':'')}
+    // 打好的三和土（一層一層的，看得到分層線）
+    function packed(n){var g='';for(var k=0;k<n;k++){var y=170-LH*(k+1);g+='<rect x="70" y="'+y+'" width="180" height="'+LH+'" fill="'+TRI+'" stroke="'+TRI2+'" stroke-width="1.2"/>';
+        [[86,8],[132,14],[178,6],[222,12]].forEach(function(d){g+='<circle cx="'+(d[0]+k*9)+'" cy="'+(y+d[1])+'" r="1.8" fill="#fff"/>'})}return g}
+    function drawRam(){var top=170-LH*(layer+1),g='';
+      // 鬆土：每格的頂，越高要打越多下
+      var d='M70 '+top;COL.forEach(function(x,j){var y=top-hi[j]*STEP;d+='L'+(x-15)+' '+y+'Q'+x+' '+(y-(hi[j]?4:0))+' '+(x+15)+' '+y});d+='L250 '+top+'Z';
+      g+='<path d="'+d+'" fill="#E6D3A8" stroke="#9A8452" stroke-width="1.6"/>';
+      COL.forEach(function(x,j){if(hi[j])for(var n=0;n<hi[j]*2;n++)g+='<circle cx="'+(x-8+(n%3)*8)+'" cy="'+f1(top-3-Math.floor(n/3)*6)+'" r="1.6" fill="'+TRI2+'"/>'});
+      g+='<path d="M70 '+top+'H250" stroke="#BD9558" stroke-width="2.4" stroke-dasharray="6 4"/>';
+      // 兩邊的木板框（示意：前面那片拿掉，看得到裡面）
+      var ft=top-26;
+      g+='<rect x="58" y="'+ft+'" width="12" height="'+(170-ft)+'" rx="2" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="1.4"/><rect x="250" y="'+ft+'" width="12" height="'+(170-ft)+'" rx="2" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="1.4"/>';
+      // 木のきね：還沒點的時候停在中間上；點了就移到那一格，打下去再抬起來
+      var rx=ram?ram.x:160,down=ram&&ramT>0,ry=ram?(top-hi[ram.j]*STEP-(down?0:14)):(top-3*STEP-12);
+      g+='<rect x="'+(rx-3)+'" y="4" width="6" height="'+f1(ry-14)+'" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="1"/><rect x="'+(rx-11)+'" y="'+f1(ry-14)+'" width="22" height="14" rx="4" fill="'+WOOD2+'"/>';
+      if(down)g+='<path d="M'+(rx-18)+' '+f1(ry-4)+'l-6 -4M'+(rx+18)+' '+f1(ry-4)+'l6 -4" stroke="#8A7A70" stroke-width="2" stroke-linecap="round"/>';
+      g+='<text x="160" y="184" font-size="13" font-weight="700" fill="#6E4A26" text-anchor="middle">'+(layer+1)+'層目／全'+NL+'層</text>';
+      return g}
+    function draw(){var h='';
+      if(phase==='pick'||phase==='mix'){I.forEach(function(o){h+=jar(o)});h+=bucket(160,150,got);bar.style.width=(got/3*35)+'%'}
+      else if(phase==='ram'){h+=packed(layer)+drawRam();var tot=0;HSET.forEach(function(a){a.forEach(function(v){tot+=v})});bar.style.width=(35+hits/tot*50)+'%'}
+      else{
+        var edge=66+cv*230;
+        for(var x=72;x<=290;x+=13)if(x-6>=edge)h+='<path d="M'+(x-5)+' 162V84L'+x+' 76L'+(x+5)+' 84V162Z" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="1.2"/>';
+        if(cv>0){h+='<rect x="66" y="84" width="'+f1(cv*230)+'" height="78" fill="'+TRI+'" stroke="'+TRI2+'" stroke-width="1.4"/>';
+          [110,136].forEach(function(y){h+='<path d="M66 '+y+'H'+f1(Math.min(296,edge))+'" stroke="'+TRI2+'" stroke-width="1" opacity=".7"/>'});
+          [[84,104],[120,140],[150,110],[186,146],[214,100],[250,132],[276,112]].forEach(function(d){if(d[0]<edge)h+='<circle cx="'+d[0]+'" cy="'+d[1]+'" r="2" fill="#fff"/><circle cx="'+(d[0]+10)+'" cy="'+(d[1]+8)+'" r="2" fill="#C9A86A"/>'})}
+        h+='<text x="182" y="62" font-size="13" font-weight="700" fill="#6E4A26" text-anchor="middle" stroke="'+SKY+'" stroke-width="4" paint-order="stroke">柵から土の壁へ</text>';
+        bar.style.width=(done?100:85+cv*13)+'%'}
+      bg.innerHTML=h}
+    draw();
+    function build(){phase='wall';svg.setAttribute('viewBox','0 0 320 190');draw();
+      if(reduce){cv=1;draw();done=true;lvDone(area,i,l,msg,'3層固めた！柵の代わりに丈夫な壁ができたよ。');return}
+      anim(function(dt){cv=Math.min(1,cv+dt*.6);draw();if(cv>=1){done=true;draw();lvDone(area,i,l,msg,'3層固めた！柵の代わりに丈夫な壁ができたよ。');return false}})}
+    function newLayer(){hi=HSET[layer].slice();ram=null;draw()}
+    // 打結實的時候放大木板框（地面那條還是整排寬）
+    function startRam(){phase='ram';layer=0;svg.setAttribute('viewBox','50 56 220 132');newLayer();
+      say(msg,'土がふわふわだね。高い所をタップして<b>木のきね</b>で点線まで固めよう。');
+      later(function(){if(phase==='ram'&&hits===0)say(msg,'盛り上がった土をタップするときねが下りるよ。')},9000)}
+    var busy=false;
+    function hit(j){if(busy)return;
+      if(!hi[j]){ram={x:COL[j],j:j};ramT=0;draw();say(msg,'もう点線の高さだね。もっと高い所を試そう。',1);return}
+      busy=true;ram={x:COL[j],j:j};ramT=1;draw();
+      wait(function(){hi[j]--;hits++;ramT=0;draw();busy=false;
+        var left=hi.reduce(function(a,b){return a+b},0);
+        if(left>0){if(!hi[j])say(msg,'平らだね！まだ高い所が '+hi.filter(function(v){return v}).length+' か所あるよ。');return}
+        layer++;
+        if(layer<NL){say(msg,''+layer+'層目が固まったね！木枠を上げて次の層を入れよう。');busy=true;wait(function(){busy=false;newLayer()},700);return}
+        phase='done';say(msg,'3層とも固まったね！木枠を外そう。');wait(build,900)},160)}
+    function pour(o){o.used=true;got++;draw();
+      if(got<3){say(msg,'入れたよ！あと '+(3-got)+' 種類。');return}
+      phase='mix';say(msg,'三つとも入った！混ぜれば三和土の完成だよ。');
+      wait(startRam,1200)}
+    function pick(p){var o=nearest(I.filter(function(x){return !x.used}),p,30);
+      if(!o){say(msg,'上のびんや袋をタップしよう。',1);return}
+      if(o.k==='ce'){say(msg,'教材によるとセメントは使わないよ。ほかの三つを探そう。',1);return}
+      if(o.k==='sa'){say(msg,'教材ではセメントと砂と水を混ぜたものに似た使い方だけど、砂は入れないよ。',1);return}
+      pour(o)}
+    function tapRam(p){if(p.y<40||p.y>182||p.x<52||p.x>268){say(msg,'木枠の中で土の高い所をタップしよう。',1);return}
+      var b=-1,bd=99;COL.forEach(function(x,j){var d=Math.abs(x-p.x);if(d<bd){bd=d;b=j}});hit(b)}
+    drag(svg,function(t,p){if(done||t!=='down')return;if(phase==='pick')pick(p);else if(phase==='ram')tapRam(p)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで土を混ぜて固める手順を一つ進める。');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      if(phase==='pick'){var o=I.filter(function(x){return !x.used&&x.k!=='ce'&&x.k!=='sa'})[0];if(o)pour(o)}
+      else if(phase==='ram'){var j=hi.findIndex(function(v){return v>0});if(j>=0)hit(j)}}});
+    later(function(){if(phase==='pick'&&got===0)say(msg,'上の五つから貝灰、糖みつ、もち米の汁を選んで桶に入れよう。')},9000);
+  },
+  /* 第 2 關：在半月形城壁上點一個圈圈開外門，看今度は外面直直看進去能不能看到内門（有資料說兩道門不在同一直線上），再看人彎著走進城 */
+  moon:function(area,i,l){
+    var C={x:160,y:90},done=false,open=null,walk=-1,tok=0;
+    var SP=[{x:70,y:70,d:{x:1,y:0}},{x:96.4,y:143.7},{x:160,y:166,d:{x:0,y:-1}},{x:223.6,y:143.7},{x:250,y:70,d:{x:-1,y:0}}];
+    SP.forEach(function(s){if(!s.d){var dx=C.x-s.x,dy=C.y-s.y,m=Math.hypot(dx,dy);s.d={x:dx/m,y:dy/m}}});
+    var U='M70 40V90A90 76 0 0 0 250 90V40';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+GRASS+'"><rect x="-400" y="-200" width="1200" height="240" fill="'+CITY+'"/>'+
+      '<text x="74" y="24" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">城内</text>'+
+      '<path d="'+U+'Z" fill="'+YARD+'"/><g id="ln"></g><path d="M-40 40H360" stroke="'+STONE2+'" stroke-width="10"/><path d="'+U+'" fill="none" stroke="'+STONE2+'" stroke-width="10" stroke-linejoin="round"/>'+
+      '<rect x="144" y="31" width="32" height="18" rx="2" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="1.6"/><text x="160" y="26" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">内門</text><g id="og"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ln=svg.querySelector('#ln'),og=svg.querySelector('#og');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    // 眼睛在外門外面一點點；正下面的外門離畫面底很近，眼睛放近一點才看得到
+    function sight(sp){var od=sp===SP[2]?18:34,o={x:sp.x-sp.d.x*od,y:sp.y-sp.d.y*od},e,gateHit=false;
+      if(sp.d.y<-0.01){var t=(sp.y-44)/(-sp.d.y);e={x:sp.x+sp.d.x*t,y:44};gateHit=Math.abs(e.x-160)<16}
+      else e={x:sp.d.x>0?75:245,y:sp.y};
+      return {o:o,e:e,hit:gateHit}}
+    var PATH=null;
+    function draw(){var h='',g='';
+      if(open){var v=sight(open);
+        h+='<path d="M'+f1(v.o.x)+' '+f1(v.o.y)+'L'+f1(v.e.x)+' '+f1(v.e.y)+'" stroke="'+(v.hit?'#DB2E27':'#BD9558')+'" stroke-width="3" stroke-dasharray="6 4"/>';
+        if(!v.hit)h+='<path d="M'+f1(v.e.x)+' '+f1(v.e.y)+'m-6 -6l12 12m0 -12l-12 12" stroke="#8A7A70" stroke-width="2.4"/>'}
+      if(PATH&&walk>=0)h+='<path d="M'+PATH.map(function(q){return f1(q.x)+' '+f1(q.y)}).join('L')+'" fill="none" stroke="#3F6B2E" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>';
+      ln.innerHTML=h;
+      SP.forEach(function(sp){if(sp===open)g+='<g transform="translate('+f1(sp.x)+' '+f1(sp.y)+') rotate('+f1(Math.atan2(sp.d.y,sp.d.x)*180/Math.PI+90)+')"><rect x="-13" y="-7" width="26" height="14" fill="#6A5A48"/></g>';
+        else if(!done&&walk<0)g+='<circle cx="'+f1(sp.x)+'" cy="'+f1(sp.y)+'" r="13" fill="#fff" fill-opacity=".55" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>'});
+      if(open&&walk<0){var w=sight(open).o;g+='<g transform="translate('+f1(w.x)+' '+f1(w.y)+')"><ellipse rx="10" ry="6.5" fill="#fff" stroke="#5A4E48" stroke-width="1.6"/><circle r="3.2" fill="#2A2020"/></g>'}
+      if(walk>=0&&PATH){[0,.08,.16].forEach(function(lag){var q=along(PATH,Math.max(0,walk-lag));g+='<circle cx="'+f1(q.x)+'" cy="'+f1(q.y)+'" r="6" fill="#DB2E27" stroke="#fff" stroke-width="2"/>'})}
+      og.innerHTML=g;bar.style.width=(done?100:walk>=0?40+walk*50:open?25:0)+'%'}
+    function along(P,t){var L=[],tot=0;for(var k=1;k<P.length;k++){var d=dist(P[k-1],P[k]);L.push(d);tot+=d}var x=t*tot;
+      for(k=1;k<P.length;k++){if(x<=L[k-1]){var r=L[k-1]?x/L[k-1]:0;return {x:P[k-1].x+(P[k].x-P[k-1].x)*r,y:P[k-1].y+(P[k].y-P[k-1].y)*r}}x-=L[k-1]}return P[P.length-1]}
+    // 開錯的外門留 1 秒就收起來；這段時間其他圈圈還在，可以直接點別的
+    function closeLater(ms){var k=++tok;wait(function(){if(k===tok&&walk<0&&!done){open=null;draw()}},ms)}
+    // 一進關先示範：外門開在正下面，今度は外面一眼就看到内門
+    open=SP[2];draw();
+    say(msg,'下に外門があると内門が見えてまっすぐ入れるね。資料では大南門は違う形だったそうだよ。');
+    (function(){var k=++tok;wait(function(){if(k===tok&&walk<0){open=null;draw();say(msg,'内門が見えないように別の丸で外門を開けよう。')}},2600)})();
+    function choose(sp){if(done||walk>=0)return;open=sp;var v=sight(sp);draw();
+      if(v.hit){say(msg,'内門が見えてまっすぐ入れるね。資料では違う形だったそうだよ。ほかの場所にしよう。',1);closeLater(1000);return}
+      tok++;say(msg,'外からは壁だけ見えるね！どうやって内門へ行くのかな？');
+      var mid={x:sp.x+sp.d.x*34,y:sp.y+sp.d.y*34};PATH=[{x:sp.x-sp.d.x*24,y:sp.y-sp.d.y*24},sp,mid,{x:160,y:100},{x:160,y:46}];walk=0;draw();
+      anim(function(dt){walk=Math.min(1.16,walk+dt*.45);draw();if(walk>=1.16){done=true;draw();lvDone(area,i,l,msg,'甕城の中で曲がってから内門に着くね。');return false}})}
+    drag(svg,function(t,p){if(t!=='down'||done||walk>=0)return;var sp=nearest(SP.filter(function(x){return x!==open}),p,26);
+      if(!sp){if(open&&dist(open,p)<26)return;say(msg,'半月形の壁の赤い丸をタップしよう。',1);return}choose(sp)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで横に外門を開ける。');
+    svg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(SP[1])}});
+  },
+
+  /* 第 3 關：東郭門外した石長短不一樣（有兩塊用不到），按住一塊拖到城門上長短一樣的缺口；長短不對放不進去 */
+  patch:function(area,i,l){
+    var G=[{x:163,y:70,w:54},{x:259,y:98,w:26},{x:156,y:154,w:40}],
+      S=[{w:40,hx:62,hy:66},{w:64,hx:62,hy:92},{w:26,hx:62,hy:118},{w:34,hx:62,hy:144},{w:54,hx:62,hy:170}],hold=null,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'">'+ground()+
+      '<rect x="120" y="56" width="180" height="114" fill="'+STONE+'" stroke="'+STONE2+'" stroke-width="1.6"/>'+[84,112,140].map(function(y){return '<path d="M120 '+y+'H300" stroke="'+STONE3+'" stroke-width="1.2"/>'}).join('')+
+      '<path d="M186 170V138A24 24 0 0 1 234 138V170Z" fill="#4A3E36"/>'+
+      '<text x="210" y="46" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle">大南門</text>'+
+      '<text x="62" y="30" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">東郭門</text><text x="62" y="46" font-size="13" font-weight="700" fill="#5A4E48" text-anchor="middle">外した石</text>'+
+      '<g id="gg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),gg=svg.querySelector('#gg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function stone(x,y,w,c){return '<rect x="'+f1(x-w/2)+'" y="'+f1(y-9)+'" width="'+w+'" height="18" rx="2" fill="'+(c||'#C2B8A6')+'" stroke="'+STONE2+'" stroke-width="1.6"/><path d="M'+f1(x-w/2+4)+' '+f1(y-4)+'H'+f1(x-w/2+12)+'" stroke="#E2DACB" stroke-width="2"/>'}
+    function draw(){var h='';
+      G.forEach(function(g){h+=g.s?stone(g.x,g.y,g.w,'#C2B8A6'):'<rect x="'+(g.x-g.w/2)+'" y="'+(g.y-10)+'" width="'+g.w+'" height="20" fill="#5A4E48" stroke="#DB2E27" stroke-width="1.6" stroke-dasharray="4 3"/>'});
+      S.forEach(function(st){if(st.on||(hold&&hold.s===st))return;h+=stone(st.hx,st.hy,st.w,st.no?'#DCD6CC':null)});
+      if(hold)h+=stone(hold.x,hold.y,hold.s.w,'#D6CCBA');
+      gg.innerHTML=h;bar.style.width=(done?100:G.filter(function(g){return g.s}).length/3*90)+'%'}
+    draw();
+    function put(st,g){st.on=true;g.s=st;hold=null;draw();var n=G.filter(function(x){return x.s}).length;
+      if(n===3){done=true;draw();lvDone(area,i,l,msg,'三つともぴったり！残りの二つは長さが違うから使わないよ。');return}
+      say(msg,'ぴったり！あと '+(3-n)+' か所。')}
+    function pickStone(p){var b=null,bd=1e9;S.forEach(function(st){if(st.on)return;var dx=Math.max(0,Math.abs(p.x-st.hx)-st.w/2),dy=Math.abs(p.y-st.hy),d=Math.hypot(dx,dy);if(d<16&&d<bd){bd=d;b=st}});return b}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var st=pickStone(p);if(!st){say(msg,'左の石を門のすき間へ運ぼう。',1);return}hold={s:st,x:p.x,y:p.y-20};draw();return}
+      if(t==='move'&&hold){hold.x=clamp(p.x,10,310);hold.y=clamp(p.y-20,10,180);draw();return}
+      if(t==='up'&&hold){var g=nearest(G.filter(function(x){return !x.s}),{x:hold.x,y:hold.y},30),st=hold.s;
+        if(!g){hold=null;draw();say(msg,'すき間に合わせてから離そう。',1);return}
+        if(g.w===st.w){put(st,g);return}
+        hold=null;
+        // 每個缺口都試不合的石頭，變淡一點提醒（還是可以再拿）
+        if(!G.some(function(x){return !x.s&&x.w===st.w}))st.no=true;
+        draw();say(msg,(st.w>g.w?'長すぎて入らないね。':'短すぎてすき間ができるよ。')+'同じ長さを探そう。使わない石もあるよ。',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで門の次のすき間を埋める。');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      var g=G.filter(function(x){return !x.s})[0];if(g)put(S.filter(function(x){return !x.on&&x.w===g.w})[0],g)}});
+    later(function(){if(!G.some(function(g){return g.s}))say(msg,'石とすき間の長さを比べよう。左の五つのうち三つだけ合うよ。')},9000);
+  },
+
+  /* 第 4 關：古碑今度は臺南各地一台車一台車運來；車子自己走，快到岔路前點路牌換方向，讓車開到碑林（開錯會走到死路再回頭） */
+  stele:function(area,i,l){
+    var P0={x:160,y:146};
+    var R=[{n:'左',s:{x:36,y:64},f:{x:92,y:96},ok:[{x:128,y:138},P0],bad:{x:58,y:152},top:'r'},
+           {n:'右',s:{x:284,y:64},f:{x:228,y:96},ok:[{x:192,y:138},P0],bad:{x:262,y:152},top:'p'},
+           {n:'上',s:{x:160,y:22},f:{x:160,y:76},ok:[P0],bad:{x:222,y:50},top:'f'}];
+    R.forEach(function(r){r.sign=0;r.okDir=dirOf(r.f,r.ok[0]);r.badDir=dirOf(r.f,r.bad)});  // sign 0＝指向死路、1＝指向碑林
+    function dirOf(a,b){var dx=b.x-a.x,dy=b.y-a.y,m=Math.hypot(dx,dy);return {x:dx/m,y:dy/m}}
+    var got=0,done=false,cur=-1,car=null,SPD=30;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+GRASS+'"><g id="rd"></g>'+
+      '<path d="M116 136L132 122H188L204 136Z" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="1.6"/><path d="M124 136V172M196 136V172" stroke="'+WOOD2+'" stroke-width="4"/>'+
+      '<rect x="120" y="170" width="80" height="6" rx="2" fill="'+STONE2+'"/>'+
+      '<text x="160" y="133" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">碑林</text><g id="sg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rd=svg.querySelector('#rd'),sg=svg.querySelector('#sg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function line(pts,w,c){return '<path d="M'+pts.map(function(q){return f1(q.x)+' '+f1(q.y)}).join('L')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'}
+    (function(){var h='';R.forEach(function(r){[[r.s,r.f].concat(r.ok),[r.f,r.bad]].forEach(function(p){h+=line(p,14,'#D9C9A6')+line(p,9,'#EFE4CC')})});
+      R.forEach(function(r){var b=r.bad;h+='<g transform="translate('+b.x+' '+b.y+')"><rect x="-13" y="-5" width="26" height="10" rx="2" fill="#fff" stroke="#DB2E27" stroke-width="1.6"/><path d="M-7 -5L-1 5M1 -5L7 5" stroke="#DB2E27" stroke-width="2.4"/></g>'});
+      R.forEach(function(r){h+='<g transform="translate('+r.s.x+' '+r.s.y+')"><circle r="12" fill="#fff" stroke="#BD9558" stroke-width="2"/><path d="M-4 7V-3Q-4 -7 0 -7Q4 -7 4 -3V7Z" fill="#B8B0A2" stroke="#6E665C" stroke-width="1.2"/></g>'});
+      rd.innerHTML=h})();
+    function stele(bx,top){var x=bx-8,t=top==='r'?'M'+x+' 168V146Q'+x+' 140 '+bx+' 140Q'+(bx+8)+' 140 '+(bx+8)+' 146V168Z':top==='p'?'M'+x+' 168V146L'+bx+' 139L'+(bx+8)+' 146V168Z':'M'+x+' 168V140H'+(bx+8)+'V168Z';
+      return '<path d="'+t+'" fill="#B8B0A2" stroke="#6E665C" stroke-width="1.4"/><path d="M'+(bx-2.5)+' 147V164M'+(bx+2.5)+' 147V164" stroke="#6E665C" stroke-width="1.2" stroke-dasharray="3 2"/>'}
+    function draw(){var h='';
+      for(var n=0;n<got;n++)h+=stele([140,160,180][n],R[n].top);
+      if(car&&car.seg!=='end'){var q=along(car.pts,car.t);
+        h+='<g transform="translate('+f1(q.x)+' '+f1(q.y)+')"><rect x="-14" y="-9" width="28" height="12" rx="3" fill="'+WOOD+'" stroke="'+WOOD2+'" stroke-width="1.4"/><rect x="-10" y="-14" width="20" height="6" rx="2" fill="#B8B0A2" stroke="#6E665C" stroke-width="1.2"/><circle cx="-8" cy="4" r="3.5" fill="#5A4E48"/><circle cx="8" cy="4" r="3.5" fill="#5A4E48"/></g>'}
+      // 路牌畫在車子上，車子停在岔路口也點得到、看得到
+      R.forEach(function(r,k){var d=r.sign?r.okDir:r.badDir,act=k===cur&&!done&&(!car||car.seg!=='ok');
+        h+='<g transform="translate('+r.f.x+' '+r.f.y+')"><circle r="15" fill="#fff" stroke="'+(act?'#DB2E27':'#BD9558')+'" stroke-width="2.4"'+(act?' stroke-dasharray="4 3"':'')+'/>'+
+          '<g transform="rotate('+f1(Math.atan2(d.y,d.x)*180/Math.PI)+')"><path d="M-8 0H6M1 -6L8 0L1 6" fill="none" stroke="'+(r.sign?'#3F6B2E':'#DB2E27')+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>'});
+      sg.innerHTML=h;bar.style.width=(done?100:got/3*95)+'%'}
+    function len(P){var t=0;for(var k=1;k<P.length;k++)t+=dist(P[k-1],P[k]);return t}
+    function along(P,t){for(var k=1;k<P.length;k++){var d=dist(P[k-1],P[k]);if(t<=d){var r=d?t/d:0;return {x:P[k-1].x+(P[k].x-P[k-1].x)*r,y:P[k-1].y+(P[k].y-P[k-1].y)*r}}t-=d}return P[P.length-1]}
+    function seg(name,pts){car.seg=name;car.pts=pts;car.t=0;car.L=len(pts)}
+    // 車子在死路那一頭、離岔路口 22 的地方停著等，才不會被路牌蓋住
+    function stopAt(r){return {x:r.f.x+r.badDir.x*22,y:r.f.y+r.badDir.y*22}}
+    function atFork(){var r=R[cur],here=car.pts[car.pts.length-1],from=dist(here,r.f)>1?[here,r.f]:[r.f];
+      if(r.sign){seg('ok',from.concat(r.ok));return}
+      if(car.wrong){seg('wait',[here]);say(msg,'車が分かれ道で待っているよ。道しるべを碑林の方へ向けよう。',1);return}
+      seg('bad',[r.f,r.bad]);say(msg,'行き止まりだ！車が道を間違えたよ。',1)}
+    function arrive(){var r=R[cur];
+      if(car.seg==='in'||car.seg==='back'){atFork();return}
+      if(car.seg==='bad'){car.wrong=true;seg('back',[r.bad,stopAt(r)]);say(msg,'その道は碑林に着かないよ。車が戻るので道しるべを変えよう。',1);return}
+      if(car.seg==='ok'){got++;car.seg='end';draw();
+        if(got===3){done=true;draw();lvDone(area,i,l,msg,'石碑三つとも碑林に着いたね！');return}
+        say(msg,'古い石碑が着いたよ！あと '+(3-got)+' 基。');wait(start,900)}}
+    function start(){cur++;car={wrong:false};seg('in',[R[cur].s,R[cur].f]);draw();
+      say(msg,'今度は'+R[cur].n+'から車が来たよ！分かれ道の前で道しるべを碑林の方に向けよう。')}
+    function flip(r){if(done)return;r.sign=r.sign?0:1;draw();
+      if(car&&R[cur]===r&&car.seg==='bad'&&r.sign)say(msg,'道しるべは直ったよ。行き止まりから車が戻ってくるね。')}
+    anim(function(dt){if(done)return false;if(!car||car.seg==='end')return;
+      if(car.seg==='wait'){if(R[cur].sign){seg('ok',[car.pts[0],R[cur].f].concat(R[cur].ok));say(msg,'碑林の方を向いた！車が出発するよ。')}draw();return}
+      car.t+=dt*SPD;if(car.t>=car.L){car.t=car.L;arrive()}draw()});
+    drag(svg,function(t,p){if(t!=='down'||done)return;var r=nearest(R.map(function(r){return {x:r.f.x,y:r.f.y,r:r}}),p,26);
+      if(!r){say(msg,'分かれ道の丸い札をタップして矢印を回そう。',1);return}flip(r.r)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで道しるべを碑林の方へ向ける。');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var r=R[cur];if(r&&!r.sign)flip(r)}});
+    draw();wait(start,reduce?300:900);
+  },
+
+  /* 第 5 關：門を長押しで古い写真（原來的門楼），放開後今度は右三個裡點出一樣的（屋頂斜不斜、屋簷長不長、二樓多寬、有沒有二樓要比一比），先蓋一樓再蓋二樓 */
+  rebuild:function(area,i,l){
+    var OPT=[[{k:'f1flat'},{k:'f1',ok:1},{k:'f1short'}],[{k:'cap'},{k:'f2wide'},{k:'f2',ok:1}]],r=0,peek=false,seen=false,done=false,Y=[44,96,148];
+    var WALL1='<rect x="92" y="80" width="136" height="24" fill="'+WALLW+'" stroke="#B8A88E" stroke-width="1.2"/>'+[100,124,148,172,196,220].map(function(x){return '<path d="M'+x+' 82V104" stroke="'+ROOF2+'" stroke-width="2.4"/>'}).join(''),
+      WALL2='<rect x="118" y="50" width="84" height="18" fill="'+WALLW+'" stroke="#B8A88E" stroke-width="1.2"/>'+[126,146,174,194].map(function(x){return '<path d="M'+x+' 52V68" stroke="'+ROOF2+'" stroke-width="2.2"/>'}).join(''),
+      RF=' fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="1.4"';
+    function piece(k){
+      if(k==='f1')return {s:floor1(),cx:160,cy:86,w:180};
+      if(k==='f2')return {s:floor2(),cx:160,cy:52,w:124};
+      // 屋頂平平的，沒有斜斜往兩邊伸出去
+      if(k==='f1flat')return {s:WALL1+'<rect x="84" y="68" width="152" height="12" rx="1"'+RF+'/>',cx:160,cy:86,w:180};
+      // 二樓和一樓一樣寬
+      if(k==='f2wide')return {s:'<rect x="92" y="50" width="136" height="18" fill="'+WALLW+'" stroke="#B8A88E" stroke-width="1.2"/><path d="M70 54Q90 52 100 36H220Q230 52 250 54Q236 50 226 50H94Q84 50 70 54Z"'+RF+'/>',cx:160,cy:52,w:180};
+      // 屋簷短短的，沒有伸出去
+      if(k==='f1short')return {s:WALL1+'<path d="M92 84Q98 82 106 68H214Q222 82 228 84Q224 80 220 80H100Q96 80 92 84Z"'+RF+'/>',cx:160,cy:86,w:180};
+      // 只有一層屋簷：二樓沒有蓋，上平平的蓋起來
+      return {s:'<rect x="96" y="62" width="128" height="6" rx="2"'+RF+'/>',cx:160,cy:58,w:124}}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'">'+ground(GRASS)+'<g id="gt"></g><g id="op"></g>'+
+      '<text id="hold-tip" x="130" y="186" font-size="13" font-weight="700" fill="#3E5A2A" text-anchor="middle">門を長押しで古い写真</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),gt=svg.querySelector('#gt'),op=svg.querySelector('#op'),tip=svg.querySelector('#hold-tip');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='<g transform="translate(-30 0)">'+platform()+(r>0?floor1():'')+(r>1?floor2():'');
+      if(peek)h+='<rect x="54" y="20" width="212" height="154" rx="4" fill="#F3E6CC" stroke="'+SEPIA+'" stroke-width="2"/><g opacity=".9">'+platform(SEPIA)+floor1(SEPIA)+floor2(SEPIA)+'</g><text x="160" y="166" font-size="13" font-weight="700" fill="#7A5A32" text-anchor="middle">古い写真</text>';
+      gt.innerHTML=h+'</g>';h='';tip.style.display=peek||done?'none':'';
+      if(!done)OPT[r].forEach(function(o,n){var pc=piece(o.k),sc2=62/pc.w;
+        h+='<rect x="242" y="'+(Y[n]-23)+'" width="70" height="46" rx="8" fill="#fff" stroke="'+(o.bad?'#C8BBA8':'#BD9558')+'" stroke-width="1.8"/>'+
+          '<g transform="translate('+f1(277-pc.cx*sc2)+' '+f1(Y[n]-pc.cy*sc2)+') scale('+f1(sc2*1000/1000)+')" opacity="'+(o.bad?.4:1)+'">'+pc.s+'</g>'});
+      op.innerHTML=h;bar.style.width=(done?100:r/2*90)+'%'}
+    draw();
+    var WHY={f1flat:'屋根が平らだね。写真では両側に斜めに広がっているよ。',f1short:'軒が短いね。写真はもっと出ているよ。',f2wide:'広すぎるね。写真は2階の方が小さいよ。',cap:'軒が1段だけだね。写真は2段だよ。'};
+    function choose(n){if(done)return;var o=OPT[r][n];
+      if(!o.ok){o.bad=true;draw();say(msg,'写真と違うよ。'+WHY[o.k]+'門を長押しして写真を見直そう。',1);return}
+      r++;if(r===2)done=true;draw();
+      if(r===2){lvDone(area,i,l,msg,'両方の階が写真と同じになったね！');return}
+      say(msg,'1階は写真と同じ！次は2階だよ。')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(p.x>=240){var n=nearest(Y.map(function(y,k){return {x:277,y:y,k:k}}),p,28);if(n)choose(n.k);else say(msg,'右の枠を一つタップしよう。',1);return}
+        peek=true;seen=true;draw();return}
+      if(t==='up'&&peek){peek=false;draw();if(r===0)say(msg,'軒の形を覚えたかな？右で写真と同じ1階を選ぼう。')}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterキーで城楼に合う階を選ぶ。');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var n=OPT[r].findIndex(function(o){return o.ok});choose(n)}});
+    later(function(){if(!seen&&r===0)say(msg,'左の門を長押しすると古い写真が見えるよ。離して選ぼう。')},8000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

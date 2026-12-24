@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sand Nest Mission · Tainan Birds</title>
+<meta name="description" content="Be a young ranger at the Qigu salt fields in summer. Launch little terns with a slingshot so they island-hop from Australia, give the eggs camouflage, stack hollow bricks as rain shelters, and spin the 360° camera on the floating ark.">
+<link rel="canonical" href="https://tainanyo.tw/en/littletern.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/littletern.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/littletern.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/littletern.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/littletern.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/littletern.html">
+<meta property="og:title" content="Sand Nest Mission · Tainan Birds">
+<meta property="og:description" content="Be a young ranger at the Qigu salt fields in summer. Launch little terns with a slingshot so they island-hop from Australia, give the eggs camouflage, stack hollow bricks as rain shelters, and spin the 360° camera on the floating ark.">
+<meta property="og:image" content="https://tainanyo.tw/img/littletern.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sand Nest Mission · Tainan Birds">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Sand Nest Mission","url":"https://tainanyo.tw/en/littletern.html","description":"Be a young ranger at the Qigu salt fields in summer. Launch little terns with a slingshot so they island-hop from Australia, give the eggs camouflage, stack hollow bricks as rain shelters, and spin the 360° camera on the floating ark.","inLanguage":"en","image":"https://tainanyo.tw/img/littletern.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/littletern.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"七股鹽山（臺南市七股區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"七股區"},"geo":{"@type":"GeoCoordinates","latitude":23.163,"longitude":120.104}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+<style>
+/* 這個遊戲自己的樣式（共用的在 共用/遊戲核心.css） */
+/* ===== 第 3 關：換Color和花紋的圓形按鈕 ===== */
+.sws{display:flex;justify-content:center;gap:8px;margin:4px 0 14px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:4px;width:86px;background:none;border:0;padding:2px;cursor:pointer;font:500 15px var(--f);color:var(--ink)}
+.sw i{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#E6D6B0;box-shadow:0 0 0 2px var(--line)}
+.sw i svg{width:34px;height:40px}
+.sw[aria-pressed="true"] i{box-shadow:0 0 0 3px var(--red),0 0 0 8px var(--goldsoft)}
+.sw[aria-pressed="true"]{color:var(--red);font-weight:700}
+.sw:disabled{cursor:default}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Sand Nest Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Dingshan salt fields map, Qigu"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch then and now"><button type="button" data-era="past" aria-pressed="false">Salt days</button><button type="button" data-era="now" aria-pressed="true">Now</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',OL='#B9AEA3',TG='#C9D0D6',BILL='#F2C230',LEG='#EBA43C',NS='http://www.w3.org/2000/svg';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// little tern的頭（夏天的羽毛：頭頂黑黑的、額頭一塊白、黃色嘴巴尖端黑黑的）。(x,y) 是頭的中間，臉朝左；fish：嘴巴叼著魚
+function lhead(x,y,fish){
+  var P=function(dx,dy){return f1(x+dx)+' '+f1(y+dy)};
+  return '<circle cx="'+x+'" cy="'+y+'" r="4" fill="#fff" stroke="'+OL+'" stroke-width="1.2"/>'+
+    '<path d="M'+P(-3.7,-.3)+'L'+P(-1,-1.7)+'L'+P(-.5,-3.95)+'Q'+P(3.8,-3.4)+' '+P(4,-.2)+'Q'+P(3.4,1.9)+' '+P(1,.9)+'Q'+P(-1,.2)+' '+P(-3.7,.7)+'Z" fill="'+K+'"/>'+
+    '<circle cx="'+f1(x-1.6)+'" cy="'+f1(y-.9)+'" r=".45" fill="#fff"/>'+
+    '<path d="M'+P(-3.6,-.8)+'L'+P(-10.5,.5)+'L'+P(-3.6,1.4)+'Z" fill="'+BILL+'"/><path d="M'+P(-8.6,.15)+'L'+P(-10.5,.5)+'L'+P(-8.6,.8)+'Z" fill="'+K+'"/>'+
+    (fish?'<g transform="translate('+P(-10,1.6)+') rotate(80) scale(.75)">'+fishSvg(0)+'</g>':'');
+}
+// little tern（臉朝左）。o：fly 飛（翅膀往上）、down 飛（翅膀往下）、sit 趴著孵蛋；加 fish 就叼著魚。停著的時候 (0,0) 是腳底，飛的時候 (0,0) 是身體中間
+function lt(x,y,s,o){
+  o=o||'';var h='<g transform="translate('+x+' '+y+') scale('+(s||1)+')">',fi=o.indexOf('fish')>=0;
+  if(o.indexOf('fly')>=0||o.indexOf('down')>=0){
+    var d=o.indexOf('down')>=0?-1:1;
+    h+='<path d="M-1 '+(-2*d)+'Q4 '+(-12*d)+' 11 '+(-20*d)+'Q9 '+(-9*d)+' 6 '+(-2*d)+'Z" fill="#B7BFC7"/>'+
+      '<path d="M9 -1L21 -5.5L16 0L21 4.5L9 1Z" fill="#fff" stroke="'+OL+'" stroke-width="1" stroke-linejoin="round"/>'+
+      '<ellipse cx="1" cy="0" rx="10" ry="3.6" fill="#fff" stroke="'+OL+'" stroke-width="1.2"/>'+lhead(-10,-1.5,fi)+
+      '<path d="M-4 '+(-1*d)+'Q-1 '+(-13*d)+' 5 '+(-22*d)+'Q7 '+(-10*d)+' 4 '+(-1*d)+'Z" fill="'+TG+'" stroke="'+OL+'" stroke-width=".8" stroke-linejoin="round"/>';
+    return h+'</g>';
+  }
+  if(o.indexOf('sit')>=0){
+    h+='<path d="M10 -5L19 -7.5L16 -4.6L19 -2.5Z" fill="#fff" stroke="'+OL+'" stroke-width="1"/>'+
+      '<ellipse cx="2" cy="-4.5" rx="10.5" ry="4.8" fill="#fff" stroke="'+OL+'" stroke-width="1.2"/>'+
+      '<path d="M-5 -7.5Q6 -11 21 -6Q8 -2 -3 -3.5Z" fill="'+TG+'" stroke="'+OL+'" stroke-width=".8" stroke-linejoin="round"/>'+lhead(-8,-9.5,fi);
+    return h+'</g>';
+  }
+  h+='<path d="M-1 -4.5V0M3 -4.5V0" stroke="'+LEG+'" stroke-width="1.6" stroke-linecap="round"/>'+
+    '<path d="M10 -9L20 -12L16.5 -8.6L20 -6Z" fill="#fff" stroke="'+OL+'" stroke-width="1"/>'+
+    '<ellipse cx="2" cy="-8" rx="10" ry="5" fill="#fff" stroke="'+OL+'" stroke-width="1.2"/>'+
+    '<path d="M-5 -11Q6 -14.5 21 -9.5Q8 -5.5 -3 -7Z" fill="'+TG+'" stroke="'+OL+'" stroke-width=".8" stroke-linejoin="round"/>'+lhead(-8,-13.5,fi);
+  return h+'</g>';
+}
+// 毛茸茸的chick（Sand、有Spots，臉朝左，(0,0) 是腳底）
+function chick(x,y,s){
+  var h='<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><path d="M-2 -4V0M2 -4V0" stroke="'+LEG+'" stroke-width="1.4" stroke-linecap="round"/>'+
+    '<ellipse cx="1" cy="-8" rx="7" ry="5.6" fill="#E9D7AE" stroke="#BFA77C" stroke-width="1"/><circle cx="-4" cy="-14" r="4.2" fill="#E9D7AE" stroke="#BFA77C" stroke-width="1"/>'+
+    '<circle cx="-5.4" cy="-14.6" r=".9" fill="'+K+'"/><path d="M-8 -14.4L-11.5 -13.4L-8 -12.6Z" fill="#E8B04A"/>';
+  [[2,-10],[4.5,-6.5],[-1,-6.5],[-3.4,-16.4],[-1.6,-12.6],[6,-9]].forEach(function(p){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r=".8" fill="#A68A5E"/>'});
+  return h+'</g>';
+}
+// 蛋：col 顏色，pat 花紋（dot Spots、stripe Stripes）
+function egg(x,y,s,col,pat){
+  var h='<g transform="translate('+x+' '+y+') scale('+s+')"><ellipse rx="4.2" ry="5.4" fill="'+(col||'#D9C79F')+'" stroke="rgba(90,70,40,.28)" stroke-width=".5"/>';
+  if(pat==='dot')[[-1.8,-2.4,.7],[1.2,-1,.6],[-.6,1.4,.8],[2,2.2,.5],[-2.4,.6,.45],[.6,-3.6,.5],[1.4,3.8,.45],[-1.6,3.4,.4]].forEach(function(d,k){h+='<circle cx="'+d[0]+'" cy="'+d[1]+'" r="'+d[2]+'" fill="'+(k%2?'#7A6A55':'#9C8566')+'"/>'});
+  if(pat==='stripe')h+='<path d="M-4 -2Q0 -3.2 4 -2M-4.2 1Q0 -.2 4.2 1M-3.4 3.8Q0 2.8 3.4 3.8" stroke="#8A5A3A" stroke-width="1" fill="none"/>';
+  return h+'</g>';
+}
+// 流浪狗（臉朝左，(0,0) 是腳底）
+function dog(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-9 -8V0M-4 -8V0M5 -8V0M9 -8V0" stroke="#7A5A3A" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="0" cy="-11" rx="12" ry="5.5" fill="#B88A5A"/><path d="M11 -13Q17 -18 16 -24" stroke="#B88A5A" stroke-width="2.6" fill="none" stroke-linecap="round"/>'+
+  '<circle cx="-13" cy="-17" r="5.5" fill="#B88A5A"/><path d="M-17 -16L-22 -14Q-22 -11 -18 -12Z" fill="#B88A5A"/><path d="M-12 -22L-9 -16L-14 -18Z" fill="#7A5A3A"/><circle cx="-15" cy="-18" r=".9" fill="'+K+'"/><circle cx="-22" cy="-14" r="1" fill="'+K+'"/></g>'}
+// 人（(0,0) 是腳底）。kind：cam 拿大相機的人、vol 穿背心的志工
+function person(x,y,s,kind){
+  var sh=kind==='vol'?'#E8A33A':'#6E8FB0',h='<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-3 -14V0M3 -14V0" stroke="#4A4A5A" stroke-width="3.2" stroke-linecap="round"/><rect x="-6.5" y="-30" width="13" height="17" rx="4" fill="'+sh+'"/><circle cy="-36" r="5" fill="#F1C9A5"/><path d="M-6.5 -37.5Q0 -45 6.5 -37.5Z" fill="#5A4E48"/>';
+  if(kind==='cam')h+='<path d="M-4 -25L-11 -27" stroke="'+sh+'" stroke-width="3" stroke-linecap="round"/><rect x="-15" y="-31" width="9" height="7" rx="1.5" fill="#333"/><rect x="-25" y="-30" width="11" height="5" rx="1.5" fill="#555"/>';
+  else h+='<path d="M-6.5 -22H6.5" stroke="#fff" stroke-width="1.6"/><path d="M-4 -25L-7 -16M4 -25L7 -16" stroke="'+sh+'" stroke-width="3" stroke-linecap="round"/>';
+  return h+'</g>';
+}
+// 白鷺鷥（臉朝左，(0,0) 是腳底）
+function egret(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M1 -20V0M5 -20V0" stroke="'+K+'" stroke-width="1.8" stroke-linecap="round"/>'+
+  '<path d="M-6 -27Q-13 -33 -9 -40Q-5 -46 -10 -50" stroke="'+OL+'" stroke-width="5.4" fill="none" stroke-linecap="round"/><path d="M-6 -27Q-13 -33 -9 -40Q-5 -46 -10 -50" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/>'+
+  '<ellipse cx="4" cy="-24" rx="12" ry="6.5" fill="#fff" stroke="'+OL+'" stroke-width="1.2" transform="rotate(-18 4 -24)"/>'+
+  '<circle cx="-11" cy="-51" r="3.8" fill="#fff" stroke="'+OL+'" stroke-width="1.2"/><circle cx="-12.4" cy="-51.6" r=".9" fill="'+K+'"/><path d="M-14.4 -52L-27 -50.6L-14.4 -49.6Z" fill="'+K+'"/></g>'}
+// hollow blocks
+function brick(x,y,w,h){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="#B3AFA8" stroke="#86817A" stroke-width="1.4"/><rect x="'+(x+w*.14)+'" y="'+(y+h*.28)+'" width="'+(w*.3)+'" height="'+(h*.44)+'" rx="1.5" fill="#86817A"/><rect x="'+(x+w*.56)+'" y="'+(y+h*.28)+'" width="'+(w*.3)+'" height="'+(h*.44)+'" rx="1.5" fill="#86817A"/>'}
+function fishSvg(kind){return '<path d="M-7 0Q0 -5 6 0Q0 5 -7 0Z" fill="#E8C27A"/><path d="M6 0L11 -4V4Z" fill="#E8C27A"/><circle cx="-4" cy="-1" r=".9" fill="#5A3E2B"/>'}
+var ICON={
+  fly:'<path d="M-11 2Q-5 -6 0 1Q5 -6 11 2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -4V-11M-3 -8L0 -11L3 -8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  fish:'<path d="M-10 0Q-1 -8 7 0Q-1 8 -10 0Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 0L11 -5V5Z" fill="#fff"/><circle cx="-5" cy="-1" r="1.4" fill="#fff"/>',
+  egg:'<ellipse rx="7" ry="9" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="-2" cy="-3" r="1.3" fill="#fff"/><circle cx="2.5" cy="0" r="1.1" fill="#fff"/><circle cx="-1" cy="4" r="1.3" fill="#fff"/>',
+  hut:'<path d="M-11 9V-6H11V9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M-11 -1H-5M5 -1H11M-6 -6V-1M6 -6V-1M0 -6V-1" stroke="#fff" stroke-width="1.6"/><path d="M-13 9H13" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+  cam:'<path d="M8 -6A10 10 0 1 0 10 1" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M5 -9L9 -5.5L10.5 -10.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle r="3.6" fill="none" stroke="#fff" stroke-width="2"/>',
+  south:'<path d="M-11 -6Q-5 -14 0 -7Q5 -14 11 -6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -2V10M-3.5 6.5L0 10L3.5 6.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+
+// 開場的認鳥圖：大大的鳥，加上幾個認得出牠的特徵
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF5F8" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="172" width="1200" height="60" fill="#E9DDBF"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EAF5F8" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="34" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#EAF5F8" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="190" font-size="14" font-weight="700" fill="#7A5A3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：左邊是Taiwan Strait和sandbar，中間是Dingshan, Qigu一帶不再曬鹽的salt fields（裡面有Tern Ark的水池和練飛的小土堆），右邊是fish pond，下面是Zengwen
+var STOPS=[{lv:1,n:'To Qigu',x:196,y:178,k:'sea'},{lv:2,n:'fish pond',x:650,y:206,k:'pond'},{lv:3,n:'Nest',x:404,y:236,k:'nest'},{lv:4,n:'Shelter',x:332,y:338,k:'hut'},{lv:5,n:'Tern Ark',x:500,y:338,k:'ark'},{lv:6,n:'Practice',x:500,y:160,k:'south'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='sea')return t+'<path d="M-28 12q7 -5 14 0t14 0t14 0t14 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+'<g transform="scale(-1 1)">'+lt(0,-4,.95,'fly')+'</g></g>';
+  if(s.k==='pond')return t+'<rect x="-24" y="-4" width="48" height="22" rx="4" fill="#7CC3DB" stroke="#F7EEDA" stroke-width="3"/>'+lt(2,-10,.8,'down fish')+'</g>';
+  if(s.k==='nest')return t+'<ellipse cy="6" rx="24" ry="8" fill="#D6C298"/>'+egg(-5,5,1.3,'#D9C79F','dot')+egg(5,6,1.3,'#D9C79F','dot')+lt(16,4,.8,'')+'</g>';
+  if(s.k==='hut')return t+'<path d="M-16 12V-6H16V12" fill="none" stroke="#9A958E" stroke-width="7" stroke-linejoin="round"/>'+chick(2,12,.9)+'</g>';
+  if(s.k==='ark')return t+'<rect x="-22" y="-2" width="44" height="14" rx="2" fill="#D2B37A" stroke="#9A7A48" stroke-width="1.6"/><path d="M-14 -2V12M-6 -2V12M2 -2V12M10 -2V12" stroke="#9A7A48" stroke-width="1"/>'+lt(-8,-1,.6,'sit')+lt(10,-1,.6,'sit')+'<path d="M18 -2V-14" stroke="#6E6E6E" stroke-width="1.6"/><circle cx="18" cy="-16" r="3" fill="#4A4A4A"/></g>';
+  return t+'<path d="M-26 16Q0 -2 26 16Z" fill="#CDB48A"/><path d="M0 -14V14M-9 5L0 14L9 5" stroke="#DB2E27" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="scale(-1 1)">'+lt(-20,-6,.7,'down')+'</g></g>';
+}
+function buildMap(){
+  var h='<defs><pattern id="wave" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M4 12q6 -6 12 0t12 0" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/></pattern></defs>';
+  h+='<rect x="-400" y="-300" width="1600" height="1200" fill="#9ED9EC"/><rect x="-400" y="-300" width="1600" height="1200" fill="url(#wave)"/>';
+  // 外海的sandbar
+  h+='<path d="M112 -120Q130 60 120 300Q114 312 108 300Q114 60 98 -116Z" fill="#F3E2BC"/>';
+  // 陸地
+  h+='<path d="M222 -300H1200V900H222C232 760 206 640 228 540C236 500 220 470 214 430C208 360 234 300 222 220C212 140 234 0 222 -300Z" fill="#EFE3C4"/>';
+  h+='<g id="ponds"></g><g id="pans"></g>';
+  // Zengwen口的sandbar和Zengwen
+  h+='<ellipse cx="244" cy="470" rx="60" ry="18" fill="#E9D6A8"/>';
+  h+='<path d="M860 528C760 504 680 536 590 514S440 494 360 508S270 512 214 510" stroke="#7CC7E0" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M226 510H140" stroke="#7CC7E0" stroke-width="44" stroke-linecap="round" opacity=".7"/>';
+  // 方舟的水池
+  h+='<rect x="448" y="300" width="104" height="80" rx="8" fill="#8FCFE3" stroke="#F7EEDA" stroke-width="3"/>';
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="#EFE3C4" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Qigu',664,70,24,'#7A4A2E')+T('Dingshan',318,128,16,'#7A4A2E')+'<text x="730" y="560" font-size="15" fill="#2E7FA0" text-anchor="middle">Zengwen</text><text x="96" y="560" font-size="17" fill="#2E7FA0" text-anchor="middle">Taiwan Strait</text><text x="80" y="330" font-size="13" fill="#9A8460" text-anchor="middle">sandbar</text>';
+  h+='<g transform="translate(712 420)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  // Salt days：salt fields一格一格白白亮亮的，還有一堆一堆的鹽
+  h+='<g id="past"><g id="pansPast"></g><text x="430" y="430" font-size="14" fill="#6C2024" text-anchor="middle" stroke="#EFE3C4" stroke-width="4" paint-order="stroke">Then · Salt drying in pans</text></g>';
+  // Now：不曬鹽了，salt fields變成沙地，little tern飛來生蛋
+  h+='<g id="now">';
+  [[300,200],[384,176],[372,292],[560,260],[430,374]].forEach(function(p,k){h+='<g transform="translate('+p[0]+' '+p[1]+') scale('+(k%2?-1:1)+' 1)">'+lt(0,0,.7,k%2?'down':'fly')+'</g>'});
+  h+='<text x="430" y="430" font-size="14" fill="#6C2024" text-anchor="middle" stroke="#EFE3C4" stroke-width="4" paint-order="stroke">Now · A home for little terns</text></g>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+22)+'" cy="'+(s.y-24)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+22)+'" y="'+(s.y-19.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+32)+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function near(x,y,w,hh){return STOPS.some(function(s){return Math.abs(s.x-x)<w&&Math.abs(s.y-y)<hh})}
+function decorate(){
+  var r=rnd(31),h='',p='',q='';
+  // E邊一格一格的fish pond（避開關卡、字和河）
+  for(var x=594;x<880;x+=60)for(var y=-60;y<470;y+=46){
+    var px=x+(r()<.5?0:6),py=y;
+    if(near(px+24,py+14,46,42))continue;
+    if(Math.abs(px+24-664)<54&&Math.abs(py+14-62)<26)continue;
+    if(Math.abs(px+24-712)<40&&Math.abs(py+14-420)<36)continue;
+    if(r()<.15)continue;
+    h+='<rect x="'+px+'" y="'+py+'" width="50" height="36" rx="4" fill="#A9DCEA" stroke="#F7EEDA" stroke-width="3"/>';
+  }
+  map.querySelector('#ponds').innerHTML=h;
+  // 中間的salt fields：Now是沙地和小水窪，Salt days是白白的salt fields
+  for(var sx=262;sx<576;sx+=28)for(var sy=110;sy<420;sy+=22){
+    var cx=sx+12,cy=sy+9;
+    if(near(cx,cy,38,36))continue;
+    if(cx>440&&cx<560&&cy>292&&cy<388)continue;
+    if(Math.abs(cx-318)<30&&Math.abs(cy-124)<14)continue;
+    if(cy>404)continue;
+    p+='<rect x="'+sx+'" y="'+sy+'" width="25" height="19" fill="#E2D2AC" stroke="#F3EAD4" stroke-width="2"/>'+(r()<.22?'<ellipse cx="'+(cx+(r()-.5)*8).toFixed(1)+'" cy="'+(cy+(r()-.5)*5).toFixed(1)+'" rx="5" ry="2.6" fill="#BFE0EA"/>':'');
+    q+='<rect x="'+sx+'" y="'+sy+'" width="25" height="19" fill="#F5F4EE" stroke="#D8D2C6" stroke-width="2"/>'+(r()<.18?'<path d="M'+(cx-6)+' '+(cy+5)+'L'+cx+' '+(cy-6)+'L'+(cx+6)+' '+(cy+5)+'Z" fill="#fff" stroke="#D2CCC0"/>':'');
+  }
+  map.querySelector('#pans').innerHTML=p;
+  map.querySelector('#pansPast').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[123,-56,600,600],kick:'Sand Nest Mission',h:'Little terns are back!',
+   html:'<p>Every <b>April</b> a <b>little tern</b> flies from <b>Australia</b> to nest in Taiwan. It’s the tiniest member of the <b>gull family</b> here.</p><p>Spoonbills and whiskered terns visit in winter. This <b>summer visitor</b> lays eggs in old <b>salt fields</b> in <b>Qigu</b>.</p><p class="task">Join <b>volunteers</b> from April to August to help a tern family. Collect a stamp each time!</p>',
+   after:'<p class="note">Switch <b>Salt days / Now</b> on the map.<br>For grown-ups: stay well outside nesting areas fenced off April–August. Ask the Taiwan Black-Faced Spoonbill Conservation Association before visiting.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · April flight',h:'Island hopping',
+   html:'<p>The <b>little tern</b> winters on the shores of <b>Australia</b>. In April it flies thousands of kilometers north to Taiwan.</p><p>Over the ocean it rests on islands in <b>Indonesia</b> and the <b>Philippines</b>.</p><p class="note">For grown-ups: NTU tracked Yilan birds via the Philippines and eastern Indonesia to western and southeastern Australia. Islands and distances are simplified.</p>',
+   task:'<b>Hold</b> and pull back. Aim the dotted line at the next island and <b>release</b>. Reach Taiwan!',game:'sling',stamp:['fly','To Taiwan'],
+   win:'Across the sea to <b>Qigu</b>!',
+   why:['Why so many stops?','Thousands of kilometers of sea! A light <b>tracker</b> showed stops in the <b>Philippines</b> and <b>Indonesia</b> on the way from <b>Australia</b>.'],
+   q:{t:'When are little terns here?',o:['From April for summer','From October for winter','All year'],a:0,hint:'Which month did they arrive?',
+      e:'Yes! A <b>summer visitor</b> nests here from April. Spoonbills come in winter.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Qigu ponds',h:'A fishy gift',
+   html:'<p>A male tern offers a <b>fish</b> to win a mate.</p><p>It <b>beats its wings fast</b> to hover, then dives <b>headfirst</b>.</p><p class="note">For grown-ups: fishing and gifts follow BirdLife Australia. Taiwan birders have also seen males feed chicks.</p>',
+   task:'<b>Drag</b> above a fish and <b>swipe down</b>. Give her 3 fish!',game:'dive',stamp:['fish','Fish gift'],
+   win:'She took all 3! Now they’re a pair.',
+   why:['Why bring fish?','In <b>courtship</b> he offers fish and circles her with his neck stretched. Later he feeds the chicks. Terns need water nearby to catch fish at river mouths or a <b>fish pond</b>.']},
+  {cam:[0,0,300,225],kick:'Level 3 · Dingshan',h:'Hidden eggs',
+   html:'<p>At <b>Qigu</b> people dried salt in <b>salt fields</b> until <b>2002</b>. Flat sand beside fish ponds now makes a fine nesting spot.</p><p>No twigs! They lay eggs in a <b>scrape</b> dug in the sand.</p><p class="note">Watch quietly from well outside the barrier.</p>',
+   task:'Choose a <b>color</b> and <b>pattern</b> to hide the egg in sand.',game:'camo',stamp:['egg','Hidden egg'],
+   win:'Gone! Sandy speckles look like pebbles.',
+   why:['Could someone step on them?','Yes! <b>Camouflage</b> fools animals and people too. Stay outside the nesting fences from <b>April to August</b>.']},
+  {cam:[0,0,300,225],kick:'Level 4 · Rainy season',h:'Here comes rain!',
+   html:'<p>A fluffy <b>chick</b> hatches after about 3 weeks. May and June bring the <b>rainy season</b>.</p><p>With few feathers, wet chicks risk <b>hypothermia</b>. Volunteers build shelters from <b>hollow blocks</b>.</p><p class="note">For grown-ups: Qigu volunteers used scrap wood and hollow blocks. Shelter simplified. Hatching time from BirdLife Australia.</p>',
+   task:'Tap <b>dotted boxes</b> to stack blocks <b>from the bottom</b>.',game:'brick',stamp:['hut','Shelter'],
+   win:'Built just in time! The chicks run inside.',
+   why:['What else scares chicks?','<b>Stray dogs</b> and rats eat eggs and chicks. The shelter helps hide chicks from dogs. Scared chicks freeze in place.']},
+  {cam:[0,0,300,225],kick:'Level 5 · Tern Ark',h:'Turn the 360° camera',
+   html:'<p>Taiwan’s first <b>Tern Ark</b> floats on a pool. It’s a bamboo platform <b>6 meters</b> on each side.</p><p>It has <b>decoys</b>, solar panels and two <b>360° cameras</b>. Watch from the volunteers’ computer.</p><p class="note">For grown-ups: the conservation association, Chunghwa Telecom and NTU built the ark (PTS 2026). The game combines this with separate electronic fence monitoring for dogs.</p>',
+   task:'<b>Drag sideways</b>. Tap the <b>stray dog</b> and the <b>photographer</b> inside the barrier to alert volunteers.',game:'pano',stamp:['cam','Ark watch'],
+   win:'Found both! Volunteers sent the dog away and asked the visitor to step back.',
+   why:['Why fake birds?','Terns nest together. <b>Decoys</b> invite others. A leg band and a tiny <b>transmitter</b> help track fishing trips and winter flights.'],
+   q:{t:'Why does the ark float?',o:['Keeps dogs and floods away','To keep cool','To teach swimming'],a:0,hint:'What threatens eggs and chicks?',
+      e:'Yes! It <b>rises with rain</b> and water keeps <b>dogs</b> away.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · August',h:'A tern’s summer',
+   html:'<p>Chicks can fly at about 3 weeks. They hop on <b>mounds</b> to <b>practice flying</b>.</p><p>In <b>August</b> families head to the <b>Southern Hemisphere</b>. Save your memories first!</p>',
+   task:'<b>Drag</b> the cards into <b>order</b>, 1 to 6.',game:'order',stamp:['south','Fly south'],
+   win:'All in order! Off they go in August. See you in April!',
+   why:['Will they return?','Every April! Bands and transmitters in Qigu help trace their winter travels. They need sand, fish and peace from dogs and people to come home.'],
+   q:{t:'Where do terns spend winter?',o:['Australia to the south','The north','Here in Qigu'],a:0,hint:'Where did you start in Level 1?',
+      e:'<b>Australia</b>! It’s summer there in Taiwan’s winter. Back in April!'}},
+  {cam:[123,-56,600,600],kick:'Mission complete',h:'See you in April!',
+   html:'<p>From April to August you helped a <b>little tern</b> fly home, give fish, hide eggs and stay dry. You guarded the ark too. See you in <b>Qigu</b>!</p>',game:'end'}
+];
+
+
+/* ---------- 詞卡：點粗體字看小圖（共用核心會放大縮小到圓的中間） ---------- */
+var W_SKY='#E6F2F6',W_SAND='#F3EAD2',W_SEA='#DCEFF5';
+var WORDS={
+  'gull family':['Gulls and terns. Little terns are Taiwan’s smallest.',lt(0,0,3,'fly'),W_SKY],
+  'summer visitor':['A bird here for summer. Little terns come in April and start leaving in August.','<circle cx="34" cy="-22" r="14" fill="#F6C343"/>'+'<g transform="scale(-1 1)">'+lt(10,6,2.4,'fly')+'</g>',W_SKY],
+  'salt fields':['Pans where salt dries. Old sandy fields in Qigu now shelter nests.',[0,1,2].map(function(r){return [0,1,2,3].map(function(c){return '<rect x="'+(-58+c*30)+'" y="'+(-30+r*22)+'" width="27" height="19" fill="#E2D2AC" stroke="#F3EAD4" stroke-width="2"/>'}).join('')}).join('')+lt(8,22,2.4,''),W_SAND],
+  'fish pond':['A pond for raising fish. Terns need one or a river mouth near their nests.','<rect x="-50" y="-10" width="100" height="44" rx="6" fill="#A9DCEA" stroke="#F7EEDA" stroke-width="4"/>'+'<g transform="translate(14 14)">'+fishSvg(0)+'</g>'+lt(-14,-16,1.6,'down'),W_SAND],
+  'courtship':['Finding a mate. He brings fish and walks around her with his neck out.',lt(-24,0,2.6,'fish')+'<g transform="translate(24 0) scale(-1 1)">'+lt(0,0,2.6,'')+'</g>',W_SAND],
+  'scrape':['A hollow in sand for eggs. No twigs needed.','<ellipse cy="6" rx="34" ry="10" fill="#D6C298"/>'+egg(-8,4,2,'#D9C79F','dot')+egg(8,6,2,'#D9C79F','dot'),W_SAND],
+  'Camouflage':['Colors that blend in. Speckled eggs look like stones. Watch your step!','<rect x="-60" y="-30" width="120" height="60" rx="10" fill="#E2D2AC"/>'+[[-40,-14],[30,-18],[-22,16],[40,14],[0,-4]].map(function(p,k){return k===4?egg(p[0],p[1],2.4,'#D9C79F','dot'):'<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="6" ry="4" fill="#BBA982"/>'}).join(''),W_SAND],
+  'chick':['A baby bird. Little terns hatch in about 3 weeks.',chick(0,0,3.4),W_SAND],
+  'hypothermia':['The body gets too cold. Rain soaks young chicks easily.',chick(0,30,2.6)+[-30,-10,10,30].map(function(x,k){return '<path d="M'+x+' '+(-40+k%2*10)+'l-4 12" stroke="#5A9AC8" stroke-width="3" stroke-linecap="round"/>'}).join(''),W_SKY],
+  'hollow blocks':['Blocks with holes used to shelter chicks from dogs and rain.',brick(-40,-20,80,40),W_SAND],
+  'Tern Ark':['Taiwan’s first floating bamboo nest platform for these birds. A 6 m square safe from dogs and rising water.','<rect x="-66" y="0" width="132" height="26" rx="6" fill="#8FCFE3"/><rect x="-56" y="-6" width="112" height="14" rx="2" fill="#D2B37A" stroke="#9A7A48" stroke-width="1.6"/><path d="M-40 -6V8M-20 -6V8M0 -6V8M20 -6V8M40 -6V8" stroke="#9A7A48" stroke-width="1"/>'+lt(-24,-5,1.2,'sit')+lt(14,-5,1.2,'sit')+'<path d="M48 -6V-30" stroke="#6E6E6E" stroke-width="2"/><circle cx="48" cy="-33" r="5" fill="#4A4A4A"/>',W_SEA],
+  'decoys':['Model birds that invite real terns to nest together.','<rect x="-50" y="0" width="100" height="10" rx="2" fill="#D2B37A"/>'+lt(-20,0,2,'')+lt(22,0,2,''),W_SAND],
+  'tracker':['A light device revealed the route via the Philippines and Indonesia to Australia.',lt(0,0,3,'fly')+'<rect x="-4" y="-14" width="16" height="10" rx="2" fill="#4A4A4A"/><circle cx="8" cy="-9" r="1.8" fill="#7FD06A"/>'+'<path d="M-40 40Q-10 20 20 34T70 30" stroke="#DB2E27" stroke-width="2.4" fill="none" stroke-dasharray="4 5" stroke-linecap="round"/>',W_SKY],
+  'transmitter':['A device sending signals. It must stay under 3–5% of the bird’s weight for flight.',lt(0,0,3,'fly')+'<rect x="-4" y="-14" width="16" height="10" rx="2" fill="#4A4A4A"/><circle cx="8" cy="-9" r="1.8" fill="#7FD06A"/>'+'<path d="M4 -14L10 -30" stroke="#4A4A4A" stroke-width="1.6"/><path d="M16 -36q6 6 0 12M22 -40q10 10 0 20" stroke="#DB2E27" stroke-width="2" fill="none" stroke-linecap="round"/>',W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"3": [["Dingshan, Qigu", "Dingshan Qigu Tainan"]]};
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-littletern';
+var NOTE='For grown-ups: times, numbers and sites vary. Stay far outside fences April–August. Map, islands, distances, shelter and camera views are illustrations.<br>Sources include PTS (June and July 2025, habitat and protection, June 2026, ark and tracking, Taoyuan, feeding), NTU migration thesis (2023), CNA (2025, salt works closed in 2002), BirdLife Australia (courtship, diving, nests, camouflage, hatching and flight).';
+
+
+var GAMES={
+  start:function(area){setScene(idCard('little tern','Summer · 20–28 cm',lt(168,170,6,''),[['Black cap',214,70,140,66],['White brow',56,66,99,80],['Black tip',78,128,82,92],['Orange feet',250,158,180,166]]));var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：拉彈弓，little tern一站一站Island hopping */
+  sling:function(area,i,l){
+    var IS=[{n:'Australia',x:58,y:146,r:24},{n:'Indonesia',x:132,y:118,r:18},{n:'Philippines',x:204,y:88,r:18},{n:'Taiwan',x:266,y:56,r:18}],at=0,held=false,d0=null,v=[0,0],busy=false,done=false,MAXP=50,KP=2,raf=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#9ED9EC"><rect x="-400" y="1" width="1200" height="260" fill="#9ED9EC"/>'+
+      '<path d="M-400 34H720M-400 96H720M-400 160H720" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-dasharray="8 16"/>'+
+      // Australia（只畫北邊一角）
+      '<path d="M14 150Q22 128 46 132Q60 122 78 134Q98 140 96 160Q92 182 60 186Q26 186 14 150Z" fill="#EFE3C4" stroke="#D9C79E" stroke-width="1.5"/>'+
+      // Indonesia：幾個長長的島
+      '<path d="M108 120Q118 112 132 116Q146 112 156 118Q146 126 130 124Q116 128 108 120Z" fill="#EFE3C4" stroke="#D9C79E" stroke-width="1.5"/><ellipse cx="124" cy="104" rx="9" ry="4" fill="#EFE3C4" stroke="#D9C79E" stroke-width="1.5" transform="rotate(-15 124 104)"/>'+
+      // Philippines：一群小島
+      '<ellipse cx="200" cy="80" rx="6" ry="10" fill="#EFE3C4" stroke="#D9C79E" stroke-width="1.5" transform="rotate(20 200 80)"/><ellipse cx="210" cy="96" rx="8" ry="5" fill="#EFE3C4" stroke="#D9C79E" stroke-width="1.5"/><ellipse cx="194" cy="98" rx="4" ry="3" fill="#EFE3C4" stroke="#D9C79E" stroke-width="1.5"/>'+
+      // Taiwan
+      '<path d="M266 38Q276 42 274 56Q272 70 262 76Q256 72 257 60Q258 44 266 38Z" fill="#EFE3C4" stroke="#D9C79E" stroke-width="1.5"/>';
+    IS.forEach(function(t,k){s+='<text x="'+(k===3?t.x+24:t.x)+'" y="'+(k===3?t.y+26:t.y+(k?22:40))+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#9ED9EC" stroke-width="3" paint-order="stroke">'+t.n+'</text>'});
+    s+='<g transform="translate(40 52)"><path d="M0 -12L5 3L0 0L-5 3Z" fill="#DB2E27"/><text y="14" font-size="13" fill="#5A4E48" text-anchor="middle">N</text></g>'+
+      '<circle id="ring" r="22" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="5 4"/><path id="aim" fill="none" stroke="#6C2024" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/><path id="band" fill="none" stroke="#8A6A48" stroke-width="1.6"/><g id="b"></g>'+
+      '<g id="tip"><path d="M40 160L28 172M28 166V172H34" stroke="#6C2024" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),b=svg.querySelector('#b'),aim=svg.querySelector('#aim'),band=svg.querySelector('#band'),ring=svg.querySelector('#ring'),tip=svg.querySelector('#tip');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function home(){return [IS[at].x,IS[at].y-8]}
+    function bird(x,y,o){b.setAttribute('transform','translate('+f1(x)+' '+f1(y)+') scale(-1 1)');b.innerHTML=o?lt(0,0,.95,o):lt(0,8,.95,'')}
+    function setRing(){if(at<3){var t=IS[at+1];ring.setAttribute('cx',t.x);ring.setAttribute('cy',t.y-6);ring.setAttribute('r',t.r+4);ring.style.display=''}else ring.style.display='none'}
+    function rest(){var h=home();bird(h[0],h[1]);aim.setAttribute('d','');band.setAttribute('d','');setRing()}
+    function show(){
+      var h=home(),L=[h[0]+v[0]*KP,h[1]+v[1]*KP],bx=h[0]-v[0]*.5,by=h[1]-v[1]*.5;
+      bird(bx,by);band.setAttribute('d','M'+f1(h[0]-7)+' '+f1(h[1]+6)+'L'+f1(bx)+' '+f1(by+4)+'L'+f1(h[0]+7)+' '+f1(h[1]+6));
+      aim.setAttribute('d','M'+f1(h[0])+' '+f1(h[1])+'Q'+f1((h[0]+L[0])/2)+' '+f1((h[1]+L[1])/2-28)+' '+f1(L[0])+' '+f1(L[1]));
+    }
+    function quad(q,A,B,C){var u=1-q;return [u*u*A[0]+2*u*q*C[0]+q*q*B[0],u*u*A[1]+2*u*q*C[1]+q*q*B[1]]}
+    function flyTo(A,B,D,then){
+      var C=[(A[0]+B[0])/2,(A[1]+B[1])/2-28],t0=performance.now();cancelAnimationFrame(raf);
+      (function f(now){var q=Math.min(1,(now-t0)/(reduce?1:D)),p=quad(q,A,B,C);bird(p[0],p[1],Math.floor(now/110)%2?'down':'fly');if(q<1)raf=requestAnimationFrame(f);else then()})(t0);
+    }
+    loops.push(function(){cancelAnimationFrame(raf)});
+    function launch(){
+      var h=home(),L=[h[0]+v[0]*KP,h[1]+v[1]*KP],nx=IS[at+1],N=[nx.x,nx.y-8],ok=Math.hypot(L[0]-N[0],L[1]-N[1])<=nx.r+8;
+      busy=true;aim.setAttribute('d','');band.setAttribute('d','');tip.style.display='none';
+      flyTo(h,ok?N:L,700,function(){
+        if(ok){at++;bar.style.width=(at/3*100)+'%';rest();busy=false;
+          if(at>=3){done=true;say(msg,l.win);quiz(area,l,function(){finish(i)})}
+          else say(msg,'You reached <b>'+IS[at].n+'</b>! Rest, then fly on.');
+          return}
+        var dl=Math.hypot(L[0]-h[0],L[1]-h[1]),dn=Math.hypot(N[0]-h[0],N[1]-h[1]),ang=Math.abs(Math.atan2(L[1]-h[1],L[0]-h[0])-Math.atan2(N[1]-h[1],N[0]-h[0]));if(ang>Math.PI)ang=2*Math.PI-ang;
+        say(msg,ang>.35?'Open sea! Aim for the red ring at <b>'+nx.n+'</b>.':dl<dn?'Too short! <b>Pull farther</b>.':'Too far! <b>Pull less</b>.',1);
+        flyTo(L,h,500,function(){rest();busy=false});
+      });
+    }
+    drag(svg,function(t,p){
+      if(done||busy)return;
+      if(t==='down'){held=true;d0=p;v=[0,0];return}
+      if(!held)return;
+      if(t==='move'){var dx=d0.x-p.x,dy=d0.y-p.y,m=Math.hypot(dx,dy);if(m>MAXP){dx*=MAXP/m;dy*=MAXP/m}v=[dx,dy];show();return}
+      if(t==='up'){held=false;if(Math.hypot(v[0],v[1])<10){rest();return}launch()}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enter flies to the next island');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!busy&&!done){e.preventDefault();var h=home(),nx=IS[at+1];v=[(nx.x-h[0])/KP,(nx.y-8-h[1])/KP];launch()}});
+    later(function(){if(at===0&&!busy)say(msg,'<b>Hold</b> and pull <b>down left</b>. Aim at the red ring, then let go.')},9000);
+    rest();
+  },
+
+  /* 第 2 關：停在魚的正上方，再往下滑衝下去抓魚，送給母鳥 */
+  dive:function(area,i,l){
+    var N=3,n=0,done=false,busy=false,bx=170,by=40,dir=-1,BY=40,fish=[],raf=0,last=0,lastx=0,hist=[],held=false,carry=false,act=null;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DDEFF4"><circle cx="262" cy="26" r="13" fill="#FFD66B" opacity=".85"/>'+
+      '<rect x="-400" y="84" width="1200" height="14" fill="#E6D5AE"/><rect x="-400" y="96" width="1200" height="130" fill="#7CC3DB"/>'+
+      '<path d="M-400 108H720M-400 150H720" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-dasharray="10 14"/>'+
+      '<g transform="translate(40 90) scale(-1.2 1.2)">'+lt(0,0,1,'')+'</g><g id="gift"></g>'+
+      '<line id="aimL" x1="0" y1="56" x2="0" y2="184" stroke="#6C2024" stroke-width="1.6" stroke-dasharray="4 5" opacity=".5"/>'+
+      '<g id="fs"></g><g id="spl"></g><g id="m"><g class="u">'+lt(0,0,1.3,'fly')+'</g><g class="d">'+lt(0,0,1.3,'down')+'</g><g class="uf">'+lt(0,0,1.3,'fly fish')+'</g><g class="df">'+lt(0,0,1.3,'down fish')+'</g></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fs=svg.querySelector('#fs'),spl=svg.querySelector('#spl'),m=svg.querySelector('#m'),aimL=svg.querySelector('#aimL'),gift=svg.querySelector('#gift');
+    var G={u:m.querySelector('.u'),d:m.querySelector('.d'),uf:m.querySelector('.uf'),df:m.querySelector('.df')};
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function addFish(x){var g=document.createElementNS(NS,'g');fs.appendChild(g);g.innerHTML=fishSvg(0);
+      var f={x:x,y:[128,148,168][fish.length%3],v:(14+Math.random()*10)*(Math.random()<.5?-1:1),el:g};fish.push(f);return f}
+    [110,200,270].forEach(function(x){addFish(x)});
+    fish.forEach(function(f,k){f.y=[128,148,168][k]});
+    function under(){var best=null,bd=22;fish.forEach(function(f){var d=Math.abs(f.x-bx);if(d<bd){bd=d;best=f}});return best}
+    function ease(k){return k*k*(3-2*k)}
+    function plunge(){
+      if(busy||done)return;busy=true;var tg=under();
+      act={k:'down',t0:performance.now(),D:260,fy:by,ty:tg?tg.y-8:116,tg:tg};
+    }
+    function step(now){
+      var dt=Math.min(60,now-last)/1000;last=now;
+      fish.forEach(function(f){f.x+=f.v*dt;if(f.x<84){f.x=84;f.v=Math.abs(f.v)}if(f.x>300){f.x=300;f.v=-Math.abs(f.v)}
+        f.el.setAttribute('transform','translate('+f1(f.x)+' '+f.y+') scale('+(f.v<0?2.1:-2.1)+' 2.1)')});
+      var flap=Math.floor(now/(act?120:80))%2,dv=0;
+      if(act){var q=Math.min(1,(now-act.t0)/(reduce?1:act.D)),e=ease(q);
+        if(act.k==='down'){by=act.fy+(act.ty-act.fy)*e;dv=1;
+          if(q>=1){var tg=act.tg;
+            if(tg&&Math.abs(tg.x-bx)<24){tg.el.remove();fish.splice(fish.indexOf(tg),1);carry=true;
+              spl.innerHTML='<ellipse cx="'+f1(bx)+'" cy="100" rx="16" ry="4" fill="none" stroke="#fff" stroke-width="2"/>';later(function(){spl.innerHTML=''},500);
+              act={k:'up',t0:now,D:380,fy:by,ty:BY}}
+            else{spl.innerHTML='<ellipse cx="'+f1(bx)+'" cy="100" rx="18" ry="5" fill="none" stroke="#fff" stroke-width="2"/><path d="M'+f1(bx-6)+' 96l-4 -8M'+f1(bx)+' 95v-9M'+f1(bx+6)+' 96l4 -8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>';later(function(){spl.innerHTML=''},600);
+              say(msg,'Missed! Wait <b>above</b> the fish for a <b>red</b> line, then swipe down.',1);act={k:'up',t0:now,D:380,fy:by,ty:BY}}}}
+        else if(act.k==='up'){by=act.fy+(act.ty-act.fy)*e;
+          if(q>=1){if(carry){dir=-1;act={k:'give',t0:now,D:800,fx:bx,fy:by,tx:66,ty:70}}else{act=null;busy=false}}}
+        else if(act.k==='give'){bx=act.fx+(act.tx-act.fx)*e;by=act.fy+(act.ty-act.fy)*e-14*Math.sin(Math.PI*q);
+          if(q>=1){carry=false;n++;bar.style.width=(n/N*100)+'%';
+            gift.innerHTML='<g transform="translate(28 66) rotate(80) scale(.9)">'+fishSvg(0)+'</g><path d="M40 52c-3 -4 -9 -1 -6 3l6 6l6 -6c3 -4 -3 -7 -6 -3Z" fill="#DB2E27"/>';later(function(){gift.innerHTML=''},1100);
+            if(n>=N){done=true;act=null;say(msg,l.win);finish(i)}
+            else{say(msg,'Gift accepted! Catch '+(N-n)+' more fish.');dir=1;act={k:'back',t0:now,D:700,fx:bx,fy:by,tx:170,ty:BY}}
+            later(function(){if(fish.length<3)addFish(bx<190?300:84)},900)}}
+        else if(act.k==='back'){bx=act.fx+(act.tx-act.fx)*e;by=act.fy+(act.ty-act.fy)*e;if(q>=1){act=null;busy=false;dir=-1}}
+      }else by=BY+3*Math.sin(now/300);
+      var key=(dv?'d':(flap?'d':'u'))+(carry?'f':'');
+      for(var k in G)G[k].style.display=k===key?'':'none';
+      m.setAttribute('transform','translate('+f1(bx)+' '+f1(by)+') scale('+(dir>0?-1:1)+' 1)'+(dv?' rotate(-55)':''));
+      var tg=!act&&!done?under():null;aimL.setAttribute('x1',f1(bx));aimL.setAttribute('x2',f1(bx));aimL.style.display=act||done?'none':'';
+      aimL.setAttribute('stroke',tg?'#DB2E27':'#6C2024');aimL.setAttribute('opacity',tg?'.95':'.45');
+      raf=requestAnimationFrame(step);
+    }
+    last=performance.now();raf=requestAnimationFrame(step);loops.push(function(){cancelAnimationFrame(raf)});
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=true;lastx=p.x;hist=[{x:p.x,y:p.y,t:performance.now()}];return}
+      if(!held)return;
+      if(t==='move'){
+        // 往下滑的起點：手指一開始往下，就從那裡算；往上或橫著移就重新算
+        var now=performance.now(),pv=hist[hist.length-1],sdy=p.y-pv.y,sdx=p.x-pv.x;hist.push({x:p.x,y:p.y,t:now});
+        if(sdy<=0||Math.abs(sdx)>sdy*1.5||now-hist[0].t>500)hist=[pv,hist[hist.length-1]];
+        var o=hist[0],dy=p.y-o.y,dx=p.x-o.x;
+        if(!busy&&dy>22&&dy>Math.abs(dx)*1.1){held=false;plunge();return}
+        if(!busy){bx=Math.max(90,Math.min(290,bx+(p.x-lastx)));if(p.x!==lastx)dir=p.x>lastx?1:-1}
+        lastx=p.x;return}
+      if(t==='up')held=false;
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Left and right to move, down to dive');
+    svg.addEventListener('keydown',function(e){if(done)return;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(!busy){dir=e.key==='ArrowRight'?1:-1;bx=Math.max(90,Math.min(290,bx+dir*12))}}
+      else if(e.key==='ArrowDown'||e.key==='Enter'||e.key===' '){e.preventDefault();if(!busy){var f=fish[0];if(e.key!=='ArrowDown'&&f)bx=Math.max(90,Math.min(290,f.x));plunge()}}});
+    later(function(){if(n===0&&!done)say(msg,'<b>Drag</b> above a fish. On red, <b>swipe down fast</b>.')},9000);
+  },
+
+  /* 第 3 關：換Color和花紋，讓蛋跟沙地一樣 */
+  camo:function(area,i,l){
+    var COL=[['White','#F7F6F0'],['Blue','#BFDDE8'],['Sand','#D9C79F']],PAT=[['Plain',''],['Stripes','stripe'],['Spots','dot']],c=0,pt=0,done=false;
+    var r=rnd(7),s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6D6B0"><rect x="-400" y="1" width="1200" height="260" fill="#E6D6B0"/>';
+    var PC=['#9C8566','#7A6A55','#BFAE8A','#C9BB9C','#8F8A80','#F2EDE2'];
+    for(var k=0;k<190;k++){var x=r()*330-5,y=r()*200-5;if(Math.pow((x-160)/54,2)+Math.pow((y-106)/30,2)<1)continue;var rr=.8+r()*2.4;s+='<ellipse cx="'+f1(x)+'" cy="'+f1(y)+'" rx="'+f1(rr)+'" ry="'+f1(rr*.75)+'" fill="'+PC[k%6]+'"/>'}
+    [[64,60],[250,150],[96,156],[236,44]].forEach(function(p,k){s+='<path transform="translate('+p[0]+' '+p[1]+') rotate('+(k*70)+')" d="M-6 2Q-6 -6 0 -6Q6 -6 6 2Z" fill="#F4ECE0" stroke="#D8CCB8"/><path transform="translate('+p[0]+' '+p[1]+') rotate('+(k*70)+')" d="M0 -6V2M-3 -5L-2 2M3 -5L2 2" stroke="#D8CCB8" stroke-width=".8"/>'});
+    s+='<path d="M24 120q3 -10 2 -16M28 120q2 -8 6 -12M294 82q-2 -10 -6 -14M298 82q1 -8 -1 -14" stroke="#8DB36E" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    // scrape
+    s+='<ellipse cx="160" cy="109" rx="52" ry="28" fill="#D8C59C"/><ellipse cx="160" cy="107" rx="44" ry="21" fill="#CFBB90"/>';
+    for(var k2=0;k2<26;k2++){var a=r()*6.283,d=r();s+='<ellipse cx="'+f1(160+Math.cos(a)*d*46)+'" cy="'+f1(107+Math.sin(a)*d*23)+'" rx="1.4" ry="1" fill="'+PC[k2%5]+'"/>'}
+    s+='<g id="eggs"></g>'+lt(248,106,1.7,'')+'<g id="look" style="display:none"><ellipse cx="160" cy="107" rx="56" ry="32" fill="none" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="6 5"/><text x="160" y="66" font-size="16" font-weight="700" fill="#DB2E27" text-anchor="middle" stroke="#E6D6B0" stroke-width="3" paint-order="stroke">Egg</text></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),eg=svg.querySelector('#eggs'),look=svg.querySelector('#look');
+    var box=el('<p class="kick" style="margin-top:6px">Color</p><div class="sws" data-k="c"></div><p class="kick">Pattern</p><div class="sws" data-k="p"></div>');
+    function sw(lab,col,pat){return '<button class="sw" type="button" aria-pressed="false"><i><svg viewBox="-7 -8 14 16" aria-hidden="true">'+egg(0,0,1.25,col,pat)+'</svg></i><span>'+lab+'</span></button>'}
+    box.querySelector('[data-k="c"]').innerHTML=COL.map(function(o){return sw(o[0],o[1],'')}).join('');
+    box.querySelector('[data-k="p"]').innerHTML=PAT.map(function(o){return sw(o[0],'#EFE6D2',o[1])}).join('');
+    area.appendChild(box);
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var bc=box.querySelectorAll('[data-k="c"] .sw'),bp=box.querySelectorAll('[data-k="p"] .sw');
+    function draw(){
+      eg.innerHTML=egg(143,106,3.2,COL[c][1],PAT[pt][1])+egg(177,110,3.2,COL[c][1],PAT[pt][1]);
+      bc.forEach(function(b,k){b.setAttribute('aria-pressed',k===c)});bp.forEach(function(b,k){b.setAttribute('aria-pressed',k===pt)});
+    }
+    function check(kind){
+      if(c===2&&pt===2){done=true;box.querySelectorAll('.sw').forEach(function(b){b.disabled=true});say(msg,'Where did it go?');
+        later(function(){look.style.display='';say(msg,l.win);finish(i)},1300);return}
+      if(kind==='c')say(msg,c===0?'White stands out on sand.':c===1?'Blue is easy to see!':'Right color! Check the <b>pattern</b>.',c!==2);
+      else say(msg,pt===0?'Plain eggs don’t look like pebbles.':pt===1?'Stripes stand out here.':'Pebble spots! Now the <b>color</b>.',pt!==2);
+    }
+    bc.forEach(function(b,k){b.addEventListener('click',function(){if(done)return;c=k;draw();check('c');into(msg)})});
+    bp.forEach(function(b,k){b.addEventListener('click',function(){if(done)return;pt=k;draw();check('p');into(msg)})});
+    draw();into(box);
+  },
+
+  /* 第 4 關：從下面開始疊hollow blocks，蓋一間Shelter */
+  brick:function(area,i,l){
+    var W=48,H=28,X0=64,Y0=46,CELLS=[[2,0],[2,3],[1,0],[1,3],[0,0],[0,3],[0,1],[0,2]],has={},n=0,done=false,raf=0;
+    function key(r,c){return r+','+c}
+    function xy(r,c){return [X0+c*W,Y0+r*H]}
+    function ok(r,c){if(r===2||has[key(r+1,c)])return true;if(r===0&&c===1)return !!has[key(0,0)]||!!has[key(0,2)];if(r===0&&c===2)return !!has[key(0,3)]||!!has[key(0,1)];return false}
+    var CH=[[44,130],[274,132],[296,127]],IN=[[136,130],[160,131],[184,130]];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#C9D1D6"><path d="M30 30Q40 14 60 22Q74 8 92 22Q108 18 108 32Q90 40 60 38Q34 42 30 30Z" fill="#AEB8BF"/><path d="M200 26Q214 10 236 20Q254 10 268 26Q282 30 270 40Q240 44 214 40Q194 38 200 26Z" fill="#AEB8BF"/>'+
+      '<g id="rain"></g><rect x="-400" y="130" width="1200" height="100" fill="#E6D6B0"/>';
+    var r=rnd(5);for(var k=0;k<40;k++)s+='<ellipse cx="'+f1(r()*320)+'" cy="'+f1(136+r()*50)+'" rx="1.6" ry="1.1" fill="'+['#9C8566','#BFAE8A','#8F8A80'][k%3]+'"/>';
+    s+='<g id="slots"></g><g id="bricks"></g><g id="ch"></g><g id="bad"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),slots=svg.querySelector('#slots'),bricks=svg.querySelector('#bricks'),chG=svg.querySelector('#ch'),bad=svg.querySelector('#bad'),rain=svg.querySelector('#rain');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function drawSlots(){var h='';CELLS.forEach(function(q){if(has[key(q[0],q[1])])return;var p=xy(q[0],q[1]),o=ok(q[0],q[1]);h+='<rect x="'+(p[0]+2)+'" y="'+(p[1]+2)+'" width="'+(W-4)+'" height="'+(H-4)+'" rx="3" fill="'+(o?'#FFF8EC':'none')+'" fill-opacity=".5" stroke="'+(o?'#DB2E27':'#8A7A70')+'" stroke-width="'+(o?2:1.4)+'" stroke-dasharray="5 4"/>'});slots.innerHTML=h}
+    var cks=CH.map(function(p){var g=document.createElementNS(NS,'g');g.innerHTML=chick(0,0,1.25);chG.appendChild(g);g.setAttribute('transform','translate('+p[0]+' '+p[1]+')');return g});
+    function place(r,c){
+      var p=xy(r,c);
+      if(!ok(r,c)){bad.innerHTML='<rect x="'+p[0]+'" y="'+p[1]+'" width="'+W+'" height="'+H+'" rx="3" fill="#DB2E27" opacity=".25"/><path d="M'+(p[0]+W/2-6)+' '+(p[1]+H/2-6)+'l12 12m0 -12l-12 12" stroke="#DB2E27" stroke-width="3" stroke-linecap="round"/>';later(function(){bad.innerHTML=''},700);
+        say(msg,'It’ll fall! Start at the <b>bottom</b>.',1);return}
+      has[key(r,c)]=1;n++;bar.style.width=(n/CELLS.length*100)+'%';
+      var g=document.createElementNS(NS,'g');g.innerHTML=brick(p[0],p[1],W,H);bricks.appendChild(g);
+      if(!reduce){g.style.transform='translateY(-26px)';g.style.opacity='0';requestAnimationFrame(function(){requestAnimationFrame(function(){g.style.transition='transform .25s cubic-bezier(.3,1.4,.5,1),opacity .15s';g.style.transform='';g.style.opacity='1'})})}
+      drawSlots();
+      if(n>=CELLS.length){done=true;storm()}
+      else if(n===2)say(msg,'Good! Stack higher.');
+      else if(n===4)say(msg,'Posts done. Add a <b>roof</b>.');
+      else if(n<4||n>4)msg.hidden=true;
+    }
+    function storm(){
+      say(msg,'Built! Here comes rain…');
+      var drops=[];for(var k=0;k<46;k++){var x=Math.random()*330-5;var g=document.createElementNS(NS,'path');g.setAttribute('stroke','#7FA6C2');g.setAttribute('stroke-width','1.6');g.setAttribute('stroke-linecap','round');rain.appendChild(g);drops.push({x:x,y:Math.random()*130,v:160+Math.random()*80,el:g,stop:x>58&&x<262?44:130})}
+      var t0=performance.now(),last=t0;
+      (function f(now){var dt=Math.min(60,now-last)/1000;last=now;
+        drops.forEach(function(d){d.y+=d.v*dt;if(d.y>d.stop){d.y=-10-Math.random()*20}d.el.setAttribute('d','M'+f1(d.x)+' '+f1(d.y)+'l-2 8')});
+        var q=Math.min(1,(now-t0-300)/(reduce?1:1500));if(q>0)cks.forEach(function(g,k){var e=q*q*(3-2*q),x=CH[k][0]+(IN[k][0]-CH[k][0])*e,y=CH[k][1]+(IN[k][1]-CH[k][1])*e-Math.abs(Math.sin(q*12))*2*(1-q);g.setAttribute('transform','translate('+f1(x)+' '+f1(y)+') scale('+(IN[k][0]>CH[k][0]?-1:1)+' 1)')});
+        raf=requestAnimationFrame(f)})(t0);
+      loops.push(function(){cancelAnimationFrame(raf)});
+      later(function(){say(msg,l.win);finish(i)},2000);
+    }
+    svg.addEventListener('pointerdown',function(e){if(done)return;var p=toSvg(svg,e),best=null,bd=40;CELLS.forEach(function(q){if(has[key(q[0],q[1])])return;var c=xy(q[0],q[1]),d=Math.hypot(c[0]+W/2-p.x,c[1]+H/2-p.y);if(d<bd){bd=d;best=q}});if(best)place(best[0],best[1])});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enter adds a block');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var q=CELLS.filter(function(q){return !has[key(q[0],q[1])]&&ok(q[0],q[1])})[0];if(q)place(q[0],q[1])}});
+    later(function(){if(n===0&&!done)say(msg,'Tap both red boxes at the <b>bottom</b>.')},9000);
+    drawSlots();
+  },
+
+  /* 第 5 關：左右拖Turn the 360° camera，找到流浪狗和闖進封鎖線拍照的人 */
+  pano:function(area,i,l){
+    var PW=960,off=340,found=0,done=false,sx=0,off0=0,moved=0;
+    var T=[{k:'dog',x:300,y:104,r:30,t:'A <b>stray dog</b>! Volunteers alerted.'},{k:'cam',x:706,y:104,r:30,t:'The visitor crossed the <b>line</b>. Volunteers asked them to step back.'}];
+    var O=[{x:150,y:108,r:24,t:'An <b>egret</b> eating. Keep looking.'},{x:560,y:90,r:22,t:'A <b>volunteer</b> outside. All safe.'},{x:470,y:166,r:26,t:'A <b>solar panel</b> powers the cameras.'}];
+    function pan(){
+      var h='<rect x="0" y="-300" width="'+PW+'" height="380" fill="#CFE8F2"/><rect x="0" y="76" width="'+PW+'" height="34" fill="#E6D6B0"/>';
+      // 遠方的樹、屋子
+      [[60,'t'],[220,'h'],[380,'t'],[420,'t'],[640,'h'],[820,'t'],[880,'h']].forEach(function(o){var x=o[0];h+=o[1]==='t'?'<ellipse cx="'+x+'" cy="70" rx="16" ry="11" fill="#9CC08A"/><ellipse cx="'+(x+18)+'" cy="73" rx="11" ry="8" fill="#8DB57C"/>':'<rect x="'+(x-14)+'" y="62" width="28" height="15" fill="#F3EAD9" stroke="#C9B89A"/><path d="M'+(x-17)+' 63L'+x+' 52L'+(x+17)+' 63Z" fill="#C0583F"/>'});
+      // 封鎖線（一根一根的小柱子拉繩子）
+      h+='<path d="M0 88H'+PW+'" stroke="#DB2E27" stroke-width="1.4"/>';for(var x=10;x<PW;x+=48)h+='<path d="M'+x+' 82V96" stroke="#8A6A48" stroke-width="2"/><path d="M'+(x+16)+' 88l4 5h-8Z" fill="#DB2E27"/><path d="M'+(x+32)+' 88l4 5h-8Z" fill="#fff" stroke="#DB2E27" stroke-width=".6"/>';
+      h+='<g transform="translate(250 92)"><path d="M0 0V-16" stroke="#8A6A48" stroke-width="2"/><rect x="-11" y="-28" width="22" height="13" rx="2" fill="#fff" stroke="#8A6A48"/><text y="-18.5" font-size="9.5" font-weight="700" fill="#DB2E27" text-anchor="middle">Keep out</text></g>';
+      h+='<rect x="0" y="108" width="'+PW+'" height="56" fill="#8FCFE3"/><path d="M0 124H'+PW+'M0 146H'+PW+'" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="10 16"/>';
+      h+=egret(150,108,.85)+person(560,90,.9,'vol');
+      h+='<g class="t-dog">'+dog(300,106,1.35)+'</g><g class="t-cam">'+person(706,108,1.1,'cam')+'</g>';
+      // 方舟的竹子平台（就在鏡頭前面）
+      h+='<rect x="0" y="160" width="'+PW+'" height="40" fill="#D2B37A"/>';for(var x2=0;x2<PW;x2+=9)h+='<path d="M'+x2+' 160V200" stroke="#B8955A" stroke-width="1.2"/>';
+      h+='<path d="M0 160H'+PW+'" stroke="#9A7A48" stroke-width="2"/>';
+      [[60,'sit'],[120,'d'],[200,'sit'],[330,'d'],[390,'sit'],[600,'d'],[660,'sit'],[780,'sit'],[850,'d'],[920,'sit']].forEach(function(o,k){
+        h+=o[1]==='d'?'<path d="M'+o[0]+' 172v-6" stroke="#8A6A48" stroke-width="2"/><g opacity=".9">'+lt(o[0],166,1.5,'')+'</g>':lt(o[0],174,1.5,'sit')});
+      h+='<g transform="translate(470 170)"><path d="M0 0V-8" stroke="#6E6E6E" stroke-width="2"/><path d="M-18 -8L18 -8L12 -22L-12 -22Z" fill="#3E6B9A" stroke="#2A4A6A"/><path d="M-6 -22L-9 -8M6 -22L9 -8M-15 -15H15" stroke="#9AC0E0" stroke-width=".8"/></g>';
+      // 方位
+      [['N',0],['E',240],['S',480],['W',720]].forEach(function(o){h+='<text x="'+o[1]+'" y="28" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle">'+o[0]+'</text>'});
+      for(var x3=0;x3<PW;x3+=30)h+='<path d="M'+x3+' 16V'+(x3%240?20:22)+'" stroke="#6C2024" stroke-width="1.2" opacity=".6"/>';
+      return h;
+    }
+    var P=pan(),s='<svg class="mini" viewBox="0 0 320 190" style="background:#CFE8F2"><rect x="-400" y="160" width="1200" height="80" fill="#D2B37A"/><g id="pw"><g>'+P+'</g><g transform="translate('+PW+' 0)">'+P+'</g></g>'+
+      '<path d="M154 34L160 41L166 34Z" fill="#DB2E27"/><path d="M40 48V36H52M280 48V36H268M40 144V156H52M280 144V156H268" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="52" cy="48" r="3.4" fill="#DB2E27"/><text x="59" y="52" font-size="13" font-weight="700" fill="#fff" stroke="#6C2024" stroke-width="2" paint-order="stroke">360°</text><g id="mk"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pw=svg.querySelector('#pw'),mk=svg.querySelector('#mk');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function mod(a){return ((a%PW)+PW)%PW}
+    function setOff(o){off=mod(o);pw.setAttribute('transform','translate('+f1(-off)+' 0)');mk.innerHTML=''}
+    function dist(a,b){var d=Math.abs(a-b);return Math.min(d,PW-d)}
+    function hit(px,py){
+      var wx=mod(px+off);
+      for(var k=0;k<T.length;k++){var t=T[k];if(!t.ok&&dist(wx,t.x)<t.r&&Math.abs(py-(t.y-20))<34){t.ok=true;got(t);return}}
+      for(var j=0;j<O.length;j++){var o=O[j];if(dist(wx,o.x)<o.r&&Math.abs(py-(o.y-12))<28){say(msg,o.t,1);return}}
+    }
+    function got(t){
+      found++;bar.style.width=(found/2*100)+'%';
+      var sx2=mod(t.x-off);if(sx2>PW-320)sx2-=PW;
+      mk.innerHTML='<circle cx="'+f1(sx2)+'" cy="'+(t.y-20)+'" r="30" fill="none" stroke="#DB2E27" stroke-width="3"/>';
+      svg.querySelectorAll('.t-'+t.k).forEach(function(g){g.style.transition=reduce?'none':'transform 1.2s ease-in,opacity 1.2s';g.style.transform=t.k==='dog'?'translate(-70px,-8px)':'translate(0,-16px)';if(t.k==='dog')g.style.opacity='0'});
+      later(function(){mk.innerHTML=''},1200);
+      if(found>=2){done=true;say(msg,t.t);later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1300)}
+      else say(msg,t.t+' One more! Keep turning.');
+    }
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){sx=p.x;off0=off;moved=0;return}
+      if(t==='move'){var dx=p.x-sx;moved=Math.max(moved,Math.abs(dx));if(moved>4)setOff(off0-dx);return}
+      if(t==='up'&&moved<6)hit(p.x,p.y);
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Arrows turn, Enter selects the center');
+    svg.addEventListener('keydown',function(e){if(done)return;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setOff(off+(e.key==='ArrowRight'?40:-40))}
+      else if(e.key==='Enter'||e.key===' '){e.preventDefault();var c=mod(off+160),t=T.filter(function(t){return !t.ok&&dist(c,t.x)<80})[0];if(t){t.ok=true;got(t)}}});
+    later(function(){if(!found&&!done)say(msg,'<b>Drag sideways</b> to scan the shore for trouble.')},8000);
+    setOff(off);
+  },
+
+  /* 第 6 關：拖卡片換位置，把A tern’s summer排好順序 */
+  order:function(area,i,l){
+    var EV=['April','Fish gift','Lay eggs','Hatch','Practice','August'],CW=82,CH=58,SL=[[70,26],[160,26],[250,26],[70,98],[160,98],[250,98]];
+    var ord=[0,1,2,3,4,5],cards=[],held=null,ox=0,oy=0,done=false,raf=0,mv=0;
+    do{ord.sort(function(){return Math.random()-.5})}while(ord.filter(function(k,j){return k===j}).length>1);
+    function pic(k){
+      if(k===0)return '<path d="M-24 10q6 -4 12 0t12 0t12 0t12 0" stroke="#7CC3DB" stroke-width="2.2" fill="none" stroke-linecap="round"/><g transform="scale(-1 1)">'+lt(0,-2,.9,'fly')+'</g>';
+      if(k===1)return '<g transform="translate(-14 12) scale(-1 1)">'+lt(0,0,.75,'')+'</g>'+lt(12,12,.75,'fish');
+      if(k===2)return '<ellipse cy="8" rx="22" ry="7" fill="#D8C59C"/>'+egg(-6,5,1.6,'#D9C79F','dot')+egg(6,6,1.6,'#D9C79F','dot');
+      if(k===3)return '<ellipse cy="12" rx="22" ry="5" fill="#D8C59C"/>'+chick(-2,12,1.15)+'<path d="M10 12a5 5 0 0 1 10 0Z" fill="#D9C79F" stroke="#B8A57E" stroke-width=".6"/>';
+      if(k===4)return '<path d="M-24 14Q0 0 24 14Z" fill="#CDB48A"/><g transform="translate(0 -2) scale(-1 1)">'+lt(0,0,.8,'down')+'</g>';
+      return '<g transform="scale(-1 1)">'+lt(10,-4,.7,'fly')+lt(-8,4,.55,'down')+'</g><path d="M-20 -8V12M-25 7L-20 12L-15 7" stroke="#DB2E27" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#FBF3E4"><rect x="-400" y="170" width="1200" height="60" fill="#EFE3C8"/>';
+    SL.forEach(function(p,j){s+='<rect x="'+(p[0]-CW/2)+'" y="'+p[1]+'" width="'+CW+'" height="'+CH+'" rx="10" fill="none" stroke="#BD9558" stroke-width="1.4" stroke-dasharray="4 4"/>'});
+    s+='<path d="M40 176H280" stroke="#BD9558" stroke-width="2"/><path d="M274 171L281 176L274 181" fill="none" stroke="#BD9558" stroke-width="2"/><text x="40" y="168" font-size="14" fill="#8A7A70">Apr</text><text x="282" y="168" font-size="14" fill="#8A7A70" text-anchor="end">Aug</text>'+
+      '<g id="cs"></g><g id="nums"></g><g id="fly"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cs=svg.querySelector('#cs'),nums=svg.querySelector('#nums'),flyG=svg.querySelector('#fly');
+    SL.forEach(function(p,j){nums.insertAdjacentHTML('beforeend','<circle cx="'+(p[0]-CW/2+4)+'" cy="'+(p[1]+4)+'" r="9" fill="#6C2024"/><text x="'+(p[0]-CW/2+4)+'" y="'+(p[1]+8.5)+'" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">'+(j+1)+'</text>')});
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    EV.forEach(function(t,k){var g=document.createElementNS(NS,'g');g.style.cursor='grab';
+      g.innerHTML='<rect x="'+(-CW/2)+'" y="0" width="'+CW+'" height="'+CH+'" rx="10" fill="#fff" stroke="#BD9558" stroke-width="2"/><g transform="translate(0 22)">'+pic(k)+'</g><text y="'+(CH-6)+'" font-size="15.5" font-weight="700" fill="#2A2020" text-anchor="middle">'+t+'</text>';
+      cs.appendChild(g);cards[k]={el:g,x:0,y:0}});
+    function put(k,x,y,anim){var c=cards[k];c.x=x;c.y=y;c.el.style.transition=anim&&!reduce?'transform .22s ease-out':'none';c.el.style.transform='translate('+f1(x)+'px,'+f1(y)+'px)'}
+    function lay(skip){ord.forEach(function(k,j){if(k!==skip)put(k,SL[j][0],SL[j][1],true)})}
+    function right(){return ord.filter(function(k,j){return k===j}).length}
+    function score(){bar.style.width=(right()/6*100)+'%'}
+    ord.forEach(function(k,j){put(k,SL[j][0],SL[j][1],false)});score();
+    function complete(){
+      done=true;bar.style.width='100%';svg.querySelectorAll('#cs rect').forEach(function(r){r.setAttribute('stroke','#6C2024')});say(msg,'In order! Off they go…');
+      var t0=performance.now();
+      (function f(now){var q=Math.min(1,(now-t0)/(reduce?1:2200));cs.style.opacity=String(1-.7*Math.min(1,q*2));
+        flyG.innerHTML=[0,1,2].map(function(j){var d=Math.max(0,Math.min(1,q*1.3-j*.15));return '<g transform="translate('+f1(200-120*d+j*14)+' '+f1(-10+200*d+(j-1)*6)+') rotate(-60)">'+lt(0,0,j?1:1.2,Math.floor(now/150+j)%2?'down':'fly')+'</g>'}).join('');
+        if(q<1)raf=requestAnimationFrame(f)})(t0);
+      loops.push(function(){cancelAnimationFrame(raf)});
+      later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},reduce?0:2300);
+    }
+    function nearest(x,y){var b=0,bd=1e9;SL.forEach(function(p,j){var d=Math.hypot(p[0]-x,p[1]+CH/2-y);if(d<bd){bd=d;b=j}});return b}
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=null;mv=0;for(var j=0;j<6;j++){var k=ord[j],c=cards[k];if(Math.abs(p.x-c.x)<CW/2+4&&p.y>c.y-4&&p.y<c.y+CH+4){held=k;break}}
+        if(held===null)return;ox=cards[held].x-p.x;oy=cards[held].y-p.y;cs.appendChild(cards[held].el);cards[held].el.style.cursor='grabbing';return}
+      if(held===null)return;
+      if(t==='move'){mv++;var x=Math.max(40,Math.min(280,p.x+ox)),y=Math.max(0,Math.min(124,p.y+oy));put(held,x,y,false);
+        var j2=nearest(x,y+CH/2),cur=ord.indexOf(held);if(j2!==cur){ord.splice(cur,1);ord.splice(j2,0,held);lay(held)}return}
+      if(t==='up'){var k2=held;held=null;cards[k2].el.style.cursor='grab';lay(-1);score();
+        if(right()===6){complete();return}
+        if(mv>0)say(msg,'Cards in place: <b>'+right()+'</b>. Eggs come before chicks.',right()<3)}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enter sorts the cards');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();ord=[0,1,2,3,4,5];lay(-1);complete()}});
+    later(function(){if(!done&&right()<2)say(msg,'<b>Hold</b> and drag a card. Others move aside.')},9000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

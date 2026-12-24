@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cannon Mission · Eternal Golden Castle, Anping</title>
+<meta name="description" content="Help build the Eternal Golden Castle. Pull out four pointed corners and bridge the moat. Turn five cannons toward the sea, load one from the front and look inside for the marks of a real old cannon. Which island did the fort stand on?">
+<link rel="canonical" href="https://tainanyo.tw/en/eternal.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/eternal.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/eternal.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/eternal.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/eternal.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/eternal.html">
+<meta property="og:title" content="Cannon Mission · Eternal Golden Castle, Anping">
+<meta property="og:description" content="Help build the Eternal Golden Castle. Pull out four pointed corners and bridge the moat. Turn five cannons toward the sea, load one from the front and look inside for the marks of a real old cannon. Which island did the fort stand on?">
+<meta property="og:image" content="https://tainanyo.tw/img/eternal.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cannon Mission · Eternal Golden Castle, Anping">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Cannon Mission","url":"https://tainanyo.tw/en/eternal.html","description":"Help build the Eternal Golden Castle. Pull out four pointed corners and bridge the moat. Turn five cannons toward the sea, load one from the front and look inside for the marks of a real old cannon. Which island did the fort stand on?","inLanguage":"en","image":"https://tainanyo.tw/img/eternal.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/eternal.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"安平（臺南市安平區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"安平區"},"geo":{"@type":"GeoCoordinates","latitude":23.0016,"longitude":120.1605}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Cannon Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map of Eternal Golden Castle, Anping"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Now and 1876"><button type="button" data-era="now" aria-pressed="true">Now</button><button type="button" data-era="past" aria-pressed="false">1876</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#E0DCC0',SEA='#7EB8D6',SEA2='#5A9AC0',GRASS='#9CB878',GRASS2='#7A9A58',BRICK='#C0603A',BRICK2='#8A3E24',SAND='#EED9A4',SAND2='#D8BE84',IRON='#3A3A40';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// Cannon（從旁邊看）：dir 1 砲口朝右
+function cannon(x,y,s,dir,big){var L=big?34:24,h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-14 0L-6 -10H12L18 0Z" fill="#8A5A3A" stroke="#5A3A20" stroke-width="1.2"/><circle cx="-4" cy="0" r="6" fill="#5A3A20"/><circle cx="12" cy="0" r="6" fill="#5A3A20"/>';
+  h+='<path d="M-10 -14L'+L+' -18V-10L-10 -6Z" fill="'+IRON+'" stroke="#1A1A20" stroke-width="1.2"/><circle cx="-12" cy="-10" r="5" fill="'+IRON+'"/>';
+  return h+'</g>'}
+// 人（從旁邊看）
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hat?'<path d="M-12 -44Q0 -54 12 -44Z" fill="#3A3434"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="#3A2E28"/>';
+  return h+'</g>'}
+// bastion（從上面看）：四角突出的城
+function fortTop(cx,cy,r,s){var h='<g transform="translate('+f1(cx)+' '+f1(cy)+') scale('+f1(s||1)+')">',pts=[];
+  [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(c,k){var nx=[[1,-1],[1,1],[-1,1],[-1,-1]][k],px=[[-1,1],[-1,-1],[1,-1],[1,1]][k];
+    pts.push([c[0]*r+(px[0]-c[0])*r*.25,c[1]*r+(px[1]-c[1])*r*.25]);pts.push([c[0]*r*1.35,c[1]*r*1.35]);pts.push([c[0]*r+(nx[0]-c[0])*r*.25,c[1]*r+(nx[1]-c[1])*r*.25])});
+  return h+'<path d="M'+pts.map(function(p){return f1(p[0])+' '+f1(p[1])}).join('L')+'Z" fill="'+GRASS+'" stroke="'+BRICK2+'" stroke-width="3"/></g>'}
+var ICON={
+  star:'<path d="M0 -11L4 -4L11 -4L6 2L8 10L0 6L-8 10L-6 2L-11 -4L-4 -4Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  bridge:'<path d="M-12 4H12M-12 0H12" stroke="#fff" stroke-width="2"/><path d="M-8 0V4M-3 0V4M2 0V4M7 0V4" stroke="#fff" stroke-width="1.4"/><path d="M-12 9q4 -2 8 0t8 0t8 0" stroke="#fff" stroke-width="1.4" fill="none"/>',
+  cannon:'<path d="M-9 2L9 -6V-1L-9 6Z" fill="#fff"/><circle cx="-4" cy="7" r="3.4" fill="none" stroke="#fff" stroke-width="1.8"/>',
+  load:'<path d="M-11 2H6" stroke="#fff" stroke-width="5"/><circle cx="9" cy="2" r="3" fill="#fff"/><path d="M-11 -6H2" stroke="#fff" stroke-width="2"/>',
+  spiral:'<circle r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 -6Q6 -4 5 2Q3 6 -2 5Q-5 2 -3 -1" stroke="#fff" stroke-width="1.6" fill="none"/>',
+  island:'<ellipse cx="-6" cy="-5" rx="5" ry="3" fill="none" stroke="#fff" stroke-width="1.6"/><ellipse cx="2" cy="1" rx="5" ry="3" fill="#fff"/><ellipse cx="8" cy="7" rx="4" ry="2.6" fill="none" stroke="#fff" stroke-width="1.6"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF0F2" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="168" width="1200" height="60" fill="'+GRASS2+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EAF0F2" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#EAF0F2" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：AnpingEternal Golden Castle一帶。西邊是Taiwan Strait和安平港，城是四角突出的bastion，外面圍著moat，Gate朝北有橋。
+// 「Now」是Eternal Golden Castle古蹟（地圖一開始的樣子）；「1876」剛蓋好，砲口對著Sea
+var STOPS=[{lv:1,n:'Bastions',x:420,y:300,k:'star'},{lv:2,n:'Moat',x:440,y:130,k:'bridge'},{lv:3,n:'Seaward',x:250,y:300,k:'cannon'},{lv:4,n:'Loading',x:330,y:420,k:'load'},{lv:5,n:'Old cannon',x:560,y:400,k:'spiral'},{lv:6,n:'Erkunshen',x:120,y:520,k:'island'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='star')return t+fortTop(0,0,16,1)+'</g>';
+  if(s.k==='bridge')return t+'<path d="M-30 0H30" stroke="'+SEA2+'" stroke-width="12"/><path d="M-12 -6V6M-4 -6V6M4 -6V6M12 -6V6" stroke="#8A5A3A" stroke-width="4"/></g>';
+  if(s.k==='cannon')return t+cannon(0,12,1,-1,true)+'</g>';
+  if(s.k==='load')return t+cannon(-4,12,.9,1,true)+'<circle cx="30" cy="-2" r="5" fill="#2A2020"/></g>';
+  if(s.k==='spiral')return t+'<circle r="14" fill="'+IRON+'"/><circle r="8" fill="#1A1A20"/><path d="M0 -6Q5 -3 4 2" stroke="#8A8A90" stroke-width="1.6" fill="none"/></g>';
+  return t+'<ellipse cx="-12" cy="-8" rx="14" ry="7" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="1.6"/><ellipse cx="10" cy="8" rx="14" ry="7" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="1.6"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  h+='<rect x="-400" y="-300" width="580" height="1200" fill="'+SEA+'"/><path d="M180 -300V900" stroke="'+SAND+'" stroke-width="30"/>';
+  // moat和bastion
+  h+='<circle cx="420" cy="300" r="170" fill="'+SEA+'" opacity=".85"/><circle cx="420" cy="300" r="140" fill="'+LAND+'"/>'+fortTop(420,300,90,1)+'<path d="M420 130V170" stroke="#8A5A3A" stroke-width="16"/>';
+  // Now：遊客、樹
+  h+='<g id="now">'+[[600,160],[640,480],[220,600],[700,300]].map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="24" fill="'+GRASS2+'" opacity=".8"/>'}).join('')+person(400,300,1,'#DB2E27')+person(440,310,1,'#4A86B8')+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Now a national historic site</text></g>';
+  // 1876：砲口對著Sea
+  h+='<g id="past">'+[0,1,2,3,4].map(function(k){return cannon(330,220+k*40,1.1,-1,true)}).join('')+person(420,300,1,'#3A5A8A',{hat:true})+
+    '<text x="420" y="618" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">1876 · Cannons face the sea</text></g>';
+  h+='<path d="M420 300Q440 220 440 130Q340 200 250 300Q290 380 330 420Q450 420 560 400Q300 520 120 520" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Eternal Golden Castle',660,90,26,'#6C2024');
+  h+=T('Anping',660,110,14,'#8A7A70');
+  h+=T('Taiwan Strait',0,300,16,'#2E5A74',SEA);
+  h+='<g transform="translate(760 80)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',420,640,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-40,740,740],kick:'Cannon Mission',h:'Eternal Golden Castle in Anping',
+   html:'<p>Can you spot four pointed corners on the coast of <b>Anping</b> in Tainan? That’s the <b>Eternal Golden Castle</b>, a <b>fort</b> built in <b>1876</b> to guard Anping Harbor.</p><p>An official named <b>Shen Baozhen</b> wrote the four characters above the gate. They express a wish that the fort would <b>stay strong forever</b>.</p><p class="task">Join a guide to see how the fort took shape and what it looks like today. Earn a stamp for every level you finish!</p>',
+   after:'<p class="note">Switch between <b>Now</b> and <b>1876</b> at the top right of the map.<br>Stay back from the water. Don’t climb on the walls, the edge of the moat or the historic cannons.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],era:'past',kick:'Level 1 · Bastions in 1874',h:'Pull out four pointed corners',
+   html:'<p>In <b>1874</b>, Japan sent troops to Taiwan in the Mudan Incident. The Qing government sent <b>Shen Baozhen</b> to strengthen the coastal defenses. He decided to build a fort by Anping Harbor and asked a <b>French engineer</b> to help design it.</p><p>A <b>sandbar</b> is a low bank of sand. There were lots outside Anping Harbor, but no mountains for shelter. So each corner got a <b>bastion</b> that <b>sticks out in a point</b>. From those corners, guards could see every wall.</p><p class="note">For grown-ups: CNA (July 9, 2024) describes Shen’s orders in 1874 and completion in 1876. Global Views City (Aug. 3, 2023) covers the Mudan Incident, sandbars, lines of sight and Taiwan’s only surviving bastions. The sources name different Frenchmen in charge, so we use “French engineer.”</p>',
+   task:'Start with a square fort. Hold the red dot at each <b>corner</b> and pull <b>outward</b>. Turn all <b>4 corners</b> into pointed bastions!',game:'bastion',stamp:['star','Bastions built'],
+   win:'All 4 corners are pointed! From each tip you can see the walls to your left and right.',
+   why:['Where did bastions come from?','Forts with bastions caught on in Italy <b>over 500 years ago</b>. The Eternal Golden Castle is <b>Taiwan’s only remaining fort of this kind</b>.'],
+   q:{t:'Why did the builders give the fort four pointed corners?',o:['It looks nicer','So the guards could see every wall','To let rainwater drain away'],a:1,hint:'Look at the second paragraph of the card.',
+      e:'That’s right! Guards could see every wall with <b>no blind spots</b>.'}},
+  {cam:[0,0,300,225],era:'past',kick:'Level 2 · Moat',h:'Build a wooden bridge',
+   html:'<p>Workers dug a <b>ditch</b> around the fort and filled it with water. This <b>moat</b> made it hard for enemies to get close.</p><p>People entered across a <b>wooden bridge</b> outside the gate. It broke during the Japanese period. Today’s concrete bridge took its place.</p><p class="note">For grown-ups: CNA (July 9, 2024) describes the moat and the wooden bridge replaced with reinforced concrete during the Japanese period. The game imagines how the boards were laid.</p>',
+   task:'There’s no bridge yet! Drag the <b>planks</b> from the bank to the dashed outlines over the moat. Lay all <b>6 planks</b> so the soldier can cross.',game:'bridge',stamp:['bridge','Bridge ready'],
+   win:'The wooden bridge is ready! The soldier crossed the moat and went through the gate.',
+   why:['What’s a moat for?','Water keeps enemies away from the walls. The only way in is a narrow <b>bridge</b>, which is easier to guard.'],
+   q:{t:'How did people cross the moat to enter the fort long ago?',o:['A wooden bridge','Swim','Fly in a plane'],a:0,hint:'Look at the second paragraph of the card.',
+      e:'That’s right! They crossed a <b>wooden bridge</b>.'}},
+  {cam:[0,0,300,225],era:'past',kick:'Level 3 · Seaward cannons',h:'Turn the cannons to the sea',
+   html:'<p>The Eternal Golden Castle guarded the <b>harbor entrance</b>. Its biggest cannons had to face the <b>sea</b>.</p><p>The <b>sea side</b> held <b>5 big cannons</b>. Each was an <b>Armstrong cannon</b> made in Britain. The other three sides had smaller 20-pounder and 40-pounder cannons.</p><p class="note">For grown-ups: CNA (July 9, 2024) lists 5 muzzle-loading Armstrong cannons facing the sea, 4 each of the smaller 20- and 40-pounders on the other sides and a central drill ground. Positions are illustrative.</p>',
+   task:'The <b>sea</b> is on the left. Drag all <b>5 big cannons</b> to the dashed outlines on the wall <b>facing the sea</b>!',game:'aim',stamp:['cannon','Facing the sea'],
+   win:'All 5 face the sea! You can spot incoming ships right away.',
+   why:['Why is there a big open space in the middle?','This is where <b>soldiers trained</b>. If trouble came, they ran to their posts on the walls.'],
+   q:{t:'How many big cannons faced the sea at the Eternal Golden Castle?',o:['1 cannon','100 cannons','5 cannons'],a:2,hint:'Count the cannons you just placed.',
+      e:'That’s right! There were <b>5 big cannons</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Muzzle-loading cannon',h:'Load from the front',
+   html:'<p>Each Armstrong cannon here was a <b>muzzle-loading cannon</b>. Soldiers put the powder and ball in through the <b>opening at the front</b>, called the muzzle.</p><p>Some cannons you see today are copies. In 2024 the fort added a <b>full-size model</b> based on old photos from the Japanese period.</p><p class="note">For grown-ups: CNA (July 9, 2024) describes the Armstrong muzzle-loaders, 1975 display copies and a full-size fiberglass replica added in 2024 from period photographs. The game simplifies loading to three steps.</p>',
+   task:'Drag the pieces to the <b>muzzle</b> in order. Start with the <b>powder bag</b>, then the <b>ball</b>. Finally, use the <b>long rod</b> to push them all the way in!',game:'load',stamp:['load','Cannon loaded'],
+   win:'All loaded! A muzzle-loader takes each piece through the front.',
+   why:['Why call it a muzzle-loader?','The muzzle is the opening at the <b>front</b> of the barrel. That’s where these cannons were loaded. Later cannons were faster to load through the <b>back</b>. Those are called breech-loaders.'],
+   q:{t:'Where do the powder and ball go into a muzzle-loading cannon?',o:['The back of the cannon','The muzzle at the front','A small hole in the side'],a:1,hint:'Where did you just put the pieces?',
+      e:'That’s right! Through the <b>muzzle at the front</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Old cannon',h:'Find the original cannon',
+   html:'<p>Most cannons on the walls are copies from <b>1975</b>. A copy like this is a <b>display cannon</b>. But there’s <b>one</b> real <b>20-pounder</b> from the old days!</p><p>How can you tell? The original has <b>spiral grooves</b> inside the barrel. They’re called <b>rifling</b>. They make the shell spin so it flies straighter.</p><p class="note">For grown-ups: CNA (July 9, 2024) says the wall cannons are 1975 replicas and one original 20-pounder still has visible rifling. The grooves give the shell spin. We chose the cannon’s position for the game.</p>',
+   task:'Here are <b>5 small cannons</b>. <b>Tap a muzzle</b> to look inside. Find the one with <b>spiral grooves</b>!',game:'rifling',stamp:['spiral','Old cannon'],
+   win:'You found it! This small cannon with rifling has been here since 1876.',
+   why:['Why make display cannons?','Most of the original cannons were gone. In <b>1975</b>, people put copies back on the walls so visitors could see how the fort once looked.'],
+   q:{t:'What’s inside the original cannon’s barrel?',o:['Spiral grooves','A cat','Heaps of sand'],a:0,hint:'Look at the second paragraph of the card.',
+      e:'That’s right! It has <b>spiral grooves</b>.'}},
+  {cam:[0,0,300,225],era:'past',kick:'Level 6 · Erkunshen',h:'The second island',
+   html:'<p>The Eternal Golden Castle was first called <b>Erkunshen Battery</b>.</p><p>Long ago, 7 sandy islands lined the Taijiang Inland Sea from north to south. Each <b>coastal sandbar</b> was called a kunshen. The fort stood on the <b>second</b> one, Erkunshen. People also called it Great Anping Fort because a smaller Anping Fort stood nearby.</p><p class="note">For grown-ups: CNA (July 9, 2024) gives the fort’s earlier names. Tainan’s Water Resources Bureau (2017) describes seven islands, with Wanli in the south. See Beach Mission. The map simplifies their positions. They now form part of the mainland.</p>',
+   task:'Here are the 7 islands long ago. Start counting from the <b>north</b> at the top. Tap the <b>second</b> island to build the fort!',game:'island',stamp:['island','Erkunshen'],
+   win:'This is it, Erkunshen! The Eternal Golden Castle was built on this island.',
+   why:['Where is the seventh island today?','Sand and mud joined the islands to the land. The southernmost island, <b>Qi Kunshen</b>, is now <b>Wanli</b> in South District. Try Beach Mission to visit it!'],
+   q:{t:'What was the Eternal Golden Castle first called?',o:['Yikunshen Fort','Qikunshen Tower','Erkunshen Battery'],a:2,hint:'Look at the first sentence on the card.',
+      e:'That’s right! It was <b>Erkunshen Battery</b>.'}},
+  {cam:[40,-40,740,740],kick:'Mission complete',h:'Eternal Golden Castle in Anping',
+   html:'<p>You shaped four bastions, bridged the moat, faced 5 cannons out to sea and loaded one from the front. You found the old cannon with spiral grooves and built the fort on the second island. Come walk around this 150-year-old fort in Anping!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字看小圖（共用核心會讀） ---------- */
+var W_SKY='#E6F0F2',W_LAND='#F4EEE0',W_WARM='#F6E2DA';
+// Sea上一串coastal sandbar小島（從上面看），hi：第幾個塗紅邊
+function wIslands(hi){var s='';for(var k=0;k<7;k++){var x=-54+k*18,y=-78+k*26;s+='<ellipse cx="'+x+'" cy="'+y+'" rx="22" ry="10" fill="'+SAND+'" stroke="'+(k+1===hi?'#DB2E27':SAND2)+'" stroke-width="'+(k+1===hi?4:2)+'"/>'}return s}
+// moat（從上面看）：一圈水、中間是bastion、北邊有橋
+var W_MOAT='<circle r="96" fill="'+SEA+'"/><circle r="74" fill="'+LAND+'"/>'+fortTop(0,0,44,1)+'<path d="M0 -100V-70" stroke="#8A5A3A" stroke-width="16"/><path d="M-8 -98V-72M0 -98V-72M8 -98V-72" stroke="#5A3A20" stroke-width="1.4"/>';
+var WORDS={
+  'fort':['A place with cannons that guard a harbor. Workers finished the Eternal Golden Castle in 1876 to protect Anping Harbor.','<rect x="-90" y="10" width="180" height="50" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="2"/><rect x="-90" y="2" width="180" height="10" fill="'+GRASS+'"/>'+cannon(-10,6,2.6,-1,true),W_SKY],
+  'Shen Baozhen':['The Qing official sent to Taiwan in 1874 to guard the coast. He had the fort built and wrote the four characters over the gate.',person(0,60,2.6,'#3A5A8A',{hat:true}),W_WARM],
+  'sandbar':['A low bank of sand by the sea. Anping Harbor had sandbars but no mountains to protect it, so the builders added bastions.','<ellipse cx="-30" cy="-18" rx="70" ry="14" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="2"/><ellipse cx="40" cy="26" rx="60" ry="12" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="2"/>',SEA],
+  'bastion':['A pointed corner that lets guards see along the walls. The Eternal Golden Castle has four and is the last fort of this kind in Taiwan.',fortTop(0,0,50,1),W_LAND],
+  'moat':['A ditch of water that keeps enemies away. To get into the Eternal Golden Castle, you cross the bridge outside the gate.',W_MOAT,W_LAND],
+  'Armstrong cannon':['Five of these cannons faced the sea. Soldiers loaded them from the front. In 2024 the fort added a full-size model based on old photos.',cannon(0,0,3.2,-1,true),W_SKY],
+  'muzzle-loading cannon':['A cannon loaded with powder and a ball from the front. Later cannons that loaded from the back were called breech-loaders.',cannon(-30,20,2.6,1,true)+'<circle cx="104" cy="-26" r="10" fill="#2A2020"/><path d="M96 -48Q80 -60 70 -48" stroke="#DB2E27" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M64 -54l6 6l-8 2" stroke="#DB2E27" stroke-width="4" fill="none" stroke-linecap="round"/>',W_SKY],
+  'display cannon':['Most cannons on the walls are copies made in 1975 to show visitors what the old ones looked like.',cannon(-20,20,2.6,1,false)+'<rect x="44" y="-50" width="60" height="28" rx="4" fill="#fff" stroke="#8A7A70" stroke-width="2"/><text x="74" y="-29" font-size="19" font-weight="900" fill="#6C2024" text-anchor="middle">1975</text>',W_SKY],
+  'rifling':['Spiral grooves inside a barrel make a shell spin and fly straighter. You can still see them in one original 20-pounder at the fort.','<circle r="60" fill="'+IRON+'"/><circle r="40" fill="#1A1A20"/>'+[0,60,120,180,240,300].map(function(a){return '<path d="M0 -38Q22 -30 28 -8" stroke="#9A9AA0" stroke-width="4" fill="none" transform="rotate('+a+')"/>'}).join(''),W_LAND],
+  'coastal sandbar':['One of 7 sandy islands once lined up from north to south outside the Taijiang Inland Sea. They’re all joined to the land now.',wIslands(0),SEA],
+  'Erkunshen Battery':['The first name of the Eternal Golden Castle. It stood on the second sandy island counting from the north.',wIslands(2)+fortTop(-36,-52,15,1),SEA]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Eternal Golden Castle","Eternal Golden Castle, Anping"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-eternal';
+var NOTE='For grown-ups: The Eternal Golden Castle is in Anping District. Stay back from the moat. Do not climb the walls or historic cannons. Check admission and opening hours before visiting.<br>Sources: CNA (July 9, 2024) on Shen Baozhen, construction in 1874–1876, the five seaward Armstrong cannons, the moat, bridge and replicas from 1975 and 2024. A Global Views City column (August 3, 2023) explains the bastions and the 1983 designation as a national historic site. Tainan’s Water Resources Bureau (2017) describes the seven sandbars. The building steps, cannon positions, loading sequence and island layout are simplified for play. The map is not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var art='<rect x="-400" y="120" width="1200" height="20" fill="'+SEA+'"/><path d="M60 140V96H260V140Z" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="1.6"/><path d="M140 140V112Q160 96 180 112V140" fill="#5A3020"/>'+
+      '<rect x="128" y="74" width="64" height="18" fill="#F4ECD8" stroke="'+BRICK2+'" stroke-width="1.4"/><text x="160" y="88" font-size="12" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif">\u5104\u8f09\u91d1\u57ce</text>'+cannon(90,96,1.1,-1,true)+cannon(232,96,1.1,1,true)+'<rect x="-400" y="140" width="1200" height="30" fill="'+GRASS+'"/>';
+    setScene(idCard('Eternal Golden Castle','A fort built in 1876',art,[['Shen’s writing',160,50,160,74],['Cannon',70,62,84,82],['Gate',260,72,176,118]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：方城的 4 個角往外拉，變成尖尖的bastion */
+  bastion:function(area,i,l){
+    var C={x:160,y:96},R=46,D=[[-1,-1],[1,-1],[1,1],[-1,1]].map(function(d){return {d:d,o:0}}),hold=null,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SEA+'"><rect x="-400" y="-100" width="1200" height="400" fill="'+SEA+'"/><circle cx="160" cy="96" r="90" fill="'+SAND+'"/><g id="ft"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ft=svg.querySelector('#ft'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function corner(k){var d=D[k].d;return {x:C.x+d[0]*R,y:C.y+d[1]*R}}
+    function tipP(k){var d=D[k].d,o=D[k].o;return {x:C.x+d[0]*(R+o),y:C.y+d[1]*(R+o)}}
+    function draw(){var pts=[];D.forEach(function(q,k){var c=corner(k),prev=corner((k+3)%4),next=corner((k+1)%4),t=tipP(k);
+        pts.push([c.x+(prev.x-c.x)*.28,c.y+(prev.y-c.y)*.28]);pts.push([t.x,t.y]);pts.push([c.x+(next.x-c.x)*.28,c.y+(next.y-c.y)*.28])});
+      ft.innerHTML='<path d="M'+pts.map(function(p){return f1(p[0])+' '+f1(p[1])}).join('L')+'Z" fill="'+GRASS+'" stroke="'+BRICK2+'" stroke-width="4" stroke-linejoin="round"/>'+
+        (done?D.map(function(q,k){var t=tipP(k),a=corner((k+1)%4),b=corner((k+3)%4);return '<path d="M'+f1(t.x)+' '+f1(t.y)+'L'+f1(a.x)+' '+f1(a.y)+'M'+f1(t.x)+' '+f1(t.y)+'L'+f1(b.x)+' '+f1(b.y)+'" stroke="#F5D060" stroke-width="2" stroke-dasharray="4 4"/>'}).join(''):'');
+      hd.innerHTML=done?'':D.map(function(q,k){var t=tipP(k);return '<circle cx="'+f1(t.x)+'" cy="'+f1(t.y)+'" r="10" fill="#DB2E27" stroke="#fff" stroke-width="2" opacity="'+(q.o>=24?.4:1)+'"/>'}).join('');
+      bar.style.width=(done?100:D.filter(function(q){return q.o>=24}).length/4*90)+'%'}
+    draw();
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){hold=null;var best=24;D.forEach(function(q,k){var d=dist(p,tipP(k));if(d<best){best=d;hold=k}});if(hold===null)say(msg,'Pull a <b>red dot</b> at a corner outward.',1);return}
+      if(t==='move'&&hold!==null){var q=D[hold],dd=q.d,v=((p.x-C.x)*dd[0]+(p.y-C.y)*dd[1])/Math.SQRT2/1-R*Math.SQRT1_2*0;var o=clamp(((p.x-C.x)*dd[0]+(p.y-C.y)*dd[1])/2-R,0,40);q.o=o;draw();return}
+      if(t==='up'&&hold!==null){var q2=D[hold];hold=null;if(q2.o<24){say(msg,'Pull farther <b>out</b> to make a sharp point.',1)}else{q2.o=34;var n=D.filter(function(q){return q.o>=24}).length;if(n>=4){done=true;draw();lvDone(area,i,l,msg,'All 4 corners are bastions!');return}say(msg,'One pointed corner! '+(4-n)+' left.')}draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to pull out a pointed corner.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var q=D.filter(function(q){return q.o<24})[0];q.o=34;if(D.every(function(q){return q.o>=24})){done=true;draw();lvDone(area,i,l,msg,'All 4 corners are bastions!')}else draw()}});
+    later(function(){if(!D.some(function(q){return q.o>=24}))say(msg,'Pull the top left <b>red dot</b> up and left.')},6000);
+  },
+
+  /* 第 2 關：把Planks一片一片拖到moat上，鋪滿 6 片 */
+  bridge:function(area,i,l){
+    var SX=[118,136,154,172,190,208],SY=118,slot=SX.map(function(){return false}),n=0,hold=null,PILE={x:56,y:120},done=false,wk=-1;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF0F2"><rect x="-400" y="128" width="1200" height="60" fill="'+SEA+'"/><path d="M-400 128H108V190H-400Z" fill="'+GRASS+'"/><path d="M218 128H720V190H218Z" fill="'+GRASS+'"/><rect x="-400" y="182" width="1200" height="60" fill="'+SEA2+'"/>'+
+      '<path d="M226 128V54H320V128Z" fill="'+BRICK+'" stroke="'+BRICK2+'" stroke-width="1.6"/><path d="M246 128V92Q262 78 278 92V128" fill="#5A3020"/><path d="M226 54L240 44H320" stroke="'+BRICK2+'" stroke-width="3" fill="none"/>'+
+      '<text x="160" y="160" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">moat</text><g id="bg"></g><g id="pl"></g><g id="wk"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bg=svg.querySelector('#bg'),pl=svg.querySelector('#pl'),wkE=svg.querySelector('#wk'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function plank(x,y){return '<rect x="'+f1(x-8)+'" y="'+f1(y-6)+'" width="16" height="12" rx="1.5" fill="#B8864A" stroke="#7A5A30" stroke-width="1.2"/>'}
+    function draw(){bg.innerHTML=SX.map(function(x,k){return slot[k]?plank(x,SY+6):'<rect x="'+(x-8)+'" y="'+SY+'" width="16" height="12" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 3"/>'}).join('');
+      pl.innerHTML=n<6?[0,1,2].slice(0,Math.min(3,6-n)).map(function(k){return plank(PILE.x+k*2,PILE.y-k*8)}).join('')+'<text x="'+PILE.x+'" y="148" font-size="12" font-weight="700" fill="#3F5A2A" text-anchor="middle">Planks '+(6-n)+'</text>':'';
+      wkE.innerHTML=wk>=0?person(80+wk*170,120,.8,'#3A5A8A',{hat:true}):'';
+      hd.innerHTML=hold?plank(hold.x,hold.y):'';bar.style.width=(done?100:n/6*90)+'%'}
+    draw();
+    function drop(p){var best=14,k=-1;SX.forEach(function(x,j){if(slot[j])return;var d=Math.hypot(p.x-x,p.y-(SY+6));if(d<best){best=d;k=j}});
+      if(k<0){say(msg,'Put the plank in the <b>white outline</b> over the water.',1);return}
+      slot[k]=true;n++;draw();
+      if(n>=6){done=true;wk=0;anim(function(dt){wk=Math.min(1,wk+dt*.6);draw();if(wk>=1){lvDone(area,i,l,msg,'Bridge complete! The soldier walked into the fort.');return false}});return}
+      say(msg,'One plank down! '+(6-n)+' left.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(n<6&&dist(p,PILE)<28){hold={x:p.x,y:p.y};draw()}else say(msg,'Hold a <b>plank</b> on the left bank.',1);return}
+      if(t==='move'&&hold){hold.x=p.x;hold.y=p.y;draw();return}
+      if(t==='up'&&hold){var h=hold;hold=null;draw();drop(h)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to lay a plank over the moat.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var k=slot.indexOf(false);drop({x:SX[k],y:SY+6})}});
+    later(function(){if(!n)say(msg,'Drag a <b>plank</b> from the left bank to the outline on the water.')},6000);
+  },
+
+  /* 第 3 關：5 cannonsCannon拖到對著Sea的那面城牆 */
+  aim:function(area,i,l){
+    var SEAX=70,WS=[{x:118,y:40},{x:112,y:70},{x:108,y:100},{x:112,y:130},{x:118,y:160}].map(function(s){s.on=false;s.sea=true;return s});
+    var OTH=[{x:200,y:34},{x:238,y:96},{x:200,y:158}].map(function(s){s.sea=false;return s});
+    var n=0,hold=null,PILE={x:250,y:170},done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SEA+'"><rect x="-400" y="-100" width="490" height="400" fill="'+SEA+'"/><rect x="90" y="-100" width="700" height="400" fill="'+SAND+'"/>'+
+      '<text x="40" y="100" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Sea</text>'+fortTop(170,96,52,1)+
+      '<g id="sl"></g><g id="pl"></g><g id="hd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sl=svg.querySelector('#sl'),pl=svg.querySelector('#pl'),hd=svg.querySelector('#hd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function topCannon(x,y,ang){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+ang+')"><rect x="-6" y="-6" width="12" height="12" rx="2" fill="#8A5A3A"/><rect x="-2" y="-3" width="20" height="6" rx="2" fill="'+IRON+'"/></g>'}
+    function draw(){sl.innerHTML=WS.map(function(s){return s.on?topCannon(s.x,s.y,180):'<circle cx="'+s.x+'" cy="'+s.y+'" r="11" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>'}).join('')+OTH.map(function(s){return '<circle cx="'+s.x+'" cy="'+s.y+'" r="9" fill="none" stroke="#8A7A64" stroke-width="1.4" stroke-dasharray="3 3"/>'}).join('');
+      pl.innerHTML=n<5?topCannon(PILE.x,PILE.y,0)+'<text x="'+(PILE.x+30)+'" y="'+(PILE.y+4)+'" font-size="12" font-weight="700" fill="#5A4E48">×'+(5-n)+'</text>':'';
+      hd.innerHTML=hold?topCannon(hold.x,hold.y,180):'';bar.style.width=(done?100:n/5*90)+'%'}
+    draw();
+    function drop(p){var best=22,q=null;WS.concat(OTH).forEach(function(s){if(s.on)return;var d=dist(p,s);if(d<best){best=d;q=s}});
+      if(!q){say(msg,'Place it in the <b>red circle</b> on the wall.',1);return}
+      if(!q.sea){say(msg,'This side <b>faces inland</b>. Put the cannons on the <b>left</b> facing the sea.',1);return}
+      q.on=true;n++;draw();if(n>=5){done=true;draw();lvDone(area,i,l,msg,'All 5 cannons face the sea!');return}say(msg,'One cannon in place! '+(5-n)+' left.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(n<5&&dist(p,PILE)<26){hold={x:p.x,y:p.y};draw()}else say(msg,'Hold the <b>cannon</b> at bottom right.',1);return}
+      if(t==='move'&&hold){hold.x=p.x;hold.y=p.y;draw();return}
+      if(t==='up'&&hold){var h=hold;hold=null;draw();drop(h)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to place a cannon on the wall.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var q=WS.filter(function(s){return !s.on})[0];drop(q)}});
+    later(function(){if(!n)say(msg,'The sea is on the left. Drag the <b>cannon</b> to a red circle on that wall.')},6000);
+  },
+
+  /* 第 4 關：照順序從砲口放Charge、Ball，再用Rod推進去 */
+  load:function(area,i,l){
+    var MZ={x:236,y:84},IT=[{k:0,n:'Charge',x:90},{k:2,n:'Rod',x:160},{k:1,n:'Ball',x:230}].map(function(o){o.hx=o.x;o.y=o.hy=166;o.used=false;return o}),step=0,hold=null,off=null,done=false,push=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF0F2"><rect x="-400" y="140" width="1200" height="60" fill="'+GRASS+'"/>'+
+      '<path d="M40 140L60 114H150L166 140Z" fill="#8A5A3A" stroke="#5A3A20" stroke-width="1.6"/><circle cx="70" cy="140" r="14" fill="#5A3A20"/><circle cx="146" cy="140" r="14" fill="#5A3A20"/>'+
+      '<path d="M46 98L236 74V96L46 118Z" fill="'+IRON+'" stroke="#1A1A20" stroke-width="1.6"/><circle cx="44" cy="108" r="12" fill="'+IRON+'"/><ellipse cx="236" cy="85" rx="5" ry="11" fill="#1A1A20"/>'+
+      '<g id="in"></g><circle cx="'+MZ.x+'" cy="'+MZ.y+'" r="18" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3" id="mz"/><g id="it"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),inE=svg.querySelector('#in'),it=svg.querySelector('#it'),mz=svg.querySelector('#mz');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function item(o,x,y){var g='<g transform="translate('+f1(x)+' '+f1(y)+')">';
+      if(o.k===0)g+='<rect x="-12" y="-9" width="24" height="18" rx="5" fill="#E8D8B0" stroke="#8A6A4A" stroke-width="1.4"/><text y="4" font-size="9" fill="#5A3A20" text-anchor="middle">Powder</text>';
+      else if(o.k===1)g+='<circle r="10" fill="#2A2A30"/><circle cx="-3" cy="-3" r="3" fill="#6A6A70"/>';
+      else g+='<rect x="-30" y="-3" width="60" height="6" rx="3" fill="#B8864A" stroke="#7A5A30" stroke-width="1"/><rect x="26" y="-6" width="8" height="12" rx="2" fill="#8A6A4A"/>';
+      return g+'</g>'}
+    function draw(){inE.innerHTML=(step>0?'<rect x="64" y="94" width="14" height="14" rx="3" fill="#E8D8B0" opacity=".8"/>':'')+(step>1?'<circle cx="'+(step>2?90:200)+'" cy="99" r="7" fill="#5A5A60"/>':'');
+      it.innerHTML=IT.map(function(o){return o.used?'':item(o,o.x,o.y)+(hold===o?'':'<text x="'+o.hx+'" y="188" font-size="12" font-weight="700" fill="#2A2020" text-anchor="middle">'+o.n+'</text>')}).join('');
+      mz.setAttribute('opacity',done?0:1);bar.style.width=(done?100:step/3*90)+'%'}
+    draw();
+    function use(o){if(o.k!==step){o.x=o.hx;o.y=o.hy;draw();say(msg,step===0?'Start with the <b>powder bag</b>.':step===1?'Powder in. Next, the <b>ball</b>.':'Use the <b>rod</b> to push them all the way in.',1);return}
+      o.used=true;step++;draw();if(step>=3){done=true;draw();lvDone(area,i,l,msg,'All loaded!');return}say(msg,step===1?'Powder bag in! Add the <b>ball</b>.':'Ball in! Push it in with the <b>rod</b>.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){hold=null;IT.forEach(function(o){if(!o.used&&Math.abs(p.x-o.x)<30&&Math.abs(p.y-o.y)<16)hold=o});if(hold)off={x:p.x-hold.x,y:p.y-hold.y};else say(msg,'Hold the <b>powder bag, ball or rod</b> below.',1);return}
+      if(t==='move'&&hold){hold.x=p.x-off.x;hold.y=p.y-off.y;draw();return}
+      if(t==='up'&&hold){var o=hold;hold=null;if(dist(o,MZ)<30)use(o);else{o.x=o.hx;o.y=o.hy;draw();say(msg,'Drag to the <b>muzzle</b> on the right in the red circle.',1)}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to add one item to the cannon.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();use(IT.filter(function(o){return o.k===step})[0])}});
+    later(function(){if(!step)say(msg,'Drag the <b>powder bag</b> to the <b>muzzle</b> on the right.')},6000);
+  },
+
+  /* 第 5 關：點 5 cannons小砲的砲口看裡面，找有螺旋rifling的Old cannon */
+  rifling:function(area,i,l){
+    var X=[52,106,160,214,268],OLD=3,seen=[],peek=-1,done=false;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF0F2"><rect x="-400" y="150" width="1200" height="60" fill="'+GRASS+'"/><rect x="-400" y="120" width="1200" height="30" fill="'+BRICK+'"/>'+
+      X.map(function(x){return '<circle cx="'+x+'" cy="110" r="17" fill="'+IRON+'" stroke="#1A1A20" stroke-width="1.6"/><circle cx="'+x+'" cy="110" r="10" fill="#14141A"/>'}).join('')+'<g id="pk"></g><g id="mk"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pk=svg.querySelector('#pk'),mk=svg.querySelector('#mk');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){mk.innerHTML=seen.map(function(k){return k===OLD?'':'<path d="M'+(X[k]-7)+' 136l14 0" stroke="#8A7A70" stroke-width="2"/><text x="'+X[k]+'" y="146" font-size="11" fill="#5A4E48" text-anchor="middle">Copy</text>'}).join('')+(done?'<circle cx="'+X[OLD]+'" cy="110" r="22" fill="none" stroke="#3F6B2E" stroke-width="3"/>':'');
+      if(peek<0){pk.innerHTML='';return}
+      var old=peek===OLD,h='<g transform="translate(160 50)"><circle r="38" fill="#2A2A30" stroke="#FFF8EC" stroke-width="3"/><circle r="30" fill="#14141A"/>';
+      if(old)for(var a=0;a<6;a++){var r=a*60;h+='<path d="M0 0" /><path d="M'+f1(Math.cos(r*Math.PI/180)*8)+' '+f1(Math.sin(r*Math.PI/180)*8)+'Q'+f1(Math.cos((r+40)*Math.PI/180)*22)+' '+f1(Math.sin((r+40)*Math.PI/180)*22)+' '+f1(Math.cos((r+80)*Math.PI/180)*30)+' '+f1(Math.sin((r+80)*Math.PI/180)*30)+'" stroke="#8A8A92" stroke-width="2.6" fill="none"/>'}
+      else h+='<circle r="20" fill="none" stroke="#2A2A32" stroke-width="2"/>';
+      pk.innerHTML=h+'<text y="52" font-size="13" font-weight="700" fill="#2A2020" text-anchor="middle" stroke="#EAF0F2" stroke-width="3" paint-order="stroke">'+(old?'Spiral grooves!':'Smooth inside')+'</text></g>';
+      bar.style.width=(done?100:seen.length/5*60)+'%'}
+    draw();
+    drag(svg,function(t,p){if(done||t!=='down')return;var best=24,k=-1;X.forEach(function(x,j){var d=Math.hypot(p.x-x,p.y-110);if(d<best){best=d;k=j}});
+      if(k<0){say(msg,'Tap a small cannon’s <b>muzzle</b> to look inside.',1);return}
+      peek=k;if(seen.indexOf(k)<0)seen.push(k);draw();
+      if(k===OLD){done=true;draw();lvDone(area,i,l,msg,'You found the old cannon with rifling!');}else say(msg,'Smooth inside, no grooves! It’s a <b>later copy</b>. Try another.')});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to look inside a cannon.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();peek=OLD;seen.push(OLD);done=true;draw();lvDone(area,i,l,msg,'You found the old cannon with rifling!')}});
+    later(function(){if(!seen.length)say(msg,'Tap a small cannon’s <b>muzzle</b> to see it magnified above.')},6000);
+  },
+
+  /* 第 6 關：7 個coastal sandbar小島，從北邊數，點第二個 */
+  island:function(area,i,l){
+    var IS=[[70,22],[96,46],[122,70],[148,94],[174,118],[200,142],[228,166]].map(function(q,k){return {x:q[0],y:q[1],k:k}}),done=false,wrong=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SEA+'"><rect x="-400" y="-100" width="1200" height="400" fill="'+SEA+'"/><path d="M250 -10H720V230H280Q262 160 270 100Q258 40 250 -10Z" fill="'+GRASS+'"/>'+
+      '<text x="290" y="96" font-size="13" font-weight="700" fill="#3F5A2A" text-anchor="middle">Land</text><text x="160" y="40" font-size="13" font-weight="700" fill="#2E5A74" text-anchor="middle">Bay →</text>'+
+      '<g transform="translate(36 140)"><path d="M0 -12L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="16" font-size="13" fill="#2A2020" text-anchor="middle">N</text></g><g id="is"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),isE=svg.querySelector('#is');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){isE.innerHTML=IS.map(function(q){return '<ellipse cx="'+q.x+'" cy="'+q.y+'" rx="17" ry="9" fill="'+SAND+'" stroke="'+SAND2+'" stroke-width="1.6"/>'+(done&&q.k===1?fortTop(q.x,q.y-4,7,1):'')}).join('')+
+      (done?'<text x="'+(IS[1].x-22)+'" y="'+(IS[1].y+4)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="end" stroke="'+SEA+'" stroke-width="3" paint-order="stroke">Erkunshen</text><text x="'+(IS[6].x-22)+'" y="'+(IS[6].y+4)+'" font-size="12" fill="#5A3A20" text-anchor="end" stroke="'+SEA+'" stroke-width="3" paint-order="stroke">Wanli</text>':'');
+      bar.style.width=(done?100:0)+'%'}
+    draw();
+    drag(svg,function(t,p){if(done||t!=='down')return;var best=22,q=null;IS.forEach(function(o){var d=dist(p,o);if(d<best){best=d;q=o}});
+      if(!q){say(msg,'Tap a <b>sandy island</b>.',1);return}
+      if(q.k===1){done=true;draw();lvDone(area,i,l,msg,'The second one, Erkunshen!');return}
+      wrong++;say(msg,'That’s island <b>'+(q.k+1)+'</b>. Count from the <b>top (north)</b>. One, two…',1)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to pick the second of seven islands.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();done=true;draw();lvDone(area,i,l,msg,'The second one, Erkunshen!')}});
+    later(function(){if(!done)say(msg,'Count from the <b>top</b>. One, two. Tap the second island.')},6000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

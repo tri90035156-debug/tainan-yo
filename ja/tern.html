@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>鳥の竜巻ミッション・台南の渡り鳥</title>
+<meta name="description" content="おじいちゃんと北門のラグーンで「おなかの黒い鳥」を記録しよう。クロハラアジサシを見分け、水面で魚をとるところを見て、指で鳥のたつまきをつくり、小船でしずかに港へもどります。">
+<link rel="canonical" href="https://tainanyo.tw/ja/tern.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/tern.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/tern.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/tern.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/tern.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/tern.html">
+<meta property="og:title" content="鳥の竜巻ミッション・台南の渡り鳥">
+<meta property="og:description" content="おじいちゃんと北門のラグーンで「おなかの黒い鳥」を記録しよう。クロハラアジサシを見分け、水面で魚をとるところを見て、指で鳥のたつまきをつくり、小船でしずかに港へもどります。">
+<meta property="og:image" content="https://tainanyo.tw/img/tern.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="鳥の竜巻ミッション・台南の渡り鳥">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"鳥の竜巻ミッション","url":"https://tainanyo.tw/ja/tern.html","description":"おじいちゃんと北門のラグーンで「おなかの黒い鳥」を記録しよう。クロハラアジサシを見分け、水面で魚をとるところを見て、指で鳥のたつまきをつくり、小船でしずかに港へもどります。","inLanguage":"ja","image":"https://tainanyo.tw/img/tern.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/tern.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"北門（臺南市北門區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"北門區"},"geo":{"@type":"GeoCoordinates","latitude":23.272,"longitude":120.112}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>鳥の竜巻ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="北門の潟湖と井仔脚の地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="昼と夕方を切りかえる"><button type="button" data-era="past" aria-pressed="true">昼</button><button type="button" data-era="now" aria-pressed="false">夕方</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',OL='#B9AEA3',TG='#D3D9DF',LEG='#A8322D',NS='http://www.w3.org/2000/svg';
+// クロハラアジサシ的頭（冬の羽：頭頂淡淡的，眼睛後面到後腦勺一塊黑）
+function thead(x,y,sl){
+  return '<circle cx="'+x+'" cy="'+y+'" r="4" fill="#fff" stroke="'+OL+'" stroke-width="1.2"/>'+
+    '<path d="M'+(x-1.2)+' '+(y-1.6)+'Q'+(x+1.4)+' '+(y-4.6)+' '+(x+4)+' '+(y-1.2)+'Q'+(x+3.4)+' '+(y+1.6)+' '+(x+1.2)+' '+(y+1.4)+'Q'+(x+.2)+' '+(y-.2)+' '+(x-1.2)+' '+(y-.4)+'Z" fill="'+K+'"/>'+
+    (sl?'<path d="M'+(x-3)+' '+(y-.4)+'q1 1 2 0" stroke="'+K+'" stroke-width=".8" fill="none"/>'
+      :'<circle cx="'+(x-1.9)+'" cy="'+(y-.8)+'" r=".9" fill="'+K+'"/><path d="M'+(x-3.6)+' '+(y-.8)+'L'+(x-10)+' '+(y+.6)+'L'+(x-3.6)+' '+(y+1.2)+'Z" fill="'+K+'"/>');
+}
+// クロハラアジサシ（臉朝左）。o：fly 飛（翅膀上）、down 飛（翅膀下）、sleep 睡覺。停著的時候 (0,0) 是腳底，飛的時候 (0,0) 是身體中間
+function tern(x,y,s,o){
+  o=o||'';var h='<g transform="translate('+x+' '+y+') scale('+(s||1)+')">';
+  if(o.indexOf('fly')>=0||o.indexOf('down')>=0){
+    var d=o.indexOf('down')>=0?-1:1;
+    h+='<path d="M-1 '+(-2*d)+'Q4 '+(-12*d)+' 11 '+(-20*d)+'Q9 '+(-9*d)+' 6 '+(-2*d)+'Z" fill="#BFC6CD"/>'+
+      '<path d="M9 -1L19 -4.5L15.5 0L19 4L9 1Z" fill="#fff" stroke="'+OL+'" stroke-width="1" stroke-linejoin="round"/>'+
+      '<ellipse cx="1" cy="0" rx="10" ry="3.8" fill="#fff" stroke="'+OL+'" stroke-width="1.2"/>'+thead(-10,-1.5)+
+      '<path d="M-4 '+(-1*d)+'Q-1 '+(-13*d)+' 5 '+(-22*d)+'Q7 '+(-10*d)+' 4 '+(-1*d)+'Z" fill="'+TG+'" stroke="'+OL+'" stroke-width=".8" stroke-linejoin="round"/>';
+    return h+'</g>';
+  }
+  var sl=o.indexOf('sleep')>=0;
+  h+='<path d="M-1 -4.5V0M3 -4.5V0" stroke="'+LEG+'" stroke-width="1.6" stroke-linecap="round"/>'+
+    '<path d="M10 -9L19 -11.5L16 -8.6L19 -6.5Z" fill="#fff" stroke="'+OL+'" stroke-width="1"/>'+
+    '<ellipse cx="2" cy="-8" rx="10" ry="5" fill="#fff" stroke="'+OL+'" stroke-width="1.2"/>'+
+    '<path d="M-5 -11Q6 -14.5 21 -9.5Q8 -5.5 -3 -7Z" fill="'+TG+'" stroke="'+OL+'" stroke-width=".8" stroke-linejoin="round"/>'+
+    thead(sl?-6:-8,sl?-11:-13.5,sl);
+  return h+'</g>';
+}
+// 遠遠看的鳥（夕方的剪影）
+function vbird(){return '<path d="M-4 -1.6Q-2 -3.4 0 0Q2 -3.4 4 -1.6" stroke="#3B2A35" stroke-width="1.4" fill="none" stroke-linecap="round"/>'}
+// シラサギ（臉朝左，(0,0) 是腳底）
+function egret(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M1 -20V0M5 -20V0" stroke="'+K+'" stroke-width="1.8" stroke-linecap="round"/><path d="M-2 0H3M2 0H7" stroke="#E8C53A" stroke-width="1.8" stroke-linecap="round"/>'+
+  '<path d="M-6 -27Q-13 -33 -9 -40Q-5 -46 -10 -50" stroke="'+OL+'" stroke-width="5.4" fill="none" stroke-linecap="round"/><path d="M-6 -27Q-13 -33 -9 -40Q-5 -46 -10 -50" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/>'+
+  '<ellipse cx="4" cy="-24" rx="12" ry="6.5" fill="#fff" stroke="'+OL+'" stroke-width="1.2" transform="rotate(-18 4 -24)"/>'+
+  '<circle cx="-11" cy="-51" r="3.8" fill="#fff" stroke="'+OL+'" stroke-width="1.2"/><circle cx="-12.4" cy="-51.6" r=".9" fill="'+K+'"/><path d="M-14.4 -52L-27 -50.6L-14.4 -49.6Z" fill="'+K+'"/></g>'}
+// ウ（全身黑，臉朝左，(0,0) 是腳底）
+function cormo(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-2 -5V0M3 -5V0" stroke="'+K+'" stroke-width="2.2" stroke-linecap="round"/><path d="M5 -6L11 2" stroke="#2E2B2B" stroke-width="4" stroke-linecap="round"/><path d="M-3 -26Q-8 -33 -4 -40" stroke="#2E2B2B" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="1" cy="-15" rx="7.5" ry="12" fill="#2E2B2B" transform="rotate(10 1 -15)"/>'+
+  '<circle cx="-5" cy="-41" r="4.6" fill="#2E2B2B"/><path d="M-7 -39.5Q-5 -37 -2 -38.5" stroke="#F2F0EA" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="-6.6" cy="-42" r="1" fill="#E9D27A"/><path d="M-9 -42L-18 -41Q-19.5 -39 -17.5 -39.4L-9 -40Z" fill="#7A7068"/></g>'}
+// クロツラヘラサギ（臉朝左，(0,0) 是腳底）
+function spoon(x,y,s){
+  return '<g transform="translate('+x+' '+y+') scale('+s+') translate(0 -22)"><path d="M-2 7L-4 22M5 7L7 22" stroke="'+K+'" stroke-width="2.2" stroke-linecap="round"/><path d="M-8 22H-1M4 22H11" stroke="'+K+'" stroke-width="1.8" stroke-linecap="round"/>'+
+    '<path d="M-6 -4Q-13 -12 -11 -20" stroke="'+OL+'" stroke-width="8.6" fill="none" stroke-linecap="round"/>'+
+    '<ellipse cx="3" cy="0" rx="15" ry="9" fill="#fff" stroke="'+OL+'" stroke-width="1.5"/><path d="M10 -3Q14 0 17 -1" stroke="'+OL+'" stroke-width="1.2" fill="none"/>'+
+    '<path d="M-6 -4Q-13 -12 -11 -20" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>'+
+    '<circle cx="-11" cy="-22" r="6" fill="#fff" stroke="'+OL+'" stroke-width="1.5"/>'+
+    '<path d="M-11 -28A6 6 0 0 0 -11 -16Q-14.5 -18 -16.5 -22Q-14.5 -26 -11 -28Z" fill="'+K+'"/><circle cx="-13" cy="-23" r="1" fill="#fff"/>'+
+    '<path d="M-16 -24.5L-30 -21Q-36 -20 -35 -16Q-34 -13 -29 -15L-16 -20Z" fill="'+K+'"/></g>';
+}
+// カキ棚：竹竿插在水裡，橫竿下面吊著一串一串的カキ。birds 是停在上面的燕鷗（'sit' 停著、'sleep' 睡覺）
+function rackSvg(x,y,s,birds){
+  var h='<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><path d="M-22 -16V8M-8 -16V8M8 -16V8M22 -16V8" stroke="#8A6A48" stroke-width="2.2" stroke-linecap="round"/><path d="M-25 -16H25" stroke="#6E5236" stroke-width="2.8" stroke-linecap="round"/>';
+  [-15,0,15].forEach(function(q){h+='<path d="M'+q+' -16V2" stroke="#C9B79C" stroke-width="1.2"/><ellipse cx="'+q+'" cy="-8" rx="2.2" ry="1.6" fill="#B7AFA4"/><ellipse cx="'+q+'" cy="-2" rx="2.2" ry="1.6" fill="#B7AFA4"/>'});
+  if(birds)h+=tern(-14,-16,.62,birds)+tern(1,-16,.62,birds)+tern(15,-16,.62,birds);
+  return h+'</g>';
+}
+function boatSvg(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-20 0H20Q18 8 12 9H-14Q-19 7 -20 0Z" fill="#C0583F" stroke="#7A3A2A" stroke-width="1.4"/><path d="M-20 0H20" stroke="#F3E8D6" stroke-width="1.6"/><rect x="-4" y="-9" width="8" height="9" rx="2" fill="#F3E8D6" stroke="#7A3A2A" stroke-width="1.2"/></g>'}
+function fishSvg(kind){return kind?'<path d="M-6 3Q-3 -6 6 -2" stroke="#F09A8A" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M-6 3L-9 0M-6 3L-9 5" stroke="#F09A8A" stroke-width="1.5"/>':'<path d="M-7 0Q0 -5 6 0Q0 5 -7 0Z" fill="#E8C27A"/><path d="M6 0L11 -4V4Z" fill="#E8C27A"/><circle cx="-4" cy="-1" r=".9" fill="#5A3E2B"/>'}
+var ICON={
+  eye:'<circle cx="3" cy="1" r="7" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M-4 -1L-12 1.5L-4 3Z" fill="#fff"/><path d="M2 -2Q6 -5.5 9.5 0Q8 3 5.5 3Q4.5 0 2 -2Z" fill="#fff"/>',
+  fish:'<path d="M-10 0Q-1 -8 7 0Q-1 8 -10 0Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 0L11 -5V5Z" fill="#fff"/><circle cx="-5" cy="-1" r="1.4" fill="#fff"/>',
+  swirl:'<path d="M1 0A1.5 1.5 0 1 0 -2 0A3.5 3.5 0 1 0 5 0A5.5 5.5 0 1 0 -6 0A7.5 7.5 0 1 0 9 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  rack:'<path d="M-10 -5H10M-8 -7V9M0 -7V9M8 -7V9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-11 5Q-5.5 2 0 5T11 5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+  boat:'<path d="M-11 2H11L7 8H-7Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M-3 2V-6H4V2" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="0" cy="-10" r="1.6" fill="#fff"/>',
+  fly:'<path d="M-11 2Q-5 -6 0 1Q5 -6 11 2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -4V-11M-3 -8L0 -11L3 -8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+
+// 開場的認鳥圖：大大的鳥，加上幾個認得出牠的特徵
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF5F8" role="img" aria-label="'+t1+'のようす"><rect x="-400" y="172" width="1200" height="60" fill="#E9DDBF"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EAF5F8" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="34" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif JP,Hiragino Mincho ProN,serif" stroke="#EAF5F8" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="190" font-size="14" font-weight="700" fill="#7A5A3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：左邊是台湾海峡，海邊一條長長的砂州圍出北門の潟湖；潟湖東岸是塩田和北門，南邊是蘆竹溝和将軍渓
+var STOPS=[{lv:1,n:'北門の潟湖',x:262,y:150,k:'lagoon'},{lv:2,n:'養殖池',x:600,y:196,k:'pond'},{lv:3,n:'塩田',x:424,y:118,k:'salt'},{lv:4,n:'カキ棚',x:262,y:334,k:'rack'},{lv:5,n:'蘆竹溝',x:352,y:494,k:'port'},{lv:6,n:'北へ',x:240,y:40,k:'north'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='lagoon')return t+'<ellipse cy="8" rx="30" ry="9" fill="#8FCBE0"/>'+tern(-10,-6,.8,'fly')+tern(13,0,.66,'down')+'</g>';
+  if(s.k==='pond')return t+'<rect x="-24" y="-4" width="48" height="22" rx="4" fill="#7CC3DB" stroke="#F7EEDA" stroke-width="3"/>'+tern(2,-12,.8,'fly')+'</g>';
+  if(s.k==='salt')return t+'<rect x="-24" y="-2" width="48" height="20" rx="2" fill="#D9D3C8" stroke="#F7EEDA" stroke-width="2"/><path d="M-24 8H24M-8 -2V18M8 -2V18" stroke="#B5ADA0" stroke-width="1"/><path d="M-16 6L-9 -8L-2 6Z" fill="#fff" stroke="#C9C1B4"/><path d="M4 8L10 -3L16 8Z" fill="#fff" stroke="#C9C1B4"/></g>';
+  if(s.k==='rack')return t+'<ellipse cy="8" rx="30" ry="8" fill="#8FCBE0"/>'+rackSvg(0,8,.9,'sit')+'</g>';
+  if(s.k==='port')return t+'<rect x="8" y="-2" width="26" height="7" fill="#8A6A48"/><path d="M28 -2V-20" stroke="#7A6A5A" stroke-width="2.4"/><circle cx="28" cy="-22" r="4" fill="#FFD66B"/>'+boatSvg(-6,6,.9)+'</g>';
+  return t+'<path d="M0 14V-14M-9 -5L0 -14L9 -5" stroke="#DB2E27" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+tern(22,4,.7,'fly')+'</g>';
+}
+function buildMap(){
+  var h='<defs><pattern id="wave" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M4 12q6 -6 12 0t12 0" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/></pattern></defs>';
+  h+='<rect x="-400" y="-300" width="1600" height="1200" fill="#9ED9EC"/><rect x="-400" y="-300" width="1600" height="1200" fill="url(#wave)"/>';
+  // 潟湖：砂州和陸地中間比較淺的海水
+  h+='<rect x="180" y="-300" width="260" height="1000" fill="#B8E4EF"/>';
+  // 砂州
+  h+='<path d="M170 -300Q196 100 186 300Q178 460 206 640Q196 650 190 640Q160 460 172 300Q182 100 156 -300Z" fill="#F3E2BC"/>';
+  // 陸地
+  h+='<path d="M330 -300H1200V900H430C424 760 402 640 396 590C390 548 372 520 366 470C360 420 346 380 352 320C358 260 344 220 352 170C358 120 340 80 318 40C300 10 316 -120 330 -300Z" fill="#EFE3C4"/>';
+  h+='<g id="ponds"></g><g id="pans"></g><g id="racks"></g>';
+  // 将軍渓
+  h+='<path d="M900 604C780 580 660 606 560 584S450 570 398 574" stroke="#7CC7E0" stroke-width="22" fill="none" stroke-linecap="round"/>';
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="#EFE3C4" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('北門',604,398,24,'#7A4A2E')+'<text x="620" y="560" font-size="15" fill="#2E7FA0" text-anchor="middle">将軍渓</text><text x="96" y="470" font-size="17" fill="#2E7FA0" text-anchor="middle">台湾海峡</text><text x="150" y="236" font-size="13" fill="#9A8460" text-anchor="middle">砂州</text>';
+  h+='<g transform="translate(640 470)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">北</text></g>';
+  // 昼：燕鷗飛到養殖池找東西吃
+  h+='<g id="past"><circle cx="520" cy="-14" r="24" fill="#FFD66B" opacity=".9"/>';
+  [[536,146],[574,124],[652,158],[694,250],[520,250]].forEach(function(p,k){h+=tern(p[0],p[1],.8,k%2?'down':'fly')});
+  h+=T('昼は池で食事',560,306,14,'#6C2024')+'</g>';
+  // 夕方：鳥群回到潟湖，轉圈圈以後停在カキ棚上
+  h+='<g id="now"><rect x="-400" y="-300" width="1600" height="1200" fill="#3B2350" opacity=".38"/><circle cx="84" cy="330" r="26" fill="#F48A54" opacity=".95"/>';
+  var r=rnd(11);for(var k=0;k<40;k++){var a=r()*6.283,hh=r(),rr=46-hh*34;h+='<g transform="translate('+(300+rr*Math.cos(a)).toFixed(1)+' '+(212+hh*60+rr*.25*Math.sin(a)).toFixed(1)+') scale(1.6)">'+vbird()+'</g>'}
+  [[218,286],[238,286],[296,384],[316,384],[214,410]].forEach(function(p){h+=tern(p[0],p[1],.5,'sleep')});
+  h+='<text x="560" y="306" font-size="14" fill="#FFE9C8" text-anchor="middle" stroke="#3B2350" stroke-width="4" paint-order="stroke">夕方は潟湖のカキ棚へ</text></g>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+22)+'" cy="'+(s.y-24)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+22)+'" y="'+(s.y-19.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+32)+'" font-size="16" font-weight="700" fill="#5A3E2B" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+function near(x,y,w,hh){return STOPS.some(function(s){return Math.abs(s.x-x)<w&&Math.abs(s.y-y)<hh})}
+function decorate(){
+  var r=rnd(23),h='',p='',k='';
+  // 一格一格的養殖池（在陸地上，避開關卡、字和河）
+  for(var x=474;x<860;x+=60)for(var y=-60;y<660;y+=46){
+    var px=x+(r()<.5?0:6),py=y;
+    if(py>540&&py<620)continue;
+    if(near(px+24,py+14,46,42))continue;
+    if(Math.abs(px+24-604)<54&&Math.abs(py+14-392)<26)continue;
+    if(Math.abs(px+24-560)<120&&Math.abs(py+14-302)<22)continue;
+    if(Math.abs(px+24-640)<40&&Math.abs(py+14-470)<36)continue;
+    if(r()<.18)continue;
+    h+='<rect x="'+px+'" y="'+py+'" width="50" height="36" rx="4" fill="#A9DCEA" stroke="#F7EEDA" stroke-width="3"/>';
+  }
+  map.querySelector('#ponds').innerHTML=h;
+  // 井仔腳的瓦盤鹽田：一小格一小格
+  for(var sx=372;sx<470;sx+=22)for(var sy=62;sy<180;sy+=18){if(near(sx+10,sy+8,36,34))continue;p+='<rect x="'+sx+'" y="'+sy+'" width="20" height="16" fill="#DCD6CB" stroke="#F7EEDA" stroke-width="2"/>'}
+  map.querySelector('#pans').innerHTML=p;
+  // 潟湖裡一排一排的カキ棚
+  for(var ry=212;ry<460;ry+=26)for(var rx=206;rx<336;rx+=34){if(near(rx,ry,40,40)||r()<.2)continue;k+='<path transform="translate('+rx+' '+ry+')" d="M-11 0H11M-9 0V6M0 0V6M9 0V6" stroke="#8A6A48" stroke-width="1.8" stroke-linecap="round"/>'}
+  map.querySelector('#racks').innerHTML=k;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[70,-40,600,600],kick:'鳥の竜巻ミッション',h:'鳥たちが帰ってきた！',
+   html:'<p>秋、北から白い小鳥が<b>北門の潟湖</b>へ来るよ。<b><ruby>潟湖<rt>せきこ</rt></ruby></b>は長い<b><ruby>砂州<rt>さす</rt></ruby></b>に囲まれた海水の湖だよ。</p><p><b>クロハラアジサシ</b>を漁師さんは<b>黒腹鳥</b>と呼ぶよ。夕方は何千羽も回って<b>鳥の竜巻</b>に！竹の<b>カキ棚</b>におりて休むんだ。</p><p class="task">秋から冬まで<b>おじいちゃん</b>と船で鳥を記録しよう。各ステージでスタンプがもらえるよ！</p>',
+   after:'<p class="note">右上で<b>昼と夕方</b>を切りかえてみよう。<br>おうちの方へ：10月ごろに来て近年は11月下旬から12月初めに去ります。毎日夕方5時ごろ戻ります。現地の観光協会や野鳥愛好家にご確認ください。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・10月の北門',h:'どれがクロハラアジサシ？',
+   html:'<p>10月、おじいちゃんが空を指して「黒腹鳥が帰ってきたよ！」</p><p><b>クロハラアジサシ</b>は小さくて<b>短い二またの尾</b>があるよ。くちばしと<b>目の後ろ</b>が黒いよ。</p>',
+   task:'真ん中の鳥を<b>ドラッグ</b>。クロハラアジサシは左の<b>カキ棚</b>、ほかは右の<b>岸</b>へ。',game:'sort',stamp:['eye','見分けた'],
+   win:'<b>クロハラアジサシ</b>がわかったね！',
+   why:['黒腹なのに白いの？','<b><ruby>冬羽<rt>ふゆばね</rt></ruby></b>は白っぽいよ。子育てのころは頭が黒、腹は<b>こい灰色</b>、くちばしと足は赤。台湾の冬にはめったに見られないよ。'],
+   q:{t:'冬のお客さんはどこから来た？',o:['北','オーストラリア','ずっと北門'],a:0,hint:'冬に寒いのはどっちかな？',
+      e:'<b>北</b>だよ！北で子育てし、秋から冬に海をわたって台湾へ来るよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・昼の養殖池',h:'お昼ごはん',
+   html:'<p>昼は鳥が少ないね。<b>雲林、嘉義、台南</b>の潟湖や魚を育てる<b><ruby>養殖池<rt>ようしょくいけ</rt></ruby></b>へ食べに行くんだ。</p><p>水面すれすれを飛び、<b>虫</b>や<b>小魚</b>をパクッ。</p><p class="note">おうちの方へ：台湾の食性研究が見当たらず、オーストラリアの研究を参考にしました。</p>',
+   task:'<b>虫</b>や<b>小魚</b>が出たらすぐタップ。6匹とろう！',game:'catch',stamp:['fish','水面で食事'],
+   win:'虫と小魚が合わせて6匹！',
+   why:['昼はどこへ？','<b>クロハラアジサシ</b>は昼に<b>雲林、嘉義、台南</b>の潟湖で食べ、夕方に北門に戻って休むよ。']},
+  {cam:[0,0,300,225],kick:'ステージ3・夕方の塩田',h:'夕日の中の竜巻',era:'now',
+   html:'<p><b>井仔脚瓦盤塩田</b>で夕日を見よう。<b>1818年</b>から割った<b>瓦</b>の上で塩を作ってきた、今も残る最古の瓦の塩田だよ。</p><p>夕日を背に<b>クロハラアジサシ</b>の群れが次々と来たよ。おりる前に潟湖の上をぐるぐる。</p><p class="note">おうちの方へ：2025年の台風で被害を受けたため開放状況をご確認ください。鳥の時間と場所は日によって変わります。</p>',
+   task:'指で<b>3周</b>回して鳥の竜巻を作ろう。',game:'swirl',stamp:['swirl','鳥の竜巻'],
+   win:'すごい<b>鳥の竜巻</b>！1羽ずつ<b>カキ棚</b>におりたよ。',
+   why:['なぜみんなで回るの？','群れで回ると<b>ハヤブサ</b>が1羽をねらいにくいのかも。<b>ムクドリ</b>の仲間の研究で出た説で、アジサシもそうかはまだわからないよ。'],
+   q:{t:'何時に北門へ戻る？',o:['お昼の12時','夕方5時','夜中の12時'],a:1,hint:'夕日を見ていたね。',
+      e:'<b>夕方5時</b>ごろ！地元の人によると4時50分すぎから戻るよ。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・日暮れの北門',h:'今夜はどの列？',era:'now',
+   html:'<p><b>カキ棚</b>は<b>カキ</b>を育てるために並べた棚。夜は鳥のねどこだよ。</p><p>「鳥のいる列を覚えてね。帰りの船で近づかないようにしよう」とおじいちゃん。</p>',
+   task:'<b>見る</b>を押して鳥のいる3列を覚えよう。暗くなったらその列をタップ。',game:'memory',stamp:['rack','覚えた'],
+   win:'3列とも覚えたね！',
+   why:['なぜ毎日場所が変わるの？','<b><ruby>潮<rt>しお</rt></ruby></b>の満ち引きで水から出る部分が変わるよ。鳥もそれに合わせて場所を変えるそうだよ。']},
+  {cam:[0,0,300,225],kick:'ステージ5・夜の蘆竹溝',h:'静かに港へ',era:'now',
+   html:'<p><b>クロハラアジサシ</b>は夢の中。棚の間を通って<b>蘆竹溝漁港</b>へ帰ろう。</p><p>近づくと起きて暗い中を飛んでしまうよ。場所を覚えたきみが案内してね！</p><p class="note">静かに遠くから見よう。</p>',
+   task:'<b>矢印</b>で右上の<b><ruby>漁港<rt>ぎょこう</rt></ruby></b>へ。棚と<b>点線の丸</b>をさけよう。',game:'maze',stamp:['boat','帰港'],
+   win:'鳥を起こさず着いたよ！「案内上手だね」とおじいちゃん。',
+   why:['なぜ遠回り？','起きて飛ぶと力を使うよ。鳥を見るときの約束は<b>静かに、遠くから</b>。']},
+  {cam:[0,0,300,225],kick:'ステージ6・11月末〜12月',h:'北への道',
+   html:'<p>寒くなると<b>クロハラアジサシ</b>は旅立つよ。昔は<b>1月</b>までいたけれど、この10年は<b>12月初め</b>や<b>11月下旬</b>に帰ることが多いよ。</p><p><b>北</b>で子育てするよ。あっ、おじいちゃんの地図が風でばらばら！</p>',
+   task:'地図4枚を<b>ドラッグ</b>して帰り道をつなごう。',game:'puzzle',stamp:['fly','北へ'],
+   win:'完成！北へ飛んでいったよ。次の秋にまたね！',
+   why:['なぜ早く帰るの？','まだなぞだよ。数も<b>何万羽</b>から<b>1万羽あまり</b>に減ったよ。食べ物と休む場所を求めて旅するという声も。毎年記録して手がかりを集めよう。'],
+   q:{t:'この10年で帰る時期は？',o:['早くなった','遅くなった','同じ'],a:0,hint:'昔と今の月をくらべてね。',
+      e:'早くなったよ！<b>1月</b>から<b>12月初め</b>へ。'}},
+  {cam:[70,-40,600,600],kick:'ミッションクリア',h:'次の秋にまたね！',
+   html:'<p><b>クロハラアジサシ</b>を見分け、魚とりと<b>鳥の竜巻</b>を見て、静かに帰れたね。次の秋も<b>北門の潟湖</b>に来るよ。</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#DFF3F8',W_SEA='#CFE6EC',W_LAND='#EFE3C8';
+var WORDS={
+  '潟湖':['長い<b>砂州</b>に囲まれた湖のような海。','<rect x="-46" y="-30" width="92" height="60" fill="#7EB6CC"/><path d="M-46 -6Q-10 -22 46 -8V30H-46Z" fill="#E8D9A8"/><path d="M-40 4Q-6 -10 40 2Q20 22 -20 22Q-40 18 -40 4Z" fill="#A9D3DF"/>',W_SKY],
+  '砂州':['海から顔を出す細長い砂地。潟湖と海を分けるよ。','<rect x="-46" y="-20" width="92" height="40" fill="#7EB6CC"/><path d="M-46 4Q-10 -10 46 0Q10 10 -46 12Z" fill="#E8D9A8"/>',W_SKY],
+  'クロハラアジサシ':['目の後ろが黒い白い小鳥。北門で冬をすごす<b>黒腹鳥</b>だよ。',tern(0,0,1),W_SKY],
+  '黒腹鳥':['北門の漁師さんが呼ぶ<b>クロハラアジサシ</b>のあだ名。',tern(0,0,1),W_SKY],
+  '鳥の竜巻':['夕方に何千羽も回って竜巻のように見えるよ。',(function(){var h='';for(var k=0;k<22;k++){var a=k*.8,r=8+k*1.6;h+=tern(Math.cos(a)*r*1.3,Math.sin(a)*r*.45-k*2.6,.5,k%2?'fly':'down')}return h})(),'#F6D9B8'],
+  'カキ棚':['<b>カキ</b>を育てる竹の棚。夜は鳥が休むよ。',rackSvg(0,0,1,['sit','sleep','sit']),W_SEA],
+  '冬羽':['冬の淡い色の羽。子育ての時期は頭が黒く腹は灰色になるよ。',tern(0,0,1),W_SKY],
+  '養殖池':['魚を育てる池。昼は虫や小魚を食べに来るよ。','<rect x="-40" y="-6" width="80" height="34" rx="4" fill="#A9CFD8" stroke="#B49A70" stroke-width="4"/><g transform="translate(-10 14)">'+fishSvg(0)+'</g>'+tern(8,-20,.8,'fly'),W_LAND],
+  '井仔脚瓦盤塩田':['1818年から割った<b>瓦</b>で塩を作る北門の塩田。',(function(){var h='';for(var r=0;r<3;r++)for(var c=0;c<4;c++)h+='<rect x="'+(-40+c*20)+'" y="'+(-10+r*14)+'" width="18" height="12" fill="#9AA6AA" stroke="#C9B48C" stroke-width="1.6"/>';return h+'<path d="M-8 -16L0 -28L8 -16Z" fill="#fff" stroke="#D8D0C0"/><path d="M20 -16L26 -25L32 -16Z" fill="#fff" stroke="#D8D0C0"/>'})(),W_LAND],
+  'ハヤブサ':['飛ぶのが速い鳥。群れの1羽はねらいにくいのかも。','<path d="M0 -4Q-20 -20 -40 -16Q-22 -8 -6 4ZM0 -4Q20 -20 40 -16Q22 -8 6 4Z" fill="#6A5A50"/><ellipse cx="0" cy="2" rx="7" ry="13" fill="#7A6A5E"/><circle cx="0" cy="-12" r="5" fill="#5A4A40"/><path d="M-2 -10L0 -6L2 -10Z" fill="#F2B632"/><path d="M-5 14L0 24L5 14Z" fill="#6A5A50"/>',W_SKY],
+  'カキ':['かたい貝がらの中にすむよ。棚からつるして育てるよ。','<path d="M0 -36V30" stroke="#8A6A4A" stroke-width="2"/>'+[-24,-6,12].map(function(y,k){return '<g transform="translate('+(k%2?4:-4)+' '+y+')"><path d="M-12 0Q-10 -10 0 -10Q12 -8 12 2Q8 12 -2 12Q-12 10 -12 0Z" fill="#B8B0A0" stroke="#7A7268" stroke-width="1.4"/><path d="M-6 -2Q0 -6 6 0" stroke="#7A7268" stroke-width="1" fill="none"/></g>'}).join(''),W_SEA],
+  '潮':['海の水が毎日上がったり下がったりして、見える棚の部分が変わるよ。',rackSvg(0,0,.8,[])+'<path d="M-40 0Q-30 -6 -20 0T0 0T20 0T40 0" stroke="#3E8AB0" stroke-width="3" fill="none"/><path d="M44 -14V14M38 -8L44 -14L50 -8M38 8L44 14L50 8" stroke="#DB2E27" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',W_SEA],
+  '漁港':['漁船をとめる港。夜におじいちゃんが帰るよ。',boatSvg(0,0,1)+'<path d="M-26 10H26" stroke="#3E8AB0" stroke-width="2"/>',W_SEA]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"1": [["北門の潟湖", "台南 北門潟湖"]], "3": [["井仔脚瓦盤塩田", "井仔脚瓦盤塩田"]], "5": [["蘆竹溝", "蘆竹溝"]]};
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-tern';
+var ERA0='past';  // 地圖一開始是哪一邊
+var NOTE='おうちの方へ：地図は略図で航路は架空です。飛来時期、数、場所は地元の観光協会や野鳥愛好家に、塩田は2025年の台風後の開放状況をご確認ください。<br>出典　農業部と台北市野鳥学会（羽色と滞在）、公視新聞網（2019年、渡りと採食）、自由時報（2023年、観察と変化）、CSIROと豪州博物館（食性）、サリー野生生物トラスト（群れの説）、鉅亨網と微笑台湾（1818年の塩田）、台南旅遊網と公視（港と棚）。';
+
+
+var GAMES={
+  start:function(area){setScene(idCard('クロハラアジサシ','冬の羽',tern(168,170,6,''),[['黒い点',112,68,128,83],['黒い口',58,118,82,92],['二またの尾',236,72,272,114],['赤い足',248,158,180,166]]));var b=el('<button class="big" type="button">スタート</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：把クロハラアジサシ拖到左邊的カキ棚，別的鳥拖到右邊的岸邊 */
+  sort:function(area,i,l){
+    var Q=['tern','egret','tern','spoon','tern','cormo'],n=0,CX=160,CY=62,px=CX,py=CY,held=false,ox=0,oy=0,done=false,lefts=0,rights=0;
+    var NAME={egret:'シラサギ',spoon:'クロツラヘラサギ',cormo:'ウ'};
+    var TIP={egret:'<b>シラサギ</b>は首と足が長いよ。アジサシの足は短いよ。',spoon:'<b>クロツラヘラサギ</b>はスプーン形のくちばし。',cormo:'<b>ウ</b>は全身黒。アジサシは白と灰色。'};
+    function art(k){
+      if(k==='tern')return tern(-3,15,1.7,'');
+      if(k==='egret')return egret(5,26,.95);
+      if(k==='spoon')return spoon(6,25,1);
+      return cormo(3,24,1);
+    }
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DDEFF4"><circle cx="270" cy="30" r="13" fill="#FFD66B" opacity=".85"/>'+
+      '<rect x="-400" y="118" width="1200" height="100" fill="#8FCBE0"/><path d="M-400 124H720" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="10 12"/>'+
+      rackSvg(46,146,1,'')+rackSvg(100,150,1,'')+'<g id="ls"></g>'+
+      '<path d="M196 150Q240 124 340 126V220H196Z" fill="#E6D5AE"/><path d="M214 138l-3 -8M218 137l1 -9M296 127l-2 -9M302 127l2 -8" stroke="#8DB36E" stroke-width="2" stroke-linecap="round"/><g id="rs"></g>'+
+      '<text x="70" y="110" font-size="17" font-weight="700" fill="#6C2024" text-anchor="middle">← アジサシ</text><text x="256" y="110" font-size="17" font-weight="700" fill="#6C2024" text-anchor="middle">ほか →</text>'+
+      '<g id="cd" style="cursor:grab"><circle r="38" fill="#fff" stroke="#BD9558" stroke-width="2.5" stroke-dasharray="5 4"/><g id="art"></g></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cd=svg.querySelector('#cd'),artG=svg.querySelector('#art');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function put(x,y,anim){px=x;py=y;cd.style.transition=anim&&!reduce?'transform .35s cubic-bezier(.3,1.4,.5,1)':'none';cd.style.transform='translate('+x+'px,'+y+'px)'}
+    function next(){
+      if(n>=Q.length){done=true;cd.style.display='none';say(msg,l.win);quiz(area,l,function(){finish(i)});return}
+      artG.innerHTML=art(Q[n]);put(CX,CY,false);
+    }
+    function drop(side){
+      var k=Q[n],isT=k==='tern';
+      if((side==='L')===isT){
+        if(isT){svg.querySelector('#ls').insertAdjacentHTML('beforeend',tern([34,58,100][lefts],[130,130,134][lefts],.8,''));lefts++}
+        else{var p=[[232,150],[264,146],[294,150]][rights];svg.querySelector('#rs').insertAdjacentHTML('beforeend',k==='egret'?egret(p[0],p[1],.5):k==='spoon'?spoon(p[0],p[1],.55):cormo(p[0],p[1],.55));rights++}
+        n++;bar.style.width=(n/Q.length*100)+'%';
+        say(msg,isT?'正解！<b>クロハラアジサシ</b>が棚におりたよ。':'正解！<b>'+NAME[k]+'</b>だね。クロハラアジサシとは違うよ。');
+        next();
+      }else{
+        put(CX,CY,true);
+        say(msg,isT?'<b>クロハラアジサシ</b>だよ。<b>二またの尾</b>と目の後ろの<b>黒い点</b>を見てね。':TIP[k],1);
+      }
+    }
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=Math.hypot(p.x-px,p.y-py)<48;ox=px-p.x;oy=py-p.y;return}
+      if(!held)return;
+      if(t==='move'){put(Math.max(30,Math.min(290,p.x+ox)),Math.max(30,Math.min(160,p.y+oy)),false);return}
+      if(t==='up'){held=false;if(px<118)drop('L');else if(px>202)drop('R');else put(CX,CY,true)}
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','左キーはアジサシ、右はほかの鳥');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='ArrowLeft'){e.preventDefault();drop('L')}else if(e.key==='ArrowRight'){e.preventDefault();drop('R')}});
+    later(function(){if(n===0&&!done)say(msg,'真ん中の鳥を<b>押したまま</b>左右に動かしてね。')},9000);
+    next();
+  },
+
+  /* 第 2 關：水面冒出小蟲小魚時趕快點，燕鷗就飛下去叼起來 */
+  catch:function(area,i,l){
+    var N=6,n=0,done=false,ts=[],raf=0,last=0,bx=160,by=48,dir=-1,dive=null,spawnT=0,LIFE=reduce?3400:2100;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DDEFF4"><circle cx="62" cy="30" r="14" fill="#FFD66B" opacity=".85"/>'+
+      '<rect x="-400" y="94" width="1200" height="12" fill="#E6D5AE"/><rect x="-400" y="104" width="1200" height="120" fill="#7CC3DB"/>'+
+      '<path d="M-400 114H720" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="10 14"/><g id="tg"></g>'+
+      '<g id="tb"><g class="u">'+tern(0,0,1.35,'fly')+'</g><g class="d" style="display:none">'+tern(0,0,1.35,'down')+'</g></g><g id="pop"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tg=svg.querySelector('#tg'),tb=svg.querySelector('#tb'),pop=svg.querySelector('#pop'),up=tb.querySelector('.u'),dn=tb.querySelector('.d');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function spawn(now){
+      var x,tries=0;do{x=46+Math.random()*228;tries++}while(tries<30&&ts.some(function(t){return Math.abs(t.x-x)<56}));
+      var y=128+Math.random()*40,bug=Math.random()<.5,g=document.createElementNS(NS,'g');
+      g.innerHTML='<ellipse rx="15" ry="4" fill="none" stroke="#fff" stroke-width="1.8" opacity=".85"/>'+(bug?'<g transform="translate(0 -9)"><ellipse cx="-2.5" cy="-3" rx="3.4" ry="2.2" fill="#fff" opacity=".9"/><ellipse cx="2.5" cy="-3" rx="3.4" ry="2.2" fill="#fff" opacity=".9"/><ellipse rx="3.4" ry="2.2" fill="#3A3030"/></g>':'<g transform="translate(0 -6) rotate(-25) scale(1.4)">'+fishSvg(0)+'</g>');
+      g.setAttribute('transform','translate('+x+' '+y+')');tg.appendChild(g);
+      ts.push({x:x,y:y,bug:bug,el:g,t0:now});
+    }
+    function grab(t){
+      if(done||t.taken)return;t.taken=true;
+      dive={t:t,fx:bx,fy:by,t0:performance.now(),got:false};dir=t.x>bx?1:-1;
+    }
+    function ease(k){return k*k*(3-2*k)}
+    function step(now){
+      var dt=Math.min(60,now-last);last=now;
+      if(dive){
+        var q=(now-dive.t0)/(reduce?320:660),t=dive.t;
+        if(q<.5){var e=ease(q*2);bx=dive.fx+(t.x-dive.fx)*e;by=dive.fy+(t.y-10-dive.fy)*e}
+        else{
+          if(!dive.got){dive.got=true;t.el.remove();n++;bar.style.width=(n/N*100)+'%';
+            pop.innerHTML='<text x="'+t.x+'" y="'+(t.y-30)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle">パクッ！</text>';later(function(){pop.innerHTML=''},700);
+            if(n>=N){done=true;say(msg,l.win);finish(i)}else say(msg,(t.bug?'虫':'小魚')+'！あと '+(N-n)+' 匹。')}
+          var k=Math.min(1,(q-.5)*2);bx=t.x+dir*24*k;by=t.y-10+(48-(t.y-10))*ease(k);
+          if(q>=1)dive=null;
+        }
+        up.style.display='';dn.style.display='none';
+      }else{
+        bx+=dir*42*dt/1000;if(bx<48){bx=48;dir=1}if(bx>272){bx=272;dir=-1}
+        by=48+6*Math.sin(now/420);
+        var f=Math.floor(now/170)%2;up.style.display=f?'none':'';dn.style.display=f?'':'none';
+      }
+      tb.setAttribute('transform','translate('+bx.toFixed(1)+' '+by.toFixed(1)+') scale('+(dir>0?-1:1)+' 1)');
+      ts=ts.filter(function(t){if(t.taken)return false;if(now-t.t0>LIFE){t.el.remove();return false}t.el.style.opacity=now-t.t0>LIFE-400?'.4':'1';return true});
+      if(!done&&ts.length<2&&now-spawnT>(ts.length?900:400)){spawnT=now;spawn(now)}
+      raf=requestAnimationFrame(step);
+    }
+    last=performance.now();raf=requestAnimationFrame(step);loops.push(function(){cancelAnimationFrame(raf)});
+    svg.addEventListener('pointerdown',function(e){if(done)return;var p=toSvg(svg,e),best=null,bd=30;ts.forEach(function(t){var d=Math.hypot(t.x-p.x,t.y-6-p.y);if(d<bd){bd=d;best=t}});if(best)grab(best)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','水面に出たらEnter');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&ts.length){e.preventDefault();grab(ts[0])}});
+    later(function(){if(n===0&&!done)say(msg,'<b>波の輪</b>をすぐタップ！')},10000);
+  },
+
+  /* 第 3 關：手指繞圈圈，鳥群越轉越多，變成鳥の竜巻 */
+  swirl:function(area,i,l){
+    var CX=160,CY=62,MAXB=70,bs=[],tot=0,a0=null,turns=0,done=false,raf=0,last=0,land=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E9B4A4"><defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#E9B4A4"/><stop offset=".6" stop-color="#F4B183"/><stop offset="1" stop-color="#FBE0BE"/></linearGradient></defs>'+
+      '<rect x="-400" y="-300" width="1200" height="404" fill="url(#dusk)"/><circle cx="254" cy="102" r="17" fill="#F47B4A"/>'+
+      '<rect x="-400" y="100" width="1200" height="30" fill="#9DB3C9"/><path d="M-400 107H720" stroke="#F8C49E" stroke-width="2" stroke-dasharray="6 10" opacity=".8"/>';
+    [[16,108],[150,206],[236,306]].forEach(function(r){s+='<path d="M'+r[0]+' 104H'+r[1]+'" stroke="#6E5A58" stroke-width="1.6"/>';for(var x=r[0]+4;x<r[1];x+=12)s+='<path d="M'+x+' 104V116" stroke="#6E5A58" stroke-width="1.2"/>'});
+    s+='<rect x="-400" y="128" width="1200" height="100" fill="#E8DCCB"/>';
+    for(var gx=-14;gx<340;gx+=28)s+='<path d="M'+gx+' 128V200" stroke="#D2C4AE" stroke-width="1.2"/>';
+    s+='<path d="M-400 150H720M-400 174H720" stroke="#D2C4AE" stroke-width="1.2"/><path d="M34 152L48 130L62 152Z" fill="#fff" stroke="#D8CFC2"/><path d="M262 154L274 136L286 154Z" fill="#fff" stroke="#D8CFC2"/>'+
+      '<g id="guide"'+(reduce?'':' style="transition:opacity .6s"')+'><circle cx="'+CX+'" cy="'+CY+'" r="44" fill="none" stroke="#6C2024" stroke-width="2" stroke-dasharray="5 6" opacity=".6"/><path d="M'+(CX+44)+' '+(CY-8)+'l-5 9l10 -1" fill="none" stroke="#6C2024" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g id="flock"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fl=svg.querySelector('#flock'),guide=svg.querySelector('#guide');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    for(var k=0;k<MAXB;k++){var g=document.createElementNS(NS,'g');g.innerHTML=vbird();fl.appendChild(g);bs.push({el:g,th:Math.random()*6.283,h:Math.random(),w:1.3+Math.random()*.9,x:CX,y:CY})}
+    function shown(){return Math.round(10+Math.min(3,turns)/3*(MAXB-10))}
+    function step(now){
+      var dt=Math.min(60,now-last)/1000;last=now;var m=shown(),sp=1+turns*.5;
+      bs.forEach(function(b,k){
+        if(k>=m&&!land){b.el.style.display='none';return}b.el.style.display='';
+        if(land){var q=Math.min(1,(now-land)/1600),e=q*q*(3-2*q);b.x=b.sx+(b.tx-b.sx)*e;b.y=b.sy+(b.ty-b.sy)*e}
+        else{b.th+=b.w*sp*dt;var r=78-b.h*68;b.x=CX+r*Math.cos(b.th);b.y=10+b.h*88+r*.16*Math.sin(b.th)}
+        b.el.setAttribute('transform','translate('+b.x.toFixed(1)+' '+b.y.toFixed(1)+') scale(1.5 '+(.6+.4*Math.sin(now/90+k)).toFixed(2)+')');
+      });
+      if(!land||now-land<1700)raf=requestAnimationFrame(step);
+    }
+    last=performance.now();raf=requestAnimationFrame(step);loops.push(function(){cancelAnimationFrame(raf)});
+    function end(){
+      done=true;guide.style.opacity='0';var m=shown();
+      bs.forEach(function(b,k){if(k>=m){b.el.remove();return}b.sx=b.x;b.sy=b.y;var r=[[18,106],[152,204],[238,304]][k%3];b.tx=r[0]+Math.random()*(r[1]-r[0]);b.ty=101+Math.random()*3});
+      land=performance.now();
+      later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},1700);
+    }
+    function add(d){
+      if(done)return;tot+=d;var tr=Math.min(3,Math.abs(tot)/(2*Math.PI));
+      if(Math.floor(tr)>Math.floor(turns)&&tr<3)say(msg,''+Math.floor(tr)+'周目！鳥が増えたよ。続けよう。');
+      turns=tr;bar.style.width=(turns/3*100)+'%';if(turns>.35)guide.style.opacity='0';
+      if(turns>=3)end();
+    }
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){a0=Math.hypot(p.x-CX,p.y-CY)>12?Math.atan2(p.y-CY,p.x-CX):null;return}
+      if(t==='up'){a0=null;return}
+      if(t!=='move')return;
+      if(Math.hypot(p.x-CX,p.y-CY)<12){a0=null;return}
+      var a=Math.atan2(p.y-CY,p.x-CX);if(a0!==null){var d=a-a0;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;add(d)}a0=a;
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterで群れを回す');
+    svg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();add(Math.PI/2)}});
+    later(function(){if(turns<.2&&!done)say(msg,'<b>押したまま</b>点線にそって回そう。')},8000);
+  },
+
+  /* 第 4 關：覚えて鳥停在哪 3 排カキ棚，天黑以後點出來 */
+  memory:function(area,i,l){
+    var R=[[70,92],[130,92],[190,92],[250,92],[70,146],[130,146],[190,146],[250,146]],has=[],found=0,miss=0,phase=0,tms=[];
+    var pick=R.map(function(_,k){return k}).sort(function(){return Math.random()-.5}).slice(0,3);pick.forEach(function(k){has[k]=1});
+    function sz(k){return k<4?.85:1}
+    function birds(k,o){var p=R[k],z=sz(k);return [-14,1,15].map(function(dx){return tern(p[0]+dx*z,p[1]-16*z,.62*z,o)}).join('')}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DDA48E"><defs><linearGradient id="dusk2" x1="0" y1="0" x2="0" y2="1"><stop offset=".2" stop-color="#DDA48E"/><stop offset="1" stop-color="#F3B98E"/></linearGradient></defs>'+
+      '<rect x="-400" y="-300" width="1200" height="352" fill="url(#dusk2)"/><circle cx="276" cy="50" r="13" fill="#F47B4A"/>'+
+      '<rect id="wt" x="-400" y="48" width="1200" height="200" fill="#8AA8C4"/><path d="M-400 70H720M-400 124H720M-400 172H720" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-dasharray="12 16"/>';
+    R.forEach(function(p,k){s+='<g class="rk" data-k="'+k+'">'+rackSvg(p[0],p[1],sz(k),'')+'<g class="bd" style="display:none">'+birds(k,'')+'</g></g>'});
+    s+='<g id="night" style="opacity:0'+(reduce?'':';transition:opacity .8s')+'"><rect x="-400" y="-300" width="1200" height="349" fill="#1E2648" opacity=".94"/><circle cx="40" cy="22" r="10" fill="#FFF4C8"/><circle cx="45" cy="18" r="9" fill="#2A3352"/></g>'+
+      '<g id="lit"></g><g id="peek2" style="display:none"></g><text id="cnt" x="160" y="30" font-size="20" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FBE3C8" stroke-width="4" paint-order="stroke"></text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),lit=svg.querySelector('#lit'),cnt=svg.querySelector('#cnt'),night=svg.querySelector('#night'),pk=svg.querySelector('#peek2');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var b=bigBtn(area,'見る',true),again=el('<p style="text-align:center"><button class="again-btn" type="button">もう一度</button></p>').firstChild;again.hidden=true;area.appendChild(again);
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function wait(fn,ms){var t=setTimeout(fn,ms);tms.push(t)}
+    loops.push(function(){tms.forEach(clearTimeout)});
+    function dark(on){
+      night.style.opacity=on?'1':'0';svg.querySelector('#wt').setAttribute('fill',on?'#26324F':'#8AA8C4');svg.querySelectorAll('.rk').forEach(function(r){r.style.opacity=on?'.5':''});svg.style.background=on?'#1F2749':'#DDA48E';fitStage();
+    }
+    b.addEventListener('click',function(){
+      if(phase)return;phase=1;b.disabled=true;b.textContent='覚えて';msg.hidden=true;
+      pick.forEach(function(k){svg.querySelectorAll('.rk')[k].querySelector('.bd').style.display=''});
+      var c=3;cnt.textContent='見て！'+c;
+      (function tick(){wait(function(){c--;if(c>0){cnt.textContent='見て！'+c;tick();return}
+        cnt.textContent='';pick.forEach(function(k){svg.querySelectorAll('.rk')[k].querySelector('.bd').style.display='none'});
+        dark(true);phase=2;b.textContent='夜';say(msg,'夜だ！鳥のいた3列を<b>タップ</b>。');into(msg);
+      },1000)})();
+    });
+    again.querySelector('button').addEventListener('click',function(){
+      if(phase!==2)return;pk.innerHTML='';pick.forEach(function(k){if(has[k]===1)pk.insertAdjacentHTML('beforeend',birds(k,''))});
+      pk.style.display='';wait(function(){pk.style.display='none'},1500);
+    });
+    function tap(k){
+      if(phase!==2||has[k]===2)return;
+      var p=R[k],z=sz(k);
+      if(has[k]===1){
+        has[k]=2;found++;bar.style.width=(found/3*100)+'%';
+        lit.insertAdjacentHTML('beforeend','<ellipse cx="'+p[0]+'" cy="'+(p[1]-18*z)+'" rx="'+(32*z)+'" ry="'+(11*z)+'" fill="#FFF4C8" opacity=".35"/>'+birds(k,'sleep'));
+        if(found>=3){phase=3;again.hidden=true;say(msg,l.win);finish(i)}else say(msg,'発見！あと '+(3-found)+' 列。');
+      }else{
+        miss++;var x=document.createElementNS(NS,'g');x.innerHTML='<path d="M'+(p[0]-7)+' '+(p[1]-25)+'l14 14m0 -14l-14 14" stroke="#FF8A7A" stroke-width="3.4" stroke-linecap="round"/>';lit.appendChild(x);wait(function(){x.remove()},900);
+        say(msg,'ここにはいないよ。どこだったかな？',1);if(miss>=2)again.hidden=false;
+      }
+    }
+    svg.addEventListener('pointerdown',function(e){var p=toSvg(svg,e),best=-1,bd=1e9;R.forEach(function(q,k){var dx=Math.abs(q[0]-p.x),dy=Math.abs(q[1]-8-p.y);if(dx<30&&dy<26&&dx+dy<bd){bd=dx+dy;best=k}});if(best>=0)tap(best)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','夜は1〜8で棚を選ぶ');
+    svg.addEventListener('keydown',function(e){var k=+e.key;if(k>=1&&k<=8){e.preventDefault();tap(k-1)}});
+  },
+
+  /* 第 5 關：按矢印帶小船回漁港，不能靠近有鳥的カキ棚 */
+  maze:function(area,i,l){
+    var C=40,X0=20,Y0=22,ROWS=4,COLS=7,GOAL=[0,6],pos=[3,0],done=false;
+    var RK={'2,2':0,'1,4':0,'3,6':0,'1,1':1,'2,5':1},F={};
+    Object.keys(RK).forEach(function(k){if(!RK[k])return;var q=k.split(',').map(Number);[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){F[(q[0]+d[0])+','+(q[1]+d[1])]=k})});
+    function cell(r,c){return [X0+c*C+C/2,Y0+r*C+C/2]}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#1E2B4A"><rect x="-400" y="2" width="1200" height="220" fill="#24425E"/>';
+    for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){var q=cell(r,c);s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="1.4" fill="#fff" opacity=".22"/>'}
+    s+='<path d="M-400 12H720M-400 92H720M-400 172H720" stroke="#fff" stroke-opacity=".08" stroke-width="2" stroke-dasharray="10 14"/>';
+    Object.keys(RK).forEach(function(k){var q=k.split(',').map(Number),p=cell(q[0],q[1]);
+      if(RK[k])s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="52" fill="#FFF4C8" fill-opacity=".07" stroke="#FFF4C8" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="5 5"/>';
+      s+=rackSvg(p[0],p[1]+8,.62,RK[k]?'sleep':'')+(RK[k]?'<g class="wk" data-k="'+k+'" style="display:none"><circle cx="'+p[0]+'" cy="'+(p[1]-20)+'" r="8" fill="#DB2E27"/><text x="'+p[0]+'" y="'+(p[1]-15.5)+'" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">!</text></g>':'')});
+    var g=cell(GOAL[0],GOAL[1]);
+    s+='<rect x="'+(g[0]-6)+'" y="'+(g[1]-6)+'" width="26" height="8" fill="#8A6A48"/><path d="M'+(g[0]+14)+' '+(g[1]-6)+'V'+(g[1]-24)+'" stroke="#9A8A7A" stroke-width="2.4"/><circle cx="'+(g[0]+14)+'" cy="'+(g[1]-26)+'" r="9" fill="#FFE6A0" opacity=".3"/><circle cx="'+(g[0]+14)+'" cy="'+(g[1]-26)+'" r="3.6" fill="#FFE6A0"/>'+
+      '<text x="'+(g[0]-14)+'" y="'+(g[1]-20)+'" font-size="15" font-weight="700" fill="#FFE6A0" text-anchor="middle">漁港</text>'+
+      '<g id="bt" style="transform:translate('+cell(3,0)[0]+'px,'+cell(3,0)[1]+'px)'+(reduce?'':';transition:transform .22s ease-out')+'"><circle r="13" fill="#FFE6A0" opacity=".16"/>'+boatSvg(0,2,.62)+'<circle cx="-9" cy="-3" r="2.2" fill="#FFE6A0"/></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bt=svg.querySelector('#bt');
+    var pad=el('<div class="pad" role="group" aria-label="矢印"><button type="button" data-d="-1,0" style="grid-column:2;grid-row:1" aria-label="上">↑</button><button type="button" data-d="0,-1" style="grid-column:1;grid-row:2" aria-label="左">←</button><button type="button" data-d="1,0" style="grid-column:2;grid-row:2" aria-label="下">↓</button><button type="button" data-d="0,1" style="grid-column:3;grid-row:2" aria-label="右">→</button></div>').firstChild;
+    area.appendChild(pad);into(pad);
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function place(dx,dy){var p=cell(pos[0],pos[1]);bt.style.transform='translate('+(p[0]+(dx||0))+'px,'+(p[1]+(dy||0))+'px)'}
+    function nudge(dr,dc){place(dc*8,dr*8);later(function(){place()},180)}
+    function wake(k){var w=svg.querySelector('.wk[data-k="'+k+'"]');if(!w)return;w.style.display='';later(function(){w.style.display='none'},900)}
+    function move(dr,dc){
+      if(done)return;var r=pos[0]+dr,c=pos[1]+dc,k=r+','+c;
+      if(r<0||r>=ROWS||c<0||c>=COLS){say(msg,'進めないよ。曲がろう。',1);nudge(dr,dc);return}
+      if(k in RK){say(msg,'<b>カキ棚</b>だよ。曲がろう。',1);nudge(dr,dc);return}
+      if(F[k]){say(msg,'<b>鳥のいる棚</b>に近すぎるよ。点線の外へ！',1);nudge(dr,dc);wake(F[k]);return}
+      pos=[r,c];place();msg.hidden=true;
+      if(r===GOAL[0]&&c===GOAL[1]){done=true;pad.querySelectorAll('button').forEach(function(b){b.disabled=true});say(msg,l.win);finish(i)}
+    }
+    pad.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){var d=b.dataset.d.split(',').map(Number);move(d[0],d[1])})});
+    // 點小船旁邊的格子也可以走
+    svg.addEventListener('pointerdown',function(e){var p=toSvg(svg,e),c=Math.floor((p.x-X0)/C),r=Math.floor((p.y-Y0)/C),dr=r-pos[0],dc=c-pos[1];if(Math.abs(dr)+Math.abs(dc)===1)move(dr,dc)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','矢印キーで船を動かす');
+    svg.addEventListener('keydown',function(e){var d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(d){e.preventDefault();move(d[0],d[1])}});
+  },
+
+  /* 第 6 關：把 4 塊地圖拖回去，拼出北への道 */
+  puzzle:function(area,i,l){
+    var BX=80,BY=30,PW=80,PH=60,S=.5,TRAY=[[12,40],[12,118],[268,40],[268,118]],pcs=[],held=null,fx=0,fy=0,placed=0,done=false;
+    var ROUTE='M116 90Q104 70 92 56T42 38';
+    function art(){
+      return '<rect width="160" height="120" fill="#9ED9EC"/>'+
+        '<path d="M0 0H134Q120 14 102 22Q80 30 68 46Q58 62 54 80Q48 100 32 112Q16 120 0 118Z" fill="#EFE3C4"/>'+
+        '<path d="M116 68Q124 60 130 68Q135 86 129 104Q123 116 117 108Q110 92 116 68Z" fill="#EFE3C4" stroke="#C9B48A" stroke-width="1"/>'+
+        '<text x="12" y="20" font-size="13" font-weight="700" fill="#6C2024">北</text><text x="12" y="31" font-size="9.5" fill="#5A4E48">子育て</text>'+
+        '<text x="138" y="80" font-size="9.5" fill="#7A4A2E">台湾</text><text x="84" y="110" font-size="9.5" fill="#2E7FA0" text-anchor="middle">台湾海峡</text>'+
+        '<path d="'+ROUTE+'" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M48 33L41 38L49 42" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+
+        '<circle cx="116" cy="90" r="3.2" fill="#DB2E27"/><text x="112" y="100" font-size="9.5" font-weight="700" fill="#2A2020" text-anchor="end" stroke="#9ED9EC" stroke-width="2" paint-order="stroke">北門</text>'+
+        tern(96,62,.32,'fly')+tern(70,46,.32,'down')+
+        '<g transform="translate(148 14)"><path d="M0 -8L4 4L0 1L-4 4Z" fill="#DB2E27"/><text y="12" font-size="8.1" fill="#5A4E48" text-anchor="middle">北</text></g>';
+    }
+    var A=art(),s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6EEDC"><defs>';
+    for(var k=0;k<4;k++)s+='<clipPath id="pz'+k+'"><rect width="'+PW+'" height="'+PH+'"/></clipPath>';
+    s+='</defs><rect x="-400" y="168" width="1200" height="60" fill="#E6D5B5"/>'+
+      '<g id="board"><rect x="'+BX+'" y="'+BY+'" width="160" height="120" fill="#fff" stroke="#BD9558" stroke-width="2" stroke-dasharray="5 4"/><g opacity=".16" transform="translate('+BX+' '+BY+')">'+A+'</g><path d="M'+(BX+80)+' '+BY+'V'+(BY+120)+'M'+BX+' '+(BY+60)+'H'+(BX+160)+'" stroke="#BD9558" stroke-width="1.2" stroke-dasharray="3 4"/></g><g id="pcs"></g><g id="fl" transform="translate('+BX+' '+BY+')"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pg=svg.querySelector('#pcs');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var order=[0,1,2,3].sort(function(){return Math.random()-.5});
+    if(order.every(function(k,j){return k===j}))order=[3,2,1,0];
+    order.forEach(function(k,j){
+      var g=document.createElementNS(NS,'g'),ox=(k%2)*PW,oy=Math.floor(k/2)*PH;g.style.cursor='grab';
+      g.innerHTML='<rect width="'+PW+'" height="'+PH+'" fill="#fff"/><g clip-path="url(#pz'+k+')"><g transform="translate('+(-ox)+' '+(-oy)+')">'+A+'</g></g><rect width="'+PW+'" height="'+PH+'" fill="none" stroke="#8A7A70" stroke-width="1.6"/>';
+      pg.appendChild(g);var p={k:k,el:g,tx:BX+ox,ty:BY+oy,home:TRAY[j],x:0,y:0,s:S,ok:false};pcs.push(p);set(p,TRAY[j][0],TRAY[j][1],S);
+    });
+    function set(p,x,y,sc){p.x=x;p.y=y;p.s=sc;p.el.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+sc+')')}
+    function lock(p){set(p,p.tx,p.ty,1);p.ok=true;p.el.style.cursor='';pg.insertBefore(p.el,pg.firstChild);placed++;bar.style.width=(placed/4*100)+'%';
+      if(placed>=4)complete();else say(msg,'正解！あと '+(4-placed)+' 枚。')}
+    function complete(){
+      done=true;svg.querySelector('#board').style.display='none';say(msg,'完成！出発だよ…');
+      var fl=svg.querySelector('#fl'),path=document.createElementNS(NS,'path');path.setAttribute('d',ROUTE);path.setAttribute('fill','none');fl.appendChild(path);
+      var L=path.getTotalLength(),bs=[0,1,2].map(function(){var g=document.createElementNS(NS,'g');fl.appendChild(g);return g}),t0=performance.now(),raf=0;
+      (function fly(now){var q=Math.min(1,(now-t0)/(reduce?1:2400));
+        bs.forEach(function(g,j){var d=Math.max(0,Math.min(1,q*1.3-j*.15)),pt=path.getPointAtLength(L*d);g.setAttribute('transform','translate('+pt.x.toFixed(1)+' '+(pt.y+(j-1)*5).toFixed(1)+')');g.innerHTML=tern(0,0,.42,Math.floor(now/170+j)%2?'down':'fly')});
+        if(q<1)raf=requestAnimationFrame(fly)})(t0);
+      loops.push(function(){cancelAnimationFrame(raf)});
+      later(function(){say(msg,l.win);quiz(area,l,function(){finish(i)})},reduce?0:2500);
+    }
+    drag(svg,function(t,p){
+      if(done)return;
+      if(t==='down'){held=null;for(var j=pcs.length-1;j>=0;j--){var q=pcs[j];if(q.ok)continue;var w=PW*q.s,h=PH*q.s;if(p.x>q.x-10&&p.x<q.x+w+10&&p.y>q.y-10&&p.y<q.y+h+10){held=q;break}}
+        if(!held)return;fx=Math.max(0,Math.min(1,(p.x-held.x)/(PW*held.s)));fy=Math.max(0,Math.min(1,(p.y-held.y)/(PH*held.s)));pg.appendChild(held.el);set(held,p.x-fx*PW,p.y-fy*PH,1);return}
+      if(!held)return;
+      if(t==='move'){set(held,Math.max(-20,Math.min(260,p.x-fx*PW)),Math.max(-10,Math.min(150,p.y-fy*PH)),1);return}
+      if(t==='up'){var q=held;held=null;
+        if(Math.hypot(q.x-q.tx,q.y-q.ty)<28){lock(q);return}
+        var wrong=pcs.some(function(o){return Math.hypot(q.x-o.tx,q.y-o.ty)<28});
+        set(q,q.home[0],q.home[1],S);
+        if(wrong)say(msg,'<b>海岸線</b>と<b>赤い点線</b>がつながるかな？',1);
+      }
+    });
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Enterで1枚置く');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var q=pcs.filter(function(o){return !o.ok})[0];if(q)lock(q)}});
+    later(function(){if(!placed&&!done)say(msg,'横の地図を<b>押したまま</b>真ん中の点線のわくへ。')},9000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

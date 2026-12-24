@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tap Water Mission · Nanhua Reservoir</title>
+<meta name="description" content="Where does your tap water come from? Read the level at Nanhua Reservoir, send water through a mountain and link three reservoirs. Compare April and June 2024, trace the water back from the tap and save a little in the shower.">
+<link rel="canonical" href="https://tainanyo.tw/en/nanhua.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/nanhua.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/nanhua.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/nanhua.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/nanhua.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/nanhua.html">
+<meta property="og:title" content="Tap Water Mission · Nanhua Reservoir">
+<meta property="og:description" content="Where does your tap water come from? Read the level at Nanhua Reservoir, send water through a mountain and link three reservoirs. Compare April and June 2024, trace the water back from the tap and save a little in the shower.">
+<meta property="og:image" content="https://tainanyo.tw/img/nanhua.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tap Water Mission · Nanhua Reservoir">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Tap Water Mission","url":"https://tainanyo.tw/en/nanhua.html","description":"Where does your tap water come from? Read the level at Nanhua Reservoir, send water through a mountain and link three reservoirs. Compare April and June 2024, trace the water back from the tap and save a little in the shower.","inLanguage":"en","image":"https://tainanyo.tw/img/nanhua.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/nanhua.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"南化（臺南市南化區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"南化區"},"geo":{"@type":"GeoCoordinates","latitude":23.0894,"longitude":120.5378}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Tap Water Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map of Nanhua Reservoir"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Full and Low"><button type="button" data-era="past" aria-pressed="false">Full</button><button type="button" data-era="now" aria-pressed="true">Low</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#E2E8CC',MTN='#B6CB92',MTN2='#93AE72',BANK='#D8C08A',BANK2='#B89A62',WATER='#8CC4DE',WATER2='#5E9EC4',RIVER='#9ECFE0',DAMC='#C9B68C',DAMS='#8E7A56',PIPE='#7C8C9C',WALL='#F2E8D2',ROOF='#B85A3A',SKY='#EAF3F6',EARTH='#C4AE80';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// 一座山（三角圓頂）
+function hill(x,y,w,h,c){return '<path d="M'+f1(x-w/2)+' '+f1(y)+'Q'+f1(x-w/5)+' '+f1(y-h*1.1)+' '+f1(x)+' '+f1(y-h)+'Q'+f1(x+w/5)+' '+f1(y-h*1.1)+' '+f1(x+w/2)+' '+f1(y)+'Z" fill="'+(c||MTN)+'"/>'}
+// dam（從上面看：一道厚厚的彎牆，示意）
+function damTop(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-6 -40Q-16 0 -6 40L8 40Q-2 0 8 -40Z" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.6"/><path d="M1 -40Q-9 0 1 40" stroke="#F4ECD8" stroke-width="2" fill="none" stroke-dasharray="4 3"/></g>'}
+// dam（從前面看，土和石頭堆的，示意）
+function damFront(x,y,s){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-70 0L-50 -44H50L70 0Z" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.6"/>';
+  for(var k=1;k<4;k++)h+='<path d="M'+f1(-70+k*5)+' '+(-k*11)+'H'+f1(70-k*5)+'" stroke="'+DAMS+'" stroke-width="1" opacity=".5"/>';
+  [[-34,-8],[-10,-20],[18,-10],[38,-26],[-28,-32]].forEach(function(p){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.6" fill="'+DAMS+'" opacity=".6"/>'});
+  return h+'<rect x="-52" y="-48" width="104" height="5" rx="2" fill="#9A8A70"/></g>'}
+// Lookout（小亭子）
+function pavilion(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-22 -26L0 -40L22 -26Z" fill="'+ROOF+'" stroke="#8A3E28" stroke-width="1.4"/><path d="M-16 -26V0M16 -26V0" stroke="#8A6A4A" stroke-width="3"/><rect x="-22" y="-2" width="44" height="5" rx="2" fill="#B8946A"/><path d="M-20 -10H20" stroke="#8A6A4A" stroke-width="1.6"/></g>'}
+// 攔河堰（攔在溪上的矮矮的壩，示意）
+function weir(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-26" y="-6" width="52" height="12" rx="2" fill="#B8B0A0" stroke="#7A7268" stroke-width="1.4"/><path d="M-20 -6V6M-8 -6V6M4 -6V6M16 -6V6" stroke="#7A7268" stroke-width="1.2"/><path d="M-22 10Q-14 14 -6 10Q2 14 10 10Q18 14 24 10" stroke="#fff" stroke-width="1.6" fill="none"/></g>'}
+// water treatment plant（房子＋圓圓的水池，示意）
+function plant(x,y,s){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<rect x="-34" y="-30" width="40" height="30" fill="#E6E2D8" stroke="#A8A090" stroke-width="1.4"/><path d="M-38 -30L-14 -44L10 -30Z" fill="#6A8AA8"/><rect x="-26" y="-22" width="10" height="9" fill="#C8DCE8"/><rect x="-8" y="-22" width="10" height="9" fill="#C8DCE8"/>';
+  h+='<ellipse cx="24" cy="-8" rx="16" ry="7" fill="'+WATER+'" stroke="#7A8A98" stroke-width="1.6"/><ellipse cx="24" cy="-8" rx="9" ry="3.6" fill="none" stroke="#fff" stroke-width="1.2"/>';
+  return h+'</g>'}
+// 房子
+function house(x,y,s,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-18" y="-22" width="36" height="22" fill="'+WALL+'" stroke="#C8B890" stroke-width="1.4"/><path d="M-23 -21L0 -38L23 -21Z" fill="'+(c||ROOF)+'"/><rect x="-5" y="-12" width="10" height="12" fill="#8A6A4A"/><rect x="-14" y="-17" width="7" height="6" fill="#CFE4EA"/><rect x="7" y="-17" width="7" height="6" fill="#CFE4EA"/></g>'}
+// 水龍頭
+function faucet(x,y,s,run){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-14 -10H6Q12 -10 12 -4V2" stroke="#8A96A2" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="-20" y="-16" width="8" height="12" rx="2" fill="#6A7682"/><path d="M-4 -16V-22M-10 -22H2" stroke="#6A7682" stroke-width="3.4" stroke-linecap="round"/>';
+  if(run)h+='<path d="M12 4V22" stroke="'+WATER2+'" stroke-width="4" stroke-linecap="round"/>';
+  return h+'</g>'}
+// reservoir小圓碗（看得到水有多少，lv 0～1）
+function bowl(x,y,r,lv,id){var top=y+r-2*r*lv;
+  return '<clipPath id="'+id+'"><circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+r+'"/></clipPath><circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+r+'" fill="'+BANK+'" stroke="'+BANK2+'" stroke-width="2"/>'+
+    '<rect clip-path="url(#'+id+')" x="'+f1(x-r)+'" y="'+f1(top)+'" width="'+(2*r)+'" height="'+f1(2*r)+'" fill="'+WATER+'"/><path clip-path="url(#'+id+')" d="M'+f1(x-r)+' '+f1(top)+'H'+f1(x+r)+'" stroke="#fff" stroke-width="1.6"/>'+
+    '<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+r+'" fill="none" stroke="'+BANK2+'" stroke-width="2"/>'}
+// 從旁邊看的人（opt.dir -1 朝左）
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/><path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+='<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  return h+'</g>'}
+// Nanhua Reservoir的湖（Full的樣子；Low用 transform 縮小）
+var LAKE='M322 324Q290 290 304 250Q270 220 300 196Q320 180 330 150Q340 104 386 86Q426 74 432 104Q430 136 456 160Q500 176 494 206Q484 232 452 236Q434 262 470 288Q440 318 398 324Z';
+var ICON={
+  view:'<path d="M-11 0Q0 -10 11 0Q0 10 -11 0Z" fill="none" stroke="#fff" stroke-width="2"/><circle r="3.6" fill="#fff"/>',
+  weir:'<path d="M-11 4Q-6 0 0 4Q6 8 11 4" stroke="#fff" stroke-width="2" fill="none"/><rect x="-9" y="-8" width="18" height="7" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M-3 -10V-14M3 -10V-14" stroke="#fff" stroke-width="1.8"/>',
+  link:'<circle cx="-7" cy="-5" r="4.4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="7" cy="-5" r="4.4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="0" cy="7" r="4.4" fill="none" stroke="#fff" stroke-width="2"/><path d="M-3 -5H3M-5 -1L-2 4M5 -1L2 4" stroke="#fff" stroke-width="1.8"/>',
+  gauge:'<rect x="-4" y="-11" width="8" height="22" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M-4 -5H4M-4 0H4M-4 5H4" stroke="#fff" stroke-width="1.4"/><path d="M-11 6Q-8 4 -5 6M5 6Q8 4 11 6" stroke="#fff" stroke-width="1.8" fill="none"/>',
+  tap:'<path d="M-10 -5H3Q7 -5 7 -1V2" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M-4 -5V-10M-8 -10H0" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M7 6Q4 10 7 12Q10 10 7 6Z" fill="#fff"/>',
+  shower:'<path d="M-9 -10Q0 -16 9 -10Z" fill="#fff"/><path d="M-6 -6V-2M0 -6V-1M6 -6V-2M-3 2V6M3 2V7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="160" width="1200" height="60" fill="'+MTN2+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="'+SKY+'" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="22" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="'+SKY+'" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="184" font-size="14" font-weight="700" fill="#F4F0E4" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Nanhua Reservoir一帶.dam在南邊（旁邊有Lookout），湖在dam北邊、沿著Houku R.往北；dam下面是Houku R.往西流；
+// 東南邊翻過山是高雄的Qishan R.和Jiaxian Weir（虛線是示意的送Canal線）；西北邊的管子To other dams；
+// 往西南是water treatment plant和家.「Low」（地圖一開始的樣子）湖變小、露出黃土岸；「Full」湖是滿的.
+var STOPS=[{lv:1,n:'Lookout',x:276,y:300,k:'view'},{lv:2,n:'Jiaxian',x:560,y:468,k:'weir'},{lv:3,n:'Pipeline',x:206,y:160,k:'link'},{lv:4,n:'Gauge',x:440,y:300,k:'gauge'},{lv:5,n:'Plant',x:168,y:398,k:'plant'},{lv:6,n:'Home',x:130,y:500,k:'home'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='view')return t+pavilion(0,14,.8)+'</g>';
+  if(s.k==='weir')return t+'<path d="M-30 -12Q0 4 30 -12" stroke="'+RIVER+'" stroke-width="12" fill="none" stroke-linecap="round"/>'+weir(0,-6,.7)+'</g>';
+  if(s.k==='link')return t+'<path d="M-26 10L0 -6L26 10" stroke="'+PIPE+'" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-6" r="6" fill="#fff" stroke="'+PIPE+'" stroke-width="2.4"/></g>';
+  if(s.k==='gauge')return t+'<rect x="-6" y="-24" width="12" height="36" rx="2" fill="#fff" stroke="#6C2024" stroke-width="1.6"/><path d="M-6 -15H6M-6 -6H6M-6 3H6" stroke="#6C2024" stroke-width="1.2"/></g>';
+  if(s.k==='plant')return t+plant(0,14,.8)+'</g>';
+  return t+house(0,14,.9)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 山（南化在臺南最東邊，大部分是山）
+  [[120,80,260,110],[420,120,300,120],[640,130,280,110],[880,170,300,130],[520,420,260,90],[760,420,300,110],[300,520,240,80],[980,520,320,140],[-120,300,260,90],[600,700,320,100]].forEach(function(m){h+=hill(m[0],m[1],m[2],m[3],MTN)});
+  [[260,110,160,70],[560,150,180,80],[820,460,200,90],[440,470,160,60]].forEach(function(m){h+=hill(m[0],m[1],m[2],m[3],MTN2)});
+  // Houku R.：從dam下面往西流；湖的北邊是上游
+  h+='<path d="M360 338Q270 344 228 384Q188 434 60 470Q-100 500 -400 520" stroke="'+RIVER+'" stroke-width="20" fill="none" stroke-linecap="round"/>';
+  h+='<path d="M408 90Q420 30 470 -20Q520 -80 560 -300" stroke="'+RIVER+'" stroke-width="16" fill="none"/>';
+  // 湖（底下先鋪黃土岸，Low露出來）
+  h+='<path d="'+LAKE+'" fill="'+BANK+'" stroke="'+BANK2+'" stroke-width="2"/>';
+  h+='<g id="deco"></g>';
+  // 高雄的Qishan R.、Jiaxian Weir，送水過山（示意虛線）
+  h+='<path d="M1200 366Q780 406 620 446Q560 458 520 526Q490 606 480 726" stroke="'+RIVER+'" stroke-width="18" fill="none"/>';
+  h+='<path d="M554 452Q546 320 494 214" stroke="'+WATER2+'" stroke-width="4" fill="none" stroke-dasharray="8 6"/>';
+  // To other dams的connecting pipeline（示意）
+  h+='<path d="M304 230Q256 196 206 160Q140 110 40 40" stroke="'+PIPE+'" stroke-width="5" fill="none" stroke-dasharray="12 6"/>';
+  // water treatment plant到家的水管
+  h+='<path d="M222 372Q200 380 186 392M164 416Q150 452 136 482" stroke="'+PIPE+'" stroke-width="4" fill="none"/>';
+  h+='<g transform="rotate(90 360 330)">'+damTop(360,330,.95)+'</g>';
+  h+=house(214,512,.6)+house(250,540,.6,'#8A6A9A');
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Nanhua Reservoir',382,150,24,'#1E5A80',WATER);
+  h+=T('Nanhua',382,174,14,'#3E6A88',WATER);
+  h+=T('Houku R.',290,366,15,'#3E7EA8',RIVER);
+  h+=T('Qishan R.',600,420,16,'#3E7EA8');
+  h+=T('Across hills',590,330,14,'#3E6A88');
+  h+=T('To other dams',205,100,15,'#5A6A7A');
+  h+='<g transform="translate(580 200)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',360,566,14,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+40)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  // Full：湖滿滿的；Low：湖縮小，露出黃土岸
+  var p='<path d="'+LAKE+'" fill="'+WATER+'" stroke="'+WATER2+'" stroke-width="1.6"/>';
+  var q='<g transform="translate(360 330) scale(.84 .7) translate(-360 -330)"><path d="'+LAKE+'" fill="'+WATER+'" stroke="'+WATER2+'" stroke-width="1.6"/></g>';
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'<text x="340" y="424" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Full · A lake brimming with water</text></g><g id="now">'+q+'<text x="340" y="424" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Low · Bare banks appear</text></g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[10,10,660,660],kick:'Tap Water Mission',h:'Where does tap water come from?',
+   html:'<p>Turn on the <b>tap</b> and out comes a rush of water! Where did it come from?</p><p>High in the mountains of <b>Nanhua</b> in eastern Tainan is <b>Nanhua Reservoir</b>. Built over 30 years ago, it supplies water mainly to homes in and around Tainan and Kaohsiung.</p><p class="task">Visit the reservoir with your aunt and trace the long journey water takes to your home. Earn a stamp for every level you finish!</p>',
+   after:'<p class="note">Switch between <b>Full</b> and <b>Low</b> at the top right of the map.<br>Keep away from the edges of the reservoir and streams. Don’t climb on railings.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Lookout',h:'How much water is left?',
+   html:'<p>Auntie takes you up to the <b>lookout</b>. From here you can see the whole <b>dam</b> and the lake behind it, the <b>reservoir</b>.</p><p>A yellow strip of soil shows around the lake today. During the <b>dry season</b>, very little rain falls and the water gets lower and lower.</p><p class="note">For grown-ups: The Ministry of Agriculture’s Farming and Agriculture, issue 197, describes a lookout with a view of the dam. On June 10, 2024, Central News Agency reported that in April the usable water had fallen to about 25% of capacity. We couldn’t confirm the lookout’s location or hours. Ask before visiting. The lake cross section and markers are examples.</p>',
+   task:'The picture on the left shows the lake sliced open from the side. On the right, tap the marker <b>as high as the water</b>. Try it twice.',game:'posts',stamp:['view','Level found'],
+   win:'You spotted the change! During a shortage the lake gets low. Rain fills it again. The water level rises and falls with the seasons.',
+   why:['Why build a reservoir?','In Taiwan it can pour, then stay dry for a long time. A <b>reservoir</b> works like a huge water tank. It saves water when it rains and lets it out a little at a time when it’s dry. That way we have water at home even on dry days.'],
+   q:{t:'What does a reservoir do when it rains a lot?',o:['Stores water','Lets all the water out'],a:0,hint:'What will people need from the reservoir when there’s little rain?',
+      e:'Right! It <b>stores water</b> for dry days.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Jiaxian Weir',h:'Water from beyond the hills',
+   html:'<p>Some of the water in <b>Nanhua Reservoir</b> comes all the way from the <b>Qishan River</b> in Kaohsiung.</p><p>A low dam called <b>Jiaxian Weir</b> holds back river water and sends it through the mountains to Nanhua Reservoir. Moving water from one river basin to another is called a <b>water transfer</b>.</p><p class="note">For grown-ups: Central News Agency reported on June 10, 2024, that 46.21 million cubic meters of water had flowed north from Jiaxian Weir to Nanhua since January, raising the level. Only Wikipedia’s Nanhua Reservoir entry mentions a tunnel. Its path is unconfirmed, so the route is imaginary. We don’t give a percentage for this supply.</p>',
+   task:'Hold the intake at <b>Jiaxian Weir</b> on the right. Drag left through the mountain to <b>Nanhua Reservoir</b>. Water can’t climb uphill. Keep the channel level or downhill and under the ground. Watch out for the valley!',game:'pipe',stamp:['weir','Over the hills'],
+   win:'Connected! Water from the Qishan River flows downhill through the mountain into Nanhua Reservoir.',
+   why:['Why send water from Kaohsiung?','When Nanhua gets too little rain, <b>Jiaxian Weir</b> sends water from the <b>Qishan River</b>. A report says that in the first half of 2024, that water helped refill the nearly empty reservoir to about three quarters by June.'],
+   q:{t:'Which river supplies water to Nanhua through Jiaxian Weir?',o:['Houku River','Qishan River'],a:1,hint:'The Houku River is on Nanhua’s side. Jiaxian Weir is in Kaohsiung.',
+      e:'Right! It’s the <b>Qishan River</b> in Kaohsiung.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Connecting pipeline',h:'Reservoirs lend a hand',
+   html:'<p>Nanhua Reservoir has two neighbors to the north, <b>Zengwen Reservoir</b> and <b>Wushantou Reservoir</b>. A wide pipe called a <b>connecting pipeline</b> links all three.</p><p>If one runs low, another with plenty to spare can send water to help.</p><p class="note">For grown-ups: Taiwan’s Executive Yuan (Oct. 29, 2023) says the pipeline links Zengwen, Wushantou and Nanhua with Gaoping Weir. Water can move both ways between Zengwen and Nanhua. Central News Agency (June 10, 2024) says the pipeline was completed in May 2024 and can send water north from Nanhua to Wushantou for storage. The routes and amounts here are examples.</p>',
+   task:'Check the water in all three. Slide your finger along the pipe from the <b>fullest</b> reservoir to the one with the <b>least water</b>. Send water twice.',game:'link',stamp:['link','Linked lakes'],
+   win:'Water delivered! The pipeline lets the three reservoirs lend each other a hand.',
+   why:['Why do reservoirs need to help each other?','Rainfall varies. One reservoir might be nearly empty while another is full. A <b>connecting pipeline</b> takes water where it’s needed. The government says water can go <b>both ways</b> between Zengwen and Nanhua. Each can help the other.'],
+   q:{t:'What’s a connecting pipeline for?',o:['To link reservoirs so they can share water','To let fish swim between reservoirs'],a:0,hint:'What did you just send through the pipe?',
+      e:'Right! It connects reservoirs so they can <b>share water</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Gauge by the dam',h:'April and June',
+   html:'<p>A <b>water gauge</b> is a ruler at the water’s edge that shows how high the water is. Ours has 4 sections for the game.</p><p>Water was scarce in spring 2024. In <b>April</b>, Nanhua’s usable water fell to about a quarter of capacity. Jiaxian Weir sent lots of water. By <b>June</b> it was back up to about three quarters.</p><p class="note">For grown-ups: Central News Agency (June 10, 2024) reported that usable storage rose from an April low of about 25% to 75% on June 10 with help from Jiaxian Weir. Real gauges measure height. For easy counting this game divides the usable volume into 4 equal sections. The driest month varies from year to year.</p>',
+   task:'Start with <b>April</b>. Tap the sections <b>underwater</b> to count them. Then guess how high the water rose in <b>June</b>.',game:'gauge',stamp:['gauge','Gauge read'],
+   win:'Of the 4 sections, just 1 was underwater in April and 3 were in June. What a change in two months!',
+   why:['What fraction is 1 out of 4?','Split the usable space into 4 equal parts. Fill 1 part and you have <b>one quarter</b>. Fill 3 and you have <b>three quarters</b>. In April 2024, Nanhua Reservoir had only about a quarter of its usable water left.'],
+   q:{t:'In which month of 2024 did Nanhua have less water?',o:['June','April'],a:1,hint:'In which month were fewer sections underwater?',
+      e:'Right! In <b>April</b> only about a quarter was left.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Water treatment plant',h:'Follow the water back',
+   html:'<p>Don’t drink straight from a reservoir. This is <b>raw water</b>. First it goes to a <b>water treatment plant</b> for cleaning.</p><p>The water company explains four steps. <b>Intake</b> takes water from the reservoir. <b>Transfer</b> brings it to the plant. <b>Treatment</b> cleans it. <b>Delivery</b> brings it home in pipes. At the plant, dirt settles, filters catch tiny bits, then <b>disinfection</b> kills germs too small to see.</p><p class="note">For grown-ups: Taiwan Water Corporation describes pumping raw water into a channel and sending it to a plant for mixing, clumping particles together, settling, filtration and disinfection. Pipes carry treated water to homes. This is a general route. We couldn’t confirm which plant treats Nanhua’s water or the areas served. The drain and seaside are wrong answers in the game.</p>',
+   task:'Start at <b>your tap at home</b> and work backward. At each stop, tap <b>where the water came from</b> until you reach the reservoir.',game:'back',stamp:['tap','Source found'],
+   win:'You traced it! Water travels from Nanhua Reservoir through a channel to a treatment plant. Once clean, it flows through big pipes to your home.',
+   why:['Why does water flow as soon as we turn on the tap?','<b>Pipes</b> run under the ground to our homes. The treatment plant keeps sending clean water into them. Open the tap and out it comes!'],
+   q:{t:'Where is the reservoir water cleaned?',o:['A water treatment plant','A storm drain'],a:0,hint:'A storm drain carries rainwater away.',
+      e:'Right! At the <b>water treatment plant</b>, dirt settles and the water is filtered and disinfected.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · At home',h:'Save water in the shower',
+   html:'<p>The reservoir needs rain. Some water even travels through the mountains from Kaohsiung. When water runs low, a little saving in every home helps it last longer.</p><p>The Taipei Water Department shared a tip in the news. When you take a <b>shower</b>, turn off the water while you soap up. Just 1 minute can save about <b>10 liters</b>!</p><p class="note">For grown-ups: In a NOWnews interview (June 30, 2024), the Taipei Water Department estimated savings of 40 liters a day per person by showering instead of taking a bath and 10 liters per minute with water off while soaping up. The headline said 1 in 10 toilets leaks. Check yours at home. The steps and timing are game examples.</p>',
+   task:'Watch what he’s doing. Tap the <b>faucet</b> to turn the water on for rinsing and off for soap or shampoo.',game:'shower',stamp:['shower','Water saved'],
+   win:'All clean with no water wasted! Turning the water off while you soap up is an easy way to save.',
+   why:['Why can a shower save more water than a bath?','A bath takes a whole tub of water. In a news interview, the water department said switching to showers could save about <b>40 liters</b> per person each day.'],
+   q:{t:'What should you do with the tap while you soap up?',o:['Leave the water running','Turn it off first'],a:1,hint:'Do you need running water to put on soap?',
+      e:'Right! <b>Turn it off</b>, then turn it on again to rinse.'}},
+  {cam:[10,10,660,660],kick:'Mission complete',h:'Nanhua Reservoir',
+   html:'<p>You checked the lake from the lookout, sent water through the mountain and helped three reservoirs share water. You read the gauge for April and June, traced tap water back to the reservoir and saved water in the shower. Next time you turn on the tap, think how far that water has traveled!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）.[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F0F4',W_LAND='#F0EEDC';
+var WORDS={
+  'Nanhua Reservoir':['A reservoir in the mountains of Tainan’s Nanhua District. Built over 30 years ago, it mainly supplies the Tainan and Kaohsiung areas.',hill(0,30,160,60)+'<path d="M-60 26Q0 6 60 26Z" fill="'+WATER+'"/>',W_SKY],
+  'reservoir':['A large lake that stores water from rainy days to use in dry weather.',bowl(0,0,40,.6,'wsk'),W_LAND],
+  'dam':['A high wall across a river that holds water behind it. One account says Nanhua’s dam is built of earth and rock.',damFront(0,30,1),W_SKY],
+  'dry season':['A time of little rain when the water in a reservoir drops lower and lower.',bowl(0,0,40,.2,'wkk'),W_LAND],
+  'Jiaxian Weir':['A low dam on Kaohsiung’s Qishan River that diverts water to Nanhua Reservoir.','<path d="M-60 10Q0 30 60 10" stroke="'+RIVER+'" stroke-width="22" fill="none"/>'+weir(0,10,1.6),W_LAND],
+  'water transfer':['Sending water from a river across the mountains for use on the other side.',hill(0,30,110,60)+'<path d="M50 30Q0 0 -50 30" stroke="'+WATER2+'" stroke-width="4" fill="none" stroke-dasharray="6 4"/>',W_SKY],
+  'connecting pipeline':['A large pipe linking two or more reservoirs so one can supply another that’s running low.',bowl(-40,0,22,.8,'wl1')+bowl(40,0,22,.3,'wl2')+'<path d="M-18 0H18" stroke="'+PIPE+'" stroke-width="7"/>',W_LAND],
+  'Zengwen Reservoir':['A large reservoir on the Tainan–Chiayi border. It can exchange water with Nanhua through a pipeline.',bowl(0,0,40,.7,'wzw'),W_SKY],
+  'Wushantou Reservoir':['A reservoir in Guantian. Water can be piped here from Nanhua for storage.',bowl(0,0,40,.5,'wws'),W_SKY],
+  'water gauge':['A ruler at the water’s edge that shows how high the water is.','<rect x="-12" y="-44" width="24" height="88" rx="3" fill="#fff" stroke="#6C2024" stroke-width="2.4"/><path d="M-12 -22H12M-12 0H12M-12 22H12" stroke="#6C2024" stroke-width="2"/><rect x="-60" y="10" width="120" height="40" fill="'+WATER+'" opacity=".8"/>',W_LAND],
+  'raw water':['Water that hasn’t been cleaned for drinking yet, such as water in a reservoir.','<path d="M0 -40Q-26 0 -26 14A26 26 0 0 0 26 14Q26 0 0 -40Z" fill="#B8C4A0" stroke="#7A8A60" stroke-width="2"/><circle cx="-6" cy="8" r="3" fill="#8A7A50"/><circle cx="8" cy="18" r="2.4" fill="#8A7A50"/>',W_LAND],
+  'water treatment plant':['A place that cleans raw water by letting dirt settle, filtering the water and disinfecting it.',plant(0,24,1.4),W_SKY],
+  'disinfection':['Killing germs in the water that are too small to see so we can drink it safely.','<path d="M0 -40Q-26 0 -26 14A26 26 0 0 0 26 14Q26 0 0 -40Z" fill="'+WATER+'" stroke="'+WATER2+'" stroke-width="2"/><path d="M-10 10L-2 18L12 2" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',W_SKY],
+  'shower':['Washing under a spray of water while standing up. It can save water compared with filling a bathtub.','<path d="M-24 -40Q0 -54 24 -40Z" fill="#8A96A2"/>'+[-14,-5,4,13].map(function(x){return '<path d="M'+x+' -34V'+(x%2?-10:-16)+'" stroke="'+WATER2+'" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 5"/>'}).join('')+person(0,40,.9,'#E0A030'),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"1":[["Nanhua Reservoir","Nanhua Reservoir"]],"2":[["Jiaxian Weir","Jiaxian Weir"]],"3":[["Zengwen Reservoir","Zengwen Reservoir"],["Wushantou Reservoir","Wushantou Reservoir"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+// 點到線段的距離，和投影在線段上的位置（0～1）
+function segP(p,a,b){var dx=b.x-a.x,dy=b.y-a.y,t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy),0,1);return {d:Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy),t:t}}
+// 點到折線的最近距離
+function polyD(P,p){var d=999;for(var k=1;k<P.length;k++)d=Math.min(d,segP(p,P[k-1],P[k]).d);return d}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-nanhua';
+var NOTE='For grown-ups: Nanhua Reservoir in Tainan’s Nanhua District supplies tap water mainly to Tainan and Kaohsiung. Access to the lookout, Yuanzhilü Recreation Park and lakeside road is unconfirmed. Check before visiting. Keep away from the water and do not climb railings.<br>Sources: Taiwan Tourism Administration on the reservoir and Ministry of Agriculture, issue 197, on the lookout. CNA (June 10, 2024) on transfers from Jiaxian Weir and storage rising from about 25% in April to 75% on June 10. Executive Yuan (October 29, 2023) on the three linked reservoirs. Taiwan Water Corporation on treatment. NOWnews (June 30, 2024) on saving water. One source lists completion in 1994, another reports service in 1993. Dam dimensions vary. One source mentions a tunnel. The treatment plant is unconfirmed. Water levels, routes and shower times are game illustrations. The map is not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var art=hill(40,160,200,100,MTN)+hill(250,160,240,110,MTN)+hill(150,160,160,70,MTN2)+
+      '<path d="M-400 128Q160 112 720 128V160H-400Z" fill="'+WATER+'"/><path d="M-400 128Q160 112 720 128" stroke="#fff" stroke-width="2" fill="none"/>'+damFront(100,168,1.1);
+    setScene(idCard('Nanhua Reservoir','Where our tap water comes from',art,[['Dam',60,70,96,128],['Lake',244,70,230,122]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：看湖的剖面圖裡水有多高，點出一樣高的Level（Low） */
+  posts:function(area,i,l){
+    var TOP=50,BOT=150,FRS=[[.85,.08,.3],[.7,.45,.95]],ANSS=[2,0],rd=0,FR=FRS[0],ANS=ANSS[0],CX=[228,262,296],wl=.3,pick=-1,done=false,lock=false;
+    function xl(y){return 40+24*(y-TOP)/(BOT-TOP)}function xr(y){return 206-20*(y-TOP)/(BOT-TOP)}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'">'+hill(70,60,200,40,MTN)+hill(190,60,180,46,MTN2)+
+      '<rect x="-400" y="'+TOP+'" width="1200" height="200" fill="'+EARTH+'"/>'+
+      '<path d="M40 '+TOP+'L206 '+TOP+'L186 '+BOT+'L64 '+BOT+'Z" fill="#F4EEDC"/><g id="wg"></g>'+
+      '<path d="M18 '+(TOP-4)+'H44L60 '+BOT+'H8Z" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.4"/>'+
+      '<text x="30" y="170" font-size="14" font-weight="700" fill="#5A4A3A" text-anchor="middle">dam</text>'+
+      '<path d="M40 '+TOP+'H206" stroke="#3E7EA8" stroke-width="1.6" stroke-dasharray="5 4"/>'+
+      '<text x="124" y="'+(TOP-6)+'" font-size="13" font-weight="700" fill="#3E7EA8" text-anchor="middle" stroke="'+SKY+'" stroke-width="3" paint-order="stroke">Full level</text>'+
+      '<text x="124" y="172" font-size="13" fill="#5A4A3A" text-anchor="middle">Lake cross section</text>'+
+      '<text x="262" y="172" font-size="13" fill="#5A4A3A" text-anchor="middle">Level</text><g id="pg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wg=svg.querySelector('#wg'),pg=svg.querySelector('#pg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var wy=BOT-(BOT-TOP)*wl;
+      wg.innerHTML='<path d="M'+f1(xl(wy))+' '+f1(wy)+'H'+f1(xr(wy))+'L186 '+BOT+'H64Z" fill="'+WATER+'"/><path d="M'+f1(xl(wy))+' '+f1(wy)+'H'+f1(xr(wy))+'" stroke="#fff" stroke-width="2"/>'+
+        '<path d="M'+f1(xl(TOP))+' '+TOP+'L'+f1(xl(wy))+' '+f1(wy)+'M'+f1(xr(TOP))+' '+TOP+'L'+f1(xr(wy))+' '+f1(wy)+'" stroke="'+BANK2+'" stroke-width="5"/>';
+      var h='';CX.forEach(function(x,j){var fy=BOT-(BOT-TOP)*FR[j],ok=(done||lock)&&j===ANS,bad=pick===j&&j!==ANS;
+        h+='<rect x="'+(x-12)+'" y="'+TOP+'" width="24" height="'+(BOT-TOP)+'" rx="5" fill="#fff" stroke="'+(ok?'#3F6B2E':bad?'#DB2E27':'#8A7A70')+'" stroke-width="'+(ok||bad?3:1.6)+'"/>'+
+          '<rect x="'+(x-10)+'" y="'+f1(fy)+'" width="20" height="'+f1(BOT-2-fy)+'" rx="3" fill="'+WATER+'"/>';
+        if(!done&&!lock)h+='<circle cx="'+x+'" cy="'+(BOT+8)+'" r="3" fill="#DB2E27"/>'});
+      h+='<path d="M206 '+TOP+'H300" stroke="#3E7EA8" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/>';
+      pg.innerHTML=h;bar.style.width=(done?100:rd*45)+'%'}
+    draw();
+    function choose(j){if(done||lock)return;pick=j;
+      if(j!==ANS){draw();var w=FR[j]>wl?'This mark is <b>higher</b> than the lake. ':'This mark is <b>lower</b> than the lake. ';
+        say(msg,w+(rd?'How far below the dotted full line is the lake?':(j===0?'The water is far below the dotted line.':'The lake is a bit higher than this.')),1);return}
+      if(rd===0){lock=true;pick=-1;draw();say(msg,'Yes! So little water that yellow soil shows around the edge.<br>Then heavy rains filled the lake again…');
+        var t0=0;wait(function(){anim(function(dt){t0+=dt*.6;wl=.3+.4*Math.min(1,t0);draw();
+          if(t0>=1){rd=1;FR=FRS[1];ANS=ANSS[1];lock=false;draw();say(msg,'Here’s the rainy season level. Which marker matches now?');return false}})},1200);return}
+      done=true;draw();
+      lvDone(area,i,l,msg,'Right! Rain raised the water, but it’s still below the dotted line.')}
+    drag(svg,function(t,p){if(t!=='down'||done||lock)return;var b=-1,bd=24;
+      CX.forEach(function(x,j){if(p.y>TOP-14&&p.y<BOT+20){var d=Math.abs(p.x-x);if(d<bd){bd=d;b=j}}});
+      if(b<0){say(msg,'Tap one of the three <b>markers</b> on the right.',1);return}choose(b)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Use Left and Right to choose a water level marker. Press Enter to confirm.');
+    var kk=0;svg.addEventListener('keydown',function(e){if(done||lock)return;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();kk=(kk+(e.key==='ArrowLeft'?2:1))%3;pick=kk;draw();pick=-1}
+      else if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(kk)}});
+    later(function(){if(!done&&!rd&&pick<0)say(msg,'It’s just above the lake bed. Find the low marker that’s a little above empty.')},7000);
+  },
+
+  /* 第 2 關：按住Jiaxian Weir的取水口往左拖Canal，穿過山接到Nanhua Reservoir（不能往上、不能露出山外） */
+  pipe:function(area,i,l){
+    var S=[[-400,178],[60,178],[80,166],[100,120],[132,46],[150,38],[166,80],[178,140],[188,148],[198,140],[208,84],[222,58],[240,90],[256,114],[270,118],[720,118]],
+      ST={x:262,y:121},P=[],on=false,done=false,maxY=0,flow=0,tries=0;
+    function surf(x){for(var k=1;k<S.length;k++)if(x<=S[k][0]){var a=S[k-1],b=S[k];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return 118}
+    function inLake(p){return p.x<84&&p.y>150}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'">'+
+      '<rect x="-400" y="178" width="1200" height="40" fill="'+EARTH+'"/>'+
+      '<path d="M'+S.map(function(q){return q[0]+' '+q[1]}).join('L')+'V230H-400Z" fill="'+EARTH+'"/>'+
+      '<path d="M'+S.slice(1,-1).map(function(q){return q[0]+' '+q[1]}).join('L')+'" fill="none" stroke="'+MTN2+'" stroke-width="10" stroke-linejoin="round"/>'+
+      '<rect x="-400" y="158" width="474" height="20" fill="'+WATER+'"/><path d="M-400 158H74" stroke="#fff" stroke-width="2"/>'+
+      '<rect x="268" y="118" width="460" height="14" fill="'+WATER+'"/><path d="M268 118H728" stroke="#fff" stroke-width="2"/>'+
+      '<text x="36" y="148" font-size="14" font-weight="700" fill="#1E5A80" text-anchor="middle" stroke="'+SKY+'" stroke-width="3" paint-order="stroke">Nanhua</text>'+
+      '<text x="292" y="108" font-size="13" font-weight="700" fill="#1E5A80" text-anchor="middle" stroke="'+SKY+'" stroke-width="3" paint-order="stroke">Qishan R.</text>'+
+      '<text x="276" y="164" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">Jiaxian</text>'+
+      '<text x="160" y="16" font-size="13" fill="#5A4A3A" text-anchor="middle">Inside the hill · diagram</text>'+
+      weir(282,124,.5)+'<g id="lg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),lg=svg.querySelector('#lg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';
+      if(P.length>1){var d='M'+P.map(function(q){return f1(q.x)+' '+f1(q.y)}).join('L');
+        h+='<path d="'+d+'" stroke="'+PIPE+'" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+
+          '<path d="'+d+'" stroke="'+(done?WATER:'#D8E0E6')+'" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"'+(done?' stroke-dasharray="6 6" stroke-dashoffset="'+f1(-flow)+'"':'')+'/>'}
+      var tip=P.length?P[P.length-1]:ST;
+      if(!done)h+='<circle cx="'+f1(tip.x)+'" cy="'+f1(tip.y)+'" r="'+(on?7:9)+'" fill="#DB2E27" stroke="#fff" stroke-width="2.4"/>';
+      if(!on&&!done&&P.length<2)h+='<circle cx="'+ST.x+'" cy="'+ST.y+'" r="22" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/>';
+      if(!done&&!on)h+='<rect x="0" y="150" width="84" height="28" fill="none" stroke="#3F6B2E" stroke-width="1.6" stroke-dasharray="4 3"/>';
+      lg.innerHTML=h;
+      var tx=P.length?P[P.length-1].x:ST.x;bar.style.width=(done?100:clamp((ST.x-tx)/(ST.x-60),0,1)*90)+'%'}
+    draw();
+    function fail(t){tries++;on=false;P=[];draw();say(msg,t+(tries>=2?'<br>Tip: Dig deeper first so the waterway passes under the valley between the two peaks.':''),1)}
+    function win(){on=false;done=true;draw();anim(function(dt){flow+=dt*30;draw()});
+      lvDone(area,i,l,msg,'Connected! Water flows downhill through the mountain to Nanhua Reservoir.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,ST)<28){on=true;P=[{x:ST.x,y:ST.y}];maxY=ST.y;draw()}else say(msg,'Start at the <b>intake</b> in the red circle at Jiaxian Weir on the right.',1);return}
+      if(t==='move'&&on){var q={x:Math.min(p.x,ST.x+6),y:Math.min(p.y,176)},last=P[P.length-1];
+        if(dist(q,last)<3)return;
+        if(q.y<maxY-6){fail('Water can’t climb by itself! Start at the intake. Keep the route flat or downhill.');return}
+        if(!inLake(q)&&dist(q,ST)>14&&q.y<surf(q.x)+3){fail('You came out of the hill! Start again and keep the channel inside.');return}
+        maxY=Math.max(maxY,q.y);P.push(q);
+        if(inLake(q)){win();return}
+        draw();return}
+      if(t==='up'&&on){on=false;if(!done){P=[];draw();say(msg,'You let go and broke the channel. Drag all the way from the intake to the lake in green.',1)}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to connect a waterway through the mountain.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();P=[ST,{x:220,y:160},{x:120,y:170},{x:60,y:170}];win()}});
+    later(function(){if(!done&&!on&&!tries)say(msg,'Drag the red dot down and left to the lake. Stay inside the hill and below the valley.')},7000);
+  },
+
+  /* 第 3 關：看三座reservoir的水，手指從水多的那一座沿著connecting pipeline滑到最缺水的那一座（2 次） */
+  link:function(area,i,l){
+    var R=[{n:'Zengwen',x:132,y:50},{n:'Nanhua',x:248,y:128},{n:'Wushantou',x:52,y:128}],J={x:122,y:104},
+      ROUND=[{lv:[.85,.12,.25],a:0,b:1,t:'Nanhua is almost empty! '},{lv:[.55,.85,.12],a:1,b:2,t:'Jiaxian Weir filled Nanhua. Now Wushantou is low. '}],
+      r=0,lv=ROUND[0].lv.slice(),from=-1,trail=[],lock=false,done=false,dots=-1;
+    function path(a,b){return [R[a],J,R[b]]}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF2E4"><rect x="-400" y="176" width="1200" height="40" fill="'+MTN2+'"/>'+
+      '<path d="M'+R[0].x+' '+R[0].y+'L'+J.x+' '+J.y+'M'+R[1].x+' '+R[1].y+'L'+J.x+' '+J.y+'M'+R[2].x+' '+R[2].y+'L'+J.x+' '+J.y+'" stroke="'+PIPE+'" stroke-width="10" stroke-linecap="round"/>'+
+      '<path d="M'+R[0].x+' '+R[0].y+'L'+J.x+' '+J.y+'M'+R[1].x+' '+R[1].y+'L'+J.x+' '+J.y+'M'+R[2].x+' '+R[2].y+'L'+J.x+' '+J.y+'" stroke="#C8D0D8" stroke-width="4" stroke-linecap="round"/>'+
+      '<text x="196" y="102" font-size="13" font-weight="700" fill="#4A5A6A" text-anchor="middle" transform="rotate(12 196 102)">Pipe</text>'+
+      '<g id="rg"></g><g id="fg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rg=svg.querySelector('#rg'),fg=svg.querySelector('#fg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';
+      R.forEach(function(q,j){h+=bowl(q.x,q.y,26,lv[j],'rc'+j)+(lv[j]<.2?'<circle cx="'+q.x+'" cy="'+q.y+'" r="29" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="3 3"/>':'')+
+        '<text x="'+q.x+'" y="'+(q.y+(j===0?-32:44))+'" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle" stroke="#EEF2E4" stroke-width="3" paint-order="stroke">'+q.n+'</text>'});
+      rg.innerHTML=h;
+      var f='';if(trail.length>1)f+='<path d="M'+trail.map(function(q){return f1(q.x)+' '+f1(q.y)}).join('L')+'" stroke="#DB2E27" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>';
+      fg.innerHTML=f;bar.style.width=(done?100:r/2*90)+'%'}
+    draw();
+    function send(a,b,good){lock=true;var P=path(a,b),t0=0,l0=lv.slice();
+      anim(function(dt){t0+=dt*.7;var k=Math.min(1,t0);lv[a]=l0[a]-.25*k;lv[b]=l0[b]+.35*k;draw();
+        var h=fg.innerHTML;for(var m=0;m<3;m++){var u=(k*2+m/3)%1,p=u<.5?{x:P[0].x+(P[1].x-P[0].x)*u*2,y:P[0].y+(P[1].y-P[0].y)*u*2}:{x:P[1].x+(P[2].x-P[1].x)*(u-.5)*2,y:P[1].y+(P[2].y-P[1].y)*(u-.5)*2};
+          h+='<circle cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" r="4" fill="'+WATER2+'"/>'}fg.innerHTML=h;
+        if(k>=1){good();return false}})}
+    function judge(a,b){var q=ROUND[r];trail=[];draw();
+      if(a===q.a&&b===q.b){send(a,b,function(){r++;lock=false;
+        if(r>=2){done=true;draw();lvDone(area,i,l,msg,'Wushantou has more water now too!');return}
+        lv=ROUND[r].lv.slice();draw();say(msg,'Water delivered! Nanhua has more now. '+ROUND[r].t+'Look again. Which way should it flow?')});say(msg,'Sending water…');return}
+      if(b===q.b){say(msg,'<b>'+R[a].n+'</b> is low too. Start at the <b>fullest</b> reservoir.',1);return}
+      if(lv[a]<lv[b]){var la=lv.slice();lock=true;send(a,b,function(){wait(function(){lv=la;lock=false;draw()},700)});
+        say(msg,'Oops! <b>'+R[a].n+'</b> has even less water now. Start at a <b>fuller</b> reservoir.',1);return}
+      say(msg,'<b>'+R[b].n+'</b> has some water left. Send it to the reservoir with the <b>red outline</b> first.',1)}
+    function near(p){var b=-1,bd=30;R.forEach(function(q,j){var d=dist(p,q);if(d<bd){bd=d;b=j}});return b}
+    var LINES=[[R[0],J],[R[1],J],[R[2],J]];
+    function onPipe(p){var d=999;LINES.forEach(function(s){d=Math.min(d,segP(p,s[0],s[1]).d)});return d<24||near(p)>=0}
+    drag(svg,function(t,p){if(done||lock)return;
+      if(t==='down'){from=near(p);if(from>=0){trail=[{x:R[from].x,y:R[from].y}];draw()}else say(msg,'Start at a <b>reservoir</b> and trace the gray pipe.',1);return}
+      if(t==='move'&&from>=0){if(!onPipe(p)){from=-1;trail=[];draw();say(msg,'Off the pipe! Start at the reservoir and follow the <b>gray pipe</b>.',1);return}
+        trail.push({x:p.x,y:p.y});draw();return}
+      if(t==='up'&&from>=0){var to=near(p),a=from;from=-1;
+        var passJ=trail.some(function(q){return dist(q,J)<26});
+        if(to<0||to===a||!passJ){trail=[];draw();say(msg,'Only let go when you reach <b>another reservoir</b>.',1);return}
+        judge(a,to)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to send water to the reservoir that needs it most.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!lock){e.preventDefault();judge(ROUND[r].a,ROUND[r].b)}});
+    say(msg,ROUND[0].t+'Start with the reservoir holding the <b>most water</b>.');
+    later(function(){if(!done&&!r&&!lock)say(msg,'Zengwen has the most, Nanhua the least. Trace the pipe from Zengwen to Nanhua.')},9000);
+  },
+
+  /* 第 4 關：2024 Apr，點water gauge上泡在水裡的格子數出四分之一；再猜 June的四分之三會漲到哪一格，點對水才漲 */
+  gauge:function(area,i,l){
+    var BX=170,BY=[54,84,114,144],BH=28,M=[{n:'2024 Apr',w:1},{n:'2024 Jun',w:3}],r=0,hit=[],wy=0,lock=false,done=false,guess=false,gp=-1;
+    function wTop(n){return BY[4-n]-BH/2-1}
+    wy=wTop(1);
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'">'+hill(250,60,200,40,MTN)+hill(80,60,180,34,MTN2)+
+      '<rect x="-400" y="60" width="1200" height="140" fill="'+BANK+'"/><g id="wg"></g>'+
+      '<rect x="-400" y="176" width="1200" height="40" fill="'+EARTH+'"/>'+
+      '<path d="M40 58L58 40H74L92 176H22Z" fill="'+DAMC+'" stroke="'+DAMS+'" stroke-width="1.4"/><text x="56" y="34" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle">dam</text>'+
+      '<g id="gg"></g><g id="mg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wg=svg.querySelector('#wg'),gg=svg.querySelector('#gg'),mg=svg.querySelector('#mg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function wet(j){return BY[j]-BH/2>=wy-1}
+    function draw(){
+      wg.innerHTML='<rect x="60" y="'+f1(wy)+'" width="700" height="200" fill="'+WATER+'" opacity=".92"/><path d="M60 '+f1(wy)+'H720" stroke="#fff" stroke-width="2"/>';
+      var h='<rect x="'+(BX-24)+'" y="'+(BY[0]-BH/2-4)+'" width="48" height="'+(BH*4+14)+'" rx="4" fill="#fff" stroke="#6C2024" stroke-width="2" opacity=".55"/>';
+      BY.forEach(function(y,j){var on=hit.indexOf(j)>=0,bad=guess&&gp===j;
+        h+='<rect x="'+(BX-20)+'" y="'+(y-BH/2)+'" width="40" height="'+(BH-2)+'" rx="3" fill="'+(on?'#3E7EA8':'none')+'" stroke="'+(bad?'#DB2E27':'#6C2024')+'" stroke-width="'+(bad?3:2)+'"/>';
+        if(on)h+='<path d="M'+(BX-7)+' '+y+'L'+(BX-1)+' '+(y+6)+'L'+(BX+9)+' '+(y-6)+'" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>'});
+      h+='<text x="'+(BX+34)+'" y="'+(BY[0]+4)+'" font-size="13" fill="#5A4A3A">Gauge</text>';
+      gg.innerHTML=h;
+      mg.innerHTML='<rect x="214" y="'+(BY[2]-14)+'" width="92" height="28" rx="14" fill="#fff" stroke="#6C2024" stroke-width="1.6"/><text x="260" y="'+(BY[2]+5)+'" font-size="14" font-weight="900" fill="#6C2024" text-anchor="middle">'+M[Math.min(r,1)].n.replace('2024 ','')+'</text>'+
+        '<text x="260" y="'+(BY[2]+30)+'" font-size="13" fill="#5A4A3A" text-anchor="middle">2024</text>'+
+        '<text x="260" y="'+(BY[2]+48)+'" font-size="15" font-weight="900" fill="#3F6B2E" text-anchor="middle">'+(guess?'Guess':hit.length+' wet')+'</text>';
+      bar.style.width=(done?100:(r*4+hit.length)/8*90)+'%'}
+    draw();
+    function tapBox(j){if(done||lock)return;
+      if(guess){gp=j;
+        if(j!==1){draw();say(msg,(j===0?'That fills <b>all 4</b> marks. It’s full! ':j===2?'That’s <b>2</b> marks, only half. ':'That’s the <b>one</b> mark already underwater in April. ')+'Three quarters means <b>3 out of 4</b>. Count from the bottom.',1);return}
+        guess=false;gp=-1;lock=true;draw();say(msg,'You guessed it! Third from the bottom. Watch the water rise…');
+        var w0=wy,w1=wTop(3),t0=0;anim(function(dt){t0+=dt*.6;var k=Math.min(1,t0);wy=w0+(w1-w0)*k;draw();
+          if(k>=1){hit=[1,2,3];done=true;draw();lvDone(area,i,l,msg,'3 marks out of 4. About three quarters!');return false}});return}
+      if(hit.indexOf(j)>=0){say(msg,'You counted this one.');return}
+      if(!wet(j)){say(msg,'That’s dry. Tap only the marks underwater.',1);return}
+      hit.push(j);draw();var need=M[r].w;
+      if(hit.length<need){say(msg,'Underwater! Any more wet marks?');return}
+      if(r===0){lock=true;say(msg,'Only one mark out of 4. About a quarter.');
+        wait(function(){r=1;hit=[];guess=true;lock=false;draw();say(msg,'Water came from Jiaxian Weir. Reports say the lake was about three quarters full by June. Tap where you think the water reached.')},1500);return}}
+    drag(svg,function(t,p){if(t!=='down'||done||lock)return;var b=-1,bd=22;
+      if(Math.abs(p.x-BX)<34)BY.forEach(function(y,j){var d=Math.abs(p.y-y);if(d<bd){bd=d;b=j}});
+      if(b<0){say(msg,'Tap a mark on the <b>gauge</b> in the middle.',1);return}tapBox(b)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to count the marks underwater, then guess the June water level.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!lock){e.preventDefault();if(guess){tapBox(1);return}for(var j=3;j>=0;j--)if(wet(j)&&hit.indexOf(j)<0){tapBox(j);break}}});
+    later(function(){if(!done&&!r&&!hit.length)say(msg,'Tap the lowest mark in the blue water.')},7000);
+  },
+
+  /* 第 5 關：Follow the water back：從水龍頭開始，每站兩個選擇，點出水是從哪裡送來的，一站一站點回reservoir */
+  back:function(area,i,l){
+    var N=[{n:'Tap',x:266,y:146,k:'tap'},{n:'Pipe',x:212,y:100,k:'pipe'},{n:'Plant',x:150,y:142,k:'plant'},{n:'Canal',x:92,y:98,k:'pipe'},{n:'Intake',x:48,y:136,k:'lake'}],
+      WR=[{n:'Drain',x:214,y:168,e:'That’s a <b>rain drain</b>. Tap water travels through a big pipe underground.'},
+          {n:'Dam',x:150,y:52,e:'One more stop! <b>Raw water</b> needs cleaning at a treatment plant before it reaches your home.'},
+          {n:'Sea',x:92,y:166,e:'The plant gets raw water from the reservoir along a channel. The sea isn’t the source.'},
+          {n:'Qishan R.',x:52,y:58,e:'Qishan River water goes to Nanhua first. From its <b>intake</b> a channel leads to the plant.'}],
+      STEP=['<b>Delivery</b> by big pipes to your home','<b>Treatment</b> by settling, filtering and disinfection','<b>Transfer</b> of raw water to the plant by channel','<b>Intake</b> of raw water from the reservoir'],
+      k=0,done=false,lock=false,swap=[0,1,0,1];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF2E8"><rect x="-400" y="176" width="1200" height="40" fill="#D8CDB4"/><g id="lg"></g><g id="ng"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),lg=svg.querySelector('#lg'),ng=svg.querySelector('#ng');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function art(q,big){var x=q.x,y=q.y;
+      if(q.k==='tap')return house(x,y+22,1.1)+faucet(x+30,y-8,.7,1);
+      if(q.k==='plant')return plant(x,y+14,.8);
+      if(q.k==='lake')return '<ellipse cx="'+x+'" cy="'+y+'" rx="26" ry="14" fill="'+WATER+'" stroke="'+WATER2+'" stroke-width="2"/><rect x="'+(x+12)+'" y="'+(y-10)+'" width="10" height="16" rx="2" fill="#B8B0A0" stroke="#7A7268"/>';
+      return '<circle cx="'+x+'" cy="'+y+'" r="14" fill="#fff" stroke="'+PIPE+'" stroke-width="5"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="'+WATER+'"/>'}
+    function opts(){if(k>=4)return [];var a={n:N[k+1].n,x:N[k+1].x,y:N[k+1].y,ok:1},b={n:WR[k].n,x:WR[k].x,y:WR[k].y,ok:0,e:WR[k].e};return [a,b]}
+    function lab(t,x,y,c){return '<text x="'+x+'" y="'+y+'" font-size="13" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="#EEF2E8" stroke-width="3" paint-order="stroke">'+t+'</text>'}
+    function draw(){var h='';
+      for(var m=1;m<=k;m++)h+='<path d="M'+N[m-1].x+' '+N[m-1].y+'L'+N[m].x+' '+N[m].y+'" stroke="'+PIPE+'" stroke-width="7" stroke-linecap="round"/><path d="M'+N[m-1].x+' '+N[m-1].y+'L'+N[m].x+' '+N[m].y+'" stroke="'+WATER+'" stroke-width="3" stroke-linecap="round"/>';
+      lg.innerHTML=h;h='';
+      for(var m=0;m<=Math.min(k,4);m++){h+=art(N[m])+lab(N[m].n,N[m].x+(m===0?6:0),N[m].y+(m===0?-50:30),'#2A2020')}
+      if(!done){var c=N[k];h+='<circle cx="'+c.x+'" cy="'+c.y+'" r="24" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>';
+        opts().forEach(function(o){h+='<path d="M'+c.x+' '+c.y+'L'+o.x+' '+o.y+'" stroke="#BD9558" stroke-width="2" stroke-dasharray="3 4"/><circle cx="'+o.x+'" cy="'+o.y+'" r="18" fill="#FFF8EC" stroke="#BD9558" stroke-width="2"/><text x="'+o.x+'" y="'+(o.y+5)+'" font-size="15" font-weight="900" fill="#BD9558" text-anchor="middle">?</text>'+lab(o.n,o.x,o.y+(o.y<70?-24:o.y>150?-24:32),'#6C2024')})}
+      ng.innerHTML=h;bar.style.width=(done?100:k/4*90)+'%'}
+    draw();
+    function choose(o){if(done||lock)return;
+      if(!o.ok){say(msg,o.e,1);return}
+      say(msg,'Yes! This step is '+STEP[k]+'.');k++;draw();
+      if(k>=4){done=true;draw();lvDone(area,i,l,msg,'You traced it back! Tap water started at <b>Nanhua Reservoir</b>.')}}
+    drag(svg,function(t,p){if(t!=='down'||done||lock)return;var b=null,bd=26;opts().forEach(function(o){var d=dist(p,o);if(d<bd){bd=d;b=o}});
+      if(!b){say(msg,'Tap a <b>question mark</b> to choose where the water came from.',1);return}choose(b)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to trace the tap water back one stop.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();choose(opts()[0])}});
+    later(function(){if(!done&&!k)say(msg,'A <b>big pipe</b> underground brings water home. Tap its question mark.')},8000);
+  },
+
+  /* 第 6 關：看他在做什麼，點水龍頭開水或關水（沖水時開，Soap up、Shampoo時關） */
+  shower:function(area,i,l){
+    var SS=[{t:'Get wet',on:1,d:2.2},{t:'Soap up',on:0,d:2.6},{t:'Rinse',on:1,d:2.2},{t:'Shampoo',on:0,d:2.6},{t:'Rinse off',on:1,d:2.2}],
+      k=0,tt=0,water=false,waste=0,done=false,bad=0,started=false,hold=0,KN={x:236,y:96};
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E4F0F2">'+
+      [20,60,100,140,180,220,260,300].map(function(x){return '<path d="M'+x+' 0V176" stroke="#D0E2E6" stroke-width="1.4"/>'}).join('')+[30,70,110,150].map(function(y){return '<path d="M-400 '+y+'H720" stroke="#D0E2E6" stroke-width="1.4"/>'}).join('')+
+      '<rect x="-400" y="176" width="1200" height="40" fill="#C8D6DA"/>'+
+      '<path d="M236 70V40Q236 26 210 26H164" stroke="#8A96A2" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M146 34Q164 20 182 34Z" fill="#8A96A2"/>'+
+      '<g id="wg"></g><g id="pg"></g><g id="kg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wg=svg.querySelector('#wg'),pg=svg.querySelector('#pg'),kg=svg.querySelector('#kg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var q=SS[Math.min(k,4)],h='';
+      if(water)for(var m=0;m<6;m++){var x=150+m*6,o=(tt*80+m*13)%30;h+='<path d="M'+x+' '+f1(36+o)+'V'+f1(48+o)+'M'+x+' '+f1(66+o)+'V'+f1(78+o)+'M'+x+' '+f1(96+o)+'V'+f1(104+o)+'" stroke="'+WATER2+'" stroke-width="2.4" stroke-linecap="round"/>'}
+      wg.innerHTML=h;
+      h='<g transform="translate(164 170) scale(1.7)"><path d="M-4 0V-14M4 0V-14" stroke="#E8B890" stroke-width="4" stroke-linecap="round"/><path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="#E8B890"/><rect x="-9" y="-16" width="18" height="6" rx="2" fill="#5A8AC0"/><circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="-2.6" cy="-40" r="1" fill="#2A2020"/><circle cx="2.6" cy="-40" r="1" fill="#2A2020"/><path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="#3A2E28"/></g>';
+      if(!done&&(q.t==='Soap up'||q.t==='Shampoo'||(k>0&&SS[k-1].on===0&&q.on&&tt<q.d*.5))){var by=q.t==='Shampoo'?92:120;
+        [[-10,0],[0,-8],[10,2],[-4,10],[8,12]].forEach(function(b){h+='<circle cx="'+(164+b[0])+'" cy="'+(by+b[1])+'" r="5" fill="#fff" stroke="#B8D0D8" stroke-width="1.2"/>'})}
+      if(!done)h+='<rect x="40" y="40" width="90" height="28" rx="14" fill="#fff" stroke="#6C2024" stroke-width="1.6"/><text x="85" y="59" font-size="15" font-weight="900" fill="#6C2024" text-anchor="middle">'+q.t+'</text>';
+      if(!done)h+='<text x="85" y="88" font-size="13" fill="#5A4A3A" text-anchor="middle">'+(k+1)+'/5</text>';
+      if(waste>0)h+='<text x="85" y="150" font-size="14" font-weight="700" fill="#DB2E27" text-anchor="middle">Waste: '+Math.round(waste*10)/10+' s</text>';
+      pg.innerHTML=h;
+      kg.innerHTML='<circle cx="'+KN.x+'" cy="'+KN.y+'" r="22" fill="'+(water?'#3E7EA8':'#fff')+'" stroke="#6A7682" stroke-width="3"/><path d="M'+(KN.x-12)+' '+KN.y+'H'+(KN.x+12)+'" stroke="'+(water?'#fff':'#6A7682')+'" stroke-width="5" stroke-linecap="round" transform="rotate('+(water?90:0)+' '+KN.x+' '+KN.y+')"/>'+
+        '<text x="'+KN.x+'" y="'+(KN.y+40)+'" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">'+(water?'On':'Off')+'</text>'+
+        (!done&&((SS[Math.min(k,4)].on?1:0)!==(water?1:0))?'<circle cx="'+KN.x+'" cy="'+KN.y+'" r="28" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/>':'');
+      bar.style.width=(done?100:(k+Math.min(1,tt/SS[Math.min(k,4)].d))/5*90)+'%'}
+    draw();
+    function reset(){k=0;tt=0;water=false;waste=0;draw()}
+    anim(function(dt){if(done||!started)return;var q=SS[k];
+      if(q.on){if(water)tt+=dt}else{tt+=dt;if(water)waste+=dt}
+      if(tt>=q.d){tt=0;k++;
+        if(k>=SS.length){if(water){k=4;tt=q.d;draw();if(!hold){hold=1;say(msg,'All clean! Turn the water <b>off</b>.')}return}
+          endCheck();return}
+        var n=SS[k];say(msg,n.on?'Time to <b>rinse</b>. Turn the water on.':'Next: '+n.t+'. You don’t need water yet. Turn it off.')}
+      draw()});
+    function endCheck(){hold=0;
+      if(waste>3){bad++;say(msg,'You left the shower on while washing for '+Math.round(waste*10)/10+' seconds. Try again. Turn it off for <b>soap and shampoo</b>.',1);reset();started=false;return}
+      done=true;draw();lvDone(area,i,l,msg,'Clean and water off! Hardly any waste.')}
+    function toggle(){if(done)return;
+      if(hold&&water){water=false;endCheck();return}
+      water=!water;if(!started){started=true;say(msg,'Getting wet…')}draw()}
+    drag(svg,function(t,p){if(t!=='down'||done)return;if(dist(p,KN)<32){toggle();return}say(msg,'Tap the <b>tap handle</b> on the right to turn water on or off.',1)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to turn the shower on or off.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();toggle()}});
+    say(msg,'First, get wet. Tap the <b>handle</b> to turn the water on.');
+    later(function(){if(!done&&!started)say(msg,'Tap the round <b>handle</b> on the right.')},7000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

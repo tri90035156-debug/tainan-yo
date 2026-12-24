@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cypress Mission · Linfengying, Liujia</title>
+<meta name="description" content="Take a train to Linfengying. Stop at the white line, bring on the cold, step around the roots and catch a feathery leaf. Protect the cows and photograph the trees in the pond.">
+<link rel="canonical" href="https://tainanyo.tw/en/cypress.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/cypress.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/cypress.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/cypress.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/cypress.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/cypress.html">
+<meta property="og:title" content="Cypress Mission · Linfengying, Liujia">
+<meta property="og:description" content="Take a train to Linfengying. Stop at the white line, bring on the cold, step around the roots and catch a feathery leaf. Protect the cows and photograph the trees in the pond.">
+<meta property="og:image" content="https://tainanyo.tw/img/cypress.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cypress Mission · Linfengying, Liujia">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Cypress Mission","url":"https://tainanyo.tw/en/cypress.html","description":"Take a train to Linfengying. Stop at the white line, bring on the cold, step around the roots and catch a feathery leaf. Protect the cows and photograph the trees in the pond.","inLanguage":"en","image":"https://tainanyo.tw/img/cypress.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/cypress.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"六甲（臺南市六甲區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"六甲區"},"geo":{"@type":"GeoCoordinates","latitude":23.238,"longitude":120.322}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Cypress Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Linfengying, Liujia illustrated map"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Winter and Summer"><button type="button" data-era="now" aria-pressed="true">Winter</button><button type="button" data-era="past" aria-pressed="false">Summer</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var WATER='#8EC5E0',MUD='#7A6A4E',BARK='#6A4E36';
+// bald cypress的四種顏色：綠、黃、橘、紅（[葉子, 邊線]）
+var STAGE=[['#6E9A50','#4A7034'],['#D8C050','#A89030'],['#E0893A','#B0602A'],['#B8452E','#82301E']];
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 一棵bald cypress（從旁邊看，尖尖的寶塔形）：c 是 STAGE 的第幾種顏色
+function cypress(x,y,s,c){var C=STAGE[c];return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><path d="M0 0V-12" stroke="'+BARK+'" stroke-width="5"/>'+
+  '<path d="M0 -64Q5 -52 9 -42Q6 -42 13 -28Q8 -28 17 -11Q0 -6 -17 -11Q-8 -28 -13 -28Q-6 -42 -9 -42Q-5 -52 0 -64Z" fill="'+C[0]+'" stroke="'+C[1]+'" stroke-width="1.6" stroke-linejoin="round"/></g>'}
+// Knees：從地上冒出來，圓圓彎彎的
+function knee(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-7 1Q-6 -12 0 -14Q6 -12 7 1Z" fill="#A0805E" stroke="#6A4E36" stroke-width="1.4"/><path d="M-2 -9Q0 -11 2 -9" stroke="#C8A888" stroke-width="1.2" fill="none"/></g>'}
+// bald cypress的twigs：葉子細細的rows成兩rows，像羽毛
+function twig(x,y,rot,s,c){var C=STAGE[c==null?3:c],h='<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(rot||0)+') scale('+f1(s||1)+')"><path d="M-17 0H17" stroke="'+C[1]+'" stroke-width="1.6" stroke-linecap="round"/>';
+  for(var k=0;k<9;k++){var px=-13+k*3.4,L=k<2?4:k>6?5:7;h+='<path d="M'+f1(px)+' 0L'+f1(px+3)+' '+(-L)+'M'+f1(px)+' 0L'+f1(px+3)+' '+L+'" stroke="'+C[0]+'" stroke-width="2.4" stroke-linecap="round"/>'}
+  return h+'</g>'}
+// 別的樹的葉子（一片一片的）
+function leaf1(x,y,rot,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+f1(rot||0)+') scale('+f1(s||1)+')"><path d="M-10 0Q0 -8 10 0Q0 8 -10 0Z" fill="#B8B848" stroke="#7A8030" stroke-width="1.2"/><path d="M-9 0H10" stroke="#7A8030" stroke-width="1"/></g>'}
+// 乳牛（從旁邊看）
+function cow(x,y,s,dir){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((dir||1)*s)+' '+f1(s)+')"><path d="M-12 0V-8M-6 0V-8M6 0V-8M12 0V-8" stroke="#5A4E48" stroke-width="2.6" stroke-linecap="round"/>'+
+  '<rect x="-16" y="-20" width="32" height="14" rx="6" fill="#FFFDF7" stroke="#5A4E48" stroke-width="1.2"/><path d="M-8 -20Q-4 -14 -10 -9Q-14 -12 -14 -18ZM4 -20Q10 -16 6 -11Q1 -14 2 -20Z" fill="#3A322E"/>'+
+  '<rect x="14" y="-26" width="11" height="10" rx="4" fill="#FFFDF7" stroke="#5A4E48" stroke-width="1.2"/><circle cx="21" cy="-23" r="1" fill="#2A2020"/><rect x="20" y="-20" width="6" height="4" rx="2" fill="#F2B8B0"/></g>'}
+// 從旁邊看的人
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+='<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  return h+'</g>'}
+var ICON={
+  train:'<rect x="-9" y="-10" width="18" height="16" rx="4" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M-9 -2H9" stroke="#fff" stroke-width="2"/><circle cx="-4.5" cy="9.5" r="2" fill="#fff"/><circle cx="4.5" cy="9.5" r="2" fill="#fff"/>',
+  tree:'<path d="M0 -11L7 1H3L9 7H-9L-3 1H-7Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 7V12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',
+  knee:'<path d="M-11 9H11" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-8 9Q-7 -3 -3 -4Q1 -3 1 9M3 9Q4 0 7 -1Q10 0 9 9" fill="none" stroke="#fff" stroke-width="2.2"/>',
+  twig:'<path d="M-9 9L9 -9" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-5 5L-9 2M-2 2L-6 -1M1 -1L-3 -4M4 -4L0 -7M-5 5L-2 9M-2 2L1 6M1 -1L4 3M4 -4L7 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  fence:'<path d="M-8 -6L-3 4H-13ZM2 -9L8 4H-4ZM10 -5L14 4H6Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-12 9H13" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+  pond:'<path d="M0 -11L5 -2H-5Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M0 11L5 2H-5Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 2"/><path d="M-11 0H11" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF2EA" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="170" width="1200" height="60" fill="'+MUD+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EEF2EA" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#EEF2EA" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：LiujiaLinfengying。火車站在railroad旁，走過overpass跨過Taiwan Line 1，就是bald cypress forest；旁邊是Farm、Jingpu Pond、Sea of Flowers。
+// 「Winter」bald cypress變紅（地圖一開始的樣子）；「Summer」綠油油
+var STOPS=[{lv:1,n:'Station',x:200,y:62,k:'station'},{lv:2,n:'Red leaves',x:370,y:250,k:'tree'},{lv:3,n:'Knees',x:570,y:300,k:'knee'},{lv:4,n:'Leaf fall',x:430,y:400,k:'twig'},{lv:5,n:'Ranch',x:230,y:470,k:'cow'},{lv:6,n:'Jingpu Pond',x:620,y:470,k:'pond'}];
+var WOODS=[[285,185,200,120],[505,185,195,150],[285,330,200,50],[505,350,40,40]];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='station')return t+'<rect x="-30" y="-14" width="60" height="28" fill="#FFFDF7" stroke="#8A7A70" stroke-width="1.6"/><path d="M-36 -14L0 -32L36 -14Z" fill="#7A8A9A" stroke="#5A6A7A" stroke-width="1.4"/><rect x="-6" y="-2" width="12" height="16" fill="#C8A878"/><path d="M-24 -6H-12M12 -6H24" stroke="#8EC5E0" stroke-width="5"/></g>';
+  if(s.k==='tree')return t+cypress(-14,18,.6,3)+cypress(10,20,.7,2)+cypress(-2,24,.5,1)+'</g>';
+  if(s.k==='knee')return t+'<ellipse cy="14" rx="30" ry="8" fill="#9A8A68"/>'+knee(-14,14,1.2)+knee(2,12,1.5)+knee(16,16,1)+'</g>';
+  if(s.k==='twig')return t+twig(-6,-4,-20,1.3,3)+twig(10,10,15,1.1,2)+'</g>';
+  if(s.k==='cow')return t+cow(-10,14,1.1)+cow(22,6,.8,-1)+'</g>';
+  return t+'<ellipse cy="6" rx="34" ry="14" fill="#6EAFD0"/>'+cypress(-12,2,.4,3)+cypress(6,2,.45,3)+'<g transform="translate(0 10) scale(1 -1)" opacity=".45">'+cypress(-12,0,.4,3)+cypress(6,0,.45,3)+'</g></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="#D8D2A4"/>';
+  // 田
+  [[-40,180,230,190],[720,180,220,240],[-40,560,400,200],[520,560,400,200],[740,-100,300,230]].forEach(function(p){h+='<rect x="'+p[0]+'" y="'+p[1]+'" width="'+p[2]+'" height="'+p[3]+'" fill="#C4CE90" stroke="#E2DCB4" stroke-width="6"/>'});
+  // Farm：草地、圍欄、乳牛
+  h+='<rect x="100" y="400" width="240" height="140" rx="8" fill="#B4CC7C" stroke="#8A6A4A" stroke-width="3" stroke-dasharray="8 5"/>';
+  h+=cow(150,520,1.2)+cow(300,440,1,-1)+cow(310,525,1.1,-1);
+  // Jingpu Pond
+  h+='<ellipse cx="640" cy="470" rx="115" ry="70" fill="'+WATER+'" stroke="#C8E0EA" stroke-width="5"/>';
+  // Sea of Flowers
+  h+='<rect x="355" y="500" width="150" height="62" rx="6" fill="#C8D49A"/>';
+  // railroad、Taiwan Line 1、overpass
+  h+='<path d="M-400 70H1200" stroke="#8A7A70" stroke-width="7"/><path d="M-400 70H1200" stroke="#E8E0D0" stroke-width="3" stroke-dasharray="3 9"/>';
+  h+='<path d="M-400 150H1200" stroke="#F8F2E4" stroke-width="24"/><path d="M-400 150H1200" stroke="#E8C860" stroke-width="2" stroke-dasharray="14 10"/>';
+  h+='<path d="M290 58V172" stroke="#E6DED0" stroke-width="12"/><path d="M283 58V172M297 58V172" stroke="#A89A88" stroke-width="2"/>';
+  // 走過的路
+  h+='<path d="M200 62Q290 70 290 120Q300 200 370 250Q480 260 570 300Q520 380 430 400Q330 420 230 470Q420 590 620 470" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  h+='<g id="past"><g id="frPast"></g><text x="420" y="616" font-size="15" fill="#6C2024" text-anchor="middle" stroke="#D8D2A4" stroke-width="4" paint-order="stroke">Summer: bright green leaves</text></g>';
+  h+='<g id="now"><g id="frNow"></g><text x="420" y="616" font-size="15" fill="#6C2024" text-anchor="middle" stroke="#D8D2A4" stroke-width="4" paint-order="stroke">Winter: the cold turns leaves red</text></g>';
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="#D8D2A4" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Liujia',110,300,30,'#6C2024');
+  h+=T('Liujia District, Linfengying',110,322,14,'#8A7A70');
+  h+=T('Taiwan Line 1',700,140,14,'#6A5A4A');
+  h+=T('railroad',700,60,14,'#6A5A4A');
+  h+=T('overpass',338,120,13,'#6A5A4A');
+  h+=T('bald cypress forest',385,178,14,'#6A4A2A');
+  h+=T('Sea of Flowers',430,580,14,'#6A4A2A');
+  h+='<g transform="translate(740 220)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',420,638,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+34)+'" cy="'+(s.y-34)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+34)+'" y="'+(s.y-29.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var r=rnd(37),p='',q='';
+  function free(x,y){return STOPS.every(function(s){return Math.abs(s.x-x)>58||Math.abs(s.y-y)>62})}
+  WOODS.forEach(function(w){
+    for(var y=w[1]+34;y<=w[1]+w[3]+4;y+=26)for(var x=w[0]+12;x<w[0]+w[2]-6;x+=24){var x2=x+(r()-.5)*8,y2=y+(r()-.5)*6;if(!free(x2,y2))continue;
+      var c=r();p+=cypress(x2,y2,.52,0);q+=cypress(x2,y2,.52,c<.55?3:c<.82?2:1)}});
+  // Winter：Sea of FlowersBloom；irrigation pond邊的cypress knees兩季都有
+  var fl='';for(var y3=512;y3<556;y3+=11)for(var x3=362;x3<500;x3+=12)fl+='<circle cx="'+f1(x3+(r()-.5)*5)+'" cy="'+f1(y3+(r()-.5)*4)+'" r="3" fill="'+(r()<.5?'#F2A8C8':'#F5D040')+'"/>';
+  q+=fl;
+  var kn='';[[540,410],[556,392],[574,404],[700,400],[716,412]].forEach(function(k){kn+=knee(k[0],k[1],.8)});p+=kn;q+=kn;
+  map.querySelector('#frPast').innerHTML=p;
+  map.querySelector('#frNow').innerHTML=q;
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[40,-50,740,740],kick:'Cypress Mission',h:'Liujia’s bald cypresses',
+   html:'<p>In <b>Linfengying</b>, <b>Liujia</b>, there is a large area covered by <b>bald cypress</b> trees – over a thousand of them. In summer, the trees are lush and green; in winter, as the weather turns colder, the leaves turn <b>yellow</b>, <b>orange</b>, or <b>red</b>.</p><p>Winters are warmer here in southern Taiwan. Liujia’s bald cypresses turn red later and look their best around <b>Lunar New Year</b>.</p><p class="task">Take the train to Linfengying. Walk through the bald cypresses to <b>Jingpu Pond</b>. Earn a stamp for each level!</p>',
+   after:'<p class="note">In the upper right corner of the map, you can switch between <b>winter/summer</b> to view the two different colors of the bald cypress.<br>Next to the bald cypress forest are pastures and farmlands; do not walk into them.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Station',h:'Stop at Linfengying',
+   html:'<p>Take the local train south, and the next stop is <b>Linfengying</b>. The <b>Linfengying Station</b> is a white, <b>wooden</b> structure built in <b>1933</b>; it is over ninety years old and is considered a <b>historic building</b>.</p><p>After getting off the bus and crossing the <b>overpass</b>, you will arrive at the bald cypress forest.</p><p class="note">For grown-ups: According to Wikipedia, Linfengying Station was put into use in 1901; the current wooden station building was constructed in 1933 and was listed as a historic building in 2005. It is located in the Liujia district of Taiwan. According to Taiwan English News in 2019, “You can take the train to Linfengying Station and then walk across the overpass to reach the bald cypress forest.” The lever used to operate the train door is a simplified game model element.</p>',
+   task:'Drive the train! Push the lever up to speed up and pull it down to brake. Stop the front of the train on the <b>white line</b>.',game:'train',stamp:['train','At the station'],
+   win:'Stop! The car door opened, and Linfengying arrived.',
+   why:['Why is it called Linfengying?','<b>Legend has it</b> that over three hundred years ago, <b>Koxinga’s</b> general <b>Linfengying</b> brought his soldiers here to engage in <b>military farming</b>—cultivating the land while also serving as guards. Later on, people named this place <b>Linfengying</b> after him. The nearby <b>Xinying</b> and <b>Liuying</b> also contain the character “ying” in their names.'],
+   q:{t:'What is Linfengying Station made of?',o:['glass','Wood','Stone'],a:1,hint:'Read the card again.',
+      e:'That’s right! It is a <b>wooden</b> station, built in 1933.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Red leaves',h:'Cold days turn leaves red',
+   html:'<p>Walking into the forest, the <b>bald cypresses</b> stood one by one, tall and straight, resembling pointed pagodas.</p><p>The leaves of the bald cypress only begin to change color when <b>the weather turns cold</b>: they first turn <b>yellow</b>, then <b>orange</b>, and finally <b>red</b>. One or two days of cold are not enough; it takes several episodes of cold weather for the leaves to turn red.</p><p class="note">For grown-ups: See the studies on Visionary Urban Studies: In the warmer southern climate of Liujia, the bald cypress usually turns its most vibrant color around the Lunar New Year; according to Public Television Taiwan in 2023, the color changes to orange-red after winter begins, and about 40% of the trees change color when cold air masses arrive; the United Daily News reported in 2026 that the color gradually shifts as the temperature drops to around 10 degrees Celsius, presenting three different color layers: green, yellow, and red. For the reasons behind this color change, refer to the explanations provided by Greenpeace Hong Kong and gardening websites. The weather shown on the chart is merely a simplified game model and does not represent actual temperature records.</p>',
+   task:'Each dot is one week in December or January. Drag it <b>below the blue line</b> for a cold week. What happens as more weeks get cold?',game:'chart',stamp:['tree','Red leaves'],
+   win:'After several weeks of cold weather, all the bald cypresses turned red!',
+   why:['Why do leaves turn red when the weather is cold?','The leaves contain a lot of <b>green</b> color, which usually covers up any other hues. As the weather gets colder, the green gradually <b>disappears</b>, revealing the <b>yellow</b> that was previously hidden underneath. In some cases, this yellow then turns into <b>red</b>.'],
+   q:{t:'When are Liujia’s bald cypresses at their reddest?',o:['Mid-Autumn Festival','Around Lunar New Year','summer vacation'],a:1,hint:'Liujia is located in the south, so it is relatively warmer and the leaves turn red later there.',
+      e:'Yes! They’re reddest around <b>Lunar New Year</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Knees',h:'Watch out for cypress knees!',
+   html:'<p>The ground in the forest was <b>wet</b>, and small objects resembling small pieces of wood emerged from it. Those were the <b>cypress knees</b> of the bald cypress, also known as <b>breathing roots</b>.</p><p>The bald cypress is native to the <b>North American swamps</b>. Since its roots are submerged in water and unable to obtain air, it develops roots that extend above the ground to assist in respiration.</p><p class="note">When approaching the site, please use the walkway and avoid stepping on or breaking the cypress knees.</p><p class="note">For grown-ups: See the information in “Visionary Urban Studies”: The bald cypress is a large deciduous tree belonging to the cypress family, native to the southeastern swamps of North America. To adapt to the wet environment, it develops respiratory roots that protrude above the ground—these are also called cypress knees. Please do not step on, damage, or break these roots. Taking steps carefully in a deliberate manner is part of the game illustration. Additionally, according to kotobank, when the roots are submerged in water and deprived of oxygen, some of them may emerge above the ground to assist in respiration, and their shape resembles knees.</p>',
+   task:'Tap inside the dotted circle to take a step. Reach the path on the right without stepping on <b>cypress knees</b>.',game:'knees',stamp:['knee','Roots safe'],
+   win:'Not a single cypress knee was touched; I had already reached the path!',
+   why:['Why are cypress knees called cypress knees?','It emerges from the ground, round and curved, resembling a human <b>knee</b>. It is the root that helps the bald cypress <b>breathe</b>, which is why it is also called the breathing root.'],
+   q:{t:'What do cypress knees help the trees do?',o:['Provide seating for people','Help with breathing','Bloom'],a:1,hint:'It also has another name: breathing root.',
+      e:'That’s right! The cypress knees help the bald cypress <b>breathe</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Leaf fall',h:'Falling like feathers',
+   html:'<p>When the wind blows, the red leaves fall down. Upon closer inspection, the leaves of the bald cypress are slender and arranged in two rows, resembling <b>feathers</b>.</p><p>On other trees, the leaves usually fall <b>one by one</b>; whereas on the bald cypress, they fall <b>in whole</b>, along with the twigs. The name “bald cypress” literally means “falling feathers”.</p><p class="note">For grown-ups: See kotobank (in Japanese, the bald cypress is called “swamp cedar”; its leaves turn brown in autumn and fall off together with the twigs) and the gardening website uptogo (its leaves resemble feathers and fall off in clusters along with the side branches). No official explanation has been found for the name “bald cypress”; the game merely states that its leaves “fall down like feathers”.</p>',
+   task:'Catch <b>six</b> feathery cypress twigs as they fall. Leave the single leaves alone. They’re from other trees!',game:'catch',stamp:['twig','Feathery leaf'],
+   win:'I found 6 twigs that look like feathers!',
+   why:['Is the bald cypress a type of pine tree?','No, that’s not right! The bald cypress belongs to the <b>cypress family</b> and is not related to the pine family. In winter, it <b>loses its leaves</b>—the leaves turn red and fall off, only to be replaced by new leaves in spring.'],
+   q:{t:'How do bald cypress leaves fall in winter?',o:['They fall off one by one.','It won’t fall off.','They fall with the twigs'],a:2,hint:'Think about what you just picked up.',
+      e:'That’s right! Together with the <b>twigs</b>, the whole branch came down.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Ranch',h:'Trees protect the cows',
+   html:'<p>Beside the forest lies the <b>Linfengying Ranch</b>, where many <b>milking cows</b> are raised.</p><p>Who planted all these trees? <b>One story</b> says the farm planted them for <b>disease prevention</b>. They formed a barrier to protect the cows. Now people visit to see the trees.</p><p class="note">The pasture belongs to someone else; do not go inside it.</p><p class="note">For grown-ups: Light Travel reports that over 2,000 bald cypresses were planted to keep disease out of the farm. Super Taste puts the number at about 2,400. Estimates vary, so the game says over a thousand. The planting year is uncertain. The paths and germs are illustrations.</p>',
+   task:'Tap dots along the paths to block germs with trees. You have just <b>three rows</b> of trees. Tap Try when you’re ready.',game:'block',stamp:['fence','Germs blocked'],
+   win:'The pathogens are blocked by the trees, so the dairy cows are completely safe!',
+   why:['Why can trees be used to separate pastures from each other?','A large expanse of trees acted like a <b>green wall</b>, separating the pasture from the roads, people, and vehicles outside, making it difficult for anything outside to approach the dairy cows.'],
+   q:{t:'What’s one reason people think these trees were first planted?',o:['Cut it down to use as wood','To protect the dairy cows','For the birds to live in'],a:1,hint:'Think about what lies beside the forest.',
+      e:'That’s right! Some say it is done in order to <b>protect the dairy cows on the ranches</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Jingpu Pond',h:'Catch the red reflection',
+   html:'<p>Walk along to the <b>Jingpu Pond</b> beside the forest. An <b>irrigation pond</b> is a large water reservoir used to irrigate the farmland.</p><p>The water surface was calm, and the red bald cypress trees reflected in it, looking like two rows of trees one above the other. Nearby, there was also a <b>sea of flowers</b> planted by the local government.</p><p class="note">Do not get too close to the water’s edge.</p><p class="note">For grown-ups: See Taiwan English news in 2019: “There is an Jingpu Pond nearby used for irrigation, and the water level rises during the irrigation period; the city government and the local community have built parking lots and a recreational path along the Jingpu Pond.” According to Vision City Studies, the local community plants marigolds, rapeseed, and sunflowers in the woods and surrounding farmland, with different flowers being planted each year. The size and origin of this irrigation pond remain to be determined.</p>',
+   task:'Your photo is in five strips! Drag each strip up or down to line up the trees and their reflections.',game:'strips',stamp:['pond','Reflection'],
+   win:'The photo is ready! The red bald cypress and its reflection in the water look exactly the same.',
+   why:['What is an irrigation pond?','An <b>irrigation pond</b> is a large water tank used for storing water. During rainy seasons, the water is collected in these ponds, and when it is time to cultivate the fields, the water is released into the fields for <b>irrigation</b>.'],
+   q:{t:'What is most of the water in Jingpu Pond used for?',o:['swimming','Made into a drink','To water fields'],a:2,hint:'There are many fields beside the irrigation pond.',
+      e:'That’s right! It is used for <b>irrigation</b> of farmland.'}},
+  {cam:[40,-50,740,740],kick:'Mission complete',h:'Liujia’s bald cypresses',
+   html:'<p>You take the train and stop at Linfengying; let the cold weather turn the trees red, avoid the cypress knees and head onto the path, pick up those twigs that look like feathers, plant trees to protect the dairy cows on the ranch, and finally capture the reflection of the red trees in Jingpu Pond. Come to Liujia in winter and take a look at the bald cypress!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字看小圖（共用核心會讀） ---------- */
+var W_SKY='#E8F0F4',W_WARM='#F6EEDC',W_POND='#DCEFF2';
+function wStation(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')"><rect x="-30" y="-14" width="60" height="28" fill="#FFFDF7" stroke="#8A7A70" stroke-width="1.6"/><path d="M-36 -14L0 -32L36 -14Z" fill="#7A8A9A" stroke="#5A6A7A" stroke-width="1.4"/><rect x="-6" y="-2" width="12" height="16" fill="#C8A878"/><path d="M-24 -6H-12M12 -6H24" stroke="#8EC5E0" stroke-width="5"/></g>'}
+function wPond(rx,ry){return '<ellipse rx="'+rx+'" ry="'+ry+'" fill="'+WATER+'" stroke="#C8B890" stroke-width="5"/><path d="M'+(-rx*.5)+' -4q8 -5 16 0t16 0M'+(rx*.1)+' '+(ry*.4)+'q8 -5 16 0t16 0" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>'}
+var WORDS={
+  'bald cypress':['The trees of the cypress family can grow up to 50 meters tall. They are originally native to the North American swamps. When the weather turns cold, their leaves turn yellow, orange, then red, before finally falling off.',cypress(-34,60,1.8,3)+cypress(36,60,1.4,2),W_SKY],
+  'Linfengying':['In a certain area of Liujia, there are a railway station, a ranch, and a forest of bald cypress trees. According to legend, Koxinga’s general Linfeng led his troops to carry out military farming here, and later this place came to be known as Linfengying.','<path d="M-10 40V-6M10 40V-6" stroke="#7A5530" stroke-width="5"/><rect x="-62" y="-40" width="124" height="40" rx="6" fill="#FFFDF7" stroke="#5A6A7A" stroke-width="3"/><text y="-12" font-size="24" font-weight="900" fill="#2A2020" text-anchor="middle">Linfengying</text>'+cypress(-84,40,.9,3)+cypress(84,40,.9,2),W_SKY],
+  'Linfengying Station':['The train station in Liujia, a white wooden structure built in 1933, is now over ninety years old.',wStation(0,0,3),W_SKY],
+  'historic building':['Houses that are of great historical value and worth preserving should be registered by the government for adequate protection. In 2005, Linfengying Station was designated as a historic building.',wStation(0,4,2.6)+'<text y="-80" font-size="34" font-weight="900" fill="#6C2024" text-anchor="middle">1933</text>',W_WARM],
+  'military farming':['The soldiers farmed while also guarding this area.','<rect x="-70" y="20" width="140" height="36" fill="#C8A878"/>'+[-56,-30,20,44,62].map(function(x){return '<path d="M'+x+' 32v-14M'+x+' 25l-7 -7M'+x+' 25l7 -7" stroke="#5E9A44" stroke-width="4" stroke-linecap="round"/>'}).join('')+person(-10,34,3,'#4A6A9A')+'<path d="M22 -70L22 36" stroke="#7A5530" stroke-width="4"/><path d="M22 -70L4 -62" stroke="#9AA6B0" stroke-width="6" stroke-linecap="round"/>',W_WARM],
+  'cypress knees':['The roots of the bald cypress that emerge from the ground are round and curved, resembling human knees. They help the plant to breathe, which is why they are also called breathing roots. Please do not step on them when you visit the site.','<ellipse cy="20" rx="100" ry="24" fill="#B8A884"/>'+knee(-40,24,3.2)+knee(14,30,2.6)+knee(56,16,2.2)+knee(-8,6,1.8),W_WARM],
+  'North American swamps':['The homeland of the bald cypress. The marshy terrain is often flooded, so the bald cypress develops cypress knees to assist in breathing.','<ellipse cy="30" rx="110" ry="26" fill="'+WATER+'"/>'+cypress(-50,30,1.3,0)+cypress(20,30,1.6,0)+cypress(76,30,1,0)+knee(-16,36,1.8)+knee(52,40,1.6),W_POND],
+  'twigs':['The tiny twigs on the tree. The leaves of the bald cypress grow in clusters along the twigs and fall off in bunches.',twig(0,0,-15,4.4,3),W_WARM],
+  'cypress family':['A family of plants. The bald cypress belongs to the cypress family and is not in the same family as pine trees.',cypress(0,60,2,0),W_SKY],
+  'disease prevention':['This prevents the entry of germs. It is said that in order to carry out disease prevention, the ranch planted a large number of trees to separate the ranch from the outside world and protect the dairy cows.',cypress(-90,10,.9,0)+cypress(-54,10,.9,0)+cypress(-18,10,.9,0)+cypress(18,10,.9,0)+cypress(54,10,.9,0)+cypress(90,10,.9,0)+'<rect x="-110" y="10" width="220" height="44" fill="#CFE3B0"/>'+cow(-20,48,2)+cow(56,46,1.4,-1),W_SKY],
+  'irrigation pond':['Large ponds used for storing water. During rainy seasons, the water is collected and stored; when it’s time to farm, the water is then released into the fields.',wPond(90,40),W_POND],
+  'Jingpu Pond':['The water stored in the irrigation pond next to the bald cypress forest is used for irrigation of the farmland. In winter, the red bald cypress trees are reflected in the water.',cypress(-50,-6,1.1,3)+cypress(0,-6,1.3,3)+cypress(50,-6,1.1,2)+'<rect x="-100" y="-6" width="200" height="70" rx="12" fill="'+WATER+'"/><g opacity=".45" transform="scale(1 -1) translate(0 12)">'+cypress(-50,-6,1.1,3)+cypress(0,-6,1.3,3)+cypress(50,-6,1.1,2)+'</g>',W_POND],
+  'irrigation':['Deliver water to the fields to allow the crops to drink and grow.','<g transform="translate(-44 0)">'+wPond(30,22)+'</g><path d="M-16 6H30" stroke="'+WATER+'" stroke-width="8" stroke-linecap="round"/><rect x="30" y="-46" width="74" height="96" fill="#C8A878"/>'+[-34,-12,10,32].map(function(y){return '<path d="M34 '+y+'H102" stroke="'+WATER+'" stroke-width="3"/>'+[40,56,72,88,100].map(function(x){return '<path d="M'+x+' '+(y-2)+'v-10" stroke="#5E9A44" stroke-width="3" stroke-linecap="round"/>'}).join('')}).join(''),W_WARM]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Liujia bald cypresses by Jingpu Pond","Liujia Bald Cypress Forest"],["Linfengying Station","Linfengying Station"]],"1":[["Linfengying Station","Linfengying Station"]],"2":[["Liujia Bald Cypress Forest","Liujia Bald Cypress Forest"]],"6":[["Jingpu Pond","Jingpu Pond, Liujia"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動Stop）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-cypress';
+var NOTE='For grown-ups: The Liujia bald cypress forest is located next to the Linfengying section of Taiwan Route 1. You can take the train to Linfengying Station and then walk there. The trees turn red only when the weather gets colder. Since Liujia is in the southern part, the trees are usually at their reddest around the time before the Lunar New Year, though this varies from year to year. It is recommended to check the news or information provided by the local government office before heading there. Please use the designated walkways and avoid stepping on the cypress knees; do not enter the nearby pastures or farmlands.<br>Sources: Wikipedia: Linfengying Station was put into use in 1901; its wooden station building was constructed in 1933; it was listed as a historic building in 2005. Legends surrounding the name Linfengying); Taiwan English News 2019 (“Beside Route 1 in Taiwan, Jingpu Pond used for irrigation, Linfengying Ranch, and taking the train to Linfengying Station and crossing the overpass”); Vision City Studies (“Large deciduous trees of the cypress family, native to North American swamps, cypress knees, at their most colorful around the Lunar New Year, and flowers planted next to the community office”); GTV 2023; United Daily News 2026 (“The bald cypress season, and the color changes of these trees”); Liberty Times 2020; Light Travel, Foodie Players (“It is said that the ranch plants trees for disease prevention and to protect dairy cows”); Kotobank (“The leaves fall together with the twigs”). The lever for starting the train, the temperature chart, germs, and photo puzzles are all examples of the game illustration. Maps are schematic representations and do not reflect actual proportions.';
+
+
+var GAMES={
+  start:function(area){
+    var art=cypress(96,170,1.9,3)+twig(244,96,-12,2.4,3)+knee(150,171,1.4)+knee(172,172,1.1)+knee(194,171,1.3);
+    setScene(idCard('Bald cypress','Red leaves fall in winter',art,[['Red',52,70,84,92],['Feathers',244,64,244,82],['Knees',250,148,196,160]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：上下推拉桿控制火車速度（上＝Faster、下＝Brake），讓車頭GentlyStop在Line上；太快會衝過頭 */
+  train:function(area,i,l){
+    var SX=236,pos=-30,v=46,L=0,done=false,still=0,checked=false,back=false,t0=0,grab=false,warned=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCEFF6"><rect x="-400" y="150" width="1200" height="80" fill="#C8B488"/>'+
+      cypress(110,118,.7,3)+cypress(136,120,.6,2)+cypress(318,118,.7,3)+
+      '<rect x="150" y="134" width="260" height="14" fill="#D8D0C0" stroke="#B8AE9C" stroke-width="1"/>'+
+      '<rect x="186" y="80" width="130" height="54" fill="#FFFDF7" stroke="#8A7A70" stroke-width="1.6"/><path d="M178 80L251 58L324 80Z" fill="#7A8A9A" stroke="#5A6A7A" stroke-width="1.4"/>'+
+      '<rect x="216" y="88" width="62" height="24" rx="3" fill="#2E4A6A"/><text x="247" y="105" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Linfengying</text>'+
+      '<path d="M-400 150H800" stroke="#6A5A4A" stroke-width="3"/><g id="tr"></g>'+
+      '<path d="M'+SX+' 112V78" stroke="#8A7A70" stroke-width="2.4"/><rect x="'+(SX-11)+'" y="58" width="22" height="22" rx="4" fill="#DB2E27"/><text x="'+SX+'" y="74" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Stop</text>'+
+      '<rect x="'+(SX-3)+'" y="152" width="6" height="14" fill="#fff" stroke="#8A7A70" stroke-width=".8"/><text x="'+SX+'" y="182" font-size="13" font-weight="700" fill="#FFF8EC" text-anchor="middle">Line</text>'+
+      '<rect x="8" y="24" width="52" height="134" rx="12" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.4"/><text x="34" y="40" font-size="13" font-weight="700" fill="#3F6B2E" text-anchor="middle">Faster</text><text x="34" y="152" font-size="13" font-weight="700" fill="#DB2E27" text-anchor="middle">Brake</text>'+
+      '<rect x="29" y="48" width="10" height="90" rx="5" fill="#D8CCB8"/><path d="M24 93H44" stroke="#8A7A70" stroke-width="1.4"/><g id="lv"></g><g id="sp"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tr=svg.querySelector('#tr'),lv=svg.querySelector('#lv'),sp=svg.querySelector('#sp');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var x=pos,h='<g transform="translate('+f1(x)+' 0)">';
+      h+='<path d="M-120 116H-8Q4 116 6 132V146H-120Z" fill="#EDEAE2" stroke="#5A6A7A" stroke-width="1.6"/><rect x="-120" y="134" width="126" height="5" fill="#3E7EA8"/>';
+      for(var k=0;k<4;k++)h+='<rect x="'+(-112+k*26)+'" y="121" width="18" height="10" rx="2" fill="#9CC8DC"/>';
+      h+='<path d="M-4 120Q2 121 3 130H-6Z" fill="#9CC8DC"/><circle cx="-100" cy="148" r="4" fill="#3A322E"/><circle cx="-84" cy="148" r="4" fill="#3A322E"/><circle cx="-30" cy="148" r="4" fill="#3A322E"/><circle cx="-14" cy="148" r="4" fill="#3A322E"/></g>';
+      tr.innerHTML=h;
+      var hy=93-L*42;lv.innerHTML='<circle cx="34" cy="'+f1(hy)+'" r="14" fill="'+(L>.15?'#3F6B2E':L<-.15?'#DB2E27':'#8A7A70')+'" stroke="#fff" stroke-width="3"/>';
+      var w=v>30?'Fast':v>12?'Gently':v>.5?'Slow':'Stop';
+      sp.innerHTML='<rect x="200" y="12" width="96" height="26" rx="13" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="248" y="30" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">Speed '+w+'</text>';
+      bar.style.width=(done?100:clamp((pos+30)/(SX+30),0,1)*90)+'%'}
+    draw();
+    function stopOk(){done=true;v=0;L=0;draw();lvDone(area,i,l,msg,'It stopped right on the white line!')}
+    anim(function(dt){if(done)return false;t0+=dt;if(t0<1.2){draw();return}
+      if(back){pos-=70*dt;if(pos<=SX-120){pos=SX-120;back=false;say(msg,'Reverse the vehicle. Push the handle up <b>just a little bit</b>, then slowly move forward; when you’re almost at the white line, apply the brakes.')}draw();return}
+      if(L>.15)v=Math.min(70,v+60*L*dt);else if(L<-.15)v=Math.max(0,v-55*(-L)*dt);else v=Math.max(0,v-4*dt);
+      pos+=v*dt;
+      if(pos>360){pos=SX-120;v=0;L=0;say(msg,'Oh no, it sped off too quickly! Let’s try again when the train gets a little further ahead. As we approach the white line, <b>brake a bit earlier</b>.',1)}
+      if(v<.5&&L<=.15){still+=dt;if(still>.4&&!checked){checked=true;var d=pos-SX;
+        if(Math.abs(d)<=13){stopOk();return false}
+        if(d<0)say(msg,'You haven’t reached the white line yet. Push the lever up <b>just a little bit</b>, and then move forward again.',1);
+        else{say(msg,'We stopped too early! The train will slowly <b>move back</b>; let’s try again.',1);back=true}}}
+      else{still=0;checked=false}
+      draw()});
+    wait(function(){if(!done&&!grab&&L===0)say(msg,'The train is coming! Hold down the <b>pull rod</b> on the left and pull it down to <b>apply the brake</b>.')},2200);
+    function setL(y){L=clamp((93-y)/42,-1,1);if(Math.abs(L)<.12)L=0;draw()}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(p.x<72){grab=true;setL(p.y)}else if(!warned){warned=1;say(msg,'Hold down the <b>pull rod</b> on the left and push it up or down.',1)}return}
+      if(t==='move'&&grab){setL(p.y);return}
+      if(t==='up')grab=false});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Up or Down adjusts the lever. Press Enter to stop at the white line.');
+    svg.addEventListener('keydown',function(e){if(done)return;
+      if(e.key==='ArrowUp'){e.preventDefault();L=clamp(L+.34,-1,1);draw()}
+      else if(e.key==='ArrowDown'){e.preventDefault();L=clamp(L-.34,-1,1);draw()}
+      else if(e.key==='Enter'||e.key===' '){e.preventDefault();pos=SX;stopOk()}});
+  },
+
+  /* 第 2 關：拖折線圖上的點，把每個星期的天氣往下拉到藍線下（很cold），cold的星期越多，樹越紅 */
+  chart:function(area,i,l){
+    var COLD=146,P=[112,118,110,116,114,120,112,117].map(function(y,k){return {x:52+k*33,y:y}}),cur=null,done=false,lastN=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF2EA"><rect x="-400" y="178" width="1200" height="60" fill="#9A8A68"/><g id="tt"></g>'+
+      '<rect x="34" y="100" width="266" height="74" rx="6" fill="#FFFDF7" stroke="#D8CCB8" stroke-width="1.2"/><rect x="34" y="'+COLD+'" width="266" height="'+(174-COLD)+'" fill="#DCEBF4"/>'+
+      '<path d="M34 '+COLD+'H300" stroke="#3E7EA8" stroke-width="2" stroke-dasharray="6 4"/>'+
+      '<text x="20" y="118" font-size="13" font-weight="700" fill="#DB2E27" text-anchor="middle">Mild</text><text x="20" y="166" font-size="13" font-weight="700" fill="#3E7EA8" text-anchor="middle">cold</text>'+
+      '<path d="M167 104V172" stroke="#D8CCB8" stroke-width="1" stroke-dasharray="3 3"/>'+
+      '<text x="101" y="190" font-size="13" font-weight="700" fill="#FFF8EC" text-anchor="middle">Dec</text><text x="233" y="190" font-size="13" font-weight="700" fill="#FFF8EC" text-anchor="middle">Jan</text>'+
+      '<g id="ln"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tt=svg.querySelector('#tt'),ln=svg.querySelector('#ln');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function cnt(){return P.filter(function(q){return q.y>COLD}).length}
+    function draw(){var n=done?8:cnt(),h='';
+      [70,130,190,250].forEach(function(x,j){h+=cypress(x,94,.95,Math.min(3,Math.floor((n+[1,0,1,0][j])/2)))});tt.innerHTML=h;
+      var g='<path d="M'+P.map(function(q){return f1(q.x)+' '+f1(q.y)}).join('L')+'" stroke="#6C2024" stroke-width="2.4" fill="none" stroke-linejoin="round"/>';
+      P.forEach(function(q){var c=q.y>COLD;g+='<circle cx="'+f1(q.x)+'" cy="'+f1(q.y)+'" r="9" fill="'+(c?'#3E7EA8':'#DB2E27')+'" stroke="#fff" stroke-width="2.4"/>'});
+      ln.innerHTML=g;bar.style.width=(done?100:Math.min(6,n)/6*90)+'%'}
+    draw();
+    function check(){var n=cnt();if(n===lastN)return;lastN=n;
+      if(n>=6){done=true;cur=null;draw();lvDone(area,i,l,msg,'Cold weeks — '+n+' so far!');return}
+      if(n===1)say(msg,'After being exposed to the cold for a whole week, the leaves are still <b>green</b>. Just one week of cold isn’t enough; let’s extend this period for another week!');
+      else if(n<4)say(msg,'Cold weeks — '+n+' so far. The leaves are turning <b>yellow</b>!');
+      else say(msg,'Cold weeks — '+n+' so far. The leaves are <b>orange</b>, some already <b>red</b>! A little colder now.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var best=null,bd=26;P.forEach(function(q){var dd=dist(p,q);if(dd<bd){bd=dd;best=q}});
+        if(!best){say(msg,'Hold down the <b>dot</b> on the chart and drag it down.',1);return}cur=best;cur.y=clamp(p.y,104,170);draw();return}
+      if(t==='move'&&cur){cur.y=clamp(p.y,104,170);draw();check();return}
+      if(t==='up'&&cur){cur=null;check()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to make one week colder.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<8;k++)if(P[k].y<=COLD){P[k].y=160;break}draw();check()}});
+    later(function(){if(!done&&cnt()===0)say(msg,'Hold down the <b>red dot</b> with your finger and drag it down until it goes below the blue dotted line.')},8000);
+  },
+
+  /* 第 3 關：點下一步要踩的地方（在虛線圈圈裡），一步一步走到Path，不能踩到cypress knees */
+  knees:function(area,i,l){
+    var W=[{x:28,y:142},{x:84,y:116},{x:140,y:150},{x:196,y:118},{x:250,y:148},{x:296,y:130}],R=64,P={x:28,y:142},steps=0,moving=false,done=false,feet=[],bad=null;
+    var r=rnd(11),KN=[];
+    for(var x=54;x<=266;x+=32)for(var y=98;y<=178;y+=22){var kx=x+(r()-.5)*10,ky=y+(r()-.5)*8;
+      if(W.some(function(w){return dist(w,{x:kx,y:ky})<26})||kx>268)continue;KN.push({x:kx,y:ky})}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E4EDE0"><rect x="-400" y="82" width="1200" height="150" fill="#8A7A58"/>';
+    for(var k=0;k<9;k++)s+=cypress(14+k*38,86,.8,k%3===1?2:3);
+    s+='<ellipse cx="120" cy="100" rx="22" ry="6" fill="#9CC8DC" opacity=".7"/><ellipse cx="222" cy="170" rx="26" ry="7" fill="#9CC8DC" opacity=".7"/>'+
+      '<rect x="276" y="104" width="60" height="54" fill="#C8A070" stroke="#8A6A4A" stroke-width="1.4"/><path d="M276 118H336M276 132H336M276 146H336" stroke="#8A6A4A" stroke-width="1"/>'+
+      '<text x="300" y="98" font-size="13" font-weight="700" fill="#FFF8EC" text-anchor="middle" stroke="#6A5A40" stroke-width="3" paint-order="stroke">Path</text>'+
+      '<g id="kn"></g><g id="ft"></g><g id="rc"></g><g id="me"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),kn=svg.querySelector('#kn'),ft=svg.querySelector('#ft'),rc=svg.querySelector('#rc'),me=svg.querySelector('#me');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){kn.innerHTML=KN.map(function(q){return (q===bad?'<circle cx="'+f1(q.x)+'" cy="'+f1(q.y-6)+'" r="12" fill="#DB2E27" opacity=".35"/>':'')+knee(q.x,q.y,1)}).join('');
+      ft.innerHTML=feet.map(function(f){return '<ellipse cx="'+f1(f.x-3)+'" cy="'+f1(f.y)+'" rx="2.4" ry="3.6" fill="#5A4A34" opacity=".5"/><ellipse cx="'+f1(f.x+3)+'" cy="'+f1(f.y-2)+'" rx="2.4" ry="3.6" fill="#5A4A34" opacity=".5"/>'}).join('');
+      rc.innerHTML=done||moving?'':'<circle cx="'+f1(P.x)+'" cy="'+f1(P.y)+'" r="'+R+'" fill="#FFF8EC" fill-opacity=".14" stroke="#FFF8EC" stroke-width="2" stroke-dasharray="5 5"/>';
+      me.innerHTML=person(P.x,P.y+2,.8,'#4A86B8');
+      bar.style.width=(done?100:clamp((P.x-28)/(268-28),0,1)*90)+'%'}
+    draw();
+    function stepTo(q){moving=true;bad=null;feet.push({x:P.x,y:P.y});var a={x:P.x,y:P.y},t=0;steps++;
+      anim(function(dt){t=Math.min(1,t+dt*3);P.x=a.x+(q.x-a.x)*t;P.y=a.y+(q.y-a.y)*t;draw();
+        if(t>=1){moving=false;
+          if(P.x>=272){done=true;draw();lvDone(area,i,l,msg,'You took '+steps+' steps to reach the path!')}
+          else{draw();if(steps===1)say(msg,'Great! Tap <b>Next</b> and head along the path on the right.')}
+          return false}})}
+    drag(svg,function(t,p){if(done||moving||t!=='down')return;
+      if(p.y<88){say(msg,'There are trees there, but the important thing is <b>on the ground</b>.',1);return}
+      if(dist(p,P)>R+4){say(msg,'It’s too far! You can’t cross it in one step. Tap inside the <b>dashed line circle</b>.',1);return}
+      var hit=null;KN.forEach(function(q){if(dist(p,{x:q.x,y:q.y-6})<13)hit=q});
+      if(hit){bad=hit;draw();say(msg,'Those are <b>cypress knees</b>! Don’t step on them; walk on the <b>empty space</b> next to them instead.',1);return}
+      if(dist(p,P)<10)return;
+      stepTo({x:clamp(p.x,10,300),y:clamp(p.y,96,176)})});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to take a step forward.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!moving){e.preventDefault();
+      for(var k=0;k<W.length;k++)if(W[k].x>P.x+8){stepTo(W[k]);break}}});
+    later(function(){if(!done&&steps===0)say(msg,'Tap once inside the <b>dashed circle</b> – in the area where there are no cypress knees – and the person will walk through it.')},7000);
+  },
+
+  /* 第 4 關：點正在飄下來的bald cypresstwigs（一整條、像羽毛），不要點一片一片的別種葉子 */
+  catch:function(area,i,l){
+    var IT=[],n=0,done=false,t0=0,sp=0,lastTw=0,ground=[],pops=[];
+    var r=rnd(23);
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8F0F4"><rect x="-400" y="168" width="1200" height="70" fill="#9A8A68"/>';
+    for(var k=0;k<8;k++)s+=cypress(10+k*44,64,1.05,k%3===2?2:3);
+    s+='<g id="gd"></g><g id="it"></g><g id="pp"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),it=svg.querySelector('#it'),gd=svg.querySelector('#gd'),ct=svg.querySelector('#ct'),pp=svg.querySelector('#pp');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function add(tw){IT.push({tw:tw,x0:56+r()*208,y:56,ph:r()*6,v:24+r()*10,t:0,c:r()<.7?3:2})}
+    function pos(q){return {x:q.x0+Math.sin(q.t*1.6+q.ph)*14,y:q.y}}
+    function draw(){var h='';IT.forEach(function(q){var p=pos(q),rot=Math.sin(q.t*1.6+q.ph)*25;h+=q.tw?twig(p.x,p.y,rot,1.25,q.c):leaf1(p.x,p.y,rot*2,1.5)});it.innerHTML=h;
+      gd.innerHTML=ground.join('');
+      pp.innerHTML=pops.map(function(o){return '<text x="'+f1(o.x)+'" y="'+f1(o.y-o.t*20)+'" font-size="15" font-weight="700" fill="#3F6B2E" text-anchor="middle" opacity="'+f1(1-o.t)+'">+1</text>'}).join('');
+      ct.innerHTML='<text x="160" y="186" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">Found '+n+'/6</text>';
+      bar.style.width=(done?100:n/6*90)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;t0+=dt;if(t0<1.2){draw();return}
+      sp-=dt;lastTw+=dt;
+      if(sp<=0&&IT.length<7){var tw=lastTw>1.6||r()<.55;add(tw);if(tw)lastTw=0;sp=.8}
+      IT.forEach(function(q){q.t+=dt;q.y+=q.v*dt});
+      IT=IT.filter(function(q){if(q.y>170){var p=pos(q);if(ground.length<24)ground.push(q.tw?twig(p.x,172,(r()-.5)*30,.9,q.c):leaf1(p.x,173,(r()-.5)*60,1));return false}return true});
+      pops.forEach(function(o){o.t+=dt*1.5});pops=pops.filter(function(o){return o.t<1});
+      draw()});
+    function got(q){var p=pos(q);IT.splice(IT.indexOf(q),1);n++;pops.push({x:p.x,y:p.y,t:0});draw();
+      if(n>=6){done=true;IT=[];draw();lvDone(area,i,l,msg,'I’ve chosen it!')}
+      else if(n===1)say(msg,'I found one! Look, the leaves are arranged in two rows, just like <b>feathers</b>. Let’s find 5 more like this.')}
+    drag(svg,function(t,p){if(done||t!=='down'||t0<1.2)return;var best=null,bd=28;IT.forEach(function(q){var dd=dist(p,pos(q));if(dd<bd){bd=dd;best=q}});
+      if(!best)return;
+      if(best.tw)got(best);else say(msg,'These are <b>individual</b> leaves from another tree. What we need are twigs that are <b>feather-like</b> and whole in shape.',1)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to pick up a twig.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<IT.length;k++)if(IT[k].tw){got(IT[k]);return}add(true);n++;IT.pop();draw();if(n>=6){done=true;lvDone(area,i,l,msg,'I’ve chosen it!')}}});
+  },
+
+  /* 第 5 關：在小路上的圓點種樹（只有 3 rows），把病菌擋在Farm外面，按「Try」 */
+  block:function(area,i,l){
+    var N={P:{x:160,y:100},G1:{x:128,y:100},G2:{x:160,y:74},G3:{x:192,y:100},J1:{x:72,y:100},J2:{x:248,y:100},E1:{x:30,y:58},E2:{x:30,y:146},E3:{x:160,y:12},E4:{x:290,y:58},E5:{x:290,y:146}};
+    var ED=[['E1','J1'],['E2','J1'],['J1','G1'],['E3','G2'],['E4','J2'],['E5','J2'],['J2','G3']];
+    var SP=ED.map(function(e){return {x:(N[e[0]].x+N[e[1]].x)/2,y:(N[e[0]].y+N[e[1]].y)/2,on:false}});
+    var RT=[['E1','J1','G1','P',0],['E2','J1','G1','P',0],['E3','G2','P',0],['E4','J2','G3','P',0],['E5','J2','G3','P',0]];
+    var done=false,run=false,GM=[],leak=[],tries=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#C4CE90"><rect x="-400" y="176" width="1200" height="60" fill="#C4CE90"/>';
+    ED.forEach(function(e){s+='<path d="M'+N[e[0]].x+' '+N[e[0]].y+'L'+N[e[1]].x+' '+N[e[1]].y+'" stroke="#E8DCC0" stroke-width="13" stroke-linecap="round"/>'});
+    s+='<g id="lk"></g><rect x="122" y="70" width="76" height="60" rx="8" fill="#B4CC7C" stroke="#8A6A4A" stroke-width="2.4" stroke-dasharray="6 4"/>'+cow(148,112,.75)+cow(176,96,.6,-1)+
+      '<text x="160" y="146" font-size="14" font-weight="700" fill="#3F5A2A" text-anchor="middle" stroke="#C4CE90" stroke-width="4" paint-order="stroke">Farm</text><g id="sp"></g><g id="gm"></g><g id="ct"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),spg=svg.querySelector('#sp'),gm=svg.querySelector('#gm'),ct=svg.querySelector('#ct'),lk=svg.querySelector('#lk');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var b=bigBtn(area,'Try');
+    function used(){return SP.filter(function(q){return q.on}).length}
+    function germ(x,y){return '<g transform="translate('+f1(x)+' '+f1(y)+')"><path d="M-8 0H8M0 -8V8M-6 -6L6 6M-6 6L6 -6" stroke="#7A4A98" stroke-width="1.6" stroke-linecap="round"/><circle r="5.5" fill="#9A6AB8"/><circle cx="-2" cy="-1" r="1" fill="#fff"/><circle cx="2" cy="-1" r="1" fill="#fff"/></g>'}
+    function draw(){spg.innerHTML=SP.map(function(q){return q.on?cypress(q.x-9,q.y+8,.32,0)+cypress(q.x+1,q.y+10,.36,0)+cypress(q.x+10,q.y+8,.32,0):
+        '<circle cx="'+f1(q.x)+'" cy="'+f1(q.y)+'" r="10" fill="#FFF8EC" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>'}).join('');
+      gm.innerHTML=GM.map(function(g){return germ(g.x,g.y)}).join('');
+      lk.innerHTML=leak.map(function(k){var R=RT[k],d='M'+R.slice(0,-1).map(function(n){return N[n].x+' '+N[n].y}).join('L');return '<path d="'+d+'" stroke="#DB2E27" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>'}).join('');
+      ct.innerHTML=done?'':'<rect x="214" y="160" width="96" height="24" rx="12" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.2"/><text x="262" y="177" font-size="14" font-weight="700" fill="#2A2020" text-anchor="middle">Trees '+(3-used())+' rows</text>';
+      bar.style.width=(done?100:used()/3*60)+'%'}
+    draw();
+    function test(){if(run||done)return;run=true;leak=[];tries++;
+      // 每隻病菌沿著路走；路上有種樹，就Stop在那rows樹前面（樹在路段的正中間）
+      GM=RT.map(function(R,k){var nd=R.slice(0,-1),pts=nd.map(function(n){return N[n]}),segs=[],L=0,lim=null;
+        for(var a=0;a<pts.length-1;a++){var j=-1;ED.forEach(function(e,q){if((e[0]===nd[a]&&e[1]===nd[a+1])||(e[1]===nd[a]&&e[0]===nd[a+1]))j=q});
+          var dd=dist(pts[a],pts[a+1]);if(lim===null&&j>=0&&SP[j].on)lim=L+dd/2-14;segs.push(dd);L+=dd}
+        return {k:k,pts:pts,segs:segs,lim:lim===null?L:lim,stop:lim!==null,x:pts[0].x,y:pts[0].y,d:0}});
+      var t=0;
+      anim(function(dt){t+=dt;var all=true;
+        GM.forEach(function(g){g.d=Math.min(g.lim,g.d+dt*70);if(g.d<g.lim)all=false;
+          var rem=g.d;for(var a=0;a<g.segs.length;a++){if(rem<=g.segs[a]||a===g.segs.length-1){var f=Math.min(1,rem/g.segs[a]);g.x=g.pts[a].x+(g.pts[a+1].x-g.pts[a].x)*f;g.y=g.pts[a].y+(g.pts[a+1].y-g.pts[a].y)*f;break}rem-=g.segs[a]}});
+        draw();
+        if(all||t>4){run=false;leak=GM.filter(function(g){return !g.stop}).map(function(g){return g.k});
+          if(!leak.length){done=true;if(b.parentNode)b.remove();draw();lvDone(area,i,l,msg,'Every road is blocked!');return false}
+          say(msg,'Germs reached the farm along the <b>red path</b>! '+(used()<3?'Plant a sapling on that path.':'No saplings left. Tap a tree to move it <b>closer to the farm</b> and block several paths at once.'),1);
+          wait(function(){if(!done&&!run){GM=[];draw()}},1600);return false}})}
+    b.addEventListener('click',test);
+    drag(svg,function(t,p){if(done||run||t!=='down')return;var best=null,bd=24;SP.forEach(function(q){var dd=dist(p,q);if(dd<bd){bd=dd;best=q}});
+      if(!best){say(msg,'Plant trees at the <b>red dotted lines</b> along the road.',1);return}
+      if(best.on){best.on=false;leak=[];draw();say(msg,'It’s been pulled out; I’ll look for another place to plant it.');return}
+      if(used()>=3){say(msg,'We have run out of saplings! For the trees that have already been planted, you can <b>pull them up</b> and replant them in another location.',1);return}
+      best.on=true;leak=[];GM=[];draw();
+      if(used()===3){say(msg,'All 3 rows have been planted! Tap “<b>Give it a try</b>”.');into(b)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to plant a tree near the farm.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!run){e.preventDefault();SP.forEach(function(q,j){q.on=(j===2||j===3||j===6)});draw();test()}});
+    later(function(){if(!done&&used()===0&&!tries)say(msg,'Let’s see which roads lead to the <b>farm</b>. Some of these roads will meet up somewhere along the way!')},8000);
+  },
+
+  /* 第 6 關：照片被切成 5 條、上下歪掉，上下拖每一條，把bald cypress和倒影對整齊 */
+  strips:function(area,i,l){
+    var DY=[-34,26,-20,38,-28],OK=[false,false,false,false,false],cur=-1,y0=0,d0=0,done=false;
+    var pic='<rect x="-10" y="-80" width="340" height="176" fill="#DDEAF2"/><circle cx="262" cy="34" r="12" fill="#F7C948" opacity=".8"/><rect x="-10" y="88" width="340" height="10" fill="#8A7A58"/>';
+    var tr='',r=rnd(7);for(var k=0;k<13;k++){var x=6+k*24+(r()-.5)*6,sc2=.78+r()*.3,c=r()<.65?3:r()<.6?2:1;tr+=cypress(x,92,sc2,c)}
+    pic+=tr+'<rect x="-10" y="96" width="340" height="140" fill="#8EC5E0"/><g transform="translate(0 192) scale(1 -1)" opacity=".5">'+tr+'</g>'+
+      '<path d="M20 130h40M110 150h50M200 124h36M240 160h44M60 168h30" stroke="#fff" stroke-width="1.6" opacity=".6" stroke-linecap="round"/>';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DDEAF2"><defs><g id="qpPic">'+pic+'</g>';
+    for(var k2=0;k2<5;k2++)s+='<clipPath id="qpc'+k2+'"><rect x="'+(k2*64)+'" y="0" width="64" height="176"/></clipPath>';
+    s+='</defs><g id="st"></g><rect x="-400" y="176" width="1200" height="60" fill="#B8A888"/><g id="fr"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),st=svg.querySelector('#st'),fr=svg.querySelector('#fr');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='',g='';for(var k=0;k<5;k++){h+='<g clip-path="url(#qpc'+k+')"><g transform="translate(0 '+f1(DY[k])+')"><use href="#qpPic"/></g></g>';
+        if(!done&&k)g+='<path d="M'+(k*64)+' 0V176" stroke="#FFF8EC" stroke-width="2.4"/>';
+        if(!done&&k===cur)g+='<rect x="'+(k*64+2)+'" y="2" width="60" height="172" fill="none" stroke="#DB2E27" stroke-width="3"/>'}
+      if(done)g='<text x="160" y="186" font-size="14" font-weight="700" fill="#FFF8EC" text-anchor="middle">Jingpu Pond in red</text>';
+      st.innerHTML=h;fr.innerHTML=g;bar.style.width=(done?100:OK.filter(Boolean).length/5*90)+'%'}
+    draw();
+    function lock(k){DY[k]=0;OK[k]=true;var m=OK.filter(Boolean).length;
+      if(m>=5){done=true;cur=-1;draw();lvDone(area,i,l,msg,'It’s all sorted out now!');return}
+      draw();say(msg,['It’s aligned now!','There are two now; the tree and its reflection are slowly coming together again.','Three in total!','Only the last one left!'][m-1])}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var k=clamp(Math.floor(p.x/64),0,4);if(OK[k]){say(msg,'This one is already correct; replace it with <b>another one</b>.');return}cur=k;y0=p.y;d0=DY[k];draw();return}
+      if(t==='move'&&cur>=0){DY[cur]=clamp(d0+(p.y-y0),-60,60);draw();return}
+      if(t==='up'&&cur>=0){var c=cur;cur=-1;if(Math.abs(DY[c])<8)lock(c);else{draw();say(msg,'They aren’t aligned yet. Look at the <b>shoreline</b> on the adjacent item; they should be at the same height.',1)}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to line up one strip.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var k=0;k<5;k++)if(!OK[k]){lock(k);break}}});
+    later(function(){if(!done&&OK.every(function(o){return !o}))say(msg,'Hold down one of them and <b>drag it up or down</b> to align it with the edges and the surrounding areas.')},8000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

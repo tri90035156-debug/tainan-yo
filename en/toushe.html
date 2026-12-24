@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Festival Mission · Toushe Ritual House, Danei</title>
+<meta name="description" content="Visit the Siraya ritual house in Toushe with Grandma and her granddaughter. Find days 14 and 15 of the tenth lunar month. Why is the house north of the village, and why register it as a temple? Look at the jars from outside and watch the Night Festival quietly beyond the circle.">
+<link rel="canonical" href="https://tainanyo.tw/en/toushe.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/toushe.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/toushe.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/toushe.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/toushe.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/toushe.html">
+<meta property="og:title" content="Festival Mission · Toushe Ritual House, Danei">
+<meta property="og:description" content="Visit the Siraya ritual house in Toushe with Grandma and her granddaughter. Find days 14 and 15 of the tenth lunar month. Why is the house north of the village, and why register it as a temple? Look at the jars from outside and watch the Night Festival quietly beyond the circle.">
+<meta property="og:image" content="https://tainanyo.tw/img/toushe.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Festival Mission · Toushe Ritual House, Danei">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Festival Mission","url":"https://tainanyo.tw/en/toushe.html","description":"Visit the Siraya ritual house in Toushe with Grandma and her granddaughter. Find days 14 and 15 of the tenth lunar month. Why is the house north of the village, and why register it as a temple? Look at the jars from outside and watch the Night Festival quietly beyond the circle.","inLanguage":"en","image":"https://tainanyo.tw/img/toushe.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/toushe.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"頭社（臺南市大內區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"大內區"},"geo":{"@type":"GeoCoordinates","latitude":23.1479,"longitude":120.3838}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Festival Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map of Toushe Ritual House, Danei"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Daily and Rite"><button type="button" data-era="now" aria-pressed="true">Daily</button><button type="button" data-era="past" aria-pressed="false">Rite</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#E6E2C8',PATH='#E8D8B4',ROOF='#B8925A',ROOF2='#8A6A3A',WALL='#EFE2C4',POST='#A8B870',POST2='#7A8A48',CLAY='#B8734A',CLAY2='#8A5234',LEAF='#6E9A4A',GOLD='#D8A040',NIGHT='#2E3550';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// ritual house（示意）：高台上的房子，前面沒有大門；柱子漆成竹子的顏色，屋頂漆成茅草的顏色。x,y 是台基中間
+function kuwa(x,y,s,o){o=o||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<rect x="-74" y="-12" width="148" height="12" fill="#C8B890" stroke="#A89870" stroke-width="1"/><rect x="-20" y="-12" width="40" height="12" fill="#B8A880"/><path d="M-20 -8H20M-20 -4H20" stroke="#9A8A68" stroke-width="1"/>';
+  h+='<rect x="-62" y="-60" width="124" height="48" fill="'+(o.dark?'#5A4A3A':'#8A7058')+'"/>';
+  if(o.jars)h+=jar(-28,-14,.42,'jug')+jar(0,-14,.5,'jar')+jar(28,-14,.42,'jug');
+  h+='<rect x="-64" y="-60" width="10" height="48" fill="'+WALL+'" stroke="#C8B890" stroke-width="1"/><rect x="54" y="-60" width="10" height="48" fill="'+WALL+'" stroke="#C8B890" stroke-width="1"/>';
+  [-44,-15,15,44].forEach(function(px){h+='<rect x="'+(px-3.5)+'" y="-60" width="7" height="48" fill="'+POST+'" stroke="'+POST2+'" stroke-width="1"/><path d="M'+(px-3.5)+' -44H'+(px+3.5)+'M'+(px-3.5)+' -28H'+(px+3.5)+'" stroke="'+POST2+'" stroke-width="1"/>'});
+  h+='<path d="M-86 -56Q-60 -60 -40 -78Q0 -96 40 -78Q60 -60 86 -56L70 -62Q0 -70 -70 -62Z" fill="'+ROOF2+'"/>';
+  h+='<path d="M-84 -58Q-58 -64 -40 -80Q0 -100 40 -80Q58 -64 84 -58Q0 -66 -84 -58Z" fill="'+ROOF+'" stroke="'+ROOF2+'" stroke-width="1.2"/>';
+  h+='<path d="M-60 -66Q0 -74 60 -66M-46 -76Q0 -86 46 -76" stroke="#D8B878" stroke-width="1.4" fill="none"/>';
+  return h+'</g>'}
+// jug（口小 and 肚子圓）和jar（口大 and 矮胖）
+function jar(x,y,s,k){var t='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  if(k==='jar')return t+'<path d="M-16 -36H16Q26 -26 24 -12Q22 0 0 0Q-22 0 -24 -12Q-26 -26 -16 -36Z" fill="'+CLAY+'" stroke="'+CLAY2+'" stroke-width="2"/><rect x="-17" y="-40" width="34" height="6" rx="2" fill="'+CLAY2+'"/><path d="M-18 -20Q0 -14 18 -20" stroke="#D89A70" stroke-width="2" fill="none"/></g>';
+  return t+'<path d="M-6 -44H6V-36Q20 -30 18 -14Q16 0 0 0Q-16 0 -18 -14Q-20 -30 -6 -36Z" fill="'+CLAY+'" stroke="'+CLAY2+'" stroke-width="2"/><rect x="-8" y="-48" width="16" height="5" rx="2" fill="'+CLAY2+'"/><path d="M-14 -20Q0 -14 14 -20" stroke="#D89A70" stroke-width="2" fill="none"/></g>'}
+// 從旁邊看的人（opt.white：穿白衣）
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+=opt.white?'<path d="M-11 -6Q-11 -30 0 -32Q11 -30 11 -6Z" fill="#FBFBF6" stroke="#C8C4B8" stroke-width="1.2"/>':'<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hair==='gray'?'<path d="M-7 -41Q-6 -49 0 -48Q6 -49 7 -41Q2 -45 -7 -41Z" fill="#C8C4C0"/><circle cx="-6" cy="-45" r="3" fill="#C8C4C0"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  return h+'</g>'}
+// 從後面看的人（站著看的你）
+function back(x,y,s,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-14 0Q-14 -26 0 -28Q14 -26 14 0Z" fill="'+(c||'#DB2E27')+'"/><circle cy="-36" r="10" fill="#3A2E28"/></g>'}
+// 竹子一叢
+function bamboo(x,y,s){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  [[-8,-60,-3],[0,-70,1],[8,-58,4]].forEach(function(b){h+='<path d="M'+b[0]+' 0Q'+(b[0]+b[2])+' -30 '+(b[0]+b[2]*2)+' '+b[1]+'" stroke="#8AAA5A" stroke-width="3" fill="none"/>'});
+  h+='<path d="M-14 -50Q-26 -54 -30 -44M-4 -62Q-16 -70 -22 -62M8 -66Q20 -74 26 -66M14 -48Q26 -52 30 -42M0 -36Q-12 -40 -16 -32M8 -30Q20 -34 22 -26" stroke="'+LEAF+'" stroke-width="5" stroke-linecap="round" fill="none"/>';
+  return h+'</g>'}
+// Village的房子
+function house(x,y,s,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-20" y="-20" width="40" height="20" fill="#F2E6CC" stroke="#C8B890" stroke-width="1"/><path d="M-24 -18L0 -34L24 -18Z" fill="'+(c||'#C8603E')+'"/><rect x="-5" y="-12" width="10" height="12" fill="#8A6A4A"/></g>'}
+// 月亮（k：0～1，1 是滿月）
+function moon(x,y,r,k){var dx=f1(r*2*(1-k));return '<g transform="translate('+f1(x)+' '+f1(y)+')"><circle r="'+r+'" fill="#3E4868"/><circle r="'+r+'" fill="#FFF4C8"/>'+(k<1?'<circle cx="'+dx+'" r="'+r+'" fill="'+NIGHT+'"/>':'')+'<circle cx="'+f1(-r*.3)+'" cy="'+f1(-r*.2)+'" r="'+f1(r*.15)+'" fill="#F0E0A8"/></g>'}
+// 小指（拉勾勾的手）：x,y 是手掌中間，dir 1 朝右
+function pinky(x,y,s,c,dir){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((dir||1)*(s||1))+' '+f1(s||1)+')"><rect x="-14" y="-10" width="22" height="22" rx="9" fill="'+(c||'#E8B890')+'" stroke="#B8866A" stroke-width="1.4"/><path d="M6 -6Q18 -8 18 -2Q18 3 8 2" fill="'+(c||'#E8B890')+'" stroke="#B8866A" stroke-width="1.4"/><path d="M-8 -10V-4M-2 -10V-4" stroke="#B8866A" stroke-width="1.2"/></g>'}
+var ICON={
+  moon:'<path d="M3 -10A10 10 0 1 0 10 4A8 8 0 1 1 3 -10Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  path:'<path d="M-4 11Q-10 4 -2 -1Q6 -6 1 -11" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-dasharray="3 3"/><path d="M6 -4L10 -11L12 -3Z" fill="#fff"/>',
+  sign:'<rect x="-11" y="-6" width="22" height="12" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M-6 -6L-3 -11M6 -6L3 -11M-3 -11H3M-6 0H6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+  jar:'<path d="M-3 -10H3V-6Q10 -3 9 3Q8 10 0 10Q-8 10 -9 3Q-10 -3 -3 -6Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  hook:'<path d="M-11 4Q-11 -4 -4 -4H2M11 -4Q11 4 4 4H-2" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-1 -8Q4 -8 4 -4Q4 0 0 0Q-4 0 -4 4Q-4 8 1 8" stroke="#fff" stroke-width="1.8" fill="none"/>',
+  eye:'<path d="M-11 0Q0 -10 11 0Q0 10 -11 0Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle r="3.4" fill="#fff"/>',
+  circle:'<circle r="8" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 3"/><circle cy="-8" r="2.4" fill="#fff"/><circle cx="8" r="2.4" fill="#fff"/><circle cy="8" r="2.4" fill="#fff"/><circle cx="-8" r="2.4" fill="#fff"/><circle cx="5.7" cy="-5.7" r="2" fill="#fff"/><circle cx="-5.7" cy="5.7" r="2" fill="#fff"/><circle cx="5.7" cy="5.7" r="2" fill="#fff"/><circle cx="-5.7" cy="-5.7" r="2" fill="#fff"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEDC" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="168" width="1200" height="60" fill="'+PATH+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#F4EEDC" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="22" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#F4EEDC" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#5A4A3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：DaneiToushe。South是Village，往北走一段Path到ritual house，Out front面是Plaza。
+// 「Daily」（地圖一開始的樣子）；「Rite」天黑了 and 月亮圓圓的，穿白衣的族人在Out front手牽手圍成圈
+var STOPS=[{lv:1,n:'Grandma’s',x:250,y:575,k:'home'},{lv:2,n:'Path',x:410,y:470,k:'path'},{lv:3,n:'Entrance',x:430,y:262,k:'sign'},{lv:4,n:'Out front',x:430,y:150,k:'kuwa'},{lv:5,n:'Edge',x:590,y:330,k:'look'},{lv:6,n:'Plaza',x:420,y:375,k:'ring'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='home')return t+house(0,14,1.2,'#C8603E')+'</g>';
+  if(s.k==='path')return t+bamboo(-22,16,.5)+bamboo(24,16,.45)+'<path d="M0 16Q-6 0 2 -14" stroke="#C8A878" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 5"/></g>';
+  if(s.k==='sign')return t+'<rect x="-30" y="-14" width="60" height="22" rx="3" fill="#F8F0DC" stroke="'+ROOF2+'" stroke-width="2"/><text y="2" font-size="11" font-weight="700" fill="#6C2024" text-anchor="middle">Name</text><path d="M-20 8V18M20 8V18" stroke="'+ROOF2+'" stroke-width="3"/></g>';
+  if(s.k==='kuwa')return t+kuwa(0,18,.55,{jars:1})+'</g>';
+  if(s.k==='look')return t+person(-12,18,.62,'#4E9A5A')+person(12,18,.62,'#E07030',{dir:-1})+'</g>';
+  var h='';for(var k=0;k<8;k++){var a=k/8*Math.PI*2;h+='<circle cx="'+f1(Math.cos(a)*26)+'" cy="'+f1(Math.sin(a)*12)+'" r="5" fill="#FBFBF6" stroke="#B8B4A8" stroke-width="1"/>'}
+  return t+'<ellipse rx="30" ry="15" fill="none" stroke="#C8B890" stroke-width="2" stroke-dasharray="3 3"/>'+h+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 田和竹林
+  [[-220,-120],[-220,200],[860,-120],[860,200],[860,520],[-220,520]].forEach(function(p){h+='<rect x="'+p[0]+'" y="'+p[1]+'" width="260" height="280" rx="8" fill="#D2DCA8" stroke="#E6E2C8" stroke-width="10"/>'});
+  // Village（South）
+  h+='<rect x="120" y="530" width="560" height="150" rx="14" fill="#EAD9B8"/>';
+  [[170,600],[330,620],[420,580],[520,610],[620,590],[200,650],[560,660]].forEach(function(p,k){h+=house(p[0],p[1],.9,k%2?'#B8603E':'#C87850')});
+  // 往北的Path and Out front的Plaza
+  h+='<path d="M410 560Q380 480 410 430Q440 380 420 330" stroke="'+PATH+'" stroke-width="26" fill="none" stroke-linecap="round"/>';
+  h+='<ellipse cx="420" cy="320" rx="150" ry="70" fill="'+PATH+'"/>';
+  [[300,420],[530,430],[250,330],[600,230],[260,140],[590,120]].forEach(function(p){h+=bamboo(p[0],p[1],.8)});
+  h+='<g id="deco"></g>';
+  // 路線
+  h+='<path d="M250 575Q330 520 410 470Q450 370 430 262Q420 205 430 150Q540 240 590 330Q500 375 420 375" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+(bg||LAND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Toushe Ritual House',660,186,24,'#6C2024');
+  h+=T('Danei · Toushe',660,206,14,'#8A7A70');
+  h+=T('Village',560,710,16,'#6C2024');
+  h+='<g transform="translate(160 140)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',260,715,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+38)+'" cy="'+(s.y-38)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+38)+'" y="'+(s.y-33.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var p='',q='';
+  // Daily：Path上走著的人
+  q+=person(395,520,.7,'#3E7EA8',{hair:'gray'})+person(420,512,.55,'#E0A030');
+  // Rite：天黑 and 圓月 and 穿白衣的族人手牽手圍成圈
+  p+='<rect x="-400" y="-300" width="1600" height="1200" fill="'+NIGHT+'" opacity=".55"/>'+moon(160,20,26,1);
+  var R=[];for(var k=0;k<16;k++){var a=k/16*Math.PI*2;R.push([420+Math.cos(a)*110,330+Math.sin(a)*46])}
+  R.sort(function(a,b){return a[1]-b[1]}).forEach(function(r){p+=person(r[0],r[1],.62,'#fff',{white:1,hair:'#2A2020'})});
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'<text x="210" y="420" font-size="15" fill="#FFF4C8" text-anchor="middle" stroke="'+NIGHT+'" stroke-width="4" paint-order="stroke">Festival · Holding hands in white</text></g><g id="now">'+q+'<text x="210" y="420" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">A quiet ritual house</text></g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[100,70,660,660],kick:'Festival Mission',h:'Toushe Ritual House',
+   html:'<p>In <b>Toushe</b>, a village in <b>Danei</b>, the <b>Siraya people</b> gather at a <b>ritual house</b> north of the village. Here they honor their <b>ancestral spirits</b>. The spirit they call <b>Taizu</b> is also known as <b>Alizu</b>.</p><p>The <b>Night Festival</b> takes place here each year on the <b>14th and 15th days of the 10th lunar month</b>.</p><p class="task">Meet a grandmother and her granddaughter from Toushe. Visit the ritual house with them, then quietly watch the festival. Earn a stamp for every level you finish!</p>',
+   after:'<p class="note">Switch between <b>Daily</b> and <b>Rite</b> at the top right of the map.<br>Keep your voice down. Follow the community’s directions, leave the offerings untouched and ask before taking photos.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Grandma’s house',h:'Find the Night Festival on the calendar',
+   html:'<p>Grandma says, “The <b>Night Festival</b> is on days 14 and 15 of month 10 on the <b>lunar calendar</b>. The 15th is the big day.”</p><p>The lunar calendar follows the moon. On our usual calendar, the festival falls on different days each year, between <b>November and early December</b>.</p><p class="note">Before you go, check the dates for <b>this year</b> in a farmers’ almanac or ask someone in Toushe.<br>For grown-ups: Wikipedia’s entry on Toushe Ritual House describes the two days and the importance of the 15th. Taiwan’s representative office in Japan lists Nov. 25–26 for 2015 in its photo album. The calendar dates here are just examples.</p>',
+   task:'Large numbers are <b>calendar dates</b>. The small ones are <b>lunar dates</b>. Tap the two squares with <b>\u5341\u56db (14)</b> and <b>\u5341\u4e94 (15)</b> in small print.',game:'cal',stamp:['moon','Dates found'],
+   win:'You found both years! The dates moved, but the lunar dates were always the 14th and 15th of month 10.',
+   why:['Why is the 15th the big day?','One story says the 15th of lunar month 10 is <b>Alizu</b>’s birthday. That’s why it’s the main day of the festival. The moon is full around the 15th, too.'],
+   q:{t:'What should you do before visiting Toushe for the Night Festival?',o:['Just go. It’s the same date every year.','Check this year’s dates for lunar month 10, days 14 and 15.'],a:1,hint:'Did the two calendars show the same dates both years?',
+      e:'Right! The lunar dates fall on different calendar days each year, so check first.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Path',h:'Where is the ritual house?',
+   html:'<p>Grandma takes her granddaughter’s hand and walks north from the village. The <b>ritual house</b> is a short walk along a path <b>north</b> of the village, away from the center.</p><p>People say the <b>ancestral spirits</b> like <b>quiet</b> places away from noisy voices. That’s why the ritual house stands a little way from the homes.</p><p class="note">Speak softly on the way there.<br>For grown-ups: Spectral Codex places the ritual house a few hundred meters north of the village and recounts the belief that the spirits prefer quiet. The sound circles are part of the game.</p>',
+   task:'Sound spreads from the village in circles. Guess where the <b>ritual house</b> stands. Drag it <b>beside the path</b>, where you <b>can’t hear the village noise</b>.',game:'place',stamp:['path','House found'],
+   win:'You guessed it! The ritual house is a short walk along the path north of the village.',
+   why:['Why is the ritual house a little way from the village?','A story passed down through the years says the spirits like <b>peace and quiet</b>. The ritual house was built away from the sound of people talking.'],
+   q:{t:'Which side of the village is Toushe Ritual House on?',o:['North','South','In the middle'],a:0,hint:'Which way did you walk? Find north on the map.',
+      e:'Right! It’s <b>north</b> of the village.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Ritual house entrance',h:'Why register as a temple?',
+   html:'<p>At the entrance, Grandma says the official name is <b>Taishang Longtou Zhongyi Temple</b>. Wait, isn’t this <b>Toushe Ritual House</b>?</p><p>In <b>1983</b>, people rebuilt it to look like <b>Sun Yat-sen Memorial Hall</b> in Taipei. They had to file for <b>registration</b> with the government. But there was no box for “ritual house.”</p><p class="note">Keep your voice down so you won’t disturb anyone.<br>For grown-ups: Wikipedia’s entry on Toushe Ritual House and Spectral Codex explain how the hall inspired the 1983 design and why the house had to register as a temple. Wikipedia says the committee visited the hall. The form here is imaginary. See what sign hangs at the entrance today when you visit.</p>',
+   task:'First, drag the <b>Toushe Ritual House</b> card to the <b>Name</b> box. Will it fit?',game:'form',stamp:['sign','Name registered'],
+   win:'Registered! The official name is Taishang Longtou Zhongyi Temple.',
+   why:['Why register the ritual house as a temple?','The rules didn’t list “ritual house,” so the name had to end in <b>Temple</b>. The official name is <b>Taishang Longtou Zhongyi Temple</b>. Many people still call it Toushe Ritual House.'],
+   q:{t:'Which building inspired the ritual house rebuilt in 1983?',o:['Sun Yat-sen Memorial Hall in Taipei','Anping Fort','Chihkan Tower'],a:0,hint:'Look at the second paragraph on the card.',
+      e:'Right! It was <b>Sun Yat-sen Memorial Hall</b> in Taipei.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Outside the ritual house',h:'See the jugs and jars from outside',
+   html:'<p>Look inside. Can you spot a <b>jug</b> and a <b>jar</b>? The <b>Siraya people</b> believe that <b>Taizu</b>, the spirit they honor, lives in these vessels.</p><p>Grandma says, “These are precious. <b>Look with your eyes</b> and keep your hands to yourself.”</p><p class="note">Leave everything untouched. Ask the community before going closer or taking photos.<br>For grown-ups: The photo album from Taiwan’s representative office in Japan describes Taizu dwelling in the vessels and an incense burner outside. Wikipedia mentions sacred jugs on the main altar. The vessels, pillars and layout are illustrative. Ask about access before going.</p>',
+   task:'Can’t see past the pillars? Drag <b>your figure</b> at the bottom <b>left or right</b>. Tap each jug or jar you see to remember it. Find all 3.',game:'peek',stamp:['jar','Jugs and jars'],
+   win:'You spotted all 3 without touching a single one!',
+   why:['Why are there jugs and jars in the ritual house?','The Siraya say <b>Taizu</b>, also called Alizu, lives in these jugs and jars. The vessels are precious, so look without touching.'],
+   q:{t:'Where is Taizu said to live inside the ritual house?',o:['On the roof','Inside jugs and jars','In a big tree'],a:1,hint:'What did you just spot?',
+      e:'Right! Taizu is said to live in the <b>jugs</b> and <b>jars</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Edge of the plaza',h:'Who forgot the rules?',
+   html:'<p>It’s almost dark. The <b>Night Festival</b> is about to start. Grandma leads you to the edge of the plaza and stops.</p><p>“This is a special night when the community honors its ancestors. We’re guests here.” Many visitors have gathered. Some know what to do. Others have made a mistake.</p><p class="note">For grown-ups: Follow the community’s directions. Leave the offerings and altar untouched. Ask before taking photos, keep quiet at the ritual house and stay outside the dance circle. On the day, ask where visitors may stand and if photos are allowed. The people and altar are examples.</p>',
+   task:'Look at each pair. One visitor is following a rule and one has forgotten it. Tap the <b>4 who made a mistake</b> to help them.',game:'spot',stamp:['eye','Rules learned'],
+   win:'All 4 fixed their mistakes. Now everyone can wait quietly for the festival.',
+   why:['Why are there rules for visitors?','The community is honoring its ancestors. As guests, we follow directions, leave offerings alone, ask before taking photos, speak softly and stay outside the circle. That way we won’t get in the way.']},
+  {cam:[0,0,300,225],kick:'Level 6 · Night Festival',h:'Watch quietly outside the circle',era:'past',
+   html:'<p>The moon is round and bright. Dressed in <b>white</b>, people join hands and dance in front of the ritual house to honor their ancestors. One account says they form a big circle.</p><p>A few visitors have wandered too close.</p><p class="note">Follow directions, stay outside the circle, leave offerings alone and ask before taking photos.<br>For grown-ups: Wikipedia describes white clothing, joined hands, dancing and singing. Spectral Codex also describes the dance to honor the ancestors. An album by Taiwan’s representative office in Japan shows a circle. Only one source each mentions singing or a circle. The line, tall adults and viewing spots are game features. Follow local guidance on where to stand.</p>',
+   task:'Drag the 3 visitors across the <b>white line</b> to <b>open spots</b> outside where they <b>can see</b> the dance. Look for gray dotted circles. Tall adults block some views.',game:'line',stamp:['circle','Quiet watching'],
+   win:'Now everyone can see from outside the line. Let’s quietly watch the dancers hold hands.',
+   why:['Why do people join hands and dance?','They wear <b>white</b> and dance hand in hand to honor their ancestral spirit <b>Taizu</b>. We show respect by giving them room and watching quietly from outside.'],
+   q:{t:'What color do the dancers wear at the Night Festival?',o:['Red','White','Black'],a:1,hint:'Look at the dancers in the circle.',
+      e:'Right! They dress in <b>white</b>.'}},
+  {cam:[100,70,660,660],kick:'Mission complete',h:'Toushe Ritual House',
+   html:'<p>You found lunar dates 10/14 and 10/15 and located the ritual house north of the village. You learned why it has a temple name and spotted jugs and jars from outside. You helped visitors follow the rules and found a quiet spot outside the circle to watch the Night Festival. Before you visit <b>Toushe</b> in <b>Danei</b>, check this year’s dates and ask how to watch respectfully.</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6EEF0',W_LAND='#F4EEDC',W_NIGHT='#3E4868';
+var WORDS={
+  'Toushe':['A village in Tainan’s Danei District, home to Toushe Ritual House.',house(-30,20,1)+house(10,24,.9,'#B8603E')+bamboo(40,24,.5),W_LAND],
+  'Danei':['A district in Tainan. The village is in Toushe Borough, Danei District.',house(-20,20,1)+bamboo(24,22,.6),W_LAND],
+  'Siraya people':['An Indigenous people of the Tainan area. Toushe Ritual House belongs to their community.',person(-16,30,1.2,'#fff',{white:1})+person(16,30,1.2,'#fff',{white:1,dir:-1,hair:'gray'}),W_LAND],
+  'ancestral spirits':['Spirits of ancestors whom the community honors.',moon(34,-28,10,1)+'<circle cx="0" cy="6" r="40" fill="#FFF4C8" opacity=".35"/>'+person(-16,34,1.1,'#fff',{white:1,hair:'gray'})+person(16,34,1.1,'#fff',{white:1,dir:-1}),W_NIGHT],
+  'ritual house':['A place where the Siraya honor their ancestors. The one in Toushe is north of the village.',kuwa(0,40,.6),W_SKY],
+  'Taizu':['An ancestral spirit honored by the Siraya. Also called Alizu, Taizu is said to live in the jugs and jars in the ritual house.',jar(-20,24,.8,'jug')+jar(20,24,.9,'jar'),W_LAND],
+  'Alizu':['Another name for Taizu, a spirit the Siraya honor. One story says Alizu’s birthday is the 15th of lunar month 10.',jar(0,26,1,'jug'),W_LAND],
+  'lunar calendar':['A calendar that follows the changing shape of the moon. The moon is full around the 15th.',moon(0,0,30,1),W_NIGHT],
+  'Night Festival':['A nighttime celebration honoring ancestral spirits. In Toushe it falls on days 14 and 15 of lunar month 10.',moon(30,-26,12,1)+person(-24,30,1,'#fff',{white:1})+person(0,30,1,'#fff',{white:1})+person(24,30,1,'#fff',{white:1}),W_NIGHT],
+  'Taishang Longtou Zhongyi Temple':['The official name of Toushe Ritual House. It had to use a temple name because “ritual house” wasn’t on the government’s list.','<rect x="-52" y="-16" width="104" height="32" rx="4" fill="#F8F0DC" stroke="'+ROOF2+'" stroke-width="2.4"/><text y="6" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">\u592a\u4e0a\u9f8d\u982d\u5fe0\u7fa9\u5edf</text>',W_LAND],
+  'Sun Yat-sen Memorial Hall':['A large building in Taipei that inspired the look of Toushe Ritual House when it was rebuilt in 1983.','<rect x="-50" y="-4" width="100" height="26" fill="#F2EADA" stroke="#C8B890"/><path d="M-60 -2Q-40 -6 -30 -22Q0 -34 30 -22Q40 -6 60 -2Q0 -10 -60 -2Z" fill="#E0A040" stroke="#B8822E" stroke-width="1.4"/>'+[-36,-18,0,18,36].map(function(x){return '<rect x="'+(x-3)+'" y="-4" width="6" height="26" fill="#D8D0C0"/>'}).join(''),W_SKY],
+  'registration':['Giving a name and details to the government to put on an official list.','<rect x="-30" y="-36" width="60" height="72" rx="4" fill="#fff" stroke="#8A7A70" stroke-width="2"/><path d="M-20 -20H20M-20 -6H20M-20 8H10" stroke="#B8A898" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="22" r="9" fill="none" stroke="#DB2E27" stroke-width="2.4"/>',W_LAND],
+  'jug':['A round vessel with a small opening. You can see both jugs and jars in the ritual house.',jar(0,30,1.2,'jug'),W_LAND],
+  'jar':['A short, wide clay pot with a larger opening. Both jugs and jars stand in the ritual house.',jar(0,26,1.3,'jar'),W_LAND]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Toushe Ritual House (Taishang Longtou Zhongyi Temple)","Toushe Kuwa, Danei"]],"4":[["Taishang Longtou Zhongyi Temple","Taishang Longtou Zhongyi Temple, Danei"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+// 點到線段的距離
+function segD(p,a,b){var dx=b.x-a.x,dy=b.y-a.y,t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy),0,1);return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)}
+var LEARN='';  // 延伸閱讀頁
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var KEY='tainan-toushe';
+var NOTE='For grown-ups: The Siraya ritual house in Toushe, Danei District, is registered as Taishang Longtou Zhongyi Temple. Check visiting and photography rules. The Night Festival falls on days 14 and 15 of the tenth lunar month. Check the dates each year, usually in November or early December. Follow the community’s guidance, leave offerings alone, ask before taking photos and stay outside the dance circle.<br>Sources: Wikipedia on Toushe, Spectral Codex’s Danei Toushe Kuwa and the photo archive of Taiwan’s representative office in Japan cover the 1983 rebuilding, registration, rites and vessels. Alizu’s birthday on the 15th, singing and the circle dance each have one source. The calendar, sound rings, form, objects, people and white line are illustrations. Please look to the Toushe community for details of the rites. The map is not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var art=kuwa(160,164,1.1,{jars:1})+bamboo(30,166,.9)+bamboo(292,166,.8)+person(262,168,.8,'#3E7EA8',{hair:'gray',dir:-1})+person(242,168,.6,'#E0A030',{dir:-1});
+    setScene(idCard('Toushe Ritual House','A Siraya meeting place in Danei',art,[['Jars',70,96,124,140],['Ritual house',246,62,206,84]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：看雙排月曆（大字dates and 小字lunar calendar），點出lunar calendar104 and 105；換一年再找一次，dates的日子不一樣 */
+  cal:function(area,i,l){
+    var NUM=['\u4e00','\u4e8c','\u4e09','\u56db','\u4e94','\u516d','\u4e03','\u516b','\u4e5d','\u5341'];
+    function ln(n){return n<=10?'\u521d'+NUM[n-1]:n<20?'\u5341'+NUM[n-11]:n===20?'\u4e8c\u5341':n<30?'\u5eff'+NUM[n-21]:'\u4e09\u5341'}
+    // 兩年（示意）：第一格的dates and lunar calendar
+    var Y=[{t:'Year A',m:'Nov–Dec',g:12,gm:30,l0:1},{t:'Year B',m:'Nov–Dec',g:24,gm:30,l0:4}],yr=0,got={},done=false,X0=20,Y0=52,CW=40,CH=40;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F6F0E2"><rect x="-400" y="176" width="1200" height="40" fill="#E8DCC0"/><g id="cg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cg=svg.querySelector('#cg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function day(k){var y=Y[yr],d=y.g+k;return d>y.gm?d-y.gm:d}
+    function lun(k){return Y[yr].l0+k}
+    function draw(){var y=Y[yr],h='<rect x="12" y="8" width="296" height="164" rx="8" fill="#fff" stroke="#C8B890" stroke-width="1.6"/>'+
+        '<text x="160" y="30" font-size="15" font-weight="900" fill="#2A2020" text-anchor="middle">'+y.t+'　dates '+y.m+'</text><text x="160" y="46" font-size="13" fill="#8A7A70" text-anchor="middle">Small print: lunar month 10</text>';
+      for(var k=0;k<21;k++){var cx=X0+(k%7)*CW,cy=Y0+Math.floor(k/7)*CH,d=day(k),n=lun(k),on=got[n];
+        h+='<rect x="'+(cx+2)+'" y="'+(cy+2)+'" width="'+(CW-4)+'" height="'+(CH-4)+'" rx="5" fill="'+(on?'#FBE4E0':'#F8F4EA')+'" stroke="'+(on?'#DB2E27':'#E2D8C4')+'" stroke-width="'+(on?2.4:1)+'"/>'+
+          '<text x="'+(cx+CW/2)+'" y="'+(cy+20)+'" font-size="16" font-weight="700" fill="#2A2020" text-anchor="middle">'+(d===1?'12/1':d)+'</text>'+
+          '<text x="'+(cx+CW/2)+'" y="'+(cy+35)+'" font-size="13" fill="'+(on?'#DB2E27':'#6C5A4A')+'" font-weight="'+(on?700:400)+'" text-anchor="middle">'+ln(n)+'</text>'}
+      cg.innerHTML=h;bar.style.width=(done?100:(yr*2+Object.keys(got).length)/4*90)+'%'}
+    draw();
+    function pickK(k){if(done)return;var n=lun(k),d=day(k);
+      if(n===14||n===15){if(got[n]){say(msg,'Already circled! Find the other day.');return}got[n]=1;draw();
+        if(got[14]&&got[15]){
+          if(yr===0){say(msg,'Found them! This year it’s Nov '+day(14-Y[0].l0)+' and '+day(15-Y[0].l0)+'. Now try <b>another year</b>…');wait(function(){yr=1;got={};draw();say(msg,'The dates have shifted! Look again for lunar days <b>\u5341\u56db (14)</b> and <b>\u5341\u4e94 (15)</b>.')},1500)}
+          else{done=true;draw();lvDone(area,i,l,msg,'Found them! This year it’s Dec '+day(14-Y[1].l0)+' and '+day(15-Y[1].l0)+'. The dates have changed.')}}
+        else say(msg,'Lunar day '+ln(n)+' circled. Find the other day!');return}
+      if(d===14||d===15){say(msg,'That’s the <b>calendar date</b> '+d+'. Look for the <b>lunar date</b> in small print below.',1);return}
+      say(msg,'This is lunar day '+ln(n)+'. Find the small <b>\u5341\u56db (14)</b> and <b>\u5341\u4e94 (15)</b>.',1)}
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      var c=Math.floor((p.x-X0)/CW),r=Math.floor((p.y-Y0)/CH);
+      if(c<0||c>6||r<0||r>2){say(msg,'Tap a <b>calendar square</b>.',1);return}pickK(r*7+c)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to circle the 14th and 15th on the lunar calendar.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();pickK((got[14]?15:14)-Y[yr].l0)}});
+    later(function(){if(!done&&!Object.keys(got).length&&!yr)say(msg,'Find \u5341\u56db (14) in the <b>small print</b> at the bottom of a square.')},7000);
+  },
+
+  /* 第 2 關：Village的聲音一圈一圈傳出去，把ritual house拖到Path旁邊 and 聽不到吵鬧聲的地方（猜ritual house在哪） */
+  place:function(area,i,l){
+    var V={x:160,y:184},R=100,PP=[{x:160,y:172},{x:140,y:136},{x:172,y:100},{x:150,y:64},{x:164,y:24}],K0={x:268,y:112},kx=K0.x,ky=K0.y,hold=false,done=false,tm=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#DCE6C0"><rect x="-400" y="176" width="1200" height="40" fill="#EAD9B8"/>'+
+      '<path d="M'+PP.map(function(p){return p.x+' '+p.y}).join('L')+'" stroke="'+PATH+'" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+
+      bamboo(96,128,.55)+bamboo(222,150,.5)+bamboo(98,62,.5)+bamboo(222,86,.55)+bamboo(214,36,.45)+
+      house(122,186,.8)+house(200,186,.8,'#B8603E')+house(160,192,.8,'#C87850')+
+      '<text x="160" y="168" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EAD9B8" stroke-width="3" paint-order="stroke">Village</text>'+
+      '<g transform="translate(270 40)"><circle r="14" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -10L4.5 4L0 1L-4.5 4Z" fill="#DB2E27"/><text y="11" font-size="8" fill="#5A4E48" text-anchor="middle">N</text></g>'+
+      '<g id="rg"></g><g id="kg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rg=svg.querySelector('#rg'),kg=svg.querySelector('#kg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function onPath(p){var m=99;for(var k=1;k<PP.length;k++)m=Math.min(m,segD(p,PP[k-1],PP[k]));return m}
+    function draw(){var h='';
+      if(!done)for(var k=0;k<3;k++){var r=((tm*28+k*34)%R)+4;h+='<circle cx="'+V.x+'" cy="'+V.y+'" r="'+f1(r)+'" fill="none" stroke="#DB2E27" stroke-width="2" opacity="'+f1(.7*(1-r/R))+'"/>'}
+      h+='<circle cx="'+V.x+'" cy="'+V.y+'" r="'+R+'" fill="none" stroke="#DB2E27" stroke-width="1.2" stroke-dasharray="3 5" opacity=".45"/>';
+      rg.innerHTML=h;
+      kg.innerHTML=kuwa(kx,ky+10,.3)+(done?'<text x="'+(kx+34)+'" y="'+(ky+6)+'" font-size="14" font-weight="700" fill="#6C2024" text-anchor="start" stroke="#DCE6C0" stroke-width="3" paint-order="stroke">House</text>':'')+
+        (!hold&&!done?'<circle cx="'+kx+'" cy="'+ky+'" r="28" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/>':'');
+      bar.style.width=(done?100:0)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;tm+=dt;draw()});
+    function drop(){var p={x:kx,y:ky+4},op=onPath(p),dv=dist(p,V);
+      if(op>=24){kx=K0.x;ky=K0.y;say(msg,'It should be <b>by the path</b> so people can get there. Put it on the path.',1);return}
+      if(dv<R+6){kx=K0.x;ky=K0.y;say(msg,'Still noisy inside the red circle! Go farther <b>north</b>.',1);return}
+      done=true;draw();lvDone(area,i,l,msg,'Quiet and right by the path!')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,{x:kx,y:ky})<32){hold=true;kx=p.x;ky=p.y-20;draw()}else say(msg,'Drag the <b>ritual house</b> in the red circle onto the path.',1);return}
+      if(t==='move'&&hold){kx=clamp(p.x,20,300);ky=clamp(p.y-20,14,176);draw();return}
+      if(t==='up'&&hold){hold=false;drop();draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to place the shrine north of the path.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();kx=158;ky=40;drop();draw()}});
+    later(function(){if(!done&&!hold)say(msg,'The red circle shows village sounds. Move the <b>ritual house</b> to the path <b>outside</b> it.')},7000);
+  },
+
+  /* 第 3 關：把「Toushe Ritual House」字卡拖進registration表的名稱格子（放不進去），再把「Taishang Longtou Zhongyi Temple」拖進去 */
+  form:function(area,i,l){
+    var C=[{t:'\u982d\u793e\u516c\u5ee8',hx:160,hy:152,w:104,ok:false,show:true},{t:'\u592a\u4e0a\u9f8d\u982d\u5fe0\u7fa9\u5edf',hx:224,hy:152,w:132,ok:true,show:false}],BL={x:110,y:52,w:160,h:30},hold=null,done=false,tried=0;
+    C.forEach(function(c){c.x=c.hx;c.y=c.hy});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEE6D2"><rect x="-400" y="178" width="1200" height="40" fill="#D8C8A8"/>'+
+      '<rect x="30" y="10" width="260" height="114" rx="6" fill="#fff" stroke="#B8A898" stroke-width="1.6"/>'+
+      '<text x="160" y="34" font-size="15" font-weight="900" fill="#2A2020" text-anchor="middle">Registration</text>'+
+      '<text x="56" y="73" font-size="15" font-weight="700" fill="#5A4A3A">Name</text>'+
+      '<text x="160" y="104" font-size="13" fill="#8A7A70" text-anchor="middle">End with \u5edf (temple)</text>'+
+      '<g id="fg"></g><g id="cd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fg=svg.querySelector('#fg'),cd=svg.querySelector('#cd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function card(c,hi){return '<rect x="'+f1(c.x-c.w/2)+'" y="'+f1(c.y-17)+'" width="'+c.w+'" height="34" rx="6" fill="#F8F0DC" stroke="'+(hi?'#DB2E27':'#8A6A3A')+'" stroke-width="'+(hi?2.4:1.6)+'"'+(hi?' stroke-dasharray="4 3"':'')+'/><text x="'+f1(c.x)+'" y="'+f1(c.y+5)+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle">'+c.t+'</text>'}
+    function draw(){var filled=done;
+      fg.innerHTML='<rect x="'+BL.x+'" y="'+BL.y+'" width="'+BL.w+'" height="'+BL.h+'" rx="4" fill="'+(filled?'#FBF4E4':'#F8F4EA')+'" stroke="#C8B890" stroke-width="1.4" stroke-dasharray="'+(filled?'0':'4 3')+'"/>'+
+        (filled?'<text x="'+(BL.x+BL.w/2)+'" y="'+(BL.y+21)+'" font-size="15" font-weight="700" fill="#2A2020" text-anchor="middle">\u592a\u4e0a\u9f8d\u982d\u5fe0\u7fa9\u5edf</text><g transform="translate(258 104) rotate(-12)"><circle r="15" fill="none" stroke="#DB2E27" stroke-width="2.4"/><text y="5" font-size="13" font-weight="900" fill="#DB2E27" text-anchor="middle">OK</text></g>':'');
+      cd.innerHTML=C.map(function(c){return c.show&&!(done&&c.ok)?card(c,!hold&&!done&&(c.ok?tried:!tried)):''}).join('');
+      bar.style.width=(done?100:tried?45:0)+'%'}
+    draw();
+    function home(c){c.x=c.hx;c.y=c.hy}
+    function drop(c){var inB=c.x>BL.x-10&&c.x<BL.x+BL.w+10&&c.y>BL.y-16&&c.y<BL.y+BL.h+16;
+      if(!inB){home(c);say(msg,'Drag the card to the <b>Name</b> field.',1);return}
+      if(!c.ok){home(c);
+        if(!tried){tried=1;C[0].hx=78;C[0].hy=152;home(C[0]);C[1].show=true;say(msg,'It won’t fit! The name must end in <b>\u5edf (temple)</b>. “Ritual house” isn’t an option. Grandma has another card…')}
+        else say(msg,'“Ritual house” still won’t fit the rules. Try the other card.',1);return}
+      done=true;draw();lvDone(area,i,l,msg,'It fits! The ritual house is registered as <b>Taishang Longtou Zhongyi Temple</b>.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var b=null,bd=99;C.forEach(function(c){if(!c.show)return;var dx=Math.abs(p.x-c.x),dy=Math.abs(p.y-c.y);if(dx<c.w/2+8&&dy<26&&dx<bd){bd=dx;b=c}});
+        if(!b){say(msg,'Drag the <b>card</b> to the Name field.',1);return}hold=b;b.x=p.x;b.y=p.y-20;draw();return}
+      if(t==='move'&&hold){hold.x=p.x;hold.y=p.y-20;draw();return}
+      if(t==='up'&&hold){var c=hold;hold=null;drop(c);draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to fill in the name on the form.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var c=tried?C[1]:C[0];c.x=BL.x+BL.w/2;c.y=BL.y+15;drop(c);draw()}});
+    later(function(){if(!done&&!tried)say(msg,'Drag the <b>\u982d\u793e\u516c\u5ee8</b> (Toushe Ritual House) card into the Name field.')},7000);
+  },
+
+  /* 第 4 關：柱子擋住後面的Jars；站在線外左右移動換角度，看到了再點（只用眼睛看，不碰） */
+  peek:function(area,i,l){
+    var IT=[{b:100,k:'jug'},{b:160,k:'jar'},{b:220,k:'jug'}],PB=[100,160,220],vx=160,hold=false,done=false,n=0,PW=14;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#6A5444"><rect x="-400" y="-40" width="1200" height="160" fill="#7A6250"/>'+
+      '<rect x="-400" y="120" width="1200" height="14" fill="#9A7A5A"/><rect x="-400" y="134" width="1200" height="80" fill="#C8B890"/>'+
+      '<path d="M-400 168H720" stroke="#fff" stroke-width="2.4" stroke-dasharray="8 6"/><text x="160" y="150" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle">Watch from outside the line</text>'+
+      '<g id="ig"></g><g id="pg"></g><g id="vg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ig=svg.querySelector('#ig'),pg=svg.querySelector('#pg'),vg=svg.querySelector('#vg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function ix(t){return t.b-.15*(vx-160)}
+    function px(b){return b-.6*(vx-160)}
+    function seen(t){var x=ix(t);return PB.every(function(b){return Math.abs(x-px(b))>PW+7})}
+    function draw(){
+      ig.innerHTML=IT.map(function(t){return jar(ix(t),120,t.k==='jar'?.95:.85,t.k)}).join('');
+      pg.innerHTML=PB.map(function(b){var x=px(b);return '<rect x="'+f1(x-PW)+'" y="-40" width="'+(PW*2)+'" height="174" fill="'+POST+'" stroke="'+POST2+'" stroke-width="1.6"/><path d="M'+f1(x-PW)+' 40H'+f1(x+PW)+'M'+f1(x-PW)+' 90H'+f1(x+PW)+'" stroke="'+POST2+'" stroke-width="2"/>'}).join('')+
+        IT.map(function(t){return t.got?'<g transform="translate('+f1(ix(t))+' 66)"><circle r="12" fill="#FFF4C8" stroke="'+GOLD+'" stroke-width="2"/><path d="M-6 0Q0 -7 6 0Q0 7 -6 0Z" fill="none" stroke="#6C2024" stroke-width="1.6"/><circle r="2" fill="#6C2024"/></g>':''}).join('');
+      vg.innerHTML=back(vx,190,.8,'#DB2E27')+(!hold&&!done?'<circle cx="'+f1(vx)+'" cy="166" r="24" fill="none" stroke="#FFF8EC" stroke-width="2.2" stroke-dasharray="4 3"/>':'')+
+        (!done?'<path d="M'+f1(vx-34)+' 172l-8 -6v12zM'+f1(vx+34)+' 172l8 -6v12z" fill="#FFF8EC"/>':'');
+      bar.style.width=(done?100:n/3*90)+'%'}
+    draw();
+    function look(t){if(t.got){say(msg,'You’ve spotted this one already.');return}
+      if(!seen(t)){say(msg,'A pillar blocks the view. Drag <b>your figure</b> sideways to look around it.',1);return}
+      t.got=1;n++;draw();
+      if(n>=3){done=true;draw();lvDone(area,i,l,msg,'Two <b>jugs</b> and one <b>jar</b>! You spotted them all.');return}
+      say(msg,'You spotted a '+t.k+'. Still hidden behind the pillars: '+(3-n)+' more.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(p.y>140){if(Math.abs(p.x-vx)<46){hold=true;return}say(msg,'Move <b>your figure</b> in the dotted circle left or right.',1);return}
+        var b=null,bd=30;IT.forEach(function(q){var d=dist(p,{x:ix(q),y:100});if(d<bd){bd=d;b=q}});
+        if(b)look(b);else say(msg,'Tap a <b>jug</b> or <b>jar</b> behind the pillars. Move sideways to see better.',1);return}
+      if(t==='move'&&hold){vx=clamp(p.x,75,245);draw();return}
+      if(t==='up')hold=false});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Use Left and Right to look around. Press Enter to record what you see.');
+    svg.addEventListener('keydown',function(e){if(done)return;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();vx=clamp(vx+(e.key==='ArrowLeft'?-20:20),75,245);draw()}
+      else if(e.key==='Enter'||e.key===' '){e.preventDefault();var q=IT.filter(function(x){return !x.got&&seen(x)})[0];if(q)look(q);else say(msg,'The pillars block your view. Move with Left and Right first.',1)}});
+    later(function(){if(!done&&!n)say(msg,'Drag <b>your figure</b> in red left or right to see behind the pillars.')},6000);
+  },
+
+  /* 第 5 關：Night Festival前的Plaza，每一種事都有人做對 and 有人做錯；點做錯的人，他就改過來（Rules learned） */
+  spot:function(area,i,l){
+    // 會動手的人：act 是現在的樣子，ok 是改過來的樣子
+    var G=[{x:44,y:130,s:.7,c:'#6A8AB8',d:1,act:'look'},
+      {x:98,y:130,s:.7,c:'#C88A3A',d:-1,act:'reach',ok:'look',no:'The <b>offerings</b> are for the ancestors. Look without touching. He pulled his hand back.'},
+      {x:206,y:128,s:.7,c:'#8A6AA8',d:1,act:'wait'},
+      {x:290,y:100,s:.66,c:'#4E9A8A',d:1,act:'sneak',ok:'wait',no:'When the community asks you to wait, listen. He came back.',ox:262,oy:132},
+      {x:52,y:178,s:.75,c:'#5A9A4A',d:1,act:'snap',ok:'down',no:'Ask before taking photos. If they say no, put your camera away. He lowered it to ask.'},
+      {x:104,y:178,s:.75,c:'#D86A5A',d:1,act:'ask'},
+      {x:222,y:178,s:.75,c:'#E0A030',d:-1,act:'run',ok:'quiet',no:'Stay <b>quiet</b> at the ritual house. No running or shouting. He settled down.'},
+      {x:276,y:178,s:.75,c:'#7A9AC8',d:-1,act:'quiet'}];
+    var GOOD={look:'This visitor looks at the offerings without touching. ',wait:'This visitor stopped to wait as asked. ',ask:'This visitor asks, “May I take a photo?” ',quiet:'This visitor waits quietly. '};
+    var NPC=[{x:236,y:124,t:'A local resident is asking everyone to wait. '},{x:140,y:110,t:'A local resident is getting the festival ready. '},{x:180,y:110,t:'A local resident is getting the festival ready. '}];
+    var n=0,done=false;
+    G.forEach(function(g){g.bad=!!g.ok});
+    function bub(x,y,t,w){return '<g><rect x="'+f1(x-w/2)+'" y="'+f1(y-12)+'" width="'+w+'" height="22" rx="11" fill="#fff" stroke="#8A7A70" stroke-width="1.2"/><text x="'+f1(x)+'" y="'+f1(y+4)+'" font-size="13" font-weight="700" fill="#5A4A3A" text-anchor="middle">'+t+'</text></g>'}
+    // 一個人（act 決定手和姿勢），x,y 是腳
+    function fig(g){var a=g.act,sc=g.s,d=g.d,h='';
+      var tr='translate('+f1(g.x)+' '+f1(g.y)+') scale('+f1(d*sc)+' '+f1(sc)+')';
+      if(a==='sneak'||a==='run')h+='<g transform="'+tr+'"><path d="M-14 -8H-24M-14 -18H-28M-14 -28H-22" stroke="#FFF8EC" stroke-width="2.4" stroke-linecap="round"/></g>';
+      h+=person(g.x,g.y,sc,g.c,{dir:d});
+      var arm=function(x2,y2){return '<path d="M3 -27L'+x2+' '+y2+'" stroke="#E8B890" stroke-width="3.4" stroke-linecap="round"/>'};
+      var cam=function(x,y){return '<rect x="'+(x-6)+'" y="'+(y-4)+'" width="12" height="9" rx="2" fill="#3A3A44"/><circle cx="'+(x+3)+'" cy="'+y+'" r="2.2" fill="#9AB0C8"/>'};
+      var g2='';
+      if(a==='reach')g2=arm(17,-46)+'<circle cx="17" cy="-46" r="2.6" fill="#E8B890"/>';
+      if(a==='snap')g2=arm(12,-40)+cam(13,-41)+'<path d="M22 -50L28 -56M24 -42H32M22 -34L28 -28" stroke="#FFE070" stroke-width="2" stroke-linecap="round"/>';
+      if(a==='ask'||a==='down')g2=arm(10,-16)+cam(11,-16);
+      if(a==='quiet')g2=arm(5,-36);
+      if(a==='run')g2=arm(14,-34)+'<path d="M-4 0L-10 -2M4 0L10 -4" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+      if(a==='sneak')g2='<path d="M-4 0L-9 -3M4 0L9 -2" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+      if(g2)h+='<g transform="'+tr+'">'+g2+'</g>';
+      if(a==='ask')h+=bub(g.x+42,g.y-42,'Photo?',78);
+      if(a==='run')h+='<g transform="translate('+f1(g.x+24*d)+' '+f1(g.y-30)+')"><path d="M-14 -16Q-20 -8 -14 0M14 -16Q20 -8 14 0" stroke="#DB2E27" stroke-width="1.8" fill="none" stroke-linecap="round"/><text y="-3" font-size="13" font-weight="900" fill="#DB2E27" text-anchor="middle" stroke="#FFF8EC" stroke-width="3" paint-order="stroke">Wow!</text></g>';
+      if(g.fixed)h+='<g transform="translate('+f1(g.x+14)+' '+f1(g.y-38*sc-6)+')"><circle r="9" fill="#3F6B2E"/><path d="M-4 0L-1 3L4 -3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></g>';
+      return h}
+    var bg='<rect x="-400" y="-40" width="1200" height="150" fill="#E8D4C4"/><rect x="-400" y="108" width="1200" height="110" fill="'+PATH+'"/>'+
+      bamboo(20,108,.6)+bamboo(300,104,.55)+kuwa(160,96,.45)+
+      // Altar和祭品（示意）
+      '<rect x="40" y="92" width="64" height="8" rx="2" fill="#A8744A"/><path d="M46 100V114M98 100V114" stroke="#8A5A34" stroke-width="3"/>'+
+      '<ellipse cx="56" cy="90" rx="8" ry="3.5" fill="#F2E6CC" stroke="#B8A080"/><circle cx="56" cy="86" r="4" fill="#E0A040"/><ellipse cx="74" cy="90" rx="8" ry="3.5" fill="#F2E6CC" stroke="#B8A080"/><circle cx="74" cy="86" r="4" fill="#C8603E"/><ellipse cx="92" cy="90" rx="8" ry="3.5" fill="#F2E6CC" stroke="#B8A080"/><circle cx="92" cy="86" r="4" fill="#8AAA5A"/>'+
+      '<text x="72" y="76" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#E8D4C4" stroke-width="3" paint-order="stroke">Altar</text>'+
+      // 族人：準備祭典 and 請大家Wait（後面拉一條繩子）
+      person(140,110,.62,'#fff',{white:1})+person(180,110,.62,'#fff',{white:1,dir:-1})+
+      '<path d="M252 134L306 96" stroke="#C8603E" stroke-width="2" stroke-dasharray="5 3"/>';
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8D4C4">'+bg+'<g id="gg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),gg=svg.querySelector('#gg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){
+      var L=G.map(function(g){return {y:g.y,h:fig(g)}});
+      L.push({y:124,h:person(236,124,.7,'#7A6A5A',{dir:-1})+'<g transform="translate(236 124) scale(-.7 .7)"><path d="M3 -27L10 -50" stroke="#E8B890" stroke-width="3.4" stroke-linecap="round"/><circle cx="10" cy="-51" r="3" fill="#E8B890"/></g>'+bub(240,72,'Wait',82)});
+      L.sort(function(a,b){return a.y-b.y});
+      gg.innerHTML=L.map(function(q){return q.h}).join('');
+      bar.style.width=(done?100:n/4*90)+'%'}
+    draw();
+    function fix(g){g.act=g.ok;g.fixed=1;g.bad=false;if(g.ox!=null){g.x=g.ox;g.y=g.oy;g.d=-1}n++;draw();
+      if(n>=4){done=true;draw();lvDone(area,i,l,msg,g.no+'<br>All 4 visitors have fixed their mistakes!');return}
+      say(msg,g.no+' Still to help: '+(4-n)+' more.')}
+    function hit(p){var b=null,bd=24;
+      G.forEach(function(g){var d=dist(p,{x:g.x,y:g.y-17*g.s/.7});if(d<bd){bd=d;b={g:g}}});
+      NPC.forEach(function(q){var d=dist(p,{x:q.x,y:q.y-17});if(d<bd){bd=d;b={npc:q}}});
+      return b}
+    drag(svg,function(t,p){if(done||t!=='down')return;var b=hit(p);
+      if(!b){say(msg,'Tap the <b>4 visitors</b> who are <b>breaking a rule</b>.',1);return}
+      if(b.npc){say(msg,b.npc.t+'Look for a <b>visitor breaking a rule</b>.',1);return}
+      var g=b.g;if(g.fixed){say(msg,'That visitor fixed it already.');return}
+      if(g.bad){fix(g);return}
+      say(msg,GOOD[g.act]+'That’s fine. Find someone who <b>needs help</b>.',1)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to help someone follow the rules.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var g=G.filter(function(x){return x.bad})[0];if(g)fix(g)}});
+    later(function(){if(!done&&!n)say(msg,'Check each pair near the altar, camera, residents and waiting area. One in each pair needs help.')},8000);
+  },
+
+  /* 第 6 關：Rite，把走進白線裡的 3 個人拖回白線外 and 看得到的空位（被高高的大人擋住的空位看不到；族人手牽手圍成圈，慢慢轉） */
+  line:function(area,i,l){
+    var C={x:160,y:138},LR=[118,40],RR=[70,20],ang=0,hold=null,done=false,n=0;
+    var VI=[{x:70,y:146,c:'#4E9A5A'},{x:252,y:140,c:'#E07030'},{x:160,y:174,c:'#8A4AA0'}],SP=[{x:26,y:132},{x:294,y:132},{x:96,y:188},{x:224,y:188},{x:70,y:76},{x:250,y:78}],TB=[{x:86,y:98},{x:232,y:100}];
+    function sees(q){return TB.every(function(b){return segD({x:b.x,y:b.y-18},q,C)>13})}
+    VI.forEach(function(v){v.hx=v.x;v.hy=v.y});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+NIGHT+'"><rect x="-400" y="58" width="1200" height="160" fill="#4A4A5A"/>'+moon(56,34,16,1)+
+      kuwa(160,96,.55,{dark:1})+
+      '<ellipse cx="'+C.x+'" cy="'+C.y+'" rx="'+LR[0]+'" ry="'+LR[1]+'" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="7 5" opacity=".85"/>'+
+      '<g id="spg"></g><g id="slg"></g><g id="ppg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),spg=svg.querySelector('#spg'),slg=svg.querySelector('#slg'),ppg=svg.querySelector('#ppg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function inLine(p){var a=(p.x-C.x)/LR[0],b=(p.y-C.y)/LR[1];return a*a+b*b<1}
+    function draw(){
+      spg.innerHTML=SP.map(function(s){return s.v?'':'<ellipse cx="'+s.x+'" cy="'+(s.y-2)+'" rx="15" ry="6" fill="none" stroke="#C8C4C0" stroke-width="1.8" stroke-dasharray="3 3"/>'}).join('');
+      var L=[];for(var k=0;k<12;k++){var a=ang+k/12*Math.PI*2;L.push({x:C.x+Math.cos(a)*RR[0],y:C.y-4+Math.sin(a)*RR[1],w:1})}
+      VI.forEach(function(v){L.push({x:v.x,y:v.y,c:v.c,v:v})});
+      TB.forEach(function(b){L.push({x:b.x,y:b.y,t:1})});
+      // 拖著的人：畫一條看過去的線，看得到是綠的，被擋住是紅的
+      slg.innerHTML=hold&&!inLine(hold)?(function(ok){return '<path d="M'+f1(hold.x)+' '+f1(hold.y-20)+'L'+C.x+' '+(C.y-10)+'" stroke="'+(ok?'#9AD08A':'#F07A6A')+'" stroke-width="2.4" stroke-dasharray="5 4"/>'})(sees(hold)):'';
+      L.sort(function(a,b){return a.y-b.y});
+      var h='',W=L.filter(function(q){return q.w}).sort(function(a,b){return a.x-b.x});
+      // 牽著的手：相鄰的族人中間畫一條線
+      for(var k=0;k<12;k++){var a1=ang+k/12*Math.PI*2,a2=ang+(k+1)/12*Math.PI*2;if(Math.sin((a1+a2)/2)<0)h+='<path d="M'+f1(C.x+Math.cos(a1)*RR[0])+' '+f1(C.y-14+Math.sin(a1)*RR[1])+'L'+f1(C.x+Math.cos(a2)*RR[0])+' '+f1(C.y-14+Math.sin(a2)*RR[1])+'" stroke="#E8B890" stroke-width="2"/>'}
+      L.forEach(function(q){if(q.t)h+=person(q.x,q.y,.85,'#6A6A78');else if(q.w)h+=person(q.x,q.y,.5,'#fff',{white:1,hair:'#2A2020'});else h+=person(q.x,q.y,.62,q.c)+(!done&&!q.v.ok&&hold!==q.v?'<circle cx="'+f1(q.x)+'" cy="'+f1(q.y-14)+'" r="20" fill="none" stroke="#F5C842" stroke-width="2" stroke-dasharray="4 3"/>':'')});
+      for(var k=0;k<12;k++){var a1=ang+k/12*Math.PI*2,a2=ang+(k+1)/12*Math.PI*2;if(Math.sin((a1+a2)/2)>=0)h+='<path d="M'+f1(C.x+Math.cos(a1)*RR[0])+' '+f1(C.y-14+Math.sin(a1)*RR[1])+'L'+f1(C.x+Math.cos(a2)*RR[0])+' '+f1(C.y-14+Math.sin(a2)*RR[1])+'" stroke="#E8B890" stroke-width="2"/>'}
+      ppg.innerHTML=h;bar.style.width=(done?100:n/3*90)+'%'}
+    draw();
+    anim(function(dt){ang+=dt*.25;draw()});
+    function put(v){var s=null,bd=30;SP.forEach(function(q){var d=dist(v,q);if(!q.v&&d<bd){bd=d;s=q}});
+      if(s&&!sees(s)){v.x=v.hx;v.y=v.hy;say(msg,'A <b>tall adult</b> blocks the view. Pick a clear spot instead.',1);return}
+      if(s){s.v=v;v.x=s.x;v.y=s.y;v.ok=1;n++;
+        if(n>=3){done=true;draw();lvDone(area,i,l,msg,'All 3 are outside the line watching quietly.');return}
+        say(msg,'You can <b>see</b> the dancers from outside the line! Still to move: '+(3-n)+' more.');return}
+      if(inLine(v)){v.x=v.hx;v.y=v.hy;say(msg,'Still inside the line! Leave space for the dancers. Drag to a <b>free spot</b> outside.',1);return}
+      v.x=v.hx;v.y=v.hy;say(msg,'Use a <b>free spot</b> in a gray circle so others can see too.',1)}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var b=null,bd=28;VI.forEach(function(v){var d=dist(p,{x:v.x,y:v.y-14});if(!v.ok&&d<bd){bd=d;b=v}});
+        if(!b&&TB.some(function(q){return dist(p,{x:q.x,y:q.y-18})<24})){say(msg,'The <b>tall adult</b> is outside already. Move a <b>colorfully dressed visitor</b> inside the line.',1);return}
+        if(!b){say(msg,inLine(p)?'Leave the dancers alone. Drag a visitor in a <b>yellow circle</b>.':'Hold a visitor in <b>bright clothes</b> inside a yellow circle.',1);return}
+        hold=b;b.x=p.x;b.y=p.y-6;draw();return}
+      if(t==='move'&&hold){hold.x=clamp(p.x,10,310);hold.y=clamp(p.y-6,40,190);draw();return}
+      if(t==='up'&&hold){var v=hold;hold=null;put(v);draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to guide a visitor back outside the white line.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var v=VI.filter(function(x){return !x.ok})[0],q=SP.filter(function(x){return !x.v&&sees(x)})[0];v.x=q.x;v.y=q.y;put(v);draw()}});
+    later(function(){if(!done&&!n)say(msg,'Drag a <b>colorfully dressed visitor</b> to a gray circle outside. A green line means a clear view, red means blocked.')},7000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

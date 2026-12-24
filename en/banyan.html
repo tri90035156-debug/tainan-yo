@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Banyan Mission · NCKU Banyan Garden</title>
+<meta name="description" content="Rest in the shade of a banyan planted in 1923. Untangle its aerial roots, find the planting dates of two other trees and match the columns at Lixian Hall. Brace a branch before a typhoon, then lie down and count clouds.">
+<link rel="canonical" href="https://tainanyo.tw/en/banyan.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/banyan.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/banyan.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/banyan.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/banyan.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/banyan.html">
+<meta property="og:title" content="Banyan Mission · NCKU Banyan Garden">
+<meta property="og:description" content="Rest in the shade of a banyan planted in 1923. Untangle its aerial roots, find the planting dates of two other trees and match the columns at Lixian Hall. Brace a branch before a typhoon, then lie down and count clouds.">
+<meta property="og:image" content="https://tainanyo.tw/img/banyan.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Banyan Mission · NCKU Banyan Garden">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Banyan Mission","url":"https://tainanyo.tw/en/banyan.html","description":"Rest in the shade of a banyan planted in 1923. Untangle its aerial roots, find the planting dates of two other trees and match the columns at Lixian Hall. Brace a branch before a typhoon, then lie down and count clouds.","inLanguage":"en","image":"https://tainanyo.tw/img/banyan.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/banyan.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"成大榕園（臺南市東區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"東區"},"geo":{"@type":"GeoCoordinates","latitude":22.9975,"longitude":120.2175}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Banyan Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map of NCKU Banyan Garden"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Now and 1923"><button type="button" data-era="now" aria-pressed="true">Now</button><button type="button" data-era="past" aria-pressed="false">1923</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var GRASS='#CFE0A8',GRASS2='#BCD494',PATH='#E8D8B4',BARK='#8A6A4A',BARKD='#6A4E36',LEAF='#5E9A48',LEAFD='#4A8438',LEAFL='#78B05A',BRICK='#C8764E',BRICKD='#9A5436',STONE='#F2EADA',SKY='#CFE6F2';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// Canopy：上面圓圓鼓鼓、下面平平的。w 半寬、h 高，cy 是canopy底
+function crown(cx,cy,w,h,seed,c1,c2){var r=rnd(seed||3),s='<path d="M'+f1(cx-w)+' '+f1(cy)+'Q'+f1(cx-w*1.02)+' '+f1(cy-h*1.05)+' '+f1(cx)+' '+f1(cy-h)+'Q'+f1(cx+w*1.02)+' '+f1(cy-h*1.05)+' '+f1(cx+w)+' '+f1(cy)+'Q'+f1(cx)+' '+f1(cy+h*.12)+' '+f1(cx-w)+' '+f1(cy)+'Z" fill="'+(c1||LEAF)+'"/>';
+  for(var k=0;k<9;k++){var a=Math.PI*(.08+k*.105),bx=cx-Math.cos(a)*w*.78,by=cy-Math.sin(a)*h*.78;s+='<circle cx="'+f1(bx)+'" cy="'+f1(by)+'" r="'+f1(Math.min(w,h)*(.26+r()*.1))+'" fill="'+(k%2?(c2||LEAFL):(c1||LEAF))+'"/>'}
+  s+='<path d="M'+f1(cx-w)+' '+f1(cy)+'Q'+f1(cx)+' '+f1(cy+h*.12)+' '+f1(cx+w)+' '+f1(cy)+'" stroke="'+LEAFD+'" stroke-width="3" fill="none"/>';
+  return s}
+// 從旁邊看的榕樹。o.props：碰到地的prop roots；o.young：剛種下的小樹；o.roots：垂下來的aerial roots
+function banyan(x,y,s,o){o=o||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  if(o.young)return h+'<path d="M-4 0Q-3 -20 0 -34Q3 -20 4 0Z" fill="'+BARK+'"/><path d="M0 -26L-12 -36M0 -30L12 -40" stroke="'+BARK+'" stroke-width="3" stroke-linecap="round"/>'+crown(0,-34,26,22,o.seed||5)+'</g>';
+  h+='<path d="M-22 0Q-12 -8 -12 -30Q-14 -44 -40 -58L-30 -62Q-8 -50 -2 -60L4 -60Q8 -50 32 -64L40 -58Q14 -44 12 -30Q12 -8 22 0Z" fill="'+BARK+'" stroke="'+BARKD+'" stroke-width="1.6" stroke-linejoin="round"/>';
+  h+='<path d="M-6 -6Q-4 -24 -6 -40M6 -8Q4 -24 8 -38" stroke="'+BARKD+'" stroke-width="1.2" fill="none"/>';
+  (o.props||[]).forEach(function(px){h+='<path d="M'+(px-4)+' 0Q'+(px-3)+' -30 '+(px-2)+' -58H'+(px+2)+'Q'+(px+3)+' -30 '+(px+4)+' 0Z" fill="'+BARK+'" stroke="'+BARKD+'" stroke-width="1"/>'});
+  if(o.roots!==false)[-84,-64,-46,-26,24,44,62,86].forEach(function(rx,k){h+='<path d="M'+rx+' -60Q'+(rx+(k%2?2:-2))+' -40 '+rx+' '+(-30+(k%3)*8)+'" stroke="#9A7A58" stroke-width="1.4" fill="none"/>'});
+  h+=crown(0,-60,o.w||112,o.h||72,o.seed||7);
+  return h+'</g>'}
+// 從後面看的人（站著看的你）
+function back(x,y,s,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><path d="M-14 0Q-14 -26 0 -28Q14 -26 14 0Z" fill="'+(c||'#DB2E27')+'"/><circle cy="-36" r="10" fill="#3A2E28"/></g>'}
+// 從旁邊看的人
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/><path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/><path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="'+(opt.hair||'#3A2E28')+'"/>';
+  if(opt.hat)h+='<path d="M-9 -45H9L6 -50H-6Z" fill="'+opt.hat+'"/>';
+  return h+'</g>'}
+// 有門廊的老房子（示意）：中間是三角形屋簷和圓柱，兩邊是紅磚的長房子。cols：柱子的 x（以中間為 0）
+function hall(x,y,s,cols){cols=cols||[-36,-12,12,36];var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<rect x="-130" y="-50" width="260" height="50" fill="'+BRICK+'" stroke="'+BRICKD+'" stroke-width="1.4"/><path d="M-136 -50H136L126 -62H-126Z" fill="#7A6A62"/>';
+  [-110,-90,-70,70,90,110].forEach(function(wx){h+='<rect x="'+(wx-6)+'" y="-40" width="12" height="20" rx="5" fill="#F4ECDC" stroke="'+BRICKD+'" stroke-width="1"/>'});
+  h+='<rect x="-54" y="-58" width="108" height="58" fill="'+STONE+'" stroke="#C8B898" stroke-width="1.2"/><path d="M-60 -58L0 -84L60 -58Z" fill="'+STONE+'" stroke="#B8A888" stroke-width="1.6"/><path d="M-44 -62L0 -78L44 -62Z" fill="none" stroke="#C8B898" stroke-width="1"/>';
+  cols.forEach(function(c){h+='<rect x="'+(c-4)+'" y="-56" width="8" height="54" fill="#FFFDF6" stroke="#B8A888" stroke-width="1"/><rect x="'+(c-6)+'" y="-58" width="12" height="4" fill="#E8DCC4"/>'});
+  h+='<rect x="-60" y="-3" width="120" height="5" fill="#D8CCB0"/>';
+  return h+'</g>'}
+// 長長的軍營（1923）
+function barrack(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><rect x="-80" y="-30" width="160" height="30" fill="'+BRICK+'" stroke="'+BRICKD+'" stroke-width="1.2"/><path d="M-86 -30H86L76 -42H-76Z" fill="#7A6A62"/>'+[-60,-36,-12,12,36,60].map(function(wx){return '<rect x="'+(wx-5)+'" y="-24" width="10" height="14" fill="#F4ECDC"/>'}).join('')+'</g>'}
+// 雲
+function cloud(x,y,s,c){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')"><ellipse rx="26" ry="11" fill="'+(c||'#fff')+'"/><circle cx="-10" cy="-8" r="11" fill="'+(c||'#fff')+'"/><circle cx="8" cy="-11" r="13" fill="'+(c||'#fff')+'"/><circle cx="20" cy="-3" r="8" fill="'+(c||'#fff')+'"/></g>'}
+// 拐杖一樣的支撐架（頂端是 Y 字）
+function prop(x,y,len,c){return '<g transform="translate('+f1(x)+' '+f1(y)+')"><path d="M0 0V'+f1(-len)+'" stroke="'+(c||'#B8925A')+'" stroke-width="6" stroke-linecap="round"/><path d="M-9 '+f1(-len-8)+'L0 '+f1(-len)+'L9 '+f1(-len-8)+'" stroke="'+(c||'#B8925A')+'" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'}
+var ICON={
+  shade:'<path d="M-11 -1Q-11 -11 0 -11Q11 -11 11 -1Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M0 -1V10M-6 10H6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+  root:'<path d="M-11 -9H11" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M-6 -9Q-8 0 -6 10M0 -9V10M6 -9Q8 0 6 4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-10 10H4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+  ruler:'<path d="M-11 4H11" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-9 4V0M-3 4V-1M3 4V0M9 4V-1" stroke="#fff" stroke-width="1.6"/><path d="M-3 -4V-11M-6 -8L-3 -11L0 -8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  pillar:'<path d="M-11 -4L0 -11L11 -4Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-6 -2V9M0 -2V9M6 -2V9M-10 10H10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  prop:'<path d="M-10 -6Q0 -10 10 -4" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M2 -6V10M-2 -10L2 -6L6 -10" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  cloud:'<path d="M-9 5H8A4.5 4.5 0 0 0 8 -4A6 6 0 0 0 -3 -5A5 5 0 0 0 -9 5Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF2E0" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="168" width="1200" height="60" fill="'+GRASS+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EAF2E0" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="24" font-size="22" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#EAF2E0" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#4A5A3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：成大Kuang-Fu Campus的Banyan Garden。中間是old banyan，北邊是有門廊的老房子（Lixian Hall），南邊是Lawn。
+// 「Now」（地圖一開始的樣子）：一片大榕樹；「1923」：1923，剛種下的榕樹，旁邊是軍營
+var STOPS=[{lv:1,n:'Lawn',x:430,y:560,k:'grass'},{lv:2,n:'Banyan',x:430,y:392,k:'dot'},{lv:3,n:'West side',x:240,y:360,k:'gone'},{lv:4,n:'Lixian Hall',x:430,y:180,k:'hall'},{lv:5,n:'Next tree',x:640,y:440,k:'dot'},{lv:6,n:'Shade',x:560,y:330,k:'cloud'}];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='grass')return t+back(-8,14,.7,'#DB2E27')+back(12,14,.6,'#3E7EA8')+'</g>';
+  if(s.k==='gone')return t+'<circle r="16" fill="none" stroke="#8A7A70" stroke-width="2" stroke-dasharray="3 4"/><text y="6" font-size="16" font-weight="700" fill="#8A7A70" text-anchor="middle">?</text></g>';
+  if(s.k==='hall')return t+'</g>';
+  if(s.k==='cloud')return t+cloud(0,0,.7)+'</g>';
+  return t+'<circle r="9" fill="#FFF8EC" stroke="#DB2E27" stroke-width="2"/></g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+GRASS2+'"/>';
+  h+='<rect x="80" y="40" width="680" height="600" rx="24" fill="'+GRASS+'"/>';
+  // 校園的路
+  h+='<path d="M430 660V470M80 250H760M300 250V90M560 250V90" stroke="'+PATH+'" stroke-width="22" fill="none" stroke-linecap="round"/>';
+  h+=hall(430,206,.9,[-36,-12,12,36]);
+  h+='<g id="deco"></g>';
+  // 路線
+  h+='<path d="M430 560Q440 470 430 392Q330 390 240 360Q320 240 430 180Q600 230 640 440Q600 380 560 330" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+GRASS+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('NCKU Banyan Garden',190,520,24,'#6C2024')+T('East District · NCKU',190,542,14,'#5A6A4A');
+  h+='<g transform="translate(200 130)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',560,622,12,'#6A7A5A');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+38)+'" cy="'+(s.y-38)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+38)+'" y="'+(s.y-33.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+(s.k==='hall'?46:34))+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var p='',q='';
+  // Now：一片大榕樹，old banyan最大，旁邊有Fence
+  q+='<ellipse cx="430" cy="392" rx="110" ry="20" fill="#A8C47E"/><ellipse cx="430" cy="392" rx="64" ry="13" fill="none" stroke="#8A6A4A" stroke-width="2" stroke-dasharray="5 4"/>';
+  q+=banyan(600,300,.75,{seed:11})+banyan(310,450,.6,{seed:4})+banyan(640,440,.8,{seed:9,props:[-60,52]})+banyan(430,392,1.0,{seed:7,props:[-74,-50,58,80]});
+  q+=back(400,580,.7,'#E0A030')+back(462,590,.65,'#8A4AA0');
+  // 1923（1923）：一棵剛種下的榕樹，旁邊是軍營
+  p+='<rect x="80" y="260" width="680" height="380" rx="24" fill="'+GRASS+'"/>';
+  p+=barrack(220,320,1)+barrack(640,320,1)+banyan(430,392,1.7,{young:1});
+  p+=person(380,430,.7,'#6A7A4A',{hat:'#4A5A3A'})+person(400,430,.7,'#6A7A4A',{hat:'#4A5A3A'})+person(420,430,.7,'#6A7A4A',{hat:'#4A5A3A'})+person(470,432,.7,'#6A7A4A',{hat:'#4A5A3A',dir:-1});
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'<text x="430" y="480" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+GRASS+'" stroke-width="4" paint-order="stroke">1923 · Beside an army camp</text></g><g id="now">'+q+'<text x="610" y="560" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+GRASS+'" stroke-width="4" paint-order="stroke">Now · A giant tree on campus</text></g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[70,10,700,700],kick:'Banyan Mission',h:'NCKU Banyan Garden',
+   html:'<p>Step into the <b>Banyan Garden</b> at <b>National Cheng Kung University</b> in Tainan’s East District. Its largest <b>old banyan</b> was planted in <b>1923</b>, over a century ago.</p><p>Before it became a university campus, this was a <b>military camp</b>.</p><p class="task">Walk through Banyan Garden with a student from the university. Earn a stamp for every level you finish!</p>',
+   after:'<p class="note">Switch between <b>Now</b> and <b>1923</b> at the top right of the map.<br>Walk quietly so classes can go on. Stay off the grass and out of fenced areas. Leave the hanging roots alone.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Lawn',h:'Walk into the shade',
+   html:'<p>Walk through the campus gate. A wide lawn spreads out before you. That huge tree in the distance is the <b>old banyan</b>.</p><p>Your student guide says, “A newspaper said its <b>canopy</b> looks like a <b>mushroom cap</b>. Wait till you see how big it looks up close!”</p><p class="note">At <b>Banyan Garden</b>, stay outside the fence and off the grass around the old tree.<br>For grown-ups: Taiwan News (2023) compares the canopy to a mushroom cap and marks 100 years since the planting on April 21, 1923. The shade and fence positions are only examples.</p>',
+   task:'<b>Hold</b> the screen to walk. The closer you get, the bigger the tree looks. <b>Let go</b> at the edge of the <b>shade</b>. Stay outside the <b>fence</b>.',game:'walk',stamp:['shade','In the shade'],
+   win:'You’re in the shade. So cool! Look up at that wide, round canopy.',
+   why:['How old is this huge tree?','The banyan was planted in <b>1923</b>. In 2023 it had been here exactly 100 years. We don’t have enough clues to tell how old it was when planted, so we count the years since then.'],
+   q:{t:'When was the old banyan planted?',o:['1923','1966','2015'],a:0,hint:'Look back at the story at the top of the card.',
+      e:'Right! The old banyan was planted in <b>1923</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Old banyan',h:'Comb the tree’s beard',
+   html:'<p>Up close, you see thin strands hanging like a beard from the branches. These are <b>aerial roots</b>. They grow from branches and hang in the air.</p><p>As they grow down, they reach the ground, dig into the soil and thicken into <b>prop roots</b>.</p><p class="note">Only try this in the game. At the garden, look without pulling or swinging on the roots.<br>For grown-ups: Wikipedia’s entry on aerial roots describes how thin roots from banyan branches reach the soil and grow into woody supports like trunks. One tree can spread into a forest. The knots are part of the game.</p>',
+   task:'The wind tangled 4 <b>aerial roots</b>. Put your finger <b>above</b> each knot and comb <b>down</b> to work it loose.',game:'comb',stamp:['root','Roots untangled'],
+   win:'All 4 untangled! The roots that reach the soil slowly thicken into pillars that hold up the tree.',
+   why:['Why does a banyan grow a beard?','That beard is made of <b>aerial roots</b>. They grow down into the soil and thicken into <b>prop roots</b> like tree trunks. With more and more supports, one tree spreads into what looks like a <b>one-tree forest</b>.'],
+   q:{t:'What happens when aerial roots reach the soil?',o:['They fall off and disappear.','They grow thick and hold up the tree.','It blooms'],a:1,hint:'What happened when the roots you untangled touched the soil?',
+      e:'Right! They become <b>prop roots</b> that support the tree.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · West of the banyan',h:'Where are the other two trees?',
+   html:'<p>In <b>1923</b>, Japan’s <b>crown prince</b>, later Emperor Showa, visited the <b>military camp</b> here. After watching a <b>military parade</b>, he planted the old banyan.</p><p>Later, two more members of Japan’s <b>imperial family</b> each planted a banyan <b>west</b> of that tree. One was about 20 meters away and the other about 40.</p><p class="note">For grown-ups: Taiwan News (2023) reports that Crown Prince Hirohito planted the tree on April 21, 1923, after meeting and reviewing troops. Princes Yasuhito and Nobuhito planted others 20 and 40 m west in 1925 and 1926. Comparing photos suggests both are gone. Wikipedia’s entry on the garden also says so. The timeline is illustrative. See what’s west of the tree when you visit.</p>',
+   task:'The second tree was planted <b>2 years</b> after the old banyan. The third came <b>1 year</b> after that. Tap the two years on the timeline below.',game:'years',stamp:['ruler','Years found'],
+   win:'You found both years, 1925 and 1926! But look west of the old banyan today…',
+   why:['What happened to those two trees to the west?','People compared photos from different years. It looks like <b>both trees are gone</b>. We don’t know why yet. The banyans around the old tree today probably grew there later.'],
+   q:{t:'What do we know about the two banyans planted to the west?',o:['They seem to be gone.','They grew into the biggest tree.','They were moved to Tainan Park.'],a:0,hint:'Look at today’s view above the timeline.',
+      e:'Right! The photos suggest <b>both trees are gone</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Lixian Hall',h:'A porch with matching sides',
+   html:'<p>The old buildings beside the garden were built <b>over 100 years ago</b> as Japanese army <b>barracks</b>. Taiwan’s army used them next. In <b>1966</b> the site went to National Cheng Kung University. Today the buildings form a <b>national historic site</b>.</p><p>One of them, <b>Lixian Hall</b>, used to be the army headquarters. Its prettiest feature is the <b>Romanesque porch</b>, with round columns holding up the roof.</p><p class="note">Check the signs before going inside. Keep quiet so you won’t disturb classes.<br>For grown-ups: Tainan Travel describes Lixian Hall’s porch and its current use by NCKU’s Graduate Institute of Art Studies. Wikipedia identifies it as the headquarters of the Japanese army’s Taiwan 2nd Infantry Regiment. NCKU confirms the historic designation and 1966 transfer. Dates vary between 1911, 1912 and other years. The columns are illustrative.</p>',
+   task:'The two sides of the porch match. Tap a <b>column</b>, then tap its twin on the <b>other side</b>. Find all 3 pairs.',game:'pairs',stamp:['pillar','Matching sides'],
+   win:'All 3 pairs! Draw a line down the middle of the porch and the two halves match.',
+   why:['How did an army camp become a university campus?','Under Japanese rule this was a Japanese army camp. Taiwan’s army used it later. In <b>1966</b> the land became NCKU’s <b>Kuang-Fu Campus</b>. University departments now use the old buildings.'],
+   q:{t:'In which year did the university receive the land?',o:['1923','1966','2015'],a:1,hint:'Look back at the story at the top of the card.',
+      e:'Right! NCKU received it in <b>1966</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Another banyan',h:'Brace a branch before the typhoon',
+   html:'<p>A <b>typhoon</b> badly damaged a banyan in the garden in <b>2015</b>.</p><p>Former students wanted to help. Together they gave NT$5 million to start a <b>tree care fund</b> for the big trees in the garden.</p><p class="note">For grown-ups: Taiwan News (2023) reports the damage from Typhoon Soudelor in 2015 and an anniversary fundraiser. Wikipedia also reports that alumni raised NT$5 million. Accounts differ on which tree was damaged and how. The branch supports are a game idea and don’t show actual garden care.</p>',
+   task:'Another typhoon is coming. Drag the <b>supports</b> under the branches. Thick branches weigh more, so <b>start with the thickest</b>.',game:'brace',stamp:['prop','Branch safe'],
+   win:'All 3 branches are braced. Even the strong wind can’t break them!',
+   why:['Why do old trees need our help?','Old trees can get sick or suffer in storms. In <b>1994</b> a company and former students gave money to help the sick old banyan. After the 2015 typhoon, former students set up the <b>tree care fund</b>. The university later made a list of its old trees to care for them regularly.'],
+   q:{t:'What did former students do after the 2015 typhoon?',o:['Cut down the banyan','Gave money to start a tree care fund','Fenced off the garden so no one could see it'],a:1,hint:'Look at the second paragraph of the card.',
+      e:'Right! Together they set up a <b>tree care fund</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · In the shade',h:'Lie down and count clouds',
+   html:'<p>At the last stop your guide says, “Let’s <b>count clouds</b>!”</p><p>Look up. There are small gaps between the thick leaves. White clouds drift slowly past them.</p><p class="note">Check the signs before walking or lying on the grass. Stay outside the fence.<br>For grown-ups: Taiwan News (2023) describes counting clouds here as one of NCKU’s ten scenic views and later a popular Tainan attraction. This is the only source we found. The clouds and gaps are game features.</p>',
+   task:'Leaves hide the clouds. Wait until a cloud appears in a <b>gap</b>, then tap it to count it. Count 5 clouds.',game:'clouds',stamp:['cloud','Cloud count'],
+   win:'1, 2, 3, 4, 5! You counted 5 clouds!',
+   why:['What’s “Counting Clouds in Banyan Garden”?','One story says lying under the trees to watch the clouds was called <b>Counting Clouds in Banyan Garden</b>. The university chose it as one of its <b>ten most beautiful views</b>. It later became famous in Tainan.'],
+   q:{t:'What’s one name for watching clouds under these trees?',o:['Counting clouds in Banyan Garden','Watching the moon in Banyan Garden','Listening to rain in Banyan Garden'],a:0,hint:'What were you just doing?',
+      e:'Right! It’s called <b>Counting Clouds in Banyan Garden</b>.'}},
+  {cam:[70,10,700,700],kick:'Mission complete',h:'NCKU Banyan Garden',
+   html:'<p>You walked into the shade, combed out tangled roots and found when the other two trees were planted. You matched the porch columns, braced branches before a typhoon and counted clouds under a banyan. At NCKU, admire the old tree from outside the fence and leave its roots alone.</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#E6F0F2',W_LAND='#EAF2E0',W_WARM='#F4EEDC';
+var WORDS={
+  'Banyan Garden':['A grove of large banyans on NCKU’s Kuang-Fu Campus. The biggest one was planted in 1923.',banyan(-40,30,.5,{seed:4})+banyan(36,30,.45,{seed:9})+banyan(0,40,.7,{seed:7}),W_LAND],
+  'old banyan':['The biggest banyan in the garden. It was planted in 1923, over 100 years ago.',banyan(0,60,.8,{props:[-74,58]}),W_LAND],
+  'canopy':['The spread of branches and leaves at the top of a tree. This banyan’s looks like a mushroom cap.',crown(0,30,90,60,7)+'<path d="M-6 30V70M6 30V70" stroke="'+BARK+'" stroke-width="8"/>',W_SKY],
+  'aerial roots':['Roots that hang in the air from branches like a beard.','<path d="M-60 -30H60" stroke="'+BARK+'" stroke-width="12" stroke-linecap="round"/>'+[-44,-24,-4,16,36].map(function(x,k){return '<path d="M'+x+' -26Q'+(x+4)+' 0 '+x+' '+(10+k%2*16)+'" stroke="#9A7A58" stroke-width="2.4" fill="none"/>'}).join(''),W_SKY],
+  'prop roots':['Aerial roots that grow into the ground, thicken and support the tree like pillars.','<rect x="-80" y="40" width="160" height="20" fill="'+GRASS2+'"/><path d="M-70 -40H70" stroke="'+BARK+'" stroke-width="12" stroke-linecap="round"/><path d="M-30 -36V40M30 -36V40" stroke="'+BARK+'" stroke-width="10"/><path d="M0 -36Q2 -10 0 4" stroke="#9A7A58" stroke-width="2.4" fill="none"/>',W_SKY],
+  'one-tree forest':['A banyan spreads so wide on its supporting roots that one tree looks like a whole forest.',banyan(0,50,.75,{props:[-80,-56,-30,34,60,84]}),W_LAND],
+  'military camp':['A place where soldiers live and train. The Japanese army used this camp first and Taiwan’s army used it later.',barrack(0,20,.9)+person(-20,50,.8,'#6A7A4A',{hat:'#4A5A3A'})+person(10,50,.8,'#6A7A4A',{hat:'#4A5A3A'}),W_WARM],
+  'barracks':['Buildings where soldiers live and work. The old buildings by the garden were once barracks.',barrack(0,20,1),W_WARM],
+  'crown prince':['A prince in line to become emperor. Japan’s Crown Prince Hirohito planted the old banyan here in 1923.',banyan(20,40,.9,{young:1})+person(-24,44,1.2,'#2A3A5A',{hat:'#2A2020'}),W_LAND],
+  'military parade':['Soldiers line up for their leaders to inspect them.','<rect x="-80" y="44" width="160" height="12" fill="'+PATH+'"/>'+[-48,-24,0,24,48].map(function(x){return person(x,44,.9,'#6A7A4A',{hat:'#4A5A3A'})}).join(''),W_WARM],
+  'national historic site':['A place the country marks for protection because of its history. The old barracks beside the garden are one example.',hall(0,40,.6),W_SKY],
+  'Romanesque porch':['An entrance with round columns holding up the roof, in a style that recalls ancient Rome. Look for it at Lixian Hall.',hall(0,50,.95).replace(/<rect x="-130"[^>]*>/,''),W_SKY],
+  'Kuang-Fu Campus':['One of NCKU’s campuses. It was an army camp until it went to the university in 1966.',hall(0,30,.55)+banyan(0,70,.3,{roots:false}),W_LAND],
+  'tree care fund':['Money people give and set aside to care for old trees.','<circle cx="-24" cy="20" r="26" fill="#F2C84A" stroke="#C8962A" stroke-width="3"/><text x="-24" y="28" font-size="24" font-weight="900" fill="#8A5A1A" text-anchor="middle">$</text>'+banyan(34,50,.4,{young:1}),W_WARM],
+  'typhoon':['A storm that comes from the sea in summer or fall. Its strong winds and heavy rain can break branches.',banyan(0,60,.55,{seed:3})+'<path d="M-90 -40Q-40 -60 0 -40M-80 -10Q-30 -30 20 -10" stroke="#7A9AB8" stroke-width="4" fill="none" stroke-linecap="round"/>',W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["NCKU Banyan Garden","Banyan Garden, National Cheng Kung University"]],"2":[["NCKU Banyan Garden","Banyan Garden, National Cheng Kung University"]],"4":[["Lixian Hall (NCKU Kuang-Fu Campus)","Lixian Hall, National Cheng Kung University"],["Dacheng Hall (NCKU Kuang-Fu Campus)","Dacheng Hall, National Cheng Kung University"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+var LEARN='';  // 延伸閱讀頁
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var KEY='tainan-banyan';
+var NOTE='For grown-ups: Banyan Garden is on National Cheng Kung University’s Kuang-Fu Campus in Tainan’s East District. Keep off the lawn and out of fenced areas. Don’t pull or swing on aerial roots. Keep voices low near classes and check university notices for group or holiday visits.<br>Sources: Taiwan News (2023) and Wikipedia on the garden, the tree planted on April 21, 1923, the other two trees and the tree care fund. Wikipedia on aerial roots and military buildings. Tainan Travel on Lixian Hall. NCKU on the barracks and campus transfer in 1966. A single report links cloud watching to a list of campus sights. Accounts differ on building dates, surviving buildings and which tree was damaged in 2015. The original tree’s prop roots still need checking. The shade, fences, roots, timeline, columns, supports and clouds are game illustrations. The map is not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var art=banyan(160,166,.95,{props:[-74,58]})+back(250,170,.6,'#3E7EA8')+back(272,172,.5,'#DB2E27');
+    setScene(idCard('NCKU’s Old Banyan','Planted over a century ago in 1923',art,[['Canopy',262,48,214,62],['Roots',44,140,99,128]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：按住往前走，越近大樹越大（近大遠小）；走到樹蔭邊邊放開，太近會走進圍欄 */
+  walk:function(area,i,l){
+    var z=0,hold=false,done=false,FY=176;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="96" width="1200" height="140" fill="'+GRASS+'"/><g id="tg"></g><g id="yg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tg=svg.querySelector('#tg'),yg=svg.querySelector('#yg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function geo(){var by=100+60*z,sc=.35+1.25*z;return {by:by,s:sc,shade:by+30*sc,fence:by+13*sc}}
+    function draw(){var g=geo(),inS=g.shade>=FY;
+      tg.innerHTML='<g transform="translate(160 '+f1(g.by)+') scale('+f1(g.s)+')"><ellipse rx="130" ry="30" fill="#9CB872"/><ellipse rx="74" ry="13" fill="none" stroke="#8A6A4A" stroke-width="'+f1(2.4/g.s+.6)+'" stroke-dasharray="6 4"/></g>'+
+        banyan(160,g.by,g.s,{props:[-74,-50,58,80]})+
+        (g.s>.9?'<text x="250" y="'+f1(g.fence+12)+'" font-size="13" font-weight="700" fill="#6A4E36" text-anchor="middle" stroke="'+GRASS+'" stroke-width="3" paint-order="stroke">Fence</text>':'');
+      yg.innerHTML=back(160,FY+12,.9,inS?'#A8302A':'#DB2E27')+(!hold&&!done?'<circle cx="160" cy="'+(FY-14)+'" r="26" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/>':'');
+      bar.style.width=(done?100:Math.min(90,z/.85*90))+'%'}
+    draw();
+    anim(function(dt){if(done)return false;if(hold){z=Math.min(1.05,z+dt*(geo().shade>=FY?.08:.16));draw()}});
+    function stop(){var g=geo();
+      if(g.fence>=FY){z=.55;draw();say(msg,'You crossed the fence! Stay off the grass around the old tree. Step back and try again slowly.',1);return}
+      if(g.shade<FY){say(msg,'Still in the sun! Hold again to get closer to the shade.',1);return}
+      done=true;draw();lvDone(area,i,l,msg,'Perfect stop! You’re at the edge of the shade, outside the fence.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){hold=true;draw();return}
+      if(t==='up'&&hold){hold=false;stop();draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to walk to the edge of the shade.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();z=.84;stop();draw()}});
+    later(function(){if(!done&&!hold&&z===0)say(msg,'Hold the screen to walk.')},7000);
+  },
+
+  /* 第 2 關：從上往下梳開打結的aerial roots；梳開後自己垂下去，碰到土的會變粗，變成prop roots */
+  comb:function(area,i,l){
+    var R=[{x:80,long:1},{x:130},{x:190,long:1},{x:240}],cur=null,sy=0,my=0,cx=-99,cy=-99,done=false,n=0,GY=170;
+    R.forEach(function(r){r.w=1.8;r.ok=false});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="'+GY+'" width="1200" height="60" fill="#B89A6A"/><rect x="-400" y="'+GY+'" width="1200" height="6" fill="'+GRASS2+'"/>'+
+      '<rect x="-400" y="-300" width="1200" height="312" fill="'+LEAFD+'"/>'+(function(){var h='';for(var x=-20;x<=340;x+=26)h+='<circle cx="'+x+'" cy="'+(x%52?4:10)+'" r="20" fill="'+(x%52?LEAF:LEAFL)+'"/>';return h})()+'<path d="M-20 22Q160 34 340 18" stroke="'+BARK+'" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M-20 22Q160 34 340 18" stroke="'+BARKD+'" stroke-width="1.4" fill="none" transform="translate(0 6)"/>'+
+      '<g id="rg"></g><g id="cg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rg=svg.querySelector('#rg'),cg=svg.querySelector('#cg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function knot(x){return 'M'+x+' 30Q'+(x+14)+' 44 '+(x-6)+' 56Q'+(x-22)+' 70 '+(x+2)+' 74Q'+(x+20)+' 78 '+(x+8)+' 62Q'+(x-6)+' 50 '+(x-12)+' 80Q'+(x-14)+' 96 '+(x+6)+' 104'}
+    function draw(){var h='';
+      R.forEach(function(r){var end=r.long?GY+2:118;
+        if(!r.ok)h+='<path d="'+knot(r.x)+'" stroke="#9A7A58" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+(!done&&cur!==r?'<circle cx="'+r.x+'" cy="40" r="14" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>':'');
+        else h+='<path d="M'+r.x+' 30V'+end+'" stroke="'+(r.w>4?BARK:'#9A7A58')+'" stroke-width="'+f1(r.w)+'" stroke-linecap="round"/>'+(r.long&&r.w>4?'<path d="M'+(r.x-r.w/2)+' '+(GY+2)+'q-6 4 -10 4M'+(r.x+r.w/2)+' '+(GY+2)+'q6 4 10 4" stroke="'+BARK+'" stroke-width="3" fill="none"/>':'')});
+      rg.innerHTML=h;
+      cg.innerHTML=cur?'<g transform="translate('+f1(cx)+' '+f1(cy)+')"><rect x="-16" y="-6" width="32" height="8" rx="3" fill="#E0A030" stroke="#A8701A" stroke-width="1.2"/>'+[-12,-6,0,6,12].map(function(t){return '<path d="M'+t+' 2V10" stroke="#A8701A" stroke-width="2"/>'}).join('')+'</g>':'';
+      bar.style.width=(done?100:n/4*90)+'%'}
+    draw();
+    function grow(r){anim(function(dt){r.w=Math.min(10,r.w+dt*9);draw();if(r.w>=10)return false})}
+    function combed(r){r.ok=true;n++;cur=null;draw();if(r.long)grow(r);
+      if(n>=4){done=true;wait(function(){lvDone(area,i,l,msg,'All 4 roots untangled! The two long ones reach the soil and grow thick as <b>prop roots</b>.')},1200);return}
+      say(msg,r.long?'Untangled! This long root reaches the soil. Watch it thicken.':'Untangled! This short root is still in the air.')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){var b=null,bd=24;R.forEach(function(r){var d=Math.abs(p.x-r.x);if(!r.ok&&d<bd&&p.y>14&&p.y<120){bd=d;b=r}});
+        if(!b){say(msg,'Start above a tangled <b>root</b> in a red circle. Comb down.',1);return}
+        cur=b;sy=p.y;my=p.y;cx=p.x;cy=p.y-20;draw();return}
+      if(t==='move'&&cur){cx=p.x;cy=p.y-20;
+        if(Math.abs(p.x-cur.x)>36){cur=null;draw();say(msg,'A bit crooked! Comb <b>straight down</b> along the root.',1);return}
+        if(p.y<my-16){cur=null;draw();say(msg,'Going up makes more knots! Start at the top and comb down.',1);return}
+        my=Math.max(my,p.y);if(p.y-sy>=58){combed(cur);return}draw();return}
+      if(t==='up'&&cur){cur=null;draw();say(msg,'Keep going past the knot from top to bottom.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to untangle an aerial root.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var r=R.filter(function(x){return !x.ok})[0];if(r)combed(r)}});
+    later(function(){if(!done&&!n)say(msg,'Start at the top of the <b>leftmost root</b> and drag down.')},7000);
+  },
+
+  /* 第 3 關：時間尺。照線索（晚 2 年、再晚 1 年）點出年份，點錯會說早一點、晚一點；找到後看Now的樣子 */
+  years:function(area,i,l){
+    var Y0=1922,X0=40,DX=40,RY=150,T=[{y:1925,x:170,m:'20 m'},{y:1926,x:90,m:'40 m'}],k=0,done=false,today=false,pick=-1;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="112" width="1200" height="120" fill="'+GRASS+'"/>'+
+      '<path d="M44 26H8M14 20L8 26L14 32" stroke="#6C2024" stroke-width="2" fill="none" stroke-linecap="round"/><text x="50" y="31" font-size="13" font-weight="700" fill="#6C2024">W</text>'+
+      '<g id="tg"></g><g id="rg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tg=svg.querySelector('#tg'),rg=svg.querySelector('#rg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h=banyan(250,112,.42,{young:0,props:[]})+'<text x="250" y="128" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">Banyan · 1923</text>';
+      T.forEach(function(t,j){var planted=j<k||done;
+        if(planted&&!today)h+=banyan(t.x,112,1.3,{young:1,seed:j+2})+'<text x="'+t.x+'" y="128" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">'+t.y+'</text>';
+        else h+='<ellipse cx="'+t.x+'" cy="106" rx="18" ry="6" fill="none" stroke="#8A7A70" stroke-width="1.6" stroke-dasharray="3 3"/><text x="'+t.x+'" y="100" font-size="15" font-weight="700" fill="#8A7A70" text-anchor="middle">'+(today?'Gone?':'?')+'</text><text x="'+t.x+'" y="128" font-size="13" fill="#5A6A4A" text-anchor="middle">W '+t.m+'</text>'});
+      if(today)h+='<text x="160" y="50" font-size="15" font-weight="900" fill="#2A2020" text-anchor="middle" stroke="'+SKY+'" stroke-width="4" paint-order="stroke">West of the tree today</text>';
+      tg.innerHTML=h;
+      var r='<rect x="18" y="'+(RY-14)+'" width="284" height="46" rx="8" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.4"/><path d="M'+X0+' '+RY+'H'+(X0+DX*6)+'" stroke="#8A6A4A" stroke-width="2"/>';
+      for(var j=0;j<7;j++){var yr=Y0+j,x=X0+j*DX,on=yr===1923||T.some(function(t,m){return t.y===yr&&(m<k||done)}),bad=j===pick;
+        r+='<path d="M'+x+' '+(RY-6)+'V'+(RY+6)+'" stroke="#8A6A4A" stroke-width="2"/>'+(on?'<circle cx="'+x+'" cy="'+RY+'" r="7" fill="#3F6B2E"/>':bad?'<circle cx="'+x+'" cy="'+RY+'" r="7" fill="none" stroke="#DB2E27" stroke-width="2"/>':'')+
+          '<text x="'+x+'" y="'+(RY+24)+'" font-size="13" font-weight="'+(on?900:400)+'" fill="'+(on?'#3F6B2E':'#2A2020')+'" text-anchor="middle">'+yr+'</text>'}
+      rg.innerHTML=r;bar.style.width=(done?100:k/2*90)+'%'}
+    draw();
+    function choose(j){if(done)return;var yr=Y0+j,t=T[k];pick=-1;
+      if(yr===1923){say(msg,'The old tree was planted in 1923. Find the two planted later.',1);draw();return}
+      if(T.some(function(q,m){return m<k&&q.y===yr})){say(msg,yr+' is already marked.',1);return}
+      if(yr!==t.y){pick=j;draw();say(msg,yr<t.y?'Too early. Try a <b>later</b> year.':'Too late. Try an <b>earlier</b> year.',1);return}
+      k++;draw();
+      if(k<2){say(msg,'The second tree was planted in 1925, about 20 m west. The third came a year later. When was that?');return}
+      done=true;draw();say(msg,'The third was planted in 1926, about 40 m west. And today…');
+      wait(function(){today=true;draw();lvDone(area,i,l,msg,'Those two trees can’t be seen to the west today.')},1600)}
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      if(p.y<RY-26){say(msg,'Tap a year on the <b>timeline</b> below.',1);return}
+      var j=Math.round((p.x-X0)/DX);if(j<0||j>6||Math.abs(p.x-(X0+j*DX))>22){say(msg,'Tap a <b>year</b> on the timeline.',1);return}choose(j)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','On the 1922–1928 timeline, press Enter to select the next year.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();choose(T[k].y-Y0)}});
+    later(function(){if(!done&&!k)say(msg,'Planted in 1923. Two years later is 1923 plus 2…')},8000);
+  },
+
+  /* 第 4 關：門廊leftright對稱。點一根柱子，再點另一邊一樣位置的那一根，配成一對（3 對） */
+  pairs:function(area,i,l){
+    var CX=[85,115,145,175,205,235],sel=-1,pair={},np=0,done=false,COL=['#DB2E27','#3E7EA8','#E0A030'];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="170" width="1200" height="40" fill="'+GRASS+'"/>'+
+      '<rect x="-20" y="66" width="90" height="104" fill="'+BRICK+'" stroke="'+BRICKD+'" stroke-width="1.4"/><rect x="250" y="66" width="90" height="104" fill="'+BRICK+'" stroke="'+BRICKD+'" stroke-width="1.4"/>'+
+      '<rect x="12" y="92" width="18" height="30" rx="8" fill="#F4ECDC" stroke="'+BRICKD+'" stroke-width="1"/><rect x="290" y="92" width="18" height="30" rx="8" fill="#F4ECDC" stroke="'+BRICKD+'" stroke-width="1"/>'+
+      '<path d="M-26 66H346L336 54H-16Z" fill="#7A6A62"/>'+
+      '<rect x="66" y="64" width="188" height="100" fill="#E8DCC4"/><rect x="96" y="96" width="128" height="68" rx="3" fill="#B8A888"/><rect x="136" y="108" width="48" height="56" rx="20" fill="#6A5444"/>'+
+      '<g id="pd"></g><rect x="58" y="160" width="204" height="6" fill="#D8CCB0"/><rect x="50" y="165" width="220" height="6" fill="#C8BCA0"/><g id="cg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pd=svg.querySelector('#pd'),cg=svg.querySelector('#cg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){
+      pd.innerHTML='<path d="M60 66L160 26L260 66Z" fill="'+(done?'#FFF4C8':STONE)+'" stroke="'+(done?'#BD9558':'#B8A888')+'" stroke-width="'+(done?3:1.8)+'"/><path d="M80 62L160 32L240 62Z" fill="none" stroke="#C8B898" stroke-width="1.2"/><rect x="60" y="64" width="200" height="8" fill="#E8DCC4" stroke="#B8A888" stroke-width="1"/>'+
+        (done?'<path d="M160 20V178" stroke="#6C2024" stroke-width="2" stroke-dasharray="5 4"/>':'');
+      var h='';CX.forEach(function(x,j){var p=pair[j],on=sel===j;
+        h+='<rect x="'+(x-7)+'" y="76" width="14" height="84" fill="'+(on?'#FFE8C8':'#FFFDF6')+'" stroke="'+(p!==undefined?COL[p]:on?'#DB2E27':'#B8A888')+'" stroke-width="'+(p!==undefined||on?2.6:1.2)+'"/><rect x="'+(x-10)+'" y="72" width="20" height="6" fill="#F2EADA" stroke="#B8A888" stroke-width="1"/><rect x="'+(x-10)+'" y="156" width="20" height="5" fill="#F2EADA" stroke="#B8A888" stroke-width="1"/>'+
+          (p!==undefined?'<circle cx="'+x+'" cy="118" r="8" fill="'+COL[p]+'"/><text x="'+x+'" y="123" font-size="13" font-weight="900" fill="#fff" text-anchor="middle">'+(p+1)+'</text>':'')});
+      cg.innerHTML=h;bar.style.width=(done?100:np/3*90)+'%'}
+    draw();
+    function side(j){return j<3?0:1}
+    function hit(j){if(done)return;
+      if(pair[j]!==undefined){say(msg,'Already paired. Find a column with no number.',1);return}
+      if(sel<0||sel===j){sel=sel===j?-1:j;draw();if(sel>=0)say(msg,'You chose the '+(side(j)?'right':'left')+' side, column <b>'+(side(j)?6-j:j+1)+'</b> from the end. Tap its match on the <b>other side</b>.');return}
+      if(side(sel)===side(j)){sel=j;draw();say(msg,'Now you’ve picked this one. Match it to the <b>other side</b>.');return}
+      if(sel+j!==5){var a=side(sel)?6-sel:sel+1,b=side(j)?6-j:j+1;sel=-1;draw();say(msg,'No match. From the ends, these are columns '+a+' and '+b+'. Count <b>from the ends toward the center</b>. The numbers should match.',1);return}
+      pair[sel]=pair[j]=np;np++;sel=-1;draw();
+      if(np>=3){done=true;draw();lvDone(area,i,l,msg,'All 3 pairs! Draw a line down the middle. Both sides match. That’s <b>symmetry</b>.');return}
+      say(msg,'You found a pair! Pairs left: '+(3-np)+'.')}
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      var b=-1,bd=22;CX.forEach(function(x,j){var d=Math.abs(p.x-x);if(d<bd){bd=d;b=j}});
+      if(b<0||p.y<40||p.y>176){say(msg,'Tap a white <b>column</b> under the porch.',1);return}hit(b)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to match a pair of columns.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();for(var j=0;j<3;j++)if(pair[j]===undefined){sel=j;hit(5-j);break}}});
+    later(function(){if(!done&&sel<0&&!np)say(msg,'Tap the far left column, then the far right.')},7000);
+  },
+
+  /* 第 5 關：typhoon要來，把支撐架拖到樹枝下面撐住，要照粗細，先撐最粗的 */
+  brace:function(area,i,l){
+    var GY=172,B=[{w:14,x1:160,y1:98,x2:52,y2:104,tx:72},{w:9,x1:160,y1:86,x2:278,y2:90,tx:256},{w:5,x1:160,y1:122,x2:232,y2:130,tx:212}],PL={x:126,y:166},hold=false,hx=0,hy=0,done=false,n=0,tm=0,windy=1;
+    B.forEach(function(b){b.ok=false});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#C8D8E0"><rect x="-400" y="'+GY+'" width="1200" height="40" fill="'+GRASS+'"/><g id="wg"></g>'+
+      '<path d="M146 '+GY+'Q150 120 148 60H172Q170 120 174 '+GY+'Z" fill="'+BARK+'" stroke="'+BARKD+'" stroke-width="1.6"/>'+crown(160,62,140,52,6)+'<g id="bg"></g><g id="pg"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wg=svg.querySelector('#wg'),bg=svg.querySelector('#bg'),pg=svg.querySelector('#pg');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function by(b,x){var t=(x-b.x1)/(b.x2-b.x1);return b.y1+(b.y2-b.y1)*t+sway(b)*t}
+    function sway(b){return b.ok?0:Math.sin(tm*3+b.w)*windy*(18-b.w)*.4}
+    function draw(){var h='';
+      B.forEach(function(b){var ey=b.y2+sway(b);h+='<path d="M'+b.x1+' '+b.y1+'Q'+f1((b.x1+b.x2)/2)+' '+f1((b.y1+ey)/2-6)+' '+b.x2+' '+f1(ey)+'" stroke="'+BARK+'" stroke-width="'+b.w+'" fill="none" stroke-linecap="round"/>'+
+        '<circle cx="'+b.x2+'" cy="'+f1(ey-6)+'" r="'+(b.w+6)+'" fill="'+LEAFL+'"/>'+
+        (b.ok?prop(b.tx,GY,GY-by(b,b.tx)-2):(!done&&!hold?'':'<path d="M'+b.tx+' '+(GY-4)+'V'+f1(by(b,b.tx)+10)+'" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" opacity=".8"/>'))});
+      bg.innerHTML=h;
+      var w='';for(var k=0;k<4;k++){var x=((tm*(60+k*20)+k*90)%420)-50;w+='<path d="M'+f1(x)+' '+(30+k*36)+'q20 -8 40 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="'+(windy>1?.9:.5)+'"/>'}wg.innerHTML=w;
+      pg.innerHTML=(n<3?'<g transform="translate('+PL.x+' '+PL.y+')"><path d="M-22 2L22 -4M-22 8L22 2" stroke="#B8925A" stroke-width="5" stroke-linecap="round"/>'+(!hold&&!done?'<circle r="24" fill="none" stroke="#DB2E27" stroke-width="2.2" stroke-dasharray="4 3"/>':'')+'</g>':'')+
+        (hold?prop(hx,hy+30,30):'');
+      bar.style.width=(done?100:n/3*90)+'%'}
+    draw();
+    anim(function(dt){tm+=dt;draw()});
+    function next(){var m=null;B.forEach(function(b){if(!b.ok&&(!m||b.w>m.w))m=b});return m}
+    function drop(x){var t=null,bd=26;B.forEach(function(b){var d=Math.abs(x-b.tx);if(d<bd){bd=d;t=b}});
+      if(!t){say(msg,'Drag the support under a branch, near its tip.',1);return}
+      if(t.ok){say(msg,'Already supported!',1);return}
+      if(t!==next()){say(msg,'That’s a thinner one. Start with the <b>thickest, heaviest</b> branch. It breaks most easily in wind.',1);return}
+      t.ok=true;n++;draw();
+      if(n>=3){done=true;windy=2.4;wait(function(){windy=1;lvDone(area,i,l,msg,'The wind blew hard, but all 3 branches held!')},1400);return}
+      say(msg,n===1?'Thickest branch safe! Next, the second thickest.':'Just the thinnest left!')}
+    drag(svg,function(t,p){if(done||n>=3)return;
+      if(t==='down'){if(dist(p,PL)<30){hold=true;hx=p.x;hy=p.y-20;draw()}else say(msg,'Drag a <b>support</b> in a red circle under a branch.',1);return}
+      if(t==='move'&&hold){hx=clamp(p.x,10,310);hy=clamp(p.y-20,40,160);draw();return}
+      if(t==='up'&&hold){hold=false;drop(hx);draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to prop up the thickest branch.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var b=next();if(b)drop(b.tx)}});
+    later(function(){if(!done&&!n)say(msg,'Which branch is thickest? Look on the left.')},8000);
+  },
+
+  /* 第 6 關：躺著往上看，雲飄過canopy的縫，飄到縫裡才點得到，數 5 seen */
+  clouds:function(area,i,l){
+    var H=[{x:88,y:66,r:32},{x:220,y:58,r:30},{x:160,y:134,r:32}],C=[],n=0,done=false,id=0;
+    function add(x,lane){C.push({x:x,y:lane?134:62,sp:20+(id%3)*4,k:++id,got:0})}
+    add(20,0);add(-80,0);add(-180,0);add(70,1);add(-40,1);add(-150,1);
+    var hole=H.map(function(h){return 'M'+(h.x-h.r)+' '+h.y+'a'+h.r+' '+h.r+' 0 1 0 '+(h.r*2)+' 0a'+h.r+' '+h.r+' 0 1 0 '+(-h.r*2)+' 0Z'}).join('');
+    var leaf='';var r=rnd(12);for(var k=0;k<150;k++){var x=r()*430-55,y=r()*390-100;if(H.some(function(h){return Math.hypot(x-h.x,y-h.y)<h.r+10}))continue;leaf+='<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(8+r()*8)+'" fill="'+(k%2?LEAFL:LEAFD)+'"/>'}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+LEAF+';overflow:visible"><rect x="-400" y="0" width="1200" height="190" fill="#8EC4E8"/><g id="cg"></g>'+
+      '<path d="M-400 -300H800V600H-400Z'+hole+'" fill="'+LEAF+'" fill-rule="evenodd"/>'+leaf+
+      H.map(function(h){return '<circle cx="'+h.x+'" cy="'+h.y+'" r="'+h.r+'" fill="none" stroke="'+LEAFD+'" stroke-width="4"/>'}).join('')+
+      '<path d="M-60 192L-10 180Q80 150 150 172M380 -20L330 10Q270 40 250 100" stroke="'+BARK+'" stroke-width="9" fill="none" stroke-linecap="round"/><g id="ng"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cg=svg.querySelector('#cg'),ng=svg.querySelector('#ng');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function inHole(c){return H.some(function(h){return Math.hypot(c.x-h.x,c.y-h.y)<h.r-6})}
+    function draw(){cg.innerHTML=C.map(function(c){return cloud(c.x,c.y,.62,c.got?'#FFF4C8':'#fff')}).join('');
+      ng.innerHTML=C.filter(function(c){return c.got&&inHole(c)}).map(function(c){return '<circle cx="'+f1(c.x)+'" cy="'+f1(c.y-4)+'" r="10" fill="#DB2E27"/><text x="'+f1(c.x)+'" y="'+f1(c.y+1)+'" font-size="13" font-weight="900" fill="#fff" text-anchor="middle">'+c.got+'</text>'}).join('')+
+        '<text x="160" y="20" font-size="15" font-weight="900" fill="#fff" text-anchor="middle" stroke="'+LEAFD+'" stroke-width="4" paint-order="stroke">Clouds: '+n+' seen</text>';
+      bar.style.width=(done?100:n/5*90)+'%'}
+    draw();
+    anim(function(dt){C.forEach(function(c){c.x+=c.sp*dt;if(c.x>370){c.x=-50;c.got=0;c.sp=20+(++id%3)*4}});draw()});
+    function count(c){n++;c.got=n;draw();
+      if(n>=5){done=true;lvDone(area,i,l,msg,'You counted 5! Clouds drift past the gaps one by one.');return}
+      say(msg,'Cloud number <b>'+n+'</b>!')}
+    drag(svg,function(t,p){if(done||t!=='down')return;
+      var b=null,bd=30;C.forEach(function(c){var d=dist(p,c);if(d<bd){bd=d;b=c}});
+      if(!b){say(msg,H.some(function(h){return dist(p,h)<h.r})?'No cloud in this gap yet. Wait for one.':'Tap a cloud in a <b>gap</b>.',1);return}
+      if(b.got){say(msg,'Already counted! Wait for the next one.',1);return}
+      if(!inHole(b)){say(msg,'Leaves hide that cloud. Tap when it appears in a gap.',1);return}
+      count(b)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to count clouds through the leaves.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();var c=C.filter(function(x){return !x.got&&inHole(x)})[0];if(c)count(c);else say(msg,'No clouds in view yet. Wait a moment.',1)}});
+    later(function(){if(!done&&!n)say(msg,'Watch the gap at the top left. Tap the cloud as it enters.')},7000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

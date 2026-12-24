@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pod Mission · Xinshi</title>
+<meta name="description" content="Pop edamame out of a pod. Read a weather card, tend the furrows and count plump pods to decide when to harvest. Sort the beans and draw a pie chart.">
+<link rel="canonical" href="https://tainanyo.tw/en/edamame.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/edamame.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/edamame.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/edamame.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/edamame.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/edamame.html">
+<meta property="og:title" content="Pod Mission · Xinshi">
+<meta property="og:description" content="Pop edamame out of a pod. Read a weather card, tend the furrows and count plump pods to decide when to harvest. Sort the beans and draw a pie chart.">
+<meta property="og:image" content="https://tainanyo.tw/img/edamame.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pod Mission · Xinshi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Pod Mission","url":"https://tainanyo.tw/en/edamame.html","description":"Pop edamame out of a pod. Read a weather card, tend the furrows and count plump pods to decide when to harvest. Sort the beans and draw a pie chart.","inLanguage":"en","image":"https://tainanyo.tw/img/edamame.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/edamame.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"新市（臺南市新市區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"新市區"},"geo":{"@type":"GeoCoordinates","latitude":23.0795,"longitude":120.2953}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Pod Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Xinshi illustrated map"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between Fresh and Dry"><button type="button" data-era="now" aria-pressed="true">Fresh</button><button type="button" data-era="past" aria-pressed="false">Dry</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var LAND='#E8E2CC',SOIL='#C8A878',SOIL2='#A88A5E',WET='#8A6A44',GRN='#6FA84A',GRN2='#4E8A34',POD='#8CC45A',POD2='#5E9A3A',DRY='#B08E5E',DRY2='#7A5E3A',YEL='#D8C468',YEL2='#A8944A';
+var WATER='#8EC5E0',WATER2='#5EA0C8',WOOD='#8A5A3A',ROOF='#B84A3A',WALL='#F2EADA',STEEL='#9AA6AE',STEEL2='#5E6A72';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+// 豆莢（橫的，尾巴在左邊）：n 顆豆；o.flat Flat、o.yel 變黃、o.dry 乾成褐色、o.gone 已經擠出去的豆子（從左邊數）、o.rot 角度
+function podLen(n){return 18*n+8}
+function pod(x,y,s,o){o=o||{};var n=o.n||3,L=podLen(n),h=o.flat?6:9,c=o.dry?DRY:(o.yel?YEL:POD),c2=o.dry?DRY2:(o.yel?YEL2:POD2),gone=o.gone||0;
+  var g='<g transform="translate('+f1(x)+' '+f1(y)+') rotate('+(o.rot||0)+') scale('+f1(s||1)+')">';
+  g+='<path d="M'+(-L/2+1)+' -1Q'+(-L/2-6)+' -2 '+(-L/2-9)+' -7" stroke="'+c2+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  for(var x2=-L/2+4;x2<L/2-2;x2+=3.4)g+='<path d="M'+f1(x2)+' '+f1(-h-1)+'l-1 -2.6M'+f1(x2)+' '+f1(h+1)+'l-1 2.6" stroke="'+c2+'" stroke-width=".8" opacity=".7"/>';
+  g+='<path d="M'+(-L/2)+' 0Q'+(-L/2)+' '+(-h)+' '+(-L/2+h)+' '+(-h)+'H'+(L/2-h)+'Q'+(L/2+3)+' '+(-h)+' '+(L/2+5)+' 0Q'+(L/2+3)+' '+h+' '+(L/2-h)+' '+h+'H'+(-L/2+h)+'Q'+(-L/2)+' '+h+' '+(-L/2)+' 0Z" fill="'+c+'" stroke="'+c2+'" stroke-width="1.4"/>';
+  if(!o.flat)for(var k=gone;k<n;k++){var bx=-L/2+13+18*k;g+='<ellipse cx="'+bx+'" cy="0" rx="8.4" ry="'+(h-1)+'" fill="'+c+'" stroke="'+c2+'" stroke-width="1.1"/><ellipse cx="'+(bx-2.4)+'" cy="-3" rx="3" ry="1.6" fill="#fff" opacity=".35"/>'}
+  if(o.flat)g+='<path d="M'+(-L/2+6)+' 0H'+(L/2-4)+'" stroke="'+c2+'" stroke-width="1" opacity=".6"/>';
+  return g+'</g>'}
+// 豆子
+function bean(x,y,r,c){return '<ellipse cx="'+f1(x)+'" cy="'+f1(y)+'" rx="'+f1(r)+'" ry="'+f1(r*.82)+'" fill="'+(c||'#9CD06A')+'" stroke="#5E9A3A" stroke-width="1"/><ellipse cx="'+f1(x-r*.3)+'" cy="'+f1(y-r*.3)+'" rx="'+f1(r*.32)+'" ry="'+f1(r*.18)+'" fill="#fff" opacity=".5"/>'}
+// 一片葉子
+function leaf(x,y,r,c){return '<ellipse cx="'+f1(x)+'" cy="'+f1(y)+'" rx="9" ry="5.4" transform="rotate('+r+' '+f1(x)+' '+f1(y)+')" fill="'+(c||GRN)+'" stroke="'+GRN2+'" stroke-width="1"/>'}
+// 一株soybean：x,y 是根的位置；o.dry Dry（葉子掉光、豆莢乾褐）；o.droop 垂頭（缺水）
+function plant(x,y,s,o){o=o||{};var sc=o.dry?DRY2:GRN2,h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<path d="M0 0V-56M0 -18L-15 -30M0 -32L15 -44M0 -46L-11 -58" stroke="'+sc+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  if(!o.dry){var LF=o.droop?[[-17,-24,60],[17,-38,-60],[-12,-52,70],[0,-58,90]]:[[-19,-32,-20],[-24,-24,30],[19,-46,20],[24,-38,-30],[-13,-60,-40],[4,-62,10]];
+    LF.forEach(function(a){h+=leaf(a[0],a[1],a[2],o.droop?'#9AB86A':GRN)})}
+  if(!o.droop)[[-7,-12,62],[7,-24,-62],[-7,-38,62],[7,-50,-62]].forEach(function(a){h+=pod(a[0],a[1],.4,{n:3,dry:o.dry,rot:a[2]})});
+  return h+'</g>'}
+// 一條一條的raised bed（從旁邊看的剖面）：x 中間、y 地面、w 寬
+function ridge(x,y,w,c){return '<path d="M'+f1(x-w/2-8)+' '+y+'L'+f1(x-w/2)+' '+(y-24)+'H'+f1(x+w/2)+'L'+f1(x+w/2+8)+' '+y+'Z" fill="'+(c||SOIL)+'" stroke="'+SOIL2+'" stroke-width="1.2"/>'}
+// 大型combine harvester（車頭朝左）；o.night 開大燈
+function harvester(x,y,s,o){o=o||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  if(o.night)h+='<path d="M-40 -18L-110 -40V6Z" fill="#FFF3B0" opacity=".45"/>';
+  h+='<rect x="-34" y="-34" width="64" height="26" rx="4" fill="#3E8A4A" stroke="#22502A" stroke-width="1.4"/><rect x="2" y="-52" width="24" height="20" rx="3" fill="#4E9A5A" stroke="#22502A" stroke-width="1.2"/><rect x="6" y="-48" width="16" height="10" rx="2" fill="#DCEEF6"/>';
+  h+='<rect x="-50" y="-22" width="18" height="14" rx="3" fill="#E0A030" stroke="#8A5A1A" stroke-width="1.2"/><path d="M-48 -15H-34" stroke="#8A5A1A" stroke-width="1.2"/>';
+  h+='<circle cx="-18" cy="-6" r="8" fill="#2A2A2A"/><circle cx="16" cy="-6" r="8" fill="#2A2A2A"/><circle cx="-18" cy="-6" r="3" fill="#8A9AA2"/><circle cx="16" cy="-6" r="3" fill="#8A9AA2"/>';
+  if(o.night)h+='<circle cx="-34" cy="-30" r="3" fill="#FFE680"/>';
+  return h+'</g>'}
+// 冷藏貨車（車頭朝右）
+function truck(x,y,s){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<rect x="-34" y="-36" width="46" height="28" rx="2" fill="#F4F6F8" stroke="'+STEEL2+'" stroke-width="1.4"/><path d="M-20 -22h12M-14 -28v12M-18 -26l8 8M-10 -26l-8 8" stroke="'+WATER2+'" stroke-width="1.6" stroke-linecap="round"/>';
+  h+='<path d="M12 -8V-28H24L32 -18V-8Z" fill="#DB2E27" stroke="#8A1E1A" stroke-width="1.2"/><rect x="15" y="-25" width="8" height="7" fill="#DCEEF6"/>';
+  h+='<circle cx="-22" cy="-6" r="5.4" fill="#2A2A2A"/><circle cx="22" cy="-6" r="5.4" fill="#2A2A2A"/>';
+  return h+'</g>'}
+// Freezing
+function factory(x,y,s){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<rect x="-46" y="-40" width="92" height="40" fill="#E4E8EA" stroke="'+STEEL2+'" stroke-width="1.4"/><path d="M-46 -40L-31 -54V-40L-16 -54V-40L-1 -54V-40L14 -54V-40L29 -54V-40L46 -54V-40" fill="#B8C4CA" stroke="'+STEEL2+'" stroke-width="1.2" stroke-linejoin="round"/>';
+  h+='<rect x="-12" y="-22" width="24" height="22" fill="#8A9AA2"/><circle cx="-30" cy="-22" r="8" fill="#fff" stroke="'+WATER2+'" stroke-width="1.4"/><path d="M-30 -28v12M-35 -25l10 6M-35 -19l10 -6" stroke="'+WATER2+'" stroke-width="1.4"/>';
+  return h+'</g>'}
+// 農會的房子（示意）
+function nonghui(x,y,s){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  h+='<rect x="-44" y="-46" width="88" height="46" fill="'+WALL+'" stroke="#B8A888" stroke-width="1.4"/><rect x="-48" y="-52" width="96" height="8" rx="2" fill="#5E9A48"/>';
+  for(var k=0;k<4;k++)h+='<rect x="'+(-36+k*20)+'" y="-38" width="12" height="12" fill="#CFE6EE" stroke="#9AB0B8"/>';
+  h+='<rect x="-12" y="-20" width="24" height="20" fill="#9AB0B8"/><path d="M0 -20V0" stroke="#7A8E96"/>';
+  return h+'</g>'}
+// 從旁邊看的人
+function person(x,y,s,c,opt){opt=opt||{};var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1((opt.dir||1)*s)+' '+f1(s)+')">';
+  h+='<path d="M-4 0V-14M4 0V-14" stroke="#5A4E48" stroke-width="4" stroke-linecap="round"/>';
+  h+='<path d="M-9 -13Q-10 -30 0 -32Q10 -30 9 -13Z" fill="'+c+'"/>';
+  h+='<circle cy="-39" r="7.5" fill="#E8B890"/><circle cx="3" cy="-40" r="1.1" fill="#2A2020"/>';
+  h+=opt.hat?'<path d="M-13 -42Q0 -56 13 -42Z" fill="#E8D49A" stroke="#B8A06A"/>':'<path d="M-7 -41Q-6 -48 0 -47.5Q6 -48 7 -41" fill="#3A2E28"/>';
+  if(opt.point)h+='<path d="M6 -26L16 -44" stroke="#E8B890" stroke-width="3.4" stroke-linecap="round"/>';
+  return h+'</g>'}
+// 天氣小圖：k = sun Sun、rain Rain、storm Storm
+function wx(x,y,k,s){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  if(k==='sun'){h+='<circle r="8" fill="#F5C842"/>';for(var a=0;a<8;a++){var r=a*Math.PI/4;h+='<path d="M'+f1(Math.cos(r)*11)+' '+f1(Math.sin(r)*11)+'L'+f1(Math.cos(r)*15)+' '+f1(Math.sin(r)*15)+'" stroke="#E0A020" stroke-width="2" stroke-linecap="round"/>'}}
+  else{h+='<g fill="'+(k==='storm'?'#7A8A98':'#B8C4CC')+'"><circle cx="-6" cy="-2" r="7"/><circle cx="4" cy="-5" r="8"/><circle cx="10" cy="0" r="6"/><rect x="-12" y="-2" width="26" height="8" rx="4"/></g>';
+    var n=k==='storm'?5:3;for(var j=0;j<n;j++)h+='<path d="M'+(-9+j*(18/(n-1)))+' 9l-2 6" stroke="'+WATER2+'" stroke-width="2" stroke-linecap="round"/>'}
+  return h+'</g>'}
+// edamame麵、edamame香腸、brown soybeans香酥（農會的加工品，示意）
+function goods(x,y,k,s){var h='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  if(k==='noodle')h+='<rect x="-14" y="-30" width="28" height="30" rx="3" fill="#F4E8C8" stroke="#B89A5A" stroke-width="1.2"/><path d="M-9 -20q3 3 6 0t6 0t6 0M-9 -13q3 3 6 0t6 0t6 0" stroke="#7EB04A" stroke-width="1.8" fill="none"/><ellipse cx="0" cy="-5" rx="5" ry="3" fill="#8CC45A"/>';
+  else if(k==='sausage')h+='<rect x="-16" y="-22" width="32" height="22" rx="3" fill="#F2D8C8" stroke="#B87A5A" stroke-width="1.2"/><rect x="-11" y="-16" width="22" height="9" rx="4.5" fill="#C0503A"/><circle cx="-4" cy="-12" r="1.6" fill="#8CC45A"/><circle cx="4" cy="-11" r="1.6" fill="#8CC45A"/>';
+  else h+='<rect x="-16" y="-24" width="32" height="24" rx="3" fill="#6A4A30" stroke="#3E2A1A" stroke-width="1.2"/>'+bean(-5,-12,4.4,'#A8865A')+bean(5,-12,4.4,'#A8865A');
+  return h+'</g>'}
+var ICON={
+  pod:'<path d="M-11 2Q-11 -5 -4 -5H6Q12 -5 12 0Q12 5 6 5H-4Q-11 5 -11 2Z" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="-3" cy="0" r="2.4" fill="#fff"/><circle cx="4" cy="0" r="2.4" fill="#fff"/><path d="M-11 1L-14 -3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+  sprout:'<path d="M0 11V-2" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M0 -2Q-10 -2 -10 -10Q-2 -10 0 -2ZM0 -2Q10 -2 10 -10Q2 -10 0 -2Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M-10 11H10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  water:'<path d="M0 -11Q8 -1 8 4A8 8 0 0 1 -8 4Q-8 -1 0 -11Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-3 4Q-3 7 0 7" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+  count:'<circle r="10" fill="none" stroke="#fff" stroke-width="1.9"/><path d="M-5 0l3.4 3.6L5.6 -4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  sorter:'<path d="M0 -11V-3M0 -3L-9 8M0 -3L9 8" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="0" cy="-3" r="2.2" fill="#fff"/><path d="M-12 11H-6M6 11H12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  pie:'<circle r="10" fill="none" stroke="#fff" stroke-width="1.9"/><path d="M0 0V-10A10 10 0 0 1 3 9.5Z" fill="#fff"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+function idCard(t1,t2,art,C){
+  var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF4EE" role="img" aria-label="'+t1+': what it looks like"><rect x="-400" y="168" width="1200" height="60" fill="'+SOIL+'"/>'+art;
+  C.forEach(function(c){s+='<path d="M'+c[3]+' '+c[4]+'L'+c[1]+' '+(c[2]-5)+'" stroke="#8A7A70" stroke-width="1.2"/><circle cx="'+c[3]+'" cy="'+c[4]+'" r="2.6" fill="#DB2E27"/>'+
+    '<text x="'+c[1]+'" y="'+c[2]+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#EAF4EE" stroke-width="4" paint-order="stroke">'+c[0]+'</text>'});
+  return s+'<text x="160" y="30" font-size="22" font-weight="900" fill="#2A2020" text-anchor="middle" font-family="Noto Serif,Songti TC,serif" stroke="#EAF4EE" stroke-width="4" paint-order="stroke">'+t1+'</text>'+(t2?'<text x="160" y="186" font-size="14" font-weight="700" fill="#5A4A3A" text-anchor="middle">'+t2+'</text>':'')+'</svg>';
+}
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖：Xinshi edamame。左邊是一塊一塊的Field，右上是Freezing（示意，不是真的位置），右下是Xinshi Farmers’ Association。
+// 「Fresh」（地圖一開始的樣子）綠綠的；「Dry」葉子掉光、豆莢乾成褐色
+var STOPS=[{lv:1,n:'Field',x:200,y:230,k:'plant'},{lv:2,n:'Sowing',x:370,y:330,k:'seed'},{lv:3,n:'Furrows',x:190,y:440,k:'ditch'},{lv:4,n:'Harvest',x:430,y:170,k:'harvest'},{lv:5,n:'Freezing',x:650,y:160,k:'factory'},{lv:6,n:'Co-op',x:630,y:440,k:'nonghui'}];
+var FIELDS=[[90,110,230,190],[90,330,230,190],[330,90,190,150],[330,270,150,150]];
+function marker(s){
+  var t='<g transform="translate('+s.x+' '+s.y+')">';
+  if(s.k==='plant')return t+plant(-14,18,.7)+plant(14,18,.7)+'</g>';
+  if(s.k==='seed')return t+ridge(0,18,60)+'<path d="M-14 4V-6M14 4V-6" stroke="'+GRN2+'" stroke-width="2"/><ellipse cx="-14" cy="-8" rx="5" ry="3" fill="'+GRN+'"/><ellipse cx="14" cy="-8" rx="5" ry="3" fill="'+GRN+'"/></g>';
+  if(s.k==='ditch')return t+'<rect x="-44" y="-2" width="88" height="20" fill="'+WATER+'"/>'+ridge(-24,18,30)+ridge(24,18,30)+'</g>';
+  if(s.k==='harvest')return t+harvester(4,18,.8)+'</g>';
+  if(s.k==='factory')return t+factory(0,18,.8)+truck(-56,18,.6)+'</g>';
+  return t+nonghui(0,18,.8)+'</g>';
+}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+LAND+'"/>';
+  // 路
+  h+='<path d="M-400 560H1200M560 -300V900" stroke="#D8D0C0" stroke-width="30"/><path d="M-400 560H1200M560 -300V900" stroke="#fff" stroke-width="2" stroke-dasharray="14 12"/>';
+  // 田（raised bed的線）
+  FIELDS.forEach(function(f){h+='<rect x="'+f[0]+'" y="'+f[1]+'" width="'+f[2]+'" height="'+f[3]+'" rx="6" fill="'+SOIL+'" stroke="#D8C8A0" stroke-width="6"/>';
+    for(var y=f[1]+12;y<f[1]+f[3]-6;y+=16)h+='<path d="M'+(f[0]+8)+' '+y+'H'+(f[0]+f[2]-8)+'" stroke="'+SOIL2+'" stroke-width="2" opacity=".6"/>'});
+  // 灌溉的水溝
+  h+='<path d="M70 300H560M70 80V540" stroke="'+WATER+'" stroke-width="8"/>';
+  h+='<g id="deco"></g>';
+  // 往加工廠的路名
+  h+='<text x="600" y="76" font-size="13" fill="#8A7A70">To plant</text>';
+  // 路線
+  h+='<path d="M200 230Q300 300 370 330Q260 400 190 440Q300 260 430 170Q540 140 650 160Q700 300 630 440" stroke="#DB2E27" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round" opacity=".55"/>';
+  var T=function(t,x,y,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Xinshi edamame',420,598,24,'#6C2024');
+  h+=T('Xinshi District, Tainan City',420,616,14,'#8A7A70');
+  h+='<g transform="translate(740 60)"><circle r="16" fill="#FFF8EC" stroke="#BD9558" stroke-width="1.5"/><path d="M0 -11L5 4L0 1L-5 4Z" fill="#DB2E27"/><text y="12" font-size="9" fill="#5A4E48" text-anchor="middle">N</text></g>';
+  h+=T('Picture map, not to scale',400,700,12,'#8A7A70');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+38)+'" cy="'+(s.y-38)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+38)+'" y="'+(s.y-33.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+42)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var p='',q='',R=rnd(7);
+  FIELDS.forEach(function(f){
+    for(var y=f[1]+24;y<f[1]+f[3]-6;y+=34)for(var x=f[0]+20;x<f[0]+f[2]-10;x+=34){var dx=(R()-.5)*6;
+      if(STOPS.some(function(t){return Math.hypot(t.x-x,t.y-y)<70}))continue;
+      q+=plant(x+dx,y,.3);p+=plant(x+dx,y,.3,{dry:1})}});
+  q+=person(150,300,.7,'#3E7EA8',{hat:1})+person(420,250,.7,'#C8402E',{hat:1,dir:-1});
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'<text x="420" y="636" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Dry beans: brown pods a month later</text></g><g id="now">'+q+'<text x="420" y="636" font-size="15" fill="#6C2024" text-anchor="middle" stroke="'+LAND+'" stroke-width="4" paint-order="stroke">Edamame: green pods about 80% full</text></g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[110,24,620,620],kick:'Pod Mission',h:'Xinshi edamame',
+   html:'<p><b>Xinshi</b>, the hometown of the <b>edamame</b>, is a place in Tainan where a large amount of edamame is cultivated. In Xinshi, edamame is planted twice a year: once in spring and once in autumn.</p><p>In Taiwan, edamame is mainly harvested in <b>November and December</b> and <b>from April to June</b>. A large portion of it is frozen and shipped by ship to <b>Japan</b>.</p><p class="task">Walk with a Xinshi farmer from the edamame fields to the local farmers’ association. Earn a stamp for each level!</p>',
+   after:'<p class="note">In the upper right corner of the map, you can switch between <b>edamame in its green stage / dried edamame</b> to see the two different appearances of the same field.<br>For grown-ups: The main harvesting periods for edamame in Taiwan are from April to June and from November to December (according to Agricultural Affairs Department, Issue 253 of “Agricultural Policy and Situation”). In Xinshi, the harvesting period for the autumn crop is determined based on the planting date and the growth period (roughly from early November to early December); the Xinshi District farmers’ association has not issued any official announcements regarding this. Since the edamame fields are privately owned, it is necessary to obtain permission from the landowners before entering them.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · Field',h:'Pop out the beans',
+   html:'<p>Uncle picked some edamame pods for you. These pods are covered with a fine layer of <b>fluff</b>, which is why they are called <b>edamame</b>.</p><p>Edamame is actually just <b>soybean</b> that is still quite tender. When the beans inside the pod have reached 80% full, they are ready for harvesting. The Japanese call them <b>edamame in Japanese</b>. If left unharvested and the pods are allowed to dry, they will become <b>yellow soybean</b>, the dried form of soybean.</p><p class="note">For grown-ups: See the 253rd issue of “Agricultural Policy and Conditions” published by the Ministry of Agriculture, which states that “edamame are fresh soybean pods that are harvested when they have reached 80% full maturity; the pods are covered with fine hairs, which is why they are called edamame.” Additionally, refer to Zhou Guolong’s article “Soybean Varieties Suitable for Edamame Production and Cultivation Management Techniques” from the Kaohsiung District Agricultural Improvement Station (in Japan, these are called edamame in Japanese; soybeans are classified into yellow, green, black, and brown varieties based on the color of their seed coats; the harvesting of soybean seeds occurs 25–35 days after the fresh edamame pods are harvested). The direction in which the soybean pods are squeezed is indicated by the game illustration.</p>',
+   task:'Start at the stem on the left and push along the pod to pop the beans out. Empty all <b>three pods</b>!',game:'squeeze',stamp:['pod','Beans popped'],
+   win:'The bowl is filled with green edamame! So tender… that’s exactly what edamame is like.',
+   why:['Are edamame, yellow soybean, and black soybeans different types of beans?','They are all varieties of the <b>soybean</b> plant. When they are still young, they are called edamame. After <b>25 to 35 days</b>, when the leaves have all fallen off and the pods have turned brown, the harvested beans are the dried soybeans. The skins of soybeans can come in yellow, green, black, or dark brown (coffee-colored); the black soybeans from <b>Xiaying</b> have black skins.'],
+   q:{t:'Leave edamame on the plant for another month. What will be inside the dry pods?',o:['Dry soybeans, like yellow soybeans','Mung beans','peanut'],a:0,hint:'Think about it, when is edamame still a tender plant?',
+      e:'That’s right! Inside it are dry <b>soybean</b> particles, similar to <b>yellow soybean</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · Sowing',h:'Pick a day to sow',
+   html:'<p>Edamame is planted in <b>late summer</b> (around late August to mid-September).</p><p>A <b>tractor</b> pulls the planter. It builds long <b>raised beds</b> and drops one seed in each hole. Choose the day carefully. Too much water can spoil the seeds!</p><p class="note">For grown-ups: For reference, refer to the article by Zhou Guolong from the Kaohsiung District Agricultural Improvement Station: “The appropriate planting period for autumn crops in Yunjianan is from late August to mid-September.”The tractor is equipped with a vacuum seeder that can form ridges, planting two rows in each ridge, with one seed per hole. If continuous rainfall causes waterlogging during the sowing of autumn crops, the seeds may rot or the seed leaves may fail to emerge from the soil. Germination is most optimal at 28–32 °C, and the seeds take 3–5 days to emerge from the soil; for the variety “Tainan Asian Vegetable No. 2“ at the Tainan District Agricultural Reform Station, germination occurs about 3–7 days after sowing. The appearance of the weather card and the seeds is simply for the game.</p>',
+   task:'Check the <b>six-day forecast</b>. Tap a day to plant so the seeds have time to sprout.',game:'sow',stamp:['sprout','Sprouts'],
+   win:'After being sown, the weather remained clear and sunny. The seeds absorbed just the right amount of water and began to sprout.',
+   why:['Why is it necessary to avoid rainy weather when sowing in autumn?','Seeds need water to germinate, but too <b>much water</b> in the soil can also be harmful. When seeds are sown in autumn, if it <b>rains continuously</b> and the fields get flooded, the seeds will rot and fail to sprout.'],
+   q:{t:'Which weather is worst for newly sown edamame seeds?',o:['sunny day','Continuous heavy rain','A little bit of wind'],a:1,hint:'Think about how those seeds ended up rotting.',
+      e:'That’s right! What I fear most is <b>continuous heavy rain</b>, which can cause the fields to be flooded.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Furrows',h:'Water or drain?',
+   html:'<p>Edamame grows on a <b>raised bed</b>. The low space between two beds is a <b>furrow</b>. Put water only in the furrows.</p><p>Stop when the water reaches <b>80%</b> of the bed’s height. Water creeps up through soil like water soaking into a paper towel. That’s <b>capillary action</b>. Edamame needs water, but its roots shouldn’t sit in it.</p><p class="note">For grown-ups: See the advice by Zhou Guolong from the Kaohsiung District Agricultural Improvement Station: “7–10 days after sowing, once the seeds have germinated, irrigate the furrow to a depth of 8 centimeters. The remaining water will rise to the surface of the furrow through capillary action. During the flowering period and until the pods begin to turn yellow and are ready for harvest, it is important to keep the area dry; in case of heavy rain, ensure proper drainage. The ideal furrow depth is about 15–20 centimeters.” The phrase “just like how a paper towel absorbs water” is used for illustration; the layout of the three plots of land and the method of irrigating by pouring water upward are simplified for the game.</p>',
+   task:'Swipe <b>up</b> to water a dry field to the red line. Swipe <b>down</b> to drain a flooded one. Leave the field with just enough water alone.',game:'ditch',stamp:['water','Furrows ready'],
+   win:'The fields that were short of water were irrigated until the red dotted line was reached; those that were flooded were drained, and the edamame in all three fields are now in good condition!',
+   why:['Why isn’t it necessary to fill the entire ridge with water?','Edamame needs water, but <b>don’t soak the roots</b>. Fill the furrows to 80% of the bed’s height. Water seeps up to the roots. Keep the field <b>a bit drier</b> at flowering and just before harvest. Drain heavy rain quickly.'],
+   q:{t:'Where should you put the water, and how high should it reach?',o:['Submerge the entire ridge in water','Pour it from above until it overflows.','Into the furrows, up to 80% of the bed’s height'],a:2,hint:'Think about where that dotted line just was.',
+      e:'Right! Fill the <b>furrow</b> to about <b>80%</b> of the bed’s height.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Harvest',h:'Count the pods. Ready yet?',
+   html:'<p>The edamame have grown up. When should they be harvested? It depends on how many pods on the whole plant have swollen.</p><p>When nearly <b>nine out of ten</b> (more than 85%) of the pods on a whole plant are <b>80% full</b>, it is time to harvest. If it is too early, the beans are still too small; if it is too late, the pods will turn yellow and become unsellable. Once it is ready for harvesting, just bring in the huge <b>combine harvester</b>.</p><p class="note">For grown-ups: See ”Zhou Guolong Wen from the Agricultural Improvement Station in Kaohsiung District” and ”Tainan District Agricultural Improvement Station’s ’Tainan Asian Vegetable No. 2’” — for these varieties, the optimal harvesting time is when more than 85% of the pods have reached 80% fullness. If the pods are harvested too late, they will turn yellow and lose their commercial value. Fresh pods are mostly harvested using the large FMC7100 combine harvester, from night until early morning. In another paragraph of the same article about Kaohsiung Field, it is stated that “80% of the entire plant’s fresh pods are fully developed.”A plant with ten pods, and checking it again after a few days is simply for the game.</p>',
+   task:'Tap each <b>plump pod</b> to count it. Skip the flat ones. Should you call the harvester or wait a few more days?',game:'count',stamp:['count','Right count'],
+   win:'Nine out of ten of them swelled up—that’s enough! In the evening, a huge harvester drove into the field.',
+   why:['Why wait until 80% full before harvesting?','If harvested too early, the beans are still <b>very small</b>; if harvested too late, the pods will <b>turn yellow</b> and become unsellable. Therefore, it is necessary to wait until most of the pods on the plant have swollen. During harvesting, large <b>combine harvester</b> machines are used to enter the fields <b>from evening to early morning</b> for the task.'],
+   q:{t:'When do harvesters usually pick edamame?',o:['At noon, when the sun is at its strongest','From evening to early morning','When it’s raining heavily'],a:1,hint:'Think about it: when do the harvesters usually drive into the fields?',
+      e:'That’s right! It is harvested <b>from evening until early morning</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Freezing',h:'Sort the good pods',
+   html:'<p>Once the edamame is harvested, it is loaded onto trucks and must reach the freezing processing plant <b>within a few hours</b>. In many cases, the cultivation of the edamame is arranged in advance with the processing plants through a practice known as <b>contract farming</b>.</p><p>The <b>color sorter</b> in the factory is used to remove the yellowed and flat edamame. The high-quality edamame is first subjected to <b>blanching</b> before being frozen.</p><p class="note">For grown-ups: Refer to: Zhou Guolongwen from the Kaohsiung District Agricultural Improvement Station (“Deliver the edamame to the processing plant within 4–6 hours after harvest, use a color sorter to remove defective products, then blanch and freeze them to preserve the color, sweetness, and flavor of the pods”); the Far-Sighted magazine article “Edamame Exports: Dominating the Japanese Market for 30 Years” (“It is turned into frozen food within less than four hours after harvest”); CTI News on November 4, 2021 (“Xinshi’s edamame is produced through contract farming in both spring and autumn”); and the Ministry of Agriculture’s “Agricultural Policy and Situation” issue 253 (“The system of contract-based raw material supply”). The number of hours mentioned in the two descriptions is different; the game states that it takes “within a few hours”. In fact, the selector machine sorts things out on its own; having you move the lever is just a simplified game model.</p>',
+   task:'Tap to flip the gate as pods fall. Send green, plump ones <b>left</b> and yellow or flat ones <b>right</b>.',game:'sorter',stamp:['sorter','Beans sorted'],
+   win:'All the high-quality edamame are sent for blanching and freezing! Their color and sweetness are perfectly preserved.',
+   why:['Why must it be frozen within a few hours after being harvested?','Once edamame have been harvested, their color, sweetness, and flavor will deteriorate if left for too long. Therefore, it is necessary to transport them <b>as quickly as possible</b> to the factory for blanching and freezing, so that the <b>color, sweetness, and flavor</b> of the edamame can be preserved at their best.'],
+   q:{t:'How soon should fresh edamame reach the processing plant?',o:['Leave it for a week before sending it.','Until next year.','Within a few hours'],a:2,hint:'Think about it: how fast must the truck deliver the goods to the factory?',
+      e:'That’s right! It will be delivered within <b>a few hours</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Co-op',h:'Edamame in Japan',
+   html:'<p>Finally, let’s turn to the Xinshi District Farmers’ Association. Since edamame doesn’t keep fresh for long, the farmers’ association uses it to make edamame noodles, edamame sausage, as well as snacks made from <b>brown soybeans</b>.</p><p>A large amount of Taiwan’s edamame is sold to Japan, where it is referred to as <b>Taiwan’s green gold</b>. Among the frozen edamame available in Japan, how much of it actually comes from Taiwan?</p><p class="note">For grown-ups: Xinshi Farmers’ Association is at 1-1 Fuxing Road, Xinshi District, Tainan. Check hours before visiting. Tainan’s Agriculture Bureau describes edamame noodles, a 2020 noodle dish and brown soybean snacks developed because fresh pods don’t keep well. It calls edamame Taiwan’s green gold and puts the Japanese market share at nearly 45%. See Newtalk (September 23, 2022) on the sausage partnership that began in 2019. Zhou Guolong at the Kaohsiung agricultural research station reports 44.8% for frozen edamame in Japan. Global Views gives 37% for a different year. The pie chart is an illustration.</p>',
+   task:'Taiwan supplies <b>almost half</b>. Drag around the pie chart until the green slice takes up nearly half, then let go.',game:'pie',stamp:['pie','Pie chart'],
+   win:'That’s right! Nearly half of the frozen edamame purchased in Japan comes from Taiwan.',
+   why:['Why do edamame from Taiwan sell so well in Japan?','The edamame in Taiwan is <b>of high quality</b>, and the processing techniques used are also excellent. Within a few hours of being harvested, it is delivered to the factories, where it is sorted, blanched, and frozen, thus retaining its color and sweetness—features that Japanese people particularly appreciate.'],
+   q:{t:'Why does the farmers’ association make edamame noodles and sausages?',o:['The edamame is too hard.','Edamame does not retain its freshness easily.','Edamame should not be eaten.'],a:1,hint:'Think about it: what are the reasons why edamame is difficult to store?',
+      e:'That’s right! This is because edamame <b>is not easy to keep fresh</b>.'}},
+  {cam:[110,24,620,620],kick:'Mission complete',h:'Xinshi edamame',
+   html:'<p>You pick the edamame, choose the right day to plant them, take good care of the furrows, ensure that nine out of ten plants grow well, select the best edamame, and even discover that nearly half of the edamame consumed by the Japanese comes from Taiwan. In autumn, visit Xinshi and see the green edamame fields; then take a walk around the farmers’ association in Xinshi town!</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#EAF4EE',W_LAND='#F4EADA';
+var WORDS={
+  'edamame':['Soybean pods are picked when the soybeans inside are still tender and the pods are 80% full. The pods are covered with fine hairs, which is why they are called edamame.',pod(0,0,2,{n:3}),W_SKY],
+  'soybean':['It is a type of leguminous plant. When it is still young, it is called edamame; when it is harvested after drying, it is called yellow soybean; the variety with black skin is called black soybeans.',plant(0,40,1.4),W_SKY],
+  'yellow soybean':['The soybean harvested after it has dried has yellow skin. It is harvested 25 to 35 days later than edamame.',bean(-14,0,12,'#E8C870')+bean(14,4,12,'#E8C870')+bean(0,-14,12,'#E8C870'),W_LAND],
+  'edamame in Japanese':['In Japanese, edamame is called “edamame in Japanese”, while in English it is also referred to as edamame.',pod(0,-8,1.6,{n:3})+'<path d="M-50 18H50" stroke="'+GRN2+'" stroke-width="4" stroke-linecap="round"/>',W_SKY],
+  '80% full':['The beans inside the pods have grown to about 80% of their full size and have become plump; this is the best time to harvest them.',pod(0,-16,1.4,{n:3})+pod(0,22,1.4,{n:3,flat:1}),W_SKY],
+  'raised bed':['In the fields, ridges of soil were piled up, and edamame were planted on them.',ridge(-30,20,40)+ridge(30,20,40)+plant(-30,-4,.5)+plant(30,-4,.5),W_LAND],
+  'furrow':['There is a low ditch in the middle of the two ridges. When watering, the water is poured into this area.','<rect x="-60" y="-4" width="120" height="24" fill="'+WATER+'"/>'+ridge(-34,20,40)+ridge(34,20,40),W_LAND],
+  'capillary action':['Water will slowly make its way upward along the very fine cracks in the soil, much like how a paper towel absorbs water.','<rect x="-20" y="-40" width="40" height="80" fill="#F4F0E8" stroke="#B8A888"/><rect x="-20" y="0" width="40" height="40" fill="'+WATER+'" opacity=".7"/><rect x="-40" y="24" width="80" height="16" fill="'+WATER2+'"/>',W_SKY],
+  'combine harvester':['A large machine that opens while simultaneously picking the edamame pods.',harvester(10,20,1.3),W_LAND],
+  'contract farming':['Before planting, the farmers would first agree with the factory on the terms, ensuring that the harvest would be sold to the factory according to those agreed-upon conditions.',person(-24,30,1.1,'#3E7EA8',{hat:1})+factory(30,30,.7),W_LAND],
+  'color sorter':['A machine that separates items based on their color can be used to pick out the yellowed or inferior edamame.','<path d="M0 -40V-6M0 -6L-30 30M0 -6L30 30" stroke="'+STEEL2+'" stroke-width="5" stroke-linecap="round" fill="none"/>'+pod(-36,30,.9,{n:2})+pod(36,30,.9,{n:2,yel:1}),W_SKY],
+  'blanching':['Quickly heat them before freezing to preserve the color and flavor of the edamame.','<path d="M-34 -6H34L28 30H-28Z" fill="#C8CED2" stroke="'+STEEL2+'" stroke-width="2"/><path d="M-12 -18q4 -6 0 -12M0 -18q4 -6 0 -12M12 -18q4 -6 0 -12" stroke="#B8C4CC" stroke-width="3" fill="none"/>'+bean(-10,8,6)+bean(6,10,6),W_SKY],
+  'brown soybeans':['The edamame has a brownish skin and emits a fragrance similar to that of taro.',pod(0,-10,1.6,{n:3})+bean(-14,24,8,'#A8865A')+bean(10,26,8,'#A8865A'),W_LAND],
+  'Taiwan’s green gold':['Edamame from Taiwan sells very well in Japan, and it is referred to as ”green gold” there.',pod(0,0,2,{n:3})+'<path d="M-30 -26l4 -8l4 8M26 -26l4 -8l4 8" stroke="#E0A020" stroke-width="2.4" fill="none" stroke-linecap="round"/>',W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Xinshi Farmers’ Association","Xinshi Farmers’ Association, 1-1 Fuxing Road, Xinshi, Tainan"]],"6":[["Xinshi Farmers’ Association","Xinshi Farmers’ Association, 1-1 Fuxing Road, Xinshi, Tainan"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+// 一定要等的時間（later() 在「減少動態效果」時會變成 0）
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-edamame';
+var NOTE='For grown-ups: The Xinshi District Farmers’ Association is located at No. 1-1 Fuxing Road, Xinshi District, Tainan. Please confirm the opening hours before visiting. The harvesting period for the autumn edamame crop in Xinshi is determined based on the sowing period in Yunjia South (from late August to mid-September) and the number of days it takes for the green pods to mature (66 to 78 days for the autumn crop). Therefore, the harvesting period is about from early November to early December. This information is not officially announced by the farmers’ association. Additionally, since the edamame fields are private properties, it is necessary to obtain permission from the landowners before visiting.<br>Sources: Ministry of Agriculture, “Agricultural Policies and Conditions,” Issue 253, “Taiwan’s green gold: An overview of the edamame production areas for export and the achievements of support programs” (Edamame consists of soybean pods that are 80% full; the main harvesting periods are from April to June and from November to December, and a contract farming system is used); Ministry of Agriculture, “Agricultural Policies and Conditions,” 2018, “Taiwan’s green gold continues to achieve remarkable success in export sales” (37,591 metric tons were exported in 2017); Zhou Guolong from the Kaohsiung District Agricultural Improvement Station, “Soybean varieties and cultivation management techniques for edamame production” (Sowing period, furrow sowing, watering the furrows to 80% full capacity, capillary action, seed rotting in case of continuous rain, harvesting the pods when they are 80% full, using a combine harvester from night to early morning, delivering the harvest to processing plants within 4 to 6 hours, using a color sorter, blanching and freezing, drying the beans for 25 to 35 days, edamame in Japanese is called “edamame in Japanese”; accounting for 44.8% of the Japanese market); Tainan District Agricultural Improvement Station, “New edamame variety: Tainan Yasu 2 (Jinzhu)” (Growth period, germination time); Public Television News, November 4, 2021 (Contract farming of edamame in Xinshi is carried out in both spring and autumn); Far-Sight Magazine, “Edamame exports have dominated the Japanese market for 30 years” (It becomes a frozen food within less than four hours after harvest); Tainan City Government, Agriculture Bureau, “Tainan’s Delicious Noodles” (Some say that Xinshi is the largest edamame production area in Tainan; the edamame noodles and brown soybean snacks produced by the farmers’ association are very popular; edamame is difficult to preserve; it accounts for nearly 45% of the Japanese market); Xin Tou Ke, September 23, 2022 (Xinshi is known as the hometown of edamame; edamame sausages are also popular there). The number of hours for which the game is set to be frozen comes from two different sources; the game itself specifies a time frame of several hours. Squeezing the bean pods, the weather card, the three plots of land, the plant with ten pods, the stopper, and the pie diagram are all simplified for the game. The map is a schematic representation and not to scale; the location of the processing plant is also indicated in a schematic manner.';
+
+
+var GAMES={
+  start:function(area){
+    var art=plant(84,168,1.9)+pod(236,108,1.6,{n:3});
+    setScene(idCard('Edamame','Grown in Xinshi',art,[['Fuzz',214,66,226,92],['Beans',248,152,265,114],['Leaves',64,60,48,104]]));
+    var b=el('<button class="big" type="button">Go</button>').firstChild;b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：從豆莢的尾巴往前推，把豆子一顆一顆擠出來（3 個豆莢） */
+  squeeze:function(area,i,l){
+    var PY=84,CX=150,S=2.4,N=[3,3,2],pi=0,gone=0,got=0,done=false,busy=false,push=false,fx=0,fly=[],told=0;
+    function len(){return podLen(N[pi])*S}
+    function bx(k){return CX+(-podLen(N[pi])/2+13+18*k)*S}
+    function tail(){return CX-len()/2}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF4EE"><rect x="-400" y="168" width="1200" height="60" fill="'+SOIL+'"/>'+
+      '<path d="M222 140H302Q300 170 262 172Q224 170 222 140Z" fill="#F4F0E8" stroke="#B8A888" stroke-width="1.6"/><g id="bw"></g>'+
+      '<path d="M222 140H302" stroke="#B8A888" stroke-width="2"/><g id="pd"></g><g id="ht"></g><g id="fl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pd=svg.querySelector('#pd'),ht=svg.querySelector('#ht'),bw=svg.querySelector('#bw'),fl=svg.querySelector('#fl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function spot(g){return {x:236+(g%5)*13,y:150-Math.floor(g/5)*9}}
+    function draw(){
+      pd.innerHTML=done?'':pod(CX,PY,S,{n:N[pi],gone:Math.min(gone,N[pi])});
+      var t=tail(),e=CX+len()/2;
+      ht.innerHTML=done||push?'':'<circle cx="'+f1(t+10)+'" cy="'+PY+'" r="16" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>'+
+        '<path d="M'+f1(t+4)+' '+(PY+36)+'H'+f1(e-6)+'" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="5 4"/><path d="M'+f1(e-12)+' '+(PY+30)+'L'+f1(e-4)+' '+(PY+36)+'L'+f1(e-12)+' '+(PY+42)+'" stroke="#DB2E27" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+        '<text x="'+f1(t+4)+'" y="'+(PY+58)+'" font-size="14" font-weight="700" fill="#6C2024">Push from the tip</text>';
+      var b='';for(var g=0;g<got;g++){var p=spot(g);b+=bean(p.x,p.y,6.4)}bw.innerHTML=b;
+      fl.innerHTML=fly.map(function(f){return bean(f.x,f.y,8)}).join('');
+      bar.style.width=(done?100:(got+fly.length)/8*90)+'%'}
+    draw();
+    anim(function(dt){if(!fly.length)return;
+      fly.forEach(function(f){f.t+=dt/.55;var t=Math.min(1,f.t);f.x=f.x0+(f.tx-f.x0)*t;f.y=f.y0+(f.ty-f.y0)*t-60*Math.sin(Math.PI*t)});
+      fly=fly.filter(function(f){if(f.t>=1){got++;return false}return true});draw()});
+    function pop(){var g=got+fly.length,p=spot(g);fly.push({x0:CX+len()/2+4,y0:PY,x:CX+len()/2+4,y:PY,tx:p.x,ty:p.y,t:0});gone++;
+      if(gone===1&&!told){told=1;say(msg,'Pop! The bean jumped out from the other end. Keep <b>pushing it forward</b> with your finger!')}
+      if(gone>=N[pi]){push=false;busy=true;draw();
+        if(pi>=N.length-1){wait(function(){done=true;busy=false;draw();lvDone(area,i,l,msg,'I have squeezed all 3 pods! The bowl is now filled with green edamame.')},700);return}
+        say(msg,'This pod is empty! Uncle handed over another one.');
+        wait(function(){pi++;gone=0;busy=false;draw()},800)}
+      draw()}
+    drag(svg,function(t,p){if(done||busy)return;
+      if(t==='down'){
+        if(Math.abs(p.y-PY)<36&&p.x>tail()-30&&p.x<bx(gone)-4){push=true;fx=p.x;draw();return}
+        if(Math.abs(p.y-PY)<36&&p.x>tail()-30&&p.x<CX+len()/2+10){say(msg,'You need to start pushing from the <b>tail</b> of the pod: place your finger on the <b>left side</b> of the bean that is still inside the pod.',1);return}
+        say(msg,'Place your finger on the <b>tail</b> of the bean pod (marked by the red dotted line) and then push it to the right.',1);return}
+      if(t==='move'&&push){
+        if(Math.abs(p.y-PY)>46){push=false;draw();say(msg,'The finger has slipped out of the pod; push it again from the tail end.',1);return}
+        fx=Math.max(fx,p.x);while(push&&gone<N[pi]&&fx>bx(gone)-4)pop();return}
+      if(t==='up'&&push){push=false;draw();if(gone<N[pi]&&gone>0)say(msg,'There are also beans inside; push it forward starting from the <b>tail</b>.')}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to pop out a bean.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done&&!busy){e.preventDefault();pop()}});
+    later(function(){if(!done&&!got&&!fly.length)say(msg,'Place your finger on the <b>left tail</b> of the bean pod and hold it firmly; then slowly slide it <b>to the right</b> until it reaches the other end.')},7000);
+  },
+
+  /* 第 2 關：看 6 天的天氣卡，點一天Sowing；播下去以後連續下Rain，種子會泡爛 */
+  sow:function(area,i,l){
+    var D=['sun','rain','storm','rain','sun','sun'],NM={sun:'Sun',rain:'Rain',storm:'Storm'},G=166,busy=false,done=false,lit=-1,wl=0,seed='',sp=0,rain='',tries=0;
+    function cx(k){return 40+48*k}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E6F0F4"><rect x="-400" y="'+G+'" width="1200" height="60" fill="'+SOIL2+'"/>'+
+      '<g id="wt"></g><path d="M70 '+G+'L90 132H230L250 '+G+'Z" fill="'+SOIL+'" stroke="'+SOIL2+'" stroke-width="1.4"/><g id="sd"></g><g id="rn"></g><g id="cd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wt=svg.querySelector('#wt'),sd=svg.querySelector('#sd'),rn=svg.querySelector('#rn'),cd=svg.querySelector('#cd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var c='';
+      D.forEach(function(k,j){var x=cx(j),on=j===lit;
+        c+='<rect x="'+(x-21)+'" y="14" width="42" height="74" rx="8" fill="'+(on?'#FFF1C8':'#FFF8EC')+'" stroke="'+(on?'#DB2E27':'#BD9558')+'" stroke-width="'+(on?3:1.4)+'"/>'+
+          '<text x="'+x+'" y="32" font-size="13" font-weight="700" fill="#6C2024" text-anchor="middle">Day '+(j+1)+'</text>'+wx(x,52,k,.85)+
+          '<text x="'+x+'" y="82" font-size="14" font-weight="900" fill="'+(k==='sun'?'#B8740A':'#3E6E98')+'" text-anchor="middle">'+NM[k]+'</text>'});
+      cd.innerHTML=c;
+      wt.innerHTML=wl>0?'<rect x="40" y="'+f1(G-wl)+'" width="240" height="'+f1(wl)+'" fill="'+WATER+'" opacity=".9"/>':'';
+      var h='';
+      if(seed){var sx=160,sy=146;
+        if(sp>0)h+='<path d="M'+sx+' '+sy+'V'+f1(sy-6-sp*22)+'" stroke="'+GRN2+'" stroke-width="3" stroke-linecap="round"/><path d="M'+sx+' '+f1(sy-6-sp*22)+'q-12 -2 -14 -10q10 0 14 10zM'+sx+' '+f1(sy-6-sp*22)+'q12 -2 14 -10q-10 0 -14 10z" fill="'+GRN+'" opacity="'+f1(Math.min(1,sp*2))+'"/>';
+        h+='<ellipse cx="'+sx+'" cy="'+sy+'" rx="7" ry="5" fill="'+(seed==='rot'?'#6A4A2A':'#E8D49A')+'" stroke="'+(seed==='rot'?'#3E2A1A':'#A8944A')+'" stroke-width="1.2"/>';
+        if(seed==='rot')h+='<text x="'+sx+'" y="'+(sy-12)+'" font-size="14" font-weight="900" fill="#6A4A2A" text-anchor="middle">Rot</text>'}
+      if(wl>G-132)h+='<rect x="40" y="'+f1(G-wl)+'" width="240" height="'+f1(wl-(G-132)+2)+'" fill="'+WATER+'" opacity=".6"/>';
+      sd.innerHTML=h;
+      var r='';if(rain){var n=rain==='storm'?14:7;for(var j=0;j<n;j++){var x=70+j*(180/n)+(j%2)*8;r+='<path d="M'+f1(x)+' 100l-4 12" stroke="'+WATER2+'" stroke-width="2" stroke-linecap="round"/>'}}
+      rn.innerHTML=r;bar.style.width=(done?100:sp*90)+'%'}
+    draw();
+    function plantOn(k){busy=true;seed='ok';sp=0;wl=0;tries++;
+      var bad=false;for(var j=k;j<Math.min(D.length,k+3);j++)if(D[j]!=='sun')bad=true;
+      say(msg,'Sowing on day '+(k+1)+'. What’s the weather like next?');
+      var j=k;
+      (function day(){if(j>=D.length||j>k+3){end();return}
+        lit=j;rain=D[j]==='sun'?'':D[j];
+        if(D[j]==='storm')wl+=16;else if(D[j]==='rain')wl+=10;else wl=Math.max(0,wl-8);
+        draw();j++;wait(day,650)})();
+      function end(){rain='';
+        if(bad){seed='rot';draw();
+          say(msg,D[k]==='sun'?'Day '+(k+1)+' was sunny, but then it rained for days. The field flooded and the seeds rotted. Check the next few days and try again.':'When we tried to sow on a rainy day, the soil was too wet, and the seeds <b>rotted</b> away. We’ll choose another day to try again.',1);
+          wait(function(){seed='';wl=0;lit=-1;busy=false;draw()},1800);return}
+        lit=k;draw();say(msg,'After sowing, the weather remains clear every day! A few days pass…');
+        anim(function(dt){sp=Math.min(1,sp+dt/1.2);draw();if(sp>=1){done=true;draw();lvDone(area,i,l,msg,'We sowed on day '+(k+1)+'. No long rainy spell followed. Look at the sprouts!');return false}})}}
+    drag(svg,function(t,p){if(t!=='down'||busy||done)return;
+      var b=-1,bd=28;D.forEach(function(k,j){var d=Math.abs(p.x-cx(j));if(d<bd&&p.y>8&&p.y<96){bd=d;b=j}});
+      if(b<0){say(msg,'Tap the <b>weather card</b> above to select the day for sowing.',1);return}
+      plantOn(b)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to sow on day five.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!busy&&!done){e.preventDefault();plantOn(4)}});
+    later(function(){if(!done&&!tries)say(msg,'On the first day, the weather was clear and sunny, but what about afterwards? During the following days, it would be best if <b>it didn’t rain</b> at all.')},8000);
+  },
+
+  /* 第 3 關：看三塊田的樣子，缺水的往上滑灌水（灌到80%），淹水的往下滑排水，剛好的不要動 */
+  ditch:function(area,i,l){
+    var G=160,TOP=118,LINE=f1(G-(G-TOP)*.8),busy=false,done=false,p0=null,k0=-1;
+    var F=[{x:56,st:'dry',lab:'Week 1',w:G,goal:'in',wet:0},{x:160,st:'flood',lab:'Rain at bloom',w:108,goal:'out',wet:1},{x:264,st:'ok',lab:'Bloom',w:G,goal:null,wet:0}];
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8F0F2"><defs>'+F.map(function(f,k){return '<clipPath id="rc'+k+'"><path d="M'+(f.x-30)+' '+G+'L'+(f.x-20)+' '+TOP+'H'+(f.x+20)+'L'+(f.x+30)+' '+G+'Z"/></clipPath>'}).join('')+'</defs>'+
+      '<rect x="-400" y="'+G+'" width="1200" height="60" fill="'+SOIL2+'"/><g id="fd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fd=svg.querySelector('#fd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';
+      F.forEach(function(f,k){var x=f.x,dry=f.st==='dry'&&!f.fixed;
+        h+='<text x="'+x+'" y="30" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">'+f.lab+'</text>';
+        if(f.w<G)h+='<rect x="'+(x-48)+'" y="'+f1(f.w)+'" width="96" height="'+f1(G-f.w)+'" fill="'+WATER+'"/>';
+        h+='<path d="M'+(x-30)+' '+G+'L'+(x-20)+' '+TOP+'H'+(x+20)+'L'+(x+30)+' '+G+'Z" fill="'+(dry?'#D8C08A':SOIL)+'" stroke="'+SOIL2+'" stroke-width="1.2"/>';
+        if(f.wet>0)h+='<rect x="'+(x-32)+'" y="'+f1(G-(G-TOP)*f.wet)+'" width="64" height="'+f1((G-TOP)*f.wet)+'" fill="'+WET+'" opacity=".45" clip-path="url(#rc'+k+')"/>';
+        if(dry)h+='<path d="M'+(x-12)+' '+(TOP+4)+'l4 8l-3 9M'+(x+8)+' '+(TOP+6)+'l-3 9l4 7" stroke="'+SOIL2+'" stroke-width="1.4" fill="none"/>';
+        h+=f.st==='dry'?plant(x,TOP,.55,{droop:dry}):plant(x,TOP,.75)+'<circle cx="'+(x-8)+'" cy="'+(TOP-22)+'" r="2.6" fill="#B888D0"/><circle cx="'+(x+7)+'" cy="'+(TOP-30)+'" r="2.6" fill="#B888D0"/>';
+        if(f.w<TOP+1)h+='<rect x="'+(x-48)+'" y="'+f1(f.w)+'" width="96" height="'+f1(TOP+4-f.w)+'" fill="'+WATER+'" opacity=".7"/>';
+        h+='<path d="M'+(x-48)+' '+LINE+'H'+(x+48)+'" stroke="#DB2E27" stroke-width="1.4" stroke-dasharray="4 3" opacity=".8"/>';
+        if(f.fixed)h+='<circle cx="'+x+'" cy="54" r="11" fill="#3F6B2E"/><path d="M'+(x-5)+' 54l4 4l7 -8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+        else if(f.goal)h+='<g opacity=".6"><path d="M'+x+' 42V66M'+(x-7)+' 50L'+x+' 42L'+(x+7)+' 50M'+(x-7)+' 58L'+x+' 66L'+(x+7)+' 58" stroke="#6C2024" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>'});
+      h+='<text x="10" y="'+(+LINE-4)+'" font-size="13" font-weight="700" fill="#DB2E27" stroke="#E8F0F2" stroke-width="3" paint-order="stroke">80%</text>';
+      fd.innerHTML=h;var n=F.filter(function(f){return f.fixed}).length;bar.style.width=(done?100:n/2*90)+'%'}
+    draw();
+    function check(){if(F[0].fixed&&F[1].fixed){done=true;draw();lvDone(area,i,l,msg,'The fields that were short of water were irrigated until the red dotted line was reached, while those that were flooded were drained. The edamame in all three fields is in perfect condition!')}}
+    function act(k,dir){var f=F[k];
+      if(f.fixed){say(msg,'This area has already been properly taken care of; now let’s take a look at <b>other areas</b>.');return}
+      if(!f.goal){say(msg,'This plant has already started to bloom, and the soil is just right—dry enough. When it’s in bloom, the soil should be <b>slightly dry</b>; there’s no need to water it or drain excess water.',1);return}
+      if(dir!==f.goal){say(msg,f.st==='dry'?'The soil in this area has dried out so much that it has cracked, and the bean sprouts are hanging limp. What they need is <b>water</b>—water should be poured onto this field by <b>sliding it upward</b>.':'This area is already flooded! If we pour more water, the roots will be damaged. On this plot of land, <b>scroll down</b> to drain the water.',1);return}
+      busy=true;var t=0;
+      if(dir==='in'){say(msg,'Water flows into the furrows... and stops when it reaches the <b>red dotted line</b>.');
+        anim(function(dt){t+=dt;f.w=G-(G-LINE)*Math.min(1,t/.8);if(t>.8)f.wet=Math.min(1,(t-.8)/1.2);draw();
+          if(t>=2){f.fixed=true;busy=false;draw();say(msg,'Look! Water is <b>slowly seeping up</b> from the soil; the surface of the planting beds is also getting wet, and the bean sprouts are starting to lift their heads.');check();return false}})}
+      else{say(msg,'Open the outlet, and the water slowly drains away…');
+        anim(function(dt){t+=dt;f.w=108+(G-108)*Math.min(1,t/1.2);f.wet=Math.max(.3,1-t*.6);draw();
+          if(t>=1.4){f.fixed=true;busy=false;draw();say(msg,'The water has been drained! Edamame that have already started to bloom don’t need to be soaked in water anymore.');check();return false}})}}
+    drag(svg,function(t,p){if(done||busy)return;
+      if(t==='down'){p0=p;k0=-1;var bd=52;F.forEach(function(f,k){var d=Math.abs(p.x-f.x);if(d<bd){bd=d;k0=k}});return}
+      if(t==='up'&&p0){var dy=p.y-p0.y,k=k0;p0=null;if(k<0)return;
+        if(Math.abs(dy)<20){say(msg,'On the field, <b>sliding up</b> controls irrigation, while <b>sliding down</b> controls drainage. Let’s first take a look at what each field looks like.',1);return}
+        act(k,dy<0?'in':'out')}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to water or drain the next field.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!busy&&!done){e.preventDefault();var k=F[0].fixed?1:0;act(k,F[k].goal)}});
+    later(function(){if(!done&&!F[0].fixed&&!F[1].fixed)say(msg,'The soil on the left side <b>has cracked</b>, the area in the middle is <b>flooded</b>, while the right side has blossomed and remains dry. Which area needs water? Which one has too much water?')},8000);
+  },
+
+  /* 第 4 關：點每一個鼓鼓的豆莢數一數，看有幾成飽滿，再決定Call the harvester還是Wait a few days */
+  count:function(area,i,l){
+    var COL=[112,208],ROW=[34,64,94,124,154],R=[[1,1,0,1,1,0,1,1,0,1],[1,1,1,1,0,1,1,1,1,1]],rd=0,mk={},n=0,done=false,ask=null,busy=false,hx=-1;
+    function pos(k){return {x:COL[k%2],y:ROW[Math.floor(k/2)]}}
+    function need(){return R[rd].filter(function(v){return v}).length}
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EAF4EE"><rect x="-400" y="176" width="1200" height="60" fill="'+SOIL+'"/>'+
+      '<path d="M160 180V18" stroke="'+GRN2+'" stroke-width="4" stroke-linecap="round"/>'+ROW.map(function(y){return '<path d="M160 '+(y+6)+'L136 '+y+'M160 '+(y+6)+'L184 '+y+'" stroke="'+GRN2+'" stroke-width="2"/>'}).join('')+
+      leaf(146,20,-30)+leaf(174,16,30)+leaf(150,108,-40)+leaf(170,140,40)+'<g id="pd"></g><g id="hv"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pd=svg.querySelector('#pd'),hv=svg.querySelector('#hv');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='';
+      for(var k=0;k<10;k++){var p=pos(k),L=k%2===0;h+=pod(p.x,p.y,1,{n:3,flat:!R[rd][k],rot:L?180:0});
+        if(mk[k]){var cx=L?p.x-46:p.x+46;h+='<circle cx="'+cx+'" cy="'+p.y+'" r="9" fill="#3F6B2E"/><path d="M'+(cx-4)+' '+p.y+'l3 3l6 -7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>'}}
+      pd.innerHTML=h;
+      hv.innerHTML=hx>=0?harvester(hx,176,1.1,{night:1}):'';
+      bar.style.width=(done?100:(rd*.5+n/need()*.4)*90)+'%'}
+    draw();
+    function nearest(p){var b=-1,bd=16;for(var k=0;k<10;k++){var q=pos(k),d=Math.hypot(Math.max(0,Math.abs(p.x-q.x)-26),p.y-q.y);if(d<bd){bd=d;b=k}}return b}
+    function choose(){if(ask)return;
+      say(msg,'You counted '+n+'  plump pods out of 10. Call the harvester or wait a few days?');
+      ask=document.createElement('div');ask.className='opts';
+      [['Call the harvester',1],['Wait a few days',0]].forEach(function(a){var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=a[0];tap(b,function(){answer(a[1])});ask.appendChild(b)});
+      msg.after(ask);into(ask)}
+    function answer(go){if(busy||done)return;
+      if(rd===0){if(go){say(msg,'Out of ten, seven of them are still <b>small</b>; they aren’t even close to nine in size. When harvested now, many of the beans are still <b>very small</b>.',1);return}
+        ask.remove();ask=null;busy=true;say(msg,'That’s right! Out of ten, seven of them have beans that have grown a bit larger. A few days later…');
+        wait(function(){rd=1;mk={};n=0;busy=false;draw();say(msg,'A few days later, <b>count them again</b> – those plump bean pods.')},1300);return}
+      if(!go){say(msg,'Nine out of <b>ten</b> have already been harvested; that’s enough. If we wait any longer, the bean pods will <b>turn yellow</b> and will no longer be suitable for sale.',1);return}
+      ask.remove();ask=null;busy=true;say(msg,'Nine out of ten can be harvested! In the evening, the harvesters drive into the fields…');
+      svg.style.background='#2E3A5A';fitStage();hx=380;
+      anim(function(dt){hx-=90*dt;draw();if(hx<200){done=true;draw();lvDone(area,i,l,msg,'Nine out of ten of them swelled up—that’s enough! In the evening, a large harvester drove into the field to pick the edamame.');return false}})}
+    function hit(k){if(busy||done||ask)return;
+      if(!R[rd][k]){say(msg,'These are flat; the beans haven’t yet grown, so <b>they don’t count</b>.',1);return}
+      if(mk[k]){say(msg,'This one is too big; look for <b>other</b> plump bean pods instead.',1);return}
+      mk[k]=1;n++;draw();
+      if(n>=need()){choose();return}
+      say(msg,'You found '+n+' plump pods.')}
+    drag(svg,function(t,p){if(t!=='down')return;var k=nearest(p);if(k<0){if(!ask&&!busy&&!done)say(msg,'Tap a <b>bean pod</b> – only the plump ones count.',1);return}hit(k)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to count the next plump pod.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!busy&&!done){e.preventDefault();if(ask){answer(rd);return}for(var k=0;k<10;k++)if(R[rd][k]&&!mk[k]){hit(k);return}}});
+    later(function(){if(!done&&!n&&!rd)say(msg,'The plump pods contain beans that are each shaped like individual beans; the flat pods, on the other hand, have only a single line running down their center. How interesting!')},8000);
+  },
+
+  /* 第 5 關：edamame一個一個掉下來，點畫面扳中間的擋板，好的送左邊、黃的扁的送右邊 */
+  sorter:function(area,i,l){
+    var Q=['g','g','y','g','f','g','g','y','g','f','g','g'],it=[],flap=-1,ok=0,T=1.2,done=false,bad=0,taps=0,first={};
+    var PV={x:160,y:100},BIN={'-1':{x:72,y:150},'1':{x:248,y:150}};
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EEF2F4"><rect x="-400" y="182" width="1200" height="40" fill="#C8CED2"/>'+
+      '<path d="M104 4H216L192 30H128Z" fill="#B8C4CA" stroke="'+STEEL2+'" stroke-width="1.4"/><text x="236" y="46" font-size="13" font-weight="700" fill="#3E4A52" text-anchor="middle">Harvester</text><text x="236" y="62" font-size="13" font-weight="700" fill="#3E4A52" text-anchor="middle">Harvest</text>'+
+      '<path d="M128 30V84M192 30V84" stroke="'+STEEL2+'" stroke-width="2.4"/>'+
+      '<rect x="36" y="148" width="72" height="34" rx="4" fill="#DCEFD0" stroke="#3F6B2E" stroke-width="1.6"/><text x="72" y="170" font-size="14" font-weight="900" fill="#3F6B2E" text-anchor="middle">Keep</text>'+
+      '<rect x="212" y="148" width="72" height="34" rx="4" fill="#F2E4D0" stroke="#A8643A" stroke-width="1.6"/><text x="248" y="170" font-size="14" font-weight="900" fill="#A8643A" text-anchor="middle">Reject</text>'+
+      '<text x="46" y="100" font-size="13" fill="#3F6B2E" text-anchor="middle">Blanch and freeze</text>'+
+      '<g id="it"></g><g id="fp"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ig=svg.querySelector('#it'),fp=svg.querySelector('#fp');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){
+      ig.innerHTML=it.map(function(o){return pod(o.x,o.y,.9,{n:3,yel:o.k==='y',flat:o.k==='f'})}).join('');
+      fp.innerHTML='<path d="M'+PV.x+' '+PV.y+'L'+(PV.x+flap*46)+' '+(PV.y+34)+'" stroke="#DB2E27" stroke-width="7" stroke-linecap="round"/><circle cx="'+PV.x+'" cy="'+PV.y+'" r="6" fill="#6C2024"/>';
+      var f=it.filter(function(o){return o.ph==='fall'})[0];svg.dataset.k=f?f.k:'';svg.dataset.flap=flap;
+      bar.style.width=(done?100:ok/12*90)+'%'}
+    draw();
+    var gap=.4;
+    anim(function(dt){if(done)return false;
+      gap-=dt;if(gap<=0&&Q.length&&it.filter(function(o){return o.ph==='fall'}).length===0){it.push({k:Q.shift(),x:160,y:8,ph:'fall'});gap=T}
+      it.forEach(function(o){
+        if(o.ph==='fall'){o.y+=62*dt;if(o.y>=PV.y-6){o.ph='slide';o.dir=flap;o.t=0;o.x0=o.x;o.y0=o.y}}
+        else if(o.ph==='slide'){o.t+=dt/.7;var b=BIN[o.dir],t=Math.min(1,o.t);o.x=o.x0+(b.x-o.x0)*t;o.y=o.y0+(b.y-o.y0)*t;if(o.t>=1)land(o)}});
+      it=it.filter(function(o){return o.ph!=='in'});
+      draw();
+      if(!Q.length&&!it.length&&ok>=12){done=true;draw();lvDone(area,i,l,msg,'All 12 of them have been sorted out! The good edamame are sent for blanching and freezing, so that their color and sweetness can be preserved.');return false}});
+    function land(o){o.ph='in';var good=o.k==='g',right=good?o.dir===-1:o.dir===1;
+      if(right){ok++;
+        if(!good&&!first.bad){first.bad=1;say(msg,'Sorted out! '+(o.k==='y'?'Yellow':'Flat')+'pods can’t go to the freezer.')}
+        else if(ok===6)say(msg,'Half of it has already been divided; let’s continue!');
+        if(ok>=6)T=1;return}
+      bad++;Q.push(o.k);
+      say(msg,good?'This green and plump one is <b>excellent edamame</b>; it would be a shame to discard it! The good ones should be placed <b>on the left</b>. It will come around again later.':(o.k==='y'?'Yellow':'Flat')+'pods got in with the good ones! Tap to send them <b>right</b> next time.',1)}
+    function flip(){flap=-flap;taps++;draw()}
+    drag(svg,function(t,p){if(t==='down'&&!done)flip()});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to switch the flap.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();flip()}});
+    later(function(){if(!done&&!taps)say(msg,'The baffle is currently moving <b>to the left</b>. Once you see it start to <b>turn yellow</b> or become <b>flattened</b> and start falling, quickly tap once on the screen to move the baffle back to the right.')},5000);
+  },
+
+  /* 第 6 關：按住圓餅圖繞著拖，把綠色（Taiwan）拖到Nearly half */
+  pie:function(area,i,l){
+    var C={x:104,y:98},R=62,a=.1,down=false,done=false,tries=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F4EEE2"><rect x="-400" y="178" width="1200" height="40" fill="#E2D4B8"/>'+
+      '<text x="238" y="38" font-size="15" font-weight="900" fill="#2A2020" text-anchor="middle">Japan buys</text><text x="238" y="56" font-size="15" font-weight="900" fill="#2A2020" text-anchor="middle">Frozen beans</text>'+
+      '<rect x="188" y="70" width="14" height="14" rx="3" fill="#6FA84A"/><text x="208" y="82" font-size="14" fill="#2A2020">Taiwan</text>'+
+      '<rect x="188" y="92" width="14" height="14" rx="3" fill="#D8D0C4"/><text x="208" y="104" font-size="14" fill="#2A2020">Elsewhere</text>'+
+      '<g id="pc"></g><text id="pt" x="238" y="142" font-size="22" font-weight="900" fill="#3F6B2E" text-anchor="middle"></text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pc=svg.querySelector('#pc'),pt=svg.querySelector('#pt');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function ept(f,r){var th=f*2*Math.PI;return {x:C.x+r*Math.sin(th),y:C.y-r*Math.cos(th)}}
+    function draw(){var h='<circle cx="'+C.x+'" cy="'+C.y+'" r="'+R+'" fill="#D8D0C4" stroke="#fff" stroke-width="2"/>';
+      if(a>=.995)h+='<circle cx="'+C.x+'" cy="'+C.y+'" r="'+R+'" fill="#6FA84A"/>';
+      else if(a>.005){var e=ept(a,R);h+='<path d="M'+C.x+' '+C.y+'L'+C.x+' '+(C.y-R)+'A'+R+' '+R+' 0 '+(a>.5?1:0)+' 1 '+f1(e.x)+' '+f1(e.y)+'Z" fill="#6FA84A"/>'}
+      for(var k=0;k<10;k++){var q=ept(k/10,R),q2=ept(k/10,R-8);h+='<path d="M'+f1(q2.x)+' '+f1(q2.y)+'L'+f1(q.x)+' '+f1(q.y)+'" stroke="#fff" stroke-width="1.6"/>'}
+      h+='<path d="M'+C.x+' '+(C.y-R-6)+'V'+(C.y+R+6)+'" stroke="#6C2024" stroke-width="1.6" stroke-dasharray="4 3"/><text x="'+(C.x-6)+'" y="'+(C.y-R-10)+'" font-size="13" font-weight="700" fill="#6C2024" text-anchor="end">Half</text>';
+      var e2=ept(a,R);h+='<circle cx="'+f1(e2.x)+'" cy="'+f1(e2.y)+'" r="11" fill="#DB2E27" stroke="#fff" stroke-width="3"/>';
+      if(done)h+='<text x="'+(C.x+24)+'" y="'+(C.y+6)+'" font-size="16" font-weight="900" fill="#fff" text-anchor="middle" stroke="#3F6B2E" stroke-width="3" paint-order="stroke">Taiwan</text>';
+      pc.innerHTML=h;pt.textContent=done?'Nearly half':'About '+Math.round(a*100)+'%';
+      bar.style.width=(done?100:Math.min(a/.45,1)*60)+'%'}
+    draw();
+    function setA(p){var th=Math.atan2(p.x-C.x,-(p.y-C.y));if(th<0)th+=2*Math.PI;var n=th/(2*Math.PI);
+      if(a>.8&&n<.2)n=1;else if(a<.2&&n>.8)n=0;a=clamp(n,0,1);draw()}
+    function judge(){tries++;
+      if(a>=.4&&a<=.5){done=true;a=.45;draw();lvDone(area,i,l,msg,'That’s right! About 45% of the frozen edamame purchased in Japan comes from Taiwan—almost half of the total!');return}
+      if(a>.5)say(msg,'It has already exceeded <b>half</b> of the total. <b>Nearly half</b> of it is just a little short of reaching that mark—just a tiny bit less.',1);
+      else if(a>=.3)say(msg,'We’re almost there! Just a little bit more – come within <b>half</b> of the dotted line, but don’t go beyond that.',1);
+      else say(msg,'It’s still too little. <b>Nearly half</b> of the data is just a little short of reaching the <b>half</b> mark indicated by the dashed line.',1)}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){if(dist(p,C)<R+30){down=true;setA(p)}else say(msg,'Hold down the <b>pie chart</b> on the left and drag it around the circle.',1);return}
+      if(t==='move'&&down){setA(p);return}
+      if(t==='up'&&down){down=false;judge()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Press Enter to set Taiwan’s share to nearly half.');
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();a=.45;draw();judge()}});
+    later(function(){if(!done&&!tries)say(msg,'The red dot is located on the circle. Hold down the dot and <b>drag it downward along the circle</b> to the right, and the amount of green will increase.')},7000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>New Year Market · Tainan’s Old Streets</title>
+<meta name="description" content="Shop with Grandpa on Xinhua Old Street. Widen the road for the Western-style houses on the west side. Draw the three bays of a house on the east side. Stock four kinds of stalls and pay the exact price. Go home to see the gods off, clean the house and spin the turntable at the family reunion dinner.">
+<link rel="canonical" href="https://tainanyo.tw/en/nianhuo.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/nianhuo.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/nianhuo.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/nianhuo.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/nianhuo.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/nianhuo.html">
+<meta property="og:title" content="New Year Market · Tainan’s Old Streets">
+<meta property="og:description" content="Shop with Grandpa on Xinhua Old Street. Widen the road for the Western-style houses on the west side. Draw the three bays of a house on the east side. Stock four kinds of stalls and pay the exact price. Go home to see the gods off, clean the house and spin the turntable at the family reunion dinner.">
+<meta property="og:image" content="https://tainanyo.tw/img/nianhuo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="New Year Market · Tainan’s Old Streets">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"New Year Market","url":"https://tainanyo.tw/en/nianhuo.html","description":"Shop with Grandpa on Xinhua Old Street. Widen the road for the Western-style houses on the west side. Draw the three bays of a house on the east side. Stock four kinds of stalls and pay the exact price. Go home to see the gods off, clean the house and spin the turntable at the family reunion dinner.","inLanguage":"en","image":"https://tainanyo.tw/img/nianhuo.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/nianhuo.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"新化（臺南市新化區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"新化區"},"geo":{"@type":"GeoCoordinates","latitude":23.0297,"longitude":120.3409}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>New Year Market</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map of Xinhua Old Street"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between the New Year market and an ordinary day"><button type="button" data-era="now" aria-pressed="true">New Year market</button><button type="button" data-era="past" aria-pressed="false">Usual day</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫TWD件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var SKY='#EEE8DC',ROAD='#C9C2B4',ROAD2='#B5AD9E',WALL='#F1E6D0',WALL2='#E4D4B4',STONE='#D9D2C4',ROOF='#A8584A',ARCH='#8A6A50',
+    GREEN='#7DAE4A',WOOD='#8A6648',RED='#C8463A',GOLD='#D9A93A',FLOOR='#D8C8A8';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// West side（從正面看，1920s）：x 左邊，y 地面，w 寬；covered walkways的拱、花花的parapets、盾牌、花草
+function westHouse(x,y,w){var h=w*1.25,g='<g transform="translate('+f1(x)+' '+f1(y)+')">';
+  g+='<rect x="0" y="'+f1(-h)+'" width="'+f1(w)+'" height="'+f1(h)+'" fill="'+STONE+'" stroke="#9A8A70" stroke-width=".8"/>';
+  // parapets：Mid間高、兩邊捲起來
+  g+='<path d="M0 '+f1(-h)+'Q'+f1(w*.1)+' '+f1(-h-w*.16)+' '+f1(w*.28)+' '+f1(-h-w*.12)+'Q'+f1(w*.4)+' '+f1(-h-w*.34)+' '+f1(w*.5)+' '+f1(-h-w*.36)+'Q'+f1(w*.6)+' '+f1(-h-w*.34)+' '+f1(w*.72)+' '+f1(-h-w*.12)+'Q'+f1(w*.9)+' '+f1(-h-w*.16)+' '+f1(w)+' '+f1(-h)+'Z" fill="'+STONE+'" stroke="#9A8A70" stroke-width=".8"/>';
+  // 盾牌
+  g+='<path d="M'+f1(w*.43)+' '+f1(-h-w*.22)+'H'+f1(w*.57)+'V'+f1(-h-w*.12)+'Q'+f1(w*.57)+' '+f1(-h-w*.03)+' '+f1(w*.5)+' '+f1(-h)+'Q'+f1(w*.43)+' '+f1(-h-w*.03)+' '+f1(w*.43)+' '+f1(-h-w*.12)+'Z" fill="'+RED+'" opacity=".75"/>';
+  // 花草
+  g+='<path d="M'+f1(w*.14)+' '+f1(-h+w*.08)+'q'+f1(w*.08)+' '+f1(-w*.08)+' '+f1(w*.16)+' 0q'+f1(w*.08)+' '+f1(w*.08)+' '+f1(w*.16)+' 0M'+f1(w*.54)+' '+f1(-h+w*.08)+'q'+f1(w*.08)+' '+f1(-w*.08)+' '+f1(w*.16)+' 0q'+f1(w*.08)+' '+f1(w*.08)+' '+f1(w*.16)+' 0" stroke="#6A8A4A" stroke-width="'+f1(Math.max(.8,w*.03))+'" fill="none"/>';
+  // 二樓窗
+  g+='<rect x="'+f1(w*.18)+'" y="'+f1(-h+w*.22)+'" width="'+f1(w*.22)+'" height="'+f1(w*.34)+'" rx="'+f1(w*.1)+'" fill="#7A9AAA"/><rect x="'+f1(w*.6)+'" y="'+f1(-h+w*.22)+'" width="'+f1(w*.22)+'" height="'+f1(w*.34)+'" rx="'+f1(w*.1)+'" fill="#7A9AAA"/>';
+  // covered walkways的拱
+  g+='<path d="M'+f1(w*.12)+' 0V'+f1(-w*.38)+'A'+f1(w*.38)+' '+f1(w*.38)+' 0 0 1 '+f1(w*.88)+' '+f1(-w*.38)+'V0Z" fill="'+ARCH+'" opacity=".55"/>';
+  return g+'</g>'}
+// East side（從正面看，1937 年）：three bays、陽台、幾何的鐵欄杆，裝飾少
+function eastHouse(x,y,w){var h=w*1.2,g='<g transform="translate('+f1(x)+' '+f1(y)+')"><rect x="0" y="'+f1(-h-w*.06)+'" width="'+f1(w)+'" height="'+f1(h+w*.06)+'" fill="'+WALL+'" stroke="#9A8A70" stroke-width=".8"/>';
+  for(var k=1;k<3;k++)g+='<path d="M'+f1(w*k/3)+' '+f1(-h-w*.06)+'V0" stroke="#9A8A70" stroke-width=".8"/>';
+  for(var k=0;k<3;k++){g+='<rect x="'+f1(w*k/3+w*.06)+'" y="'+f1(-h+w*.12)+'" width="'+f1(w/3-w*.12)+'" height="'+f1(w*.3)+'" fill="#7A9AAA"/>';
+    g+='<rect x="'+f1(w*k/3+w*.05)+'" y="'+f1(-w*.5)+'" width="'+f1(w/3-w*.1)+'" height="'+f1(w*.5)+'" fill="'+ARCH+'" opacity=".5"/>'}
+  g+=railing(0,-h+w*.62,w,w*.14);
+  return g+'</g>'}
+// 幾何的鐵欄杆（陽台）
+function railing(x,y,w,h){var g='<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(w)+'" height="'+f1(h*.2)+'" fill="#5A5A5A"/><rect x="'+f1(x)+'" y="'+f1(y+h)+'" width="'+f1(w)+'" height="'+f1(h*.16)+'" fill="#5A5A5A"/>',n=Math.max(3,Math.round(w/(h*1.1)));
+  for(var k=0;k<n;k++){var a=x+w*k/n,b=x+w*(k+1)/n;g+='<path d="M'+f1(a)+' '+f1(y+h)+'L'+f1((a+b)/2)+' '+f1(y)+'L'+f1(b)+' '+f1(y+h)+'" stroke="#5A5A5A" stroke-width="'+f1(Math.max(.6,h*.1))+'" fill="none"/>'}
+  return g}
+// 以前的矮房子（拓寬前）
+function oldHouse(x,y,w){var h=w*.8;return '<g transform="translate('+f1(x)+' '+f1(y)+')"><rect x="0" y="'+f1(-h)+'" width="'+f1(w)+'" height="'+f1(h)+'" fill="'+WALL2+'" stroke="#9A8A70" stroke-width=".8"/><path d="M'+f1(-w*.06)+' '+f1(-h)+'L'+f1(w*.5)+' '+f1(-h-w*.3)+'L'+f1(w*1.06)+' '+f1(-h)+'Z" fill="'+ROOF+'"/><rect x="'+f1(w*.3)+'" y="'+f1(-h*.6)+'" width="'+f1(w*.4)+'" height="'+f1(h*.6)+'" fill="'+WOOD+'"/></g>'}
+// Stalls（棚子）：x Mid間，y 地面，c 棚子顏色，t 招牌字
+function stall(x,y,c,t,s){s=s||1;var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><path d="M-22 0V-22M22 0V-22" stroke="#7A6A5A" stroke-width="2"/><rect x="-24" y="-12" width="48" height="12" fill="'+WALL+'" stroke="#9A8A70" stroke-width=".8"/>';
+  g+='<path d="M-28 -22H28L22 -34H-22Z" fill="'+(c||RED)+'"/><path d="M-28 -22q4.7 5 9.3 0q4.7 5 9.3 0q4.7 5 9.3 0q4.7 5 9.3 0q4.7 5 9.3 0q4.7 5 9.3 0" fill="#fff" opacity=".85"/>';
+  if(t)g+='<text y="-25" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">'+t+'</text>';
+  return g+'</g>'}
+// 一個人（從旁邊看）：x 腳的Mid間，y 腳底，s 大小，c 衣服；o.gray 白頭髮
+function person(x,y,s,c,o){o=o||{};var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  g+='<path d="M-4 0V-12M4 0V-12" stroke="#4A3A30" stroke-width="3" stroke-linecap="round"/><path d="M-7 -12Q-8 -28 0 -29Q8 -28 7 -12Z" fill="'+(c||'#6C2024')+'"/>';
+  g+='<circle cy="-35" r="6.5" fill="#F2D2B4" stroke="#8A6A50" stroke-width=".8"/><path d="M-6.5 -36Q-6 -43 0 -43Q6 -43 6.5 -36Q3 -39 0 -39Q-3 -39 -6.5 -36Z" fill="'+(o.gray?'#D8D2CA':'#3A2A22')+'"/>';
+  return g+'</g>'}
+// 硬幣
+function coin(x,y,v,r){r=r||20;var c=v===100?'#C8C8C0':v===50?'#E0B84A':'#D89A5A';
+  return '<g transform="translate('+f1(x)+' '+f1(y)+')"><circle r="'+r+'" fill="'+c+'" stroke="#7A6A4A" stroke-width="1.4"/><circle r="'+f1(r*.78)+'" fill="none" stroke="#fff" stroke-width="1" opacity=".6"/><text y="'+f1(r*.32)+'" font-size="'+f1(r*.8)+'" font-weight="700" fill="#4A3A20" text-anchor="middle">'+v+'</text></g>'}
+// incense burner（插著幾根香腳）
+function burner(x,y,n,s){s=s||1;var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')">';
+  for(var k=0;k<n;k++)g+='<path d="M'+(k*6-(n-1)*3)+' -14V-36" stroke="#B0402A" stroke-width="2"/>';
+  g+='<path d="M-16 -16H16Q16 0 0 0Q-16 0 -16 -16Z" fill="#B88A3A" stroke="#7A5A2A" stroke-width="1.2"/><path d="M-12 0L-14 5M12 0L14 5" stroke="#7A5A2A" stroke-width="2.4" stroke-linecap="round"/><path d="M-18 -16H18" stroke="#7A5A2A" stroke-width="2.4" stroke-linecap="round"/>';
+  return g+'</g>'}
+// 年菜（從上面看，裝在盤子裡）：k＝cai Longevity greens、fish fish、gui steamed rice cake、tou radish、gan ponkan
+function dish(k,x,y,s){s=s||1;var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s)+')"><circle r="14" fill="#fff" stroke="#B8AEA4" stroke-width="1.2"/>';
+  if(k==='cai')g+='<path d="M-9 4Q0 -12 9 -4M-9 -2Q0 10 9 2M-7 8Q2 -4 8 6" stroke="#4E8A3A" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
+  if(k==='fish')g+='<path d="M-10 0Q-2 -8 6 0Q-2 8 -10 0Z" fill="#C88A5A"/><path d="M6 0L12 -5V5Z" fill="#C88A5A"/><circle cx="-6" cy="-1" r="1.2" fill="#3A2A1E"/>';
+  if(k==='gui')g+='<circle r="9" fill="#E89AA0"/><path d="M-6 -2L-1 2L3 -3L7 1" stroke="#fff" stroke-width="1.8" fill="none"/>';
+  if(k==='tou')g+='<circle cx="-4" cy="-3" r="5.5" fill="#F4F0E6" stroke="#C8C0B0"/><circle cx="4" cy="2" r="5.5" fill="#F4F0E6" stroke="#C8C0B0"/><circle cx="-2" cy="6" r="4" fill="#F4F0E6" stroke="#C8C0B0"/>';
+  if(k==='gan')g+='<circle cx="-4" cy="2" r="6" fill="#F0A030"/><circle cx="5" cy="-2" r="6" fill="#F0A030"/><path d="M5 -8l2 -2M-4 -4l-1 -3" stroke="#4E8A3A" stroke-width="1.6"/>';
+  return g+'</g>'}
+var ICON={
+  widen:'<path d="M-10 -9H10M-10 9H10" stroke="#fff" stroke-width="2"/><path d="M0 -6V6M-3 -3L0 -6L3 -3M-3 3L0 6L3 3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+  bays:'<rect x="-10" y="-9" width="20" height="18" fill="none" stroke="#fff" stroke-width="2"/><path d="M-3.3 -9V9M3.3 -9V9M-10 1H10" stroke="#fff" stroke-width="1.6"/>',
+  stall:'<path d="M-11 -2H11L8 -9H-8Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M-9 -2V9M9 -2V9M-9 4H9" stroke="#fff" stroke-width="2"/>',
+  coin:'<circle r="9" fill="none" stroke="#fff" stroke-width="2"/><circle r="5" fill="none" stroke="#fff" stroke-width="1.4"/>',
+  duster:'<path d="M6 -10L-2 2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M-2 2L-10 6M-2 2L-8 10M-2 2L-3 11M-2 2L2 10" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+  table:'<circle r="10" fill="none" stroke="#fff" stroke-width="2"/><circle r="4.5" fill="none" stroke="#fff" stroke-width="1.6"/><circle cy="-7" r="1.6" fill="#fff"/><circle cx="6.5" cy="3" r="1.6" fill="#fff"/><circle cx="-6.5" cy="3" r="1.6" fill="#fff"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖（不是真實比例）：Xinhua Old Street. Mid間直直的是Zhongzheng Rd.（老街），下面橫的是Zhongshan Rd.；左邊（西側）是 1920s的Western-style buildings，右邊（東側）是 1937 年重蓋的街屋. 
+// 右邊是Martial Arts Hall和Tavocan Square；左邊是Grandpa’s（示意）. 
+// 「New Year market」（一開始的樣子）：路上擺滿攤子、好多人；「Usual day」：路上有車子. 
+var STOPS=[{lv:1,n:'West side',x:290,y:200,k:'widen'},{lv:2,n:'East side',x:520,y:390,k:'bays'},{lv:3,n:'Square',x:670,y:250,k:'stall'},{lv:4,n:'Stalls',x:400,y:300,k:'coin'},{lv:5,n:'Grandpa’s',x:130,y:320,k:'duster'},{lv:6,n:'Dinner',x:150,y:470,k:'table'}];
+function marker(s){return '<g transform="translate('+s.x+' '+s.y+')"><circle r="21" fill="#DB2E27" stroke="#fff" stroke-width="3"/><g transform="scale(1.3)">'+ICON[s.k]+'</g></g>'}
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+SKY+'"/>';
+  // Zhongzheng Rd.（老街）和Zhongshan Rd.
+  h+='<rect x="355" y="-300" width="90" height="830" fill="'+ROAD+'"/><rect x="-400" y="530" width="1600" height="60" fill="'+ROAD+'"/><rect x="-400" y="590" width="1600" height="400" fill="#D8D0BE"/>';
+  h+='<path d="M400 -300V520" stroke="#fff" stroke-width="2" stroke-dasharray="14 12" opacity=".7"/>';
+  // 兩邊的房子
+  for(var y=70;y<520;y+=62){h+=westHouse(296,y+50,52);h+=eastHouse(452,y+50,50)}
+  // Tavocan Square、Martial Arts Hall
+  h+='<rect x="580" y="170" width="200" height="200" rx="10" fill="#E4DCC8"/><g transform="translate(700 210)"><path d="M-40 0H40L28 -22H-28Z" fill="#5A5A5A"/><rect x="-34" y="0" width="68" height="28" fill="#F2E8D2" stroke="#8A7A60"/><rect x="-8" y="8" width="16" height="20" fill="'+WOOD+'"/></g>';
+  // Grandpa’s（示意）
+  h+='<g transform="translate(140 420)"><path d="M-46 -40H46L34 -60H-34Z" fill="'+ROOF+'"/><rect x="-40" y="-40" width="80" height="44" fill="'+WALL+'" stroke="#8A7A60"/><rect x="-10" y="-24" width="20" height="28" fill="'+WOOD+'"/></g>';
+  h+='<g id="deco"></g>';
+  var T=function(t,x,y,s,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+s+'" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="'+(bg||SKY)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  h+=T('Xinhua',150,110,28,'#6C2024')+T('Zhongzheng',400,60,15,'#4A3A30',ROAD)+T('Zhongshan Rd.',620,566,15,'#4A3A30',ROAD)+T('Wude Hall',700,262,14,'#4A3A30','#E4DCC8');
+  h+='<text x="400" y="620" font-size="13" fill="#5A4E48" text-anchor="middle" stroke="#D8D0BE" stroke-width="4" paint-order="stroke">Picture map, not to scale</text>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+30)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+30)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+40)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function car(x,y,c,r){return '<g transform="translate('+x+' '+y+') rotate('+(r||0)+')"><rect x="-11" y="-20" width="22" height="40" rx="7" fill="'+c+'"/><rect x="-8" y="-11" width="16" height="10" rx="2" fill="#AFC6D2"/></g>'}
+function decorate(){
+  var lab=function(t){return '<text x="400" y="30" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="'+SKY+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  var q='',p='',C=[RED,'#3F7A9A',GOLD,'#6C2024'];
+  for(var y=100,k=0;y<500;y+=70,k++){q+=stall(372,y,C[k%4],'',.7)+stall(428,y+32,C[(k+2)%4],'',.7)}
+  [[386,150,'#4E6B8A'],[412,200,'#E2A23A'],[394,262,'#6A8A4A'],[408,350,'#C86A3A'],[390,410,'#4E6B8A'],[414,470,'#E2A23A'],[640,330,'#6A8A4A'],[660,340,'#C86A3A']].forEach(function(a){q+=person(a[0],a[1],.8,a[2])});
+  q+=lab('New Year stalls fill the street');
+  p+=car(382,180,'#5A7A9A')+car(418,380,'#C8A04A',180)+lab('Cars drive through on ordinary days');
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'</g><g id="now">'+q+'</g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[0,-50,760,760],kick:'New Year Market',h:'Xinhua New Year Market',
+   html:'<p>Lunar New Year is coming! Late in the 12th lunar month, stalls line <b>Xinhua Old Street</b>. The whole street turns into a <b>New Year market</b> where everyone shops for the holidays.</p><p>You’re shopping with Grandpa, who lives on the old street. “First, come look at the buildings,” he says. “They’re nearly a hundred years old!”</p><p class="task">Tap Go. Earn a stamp for each level you finish.</p>',
+   after:'<p class="note">Switch between <b>New Year market</b> and <b>Usual day</b> at the top right of the map. See how the old street changes before New Year.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · West of Zhongzheng Rd.',h:'Widen the road',
+   html:'<p>The old street is <b>Zhongzheng Road</b> in Xinhua. Around 1920, the plan was to widen it from 6 to 12 meters. Buildings on both sides had to move back.</p><p>In 1921, a cloth merchant named <b>Lin Maoji</b> built the first of many <b>Western-style buildings</b>. Other shops followed. Look for fancy low walls called <b>parapets</b> on the west side roofs and <b>covered walkways</b> below to shelter from rain.</p><p class="note">For grown-ups. Around 1920, street improvements widened Zhongzheng Road from 6 to 12 m. In 1921, cloth dealer Lin Maoji commissioned a building at today’s No. 435. By about 1926 the west side had Western-style buildings with baroque parapets, shields and floral motifs, often finished with exposed pebbles. Sources include Walk in Taiwan and Wikipedia on Xinhua Old Street, citing Chang Hsi-nan’s 2007 book on old streets of Nanying. Accounts give 1920 or 1921 for construction on the west, so the game uses the 1920s. Moving the houses illustrates the change.</p>',
+   do:'Hold a house and drag it back. Move both rows to the <b>dashed lines</b>.',
+   task:'Look down on the old street from above. Hold one house and drag it back. The row will follow. Move both rows to the <b>dashed lines</b>.',game:'widen',stamp:['widen','Wider road'],
+   win:'The road is 12 meters wide! Western-style buildings rise on the west, with <b>shields</b> and <b>flowers</b> on the walls. A finish of <b>exposed pebbles</b> gives them a stony look.',
+   why:['How did the old street survive?','At a meeting in 1999, 22 households voted to save the old buildings and 5 voted against. So the street stayed.'],
+   q:{t:'What went up on the west side after the road grew wider?',o:['Western-style buildings with parapets','Bamboo huts','Tall towers'],a:0,hint:'What did the houses look like once they moved back?',
+      e:'Right! The <b>Western-style buildings</b> on the west have fancy parapets on their roofs.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · East of Zhongzheng Rd.',h:'Houses on the east',
+   html:'<p>About 17 years later, in <b>1937</b>, the houses on the east were torn down and rebuilt to widen the road and make room for drains.</p><p>The new buildings had straight lines and little decoration. Each front was divided into <b>three bays</b>, or sections. Upstairs there was a balcony with iron railings.</p><p class="note">For grown-ups. The east side was rebuilt in 1937 as the road widened and drains went in. Its two-story modernist shophouses have three bays, balconies and geometric cast-iron railings, with less decoration than the west. See Wikipedia’s Xinhua Old Street, Walk in Taiwan and Travel Food Fun on Yam News, 2023-06-10. Check which side is which as you walk north from Zhongshan Road.</p>',
+   do:'Draw <b>two vertical lines</b> to make three parts. Then draw <b>one horizontal line</b> for the balcony.',
+   task:'Draw the front of a new east-side house. Make <b>two vertical lines</b> to divide it into three equal parts. Then draw <b>one horizontal line</b> at the upstairs floor for the balcony.',game:'bays',stamp:['bays','Three bays'],
+   win:'The east-side house is ready! Three bays, a balcony and patterned iron railings make it look quite different from the west side.',
+   why:['Why do the two sides look so different?','They were built about 17 years apart. The west side got fancy details in the 1920s. Rebuilt in 1937, the east side has straight lines and fewer decorations.'],
+   q:{t:'How many sections are on the front of an east-side house?',o:['Three','One','Ten'],a:0,hint:'How many sections did your two lines make?',
+      e:'Right! The front has <b>three bays</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Tavocan Square',h:'Open the market',
+   html:'<p>Xinhua used to be called <b>Tavocan</b>. People often say the name comes from the Siraya language and means “land of wooded hills.”</p><p>The New Year market opens at <b>12 noon</b> each day. In 2016 there were four kinds of stalls. Look for <b>Dry goods</b> like dried shrimp, holiday decorations, gifts and snacks.</p><p class="note">For grown-ups. Business Today (2016-02-15) reports that Tainan City has run the market since 2012. In 2016 its 146 stalls offered dried foods, gifts, snacks and holiday goods from noon. United Daily News (2026-02-10) and TVBS (2026) report 150 vendors from noon to 9 pm in 2026, with dried fruit, seeds, candy, mullet roe, couplets and pictures. Wikipedia’s Xinhua District gives the Siraya name Tavocan. Item placement is illustrative.</p>',
+   do:'Swipe <b>up, down, left or right</b> to send each item to the right stall.',
+   task:'Items appear one by one. Swipe <b>up, down, left or right</b> to send each to the right stall.',game:'sort4',stamp:['stall','Sorted'],
+   win:'All six items are in place! Dried mushrooms and shrimp belong at the <b>Dry goods</b> stall.',
+   why:['Why wait until noon to open?','A 2016 report says mornings were left to Xinhua’s regular market so people could shop for fresh food as usual.'],
+   q:{t:'Where do dried mushrooms and shrimp go?',o:['Dry goods','Snacks','Decor'],a:0,hint:'Where did you send the mushrooms?',
+      e:'Right! Dried foods go to <b>Dry goods</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Market stalls',h:'Pay the exact amount',
+   html:'<p>Xinhua’s New Year market began in <b>2012</b>. It’s one of Tainan’s long-running markets. In 2026, it celebrated its 15th year.</p><p>Grandpa wants <b>red couplets</b> with lucky wishes, plus melon seeds and candy. He gives you his wallet. “Could you pay for me? Count out just the right amount.”</p><p class="note">For grown-ups. The start in 2012 and 15th year in 2026 come from Business Today (2016) and United Daily News (2026). TVBS (2026) lists seeds, candy and couplets. Prices are made up for the game.</p>',
+   do:'Tap <b>coins</b> to put them on the counter. Make the exact amount.',
+   task:'Tap <b>coins</b> below to put them on the counter. Make the exact amount. Tap a coin on the counter to take it back.',game:'coins',stamp:['coin','Paid'],
+   win:'You paid exactly the right amount twice. “Happy New Year!” says the vendor.',
+   why:['What else can you do at the market?','There are shows and prize draws every year. At the openings in 2020 and 2026, the mayor even handed out red envelopes.'],
+   q:{t:'What year did Xinhua’s New Year market begin?',o:['2012','1921','1999'],a:0,hint:'Read the story at the top of this level.',
+      e:'Right! It began in <b>2012</b>, over ten years ago.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Grandpa’s house',h:'See the gods off and clean',
+   html:'<p>On day 24 of lunar month 12, families <b>see the gods off</b> to rest in heaven for New Year. The big cleanup that day is called <b>tshíng-thûn</b> in Taiwanese. Everyone wipes dust and cooking grime from the house and the family shrine.</p><p>Grandpa says, “Keep the <b>incense burner</b> still. Pull out the old sticks first. When you dust, start at the top and work down.”</p><p class="note">For grown-ups. PTS News, 2024-02-02, featuring folklorist Wen Tsung-han and Taiwanese teacher Lin Hsiu-hua, and the Ministry of Education’s Taiwanese dictionary cover the custom on lunar 12/24, the cleaning called tshíng-thûn, often written as ching-tun, and removing old sticks without shaking the burner. Dusting from top to bottom is Grandpa’s game tip.</p>',
+   do:'Tap the <b>incense burner</b> to remove the old sticks. Then swipe the dust away.',
+   task:'Tap the <b>incense burner</b> to remove the old sticks one by one. Then swipe the dust away, starting at the top.',game:'dust',stamp:['duster','Clean!'],
+   win:'The shrine room is spotless! As people say in Taiwanese, “After <b>tshíng-thûn</b>, we get ready for New Year.”',
+   why:['Should the gods leave early or late?','A Taiwanese saying goes, “Send the gods off early, welcome them home late.” See them off early and give them time to rest before welcoming them back after New Year.'],
+   q:{t:'How should you clean an incense burner?',o:['Keep it still and remove old sticks first','Pick it up and shake it hard','Dunk it in water'],a:0,hint:'What did Grandpa say?',
+      e:'Right! Remove the <b>old incense sticks</b> first. Keep the burner still.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Grandpa’s house',h:'Reunion dinner',
+   html:'<p>On Lunar New Year’s Eve, the whole family gathers for a <b>reunion dinner</b>. Everyone’s together again!</p><p>Every dish carries a wish. <b>Longevity greens</b> mean a long life, fish means plenty every year, <b>steamed rice cake</b> means prosperity, radish means a good start and ponkan oranges mean good luck.</p><p class="note">For grown-ups. Taiwan’s Tourism Administration describes reunion dinner and its wishes. Long greens mean long life. Leaving some fish means having extra every year. Split-top rice cake means prosperity, radish a fortunate start and ponkan good luck because the words for orange and luck sound alike. Who says which wish is part of the game.</p>',
+   do:'Hold and turn the <b>round table</b> until the dish is in front of the speaker.',
+   task:'Each person says a wish. Hold and turn the <b>round table</b> until the matching dish is in front of the speaker. Let go.',game:'table',stamp:['table','Together'],
+   win:'All five dishes are in place! Everyone’s made a wish. Let’s eat!',
+   why:['Why should the rice cake split?','When the top splits as it steams, it looks like a smile. In Taiwanese they say the cake is “smiling.” It means the cake has risen well, a wish for good fortune.'],
+   q:{t:'Why do people leave some fish at New Year dinner?',o:['To wish for plenty every year','It tastes bad','To feed the cat'],a:0,hint:'Which wish goes with fish?',
+      e:'Right! Leave a little fish for <b>plenty every year</b>.'}},
+  {cam:[0,-50,760,760],kick:'Mission complete',h:'Xinhua New Year Market',
+   html:'<p>You explored Xinhua Old Street with Grandpa. You widened the road, saw the west-side buildings go up, drew three bays on the east, stocked stalls, paid for gifts, saw the gods off and cleaned up. Now everyone’s together for dinner.</p><p>Market dates vary each year, usually a week or two before Lunar New Year. Check the dates from the Tainan City Economic Development Bureau before you go.</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）. [解釋, 圖, 底色]：圖會自動縮放到圓的Mid間 ---------- */
+var W_SKY='#F2ECE0',W_RED='#F6E4DC',W_ROAD='#E8E4DA';
+function wGround(){return '<rect x="-90" y="44" width="180" height="20" fill="'+ROAD+'"/>'}
+var WORDS={
+  'Xinhua Old Street':['Zhongzheng Road in Xinhua, lined with Western-style buildings nearly 100 years old.',wGround()+westHouse(-86,46,56)+eastHouse(-14,46,48)+westHouse(42,46,48),W_ROAD],
+  'New Year market':['Before Lunar New Year, the old street fills with stalls selling holiday goods.',wGround()+stall(-44,46,RED,'',1.5)+stall(44,46,'#3F7A9A','',1.5),W_RED],
+  'Western-style buildings':['Buildings designed in a Western style, often with elaborate decoration on the front.',wGround()+westHouse(-40,46,80),W_SKY],
+  'parapets':['Low walls around the edge of a roof. Those on the west side of this street have lots of decoration.',wGround()+westHouse(-40,46,80)+'<ellipse cx="0" cy="-76" rx="50" ry="22" fill="none" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="5 4"/>',W_SKY],
+  'covered walkways':['The ground floor is set back, so the floor above shelters people on the sidewalk from sun and rain.',wGround()+westHouse(-40,46,80)+'<ellipse cx="0" cy="26" rx="40" ry="24" fill="none" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="5 4"/>',W_SKY],
+  'three bays':['A building front divided into three sections.',wGround()+eastHouse(-42,46,84),W_SKY],
+  'Tavocan':['Xinhua’s old name. It’s commonly said to mean “land of wooded hills” in the Siraya language.','<path d="M-90 50L-30 -30L10 20L50 -20L90 50Z" fill="#8AAE6A"/><path d="M-50 20L-30 -10L-10 20Z" fill="#5E8A4A"/>',W_SKY],
+  'Dry goods':['Dried foods from many places, such as shiitake mushrooms and tiny shrimp.','<circle cx="-30" cy="0" r="26" fill="#8A5A3A"/><path d="M-50 0Q-30 -24 -10 0Z" fill="#6A3A22"/><path d="M20 -10q14 -14 28 0q-14 14 -28 0Z" fill="#E8865A"/><path d="M24 16q14 -14 28 0q-14 14 -28 0Z" fill="#E8865A"/>',W_RED],
+  'red couplets':['A pair of red paper strips with lucky wishes, put up by the door for New Year.','<rect x="-70" y="-60" width="26" height="120" fill="'+RED+'"/><rect x="44" y="-60" width="26" height="120" fill="'+RED+'"/><rect x="-36" y="-70" width="72" height="22" fill="'+RED+'"/><rect x="-36" y="-40" width="72" height="100" fill="'+WOOD+'"/>',W_RED],
+  'see the gods off':['On day 24 of the 12th lunar month, people send the gods back to heaven to rest for New Year.',burner(0,40,3,2.2),W_RED],
+  'tshíng-thûn':['The Taiwanese word for the big New Year cleanup, when people remove dust and grease.','<path d="M40 -60L-6 10" stroke="'+WOOD+'" stroke-width="6" stroke-linecap="round"/><path d="M-6 10L-40 30M-6 10L-34 46M-6 10L-14 54M-6 10L6 50" stroke="#B89A6A" stroke-width="5" stroke-linecap="round"/>',W_SKY],
+  'incense burner':['A bowl filled with ash where people stand incense sticks.',burner(0,40,3,2.4),W_RED],
+  'reunion dinner':['A meal shared by the whole family on Lunar New Year’s Eve.','<circle r="56" fill="#B8784A"/><circle r="38" fill="#C8905A"/>'+dish('fish',0,-18,1.3)+dish('cai',-22,12,1.3)+dish('gui',22,12,1.3),W_RED],
+  'Longevity greens':['Long leafy vegetables eaten at New Year as a wish for a long life.',dish('cai',0,0,4),W_SKY],
+  'steamed rice cake':['A New Year cake that splits on top as it steams. Its “smile” promises prosperity and good luck.',dish('gui',0,0,4),W_SKY]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Xinhua Old Street","Xinhua Old Street"]],"1":[["Xinhua Old Street (Zhongzheng Rd.)","Xinhua Old Street, Zhongzheng Rd., Xinhua, Tainan"]],"2":[["Xinhua Old Street (Zhongzheng Rd.)","Xinhua Old Street, Zhongzheng Rd., Xinhua, Tainan"]],"3":[["Tavocan Square","Tavocan Square, Xinhua"],["Xinhua Wude Hall","Xinhua Wude Hall"]],"4":[["Xinhua Old Street","Xinhua Old Street"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-nianhuo';
+var NOTE='For grown-ups. Xinhua’s New Year market runs for about 6 days before Lunar New Year around Xinhua Old Street (Zhongzheng Road) and Tavocan Square. Check the Tainan City Economic Development Bureau for dates, hours and road closures. Many people live and work here. Please respect private homes.<br>Sources include Business Today, 2016-02-15 (2012 start, four kinds of stalls and noon opening), Liberty Times, 2020-01-19 and 2025-01-14, United Daily News, 2026-02-10, TVBS 2026 (15th year, 150 vendors, noon to 9 pm and goods), Newtalk, 2024-02-03 and 2026-01-27, Walk in Taiwan and Wikipedia on Xinhua Old Street and Xinhua District (6 to 12 m, Lin’s building in 1921, 1920s west side, 1937 east side, 1999 hearing and Tavocan), Travel Food Fun on Yam News, 2023-06-10, PTS News, 2024-02-02 (sending off the gods, cleaning and incense burner), the Ministry of Education’s Taiwanese dictionary (customs and rice cakes), and the Tourism Administration’s Taiwan tourism site (dishes and dinner). Moving homes, drawing bays, sorting goods, prices, dusting order and speakers are game details. The map is not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var b=el('<button class="big" type="button">Go</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：Zhongzheng Rd.From above. 按住一棟房子往後拖，整排跟著退（離手指越遠跟得越慢），上下兩排都退到虛線（6 m變 12 m） */
+  widen:function(area,i,l){
+    var CY=95,HW=20,GOAL=20,N=6,R=[{dir:-1,t:0,ok:0,h:[]},{dir:1,t:0,ok:0,h:[]}],hold=null,done=false,tries=0;
+    R.forEach(function(r){for(var k=0;k<N;k++)r.h.push(0)});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#E8E2D2"><rect x="-400" y="-100" width="1200" height="400" fill="#E8E2D2"/><g id="rd"></g><g id="hs"></g>'+
+      '<text x="300" y="186" font-size="13" fill="#5A4E48" text-anchor="end">From above</text></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),rd=svg.querySelector('#rd'),hs=svg.querySelector('#hs');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function edge(r,k){return CY+r.dir*(HW+r.h[k])}
+    function draw(){var top=Math.min.apply(null,R[0].h),bot=Math.min.apply(null,R[1].h),w=40+top+bot,m=Math.round(w/40*6);
+      var h='<rect x="-400" y="'+f1(CY-HW-top)+'" width="1200" height="'+f1(w)+'" fill="'+ROAD+'"/>';
+      h+='<text x="160" y="'+(CY+5)+'" font-size="15" font-weight="700" fill="'+(m>=12?'#3F6B2E':'#4A3A30')+'" text-anchor="middle" stroke="'+ROAD+'" stroke-width="4" paint-order="stroke">Road '+m+' m</text>';
+      rd.innerHTML=h;var g='';
+      R.forEach(function(r){for(var k=0;k<N;k++){var x=12+k*50,e=edge(r,k),y=r.dir<0?e-40:e;
+        g+='<rect x="'+x+'" y="'+f1(y)+'" width="44" height="40" rx="3" fill="'+(r.ok&&done?STONE:WALL2)+'" stroke="#9A8A70" stroke-width="1"/>';
+        var fy=r.dir<0?y+40:y;g+='<rect x="'+(x+16)+'" y="'+f1(r.dir<0?fy-5:fy)+'" width="12" height="5" fill="'+WOOD+'"/>';
+        if(r.ok&&done)g+='<circle cx="'+(x+22)+'" cy="'+f1(y+20)+'" r="5" fill="'+RED+'" opacity=".6"/>'}});
+      R.forEach(function(r){if(!r.ok){var ly=CY+r.dir*(HW+GOAL);g+='<path d="M-400 '+ly+'H800" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="7 5"/><text x="30" y="'+(ly+(r.dir<0?-6:16))+'" font-size="13" font-weight="700" fill="#DB2E27" stroke="#E8E2D2" stroke-width="4" paint-order="stroke">Stop here</text>'}});
+      hs.innerHTML=g;bar.style.width=(done?100:(R[0].ok+R[1].ok)*45)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;var mv=false;
+      R.forEach(function(r){var g=r===(hold&&hold.r)?hold.k:-1;for(var k=0;k<N;k++){var lag=g<0?1:1+Math.abs(k-g)*.8,d=r.t-r.h[k];if(Math.abs(d)>.05){r.h[k]+=d*Math.min(1,dt*(reduce?30:9)/lag);mv=true}}});
+      if(mv)draw()});
+    function check(r){
+      if(Math.abs(r.t-GOAL)<=5){r.t=GOAL;r.ok=1;
+        if(R[0].ok&&R[1].ok){wait(function(){done=true;R.forEach(function(q){for(var k=0;k<N;k++)q.h[k]=GOAL});draw();lvDone(area,i,l,msg,'Both rows moved back! The road is now 12 meters wide.')},reduce?100:700)}
+        else say(msg,'One row is ready. Try the other!');return}
+      if(r.t>GOAL)say(msg,'Too far. Stop at the <b>dashed line</b>.',1);else say(msg,'Almost at the <b>dashed line</b>. Drag a little farther back.',1)}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){tries++;var hit=null;R.forEach(function(r){for(var k=0;k<N;k++){var x=12+k*50,e=edge(r,k),y0=r.dir<0?e-40:e;if(p.x>x-3&&p.x<x+47&&p.y>y0-8&&p.y<y0+48)hit={r:r,k:k}}});
+        if(!hit){say(msg,'Hold a house <b>above or below</b> the road and drag it back.',1);return}
+        if(hit.r.ok){say(msg,'This row is ready. Move the other one.');return}
+        hold={r:hit.r,k:hit.k,y0:p.y,t0:hit.r.t};return}
+      if(t==='move'&&hold){hold.r.t=clamp(hold.t0+(p.y-hold.y0)*hold.r.dir,0,GOAL+12);return}
+      if(t==='up'&&hold){var r=hold.r;hold=null;check(r)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Old street from above. Press Enter to move one row back.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var r=R[0].ok?R[1]:R[0];r.t=GOAL;check(r)}});
+    later(function(){if(!tries)say(msg,'Hold a house in the top row and drag up to the <b>dashed line</b>. Then drag the bottom row down.')},8000);
+  },
+
+  /* 第 2 關：East side. 在空白立面上畫兩條直線分成three bays（差不多一樣寬），再在二樓地板畫一條橫線做陽台 */
+  bays:function(area,i,l){
+    var FX=112,FW=144,FY=36,FH=124,FLOOR=FY+FH*.5,SL=[FX+FW/3,FX+FW*2/3],got=[0,0],bal=0,done=false,tries=0,pts=null,miss=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="-100" width="1200" height="400" fill="'+SKY+'"/><rect x="-400" y="160" width="1200" height="40" fill="'+ROAD+'"/>'+
+      westHouse(22,160,64)+'<text x="54" y="48" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">West</text><text x="54" y="64" font-size="13" fill="#5A4E48" text-anchor="middle">1920s</text>'+
+      '<text x="'+(FX+FW/2)+'" y="26" font-size="14" font-weight="700" fill="#6C2024" text-anchor="middle">East · 1937</text><g id="fa"></g><g id="pv"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),fa=svg.querySelector('#fa'),pv=svg.querySelector('#pv');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){var h='<rect x="'+FX+'" y="'+FY+'" width="'+FW+'" height="'+FH+'" fill="'+WALL+'" stroke="#9A8A70" stroke-width="1.4"/>';
+      if(miss>=2&&!(got[0]&&got[1]))SL.forEach(function(x,k){if(!got[k])h+='<path d="M'+f1(x)+' '+(FY+FH)+'v8" stroke="#DB2E27" stroke-width="2"/>'});
+      SL.forEach(function(x,k){if(got[k])h+='<path d="M'+f1(x)+' '+FY+'V'+(FY+FH)+'" stroke="#7A6A50" stroke-width="2"/>'});
+      if(bal){var w3=FW/3;for(var k=0;k<3;k++){h+='<rect x="'+f1(FX+w3*k+8)+'" y="'+(FY+12)+'" width="'+f1(w3-16)+'" height="30" fill="#7A9AAA"/><rect x="'+f1(FX+w3*k+7)+'" y="'+(FLOOR+14)+'" width="'+f1(w3-14)+'" height="'+f1(FY+FH-FLOOR-14)+'" fill="'+ARCH+'" opacity=".5"/>'}
+        h+=railing(FX,FLOOR-14,FW,14)+'<path d="M'+FX+' '+f1(FLOOR)+'H'+(FX+FW)+'" stroke="#7A6A50" stroke-width="2.4"/>'}
+      fa.innerHTML=h;bar.style.width=(done?100:(got[0]+got[1]+bal)*30)+'%'}
+    draw();
+    function judge(a,b){var dx=Math.abs(b.x-a.x),dy=Math.abs(b.y-a.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+      if(dx<6&&dy<6){say(msg,'<b>Draw a line</b> with your finger. Press, drag and release.',1);return}
+      if(!(got[0]&&got[1])){
+        if(dx>dy){say(msg,'Draw <b>vertical lines</b> first to make three bays.',1);return}
+        if(dx>16){say(msg,'That line tilts. Try going straight.',1);return}
+        if(dy<FH*.5||mx<FX+6||mx>FX+FW-6){say(msg,'Draw <b>from the top to the bottom</b> of the house.',1);return}
+        var k=Math.abs(mx-SL[0])<Math.abs(mx-SL[1])?0:1;
+        if(Math.abs(mx-SL[k])>14){miss++;draw();say(msg,'The bays are uneven. Make them about the same width. '+(miss>=2?'Line up with the <b>little red marks</b> below.':'Try again.'),1);return}
+        if(got[k]){say(msg,'There’s a line here already. Draw one on the other side.',1);return}
+        got[k]=1;draw();say(msg,got[0]&&got[1]?'Three bays! Now draw a <b>horizontal line</b> at the upstairs floor for the balcony.':'One line done! Draw one more.');return}
+      if(dy>dx||dy>16){say(msg,'This time draw a <b>horizontal line</b> for the balcony.',1);return}
+      if(dx<FW*.5){say(msg,'Draw a longer line for the balcony, from left to right.',1);return}
+      if(Math.abs(my-FLOOR)>16){say(msg,my<FLOOR?'Too high. Move down a bit to the <b>upstairs floor</b>.':'Too low. That’s the covered walkway. Move up to the upstairs floor.',1);return}
+      bal=1;done=true;draw();lvDone(area,i,l,msg,'Balcony and iron railings in place!')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){tries++;pts=[p];return}
+      if(t==='move'&&pts){pts.push(p);pv.innerHTML='<path d="M'+f1(pts[0].x)+' '+f1(pts[0].y)+'L'+f1(p.x)+' '+f1(p.y)+'" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"/>';return}
+      if(t==='up'&&pts){var a=pts[0];pts=null;pv.innerHTML='';judge(a,p)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Front of an east-side house. Press Enter to draw a line.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      if(!got[0])judge({x:SL[0],y:FY+4},{x:SL[0],y:FY+FH-4});else if(!got[1])judge({x:SL[1],y:FY+4},{x:SL[1],y:FY+FH-4});else judge({x:FX+4,y:FLOOR},{x:FX+FW-4,y:FLOOR})}});
+    later(function(){if(!tries)say(msg,'Draw one straight line with your finger from the roof to the bottom.')},8000);
+  },
+
+  /* 第 3 關：Open the market. 年貨一件一件出來，往上下左右滑，送到四種攤子 */
+  sort4:function(area,i,l){
+    var C={x:160,y:96},S=[{n:'Dry goods',x:160,y:28,c:'#8A5A3A',d:'up'},{n:'Snacks',x:160,y:170,c:'#C86A3A',d:'down'},{n:'Decor',x:44,y:96,c:RED,d:'left'},{n:'Gifts',x:276,y:96,c:'#3F7A9A',d:'right'}],
+        IT=[['Shiitake',0,'mush'],['Couplets',2,'chun'],['Gift box',3,'box'],['Hot snack',1,'bowl'],['Shrimp',0,'shrimp'],['Picture',2,'pic']],
+        k=0,off={x:0,y:0},hold=null,fly=false,done=false,tries=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2E8D6"><rect x="-400" y="-100" width="1200" height="400" fill="#F2E8D6"/><g id="st"></g><g id="cd"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),stg=svg.querySelector('#st'),cd=svg.querySelector('#cd');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var h='';S.forEach(function(t){var w=t.n.length*9+20;h+='<rect x="'+f1(t.x-w/2)+'" y="'+(t.y-15)+'" width="'+w+'" height="30" rx="15" fill="'+t.c+'"/><text x="'+t.x+'" y="'+(t.y+5)+'" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">'+t.n+'</text>'});
+    h+='<path d="M160 52v-6M156 50l4 -4l4 4M160 140v6M156 142l4 4l4 -4M96 96h-6M94 92l-4 4l4 4M224 96h6M226 92l4 4l-4 4" stroke="#8A7A70" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+    stg.innerHTML=h;
+    function pic(t){var g='';
+      if(t==='mush')g='<path d="M-14 2Q0 -18 14 2Z" fill="#8A5A3A"/><rect x="-4" y="2" width="8" height="10" rx="2" fill="#E8D8B8"/>';
+      if(t==='chun')g='<rect x="-12" y="-16" width="8" height="30" fill="'+RED+'"/><rect x="4" y="-16" width="8" height="30" fill="'+RED+'"/>';
+      if(t==='box')g='<rect x="-14" y="-10" width="28" height="22" rx="2" fill="#F2D27A"/><path d="M0 -10V12M-14 0H14" stroke="'+RED+'" stroke-width="2.4"/>';
+      if(t==='bowl')g='<path d="M-15 -2H15Q14 14 0 14Q-14 14 -15 -2Z" fill="#fff" stroke="#8A7A70"/><path d="M-6 -6q2 -6 0 -10M2 -6q2 -6 0 -10" stroke="#B8AEA4" stroke-width="1.4" fill="none"/>';
+      if(t==='shrimp')g='<path d="M-10 4q-4 -12 8 -12q6 0 6 6" stroke="#E8865A" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M2 8q-4 -10 8 -10" stroke="#E8865A" stroke-width="4" fill="none" stroke-linecap="round"/>';
+      if(t==='pic')g='<rect x="-13" y="-15" width="26" height="30" fill="'+GOLD+'"/><rect x="-9" y="-11" width="18" height="22" fill="#F6E4C8"/><circle cy="-2" r="5" fill="'+RED+'"/>';
+      return g}
+    function draw(){if(k>=IT.length){cd.innerHTML='';return}var it=IT[k],x=C.x+off.x,y=C.y+off.y;
+      cd.innerHTML='<g transform="translate('+f1(x)+' '+f1(y)+')"><rect x="-56" y="-30" width="112" height="60" rx="12" fill="#fff" stroke="#BD9558" stroke-width="2"/><g transform="translate(-30 0)">'+pic(it[2])+'</g><text x="14" y="'+(it[0].includes(' ')?-2:6)+'" font-size="15" font-weight="700" fill="#2A2020" text-anchor="middle">'+(it[0].includes(' ')?it[0].split(' ')[0]+'</text><text x="14" y="16" font-size="15" font-weight="700" fill="#2A2020" text-anchor="middle">'+it[0].split(' ')[1]:it[0])+'</text></g>';
+      bar.style.width=(done?100:k/IT.length*90)+'%'}
+    draw();
+    function send(d){var it=IT[k],t=S[d];fly=true;
+      if(d===it[1]){say(msg,'<b>'+it[0]+'</b> belongs at <b>'+t.n+'</b>!');
+        anim(function(dt){var dx=t.x-C.x-off.x,dy=t.y-C.y-off.y,v=Math.min(1,dt*(reduce?30:10));off.x+=dx*v;off.y+=dy*v;draw();
+          if(Math.abs(dx)+Math.abs(dy)<3){off={x:0,y:0};k++;fly=false;draw();if(k>=IT.length){done=true;lvDone(area,i,l,msg,'All stalls are ready!')}return false}});return}
+      var hint={0:'Dried mushrooms and shrimp go to <b>Dry goods</b>.',1:'Hot food goes to <b>Snacks</b>.',2:'Red couplets and pictures are New Year <b>Decor</b>.',3:'Wrapped presents go to <b>Gifts</b>.'};
+      off={x:0,y:0};fly=false;draw();say(msg,'<b>'+it[0]+'</b> doesn’t go to '+t.n+'. '+hint[it[1]],1)}
+    drag(svg,function(t,p){if(done||fly)return;
+      if(t==='down'){tries++;if(Math.abs(p.x-C.x)<70&&Math.abs(p.y-C.y)<44)hold={x:p.x,y:p.y};else say(msg,'Hold the <b>card</b> in the middle and swipe toward a stall.',1);return}
+      if(t==='move'&&hold){off={x:clamp(p.x-hold.x,-80,80),y:clamp(p.y-hold.y,-50,50)};draw();return}
+      if(t==='up'&&hold){var dx=p.x-hold.x,dy=p.y-hold.y;hold=null;
+        if(Math.max(Math.abs(dx),Math.abs(dy))<30){off={x:0,y:0};draw();say(msg,'Swipe farther <b>up, down, left or right</b>.',1);return}
+        send(Math.abs(dy)>Math.abs(dx)?(dy<0?0:1):(dx<0?2:3))}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','New Year items. Use arrow keys to send the card to a stall in any of four directions.');
+    svg.addEventListener('keydown',function(e){if(done||fly)return;var m={ArrowUp:0,ArrowDown:1,ArrowLeft:2,ArrowRight:3}[e.key];if(m!==undefined){e.preventDefault();send(m)}});
+    later(function(){if(!tries)say(msg,'First comes a dried <b>shiitake</b> mushroom. Swipe <b>up</b> to send it to Dry goods.')},8000);
+  },
+
+  /* 第 4 關：Stalls付錢. 點Wallet的硬幣放上Till，湊出剛好的錢；Over by點Paid的硬幣拿回來（兩次） */
+  coins:function(area,i,l){
+    var RD=[{t:'Couplets',p:80},{t:'Seeds and candy',p:150}],r=0,on=[],P=[{v:100,x:100},{v:50,x:160},{v:10,x:220}],PY=160,busy=false,done=false,tries=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2E8D6"><rect x="-400" y="-100" width="1200" height="400" fill="#F2E8D6"/><rect x="-400" y="132" width="1200" height="80" fill="#E4D4B4"/>'+
+      '<rect x="52" y="46" width="216" height="64" rx="8" fill="#B8784A" stroke="#7A4A2A" stroke-width="1.6"/><text x="56" y="128" font-size="13" fill="#5A4E48">Till</text><text x="264" y="128" font-size="13" fill="#5A4E48" text-anchor="end">Wallet</text><g id="tp"></g><g id="cn"></g>'+
+      P.map(function(c){return coin(c.x,PY,c.v,20)}).join('')+'</svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),tp=svg.querySelector('#tp'),cn=svg.querySelector('#cn');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function sum(){return on.reduce(function(a,b){return a+b},0)}
+    function cx(j){return 72+j*25}
+    function draw(){var s=sum(),R=RD[r];
+      tp.innerHTML='<text x="160" y="30" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle">'+R.t+' NT$'+R.p+'</text>';
+      var g='';on.forEach(function(v,j){g+=coin(cx(j),78,v,12)});
+      g+='<text x="160" y="128" font-size="15" font-weight="700" fill="'+(s===R.p?'#3F6B2E':s>R.p?'#DB2E27':'#4A3A30')+'" text-anchor="middle">NT$'+s+'</text>';
+      cn.innerHTML=g;bar.style.width=(done?100:(r*50+Math.min(1,s/R.p)*40))+'%'}
+    draw();
+    function after(){var s=sum(),R=RD[r];
+      if(s===R.p){busy=true;
+        if(r>=RD.length-1){done=true;draw();lvDone(area,i,l,msg,'Exactly NT$'+R.p+'!');return}
+        say(msg,'Exactly <b>NT$'+R.p+'</b>! Grandpa gets his couplets. Next up, seeds and candy…');
+        wait(function(){r++;on=[];busy=false;draw();say(msg,'<b>Seeds and candy</b> cost NT$'+RD[r].p+'.')},reduce?300:1400);return}
+      if(s>R.p){say(msg,'NT$'+(s-R.p)+' too much! Tap a coin <b>on the counter</b> to take it back.',1);return}
+      say(msg,'You’ve paid NT$'+s+'. Add NT$'+(R.p-s)+'.')}
+    drag(svg,function(t,p){if(done||busy||t!=='down')return;tries++;
+      var b=null,bd=26;P.forEach(function(c){var d=Math.hypot(p.x-c.x,p.y-PY);if(d<bd){bd=d;b=c}});
+      if(b){if(on.length>=8){say(msg,'No more room. Take some coins back first.',1);return}on.push(b.v);on.sort(function(a,c){return c-a});draw();after();return}
+      var j=-1;bd=16;on.forEach(function(v,q){var d=Math.hypot(p.x-cx(q),p.y-78);if(d<bd){bd=d;j=q}});
+      if(j>=0){on.splice(j,1);draw();after();return}
+      say(msg,'Tap the coins in your <b>wallet</b> below to put them on the counter.',1)});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Counter and wallet. Press 1 for NT$100, 5 for NT$50 or 0 for NT$10. Backspace takes one coin back.');
+    svg.addEventListener('keydown',function(e){if(done||busy)return;var m={'1':100,'5':50,'0':10}[e.key];if(m){on.push(m);on.sort(function(a,c){return c-a});draw();after()}if(e.key==='Backspace'&&on.length){e.preventDefault();on.pop();draw();after()}});
+    later(function(){if(!tries)say(msg,'The couplets cost NT$80. Try one <b>NT$50</b> coin and three <b>NT$10</b> coins.')},8000);
+  },
+
+  /* 第 5 關：see the gods off大掃除（tshíng-thûn）. 先點incense burner抽出 3 根香腳，再用手指劃過灰塵，從上往下撢（先撢下面，上面的灰會掉下來；劃到incense burner會提醒不要搖） */
+  dust:function(area,i,l){
+    var B={x:160,y:118},stick=3,D=[],done=false,tries=0,sw=null,falls=0,toldFall=false,drop=0;
+    [[86,58],[112,60],[140,57],[180,60],[208,57],[234,59]].forEach(function(p){D.push({x:p[0],y:p[1],b:0})});
+    [[74,110],[96,112],[120,109],[200,110],[224,112],[248,109]].forEach(function(p){D.push({x:p[0],y:p[1],b:1})});
+    [[70,166],[104,170],[138,164],[176,168],[212,166],[248,170]].forEach(function(p){D.push({x:p[0],y:p[1],b:2})});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#EFE2C8"><rect x="-400" y="-100" width="1200" height="400" fill="#EFE2C8"/>'+
+      '<rect x="-400" y="150" width="1200" height="60" fill="'+FLOOR+'"/><rect x="80" y="30" width="160" height="26" rx="3" fill="#8A3A2A"/><rect x="86" y="34" width="148" height="18" rx="2" fill="none" stroke="'+GOLD+'" stroke-width="1.4"/>'+
+      '<rect x="56" y="118" width="208" height="10" fill="#7A3A2A"/><path d="M66 128V150M254 128V150" stroke="#7A3A2A" stroke-width="6"/>'+
+      '<g transform="translate(96 118)"><rect x="-4" y="-18" width="8" height="18" fill="#F2E2C2"/><path d="M0 -18v-6" stroke="#E8A040" stroke-width="3"/></g><g transform="translate(224 118)"><rect x="-4" y="-18" width="8" height="18" fill="#F2E2C2"/><path d="M0 -18v-6" stroke="#E8A040" stroke-width="3"/></g>'+
+      '<text x="300" y="44" font-size="13" fill="#5A4E48" text-anchor="end">Top</text><text x="300" y="104" font-size="13" fill="#5A4E48" text-anchor="end">Mid</text><text x="300" y="164" font-size="13" fill="#5A4E48" text-anchor="end">Low</text>'+
+      '<g id="bn"></g><g id="du"></g><g id="tl"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),bn=svg.querySelector('#bn'),du=svg.querySelector('#du'),tl=svg.querySelector('#tl');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(p){bn.innerHTML=burner(B.x,B.y,stick,1)+(stick?'<circle cx="'+B.x+'" cy="'+(B.y-14)+'" r="24" fill="none" stroke="#DB2E27" stroke-width="1.8" stroke-dasharray="4 3"/>':'');
+      var g='';D.forEach(function(d){g+='<g transform="translate('+f1(d.x)+' '+f1(d.y)+')" opacity=".85"><circle r="5" fill="#9A9088"/><circle cx="5" cy="2" r="3.4" fill="#A8A098"/><circle cx="-4" cy="3" r="3" fill="#8A8078"/></g>'});du.innerHTML=g;
+      tl.innerHTML=p?'<g transform="translate('+f1(p.x)+' '+f1(p.y-20)+')"><path d="M14 -24L0 0" stroke="'+WOOD+'" stroke-width="3" stroke-linecap="round"/><path d="M0 0L-12 6M0 0L-9 12M0 0L-2 14M0 0L5 12" stroke="#B89A6A" stroke-width="3" stroke-linecap="round"/></g>':'';
+      bar.style.width=(done?100:((3-stick)*6+(18-Math.min(18,D.length))*4))+'%'}
+    draw();
+    function finishIf(){if(!stick&&!D.length){done=true;tl.innerHTML='';draw();lvDone(area,i,l,msg,'All the dust is gone!')}}
+    function sweep(p0){var p={x:p0.x,y:p0.y-14},hitB=Math.hypot(p.x-B.x,p.y-(B.y-14))<24;
+      if(hitB){if(!sw.shook){sw.shook=true;say(msg,'Careful! You touched the <b>incense burner</b>. Keep it still and swipe around it.',1)}draw(p0);return}
+      if(sw.shook)return;
+      for(var j=D.length-1;j>=0;j--){var d=D[j];if(Math.hypot(p.x-d.x,p.y-d.y)<18){D.splice(j,1);
+        if(d.b<2){drop++;if(drop%2===0){var nb=d.b+1,ny=nb===1?108+Math.random()*4:164+Math.random()*6,nx=nb===1&&Math.abs(d.x-160)<34?(d.x<160?118:204):d.x;
+          var clean=!D.some(function(q){return q.b===nb});D.push({x:nx,y:ny,b:nb});
+          if(clean&&!toldFall){toldFall=true;say(msg,'Oops! Dust fell from above. Now the bottom is dirty again. Start at the <b>top</b>.',1)}}}}}
+      draw(p0);finishIf()}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){tries++;
+        if(stick&&Math.hypot(p.x-B.x,p.y-(B.y-14))<26){stick--;draw();say(msg,stick?'One stick out! Just '+stick+' left.':'All sticks out! Swipe away dust starting at the <b>top</b>.');finishIf();return}
+        if(stick){say(msg,'Tap the <b>incense burner</b> to remove the sticks one at a time.',1);return}
+        sw={shook:false};sweep(p);return}
+      if(t==='move'&&sw){sweep(p);return}
+      if(t==='up'&&sw){var sk=sw.shook;sw=null;draw();if(D.length&&!done&&!sk){var top=D.filter(function(d){return d.b===0}).length;say(msg,'Dust spots left — '+D.length+''+(top?'. Finish the top first':'')+'. ')}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Family shrine. Press Enter to remove an old incense stick or dust one spot.');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();if(stick){stick--;draw();finishIf();return}
+      D.sort(function(a,b){return a.b-b.b});D.shift();draw();finishIf()}});
+    later(function(){if(!tries)say(msg,'Tap the <b>incense burner</b> in the middle to remove a stick.')},8000);
+  },
+
+  /* 第 6 關：reunion dinner. 家人輪流說Luck話，按住圓桌轉，把那道菜轉到說話的人面前再放開 */
+  table:function(area,i,l){
+    var C={x:160,y:98},RT=64,RS=46,RD=32,DS=[['cai','Longevity greens'],['fish','fish'],['gui','steamed rice cake'],['tou','radish'],['gan','ponkan']],
+        PA=[-90,-18,54,126,198],SAY=[[0,1,'Plenty'],[1,2,'Wealth'],[2,0,'Long life'],[3,4,'Luck'],[4,3,'Good start']],
+        rot=40,served=[0,0,0,0,0],r=0,hold=null,busy=false,done=false,tries=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="background:#F2E2C8"><rect x="-400" y="-100" width="1200" height="400" fill="#F2E2C8"/><g id="pp"></g>'+
+      '<circle cx="'+C.x+'" cy="'+C.y+'" r="'+RT+'" fill="#A8683A" stroke="#7A4A2A" stroke-width="2"/><g id="sv"></g><g id="su"></g><g id="tx"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),pp=svg.querySelector('#pp'),sv=svg.querySelector('#sv'),su=svg.querySelector('#su'),tx=svg.querySelector('#tx');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    var CL=['#6C2024','#4E6B8A','#E2A23A','#6A8A4A','#C86A3A'];
+    function at(a,rr){var t=a*Math.PI/180;return {x:C.x+Math.cos(t)*rr,y:C.y+Math.sin(t)*rr}}
+    function nrm(a){a=((a%360)+540)%360-180;return a}
+    function dAng(k){return k*72+rot}
+    function draw(){var h='';
+      PA.forEach(function(a,k){var p=at(a,RT+16),sp=!done&&SAY[r][0]===k;
+        if(sp)h+='<circle cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" r="17" fill="none" stroke="#DB2E27" stroke-width="2.4"/>';
+        h+='<circle cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" r="12" fill="'+CL[k]+'"/><circle cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" r="7" fill="#F2D2B4"/>'});
+      pp.innerHTML=h;
+      var g='';SAY.forEach(function(q,k){if(served[q[1]]){var p=at(PA[q[0]],RT-12);g+=dish(DS[q[1]][0],p.x,p.y,.8)}});sv.innerHTML=g;
+      g='<circle cx="'+C.x+'" cy="'+C.y+'" r="'+RS+'" fill="#C8905A" stroke="#8A5A2A" stroke-width="1.4"/><circle cx="'+C.x+'" cy="'+C.y+'" r="6" fill="#8A5A2A"/>';
+      DS.forEach(function(d,k){if(served[k])return;var p=at(dAng(k),RD);g+=dish(d[0],p.x,p.y,1)});su.innerHTML=g;
+      if(done){tx.innerHTML='';}else{var sp=at(PA[SAY[r][0]],RT+16),rt=Math.cos(PA[SAY[r][0]]*Math.PI/180)>=-.01,tw=SAY[r][2].length*8.5+12,bx=rt?sp.x+18:sp.x-18-tw;
+        tx.innerHTML='<rect x="'+f1(bx)+'" y="'+f1(sp.y-13)+'" width="'+tw+'" height="26" rx="13" fill="#fff" stroke="#DB2E27" stroke-width="1.6"/><text x="'+f1(bx+tw/2)+'" y="'+f1(sp.y+5)+'" font-size="15" font-weight="700" fill="#6C2024" text-anchor="middle">'+SAY[r][2]+'</text>'}
+      bar.style.width=(done?100:r/5*90)+'%'}
+    draw();
+    function release(){var q=SAY[r],pa=PA[q[0]],best=-1,bd=99;
+      DS.forEach(function(d,k){if(served[k])return;var df=Math.abs(nrm(dAng(k)-pa));if(df<bd){bd=df;best=k}});
+      if(bd>20){say(msg,'Turn a little more. Stop a dish in front of the person in the <b>red circle</b>.',1);return}
+      if(best!==q[1]){say(msg,'That’s <b>'+DS[best][1]+'</b>. “'+q[2]+'” goes with <b>'+DS[q[1]][1]+'</b>. Try turning again.',1);return}
+      rot+=nrm(pa-dAng(best));served[best]=1;busy=true;draw();
+      if(r>=SAY.length-1){done=true;draw();lvDone(area,i,l,msg,'All five dishes served!');return}
+      say(msg,'<b>'+DS[best][1]+'</b> for '+q[2]+'!');
+      wait(function(){r++;busy=false;draw();say(msg,'The next person wishes for “'+SAY[r][2]+'!”')},reduce?300:1000)}
+    drag(svg,function(t,p){if(done||busy)return;var a=Math.atan2(p.y-C.y,p.x-C.x)*180/Math.PI,d=dist(p,C);
+      if(t==='down'){tries++;if(d<RT+6&&d>8){hold={a:a};return}say(msg,'Hold the <b>round table</b> and turn it.',1);return}
+      if(t==='move'&&hold){rot+=nrm(a-hold.a);hold.a=a;draw();return}
+      if(t==='up'&&hold){hold=null;release()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Round table. Turn with the left and right arrows. Press Enter to stop.');
+    svg.addEventListener('keydown',function(e){if(done||busy)return;if(e.key==='ArrowRight'){e.preventDefault();rot+=72;draw()}if(e.key==='ArrowLeft'){e.preventDefault();rot-=72;draw()}if(e.key==='Enter'||e.key===' '){e.preventDefault();rot+=nrm(PA[SAY[r][0]]-dAng(SAY[r][1]));draw();release()}});
+    later(function(){if(!tries)say(msg,'The person in the red circle says “Plenty.” That means <b>fish</b>. Turn the table to bring them the fish.')},8000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>
