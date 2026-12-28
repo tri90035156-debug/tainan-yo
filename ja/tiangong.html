@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>天公生ミッション・台南の廟</title>
+<meta name="description" content="天壇のとなりに住むおばあちゃんと、天公の誕生日のじゅんびをしましょう。空き地に小屋をたて、サトウキビを曲げてアーチを作り、上の台と下の台を分け、筆で一字匾の字を書き、ちょうちんを持って3つのお堂を歩きます。夜の11時になったら、ゆっくりおじぎをしてお祝いします。">
+<link rel="canonical" href="https://tainanyo.tw/ja/tiangong.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/tiangong.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/tiangong.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/tiangong.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/tiangong.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://tainanyo.tw/ja/tiangong.html">
+<meta property="og:title" content="天公生ミッション・台南の廟">
+<meta property="og:description" content="天壇のとなりに住むおばあちゃんと、天公の誕生日のじゅんびをしましょう。空き地に小屋をたて、サトウキビを曲げてアーチを作り、上の台と下の台を分け、筆で一字匾の字を書き、ちょうちんを持って3つのお堂を歩きます。夜の11時になったら、ゆっくりおじぎをしてお祝いします。">
+<meta property="og:image" content="https://tainanyo.tw/img/tiangong.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="天公生ミッション・台南の廟">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"天公生ミッション","url":"https://tainanyo.tw/ja/tiangong.html","description":"天壇のとなりに住むおばあちゃんと、天公の誕生日のじゅんびをしましょう。空き地に小屋をたて、サトウキビを曲げてアーチを作り、上の台と下の台を分け、筆で一字匾の字を書き、ちょうちんを持って3つのお堂を歩きます。夜の11時になったら、ゆっくりおじぎをしてお祝いします。","inLanguage":"ja","image":"https://tainanyo.tw/img/tiangong.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/tiangong.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"孔廟・林百貨（臺南市中西區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"中西區"},"geo":{"@type":"GeoCoordinates","latitude":22.9905,"longitude":120.2043}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.ja.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="トップページにもどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>天公生ミッション</h1>
+    <button class="chips" id="chips" type="button" aria-label="ふりかえりを見る"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="天壇と天公埕の絵地図"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="誕生日とむかしを切りかえる"><button type="button" data-era="now" aria-pressed="true">誕生日</button><button type="button" data-era="past" aria-pressed="false">むかし</button></div>
+    <button id="peek" type="button" hidden>ここはどこ？</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ まえへ</button><span id="pos"></span><button type="button" id="nx">つぎへ ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="ミッションカード"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">とじる</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var GROUND='#E8DEC8',ROAD='#CBC2B0',PLAZA='#DDD0B6',WALL='#F1E4CC',WALL2='#E6D2B0',WALL3='#EAD8C0',TILE='#B8563E',WOOD='#7A5236',
+    RED='#C8362C',PILLAR='#9A2A22',GOLD='#D9A93A',NIGHT='#232A4C',GLOW='#FFD27A',STONE='#CFC6B8';
+function f1(v){return (Math.round(v*10)/10).toString()}
+function shop(x,y,w,o){o=o||{};var h=w*1.12,g='<g transform="translate('+f1(x)+' '+f1(y)+')">';
+  g+='<rect x="0" y="'+f1(-h)+'" width="'+f1(w)+'" height="'+f1(h)+'" fill="'+(o.c||WALL)+'" stroke="#8A7A62" stroke-width=".8"/>';
+  if(o.roof)g+='<path d="M'+f1(-w*.06)+' '+f1(-h)+'L'+f1(w*.1)+' '+f1(-h-w*.24)+'H'+f1(w*.9)+'L'+f1(w*1.06)+' '+f1(-h)+'Z" fill="'+TILE+'"/><path d="M'+f1(w*.12)+' '+f1(-h-w*.16)+'H'+f1(w*.88)+'M'+f1(w*.06)+' '+f1(-h-w*.08)+'H'+f1(w*.94)+'" stroke="#8A3A2A" stroke-width=".7"/>';
+  else g+='<rect x="'+f1(-w*.03)+'" y="'+f1(-h-w*.1)+'" width="'+f1(w*1.06)+'" height="'+f1(w*.12)+'" fill="'+(o.c||WALL)+'" stroke="#8A7A62" stroke-width=".8"/><path d="M'+f1(w*.35)+' '+f1(-h-w*.1)+'Q'+f1(w*.5)+' '+f1(-h-w*.24)+' '+f1(w*.65)+' '+f1(-h-w*.1)+'Z" fill="'+(o.c||WALL)+'" stroke="#8A7A62" stroke-width=".8"/>';
+  var wc=o.lit?'#F6D27A':'#7E909A';
+  g+='<rect x="'+f1(w*.14)+'" y="'+f1(-h+w*.14)+'" width="'+f1(w*.28)+'" height="'+f1(w*.3)+'" fill="'+wc+'" stroke="'+WOOD+'" stroke-width="'+f1(w*.03)+'"/><rect x="'+f1(w*.58)+'" y="'+f1(-h+w*.14)+'" width="'+f1(w*.28)+'" height="'+f1(w*.3)+'" fill="'+wc+'" stroke="'+WOOD+'" stroke-width="'+f1(w*.03)+'"/>';
+  g+='<path d="M'+f1(w*.28)+' '+f1(-h+w*.14)+'V'+f1(-h+w*.44)+'M'+f1(w*.72)+' '+f1(-h+w*.14)+'V'+f1(-h+w*.44)+'" stroke="'+WOOD+'" stroke-width="'+f1(w*.02)+'"/>';
+  if(o.sign)g+='<rect x="'+f1(w*.2)+'" y="'+f1(-h*.56)+'" width="'+f1(w*.6)+'" height="'+f1(w*.1)+'" rx="'+f1(w*.02)+'" fill="'+o.sign+'"/>';
+  // 騎樓（亭仔腳）
+  g+='<rect x="'+f1(w*.06)+'" y="'+f1(-h*.42)+'" width="'+f1(w*.88)+'" height="'+f1(h*.42)+'" fill="#5A4436"/>';
+  g+='<rect x="'+f1(w*.3)+'" y="'+f1(-h*.34)+'" width="'+f1(w*.4)+'" height="'+f1(h*.34)+'" fill="'+(o.lit?'#E8B860':'#8A5A3A')+'"/><path d="M'+f1(w*.5)+' '+f1(-h*.34)+'V0" stroke="#5A3A26" stroke-width="'+f1(w*.02)+'"/>';
+  g+='<rect x="0" y="'+f1(-h*.42)+'" width="'+f1(w*.08)+'" height="'+f1(h*.42)+'" fill="'+(o.c||WALL)+'"/><rect x="'+f1(w*.92)+'" y="'+f1(-h*.42)+'" width="'+f1(w*.08)+'" height="'+f1(h*.42)+'" fill="'+(o.c||WALL)+'"/>';
+  return g+'</g>'}
+function person(x,y,s,c,o){o=o||{};var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  g+='<path d="M-4 0V-12M4 0V-12" stroke="#4A3A30" stroke-width="3" stroke-linecap="round"/><path d="M-7 -12Q-8 -28 0 -29Q8 -28 7 -12Z" fill="'+(c||'#6C2024')+'"/>';
+  g+='<circle cy="-35" r="6.5" fill="#F2D2B4" stroke="#8A6A50" stroke-width=".8"/><path d="M-6.5 -36Q-6 -43 0 -43Q6 -43 6.5 -36Q3 -39 0 -39Q-3 -39 -6.5 -36Z" fill="'+(o.gray?'#D8D2CA':'#3A2A22')+'"/>';
+  if(o.arm)g+='<path d="M6 -24L13 -32" stroke="'+(c||'#6C2024')+'" stroke-width="3" stroke-linecap="round"/>';
+  return g+'</g>'}
+// 廟的一座殿（正面看，示意）：x 中間，y 地面，s 大小；o.open 門打開
+function hall(x,y,s,o){o=o||{};var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s*100)/100+')">';
+  g+='<rect x="-36" y="-26" width="72" height="26" fill="#C9583E"/>';
+  g+='<rect x="-12" y="-23" width="24" height="23" fill="'+(o.open?'#F6D27A':RED)+'" stroke="#6A1A14" stroke-width="1"/>'+(o.open?'':'<path d="M0 -23V0" stroke="#6A1A14"/>');
+  [-34,-17,17,34].forEach(function(p){g+='<rect x="'+(p-2)+'" y="-26" width="4" height="26" fill="'+PILLAR+'"/>'});
+  g+='<path d="M-44 -24Q-24 -28 0 -28Q24 -28 44 -24L36 -36Q0 -40 -36 -36Z" fill="'+TILE+'" stroke="#7A2E20" stroke-width=".8"/>';
+  for(var t=-32;t<=32;t+=8)g+='<path d="M'+t+' -38L'+f1(t*1.16)+' -27" stroke="#8A3A28" stroke-width=".6"/>';
+  g+='<path d="M-34 -37Q0 -41 34 -37Q41 -39 45 -47Q38 -42 33 -41Q0 -45 -33 -41Q-38 -42 -45 -47Q-41 -39 -34 -37Z" fill="#5E8A6A" stroke="#3A5A44" stroke-width=".7"/>';
+  return g+'</g>'}
+// 天公炉：x 中間，y 爐底，s 大小
+function burner(x,y,s,glow){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')">'+(glow?'<circle cy="-12" r="24" fill="'+GLOW+'" opacity=".45"/>':'')+
+  '<path d="M-5 -20V-34M0 -20V-37M5 -20V-34" stroke="#B8463A" stroke-width="1.6"/><circle cx="-5" cy="-34" r="1.4" fill="#FF8A3A"/><circle cy="-37" r="1.4" fill="#FF8A3A"/><circle cx="5" cy="-34" r="1.4" fill="#FF8A3A"/>'+
+  '<path d="M-9 -4L-11 1M9 -4L11 1M0 -3V1" stroke="#8A6420" stroke-width="3.4" stroke-linecap="round"/><path d="M-14 -20H14Q15 -4 0 -3Q-15 -4 -14 -20Z" fill="'+GOLD+'" stroke="#8A6420" stroke-width="1.4"/><path d="M-14 -17Q-22 -19 -20 -27M14 -17Q22 -19 20 -27" stroke="#8A6420" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="-16" y="-22" width="32" height="4" rx="2" fill="#E8C060" stroke="#8A6420" stroke-width="1"/></g>'}
+// 甘蔗：a 根部，t 尾巴，side −1 左、1 右（往外彎）；L 長度
+function cane(a,t,side,L){var dx=t.x-a.x,dy=t.y-a.y,d=Math.hypot(dx,dy)||1,h=Math.sqrt(Math.max(0,L*L-d*d))*.85,nx=dy/d,ny=-dx/d;if(nx*side<0){nx=-nx;ny=-ny}
+  var c={x:(a.x+t.x)/2+nx*h,y:(a.y+t.y)/2+ny*h},p='M'+f1(a.x)+' '+f1(a.y)+'Q'+f1(c.x)+' '+f1(c.y)+' '+f1(t.x)+' '+f1(t.y),g='';
+  var ex=t.x-c.x,ey=t.y-c.y,e=Math.hypot(ex,ey)||1,an=Math.atan2(ey,ex);
+  [-.75,-.3,.15,.6].forEach(function(o,k){var l=34-k*3,A=an+o,x2=t.x+Math.cos(A)*l,y2=t.y+Math.sin(A)*l+6;g+='<path d="M'+f1(t.x)+' '+f1(t.y)+'Q'+f1(t.x+Math.cos(A)*l*.6)+' '+f1(t.y+Math.sin(A)*l*.6-5)+' '+f1(x2)+' '+f1(y2)+'" stroke="'+(k%2?'#7FA84C':'#5E8E3E')+'" stroke-width="4.4" fill="none" stroke-linecap="round"/>'});
+  g+='<path d="'+p+'" stroke="#4E2436" stroke-width="11" fill="none" stroke-linecap="round"/><path d="'+p+'" stroke="#8A4560" stroke-width="8" fill="none" stroke-linecap="round"/>';
+  for(var k=1;k<9;k++){var u=k/9,v=1-u,x=v*v*a.x+2*u*v*c.x+u*u*t.x,y=v*v*a.y+2*u*v*c.y+u*u*t.y,qx=2*v*(c.x-a.x)+2*u*(t.x-c.x),qy=2*v*(c.y-a.y)+2*u*(t.y-c.y),q=Math.hypot(qx,qy)||1;g+='<path d="M'+f1(x-qy/q*5)+' '+f1(y+qx/q*5)+'L'+f1(x+qy/q*5)+' '+f1(y-qx/q*5)+'" stroke="#E0C8B0" stroke-width="2"/>'}
+  return g}
+// 供品（中間在 0,0 上面，底在 y=0，寬約 30）
+var FOOD={
+  noodle:'<path d="M-11 0L-7 -24Q0 -30 7 -24L11 0Z" fill="#FBF3DC" stroke="#CDB98A" stroke-width="1"/><path d="M-6 -1L-3 -25M0 -1V-27M6 -1L3 -25" stroke="#D8C69A" stroke-width="1"/><rect x="-10" y="-15" width="20" height="7" fill="#DB2E27"/>',
+  pine:'<path d="M0 -21L-9 -30M0 -21L-4 -33M0 -21V-35M0 -21L4 -33M0 -21L9 -30" stroke="#4E8A3E" stroke-width="3" stroke-linecap="round"/><ellipse cy="-11" rx="9.5" ry="11.5" fill="#E8A83A" stroke="#A8701E" stroke-width="1"/><path d="M-8 -16L5 -2M-9 -9L0 0M8 -16L-5 -2M9 -9L0 0M-4 -21L9 -8M4 -21L-9 -8" stroke="#B87C22" stroke-width=".9"/>',
+  orange:'<circle cx="-7" cy="-7" r="7" fill="#F08A24" stroke="#B85E10"/><circle cx="7" cy="-7" r="7" fill="#F08A24" stroke="#B85E10"/><circle cy="-18" r="7" fill="#F59A34" stroke="#B85E10"/><path d="M0 -25q4 -4 7 -2q-2 4 -7 2" fill="#4E8A3E"/>',
+  tea:'<path d="M-14 -12H-2Q-3 0 -8 0Q-13 0 -14 -12Z" fill="#fff" stroke="#8A9AA8"/><path d="M2 -12H14Q13 0 8 0Q3 0 2 -12Z" fill="#fff" stroke="#8A9AA8"/><path d="M-6 -20H6Q5 -8 0 -8Q-5 -8 -6 -20Z" fill="#fff" stroke="#8A9AA8"/><ellipse cy="-19.5" rx="5" ry="1.6" fill="#C89A4A"/><ellipse cx="-8" cy="-11.5" rx="5" ry="1.6" fill="#C89A4A"/><ellipse cx="8" cy="-11.5" rx="5" ry="1.6" fill="#C89A4A"/>',
+  mush:'<path d="M-14 -4H14L10 1H-10Z" fill="#fff" stroke="#8A9AA8"/><rect x="-9" y="-12" width="5" height="8" fill="#EBD9BC"/><rect x="4" y="-12" width="5" height="8" fill="#EBD9BC"/><path d="M-15 -11Q-6 -24 2 -11Z" fill="#6A4630" stroke="#3E2618"/><path d="M-1 -11Q7 -22 15 -11Z" fill="#7E563A" stroke="#3E2618"/><rect x="-2" y="-17" width="5" height="8" fill="#EBD9BC"/><path d="M-8 -16Q0 -30 9 -16Z" fill="#7A5236" stroke="#3E2618"/>',
+  chick:'<path d="M-15 -2H15L11 3H-11Z" fill="#fff" stroke="#8A9AA8"/><path d="M-13 -4Q-15 -17 0 -17Q9 -17 13 -10Q14 -4 8 -2H-9Z" fill="#E0A85C" stroke="#9A6420"/><path d="M8 -13Q9 -25 13 -26" stroke="#E0A85C" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="13" cy="-27" r="4" fill="#E0A85C" stroke="#9A6420"/><path d="M11 -31q2 -4 4 0q3 -1 2 3z" fill="#DB2E27"/><path d="M17 -27l4 1l-4 2z" fill="#E8B420"/><path d="M-6 -11Q0 -5 5 -10" stroke="#9A6420" fill="none"/>',
+  fish:'<path d="M-15 -2H15L11 3H-11Z" fill="#fff" stroke="#8A9AA8"/><path d="M-11 -10Q0 -22 12 -10Q2 0 -11 -10Z" fill="#7E9AB0" stroke="#4A6478"/><path d="M-10 -10L-18 -17V-3Z" fill="#7E9AB0" stroke="#4A6478"/><circle cx="7" cy="-12" r="1.6" fill="#2A2020"/><path d="M2 -15Q0 -10 2 -6" stroke="#4A6478" fill="none"/>',
+  pork:'<path d="M-15 -2H15L11 3H-11Z" fill="#fff" stroke="#8A9AA8"/><rect x="-12" y="-20" width="24" height="18" rx="3" fill="#E8A090" stroke="#9A5040"/><rect x="-12" y="-20" width="24" height="5" rx="2" fill="#B86A40"/><path d="M-11 -11H11M-11 -7H11" stroke="#FBE4D8" stroke-width="2.4"/>'
+};
+function food(k,x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+(s||1)+')">'+FOOD[k]+'</g>'}
+// 神位：中間在 0,0
+function tablet(x,y,s){return '<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')"><path d="M-30 52H30L24 40H-24Z" fill="#8A6420" stroke="#5A3E10"/><path d="M-22 40V-34Q-22 -52 0 -54Q22 -52 22 -34V40Z" fill="'+GOLD+'" stroke="#8A6420" stroke-width="2"/><rect x="-13" y="-38" width="26" height="74" rx="3" fill="'+PILLAR+'" stroke="#5A1A14"/>'+
+  '玉皇上帝聖位'.split('').map(function(c,k){return '<text x="0" y="'+(-26.5+k*11.4)+'" font-size="11" font-weight="900" fill="#FFE6A8" text-anchor="middle" font-family="Noto Serif JP,serif">'+c+'</text>'}).join('')+
+  '<path d="M-22 -30Q-34 -34 -28 -46M22 -30Q34 -34 28 -46" stroke="#8A6420" stroke-width="3" fill="none" stroke-linecap="round"/></g>'}
+// 一字匾（示意）：中間在 0,0
+function plaque(x,y,s){var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')"><rect x="-60" y="-26" width="120" height="52" rx="2" fill="'+GOLD+'" stroke="#8A6420" stroke-width="1.6"/><rect x="-55" y="-21" width="110" height="42" fill="#3A2620"/>';
+  for(var k=-48;k<=48;k+=8)g+='<rect x="'+(k-1.6)+'" y="-18" width="3.2" height="3.6" fill="#E8C060"/><rect x="'+(k-1.6)+'" y="14.4" width="3.2" height="3.6" fill="#E8C060"/>';
+  [-9,-1,7].forEach(function(v){g+='<rect x="-49.6" y="'+v+'" width="3.2" height="3.6" fill="#E8C060"/><rect x="46.4" y="'+v+'" width="3.2" height="3.6" fill="#E8C060"/>'});
+  return g+'<path d="M-36 -5Q-30 -9 -24 -3Q0 -5 22 -5Q30 -10 37 -2Q34 7 24 5Q0 2 -28 6Q-37 5 -36 -5Z" fill="#F2CC62"/></g>'}
+// 小紅燈籠
+function lamp(x,y,r,on){return (on?'<circle cx="'+x+'" cy="'+y+'" r="'+(r*2)+'" fill="'+GLOW+'" opacity=".28"/>':'')+'<path d="M'+x+' '+(y-r*1.8)+'V'+(y-r)+'" stroke="#3A2A22"/><ellipse cx="'+x+'" cy="'+y+'" rx="'+(r*1.1)+'" ry="'+r+'" fill="#DB3A2C" stroke="#8A1E16" stroke-width=".8"/><path d="M'+(x-r*.4)+' '+(y-r)+'V'+(y+r)+'M'+(x+r*.4)+' '+(y-r)+'V'+(y+r)+'" stroke="#8A1E16" stroke-width=".6"/><path d="M'+x+' '+(y+r)+'v'+(r*.8)+'" stroke="'+GOLD+'" stroke-width="1.4"/>'}
+var ICON={
+  pot:'<path d="M-9 -3H9Q9 6 0 6.5Q-9 6 -9 -3Z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M-5 7L-6 10M5 7L6 10M-3 -5V-10M0 -5V-11M3 -5V-10" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+  shed:'<path d="M-11 -3L0 -10L11 -3Z" fill="#fff"/><path d="M-8.500 -2V10M8.500 -2V10" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-4.500 4H4.500Q4 9 0 9Q-4 9 -4.500 4Z" fill="#fff"/><path d="M-1.800 2.500V-.5M1.800 2.500V-.5" stroke="#fff" stroke-width="1.400" stroke-linecap="round"/>',
+  cane:'<path d="M-8 10Q-9 -6 0 -8Q9 -6 8 10" stroke="#fff" stroke-width="2.6" fill="none"/><path d="M-10.5 3H-6M10.5 3H6M-9 -3L-5 -1M9 -3L5 -1" stroke="#fff" stroke-width="1.5"/><path d="M0 -8L-5 -11M0 -8L5 -11" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+  table:'<path d="M-7 -5H7M-11 4H11" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M-5 -5V3M5 -5V3M-9 4V10M9 4V10" stroke="#fff" stroke-width="1.8"/><circle cx="0" cy="-9" r="2.4" fill="#fff"/>',
+  one:'<rect x="-11" y="-7" width="22" height="14" rx="1.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M-6 .5Q0 -1 6 0" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>',
+  hall:'<path d="M-11 -3Q-8 -4 -6 -8H6Q8 -4 11 -3Z" fill="#fff"/><path d="M-7 -2V5M7 -2V5M-2 -2V5M2 -2V5" stroke="#fff" stroke-width="1.8"/><path d="M-9 6H9M-11 9H11" stroke="#fff" stroke-width="2"/>',
+  bow:'<circle cx="7" cy="-3" r="3.2" fill="#fff"/><path d="M-6 10V0Q-4 -4 3 -3" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -2L6 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖（不是真實比例，北在上）：左邊直的是忠義路二段，路地往東進來是忠義路二段 84 巷。廟在中間。
+// 「誕生日」（一開始）：晚上，燈都亮著；「むかし」：還沒有廟，西邊是空地天公埕（每年搭小屋），東邊是一戶呉さんの家（碑記：吳姓一宅，廓然埕東）。
+var STOPS=[{lv:1,n:'天公埕',x:250,y:330,k:'shed'},{lv:2,n:'おばあちゃんの家',x:236,y:548,k:'cane'},{lv:3,n:'お供え台',x:366,y:548,k:'table'},{lv:4,n:'一字匾',x:400,y:214,k:'one'},{lv:5,n:'正殿',x:520,y:214,k:'hall'},{lv:6,n:'廟の広場',x:460,y:372,k:'bow'}];
+function marker(s){return '<g transform="translate('+s.x+' '+s.y+')"><circle r="21" fill="#DB2E27" stroke="#fff" stroke-width="3"/><g transform="scale(1.3)">'+ICON[s.k]+'</g></g>'}
+function buildMap(){
+  var C=[WALL,WALL2,WALL3,'#E2C8A8'],h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+GROUND+'"/>';
+  h+='<rect x="120" y="-300" width="48" height="1200" fill="'+ROAD+'"/><path d="M144 -300V900" stroke="#fff" stroke-width="2" stroke-dasharray="14 12" opacity=".7"/><rect x="168" y="434" width="900" height="34" fill="'+ROAD+'"/>';
+  // 路西邊和路地南邊的房子
+  for(var y=70,k=0;y<800;y+=66,k++)h+=shop(62,y,50,{c:C[k%4],roof:k%2===0,sign:k%2?'#A8382C':''});
+  for(var x=180,k=0;x<800;x+=62,k++)h+=shop(x,532,50,{c:C[(k+1)%4],roof:k%2===1,sign:k%3===0?'#3F6A8A':''});
+  for(var x=180,k=0;x<800;x+=62,k++)h+=shop(x,650,50,{c:C[(k+3)%4],roof:k%2===0});
+  for(var x=180,k=0;x<800;x+=62,k++)h+=shop(x,132,50,{c:C[(k+2)%4],roof:k%2===0,sign:k%3===1?'#A8382C':''});
+  h+='<g id="deco"></g>';
+  var T=function(t,x,y,s,c,bg){return '<text x="'+x+'" y="'+y+'" font-size="'+s+'" font-weight="700" fill="'+c+'" text-anchor="middle" stroke="'+(bg||GROUND)+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  '忠義路二段'.split('').forEach(function(c,k){h+=T(c,144,300+k*20,15,'#4A3A30',ROAD)});
+  h+=T('路地',620,457,15,'#4A3A30',ROAD);
+  h+=T('イメージ図です（実際の縮尺ではありません）',420,672,13,'#5A4E48');
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="ステージ'+s.lv+' '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+30)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+30)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+40)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">キミ</text></g></g>';
+  return h;
+}
+// 每年搭的小屋
+function shed(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-46 0V-44M46 0V-44M-16 0V-50M16 0V-50" stroke="#A07A40" stroke-width="4"/><path d="M-56 -42L0 -66L56 -42Z" fill="#D8B870" stroke="#8A6A30" stroke-width="1.4"/><path d="M-40 -46L-6 -62M-24 -45L-2 -62M40 -46L6 -62M24 -45L2 -62" stroke="#B8944C"/><rect x="-26" y="-18" width="52" height="5" fill="'+RED+'"/><path d="M-22 -13V0M22 -13V0" stroke="'+WOOD+'" stroke-width="3"/></g>'}
+function decorate(){
+  var C=[WALL,WALL2,WALL3,'#E2C8A8'];
+  // 誕生日：晚上
+  var q='<rect x="350" y="296" width="220" height="138" fill="'+PLAZA+'" stroke="#B8A888"/>';for(var x=380;x<570;x+=30)q+='<path d="M'+x+' 296V434" stroke="#C8B89A" stroke-width=".6"/>';
+  q+=shop(186,300,46,{c:C[1],roof:1})+shop(250,300,46,{c:C[2]})+shop(186,424,46,{c:C[3]})+shop(250,424,46,{c:C[0],roof:1})+shop(600,300,46,{c:C[0]})+shop(660,300,46,{c:C[1],roof:1})+shop(600,424,46,{c:C[2],roof:1})+shop(660,424,46,{c:C[3]});
+  q+=hall(460,296,2.5,{open:1});
+  q+='<rect x="-400" y="-300" width="1600" height="1200" fill="#4658A6" opacity=".7" style="mix-blend-mode:multiply"/><ellipse cx="460" cy="320" rx="170" ry="120" fill="'+GLOW+'" opacity=".26"/>';
+  [360,400,520,560].forEach(function(x){q+=lamp(x,310,7,1)});
+  [[380,420],[404,424],[500,424],[530,418],[552,426],[600,452],[520,454]].forEach(function(p,k){q+=person(p[0],p[1],.72,['#C86A3A','#4E6B8A','#8A4F7A','#6A8A4A'][k%4],{gray:k%3===0})});
+  
+  // むかし：天公埕和呉さんの家的房子
+  var p='<rect x="180" y="200" width="220" height="228" fill="#E2D2A8" stroke="#BCA878" stroke-width="1.4"/>'+shed(236,416,1.05)+burner(330,410,1)+person(300,424,.72,'#6A8A4A')+person(366,424,.72,'#8A4F7A');
+  p+='<g>'+shop(420,300,74,{c:'#E8D8B8',roof:1})+shop(500,300,74,{c:'#E8D8B8',roof:1})+'</g><text x="500" y="330" font-size="15" font-weight="700" fill="#4A3A30" text-anchor="middle" stroke="'+GROUND+'" stroke-width="4" paint-order="stroke">呉さんの家</text>';
+  p+=shop(620,300,46,{c:C[1],roof:1})+shop(620,424,46,{c:C[2]});
+  
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'</g><g id="now">'+q+'</g>';
+}
+
+/* ---------- 關卡 ---------- */
+var LV=[
+  {cam:[80,60,640,640],kick:'天公生ミッション',h:'台湾首廟天壇',
+   html:'<p><ruby>旧暦<rt>きゅうれき</rt></ruby>1月9日は、天の神さま<b><ruby>天公<rt>てんこう</rt></ruby></b>の誕生日です。この日を<b><ruby>天公生<rt>てんこうせい</rt></ruby></b>といいます。今のカレンダーでは毎年ちがう日になり、2027年は2月14日です。</p><p>おばあちゃんは、天公をまつる廟<b><ruby>天壇<rt>てんだん</rt></ruby></b>のとなりに住んでいます。今日は8日。「今夜は天公の誕生日のお祝いだよ。じゅんびを手つだってね！」</p><p class="task">「スタート」をおしましょう。1つクリアするたびに、スタンプが1つもらえます。</p>',
+   after:'<p class="note">右上の<b>誕生日／むかし</b>で、廟がなかったころにお参りした場所を見られます。その空き地が今のどこなのかは、まだはっきりしていません。</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'ステージ1・天公埕',h:'毎年たてる小屋',era:'past',
+   html:'<p>ずっとむかし、ここに廟はなく、<b><ruby>天公埕<rt>てんこうてい</rt></ruby></b>という空き地があるだけでした。毎年、天公の誕生日になると、みんなで<b>小屋</b>をたててお参りし、終わるとかたづけました。</p><p>お参りに使う<b><ruby>天公炉<rt>てんこうろ</rt></ruby></b>を置く廟もありません。そこで、お参りする家が順番に自分の家であずかりました。</p><p class="note">おうちの方へ：天公埕の西側に毎年小屋をたててお参りしたこと、信者が順番に天公炉を自宅でまつったことは、廟にある1855年の「台郡天公壇碑記」と林武成の論文（書画芸術学刊 第22期）を参考にしました。順番の決め方は書かれていません。天公生の日にポエを投げて、あずかる家を選んだとする資料もあります。小屋の形やたて方は、ゲーム用のイメージです。</p>',
+   task:'柱の<b>赤い丸</b>をおさえて上へ。<b>左右かわりばんこ</b>に動かして、屋根を高く上げましょう。',game:'tent',stamp:['shed','お祝いの小屋'],
+   win:'空き地の東にすむ呉さんが家を売ることになり、みんなでお金を出し合って買いました。1854年に廟をたて始めます。天公炉のおうちができました！',
+   why:['どうして廟をたてることにしたの？','石碑には、毎年小屋をたてるのにお金がたくさんかかり、天公炉を人の家に置くのも不便だったと書かれています。そこで、呉さんが家を売るとき、みんなでお金を出し合って買い、廟にしました。'],
+   q:{t:'廟がなかったころ、毎年の天公生に空き地にたてたものは何でしょう？',o:['城門','小屋','橋'],a:1,hint:'さっき、高く上げて、終わったらかたづけたものは何でしたか？',
+      e:'正解！<b>小屋</b>です。毎年1回たてました。'}},
+  {cam:[0,0,300,225],kick:'ステージ2・おばあちゃんの家の前',h:'サトウキビのアーチ',
+   html:'<p>今にもどりましょう。天公のお祝いでは、つくえの両がわに<b>サトウキビ</b>を1本ずつ結ぶ家がたくさんあります。ニュースによると、サトウキビは<b>2本1組</b>で、葉も残しておくそうです。</p><p>2本を結んで<b>アーチ</b>にする家もあります。おばあちゃんが言いました。「サトウキビははね返るから、しっかり持ってね！」</p><p class="note">おうちの方へ：つくえの両がわに赤いひもでサトウキビを結ぶことは聯合報（2026年）とNOWnews（2022年）、2本1組にすること、葉を残すこと、アーチにすることはTVBS（2026年）を参考にしました。やり方は家によってちがい、結ばない家もあります。</p>',
+   task:'サトウキビの<b>先</b>を持って、点線の丸まで曲げましょう。2本とも曲げたら、<b>赤いひも</b>を動かして結びます。',game:'arch',stamp:['cane','サトウキビのアーチ'],
+   win:'結べました！2本のサトウキビがアーチになりました。「どんどん高くのぼる」という意味だと、よくいわれます。',
+   why:['どうしてサトウキビを使うの？','サトウキビは、ふしを1つずつふやして上へのびます。「どんどん高くのぼる」という意味だとよくいわれ、新しい年がもっとよくなるようにという願いがこめられています。'],
+   q:{t:'ふしがいくつもあるサトウキビ。どんな意味だと、よくいわれますか？',o:['どんどん高くのぼる','毎日雨がふる','早ね早起き'],a:0,hint:'サトウキビを見てみましょう。ふしは、どちらへのびていますか？',
+      e:'正解！<b>どんどん高くのぼる</b>です。もっとよくなるように、という願いです。'}},
+  {cam:[0,0,300,225],kick:'ステージ3・おばあちゃんのお供え台',h:'上の台と下の台',
+   html:'<p>おばあちゃんは、高い台と低い台を用意しました。高いほうが天公のための<b>上の台</b>です。<b>肉や魚を使わないもの</b>だけを置きます。くだもの、お茶、きのこ（しいたけ）、赤い紙でまいた<b>めん</b>です。</p><p>低いほうは<b>下の台</b>。天公といっしょに来る神さまたちのためのもので、とり肉、魚、ぶた肉も置けます。置き場所をまちがえたものがあります。タップすると、もう1つの台へ移ります。</p><p class="note">おうちの方へ：上の台は肉や魚なし、下の台は肉や魚も可という置き方は、公視台語ニュース（2025年）、聯合報（2026年）、TVBS（2026年）を参考にしました。やり方は家によってちがいます。台を1つだけにして、肉や魚を使わないものだけを置く簡単な形の家もたくさんあります。</p>',
+   task:'<b>ちがう台</b>にあるものをタップしましょう。正しく置けたら「できた」をおします。',game:'table',stamp:['table','お供え台のじゅんび'],
+   win:'できました！高い上の台には肉や魚を使わないもの、低い下の台にはとり肉、魚、ぶた肉です。',
+   why:['どうして高い台と低い台に分けるの？','ニュースによると、上の台を高くするのは天公をうやまう気持ちを表すためで、赤い紙でまいた長いめんは長生きを表すそうです。でも、やり方は家によって少しずつちがいます。台を1つだけ置き、くだものとお茶をお供えする人もたくさんいます。'],
+   q:{t:'高い上の台は、だれのためのもの？',o:['土地の神さま','かまどの神さま','天公'],a:2,hint:'いちばん高い台は、今日が誕生日の神さまのためのものです。',
+      e:'正解！<b>上の台</b>は天公のためのものです。'}},
+  {cam:[0,0,300,225],kick:'ステージ4・天壇の古い扁額',h:'ひと筆で「一」を書こう',
+   html:'<p>じゅんびができると、外はもう暗くなっていました。おばあちゃんが、まず廟の中を案内してくれます。</p><p>見上げると、<b><ruby>扁額<rt>へんがく</rt></ruby></b>に大きな字が1つだけ。「一」です！これは<b><ruby>一字匾<rt>いちじへん</rt></ruby></b>といい、ほかの2つの古い扁額と合わせて<b>府城（フーチェン）の三大名匾</b>とよばれます。府城は、台南のむかしの城下町のことです。</p><p>あなたも書いてみましょう。筆をゆっくり動かすと線は太く、速く動かすと細くなります。</p><p class="note">廟の中では小さな声で。お参りする人のじゃまをしないようにしましょう。</p><p class="note">おうちの方へ：一字匾、逆時計回りにならぶ小さな字、府城の三大名匾（ほかの2つは台湾府城隍廟の「爾来了」と竹渓寺の「了然世界」）は、天壇の公式サイトを参考にしました。右上から読むという説明は、ウィキペディアが引用した本によります。扁額の色、小さな字の数、筆の書き方はゲーム用のイメージです（小さな字は短い線だけでかいています）。何と書いてあるかは、現地で見てみてください。</p>',
+   task:'<b>筆</b>をおさえて「一」を書きましょう。はじめはゆっくり、まん中は速く、最後はまたゆっくり。',game:'brush',stamp:['one','一字匾'],
+   win:'書けました！この扁額は「することは、いつも天が見ている」と教えているのだと、廟では伝えています。',
+   why:['どうして「一」だけなの？','台湾には「千回、万回計算しても、天のひと筆にはかなわない」ということわざがあります。どんなに計算が上手な人でも、天にはかなわないという意味です。廟では、することはいつも天が見ていると教える扁額だと伝えています。'],
+   q:{t:'大きな字のまわりの小さな字は、どちら回りにならんでいますか？',o:['時計のはりと同じ','時計のはりと反対','順番はない'],a:1,hint:'さっき、指は右上からどちらへ進みましたか？',
+      e:'正解！時計のはりと<b>反対</b>です。逆時計回りといいます。'}},
+  {cam:[0,0,300,225],kick:'ステージ5・天壇の正殿',h:'いちばん高いお堂はどれ？',
+   html:'<p>天壇には、前から順に<b><ruby>三川殿<rt>さんせんでん</rt></ruby></b>、<b><ruby>正殿<rt>せいでん</rt></ruby></b>、<b><ruby>後殿<rt>こうでん</rt></ruby></b>の3つのお堂があります。どれも石を積んだ<b><ruby>基壇<rt>きだん</rt></ruby></b>の上にたっています。</p><p>天公は正殿にいらっしゃいます。おばあちゃんが言いました。「3つのお堂は高さがちがうよ。ちょうちんを持って歩いてごらん！」</p><p class="note">正殿ではたくさんの人がお参りしています。静かに歩き、小さな声で話しましょう。</p><p class="note">おうちの方へ：基壇は正殿がいちばん高く、次が後殿、三川殿がいちばん低いこと、三川殿は広場より3段高いこと、正殿に神位をまつることは、天壇の公式サイト「廟殿巡礼」を参考にしました。後殿と正殿の段数はわからなかったため、ゲームでは坂道にしています。お堂の形やきょりもイメージです。</p>',
+   task:'<b>子ども</b>をおさえて右へ動かし、3つのお堂を通りましょう。<b>いちばん高い</b>のはどれでしょう。',game:'walk',stamp:['hall','正殿を見学'],
+   win:'天公がいらっしゃるので、正殿がいちばん高いのです。中に天公の像はなく、「玉皇上帝聖位」と書いた神位があります。正殿の階段が本当は何段あるのか、行って数えてみましょう。',
+   why:['どうして天公の像がないの？','天には決まった形がなく、像にするとかえって失礼になるかもしれないので、名前を書いた<b><ruby>神位<rt>しんい</rt></ruby></b>で表すのだと、廟では説明しています。'],
+   q:{t:'天壇の正殿で、天公を表しているものは何？',o:['とても大きな像','1まいの絵','名前を書いた札'],a:2,hint:'正殿に着いてとびらが開いたとき、何が見えましたか？',
+      e:'正解！名前を書いた<b>神位</b>です。'}},
+  {cam:[0,0,300,225],kick:'ステージ6・天壇の広場',h:'天公をお祝いしよう',
+   html:'<p>もうすぐ夜の11時。<b>廟の広場</b>（廟の前の空き地）に、たくさんの人が集まってきました。</p><p>むかしの人は、夜の11時から1時までを<b><ruby>子の刻<rt>ねのこく</rt></ruby></b>とよび、1日の始まりと考えました。だから8日の夜11時になると、多くの人が天公へのお参りを始めます。</p><p class="note">人が多いので、おとなの手をしっかりにぎりましょう。お線香や、お供えの紙をもやす炉には近づかないでね。小さな声で話し、お参りのじゃまをしないようにしましょう。</p><p class="note">おうちの方へ：8日の夜11時からのお参りは公視台語ニュース（2025年）と聯合報（2026年）、伝統の「三跪九叩」のかわりに3回のおじぎでもよいことはTVBS（2026年）を参考にしました。9日の昼にもお参りできます。絵はイメージです。当日の開門時間やならび方は、廟のお知らせをごらんください。</p>',
+   task:'時計が<b>11時</b>になったら、頭をおさえて前へ。ゆっくり3回<b>おじぎ</b>をしましょう。',game:'bow',stamp:['bow','天公をお祝いしよう'],
+   win:'3回おじぎができました！ひざまずいて、ていねいにお参りする人もいますが、おじぎ3回でもよいとニュースで伝えています。天公、お誕生日おめでとうございます。みんなが元気でくらせますように。',
+   why:['どうして天公の誕生日は9日なの？','こんな説があります。むかしの人は、「一」は数の始まり、「九」はいちばん大きい数だと考えました。それで、1年の最初の月の9日目を天公の誕生日にしたそうです。'],
+   q:{t:'9日が誕生日なのに、どうして8日の夜11時からお参りできるの？',o:['むかしは、そこから1日が始まったから','明日学校があるから','月がいちばん丸いから'],a:0,hint:'お話に出てきた「子の刻」を思い出しましょう。',
+      e:'正解！夜の11時は<b>子の刻</b>の始まりです。むかしの人は、ここから新しい日だと考えました。'}},
+  {cam:[80,60,640,640],kick:'ミッションクリア',h:'台湾首廟天壇',
+   html:'<p>おばあちゃんといっしょに、むかしの<b>天公埕</b>から今の天壇まで歩きました。小屋をたて、サトウキビのアーチを作り、上の台と下の台をととのえ、「一」の字を書き、いちばん高い正殿を見て、最後にみんなで天公をお祝いしました。</p><p>天公生は旧暦1月9日です。今のカレンダーでは、毎年ちがう日になります。</p><p class="note">廟はお参りをする場所です。小さな声で話し、写真をとるときは、ほかの人のじゃまにならないようにしましょう。</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色] ---------- */
+var W_SKY='#F2ECE0',W_RED='#F6E4DC',W_NIGHT='#2E3456';
+var WORDS={
+  '天公':['玉皇上帝ともいいます。天でいちばんえらい神さまだと信じられています。','<circle cy="-14" r="15" fill="#FFE6A8"/><path d="M-50 26Q-56 6 -36 6Q-30 -12 -10 -4Q4 -18 18 -4Q38 -8 38 8Q56 10 50 26Z" fill="#fff" stroke="#8AA8B8" stroke-width="1.6"/>'+burner(0,24,1,0),'#BFDCE8'],
+  '天公生':['天公の誕生日。旧暦の1月9日です。',lamp(-34,-6,16,1)+lamp(34,-6,16,1)+food('noodle',0,30,1.6),W_RED],
+  '天壇':['中西区にある、天公をまつる廟。天公廟ともいいます。1854年にたて始めました。',hall(0,24,1.4,{open:1}),W_SKY],
+  '天公埕':['「埕」は空き地のこと。廟がなかったころ、みんなここで天公にお参りしました。','<rect x="-80" y="0" width="160" height="40" fill="#E2D2A8"/>'+shed(0,26,1),W_SKY],
+  '天公炉':['天公にお参りするとき、お線香を立てる入れ物です。',burner(0,30,1.8),W_SKY],
+  '上の台':['天公のための高い台。高く持ち上げ、肉や魚を使わないものだけを置きます。','<rect x="-46" y="0" width="92" height="8" fill="'+RED+'"/><path d="M-38 8V44M38 8V44" stroke="'+WOOD+'" stroke-width="6"/>'+food('noodle',-26,0,1)+food('pine',2,0,1)+food('orange',28,0,1),W_SKY],
+  '下の台':['低いほうの台。天公といっしょに来る神さまのためのもので、とり肉、魚、ぶた肉も置けます。','<rect x="-46" y="0" width="92" height="8" fill="'+WOOD+'"/><path d="M-38 8V24M38 8V24" stroke="'+WOOD+'" stroke-width="6"/>'+food('chick',-22,-3,1.1)+food('fish',20,-3,1.1),W_SKY],
+  'アーチ':['上が丸く曲がった門。天公のお祝いに、2本のサトウキビを結んで作る家もあります。',cane({x:-46,y:50},{x:0,y:-28},-1,96)+cane({x:46,y:50},{x:0,y:-28},1,96)+'<circle cx="0" cy="-28" r="7" fill="#DB2E27"/>',W_SKY],
+  '扁額':['高い所にかける木の板。大きな字が書いてあります。','<path d="M-34 -40V-20M34 -40V-20" stroke="#8A6420" stroke-width="3"/><rect x="-52" y="-22" width="104" height="46" rx="3" fill="'+RED+'" stroke="'+GOLD+'" stroke-width="6"/><path d="M-32 1H-14M-9 1H9M14 1H32" stroke="#F2CC62" stroke-width="9" stroke-linecap="round"/>',W_SKY],
+  '一字匾':['天壇の古い扁額。まん中に大きな「一」、まわりに小さな字がならんでいます。',plaque(0,0,.8),W_RED],
+  '三川殿':['廟に入って、いちばん前にあるお堂。入り口の門でもあります。',hall(0,20,1.3),W_SKY],
+  '正殿':['廟の中心になる神さまをまつるお堂。天壇の天公は正殿にいらっしゃいます。',hall(0,12,1.3,{open:1})+'<path d="M-50 12H50V22H-50ZM-56 22H56V32H-56Z" fill="'+STONE+'" stroke="#8A7E6E"/>',W_SKY],
+  '基壇':['たてものの下の、石を積んで高くした所です。',hall(0,0,1.1)+'<path d="M-44 0H44V11H-44ZM-50 11H50V22H-50ZM-56 22H56V33H-56Z" fill="'+STONE+'" stroke="#8A7E6E" stroke-width="2"/>',W_SKY],
+  '神位':['神さまの名前を書いた札。神さまを表します。',tablet(0,0,.8),W_RED],
+  '子の刻':['むかしの時間のよび方。夜の11時から1時までです。','<circle r="40" fill="#FBF7EE" stroke="'+GOLD+'" stroke-width="5"/><path d="M0 0L-10 -18" stroke="#2A2020" stroke-width="5" stroke-linecap="round"/><path d="M0 0V-30" stroke="#DB2E27" stroke-width="3.4" stroke-linecap="round"/><path d="M0 -36V-33M36 0H33M0 36V33M-36 0H-33" stroke="#2A2020" stroke-width="2.4"/><circle r="3" fill="#2A2020"/>',W_NIGHT]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={0:[['台湾首廟天壇','台湾首廟天壇 台南市中西区忠義路二段84巷16号']],1:[['台湾首廟天壇','台湾首廟天壇 台南市中西区忠義路二段84巷16号']],4:[['台湾首廟天壇','台湾首廟天壇 台南市中西区忠義路二段84巷16号']],5:[['台湾首廟天壇','台湾首廟天壇 台南市中西区忠義路二段84巷16号']],6:[['台湾首廟天壇','台湾首廟天壇 台南市中西区忠義路二段84巷16号']]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function nrm(a){return ((a%360)+540)%360-180}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);loops.push(function(){on=false;cancelAnimationFrame(raf)});return function(){on=false;cancelAnimationFrame(raf)}}
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-tiangong';
+var NOTE='おうちの方へ：台湾首廟天壇は中西区忠義路二段84巷16号にあり、玉皇上帝をまつっています。天公生は旧暦1月9日で、今のカレンダーでは毎年変わり、2027年は2月14日です。当日はとても混みます。開門や祭典の時間は、先に廟のお知らせをごらんください。お子さんと手をつなぎ、お線香やお供えの紙をもやす炉には近づかないでください。お参りのやり方は家によってちがいます。ここで紹介したのはよくある形の1つなので、同じ物を買う必要はありません。<br>出典：台湾首廟天壇公式サイト（沿革、廟殿巡礼、一字匾、石彫）、「台郡天公壇碑記」（1855年）、林武成「浅析府城画師潘春源的社会資源」（書画芸術学刊 第22期：天公埕、小屋、順番にまつった天公炉、土地の購入と廟の建設）、台南大飯店の観光情報（ことわざ）、公視台語ニュース2025年・聯合報2026年・TVBS 2026年・NOWnews 2022年（お参りの時間、上の台と下の台、サトウキビ、めん）、中央気象署の2027年カレンダー資料（日付）。小屋の形、基壇の高さの差、扁額の色と小さな字の数、お供え台のようすはゲーム用のイメージです。絵地図もイメージで、実際の縮尺ではありません。';
+
+
+var GAMES={
+  start:function(area){
+    var b=el('<button class="big" type="button">スタート</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：毎年たてる小屋。左右兩根柱子輪流往上推，把棚頂推高；太歪會滑下來。天公生過了小屋拆掉，明年再搭一次，花的錢越堆越多；最後點呉さんの家的房子，買下來蓋廟 */
+  tent:function(area,i,l){
+    var X=[76,166],G=160,TOP=78,LOW=16,h=[LOW,LOW],hold=-1,off=0,year=0,mode='build',t0=0,coins=0,done=false,tries=0,grow=0,slip=0;
+    var s='<svg class="mini" viewBox="30 12 260 174" style="overflow:visible;background:#CFE3E6"><rect x="-400" y="-100" width="1200" height="600" fill="#CFE3E6"/><rect x="-400" y="'+G+'" width="1200" height="400" fill="#E0CE9E"/><path d="M-400 '+G+'H800" stroke="#B8A070" stroke-width="1.4"/><g id="wu"></g><g id="sh"></g><g id="co"></g><g id="ui"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),wu=svg.querySelector('#wu'),sh=svg.querySelector('#sh'),co=svg.querySelector('#co'),ui=svg.querySelector('#ui');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function lab(t,x,y,c){return '<text x="'+x+'" y="'+y+'" font-size="14" font-weight="700" fill="'+(c||'#4A3A30')+'" text-anchor="middle">'+t+'</text>'}
+    function draw(){
+      wu.innerHTML=grow?hall(240,G,.6+.6*grow,{open:1})+lab('天公壇',240,G+18):shop(212,G,56,{c:WALL2,roof:1})+lab('呉さんの家',240,G+18)+(mode==='buy'?'<circle cx="240" cy="'+(G-32)+'" r="44" fill="none" stroke="#DB2E27" stroke-width="2.6" stroke-dasharray="5 4"/>':'');
+      var a=G-h[0],b=G-h[1],m=(a+b)/2,g='';
+      if(mode==='build'||mode==='fold'||mode==='party'){
+        g+='<path d="M'+X[0]+' '+G+'V'+f1(a)+'M'+X[1]+' '+G+'V'+f1(b)+'" stroke="#A07A40" stroke-width="6" stroke-linecap="round"/>'+
+          '<path d="M'+(X[0]-16)+' '+f1(a+(a-b)*.18+3)+'L121 '+f1(m-24)+'L'+(X[1]+16)+' '+f1(b+(b-a)*.18+3)+'Z" fill="#D8B870" stroke="#8A6A30" stroke-width="1.6" stroke-linejoin="round"/><path d="M'+(X[0]+6)+' '+f1(a)+'L116 '+f1(m-20)+'M'+(X[0]+26)+' '+f1(a+(b-a)*.28)+'L119 '+f1(m-19)+'M'+(X[1]-6)+' '+f1(b)+'L126 '+f1(m-20)+'M'+(X[1]-26)+' '+f1(b+(a-b)*.28)+'L123 '+f1(m-19)+'" stroke="#B8944C"/>'}
+      if(mode==='party')g+=burner(121,G,1,1)+person(92,G,.9,'#5E6A8A')+person(150,G,.9,'#A8522E',{gray:1})+person(188,G,.9,'#4E8A3E');
+      sh.innerHTML=g;
+      g='';for(var k=0;k<coins;k++)g+='<ellipse cx="'+(62+(k%6)*11)+'" cy="'+(G+34-Math.floor(k/6)*8)+'" rx="7" ry="4.4" fill="#E8E4DA" stroke="#8A8478" stroke-width="1.2"/>';
+      co.innerHTML=coins?g+lab('小屋のお金',178,G+36):'';
+      g='';if(mode==='build')[0,1].forEach(function(k){var y=G-h[k];if(hold!==k)g+='<circle cx="'+X[k]+'" cy="'+f1(y)+'" r="16" fill="#fff" fill-opacity=".45" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="4 3"/>';if(hold<0&&h[k]<TOP&&h[k]<=h[1-k])g+='<path d="M'+X[k]+' '+f1(y-22)+'V'+f1(y-40)+'M'+(X[k]-6)+' '+f1(y-34)+'L'+X[k]+' '+f1(y-41)+'L'+(X[k]+6)+' '+f1(y-34)+'" stroke="#DB2E27" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'});
+      ui.innerHTML=g;
+      bar.style.width=(done?100:mode==='buy'||grow?92:Math.min(90,year*45+(mode==='build'?(h[0]+h[1]-2*LOW)/(2*(TOP-LOW))*36:42)))+'%'}
+    draw();
+    function built(){hold=-1;h=[TOP,TOP];mode='party';t0=0;coins+=6;draw();say(msg,'小屋ができました！みんなが天公のお参りに来て、とてもにぎやかです。')}
+    anim(function(dt){if(done)return false;
+      if(mode==='party'){t0+=dt;if(t0>(reduce?1.4:2)){mode='fold';t0=0;say(msg,'天公生が終わりました。小屋を<b>かたづけます</b>。')}return}
+      if(mode==='fold'){t0+=dt;var v=TOP+(LOW-TOP)*(reduce?1:Math.min(1,t0/.7));h=[v,v];draw();if(t0>1.3){year++;
+          if(year>1){mode='buy';draw();say(msg,'毎年小屋をたてると、お金がどんどんかかります。ちょうど呉さんが家を売るところです。<b>呉さんの家</b>をタップして、みんなでお金を出し合って買いましょう。')}
+          else{mode='build';draw();say(msg,'1年がたちました。<b>もう一度小屋をたてます</b>。左と右をかわりばんこに上へおしましょう。')}}return}
+      if(mode==='build'&&slip>=0&&hold<0){var ch=false;if(Math.abs(h[0]-h[1])>30){var k=h[0]>h[1]?0:1;h[k]+=(h[1-k]-h[k])*(reduce?1:Math.min(1,dt*8));ch=true}if(ch)draw();return}
+      if(mode==='grow'){grow=reduce?1:Math.min(1,grow+dt/.9);draw();if(grow>=1){done=true;draw();lvDone(area,i,l,msg,'廟ができました！もう毎年小屋をたてなくてもいいのです。');return false}}});
+    function push(k,v){h[k]=clamp(v,LOW,TOP);
+      if(h[k]-h[1-k]>32){h[k]=h[1-k];hold=-1;draw();say(msg,'かたむきすぎて、屋根が<b>すべり落ちました</b>！反対がわをおして、左右を同じくらいの高さにしましょう。',1);return}
+      if(h[0]>=TOP-2&&h[1]>=TOP-2){built();return}draw()}
+    function buy(){mode='grow';grow=.05;draw();say(msg,'みんなでお金を出し合い、ここに廟をたてます……')}
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){tries++;
+        if(mode==='buy'){if(Math.hypot(p.x-240,p.y-G+32)<50)buy();else say(msg,'右の<b>呉さんの家</b>をタップしましょう。',1);return}
+        if(mode!=='build')return;var k=-1,bd=34;[0,1].forEach(function(j){var d=Math.hypot(p.x-X[j],p.y-G+h[j]);if(d<bd){bd=d;k=j}});
+        if(k<0){say(msg,'柱の上の<b>赤い丸</b>をおさえて、上へおしましょう。',1);return}hold=k;off=G-h[k]-p.y;draw();return}
+      if(hold<0)return;
+      if(t==='move'){push(hold,G-(p.y+off));return}
+      if(t==='up'){var k=hold;hold=-1;if(h[k]>h[1-k]+6)say(msg,'上がりました！次は<b>'+(k?'左':'右')+'がわ</b>です。');draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','空き地の小屋。Enterで上へおす');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();if(mode==='buy')buy();else if(mode==='build'){var k=h[0]<=h[1]?0:1;push(k,h[k]+22)}}});
+    later(function(){if(!tries)say(msg,'<b>左</b>の柱の赤い丸をおさえて、少し上へ。次は右です。')},8000);
+  },
+
+  /* 第 2 關：サトウキビのアーチ。甘蔗會彈：按住尾巴往中間彎到虛線圈放開（太早放會彈回去）。兩枝都彎好，拖紅線左右來回 4 趟綁緊 */
+  arch:function(area,i,l){
+    var J={x:160,y:36},L=172,A=[{x:66,y:166},{x:254,y:166}],T0=[{x:62,y:4},{x:258,y:4}],C=[0,1].map(function(k){return {t:{x:T0[k].x,y:T0[k].y},ok:0,v:0}}),hold=-1,off={x:0,y:0},wrap=0,th=null,crossed=false,done=false,tries=0,SX=[96,224],NEED=4;
+    var s='<svg class="mini" viewBox="30 -12 260 186" style="overflow:visible;background:#F2DFC0"><rect x="-400" y="-100" width="1200" height="600" fill="#F2DFC0"/>'+
+      '<rect x="110" y="60" width="100" height="106" fill="#6A4630"/><rect x="116" y="66" width="42" height="100" fill="#8A5E3E"/><rect x="162" y="66" width="42" height="100" fill="#8A5E3E"/><rect x="-400" y="166" width="1200" height="400" fill="#D3BF98"/><path d="M-400 166H800" stroke="#A8946A"/>'+
+      '<rect x="100" y="120" width="120" height="8" rx="2" fill="'+RED+'"/><path d="M104 128H216V142Q202 148 188 142Q174 148 160 142Q146 148 132 142Q118 148 104 142Z" fill="'+GOLD+'"/><path d="M110 128V168M210 128V168" stroke="'+WOOD+'" stroke-width="6"/>'+food('noodle',130,120,1)+food('pine',160,120,1)+food('orange',190,120,1)+
+      '<g id="cn"></g><g id="tg"></g><g id="wr"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),cn=svg.querySelector('#cn'),tg=svg.querySelector('#tg'),wr=svg.querySelector('#wr');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function both(){return C[0].ok&&C[1].ok}
+    function side(){return wrap%2}  // 線頭在哪一邊
+    function draw(){cn.innerHTML=[0,1].map(function(k){return cane(A[k],C[k].t,k?1:-1,L)}).join('');
+      var g='';if(!both())g+='<circle cx="'+J.x+'" cy="'+J.y+'" r="17" fill="#fff" fill-opacity=".5" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="5 4"/>';
+      [0,1].forEach(function(k){if(!C[k].ok&&hold!==k)g+='<circle cx="'+f1(C[k].t.x)+'" cy="'+f1(C[k].t.y+8)+'" r="16" fill="none" stroke="#DB2E27" stroke-width="2.4" stroke-dasharray="4 3"/>'});tg.innerHTML=g;
+      g='';for(var w=0;w<wrap;w++)g+='<path d="M148 '+(29+w*5)+'Q160 '+(35+w*5)+' 172 '+(29+w*5)+'" stroke="#DB2E27" stroke-width="4" fill="none" stroke-linecap="round"/>';
+      if(both()&&!done){var b=th||{x:SX[side()],y:J.y+8};g+='<path d="M'+J.x+' '+J.y+'Q'+f1((J.x+b.x)/2)+' '+f1((J.y+b.y)/2+(th?0:10))+' '+f1(b.x)+' '+f1(b.y)+'" stroke="#DB2E27" stroke-width="2.6" fill="none"/><circle cx="'+f1(b.x)+'" cy="'+f1(b.y)+'" r="11" fill="#DB2E27" stroke="#8A1E16" stroke-width="1.4"/><path d="M'+f1(b.x-7)+' '+f1(b.y-5)+'q7 6 14 2M'+f1(b.x-9)+' '+f1(b.y+2)+'q9 6 17 0" stroke="#F6A8A0" stroke-width="1.4" fill="none"/>';
+        if(!th){var d=side()?-1:1;g+='<path d="M'+(b.x+d*18)+' '+(b.y+20)+'h'+(d*30)+'l'+(-d*7)+' -6m'+(d*7)+' 6l'+(-d*7)+' 6" stroke="#DB2E27" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}}
+      if(done)g+='<path d="M160 44Q138 24 136 40Q138 52 160 46Q182 52 184 40Q182 24 160 44M157 47L150 66M163 47L170 66" stroke="#DB2E27" stroke-width="4.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>';
+      wr.innerHTML=g;bar.style.width=(done?100:(C[0].ok+C[1].ok)*22+wrap*13)+'%'}
+    draw();
+    function lim(k,p){var a=A[k],d=Math.hypot(p.x-a.x,p.y-a.y),m=d>L?L/d:d<100?100/Math.max(d,1):1;return {x:a.x+(p.x-a.x)*m,y:Math.min(a.y-30,a.y+(p.y-a.y)*m)}}
+    anim(function(dt){if(done)return false;var ch=false;[0,1].forEach(function(k){var c=C[k];if(c.ok||hold===k)return;var dx=T0[k].x-c.t.x,dy=T0[k].y-c.t.y;if(Math.hypot(dx,dy)<.6)return;var m=reduce?1:Math.min(1,dt*9);c.t.x+=dx*m;c.t.y+=dy*m;ch=true});if(ch)draw()});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){tries++;
+        if(both()){var b={x:SX[side()],y:J.y+8};if(Math.hypot(p.x-b.x,p.y-b.y)<32){th={x:p.x,y:p.y};draw()}else say(msg,'赤い<b>ひもの玉</b>をおさえ、サトウキビをこえて反対がわではなしましょう。',1);return}
+        var k=-1,bd=36;[0,1].forEach(function(j){if(C[j].ok)return;var d=Math.hypot(p.x-C[j].t.x,p.y-C[j].t.y-8);if(d<bd){bd=d;k=j}});
+        if(k<0){say(msg,'サトウキビの<b>先</b>、緑の葉があるほうを持ちましょう。',1);return}
+        hold=k;off={x:C[k].t.x-p.x,y:C[k].t.y-p.y};return}
+      if(t==='move'){if(th){th={x:clamp(p.x,30,290),y:clamp(p.y,4,90)};draw()}else if(hold>=0){C[hold].t=lim(hold,{x:p.x+off.x,y:p.y+off.y});draw()}return}
+      if(t==='up'){
+        if(th){var x=th.x,ok=side()?x<J.x-24:x>J.x+24;th=null;
+          if(!ok){say(msg,'もう少し遠くまで。2本のサトウキビを<b>こえて</b>、反対がわではなしましょう。',1);draw();return}
+          wrap++;if(wrap>=NEED){done=true;draw();lvDone(area,i,l,msg,'しっかり結べました。最後にちょう結び！');return}
+          say(msg,'わたりました！今度は<b>反対</b>へ。あと '+(NEED-wrap)+' 回です。');draw();return}
+        if(hold>=0){var c=C[hold];hold=-1;
+          if(dist(c.t,J)<20){c.ok=1;c.t={x:J.x+(c===C[0]?-3:3),y:J.y};draw();
+            if(both())say(msg,'2本とも曲がりました。おばあちゃんがおさえてくれます。<b>赤いひもの玉</b>を左右に動かして結びましょう。');else say(msg,'こちらは曲がりました。おばあちゃんがおさえてくれます。次は<b>もう1本</b>です。');return}
+          say(msg,'ビューン！サトウキビが<b>はね返りました</b>。先を持ち、まん中の点線の丸まで曲げてからはなしましょう。',1)}}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','お供え台の両がわのサトウキビ。Enterで次へ進む');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      if(!both()){var k=C[0].ok?1:0;C[k].ok=1;C[k].t={x:J.x+(k?3:-3),y:J.y};draw();say(msg,'1本曲がりました。')}
+      else{wrap++;if(wrap>=NEED){done=true;draw();lvDone(area,i,l,msg,'赤いひもを結べました！')}else{draw();say(msg,'あと '+(NEED-wrap)+' 回です。')}}}});
+    later(function(){if(!tries)say(msg,'左のサトウキビの<b>葉</b>をおさえて、ゆっくりまん中へ引きましょう。')},8000);
+  },
+
+  /* 第 3 關：上の台と下の台。7 樣東西擺在兩張桌子上，點一下就跳到另一張；按「できた」才檢查，錯的紅圈說明 */
+  table:function(area,i,l){
+    var IT=[['noodle','めん',1,1],['chick','とり肉',0,1],['pine','パイン',1,1],['fish','魚',0,1],['tea','お茶',1,0],['pork','ぶた肉',0,0],['mush','きのこ',1,0]].map(function(a,k){return {k:a[0],n:a[1],up:a[2],at:a[3],x:46+k*38,y:0,bad:0}}),
+        UY=74,DY=146,done=false,tries=0,btn=null;
+    IT.forEach(function(t){t.y=t.at?UY:DY});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="overflow:visible;background:#3E4A74"><rect x="-400" y="-100" width="1200" height="600" fill="#3E4A74"/><circle cx="118" cy="10" r="1.2" fill="#fff"/><circle cx="210" cy="2" r="1.2" fill="#fff"/><circle cx="160" cy="-20" r="1.2" fill="#fff"/><circle cx="90" cy="-10" r="1" fill="#fff"/>'+
+      '<rect x="-400" y="168" width="1200" height="400" fill="#A8977C"/>'+
+      '<path d="M34 82V170M286 82V170" stroke="#5A3A26" stroke-width="7"/><rect x="22" y="'+UY+'" width="276" height="9" rx="2" fill="'+RED+'"/><path d="M26 '+(UY+9)+'H294V'+(UY+15)+'H26Z" fill="'+GOLD+'"/>'+
+      '<path d="M50 154V172M270 154V172" stroke="#5A3A26" stroke-width="6"/><rect x="26" y="'+DY+'" width="268" height="8" rx="2" fill="#9A6A42"/>'+
+      '<text x="160" y="28" font-size="15" font-weight="700" fill="#FFE6A8" text-anchor="middle">上の台（高い）</text><text x="160" y="187" font-size="15" font-weight="700" fill="#4A2A1A" text-anchor="middle">下の台（低い）</text><g id="it"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),itg=svg.querySelector('#it');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function draw(){itg.innerHTML=IT.map(function(t){return (t.bad?'<circle cx="'+t.x+'" cy="'+f1(t.y-13)+'" r="19" fill="none" stroke="#FF6A5A" stroke-width="2.6"/>':'')+food(t.k,t.x,t.y-(t.k==='chick'||t.k==='fish'||t.k==='pork'?3:0),1)}).join('')+
+        IT.map(function(t){return '<text x="'+t.x+'" y="'+(Math.round(t.x/38)%2?100:113)+'" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">'+t.n+'</text>'}).join('');
+      bar.style.width=(done?100:IT.filter(function(t){return t.at===t.up}).length/7*95)+'%'}
+    draw();
+    anim(function(dt){if(done&&IT.every(function(t){return Math.abs(t.y-(t.at?UY:DY))<.5}))return false;var ch=false;IT.forEach(function(t){var y=t.at?UY:DY,d=y-t.y;if(Math.abs(d)<.5){if(t.y!==y){t.y=y;ch=true}return}t.y+=reduce?d:d*Math.min(1,dt*10);ch=true});if(ch)draw()});
+    function flip(k){var t=IT[k];t.at=1-t.at;t.bad=0;tries++;draw();say(msg,'<b>'+t.n+'</b>は'+(t.at?'上の台':'下の台')+'へ移りました。');into(btn,msg)}
+    function check(){if(done)return;tries++;var b=IT.filter(function(t){return t.at!==t.up});IT.forEach(function(t){t.bad=t.at!==t.up?1:0});
+      if(!b.length){done=true;btn.remove();draw();lvDone(area,i,l,msg,'7つとも正しい台に置けました！');return}
+      draw();var t=b[0];say(msg,'赤い丸の '+b.length+' つは、置く台がちがいます。'+(t.up?'<b>'+t.n+'</b>は肉や魚ではないので、上の台に置きます。':'<b>'+t.n+'</b>は肉や魚なので、下の台に置きます。'),1);into(btn,msg)}
+    drag(svg,function(t,p){if(done||t!=='down')return;var k=clamp(Math.round((p.x-46)/38),0,6),it=IT[k];
+      if(Math.abs(p.x-it.x)>21||p.y<30||p.y>172){say(msg,'台の上の<b>もの</b>をタップしましょう。',1);return}flip(k)});
+    btn=bigBtn(area,'できた');btn.addEventListener('click',check);
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','2つのお供え台と7つのもの。1から7のキーで台をかえる');
+    svg.addEventListener('keydown',function(e){if(done)return;var k=+e.key-1;if(k>=0&&k<7){e.preventDefault();flip(k)}});
+    later(function(){if(!tries)say(msg,'さがしてみましょう。高い上の台に、<b>肉や魚</b>はありませんか？見つけたらタップします。')},8000);
+  },
+
+  /* 第 4 關：一字匾。(1) 毛筆一筆寫「一」：ゆっくり＝粗、速く＝細，頭尾要ゆっくり、中間要速く；(2) 從右上角逆時針滑一圈，小字一個一個亮起來 */
+  brush:function(area,i,l){
+    var X0=88,X1=232,Y0=95,UP=18,pts=[],pen=null,lastP=null,lastT=0,v=0,ph=1,fail=0,done=false,tries=0,prog=0,on=false,ink=null,finger=null,back=0;
+    var B={x:46,y:38,w:228,h:114},N=[],a=58,b=262,c=50,d=140,k;
+    for(k=0;k<12;k++)N.push({x:b-(b-a)*k/12,y:c});for(k=0;k<5;k++)N.push({x:a,y:c+(d-c)*k/5});for(k=0;k<12;k++)N.push({x:a+(b-a)*k/12,y:d});for(k=0;k<5;k++)N.push({x:b,y:d-(d-c)*k/5});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="overflow:visible;background:#8A3A2C"><rect x="-400" y="-100" width="1200" height="600" fill="#8A3A2C"/><path d="M-60 20H380M-60 -40H380" stroke="#6A2A20" stroke-width="8"/><path d="M-60 176H380" stroke="#6A2A20" stroke-width="10"/>'+
+      '<rect x="'+(B.x-9)+'" y="'+(B.y-9)+'" width="'+(B.w+18)+'" height="'+(B.h+18)+'" rx="4" fill="'+GOLD+'" stroke="#6A4A10" stroke-width="2"/><rect x="'+B.x+'" y="'+B.y+'" width="'+B.w+'" height="'+B.h+'" fill="#33221C"/><g id="sm"></g><g id="gd"></g><g id="ik"></g><g id="pn"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),sm=svg.querySelector('#sm'),gd=svg.querySelector('#gd'),ik=svg.querySelector('#ik'),pn=svg.querySelector('#pn');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    // 小字（示意：只畫短短一橫，不像真的字）
+    function tiny(p,lit,cur){return (cur?'<circle cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" r="12" fill="none" stroke="#FFE6A8" stroke-width="2" stroke-dasharray="4 3"/>':'')+'<path d="M'+f1(p.x-3.5)+' '+f1(p.y)+'h7" stroke="'+(lit?'#FFD868':'#8A6A50')+'" stroke-width="4" stroke-linecap="round"/>'}
+    function drawSm(){sm.innerHTML=N.map(function(p,j){return tiny(p,j<prog,ph===2&&j===prog&&!done)}).join('')+(ph===2&&!prog?'<path d="M236 66H200M208 59L199 66L208 73" stroke="#FFE6A8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'');bar.style.width=(done?100:ph===1?8:50+prog/N.length*48)+'%'}
+    function drawGd(){gd.innerHTML=ph===2?'':'<path d="M88 91Q96 80 110 88Q160 91 206 88Q222 78 236 92Q230 108 208 103Q160 97 112 104Q92 108 88 91Z" fill="#fff" fill-opacity=".1" stroke="#E8C890" stroke-width="1.6" stroke-dasharray="4 4"/><text x="100" y="124" font-size="13" font-weight="700" fill="#FFE6A8" text-anchor="middle">ゆっくり</text><text x="160" y="124" font-size="13" font-weight="700" fill="#FFE6A8" text-anchor="middle">速く</text><text x="220" y="124" font-size="13" font-weight="700" fill="#FFE6A8" text-anchor="middle">ゆっくり</text>'}
+    function drawIk(){ik.innerHTML=pts.map(function(p){return '<circle cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" r="'+f1(p.w/2)+'" fill="#F2CC62"/>'}).join('')}
+    function drawPn(){var q=pen||(ph===1&&!done&&!pts.length?{x:X0+10,y:Y0}:null);pn.innerHTML=q?'<g transform="translate('+f1(q.x)+' '+f1(q.y)+') rotate(24)"><path d="M0 0Q-8 -10 -5 -20H5Q8 -10 0 0Z" fill="#2A2020" stroke="#8A7A70" stroke-width=".8"/><rect x="-5" y="-28" width="10" height="9" fill="'+GOLD+'"/><rect x="-3.6" y="-78" width="7.2" height="51" rx="3" fill="#B8864A" stroke="#7A5A2A"/></g>':''}
+    function wOf(){return clamp(27-v*.085,9,25)}
+    drawSm();drawGd();drawPn();
+    function put(x,y){var w=wOf(),q=pts[pts.length-1];if(!q){pts.push({x:x,y:y,w:w});return}
+      var D=Math.hypot(x-q.x,y-q.y),n=Math.max(1,Math.ceil(D/3)),w0=q.w;if(D<.5){q.w=Math.max(q.w,w);return}
+      for(var j=1;j<=n;j++)pts.push({x:q.x+(x-q.x)*j/n,y:q.y+(y-q.y)*j/n,w:w0+(w-w0)*j/n})}
+    function mx(f){return pts.filter(f).reduce(function(m,p){return Math.max(m,p.w)},0)}
+    function fin(){done=true;drawSm();lvDone(area,i,l,msg,'小さな字もぜんぶ光りました！右上から始めて、左へぐるりと読むとする資料があります。')}
+    function phase2(){ph=2;pts=[];ik.innerHTML='<path d="M88 91Q96 80 110 88Q160 91 206 88Q222 78 236 92Q230 108 208 103Q160 97 112 104Q92 108 88 91Z" fill="#F2CC62"/>';drawGd();drawPn();drawSm();
+      var tk=card.querySelector('.task');if(tk)tk.innerHTML='<b>右上</b>の丸から左へぐるりとなぞって、小さな字を光らせましょう。';
+      say(msg,'力強い線ですね！次はまわりの<b>小さな字</b>です。右上から左へぐるりとなぞりましょう。')}
+    function judge(){var mid=pts.filter(function(p){return p.x>140&&p.x<184}),m=mid.reduce(function(q,p){return q+p.w},0)/(mid.length||1),
+          st0=mx(function(p){return p.x<122}),en=mx(function(p){return p.x>202}),x0=pts[0].x,x1=pts[pts.length-1].x;
+      function no(t){fail++;pts=[];pen=null;drawIk();drawPn();say(msg,t,1)}
+      if(x0>124)return no('<b>左</b>から書き始めましょう。');
+      if(x1<204)return no('右まで<b>ひと筆</b>で書きます。とちゅうで指をはなさないでね。');
+      if(pts.some(function(p){return Math.abs(p.y-Y0)>25}))return no('曲がってしまいました。点線にそって、まっすぐ右へ書きましょう。');
+      if(fail<3){if(st0<m+3.5)return no('はじめが細すぎます。おさえて<b>少し止まり</b>、それからゆっくり右へ。');
+        if(m>18.5)return no('まん中が太すぎます。まん中では指を<b>少し速く</b>動かしましょう。');
+        if(en<m+3.5)return no('最後が細すぎます。右のはしに近づいたら、<b>ゆっくり</b>にしてからはなしましょう。')}
+      pen=null;phase2()}
+    anim(function(){if(done)return false;if(pen&&ph===1&&performance.now()-lastT>50){v*=.8;put(pen.x,pen.y);drawIk()}});
+    function sweep(p){var g=0;while(prog<N.length&&g<4&&dist(p,N[prog])<21){prog++;g++}if(g){back=0;drawSm();if(prog>=N.length)fin();return}
+      if(prog<N.length){var j=0,bd=99;N.forEach(function(q,m){var e=dist(p,q);if(e<bd){bd=e;j=m}});var df=(j-prog+N.length)%N.length;if(df>5&&df<N.length-6&&bd<20&&++back===3)say(msg,prog<4?'向きが反対です。右上から<b>左</b>へなぞりましょう。':'光っている丸に続けてなぞりましょう。とばさないでね。',1)}}
+    drag(svg,function(t,p,e){if(done)return;
+      if(ph===2){if(t==='down'){tries++;back=0;if(dist(p,N[prog])>30)say(msg,'点線の<b>丸</b>から続きをなぞりましょう。',1);on=true;sweep(p)}else if(t==='move'&&on)sweep(p);else if(t==='up'){on=false}return}
+      var q={x:clamp(p.x,56,264),y:clamp(p.y-UP,44,146)};
+      if(t==='down'){tries++;pts=[];v=0;lastT=performance.now();lastP=q;pen=q;put(q.x,q.y);drawIk();drawPn();return}
+      if(t==='move'&&pen){var n=performance.now(),dt=Math.max(4,n-lastT)/1000,iv=dist(q,lastP)/dt;v=v*.55+iv*.45;lastT=n;lastP=q;pen=q;put(q.x,q.y);drawIk();drawPn();return}
+      if(t==='up'&&pen)judge()});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','扁額。Enterで「一」を書き、もう一度Enterで小さな字を光らせる');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();if(ph===1)phase2();else{prog=N.length;fin()}}});
+    later(function(){if(!tries)say(msg,'点線の<b>左</b>をおさえて少し止まり、右へ書きましょう。筆は指の少し上に出ます。')},8000);
+  },
+
+  /* 第 5 關：提燈籠走進廟。從側面看，拖著小朋友走過高高低低的三座殿（上坡走得比較ゆっくり），走到哪裡亮到哪裡；正殿開門看到神位。走完再點墊得最高的那一座 */
+  walk:function(area,i,l){
+    var G=150,H=[{x:62,n:'三川殿',h:14,a:20,b:32},{x:160,n:'正殿',h:44,a:106,b:127},{x:258,n:'後殿',h:28,a:211,b:226}],px=10,fx=null,lit=0,show=0,peek=0,mode='walk',done=false,tries=0,bad=-1,step=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="overflow:visible;background:'+NIGHT+'"><rect x="-400" y="-100" width="1200" height="600" fill="'+NIGHT+'"/><circle cx="60" cy="10" r="1.2" fill="#fff"/><circle cx="230" cy="-6" r="1.2" fill="#fff"/><circle cx="110" cy="-22" r="1.2" fill="#fff"/><circle cx="268" cy="30" r="1.2" fill="#fff"/><rect x="-400" y="'+G+'" width="1200" height="400" fill="#6E6478"/><path d="M-400 '+G+'H800" stroke="#8E8498" stroke-width="1.4"/><g id="hs"></g><g id="me"></g><g id="tb"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),hs=svg.querySelector('#hs'),me=svg.querySelector('#me'),tb=svg.querySelector('#tb');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function up(x){for(var k=0;k<3;k++){var h=H[k],d=Math.abs(x-h.x),o=h.x-h.a,n=h.x-h.b;if(d<=n)return h.h;if(d<o)return h.h*(o-d)/(o-n)}return 0}
+    function base(h,k){var o=h.x-h.a,n=h.x-h.b,y=G-h.h,p='';
+      if(k===0){p='M'+(h.x-o)+' '+G;for(var j=0;j<3;j++)p+='V'+f1(G-h.h*(j+1)/3)+'H'+(h.x-o+(j+1)*4);p+='H'+(h.x+n);for(j=2;j>=0;j--)p+='V'+f1(G-h.h*j/3)+(j?'H'+(h.x+o-(j-1)*4-4):'');p+='Z'}
+      else p='M'+(h.x-o)+' '+G+'L'+(h.x-n)+' '+y+'H'+(h.x+n)+'L'+(h.x+o)+' '+G+'Z';
+      return '<path d="'+p+'" fill="'+(k<lit?STONE:'#2B3155')+'" stroke="'+(k<lit?'#5A5264':'#2F365C')+'" stroke-width="1.2" stroke-linejoin="round"/>'}
+    function draw(){hs.innerHTML=H.map(function(h,k){var y=G-h.h;return (k<lit?'<circle cx="'+h.x+'" cy="'+(y-20)+'" r="44" fill="'+GLOW+'" opacity=".22"/>':'')+base(h,k)+'<g opacity="'+(k<lit?1:.05)+'">'+hall(h.x,y,.86,{open:k<lit})+'</g>'+
+          (done?'<path d="M'+(h.x-34)+' '+y+'H'+(h.x+34)+'" stroke="'+(k===1?'#F2CC62':'#fff')+'" stroke-width="'+(k===1?5:3)+'"/>':'')+
+          (k===bad?'<rect x="'+(h.x-44)+'" y="'+(y-46)+'" width="88" height="'+(h.h+50)+'" rx="8" fill="none" stroke="#FF6A5A" stroke-width="2.6" stroke-dasharray="5 4"/>':'')+
+          '<text x="'+h.x+'" y="'+(G+18)+'" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">'+h.n+'</text>'}).join('');
+      var y=G-up(px),b=mode==='walk'&&fx!==null?Math.abs(Math.sin(step*.35))*1.6:0;
+      me.innerHTML='<circle cx="'+f1(px+15)+'" cy="'+f1(y-20)+'" r="22" fill="'+GLOW+'" opacity=".35"/>'+person(px,y-b,1,'#3F78A8',{arm:1})+lamp(px+15,y-20-b,5,0)+(mode==='walk'&&fx===null?'<circle cx="'+f1(px)+'" cy="'+f1(y-18)+'" r="22" fill="none" stroke="#FFB0A0" stroke-width="2.4" stroke-dasharray="5 4"/>'+(px<20?'<path d="M44 '+(G-38)+'H74M67 '+(G-45)+'L75 '+(G-38)+'L67 '+(G-31)+'" stroke="#FFB0A0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':''):'');
+      tb.innerHTML=(show>0?'<rect x="-400" y="-200" width="1200" height="800" fill="#2A1A14" opacity="'+f1(show*.7)+'"/><g opacity="'+f1(show)+'"><circle cx="160" cy="84" r="82" fill="'+GLOW+'" opacity=".3"/>'+tablet(160,86,1.35)+'</g>':'')+(mode==='pick'&&!done?'<text x="160" y="28" font-size="16" font-weight="700" fill="#FFE6A8" text-anchor="middle">いちばん高いのはどれ？</text>':'');
+      bar.style.width=(done?100:mode==='pick'?90:clamp(px/258,0,1)*85)+'%'}
+    draw();
+    anim(function(dt){if(done)return false;
+      if(mode==='look'){peek+=dt;show=reduce?(peek<2.6?1:0):peek<.5?peek/.5:peek<2.6?1:Math.max(0,1-(peek-2.6)/.4);if(peek>=3){show=0;mode='walk';say(msg,'とびらがしまりました。もっと右へ進んで、<b>後殿</b>を見に行きましょう。')}draw();return}
+      if(mode!=='walk'||fx===null)return;var d=fx-px;if(Math.abs(d)<.5)return;
+      var v=d>0&&up(px+1)>up(px)+.2?30:72;px+=clamp(d,-v*dt,v*dt);px=clamp(px,10,258);step+=v*dt;
+      if(lit<3&&px>=H[lit].x-1){lit++;
+        if(lit===1)say(msg,'<b>三川殿</b>に着きました。3段上がりましたね。もっと右へ進みましょう。');
+        else if(lit===2){mode='look';peek=0;fx=null;say(msg,'<b>正殿</b>のとびらが開きました。天公の像はなく、<b>神位</b>があります。')}
+        else{mode='pick';fx=null;say(msg,'<b>後殿</b>にも着きました。3つのお堂の<b>足もと</b>を見くらべて、いちばん高いものをタップしましょう。')}}
+      draw()});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){tries++;
+        if(mode==='pick'){var k=-1;H.forEach(function(h,j){if(Math.abs(p.x-h.x)<48)k=j});if(k<0||p.y<20||p.y>180){say(msg,'<b>お堂</b>を1つタップしましょう。',1);return}
+          if(k===1){done=true;bad=-1;draw();lvDone(area,i,l,msg,'そうです、<b>正殿</b>がいちばん高い！上がるときも、いちばん長く歩きましたね。');return}
+          bad=k;draw();say(msg,'くらべてみましょう。<b>'+H[k].n+'</b>ととなりのお堂、足もとの石はどちらが高いですか？',1);return}
+        if(mode!=='walk')return;
+        if(Math.hypot(p.x-px,p.y-G+up(px)+18)>40){say(msg,'ちょうちんを持った<b>子ども</b>をおさえて、右へ動かしましょう。',1);return}fx=p.x;draw();return}
+      if(mode!=='walk'||fx===null)return;
+      if(t==='move')fx=p.x;else if(t==='up'){fx=null;draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','横から見た3つのお堂。右キーで進み、最後に1、2、3でいちばん高いものを選ぶ');
+    svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='ArrowRight'&&mode==='walk'){e.preventDefault();fx=px+30}if(mode==='pick'&&e.key==='2'){done=true;draw();lvDone(area,i,l,msg,'そうです、正殿がいちばん高い！')}});
+    later(function(){if(!tries)say(msg,'ちょうちんを持った<b>子ども</b>をおさえて、矢印のとおり右へ進みましょう。')},8000);
+  },
+
+  /* 第 6 關：天公をお祝いしよう。時鐘自己走到十一點才能開始；按住頭往前拖ゆっくりゆっくり彎腰（太速く會提醒），彎著停一下，再ゆっくりゆっくり站直。3 次 */
+  bow:function(area,i,l){
+    var HP={x:112,y:122},R=50,th=0,fg=null,hold=0,held=false,n=0,done=false,tries=0,m=-10,warnT=0,started=false,rushed=false;
+    var s='<svg class="mini" viewBox="0 -32 320 204" style="overflow:visible;background:'+NIGHT+'"><rect x="-400" y="-100" width="1200" height="600" fill="'+NIGHT+'"/><circle cx="60" cy="30" r="1.2" fill="#fff"/><circle cx="104" cy="4" r="1.2" fill="#fff"/><circle cx="230" cy="-6" r="1.2" fill="#fff"/><circle cx="40" cy="70" r="1" fill="#fff"/>'+
+      '<g opacity=".55">'+hall(222,166,2.3,{open:1})+'</g><rect x="-400" y="166" width="1200" height="400" fill="#6E6478"/><path d="M-400 166H800" stroke="#8E8498"/>'+
+      person(22,170,1.1,'#5E6A8A')+person(48,166,1,'#7A5A7A',{gray:1})+
+      '<rect x="222" y="122" width="76" height="7" rx="2" fill="'+RED+'"/><path d="M226 129H294V140Q285 146 277 140Q268 146 260 140Q251 146 243 140Q234 146 226 140Z" fill="'+GOLD+'"/><path d="M230 129V168M290 129V168" stroke="'+WOOD+'" stroke-width="5"/>'+food('noodle',240,122,.8)+burner(261,121,.8,1)+food('orange',284,122,.8)+lamp(212,48,9,1)+lamp(270,48,9,1)+
+      '<g id="ck"></g><g id="me"></g><g id="ui"></g></svg>';
+    var sc=setScene(s,1100),svg=sc.querySelector('svg'),ck=svg.querySelector('#ck'),me=svg.querySelector('#me'),ui=svg.querySelector('#ui');
+    area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');var bar=area.querySelector('.bar b');
+    var msg=document.createElement('p');msg.hidden=true;area.appendChild(msg);
+    function head(){var a=th*Math.PI/180;return {x:HP.x+Math.sin(a)*(R+3),y:HP.y-Math.cos(a)*(R+3)}}
+    function drawCk(){var a=(m*6)*Math.PI/180,ha=(330+m*.5)*Math.PI/180,x=160,y=-2;ck.innerHTML='<circle cx="'+x+'" cy="'+y+'" r="25" fill="#FBF7EE" stroke="'+(started?'#DB2E27':GOLD)+'" stroke-width="4"/>'+[0,30,60,90,120,150,180,210,240,270,300,330].map(function(d){return '<path d="M'+x+' '+(y-21)+'v'+(d%90?3:5)+'" stroke="#2A2020" stroke-width="1.6" transform="rotate('+d+' '+x+' '+y+')"/>'}).join('')+
+        '<path d="M'+x+' '+y+'L'+f1(x+Math.sin(ha)*11)+' '+f1(y-Math.cos(ha)*11)+'" stroke="#2A2020" stroke-width="3.6" stroke-linecap="round"/><path d="M'+x+' '+y+'L'+f1(x+Math.sin(a)*17)+' '+f1(y-Math.cos(a)*17)+'" stroke="#DB2E27" stroke-width="2.4" stroke-linecap="round"/><text x="'+x+'" y="'+(y+42)+'" font-size="15" font-weight="700" fill="#FFE6A8" text-anchor="middle">'+(started?'9日になった':'8日の夜')+'</text>'}
+    function draw(){var h=head(),a=th,c='#3F78A8';
+      // 腳、身體（往前彎）、頭、合起來的手
+      var g='<path d="M108 168V122M117 168V122" stroke="#3A4A6A" stroke-width="8" stroke-linecap="round"/><path d="M106 169h9M115 169h10" stroke="#2A2020" stroke-width="5" stroke-linecap="round"/><g transform="rotate('+f1(a)+' '+HP.x+' '+HP.y+')"><path d="M100 126Q98 84 112 82Q126 84 124 126Z" fill="'+c+'" stroke="#2A5070"/><circle cx="112" cy="69" r="14" fill="#F2D2B4" stroke="#8A6A50"/><path d="M98 71Q95 53 112 53Q126 53 125 64Q114 62 108 66Q106 76 100 78Z" fill="#3A2A22"/><circle cx="120" cy="69" r="1.7" fill="#2A2020"/><path d="M119 76q3 1 5 -1" stroke="#8A4A3A" stroke-width="1.4" fill="none"/><path d="M112 92Q122 104 134 92" stroke="'+c+'" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M112 92Q122 104 134 92" stroke="#2A5070" stroke-width=".8" fill="none"/><path d="M133 95L140 82" stroke="#F2D2B4" stroke-width="7" stroke-linecap="round"/></g>';
+      me.innerHTML=g;var u='';
+      if(started&&!done){if(!fg)u+='<circle cx="'+f1(h.x)+'" cy="'+f1(h.y)+'" r="22" fill="none" stroke="#FFB0A0" stroke-width="2.4" stroke-dasharray="5 4"/>';
+        if(!fg&&th<5)u+='<path d="M140 62Q166 74 172 100M164 94L173 102L178 91" stroke="#FFB0A0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+        if(th>=58)u+='<circle cx="'+f1(h.x)+'" cy="'+f1(h.y)+'" r="22" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5"/><circle cx="'+f1(h.x)+'" cy="'+f1(h.y)+'" r="22" fill="none" stroke="#8CD06A" stroke-width="5" stroke-dasharray="'+f1(138.3*Math.min(1,held?1:hold))+' 200" transform="rotate(-90 '+f1(h.x)+' '+f1(h.y)+')"/>'}
+      for(var k=0;k<3;k++)u+='<circle cx="'+(32+k*19)+'" cy="100" r="6" fill="'+(k<n?'#F2CC62':'none')+'" stroke="#F2CC62" stroke-width="2"/>';
+      ui.innerHTML=u;bar.style.width=(done?100:n/3*95)+'%'}
+    drawCk();draw();
+    function count(){n++;held=false;hold=0;rushed=false;if(n>=3){done=true;fg=null;th=0;draw();lvDone(area,i,l,msg,'3回目もできました！ゆっくりで、とてもていねいです。');return}
+      say(msg,'いいですね！ '+n+' 回目です。あと '+(3-n)+' 回、同じようにゆっくりしましょう。')}
+    anim(function(dt){if(done)return false;
+      if(!started){m+=dt*2.4;if(m>=0){m=0;started=true;say(msg,'11時、9日になりました！<b>頭</b>をおさえて前へ動かし、ゆっくりおじぎをしましょう。')}drawCk();draw();return}
+      var o=th,t=fg===null?0:fg,sp=70*dt;th+=clamp(t-th,-sp,sp);
+      if(fg!==null&&t-th>38&&!rushed&&th<50){rushed=true;say(msg,'速すぎます。<b>ゆっくり</b>前へ。お祝いは、あわてなくてだいじょうぶです。',1)}
+      if(th>=58&&!held){hold+=dt/.9;if(hold>=1){held=true;say(msg,'上手に止まれました！では、ゆっくり<b>体を起こしましょう</b>。')}}
+      if(th<58&&!held&&hold>0){hold=0;if(fg===null)say(msg,'頭を下げたら<b>少し止まり</b>、緑の丸がいっぱいになるまで待ちましょう。',1)}
+      if(held&&th<=9){count();return}
+      if(o!==th||th>=58)draw()});
+    drag(svg,function(t,p){if(done)return;
+      if(t==='down'){tries++;if(!started){say(msg,'もう少し待ちましょう。時計はまだ<b>11時</b>になっていません。',1);return}
+        var h=head();if(Math.hypot(p.x-h.x,p.y-h.y)>38){say(msg,'子どもの<b>頭</b>をおさえて、前へ動かしましょう。',1);return}fg=th;draw();return}
+      if(fg===null)return;
+      if(t==='move'){var a=Math.atan2(p.x-HP.x,HP.y-p.y)*180/Math.PI;if(a<-90)a=0;fg=clamp(a,0,78);return}
+      if(t==='up'){if(th>14&&th<58&&!held)say(msg,'もう少し<b>低く</b>頭を下げ、少し止まってからはなしましょう。',1);fg=null;draw()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','お供え台の前の子ども。時計が11時になったら、Enterで1回おじぎをする');
+    svg.addEventListener('keydown',function(e){if(done||!started)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();count();draw()}});
+    later(function(){if(!tries)say(msg,'子どもの<b>頭</b>をおさえ、矢印のとおり前へ、下へ動かしましょう。')},9000);
+  }
+};
+</script>
+<script src="../core/game.ja.js?v=81b2c645"></script>
+</body>
+</html>

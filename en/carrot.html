@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carrot Mission · Tainan vegetables</title>
+<meta name="description" content="Join a farmer who grows carrots in Jiangjun. See where carrots fork to find the hard clods, use a wooden ruler for thinning and pile up soil to cover the green shoulders. Rewind the days to find out why carrots split, then pull them up by the bunch. Last, put them in the cold store and send them out little by little.">
+<link rel="canonical" href="https://tainanyo.tw/en/carrot.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://tainanyo.tw/carrot.html">
+<link rel="alternate" hreflang="en" href="https://tainanyo.tw/en/carrot.html">
+<link rel="alternate" hreflang="ja" href="https://tainanyo.tw/ja/carrot.html">
+<link rel="alternate" hreflang="x-default" href="https://tainanyo.tw/carrot.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="臺南yo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://tainanyo.tw/en/carrot.html">
+<meta property="og:title" content="Carrot Mission · Tainan vegetables">
+<meta property="og:description" content="Join a farmer who grows carrots in Jiangjun. See where carrots fork to find the hard clods, use a wooden ruler for thinning and pile up soil to cover the green shoulders. Rewind the days to find out why carrots split, then pull them up by the bunch. Last, put them in the cold store and send them out little by little.">
+<meta property="og:image" content="https://tainanyo.tw/img/carrot.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Carrot Mission · Tainan vegetables">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Game","LearningResource"],"name":"Carrot Mission","url":"https://tainanyo.tw/en/carrot.html","description":"Join a farmer who grows carrots in Jiangjun. See where carrots fork to find the hard clods, use a wooden ruler for thinning and pile up soil to cover the green shoulders. Rewind the days to find out why carrots split, then pull them up by the bunch. Last, put them in the cold store and send them out little by little.","inLanguage":"en","image":"https://tainanyo.tw/img/carrot.png","isAccessibleForFree":true,"learningResourceType":"interactive game","educationalLevel":"elementary school","audience":{"@type":"EducationalAudience","educationalRole":"student"},"translationOfWork":{"@id":"https://tainanyo.tw/carrot.html#game"},"publisher":{"@type":"Organization","@id":"https://tainanyo.tw/#org","name":"三角影像有限公司","url":"https://www.trimedia.tw/","email":"tri90035156@gmail.com","logo":{"@type":"ImageObject","url":"https://tainanyo.tw/logo.png","width":512,"height":512}},"contentLocation":{"@type":"Place","name":"將軍（臺南市將軍區）","address":{"@type":"PostalAddress","addressRegion":"臺南市","addressCountry":"TW","addressLocality":"將軍區"},"geo":{"@type":"GeoCoordinates","latitude":23.1995,"longitude":120.1586}}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@700;900&display=swap">
+<link rel="stylesheet" href="../core/game.en.css?v=81b2c645">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="home" href="./" aria-label="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a>
+    <h1>Carrot Mission</h1>
+    <button class="chips" id="chips" type="button" aria-label="See the look-back"></button>
+  </header>
+  <div class="top" id="top"></div>
+  <div class="stage" id="stage">
+    <div class="disc">
+      <svg id="map" class="now" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map of Jiangjun’s carrot fields"></svg>
+      <div id="scene" hidden></div>
+    </div>
+    <div class="era" role="group" aria-label="Switch between sowing time and harvest time"><button type="button" data-era="now" aria-pressed="true">Harvest</button><button type="button" data-era="past" aria-pressed="false">Sowing</button></div>
+    <button id="peek" type="button" hidden>Where is this?</button>
+  </div>
+  <main id="card" aria-live="polite"></main>
+  <nav class="foot"><button type="button" id="pv">‹ Back</button><span id="pos"></span><button type="button" id="nx">Next ›</button></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Mission card"><div class="in"><div id="sheetDoc"></div><button class="x" type="button" id="sheetX">Close</button></div></div>
+
+<script>
+
+/* ---------- 插畫元件 ---------- */
+var K='#2A2020',NS='http://www.w3.org/2000/svg';
+var FIELD='#B98E5E',SOIL='#A87A4C',SOIL2='#8A5E38',DRY='#CDA678',GRASS='#C9D3A0',ROAD='#D6CBB6',LEAF='#5E9A48',LEAF2='#3F7034',ORG='#EE7F2D',ORG2='#C85F18',WOOD='#7A5236',BOX='#D9B27A',SACK='#D8C9A2',COLD='#DCEBF2';
+function f1(v){return (Math.round(v*10)/10).toString()}
+// carrots的葉子（一叢）：x,y 是葉子的根部，h 高度
+function leaves(x,y,h,c){var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(h/30*100)/100+')">';
+  [[-13,-22],[-6,-28],[0,-30],[7,-27],[13,-21]].forEach(function(p,k){g+='<path d="M0 0Q'+(p[0]*.35)+' '+(p[1]*.6)+' '+p[0]+' '+p[1]+'" stroke="'+(k%2?LEAF2:(c||LEAF))+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+    [.45,.65,.85].forEach(function(t){var xx=p[0]*t*(.6+.4*t),yy=p[1]*t;g+='<path d="M'+f1(xx-5)+' '+f1(yy-4)+'L'+f1(xx)+' '+f1(yy)+'L'+f1(xx+5)+' '+f1(yy-4)+'" stroke="'+(k%2?LEAF2:(c||LEAF))+'" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'})});
+  return g+'</g>'}
+// 剛發芽的小苗（瘦瘦的，才看得到中間的空位）
+function sprout(x,y){return '<g transform="translate('+x+' '+y+')"><path d="M0 0V-26M0 -8L-5 -15M0 -8L5 -15M0 -17L-4.5 -24M0 -17L4.5 -24M0 -26L-3 -32M0 -26L3 -32" stroke="'+LEAF+'" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>'}
+// carrots：x 中心、y 肩膀（最上面）、L 長度、w 肩膀寬。o.leaf 葉子高；o.fork 從多深的地方分岔；o.crack 0–1 a crack；o.green 肩膀變綠 0–1；o.rot 0–1 爛掉；o.wet
+function carrot(x,y,L,w,o){o=o||{};var r=w/2,g='<g transform="translate('+f1(x)+' '+f1(y)+')">';
+  if(o.leaf)g+=leaves(0,2,o.leaf);
+  var st=' fill="'+(o.c||ORG)+'" stroke="'+ORG2+'" stroke-width="1.4" stroke-linejoin="round"';
+  if(o.fork){var f=o.fork;g+='<path d="M'+f1(-r)+' 4Q'+f1(-r)+' 0 0 0Q'+f1(r)+' 0 '+f1(r)+' 4L'+f1(r*.86)+' '+f1(f-2)+'Q'+f1(r*1.7)+' '+f1(f+(L-f)*.5)+' '+f1(r*1.9)+' '+f1(L)+'Q'+f1(r*.7)+' '+f1(f+(L-f)*.75)+' 0 '+f1(f+5)+'Q'+f1(-r*.7)+' '+f1(f+(L-f)*.75)+' '+f1(-r*1.9)+' '+f1(L-3)+'Q'+f1(-r*1.7)+' '+f1(f+(L-f)*.5)+' '+f1(-r*.86)+' '+f1(f-2)+'Z"'+st+'/>'}
+  else g+='<path d="M'+f1(-r)+' 5Q'+f1(-r)+' 0 0 0Q'+f1(r)+' 0 '+f1(r)+' 5Q'+f1(r*.95)+' '+f1(L*.6)+' '+f1(r*.45)+' '+f1(L-4)+'Q0 '+f1(L+3)+' '+f1(-r*.45)+' '+f1(L-4)+'Q'+f1(-r*.95)+' '+f1(L*.6)+' '+f1(-r)+' 5Z"'+st+'/>';
+  if(!o.plain)[.2,.36,.54].forEach(function(t,k){if(o.fork&&t*L>o.fork-3)return;g+='<path d="M'+f1(k%2?r*.8:-r*.8)+' '+f1(L*t)+'h'+f1(k%2?-r*.6:r*.6)+'" stroke="'+ORG2+'" stroke-width="1" stroke-linecap="round"/>'});
+  if(o.green)g+='<path d="M'+f1(-r)+' 5Q'+f1(-r)+' 0 0 0Q'+f1(r)+' 0 '+f1(r)+' 5V'+f1(o.gh||12)+'Q0 '+f1((o.gh||12)+4)+' '+f1(-r)+' '+f1(o.gh||12)+'Z" fill="#7BA048" opacity="'+o.green+'"/>';
+  if(o.rot)g+='<path d="M'+f1(-r*.8)+' '+f1(L*(1-.55*o.rot))+'Q0 '+f1(L*(1-.55*o.rot)+5)+' '+f1(r*.8)+' '+f1(L*(1-.55*o.rot))+'L'+f1(r*.45)+' '+f1(L-4)+'Q0 '+f1(L+3)+' '+f1(-r*.45)+' '+f1(L-4)+'Z" fill="#5A3A26" opacity=".85"/>';
+  if(o.crack){var c=L*.62*o.crack,m=L*.18;g+='<path d="M0 '+f1(m)+'l'+f1(r*.22)+' '+f1(c*.3)+'l'+f1(-r*.3)+' '+f1(c*.3)+'l'+f1(r*.15)+' '+f1(c*.4)+'l'+f1(-r*.3)+' '+f1(-c*.45)+'l'+f1(r*.18)+' '+f1(-c*.28)+'Z" fill="#6A2E10" stroke="#6A2E10" stroke-width="'+f1(1+1.6*o.crack)+'" stroke-linejoin="round"/>'}
+  return g+'</g>'}
+function person(x,y,s,c,o){o=o||{};var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+f1(s||1)+')">';
+  g+='<path d="M-4 0V-12M4 0V-12" stroke="#4A3A30" stroke-width="3" stroke-linecap="round"/><path d="M-7 -12Q-8 -28 0 -29Q8 -28 7 -12Z" fill="'+(c||'#6C2024')+'"/>';
+  g+='<circle cy="-35" r="6.5" fill="#F2D2B4" stroke="#8A6A50" stroke-width=".8"/><path d="M-12 -37Q0 -40 12 -37L4 -45Q0 -47 -4 -45Z" fill="#E8CF92" stroke="#A88A4A" stroke-width="1" stroke-linejoin="round"/>';
+  if(o.arm)g+='<path d="M6 -24L13 -32" stroke="'+(c||'#6C2024')+'" stroke-width="3" stroke-linecap="round"/>';
+  return g+'</g>'}
+// tractor（往右開）；後面掛著soil-cutting blade，刀尖在 y＋d
+function tractor(x,y,s,d){var g='<g transform="translate('+f1(x)+' '+f1(y)+') scale('+s+')">';
+  if(d)g+='<path d="M-24 -12H-38V'+(d-6)+'L-28 '+d+'" stroke="#5A5A62" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>';
+  g+='<path d="M-20 -14V-24H-2V-42H18V-24H34V-12H-20Z" fill="#D8402E" stroke="#8A2018" stroke-width="1.4" stroke-linejoin="round"/><rect x="2" y="-38" width="12" height="13" fill="#CFE6EE"/><path d="M28 -24V-36" stroke="#4A4A50" stroke-width="3"/>';
+  return g+'<circle cx="-8" cy="-11" r="12" fill="#3A3A40"/><circle cx="-8" cy="-11" r="5" fill="#E8C040"/><circle cx="26" cy="-7" r="8" fill="#3A3A40"/><circle cx="26" cy="-7" r="3.4" fill="#E8C040"/></g>'}
+function crate(x,y,w,h){return '<g><rect x="'+f1(x-w/2)+'" y="'+f1(y-h)+'" width="'+f1(w)+'" height="'+f1(h)+'" rx="2" fill="'+BOX+'" stroke="'+WOOD+'" stroke-width="1.4"/><path d="M'+f1(x)+' '+f1(y-h*.82)+'l'+f1(h*.2)+' '+f1(h*.12)+'l'+f1(-h*.2)+' '+f1(h*.5)+'l'+f1(-h*.2)+' '+f1(-h*.5)+'Z" fill="'+ORG+'"/><path d="M'+f1(x)+' '+f1(y-h*.8)+'v'+f1(-h*.1)+'" stroke="'+LEAF2+'" stroke-width="2"/></g>'}
+function sack(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-20 0Q-26 -22 -16 -36H16Q26 -22 20 0Z" fill="'+SACK+'" stroke="#9A8458" stroke-width="1.6" stroke-linejoin="round"/><path d="M-14 -28Q0 -22 14 -28M-18 -12Q0 -6 18 -12" stroke="#B8A478" stroke-width="1.2" fill="none"/></g>'}
+function truck(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-34" y="-12" width="70" height="6" fill="#5A5A62"/><path d="M22 -12V-38H36L46 -24V-8H22Z" fill="#3F6A8A" stroke="#28485E" stroke-width="1.4"/><path d="M27 -34H35L41 -24H27Z" fill="#CFE6EE"/><path d="M-34 -12V-24M20 -12V-24" stroke="#5A5A62" stroke-width="3"/><circle cx="-20" cy="-4" r="7" fill="#3A3A40"/><circle cx="34" cy="-4" r="7" fill="#3A3A40"/><circle cx="-20" cy="-4" r="2.6" fill="#ddd"/><circle cx="34" cy="-4" r="2.6" fill="#ddd"/></g>'}
+var ICON={
+  clod:'<path d="M-7 -11H7" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-3 -9Q-3 0 -8 10M3 -9Q3 0 8 10M0 -1L0 -9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cy="8" r="3" fill="#fff"/>',
+  comb:'<path d="M-11 -7H11" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M-9 -7V-2M0 -7V-2M9 -7V-2" stroke="#fff" stroke-width="2"/><path d="M-9 10V4M-12 3Q-9 2 -9 6Q-9 2 -6 3M0 10V4M-3 3Q0 2 0 6Q0 2 3 3M9 10V4M6 3Q9 2 9 6Q9 2 12 3" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+  hill:'<path d="M-12 6Q-8 -4 -4 4Q0 -8 5 3Q8 -3 12 6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -5V-11M-3 -10L0 -6L3 -10" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M-10 10H10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  rain:'<path d="M-7 0A4.5 4.5 0 0 1 -6 -8A6 6 0 0 1 5 -8A4.2 4.2 0 0 1 7 0Z" fill="#fff"/><path d="M-5 4l-2 6M1 4l-2 6M7 4l-2 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  pull:'<path d="M-5 -1Q0 -3 5 -1Q4 6 0 11Q-4 6 -5 -1Z" fill="#fff"/><path d="M0 -2V-10M-1 -3L-6 -9M1 -3L6 -9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+  cold:'<path d="M0 -11V11M-9.5 -5.5L9.5 5.5M-9.5 5.5L9.5 -5.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-3 -9L0 -6L3 -9M-3 9L0 6L3 9" stroke="#fff" stroke-width="1.6" fill="none"/>'
+};
+function icon(k){return '<svg viewBox="-12 -12 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+
+// 一關做完：說過關的話，有題目就出題，再蓋章
+function lvDone(area,i,l,msg,t){say(msg,t);later(function(){say(msg,l.win);if(l.q)quiz(area,l,function(){finish(i)});else finish(i)},900)}
+
+/* ---------- 地圖 ---------- */
+// 示意圖（不是真實比例）：Jiangjun District的carrots田。只有「Jiangjun Farmers’ Association」是真的地點，田和cold store的位置是示意。
+var STOPS=[{lv:1,n:'Loose soil',x:236,y:250,k:'clod'},{lv:2,n:'Thinning',x:186,y:400,k:'comb'},{lv:3,n:'Hilling',x:300,y:530,k:'hill'},{lv:4,n:'Rainy field',x:400,y:390,k:'rain'},{lv:5,n:'Harvest',x:510,y:530,k:'pull'},{lv:6,n:'Cold store',x:606,y:372,k:'cold'}];
+function marker(s){return '<g transform="translate('+s.x+' '+s.y+')"><circle r="21" fill="#DB2E27" stroke="#fff" stroke-width="3"/><g transform="scale(1.3)">'+ICON[s.k]+'</g></g>'}
+var PATCH=[[116,176,226,128],[90,326,206,130],[196,474,214,136],[316,326,176,130],[430,474,196,136],[-120,150,216,460],[-120,630,1100,160]];
+function buildMap(){
+  var h='<rect x="-400" y="-300" width="1600" height="1200" fill="'+GRASS+'"/>';
+  h+='<rect x="-400" y="306" width="1600" height="18" fill="'+ROAD+'"/><rect x="500" y="-300" width="22" height="768" fill="'+ROAD+'"/><rect x="-400" y="456" width="1600" height="16" fill="'+ROAD+'"/>';
+  PATCH.forEach(function(p){h+='<rect x="'+p[0]+'" y="'+p[1]+'" width="'+p[2]+'" height="'+p[3]+'" rx="4" fill="'+FIELD+'"/>';
+    for(var y=p[1]+15;y<p[1]+p[3]-4;y+=22)h+='<path d="M'+(p[0]+6)+' '+y+'H'+(p[0]+p[2]-6)+'" stroke="'+SOIL2+'" stroke-width="4" opacity=".45"/>'});
+  // Jiangjun Farmers’ Association（房子是示意）
+  h+='<g><rect x="356" y="186" width="124" height="84" fill="#F3E7D0" stroke="#A88A5A" stroke-width="2"/><rect x="350" y="174" width="136" height="14" fill="#4E8A5A"/><rect x="405" y="226" width="26" height="44" fill="#6A8AA0"/><rect x="364" y="202" width="28" height="18" fill="#BFD8E2"/><rect x="444" y="202" width="28" height="18" fill="#BFD8E2"/></g>';
+  // cold store（示意）
+  h+='<rect x="560" y="330" width="100" height="74" fill="'+COLD+'" stroke="#7A9AAC" stroke-width="2"/><path d="M552 332L610 310L668 332Z" fill="#7A9AAC"/>';
+  h+='<g id="deco"></g>';
+  h+='<text x="418" y="167" font-size="18" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="'+GRASS+'" stroke-width="4" paint-order="stroke">Jiangjun Farmers’ Association</text>';
+  h+='<text x="400" y="626" font-size="14" fill="#4A3A30" text-anchor="middle" stroke="'+GRASS+'" stroke-width="4" paint-order="stroke">Picture map, not to scale</text>';
+  STOPS.forEach(function(s){h+='<g class="stop" data-lv="'+s.lv+'" role="button" aria-label="Level '+s.lv+': '+s.n+'">'+marker(s)+'<circle cx="'+(s.x+30)+'" cy="'+(s.y-26)+'" r="10" fill="#fff" stroke="#E2574C" stroke-width="2"/><text x="'+(s.x+30)+'" y="'+(s.y-21.5)+'" font-size="13" fill="#E2574C" text-anchor="middle">'+s.lv+'</text><text x="'+s.x+'" y="'+(s.y+40)+'" font-size="16" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="#FFF8EC" stroke-width="4" paint-order="stroke">'+s.n+'</text></g>'});
+  h+='<g id="pin" style="display:none"><g class="pin"><path d="M0 0C-10 -14 -14 -20 -14 -27A14 14 0 1 1 14 -27C14 -20 10 -14 0 0Z" fill="#E2574C" stroke="#fff" stroke-width="2.5"/><text y="-22" font-size="12" fill="#fff" text-anchor="middle">YOU</text></g></g>';
+  return h;
+}
+function decorate(){
+  var lab=function(t){return '<text x="392" y="138" font-size="17" font-weight="700" fill="#6C2024" text-anchor="middle" stroke="'+GRASS+'" stroke-width="4" paint-order="stroke">'+t+'</text>'};
+  var q='',p='';
+  PATCH.forEach(function(r,n){for(var y=r[1]+17;y<r[1]+r[3]-2;y+=22)for(var x=r[0]+14;x<r[0]+r[2]-6;x+=18){
+    q+='<path d="M'+x+' '+y+'l-6 -8M'+x+' '+y+'l-2 -11M'+x+' '+y+'l3 -11M'+x+' '+y+'l6 -7" stroke="'+((x+y)%4?LEAF:LEAF2)+'" stroke-width="2" stroke-linecap="round"/>';
+    p+='<circle cx="'+x+'" cy="'+(y-3)+'" r="1.4" fill="#F3E3B8"/>'}});
+  q+=crate(566,604,26,20)+crate(594,604,26,20)+crate(580,584,26,20)+sack(452,606,.7)+person(536,600,.8,'#3F6A8A')+person(470,592,.8,'#A8382C',{arm:1})+tractor(180,196,.7)+truck(560,452,.7)+lab('Harvest time · The leaves are tall. Let’s pull up carrots!');
+  p+=tractor(180,196,.7)+person(360,420,.8,'#3F6A8A',{arm:1})+person(130,360,.8,'#A8382C')+lab('Sowing time · Late September, and the seeds have just been planted');
+  map.querySelector('#deco').innerHTML='<g id="past">'+p+'</g><g id="now">'+q+'</g>';
+}
+
+/* ---------- 關卡 ---------- */
+var BK='the Ministry of Agriculture’s carrot guide (2024, edited by the Taichung District Agricultural Research and Extension Station)',XY='a carrot report by News&Market, March 2023';
+var LV=[
+  {cam:[80,60,640,640],kick:'Carrot Mission',h:'Carrot fields in Jiangjun',
+   html:'<p><b>Jiangjun District</b> is one of Tainan’s best-known places for growing <b>carrots</b>. The part we eat is the root, which grows under the ground.</p><p>Your guide is a farmer. He sows in late September and doesn’t harvest until after the New Year. He says, “Carrots hide in the soil as they grow. You only find out how they did when you pull them up.”</p><p class="task">Tap “Go”. Earn a stamp at each level you finish.</p>',
+   after:'<p class="note">Switch between <b>Sowing and Harvest</b> at the top right of the map to see how the fields change.</p>',
+   game:'start'},
+  {cam:[0,0,300,225],kick:'Level 1 · A field in Jiangjun',h:'Find the hard clods',
+   html:'<p>A carrot’s root keeps growing down. If it hits something hard, it bends or splits into two legs.</p><p>The farmer has hung up four crooked carrots, each above the place where it grew. He says, “See where each one forks. That tells you how deep the <b>hard clods</b> are hiding.”</p><p class="note">For grown-ups: Roots fork and bend in soil that is too hard (Harvest magazine, vol. 58, no. 24, 2008, Taiwan Agricultural Research Institute). Roots that hit something as they grow become misshapen. Source: '+XY+'. Clods should be broken up before sowing, and raised beds should be at least 25 cm high. Source: '+BK+'. Using the fork to find the clod is made up for the game.</p>',
+   task:'See at <b>which number</b> the carrot forks. Tap the <b>same number</b> in the soil below it to smash the clod.',game:'clod',stamp:['clod','Soil loosened'],
+   win:'All the hard clods are smashed! In loose soil, carrot roots can grow straight down.',
+   why:['Why pile up the soil before planting carrots?','The long, raised strip of soil is called a <b>raised bed</b>. The Ministry of Agriculture’s guide says it should be at least 25 cm high, so rainwater can drain away easily.'],
+   q:{t:'Why does a carrot grow two legs?',o:['Its leaves grew too tall','Its root hit something hard','It was too dark at night'],a:1,hint:'What did the root run into as it grew down?',
+      e:'Yes! When a root growing down <b>hits something hard</b>, it forks.'}},
+  {cam:[0,0,300,225],kick:'Level 2 · The sprouting field',h:'Which ones stay?',
+   html:'<p>The seeds have sprouted, and the seedlings are packed in a row. It’s too crowded for their roots to grow fat.</p><p>So farmers pull some out. This is called <b>thinning</b>. The Ministry of Agriculture’s guide says to leave one plant every <b>10 cm</b> in the end.</p><p>The farmer takes out a wooden ruler with 4 notches, each 10 cm apart. He says, “It seems a pity to pull them out, but the ones we leave will grow better.”</p><p class="note">For grown-ups: Thin first at two true leaves and again at four, leaving one plant every 10 cm. Source: '+BK+'. The 10 cm ruler and the positions of the seedlings are made up for the game.</p>',
+   task:'Drag the ruler left or right. Let go when there’s a seedling in <b>every notch</b>.',game:'comb',stamp:['comb','Thinning done'],
+   win:'All three rows are thinned! The Ministry of Agriculture’s guide says one plant every 10 cm gives the roots room to grow fat.',
+   why:['Do farmers throw away the seedlings they pull?','One news report says the tender leaves from thinning can be eaten. Once the carrots grow big, their leaves get tough and don’t taste good.'],
+   q:{t:'After thinning, how far apart are the plants, according to the guide?',o:['1 cm','100 cm','10 cm'],a:2,hint:'How far apart are the notches on the ruler?',
+      e:'Yes! Leave one plant every <b>10 cm</b>.'}},
+  {cam:[0,0,300,225],kick:'Level 3 · Growing fat',h:'Cover the green shoulders',
+   html:'<p>About two months after sowing, the roots start to grow fat. On some carrots, the <b>root shoulder</b> (the top part, near the leaves) pokes out of the soil.</p><p>One news report says the part that pokes out turns green in the sun. So the farmer does <b>hilling</b>. He piles up soil to cover it.</p><p class="note">For grown-ups: Roots begin to swell 65 to 70 days after sprouting, and soil is hilled up to the shoulder. Source: '+BK+'. If the top is exposed to the sun, it turns green or black. This affects the texture but not food safety or nutrition. Source: '+XY+'.</p>',
+   task:'Draw from left to right to set the <b>height of the soil</b>. Cover the green shoulders, but don’t bury the leaves.',game:'hill',stamp:['hill','Hilling done'],
+   win:'All the green shoulders are covered! One news report says they only turn green when they poke out into the sun.',
+   why:['Can you eat a carrot with a green shoulder?','One news report says yes. It’s still nutritious, but the texture may not be as good.'],
+   q:{t:'Why do carrot shoulders turn green, according to the report?',o:['They poke out into the sun','They drink too much water','Bugs bite them'],a:0,hint:'What reaches the part above the soil?',
+      e:'Yes! <b>Sunlight</b> turns the shoulders green.'}},
+  {cam:[0,0,300,225],kick:'Level 4 · Rainy field',h:'Rewind to find out why',
+   html:'<p>Just before harvest, days of heavy rain are the biggest worry. Around Lantern Festival in 2025, it rained and rained on fields in and near Jiangjun. Some carrots split and some rotted.</p><p>You only see the damage when you pull them up. Which day did it start? The farmer says, “Let’s <b>rewind</b> the days and see.”</p><p class="note">For grown-ups: Constant rain in February 2025 split carrots and rotted roots in Jiali, Jiangjun and Xigang (PTS News, 2025-02-21). Big swings between dry and wet soil easily split roots. Source: '+BK+'. Roots sitting in rainwater rot (PTS News, 2020-01-02). The number of days and the weather are made up for the game.</p>',
+   task:'Drag the dot to <b>rewind</b>. Stop on the <b>first day</b> the carrot went bad, then tap “This day”.',game:'rewind',stamp:['rain','Cause found'],
+   win:'You found it! The Ministry of Agriculture’s guide says that when soil keeps changing between dry and wet, carrots can easily get a <b>split root</b>. If they sit in water, they rot.',
+   why:['Would no rain be better?','No. If roots lack water when they start to grow, they turn out thin and rough. In 2023, PTS reported that Jiangjun had a water shortage and then a cold spell, and the harvest was smaller too.'],
+   q:{t:'What was the weather like before the first carrot split?',o:['A little rain every day','Dry for days, then sudden heavy rain','Sunny all the time'],a:1,hint:'When you rewound the days, what color was the soil at first?',
+      e:'Yes! When it’s <b>dry for days and then rains hard</b>, roots split easily.'}},
+  {cam:[0,0,300,225],kick:'Level 5 · Harvest field',h:'Pull up a bunch',
+   html:'<p>One news report describes a harvest in Jiangjun. At dawn, thirty people are already in the field. First, a <b>tractor</b> loosens the soil with a big <b>soil-cutting blade</b>. Then people grab the leaves and pull up a whole bunch at once.</p><p>Next, some people cut off the leaves while others sort and pack. Straight carrots go into boxes. Forked and split ones are called <b>off-grade carrots</b> and go into sacks.</p><p class="note">For grown-ups: The four harvest teams (pulling, cutting leaves, sorting and boxing, sealing and carrying) and the uses of off-grade carrots. Source: '+XY+' (our only source). Pulling carrots by gripping the base of all the leaves. Source: '+BK+'. The game speeds up the cutting and sorting. The fields belong to farmers, so don’t go in without permission.</p>',
+   task:'Wait for the tractor to loosen the soil. Hold the leaves, <b>slide sideways</b> to grab a bunch, <b>then pull up</b>.',game:'pull',stamp:['pull','Harvest done'],
+   win:'Both rows are done! One news report says straight carrots are sold in boxes. Off-grade ones go to factories to be diced or juiced.',
+   why:['What happens to the leaves?','The report says leaves from full-grown carrots are tough. They’re left in the field and turned into the soil to feed it.'],
+   q:{t:'Where do forked and split carrots go?',o:['Into the sea','Back into the soil','To a factory, to be diced or juiced'],a:2,hint:'Look at what it said when you finished the game.',
+      e:'Yes! They go to a <b>factory</b> to be diced or juiced.'}},
+  {cam:[0,0,300,225],kick:'Level 6 · Cold store',h:'Open fast, close fast',
+   html:'<p>The Ministry of Agriculture’s guide says Tainan harvests the most carrots in March and April. The extra ones go into a <b>cold store</b>. From May on, they’re taken out and sold little by little.</p><p>News reports say a cold store is close to 0°C. Carrots keep well only if it stays cold. If the door is open too long, it warms up inside and the thermometer turns red.</p><p class="note">For grown-ups: Tainan harvests large amounts in March and April, and stored carrots supply the market from May. Source: '+BK+'. Professional cold stores stay steady at close to 0°C, while a home fridge that is opened and closed does not. Source: '+XY+'. This cold store and the number of boxes each month are made up for the game. It isn’t a real place.</p>',
+   task:'Tap the <b>door</b> to open it. Drag the boxes the truck needs onto it, then tap the door to <b>close it</b>.',game:'cold',stamp:['cold','Kept fresh'],
+   win:'All five months are delivered! The Ministry of Agriculture’s guide says well-stored carrots can keep for 4 to 6 months.',
+   why:['Can carrots keep for half a year in a fridge at home?','No. News reports say a home fridge isn’t cold enough and is opened too often. The guide says carrots keep for about one to two weeks in the fridge if you cut off the leaves and wrap them.'],
+   q:{t:'Why close the cold store door quickly?',o:['To keep it cold inside','Or the carrots will run away','Or the boxes will get heavier'],a:0,hint:'What happened to the temperature when the door was open?',
+      e:'Yes! Carrots keep well when it <b>stays cold</b> inside.'}},
+  {cam:[80,60,640,640],kick:'Mission complete',h:'Carrot fields in Jiangjun',
+   html:'<p>With the farmer, you loosened the soil, thinned the seedlings and did the <b>hilling</b>. You found out why carrots went bad, pulled them up by the bunch and put them in the <b>cold store</b>.</p><p>Next time you eat a carrot, think about how long it lived in the soil.</p><p class="note">The fields belong to farmers. Don’t go in or pull carrots without permission. Jiangjun Farmers’ Association has held carrot-pulling events before. Ask them first if there’s one this year.</p>',game:'end'}
+];
+
+/* ---------- 詞卡：點粗體字跳出小圖和一句解釋（共用核心看到 WORDS 就會做）。[解釋, 圖, 底色]：圖會自動縮放到圓的中間 ---------- */
+var W_SKY='#EAF1E4',W_SOIL='#E9D8BE',W_COLD='#DCEBF2';
+var WORDS={
+  'carrots':['The part we eat is the root, which grows under the ground. Chinese has another name for them too, which means “red radish”.',carrot(0,-20,70,24,{leaf:36}),W_SKY],
+  'Jiangjun District':['A district of Tainan, well known for growing carrots.','<rect x="-60" y="0" width="120" height="50" fill="'+FIELD+'"/>'+[-44,-22,0,22,44].map(function(x){return leaves(x,14,24)+leaves(x+6,40,26)}).join(''),W_SKY],
+  'hard clods':['Hard lumps of soil. When a carrot’s root hits one, it bends or forks.','<path d="M-34 10L-24 -20L4 -28L32 -12L36 14L10 28L-20 26Z" fill="'+SOIL2+'" stroke="#5E3E22" stroke-width="3" stroke-linejoin="round"/><path d="M-24 -20L-4 0L32 -12M-4 0L10 28" stroke="#5E3E22" stroke-width="2" fill="none"/>',W_SOIL],
+  'raised bed':['A long strip of soil piled up in a field, with vegetables growing on top. When it rains, the water runs off the sides.','<path d="M-60 40V20H-44L-30 -14H30L44 20H60V40Z" fill="'+SOIL+'" stroke="'+SOIL2+'" stroke-width="2"/>'+leaves(-14,-12,24)+leaves(14,-12,24),W_SKY],
+  'thinning':['Pulling out some seedlings when they’re too crowded, so the rest have room to grow.','<rect x="-60" y="20" width="120" height="24" fill="'+SOIL+'"/>'+leaves(-36,22,28)+leaves(36,22,28)+'<g transform="rotate(20 0 0)" opacity=".75">'+leaves(0,0,24)+'<path d="M0 0V14" stroke="'+ORG+'" stroke-width="3"/></g>',W_SKY],
+  'root shoulder':['The very top of a carrot, near the leaves. It looks like a shoulder.',carrot(0,-10,64,30,{leaf:32,green:.7}),W_SOIL],
+  'hilling':['Piling soil around the bottom of a plant to cover the parts that poke out.','<path d="M-60 44V20Q-20 -16 0 -16Q20 -16 60 20V44Z" fill="'+SOIL+'"/>'+leaves(0,-14,34)+'<path d="M40 -30L20 0" stroke="'+WOOD+'" stroke-width="4" stroke-linecap="round"/><path d="M20 0l-14 -2l6 12Z" fill="#8A8A92"/>',W_SKY],
+  'split root':['A carrot root that has cracked open. It happens easily when soil goes from very dry to very wet.',carrot(0,-20,70,30,{leaf:26,crack:1}),W_SOIL],
+  'tractor':['A vehicle that pulls tools in a field. It can pull blades that turn and loosen the soil.',tractor(0,20,1.4,14),W_SKY],
+  'soil-cutting blade':['A big blade fixed behind a tractor. It cuts forward through the soil and loosens it.','<rect x="-60" y="4" width="120" height="50" fill="'+SOIL2+'"/><rect x="-60" y="4" width="62" height="38" fill="#C2935E"/><g fill="#A87A4C"><circle cx="-48" cy="14" r="4"/><circle cx="-34" cy="28" r="4"/><circle cx="-50" cy="34" r="4"/><circle cx="-20" cy="14" r="4"/></g><path d="M34 -30H-4V14" stroke="#4A4A52" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M-12 12H6L32 40H12Z" fill="#D5DAE0" stroke="#4A4A52" stroke-width="3" stroke-linejoin="round"/><circle cx="42" cy="-18" r="23" fill="#3A3A40"/><circle cx="42" cy="-18" r="10" fill="#E8C040"/>',W_SKY],
+  'off-grade carrots':['Carrots that are forked, split, too big or too small. They don’t look pretty, but they can be diced or juiced.',carrot(-26,-26,60,20,{fork:22,leaf:0})+carrot(26,-20,50,24,{crack:1}),W_SKY],
+  'cold store':['A very big fridge that holds many boxes of carrots. News reports say it’s close to 0°C inside.','<rect x="-46" y="-36" width="92" height="76" rx="4" fill="#F4FAFC" stroke="#7A9AAC" stroke-width="4"/>'+crate(-20,34,30,26)+crate(18,34,30,26)+crate(-2,8,30,26),W_COLD]
+};
+
+/* ---------- 去現場看看：每一關的地點（Google 地圖搜尋） ---------- */
+var MAPS={"0":[["Jiangjun Farmers’ Association","Jiangjun District Farmers’ Association, Tainan"]]};
+
+/* ---------- 這個遊戲自己用的小工具 ---------- */
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+// 一直跑的動畫（換關時會自動停）
+function anim(fn){var raf=0,last=0,on=true;function step(now){if(!on)return;var dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(fn(dt)===false){on=false;return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step);var off=function(){on=false;cancelAnimationFrame(raf)};loops.push(off);return off}
+function wait(fn,ms){var t=setTimeout(fn,ms);loops.push(function(){clearTimeout(t)})}
+function bigText(x,y,s,t,c,bg){return '<text x="'+f1(x)+'" y="'+f1(y)+'" font-size="'+s+'" font-weight="700" fill="'+(c||'#4A3A30')+'" text-anchor="middle"'+(bg?' stroke="'+bg+'" stroke-width="4" paint-order="stroke"':'')+'>'+t+'</text>'}
+// 進度線和訊息
+function uiBar(area){area.insertAdjacentHTML('beforeend','<div class="bar"><b></b></div>');return area.querySelector('.bar b')}
+function uiMsg(area){var m=document.createElement('p');m.hidden=true;area.appendChild(m);return m}
+
+/* ---------- 這個遊戲的設定（共用核心會讀） ---------- */
+var LEARN='';  // 延伸閱讀頁
+var KEY='tainan-carrot';
+var NOTE='For grown-ups: Carrot fields belong to farmers. Don’t go in without permission. Jiangjun District Farmers’ Association held carrot-pulling events in 2022 and 2025. Ask them before you set out whether there’s one this year. The pin on the map is near the association and doesn’t show where the fields are.<br>Sources: Ministry of Agriculture’s carrot guide (2024, edited by the Taichung District Agricultural Research and Extension Station: soil and beds, thinning, hilling, water, harvest time, storage). News&Market’s carrot report, March 2023 (causes of misshapen and green-shouldered carrots, harvest teams in Jiangjun, off-grade carrots, cold stores). Harvest magazine, vol. 58, no. 24 (2008, Taiwan Agricultural Research Institute: roots fork in hard soil). PTS News 2020, 2023, 2025 (sowing and harvest months in Jiangjun, rain damage, water shortage). Liberty Times 2022, Light Travel 2025 (carrot-pulling events). The hanging carrots, the ruler, the rewound days, the cold store and the monthly boxes are all simplified for the game. The picture map is not to scale.';
+
+
+var GAMES={
+  start:function(area){
+    var b=el('<button class="big" type="button">Go</button>').firstChild;fastClick(b);b.addEventListener('click',function(){go(1)});area.appendChild(b);area.insertAdjacentHTML('beforeend',LV[0].after)},
+
+  /* 第 1 關：看carrots在第幾格分岔，往下對到土裡同一格，點那一格敲碎hard clods（4 個） */
+  clod:function(area,i,l){
+    var X=[76,132,188,244],A=[2,3,1,2],GH=26,CY=4,SY=98,ok=[0,0,0,0],miss=[0,0,0,0],flash=-1,bad=null,done=false,n=0,tries=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="overflow:visible;background:#EAF1E4"><rect x="-400" y="-200" width="1200" height="298" fill="#EAF1E4"/>'+
+      '<rect x="-400" y="'+SY+'" width="1200" height="500" fill="'+SOIL+'"/><path d="M-400 '+SY+'H800" stroke="'+SOIL2+'" stroke-width="3"/>'+
+      '<path d="M50 -22H270" stroke="'+WOOD+'" stroke-width="5" stroke-linecap="round"/><g id="gd"></g><g id="so"></g><g id="ca"></g></svg>';
+    var svg=setScene(s,1100).querySelector('svg'),gd=svg.querySelector('#gd'),so=svg.querySelector('#so'),ca=svg.querySelector('#ca'),bar=uiBar(area),msg=uiMsg(area);
+    var g='';[1,2,3].forEach(function(k){var a=CY+(k-1)*GH,b=SY+(k-1)*GH+4;
+      g+='<rect x="50" y="'+a+'" width="220" height="'+GH+'" fill="'+(k%2?'#D9E6CE':'#EAF1E4')+'"/><rect x="50" y="'+b+'" width="220" height="'+GH+'" fill="'+(k%2?'#B98A58':'#A87A4C')+'"/>';
+      g+=bigText(34,a+19,17,k,'#6C2024','#EAF1E4')+bigText(34,b+19,17,k,'#fff',SOIL2)});gd.innerHTML=g;
+    function draw(){var c='',q='';
+      X.forEach(function(x,k){c+='<path d="M'+x+' -22V-8" stroke="#8A7A5A" stroke-width="1.6"/>'+carrot(x,CY,3*GH-2,19,{leaf:20,fork:done?0:(A[k]-1)*GH+4});
+        [1,2,3].forEach(function(r){var y=SY+4+(r-.5)*GH;if(ok[k]&&r===A[k])q+='<g fill="#E0B888"><circle cx="'+(x-9)+'" cy="'+(y+3)+'" r="2.6"/><circle cx="'+(x-2)+'" cy="'+(y-4)+'" r="2.2"/><circle cx="'+(x+5)+'" cy="'+(y+4)+'" r="2.8"/><circle cx="'+(x+11)+'" cy="'+(y-3)+'" r="2"/></g>';
+          else if(!done)q+='<circle cx="'+x+'" cy="'+y+'" r="11" fill="#fff" fill-opacity="'+(ok[k]?0:.16)+'" stroke="#fff" stroke-opacity="'+(ok[k]?0:.75)+'" stroke-width="1.4" stroke-dasharray="3 3"/>'});
+        if(flash===k&&!done)c+='<circle cx="'+x+'" cy="'+(CY+(A[k]-1)*GH+7)+'" r="15" fill="none" stroke="#DB2E27" stroke-width="3.4">'+(reduce?'':'<animate attributeName="opacity" values="1;.15;1;.15;1" dur="1.4s"/><animate attributeName="r" values="19;15;19;15" dur="1.4s"/>')+'</circle>';
+        if(bad&&bad[0]===k)q+='<path d="M'+(x-6)+' '+(SY+4+(bad[1]-.5)*GH-6)+'l12 12m0 -12l-12 12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'});
+      so.innerHTML=q;ca.innerHTML=c;bar.style.width=(done?100:n/4*95)+'%'}
+    draw();
+    function hit(k,r){if(ok[k])return;
+      if(r!==A[k]){bad=[k,r];miss[k]++;
+        if(miss[k]>=2){flash=k;say(msg,'Loose soil again. Look at the <b>red circle</b> above. At which number does this carrot split in two? Tap the same number in the soil.',1)}
+        else say(msg,'The soil is loose here. Look at the carrot above. At <b>which number</b> does it split in two?',1);draw();return}
+      bad=null;flash=-1;ok[k]=1;n++;
+      // 敲到了：先看到hard clods，再碎掉
+      var y=SY+4+(r-.5)*GH;draw();so.insertAdjacentHTML('beforeend','<path class="ck" d="M'+(X[k]-13)+' '+(y+3)+'l4 -11l10 -3l11 6l2 9l-10 7l-12 -1Z" fill="#6A4526" stroke="#4A2E16" stroke-width="1.6" stroke-linejoin="round"/>');wait(draw,reduce?200:520);
+      if(n>=4){wait(function(){done=true;draw();lvDone(area,i,l,msg,'All four hard clods are smashed! Plant again, and all the carrots grow straight.')},reduce?250:650);return}
+      say(msg,'You found one of the <b>hard clods</b>! Smash it! Left to find: '+(4-n)+'.')}
+    svg.style.touchAction='manipulation';
+    svg.addEventListener('pointerup',function(e){if(done||n>=4)return;var p=toSvg(svg,e);tries++;
+      if(p.y<SY-2){say(msg,'The carrots are just for <b>looking</b>. The clods are in the soil below. Tap a square in the soil.',1);return}
+      var k=0,bd=1e9;X.forEach(function(x,j){var d=Math.abs(p.x-x);if(d<bd){bd=d;k=j}});if(bd>28)return;
+      hit(k,clamp(Math.floor((p.y-SY-4)/GH)+1,1,3))});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Four forked carrots above the soil. Press Enter to smash the next hard clod.');
+    svg.addEventListener('keydown',function(e){if(done||n>=4)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var k=ok.indexOf(0);if(k>=0)hit(k,A[k])}});
+    later(function(){if(!tries)say(msg,'Look at the first carrot. It splits in two at <b>number 2</b>. Tap number 2 in the soil below it.')},8000);
+  },
+
+  /* 第 2 關：拖一把有 4 個缺口（每隔 10 cm）的木尺，找到每個缺口都剛好有一棵小苗的位置（3 排） */
+  comb:function(area,i,l){
+    var GAP=56,TOL=8,ROWS=[{o:90,s:[53,68,79,90,105,120,131,146,202,216,229,243,258,270,281]},{o:60,s:[60,76,90,103,116,132,146,160,172,217,228,239,254,290]},{o:102,s:[102,116,129,140,158,172,183,195,214,232,245,256,270,289]}],
+        n=0,o=74,hold=null,kept=null,busy=false,done=false,tries=0,chk=null;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="overflow:visible;background:#DDECEE"><rect x="-400" y="-200" width="1200" height="400" fill="#DDECEE"/>'+
+      '<rect x="-400" y="118" width="1200" height="500" fill="'+SOIL+'"/><path d="M-400 118H800" stroke="'+SOIL2+'" stroke-width="3"/><g id="sd"></g><g id="rl"></g></svg>';
+    var svg=setScene(s,1100).querySelector('svg'),sd=svg.querySelector('#sd'),rl=svg.querySelector('#rl'),bar=uiBar(area),msg=uiMsg(area);
+    function near(x){return ROWS[n].s.some(function(v){return Math.abs(v-x)<=TOL})}
+    function draw(){var g='',R=ROWS[n];
+      R.s.forEach(function(x){var keep=!kept||kept.indexOf(x)>=0;if(keep)g+=(kept?leaves(x,118,46):sprout(x,118))+(kept?carrot(x,120,44,15,{}):'<path d="M'+x+' 118V130" stroke="'+ORG+'" stroke-width="2.6" stroke-linecap="round"/>');
+        else g+='<path d="M'+(x-5)+' 116h10" stroke="'+SOIL2+'" stroke-width="3" stroke-linecap="round"/>'});
+      g+=bigText(160,40,18,'Row '+(n+1),'#6C2024','#DDECEE');sd.innerHTML=g;
+      if(kept){rl.innerHTML='';[0,1,2].forEach(function(k){var a=R.o+k*GAP;rl.innerHTML+=bigText(a+GAP/2,178,13,'10 cm','#fff',SOIL2)})}
+      else{var a=o-26,b=o+3*GAP+26,d='M'+f1(a)+' 158V136';[0,1,2,3].forEach(function(k){var x=o+k*GAP;d+='H'+f1(x-10)+'V147H'+f1(x+10)+'V136'});d+='H'+f1(b)+'V158Z';
+        var h='<path d="'+d+'" fill="#EBCB8E" stroke="'+WOOD+'" stroke-width="1.8" stroke-linejoin="round"/>';
+        [0,1,2,3].forEach(function(k){var x=o+k*GAP;h+='<path d="M'+f1(x-9)+' 134V84M'+f1(x+9)+' 134V84" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 4"/>';
+          if(chk)h+=chk[k]?'<path d="M'+f1(x-6)+' 72l4 5l8 -10" stroke="#3F6B2E" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M'+f1(x-5)+' 67l10 10m0 -10l-10 10" stroke="#DB2E27" stroke-width="3.4" stroke-linecap="round"/>'});
+        h+='<path d="M'+f1(o+1.5*GAP-14)+' 152h28m-24 -4l-4 4l4 4m20 -8l4 4l-4 4" stroke="'+WOOD+'" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';rl.innerHTML=h}
+      bar.style.width=(done?100:(n+(kept?1:0))/3*95)+'%'}
+    draw();
+    function check(){var R=ROWS[n];chk=[0,1,2,3].map(function(k){return near(o+k*GAP)});var c=chk.filter(Boolean).length;
+      if(c<4){draw();say(msg,'Notches with <b>no seedling</b>: '+(4-c)+'. Drag the ruler a little to the left or right.',1);return}
+      busy=true;o=R.o;draw();say(msg,'Every notch has a seedling! These four stay. The others come out.');
+      wait(function(){kept=[0,1,2,3].map(function(k){return R.o+k*GAP});draw();
+        wait(function(){if(n>=2){done=true;draw();lvDone(area,i,l,msg,'Row 3 is done too!');return}
+          n++;kept=null;chk=null;o=n===1?98:70;busy=false;draw();say(msg,'Now for row '+(n+1)+'. The seedlings are in different places, so line up the ruler again.')},reduce?900:1700)},reduce?300:800)}
+    drag(svg,function(t,p){if(done||busy)return;
+      if(t==='down'){tries++;if(p.y<60){say(msg,'Hold the <b>ruler</b> below and drag it left or right.',1);return}hold=p.x-o;chk=null;draw();return}
+      if(t==='move'&&hold!==null){o=clamp(p.x-hold,42,112);draw();return}
+      if(t==='up'&&hold!==null){hold=null;check()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','A row of seedlings and a wooden ruler with four notches. Use the left and right keys to move it and Enter to check.');
+    svg.addEventListener('keydown',function(e){if(done||busy)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();chk=null;o=clamp(o+(e.key==='ArrowLeft'?-3:3),42,112);draw()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();check()}});
+    later(function(){if(!tries)say(msg,'Hold the ruler and drag it slowly to the <b>right</b>. Is there a seedling between the white dotted lines?')},8000);
+  },
+
+  /* 第 3 關：用手指畫出土的高度，高高低低，蓋住每個露出來的肩膀，又不能埋住葉子（2 排，每排 5 根；畫錯的那一段再畫就好） */
+  hill:function(area,i,l){
+    var X=[58,109,160,211,262],T=[[112,90,116,94,108],[92,114,98,88,112]],BASE=128,n=0,g=[],touched=[],last=null,res=null,busy=false,done=false,tries=0,pen=null;
+    function reset(){g=[];touched=[];for(var x=0;x<=320;x+=2){g.push(BASE);touched.push(0)}res=null}
+    reset();
+    var s='<svg class="mini" viewBox="0 0 320 190" style="overflow:visible;background:#DDECEE"><rect x="-400" y="-200" width="1200" height="400" fill="#DDECEE"/>'+
+      '<rect x="-400" y="150" width="1200" height="500" fill="'+SOIL+'"/><circle cx="160" cy="2" r="17" fill="#F6C544"/><path d="M160 -24V-32M160 28V36M134 2H126M186 2H194M142 -16L136 -22M178 -16L184 -22M142 20L136 26M178 20L184 26" stroke="#F6C544" stroke-width="3.4" stroke-linecap="round"/><g id="a"></g></svg>';
+    var svg=setScene(s,1100).querySelector('svg'),a=svg.querySelector('#a'),bar=uiBar(area),msg=uiMsg(area);
+    function rng(x,f){var m=null;for(var k=Math.ceil((x-10)/2);k<=(x+10)/2;k++)m=m===null?g[k]:f(m,g[k]);return m}
+    function state(k){var x=X[k],t=T[n][k];if(rng(x,Math.max)>t+2)return -1;if(rng(x,Math.min)<t-23)return 1;return 0}
+    function poly(){var d='M-400 400V'+BASE+'H0';g.forEach(function(y,k){d+='L'+k*2+' '+f1(y)});return d+'L320 '+BASE+'H800V400Z'}
+    function draw(){var h='<path d="'+poly()+'" fill="'+SOIL+'"/>';
+      X.forEach(function(x,k){var t=T[n][k],ex=state(k)<0;h+=carrot(x,t,62+Math.max(0,104-t)*.8,25,{leaf:38,green:ex?.85:0,gh:Math.max(8,Math.min(BASE,rng(x,Math.max))-t)})});
+      h+='<path d="'+poly()+'" fill="'+SOIL+'" opacity=".38"/>';var d='';g.forEach(function(y,k){d+=(k?'L':'M')+k*2+' '+f1(y)});h+='<path d="'+d+'" stroke="'+SOIL2+'" stroke-width="3.4" fill="none" stroke-linejoin="round"/>';
+      if(res)res.forEach(function(r,k){var x=X[k];if(r===null)return;h+=r===0?'<path d="M'+(x-7)+' 194l5 6l10 -12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M'+(x-6)+' 188l12 12m0 -12l-12 12" stroke="#FFE3BE" stroke-width="4" stroke-linecap="round"/>'});
+      if(pen)h+='<g transform="translate('+f1(pen.x)+' '+f1(pen.y)+')"><path d="M4 -4L22 -34" stroke="'+WOOD+'" stroke-width="4" stroke-linecap="round"/><path d="M6 -8L-10 -3L-2 6Z" fill="#7A7A84" stroke="#4A4A52" stroke-width="1"/></g>';
+      a.innerHTML=h;bar.style.width=(done?100:(n+(res?res.filter(function(r){return r===0}).length/5:0))/2*95)+'%'}
+    draw();
+    function put(p){var x=clamp(p.x,0,320),y=clamp(p.y-20,58,BASE);if(!last)last={x:x,y:y};
+      var x0=Math.min(last.x,x),x1=Math.max(last.x,x);for(var k=Math.ceil(x0/2);k<=x1/2;k++){var t=x1===x0?1:(k*2-last.x)/(x-last.x);g[k]=last.y+(y-last.y)*t;touched[k]=1}
+      last={x:x,y:y};pen={x:x,y:y}}
+    function judge(){res=X.map(function(x,k){return touched[x>>1]?state(k):null});var un=res.indexOf(null),lo=res.indexOf(-1),hi=res.indexOf(1);draw();
+      if(un>=0&&lo<0&&hi<0){say(msg,'Some carrots aren’t covered yet. Keep drawing from there, all the way to the right.');return}
+      if(lo>=0){say(msg,'Carrot '+(lo+1)+' still has its shoulder <b>poking out</b>. Draw the soil a little higher there.',1);return}
+      if(hi>=0){say(msg,'Carrot '+(hi+1)+' has too much soil, and its <b>leaves are buried</b>. Draw lower there, just enough to cover the shoulder.',1);return}
+      busy=true;if(n>=1){done=true;draw();lvDone(area,i,l,msg,'Row 2 is covered too!');return}
+      say(msg,'Row 1 is all covered! The leaves can still get sunlight.');wait(function(){n++;reset();busy=false;draw();say(msg,'Now for row 2. The heights are different this time.')},reduce?900:1800)}
+    drag(svg,function(t,p){if(done||busy)return;
+      if(t==='down'){tries++;last=null;res=null;put(p);draw();return}
+      if(t==='move'&&pen){put(p);draw();return}
+      if(t==='up'&&pen){pen=null;last=null;judge()}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Five carrots with shoulders poking out. Press Enter to pile up the soil.');
+    svg.addEventListener('keydown',function(e){if(done||busy)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();for(var k=0;k<g.length;k++){var b=0;X.forEach(function(x,j){if(Math.abs(x-k*2)<Math.abs(X[b]-k*2))b=j});g[k]=T[n][b]-8;touched[k]=1}judge()}});
+    later(function(){if(!tries)say(msg,'Put your finger on the soil at the far left and draw to the right. Go <b>higher</b> at each green shoulder, then lower again.')},8000);
+  },
+
+  /* 第 4 關：左右拖時間軸倒帶，找出第一天裂開、第一天爛掉的那一天，再按「就是這天」（2 根） */
+  rewind:function(area,i,l){
+    var N=14,X0=62,X1=258,C=[{D:9,w:'sssssssrrrssss',nm:'Split carrot',q:'a crack'},{D:8,w:'sssrrrrrrccccc',nm:'Rotten carrot',q:'a rotten spot'}],n=0,d=N,hold=false,busy=false,done=false,tries=0;
+    var s='<svg class="mini" viewBox="0 0 320 190" style="overflow:visible;background:#DDECEE"><g id="a"></g><rect x="-400" y="150" width="1200" height="500" fill="#5E4630"/><g id="b"></g></svg>';
+    var svg=setScene(s,1100).querySelector('svg'),a=svg.querySelector('#a'),bg=svg.querySelector('#b');
+    var btn=el('<button class="big" type="button">This<br>day</button>').firstChild;fastClick(btn);
+    var bar=uiBar(area),msg=uiMsg(area);area.appendChild(btn);later(function(){into(btn)},1200);
+    function wet(c,x){var m=.55;for(var k=0;k<x;k++){var w=C[c].w[k];m=w==='r'?Math.min(1,m+.45):w==='s'?Math.max(0,m-.09):Math.max(.6,m-.03)}return m}
+    function mix(p,q,t){return 'rgb('+p.map(function(v,k){return Math.round(v+(q[k]-v)*t)}).join(',')+')'}
+    function draw(){var c=C[n],w=c.w[d-1],m=wet(n,d),sky=w==='s'?'#DDECEE':w==='r'?'#AEBBC6':'#CBD5DA',so=mix([216,180,132],[110,76,46],m),dm=d>=c.D?Math.min(1,.38+(d-c.D)*.16):0,h='';
+      h+='<rect x="-400" y="-200" width="1200" height="400" fill="'+sky+'"/>';
+      if(w==='s')h+='<circle cx="236" cy="22" r="15" fill="#F6C544"/><path d="M236 -2V-9M236 46V53M212 22H205M260 22H267M219 5L214 0M253 5L258 0M219 39L214 44M253 39L258 44" stroke="#F6C544" stroke-width="3" stroke-linecap="round"/>';
+      else{h+='<path d="M212 36A12 12 0 0 1 214 13A16 16 0 0 1 244 10A12 12 0 0 1 258 36Z" fill="'+(w==='r'?'#6E7C8A':'#F6F8F8')+'"/>';
+        if(w==='r')for(var k=0;k<30;k++){var x=(k*41)%330-4,y=(k*29)%96-6;h+='<path d="M'+x+' '+y+'l-4 12" stroke="#5E7E9E" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>'}}
+      h+='<rect x="-400" y="84" width="1200" height="300" fill="'+so+'"/>';
+      if(m<.18)h+='<path d="M60 84l6 12l-4 10M108 84l-5 10l6 12M212 84l5 12l-5 9M262 84l-6 11l5 9" stroke="#9A7448" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+      if(n===1&&m>.92)h+='<rect x="-400" y="76" width="1200" height="9" fill="#7FA6BE" opacity=".85"/>';
+      h+=carrot(160,82,60,38,n?{leaf:44,rot:Math.max(dm?.5:0,dm)}:{leaf:44,crack:dm});
+      h+=bigText(84,34,20,'Day '+d,'#6C2024',sky)+bigText(84,54,14,w==='s'?'Sunny':w==='r'?'Heavy rain':'Cloudy','#4A3A30',sky);
+      a.innerHTML=h;
+      var g='<path d="M'+X0+' 168H'+X1+'" stroke="#F3E3C4" stroke-width="4" stroke-linecap="round"/>';for(var k=1;k<=N;k++){var x=X0+(X1-X0)*(k-1)/(N-1);g+='<circle cx="'+f1(x)+'" cy="168" r="3" fill="#F3E3C4"/>'}
+      var hx=X0+(X1-X0)*(d-1)/(N-1);g+='<circle cx="'+f1(hx)+'" cy="168" r="13" fill="#DB2E27" stroke="#fff" stroke-width="3"/><path d="M'+f1(hx-3)+' 163l-5 5l5 5M'+f1(hx+3)+' 163l5 5l-5 5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+      bg.innerHTML=g;bar.style.width=(done?100:(n+(busy?1:0))/2*95)+'%'}
+    draw();
+    function setD(v){d=clamp(Math.round(v),1,N);draw()}
+    function judge(){if(busy||done)return;tries++;var c=C[n];
+      if(d<c.D){say(msg,'On day '+d+' the carrot is still <b>fine</b>. Look at later days.',1);into(btn);return}
+      if(d>c.D){say(msg,'On day '+d+' the carrot is already bad, but the <b>day before</b> also shows '+c.q+'. Rewind a bit more.',1);into(btn);return}
+      busy=true;draw();
+      if(n===0){say(msg,'That’s it! The crack starts on day 9. It was dry for days and the ground cracked. Then it suddenly poured.');into(btn);wait(function(){n=1;d=N;busy=false;draw();say(msg,'Carrot 2 is <b>rotten</b>. Rewind again to see which day it started.')},reduce?1500:3000)}
+      else{done=true;draw();btn.disabled=true;btn.style.display='none';lvDone(area,i,l,msg,'That’s it! The rot starts on day 8. The rain kept falling, the field filled with water and the carrot sat in it.')}}
+    btn.addEventListener('click',judge);
+    drag(svg,function(t,p){if(done||busy)return;var v=1+(p.x-X0)/(X1-X0)*(N-1);
+      if(t==='down'){tries++;hold=true;setD(v);return}if(t==='move'&&hold){setD(v);return}if(t==='up')hold=false});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','A timeline of fourteen days. Use the left and right keys to rewind, then press “This day”.');
+    svg.addEventListener('keydown',function(e){if(done||busy)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setD(d+(e.key==='ArrowLeft'?-1:1))}});
+    later(function(){if(!tries)say(msg,'Hold the red dot and drag it slowly to the <b>left</b>. Watch the crack get smaller.')},8000);
+  },
+
+  /* 第 5 關：tractor先刨鬆土；按住葉子橫著滑抓一把（2–4 棵），不放開再往上拔。拔起來的自動切葉、分成箱子和麻袋（2 排，每排 9 棵） */
+  pull:function(area,i,l){
+    var GY=122,X=[40,70,100,130,160,190,220,250,280].map(function(x){return x}),ODD=[[2,5],[1,7]],n=0,P=[],tx=0,hold=null,fly=[],box=0,bag=0,busy=false,done=false,tries=0,dirty=true,stuck=null;
+    function row(){P=X.map(function(x,k){return {x:x,on:1,odd:ODD[n].indexOf(k)<0?0:(k%2?1:2)}});tx=-10}
+    row();
+    var s='<svg class="mini" viewBox="0 0 320 190" style="overflow:visible;background:#F6E7D2"><rect x="-400" y="-200" width="1200" height="400" fill="#F6E7D2"/><rect x="-400" y="'+GY+'" width="1200" height="500" fill="'+SOIL2+'"/>'+
+      '<g id="a"></g><g id="f"></g></svg>';
+    var svg=setScene(s,1100).querySelector('svg'),a=svg.querySelector('#a'),fg=svg.querySelector('#f'),bar=uiBar(area),msg=uiMsg(area);
+    function draw(){var h='',cut=clamp(tx-34,-400,800);
+      // 後面一排的田埂和tractor（不會壓到前面的carrots）
+      h+='<rect x="-400" y="'+(GY-20)+'" width="1200" height="24" fill="#C9A878"/>';if(tx<380)h+=tractor(tx,GY-18,1.3,0)+'<path d="M'+f1(tx-30)+' '+(GY-34)+'H'+f1(tx-52)+'V'+GY+'" stroke="#5A5A62" stroke-width="6" fill="none" stroke-linejoin="round"/>';
+      h+=crate(88,30,54,34)+sack(232,32,.95)+bigText(88,48,14,'Straight '+box,'#4A3A30','#F6E7D2')+bigText(232,48,14,'Off-grade '+bag,'#4A3A30','#F6E7D2');
+      // 刨鬆的土
+      h+='<rect x="-400" y="'+GY+'" width="'+f1(Math.max(0,cut+400))+'" height="54" fill="#C2935E"/>';for(var x=-60;x<cut-4;x+=13)h+='<circle cx="'+x+'" cy="'+(GY+8+(Math.abs(x)*7)%40)+'" r="3" fill="#A87A4C"/><path d="M'+(x-5)+' '+GY+'q5 -6 10 0Z" fill="#C2935E"/>';
+      if(tx<380)h+='<path d="M'+f1(tx-52)+' '+GY+'V'+(GY+46)+'" stroke="#4A4A52" stroke-width="5" opacity=".3"/><path d="M'+f1(tx-58)+' '+(GY+45)+'H'+f1(tx-30)+'L'+f1(tx-20)+' '+(GY+54)+'H'+f1(tx-58)+'Z" fill="#D5DAE0" stroke="#4A4A52" stroke-width="2" stroke-linejoin="round"/>';
+      P.forEach(function(p,k){if(!p.on)return;var g=hold&&hold.s.indexOf(k)>=0,cx=p.x,cy=GY+3,up=0;
+        if(g){up=clamp((hold.y0-hold.y)*.25,0,8);h+='<g transform="rotate('+f1(clamp((hold.x-cx)*.35,-26,26))+' '+cx+' '+(cy-up)+')">'+carrot(cx,cy-up,34,13,{leaf:40,plain:1})+'</g><circle cx="'+cx+'" cy="'+(cy-up-14)+'" r="13" fill="none" stroke="#DB2E27" stroke-width="2" stroke-dasharray="4 3"/>'}
+        else{var sk=stuck&&stuck.s.indexOf(k)>=0&&!reduce?Math.sin(stuck.t*42)*2.6:0;h+=carrot(cx+sk,cy,34,13,{leaf:40,plain:1})}});
+      if(stuck){var bx=clamp(stuck.x,70,250);h+='<rect x="'+f1(bx-36)+'" y="60" width="72" height="26" rx="13" fill="#fff" stroke="#DB2E27" stroke-width="2"/>'+bigText(bx,78,15,'Too hard','#DB2E27')}
+      h+='<rect x="-400" y="'+(GY+5)+'" width="1200" height="30" fill="'+SOIL2+'" opacity="0"/>';
+      a.innerHTML=h;bar.style.width=(done?100:(box+bag)/18*95)+'%'}
+    function drawFly(){var h='';fly.forEach(function(f){if(f.t<0||f.t>=1)return;var t=f.t,tx2=f.odd?232:88,ty=4,x,y,lf;
+        if(t<.35){x=f.x;y=GY-52*t/.35;lf=30}else if(t<.55){x=f.x;y=GY-52;lf=0}else{var q=(t-.55)/.45;x=f.x+(tx2-f.x)*q;y=GY-52+(ty-GY+52)*q;lf=0}
+        h+=carrot(x,y,38,14,{leaf:lf,plain:1,fork:f.odd===2?14:0,crack:f.odd===1?1:0});
+        if(t>=.35&&t<.95)h+=leaves(f.x,GY-54+Math.min(1,(t-.35)/.4)*52,26)});fg.innerHTML=h}
+    draw();
+    anim(function(dt){if(done)return false;
+      if(tx<390){tx+=dt*46;dirty=true}
+      if(stuck){stuck.t-=dt;if(stuck.t<=0)stuck=null;dirty=true}
+      if(fly.length){fly.forEach(function(f){f.t+=dt/(reduce?.5:1.5)});fly=fly.filter(function(f){if(f.t<1)return true;if(f.odd)bag++;else box++;dirty=true;return false});drawFly();
+        if(!fly.length&&!P.some(function(p){return p.on})&&!busy){busy=true;
+          if(n>=1){done=true;draw();lvDone(area,i,l,msg,'All pulled up! Straight: '+box+'. Off-grade: '+bag+'.');return false}
+          say(msg,'Row 1 is done! Now for row 2. Wait for the tractor to pass, then pull.');n=1;row();busy=false;dirty=true}}
+      if(dirty){draw();dirty=false}});
+    function find(x){var k=-1,bd=17;P.forEach(function(p,j){if(p.on&&Math.abs(p.x-x)<bd){bd=Math.abs(p.x-x);k=j}});return k}
+    function lone(k){return !(P[k-1]&&P[k-1].on)&&!(P[k+1]&&P[k+1].on)}
+    function add(x){var k=find(x);if(k<0||hold.s.indexOf(k)>=0)return;
+      if(hold.s.length&&!hold.s.some(function(j){return Math.abs(j-k)===1}))return;
+      if(hold.s.length>=4){if(!hold.full){hold.full=1;say(msg,'You can grab 4 at most. Now <b>pull up</b>!')}return}hold.s.push(k)}
+    function lift(){var s=hold.s;hold=null;dirty=true;
+      if(s.length===1&&!lone(s[0])){say(msg,'You only grabbed one. First <b>slide sideways</b> across the leaves next to it. Grab a bunch (2 to 4), then pull up.',1);return}
+      var hard=s.some(function(k){return P[k].x+8>tx-34});
+      if(hard){stuck={s:s,x:s.reduce(function(a,k){return a+P[k].x},0)/s.length,t:1.6};say(msg,'The soil is still hard. They won’t come out. Wait for the <b>tractor</b> to pass and loosen the soil, then pull.',1);return}
+      s.forEach(function(k,j){P[k].on=0;fly.push({x:P[k].x,odd:P[k].odd,t:-j*.12})});
+      say(msg,(s.length>1?'You pulled up '+s.length+' carrots at once! ':'You pulled up 1 carrot! ')+(s.some(function(k){return P[k].odd})?'Forked and split ones go into the sack.':'Cut off the leaves and pack them in the box.'))}
+    drag(svg,function(t,p){if(done||busy)return;
+      if(t==='down'){tries++;if(p.y<70||p.y>172||find(p.x)<0){say(msg,'Put your finger on the carrot’s <b>leaves</b>.',1);return}hold={x:p.x,y:p.y,y0:p.y,s:[]};add(p.x);dirty=true;return}
+      if(t==='move'&&hold){var x0=hold.x;
+        if(hold.y0-p.y<24)for(var q=1;q<=6;q++)add(x0+(p.x-x0)*q/6);
+        hold.x=p.x;hold.y=p.y;hold.y0=Math.max(hold.y0,p.y);dirty=true;if(hold.y0-p.y>32)lift();return}
+      if(t==='up'&&hold){var c=hold.s.length;hold=null;dirty=true;say(msg,c>1?'You’ve grabbed '+c+' carrots. <b>Don’t let go</b>. Pull straight up.':'First slide sideways to grab a bunch of leaves, then pull up.')}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','A row of carrots. Press Enter to pull up a bunch.');
+    svg.addEventListener('keydown',function(e){if(done||busy)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();var s=[];P.forEach(function(p,k){if(p.on&&s.length<3&&(!s.length||k-s[s.length-1]===1))s.push(k)});if(s.length){hold={x:P[s[0]].x,y:0,y0:0,s:s};lift()}}});
+    later(function(){if(!tries)say(msg,'Hold the leaves at the far left. Slide <b>right</b> across two or three carrots, then pull <b>up</b>.')},8000);
+  },
+
+  /* 第 6 關：點門打開，溫度一直升；把貨車要的箱數拖上車，再Tap to close起來。May到September；開太久門會自己關，等冷了再開 */
+  cold:function(area,i,l){
+    var ND=[1,2,3,2,3],MN=['May','June','July','August','September'],n=0,B=[],load=0,open=false,T=0,lock=false,hold=null,busy=false,done=false,tries=0,dirty=true,DR={x:196,y:100};
+    for(var r=0;r<3;r++)for(var c=0;c<4;c++)B.push({x:62+c*32,y:150-r*27,on:1});
+    var s='<svg class="mini" viewBox="0 0 320 190" style="overflow:visible;background:#F6E7D2"><rect x="-400" y="-200" width="1200" height="400" fill="#F6E7D2"/><rect x="-400" y="152" width="1200" height="500" fill="#CFC4B0"/><path d="M-400 152H800" stroke="#A89A82" stroke-width="2"/><g id="a"></g></svg>';
+    var svg=setScene(s,1100).querySelector('svg'),a=svg.querySelector('#a'),bar=uiBar(area),msg=uiMsg(area);
+    function col(){return T>.75?'#DB2E27':T>.45?'#F0A030':'#3A8AC0'}
+    function draw(){var h='',tr=busy&&!done?340:252;
+      h+='<rect x="38" y="50" width="152" height="102" fill="'+(T>.75?'#F6DAC8':T>.45?'#EFE9DC':'#D6EAF4')+'" stroke="#6E8EA0" stroke-width="5"/><path d="M28 50L114 26L200 50Z" fill="#6E8EA0"/>'+bigText(114,46,13,'cold store','#fff');
+      B.forEach(function(b,k){if(b.on&&!(hold&&hold.k===k))h+=crate(b.x,b.y,29,26)});
+      if(lock)h+='<rect x="72" y="76" width="84" height="30" rx="15" fill="#fff" stroke="#DB2E27" stroke-width="2"/>'+bigText(114,97,17,'Too warm','#DB2E27');
+      // 門
+      h+=open?'<rect x="185" y="66" width="10" height="86" fill="#F6E7D2"/><path d="M190 66L212 58V160L190 152Z" fill="#8FB2C4" stroke="#4E6E80" stroke-width="2" stroke-linejoin="round" opacity=".55"/>':'<rect x="184" y="64" width="22" height="88" rx="2" fill="#8FB2C4" stroke="#4E6E80" stroke-width="2.4"/><circle cx="195" cy="110" r="4" fill="#fff" stroke="#4E6E80" stroke-width="1.6"/>';
+      h+=bigText(200,178,15,open?'Tap to close':'Tap to open',lock?'#A89A82':'#DB2E27','#CFC4B0');
+      // 溫度計
+      h+='<rect x="224" y="14" width="16" height="66" rx="8" fill="#fff" stroke="#8A7A70" stroke-width="1.6"/><rect x="228" y="'+f1(70-50*clamp(T,0,1))+'" width="8" height="'+f1(8+50*clamp(T,0,1))+'" rx="4" fill="'+col()+'"/><circle cx="232" cy="80" r="10" fill="'+col()+'" stroke="#8A7A70" stroke-width="1.6"/><path d="M243 70h7M243 32h7" stroke="#8A7A70" stroke-width="2"/>'+bigText(269,75,13,'0°C','#3A6A90')+bigText(268,37,13,'Warm','#DB2E27');
+      if(!done){h+=truck(tr,152,.92);for(var k=0;k<load;k++)h+=crate(tr-23+k*17,141,16,18);
+        if(!busy)h+=bigText(256,112,15,'Need '+ND[n],'#6C2024','#F6E7D2')}
+      h+=bigText(90,14,20,MN[n],'#6C2024','#F6E7D2');
+      if(hold)h+=crate(hold.x,hold.y-8,31,28);
+      a.innerHTML=h;bar.style.width=(done?100:n/5*95)+'%'}
+    draw();
+    function shut(auto){open=false;hold=null;dirty=true;
+      if(auto){lock=true;say(msg,'The door was open too long, and it <b>got warm</b> inside. Close it for now. Open it again when it’s back near 0°C.',1);return}
+      if(load<ND[n]){say(msg,'The door is closed, but the truck <b>still needs '+(ND[n]-load)+'</b>. Open the door again.',1);return}
+      busy=true;if(n>=4){done=true;draw();lvDone(area,i,l,msg,'September’s carrots are delivered too!');return}
+      say(msg,'The '+MN[n]+' carrots are on their way. It’s still cold inside.');wait(function(){n++;load=0;busy=false;dirty=true;say(msg,MN[n]+' is here. The truck needs <b>'+ND[n]+' boxes</b>.')},reduce?700:1300)}
+    anim(function(dt){if(done)return false;
+      var t0=T;if(open){T+=dt/6;if(T>=1){T=1;shut(true)}}else if(T>0)T=Math.max(0,T-dt/2.6);
+      if(lock&&T<.15){lock=false;dirty=true;if(load>=ND[n]){shut(false);return}say(msg,'It’s cold again. Decide how many boxes you need, then open the door.')}
+      if(T!==t0||dirty){draw();dirty=false}});
+    function door(){if(open){shut(false);return}if(lock){say(msg,'It’s still too warm inside. Wait for the temperature to drop before you open the door.',1);return}open=true;dirty=true;say(msg,'The door is open, and it’s getting warmer! Quick, drag the boxes onto the truck.')}
+    drag(svg,function(t,p){if(done||busy)return;
+      if(t==='down'){tries++;var k=-1,bd=17;if(p.y>56&&p.y<166)B.forEach(function(b,j){if(!b.on||(j<8&&B[j+4].on))return;var d=Math.abs(p.x-b.x);if(d<bd){bd=d;k=j}});  // 點到那一疊的哪一箱都算，拿最上面的
+        var dd=Math.abs(p.x-DR.x);
+        if(p.y>50&&dd<26&&(k<0||dd<bd)){door();return}
+        if(k>=0){if(!open){say(msg,'The door is still closed. Tap the <b>door</b> first.',1);return}
+          if(load>=ND[n]){say(msg,'The truck has all the boxes it needs! Quick, tap the door to <b>close it</b>.',1);return}
+          hold={k:k,x:p.x,y:p.y};dirty=true}return}
+      if(t==='move'&&hold){hold.x=clamp(p.x,20,304);hold.y=clamp(p.y,20,176);dirty=true;return}
+      if(t==='up'&&hold){var h=hold;hold=null;dirty=true;
+        if(h.x>216&&h.y>70){B[h.k].on=0;load++;say(msg,load<ND[n]?'It’s on the truck! Boxes still needed: '+(ND[n]-load)+'. Hurry!':'That’s enough boxes! Quick, tap the door to <b>close it</b>.')}
+        else say(msg,'Drag the box onto the <b>truck</b> on the right, then let go.',1)}});
+    svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Cold store and truck. Press Enter to open the door, move the boxes and close the door in order.');
+    svg.addEventListener('keydown',function(e){if(done||busy)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!open||load>=ND[n]){door();return}
+      for(var k=11;k>=0;k--)if(B[k].on){B[k].on=0;load++;break}dirty=true}});
+    later(function(){if(!tries)say(msg,'First see how many boxes the truck needs. Then tap the <b>door</b> in the middle.')},8000);
+  }
+};
+</script>
+<script src="../core/game.en.js?v=81b2c645"></script>
+</body>
+</html>
