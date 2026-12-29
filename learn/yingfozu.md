@@ -11,7 +11,7 @@
 
 ## 佛祖怎麼來到東山
 - 相傳 **1832 年**，碧雲寺被火燒了（有資料說是張丙之亂），佛祖避到東山。
-- **1844 年**（道光 24 年），東山人迎請佛祖，蓋了**碧軒寺**。
+- **1844 年**（道光 24 年），東山人迎請佛祖下山供奉。後來，庄民一起蓋了**碧軒寺**。
 - 因為佛祖是從碧雲寺來的，碧雲寺是**祖家**，每年要回去過年。
 - 「正二媽」這個名字怎麼來的，目前沒有查到。
 
@@ -44,15 +44,16 @@
 - 遊戲裡鑽轎腳的人數、三間廟的樣子、山路上換班抬轎、火把一支傳一支、頭冠上三朵花，都是遊戲示意。
 
 ## 資料來源（2026 年 12 月查詢）
-- 重要民俗登錄、2019 年兩趟路線、三換、傳火把、守孝等禁忌、陣頭：[政府] 國家文化記憶庫〈東山碧軒寺迎佛祖暨遶境〉 https://tcmb.culture.tw/zh-tw/detail?indexCode=BOCH_CountryCulture_51&id=20110825000009
+- 先安奉，後建寺：[政府] 臺南市東山區公所 https://dongshan.tainan.gov.tw/News_Content.aspx?n=6628&s=72756
+- 1844 年迎請下山供奉、民俗登錄、2019 年路線、三換、火把、禁忌、陣頭：[政府] 國家文化記憶庫〈東山碧軒寺迎佛祖暨遶境〉 https://tcmb.culture.tw/zh-tw/detail?indexCode=BOCH_CountryCulture_51&id=20110825000009
 - 古香路、佛祖由來、換香換花的故事、中洲扛大轎過溪：[導覽網站] 台灣文民〈傳承百年的古老香路〉 https://www.taiwanfolk.com/ceremony/detail/20
 - 2018 年起駕時間、三換、經過的村落：[新聞] 自由時報 2018 https://news.ltn.com.tw/news/life/breakingnews/2336368
 - 2026 年回駕時間、23.4 公里、火把：[新聞] 聯合報 2026-02-26 https://udn.com/news/story/7326/9345678
-- 1844 年蓋碧軒寺、碧雲寺在關子嶺半山腰、三換：[新聞] 芋傳媒 2026-02-10 https://taronews.tw/2026/02/10/1143755/
+- 碧雲寺在關子嶺半山腰、三換：[新聞] 芋傳媒 2026-02-10 https://taronews.tw/2026/02/10/1143755/
 - 回駕高舉火把、23.4 公里：[新聞] 自由時報 2024 https://news.ltn.com.tw/news/life/breakingnews/4582520
 - 2026 年起駕時間、不要推擠：[新聞] 自由時報 2026-02-08 https://news.ltn.com.tw/news/life/breakingnews/5336739
 - 鑽轎腳、相傳張丙之亂：[新聞] 聯合報 2026-02-10 https://udn.com/news/story/7326/9320345
 - 2020 年回駕時間：[新聞] 蕃薯藤 2020 https://n.yam.com/Article/20200130649912
 
 ---
-出處：臺南yo（https://tainanyo.tw/learn/yingfozu.html），最後更新 2026-12-10。
+出處：臺南yo（https://tainanyo.tw/learn/yingfozu.html），最後更新 2026-12-29。

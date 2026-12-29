@@ -49,10 +49,10 @@
 - 月津港的歷史、名字：[新聞] 遠見《城市學》2024 https://city.gvm.com.tw/article/109698
 - 府、鹿、艋舺在哪裡：[導覽網站] 維基百科〈一府二鹿三艋舺〉 https://zh.wikipedia.org/wiki/一府二鹿三艋舺
 - 燈節的由來：[新聞] 自由時報 2017-01-12 https://news.ltn.com.tw/news/local/paper/1070618
-- 2021 年的日期、橋、平常的燈光作品：[新聞] 自由時報 2021 https://news.ltn.com.tw/news/Tainan/breakingnews/3414486 https://news.ltn.com.tw/news/life/paper/1426402
+- 2021 年的日期、橋、平常的燈光作品：[新聞] 自由時報 2021 https://news.ltn.com.tw/news/Tainan/breakingnews/3414486；[新聞] 自由時報 2021 https://news.ltn.com.tw/news/life/paper/1426402
 - 2020 年的日期、倒影的作品：[新聞] 鏡週刊 2020-02-04 https://www.mirrormedia.mg/story/20200204tour002
 - 水鳥、淨水設施：[新聞] 聯合新聞網 https://udn.com/news/story/7266/9333816
 - 地圖的河道形狀：[導覽網站] OpenStreetMap https://www.openstreetmap.org/copyright
 
 ---
-出處：臺南yo（https://tainanyo.tw/learn/yuejin.html），最後更新 2026-12-23。
+出處：臺南yo（https://tainanyo.tw/learn/yuejin.html），最後更新 2026-12-29。

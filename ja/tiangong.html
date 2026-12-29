@@ -396,7 +396,7 @@ var GAMES={
 
   /* 第 4 關：一字匾。(1) 毛筆一筆寫「一」：ゆっくり＝粗、速く＝細，頭尾要ゆっくり、中間要速く；(2) 從右上角逆時針滑一圈，小字一個一個亮起來 */
   brush:function(area,i,l){
-    var X0=88,X1=232,Y0=95,UP=18,pts=[],pen=null,lastP=null,lastT=0,v=0,ph=1,fail=0,done=false,tries=0,prog=0,on=false,ink=null,finger=null,back=0;
+    var heldStart=false,startAt=0,X0=88,X1=232,Y0=95,UP=18,pts=[],pen=null,lastP=null,lastT=0,v=0,ph=1,fail=0,done=false,tries=0,prog=0,on=false,ink=null,finger=null,back=0;
     var B={x:46,y:38,w:228,h:114},N=[],a=58,b=262,c=50,d=140,k;
     for(k=0;k<12;k++)N.push({x:b-(b-a)*k/12,y:c});for(k=0;k<5;k++)N.push({x:a,y:c+(d-c)*k/5});for(k=0;k<12;k++)N.push({x:a+(b-a)*k/12,y:d});for(k=0;k<5;k++)N.push({x:b,y:d-(d-c)*k/5});
     var s='<svg class="mini" viewBox="0 0 320 190" style="overflow:visible;background:#8A3A2C"><rect x="-400" y="-100" width="1200" height="600" fill="#8A3A2C"/><path d="M-60 20H380M-60 -40H380" stroke="#6A2A20" stroke-width="8"/><path d="M-60 176H380" stroke="#6A2A20" stroke-width="10"/>'+
@@ -421,13 +421,13 @@ var GAMES={
       var tk=card.querySelector('.task');if(tk)tk.innerHTML='<b>右上</b>の丸から左へぐるりとなぞって、小さな字を光らせましょう。';
       say(msg,'力強い線ですね！次はまわりの<b>小さな字</b>です。右上から左へぐるりとなぞりましょう。')}
     function judge(){var mid=pts.filter(function(p){return p.x>140&&p.x<184}),m=mid.reduce(function(q,p){return q+p.w},0)/(mid.length||1),
-          st0=mx(function(p){return p.x<122}),en=mx(function(p){return p.x>202}),x0=pts[0].x,x1=pts[pts.length-1].x;
+          x0=pts[0].x,st0=heldStart?25:mx(function(p){return p.x>=x0+12&&p.x<x0+28}),en=mx(function(p){return p.x>202}),x1=pts[pts.length-1].x;
       function no(t){fail++;pts=[];pen=null;drawIk();drawPn();say(msg,t,1)}
       if(x0>124)return no('<b>左</b>から書き始めましょう。');
       if(x1<204)return no('右まで<b>ひと筆</b>で書きます。とちゅうで指をはなさないでね。');
       if(pts.some(function(p){return Math.abs(p.y-Y0)>25}))return no('曲がってしまいました。点線にそって、まっすぐ右へ書きましょう。');
-      if(fail<3){if(st0<m+3.5)return no('はじめが細すぎます。おさえて<b>少し止まり</b>、それからゆっくり右へ。');
-        if(m>18.5)return no('まん中が太すぎます。まん中では指を<b>少し速く</b>動かしましょう。');
+      if(fail<3){if(m>18.5)return no('まん中が太すぎます。まん中では指を<b>少し速く</b>動かしましょう。');
+        if(st0<m+3.5)return no('はじめが細すぎます。おさえて<b>少し止まり</b>、それからゆっくり右へ。');
         if(en<m+3.5)return no('最後が細すぎます。右のはしに近づいたら、<b>ゆっくり</b>にしてからはなしましょう。')}
       pen=null;phase2()}
     anim(function(){if(done)return false;if(pen&&ph===1&&performance.now()-lastT>50){v*=.8;put(pen.x,pen.y);drawIk()}});
@@ -436,8 +436,8 @@ var GAMES={
     drag(svg,function(t,p,e){if(done)return;
       if(ph===2){if(t==='down'){tries++;back=0;if(dist(p,N[prog])>30)say(msg,'点線の<b>丸</b>から続きをなぞりましょう。',1);on=true;sweep(p)}else if(t==='move'&&on)sweep(p);else if(t==='up'){on=false}return}
       var q={x:clamp(p.x,56,264),y:clamp(p.y-UP,44,146)};
-      if(t==='down'){tries++;pts=[];v=0;lastT=performance.now();lastP=q;pen=q;put(q.x,q.y);drawIk();drawPn();return}
-      if(t==='move'&&pen){var n=performance.now(),dt=Math.max(4,n-lastT)/1000,iv=dist(q,lastP)/dt;v=v*.55+iv*.45;lastT=n;lastP=q;pen=q;put(q.x,q.y);drawIk();drawPn();return}
+      if(t==='down'){tries++;pts=[];v=0;heldStart=false;startAt=lastT=performance.now();lastP=q;pen=q;put(q.x,q.y);drawIk();drawPn();return}
+      if(t==='move'&&pen){var n=performance.now(),dt=Math.max(4,n-lastT)/1000,iv=dist(q,lastP)/dt;if(lastP.x<=pts[0].x+3&&n-startAt>=150)heldStart=true;v=v*.55+iv*.45;lastT=n;lastP=q;pen=q;put(q.x,q.y);drawIk();drawPn();return}
       if(t==='up'&&pen)judge()});
     svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','扁額。Enterで「一」を書き、もう一度Enterで小さな字を光らせる');
     svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();if(ph===1)phase2();else{prog=N.length;fin()}}});

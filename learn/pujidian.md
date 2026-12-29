@@ -8,7 +8,7 @@
 - 經費一部分是公部門補助，其他靠企業和民眾小額捐款。2017 年曾因為缺錢宣布停辦，後來在大家鼓勵下繼續；2021 年停辦一年。
 
 ## 一盞燈籠要經過幾雙手
-- 每年**中秋節**過後開始發白燈籠，民眾畫好再交回來。
+- 《台灣光華雜誌》介紹，燈會從**中秋**開始籌辦。志工起初一家一家拜託居民畫燈籠，領燈時間看當屆公告。
 - 收回來以後，志工把燈籠**塑形固定**、刷**保護漆**（桐油）、**晾乾**，最後爬高掛上去。
 - 剛開始志工挨家挨戶拜託，只收回五成多，很多還是白的，志工自己接手畫完。
 - 早期三、四個人要做三個星期；後來街坊都來幫忙，兩個週末就做完 **1,500 盞**，六歲的小朋友也來過。
@@ -48,7 +48,9 @@
 - 遊戲裡燈籠會轉、三個工作站的樣子、膠帶怎麼貼、門閂，都是遊戲示意。王爺 12 月 20 日送神只有一份資料這樣寫。
 
 ## 資料來源（2026 年 12 月查詢）
+- 草創時邀畫與籌辦時間：[政府] 外交部轉載《台灣光華雜誌》 https://www.taiwanngo.tw/Post/81551
 - 燈會由來、白燈籠、桐油、大雨補燈籠、送神和開廟門、鳳凰傳說：[新聞] 台灣光華雜誌 2022 年 2 月〈台味燈節．點亮家鄉〉 https://www.taiwan-panorama.com/Articles/Details?Guid=c9dbab41-6242-4bd2-8d80-7133171415a2&CatId=10
+- 草創時邀畫與籌辦時間：[政府] 外交部轉載《台灣光華雜誌》 https://www.taiwanngo.tw/Post/81551
 - 燈會由來、燈籠的製作順序：[新聞] 微笑台灣〈台南街坊最美燈會〉 https://smiletaiwan.cw.com.tw/article/2879
 - 普濟寺的由來、2022 年亮燈時間：[新聞] 微笑台灣〈普濟殿巡禮〉 https://smiletaiwan.cw.com.tw/article/5256
 - 2016 年 1,200 盞：[新聞] 公視新聞網 2016-02-04 https://news.pts.org.tw/article/316244
@@ -56,7 +58,7 @@
 - 2020 年的日期和數量：[新聞] 食尚玩家 2020 https://supertaste.tvbs.com.tw/travel/320963
 - 2021 年停辦、彩繪孔蓋：[新聞] 自由時報 2021-01-30 https://news.ltn.com.tw/news/Tainan/breakingnews/3427412
 - 2024 年的日期、經費、剪紙燈籠、仙台展出：[新聞] 輕旅行 2024-01-26 https://travel.yam.com/article/133622
-- 燈籠掛在哪幾條街、剪紙巷的位置：[新聞] 輕旅行 2022、2025 https://travel.yam.com/article/126850 https://travel.yam.com/article/136566
+- 燈籠掛在哪幾條街、剪紙巷的位置：[導覽網站] 輕旅行 2022 https://travel.yam.com/article/126850；[導覽網站] 輕旅行 2025 https://travel.yam.com/article/136566
 - 2025 年的日期和數量：[新聞] LINE TODAY 2025-01-14 https://today.line.me/tw/v3/article/1DNzn1E
 - 2026 年的日期和數量：[新聞] 理財周刊 2026-02-06 https://www.moneyweekly.com.tw/ArticleData/Info/Article/209581
 - 2026 年的燈區：[新聞] Marie Claire 2026-02-09 https://www.marieclaire.com.tw/lifestyle/travel/91646
@@ -67,4 +69,4 @@
 - 孔蓋的圖案和舊地名：[新聞] 聯合新聞網 2026-02-21 https://river.udn.com/river/story/124359/9336296
 
 ---
-出處：臺南yo（https://tainanyo.tw/learn/pujidian.html），最後更新 2026-12-20。
+出處：臺南yo（https://tainanyo.tw/learn/pujidian.html），最後更新 2026-12-29。

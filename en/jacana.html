@@ -201,9 +201,9 @@ var LV=[
    q:{t:'Which bird should you count?',o:['One standing in the field','One flying overhead','One you can only hear'],a:0,hint:'The leader said you must see it on the ground.',
       e:'Right! Count only birds you see <b>on the ground</b>.'}},
   {cam:[0,0,300,225],kick:'Level 4 · Newly sown paddy',h:'Give rice seeds an iron coat',
-   html:'<p>After the water caltrop harvest, Guantian farmers grow rice. From mid-December to late January they scatter rice seeds right onto the mud. That’s <b>direct seeding</b>.</p><p>Birds like the seeds too. In the past some farmers treated grain with pesticide or left <b>poisoned bait</b> on field ridges. Jacanas and <b>moorhens</b> ate it and died. Now some farmers use <b>iron powder</b> to turn the seeds gray so birds have trouble seeing them.</p><p class="note">For grown-ups — Li Wen-chen and colleagues in Taiwan Forestry 49(1), 2023, describe Guantian’s caltrop and rice rotation, direct seeding and the past use of carbofuran that killed jacanas, painted-snipes and moorhens. Agriculture Policy & Review 280 (2015) records the first rice planting from mid-December to late January and 85 jacanas poisoned in winter 2009–2010. PTS (Nov 29, 2023) reports iron coating. The bird’s movement is for play.</p>',
+   html:'<p>After the water caltrop harvest, Guantian farmers grow rice. From mid-December to late January, many farmers scatter rice seeds right onto the mud. That’s <b>direct seeding</b>.</p><p>Birds like the seeds too. In the past some farmers treated grain with pesticide or left <b>poisoned bait</b> on field ridges. Jacanas and <b>moorhens</b> ate it and died. Now some farmers use <b>iron powder</b> to turn the seeds gray so birds have trouble seeing them.</p><p class="note">For grown-ups — Li Wen-chen and colleagues in Taiwan Forestry 49(1), 2023, describe Guantian’s caltrop and rice rotation, direct seeding and the past use of carbofuran that killed jacanas, painted-snipes and moorhens. Agriculture Policy & Review 280 (2015) records the first rice planting from mid-December to late January and 85 jacanas poisoned in winter 2009–2010. PTS (Nov 29, 2023) reports iron coating. The bird’s movement is for play.</p>',
    task:'A moorhen is coming for the <b>shiny</b> seeds! Tap the golden seeds to cover them with <b>iron powder</b> before the bird reaches them.',game:'iron',stamp:['seed','Coated'],
-   win:'All the seeds are iron gray. The moorhen can’t spot them and walks away.',
+   win:'All the seeds are iron gray. The moorhen can’t spot them and walks away. In real fields, farmers coat the seeds with iron powder before sowing them.',
    why:['What happened in the past?','In the winter of 2009–2010, <b>85 jacanas</b> in Guantian died after eating poisoned seeds. Farmers and conservation workers then looked for ways to protect seeds without poison.'],
    q:{t:'How does iron powder help?',o:['Birds see fewer seeds','Rice grows taller','The seeds taste better'],a:0,hint:'What color did the seeds turn?',
       e:'Right! Iron-gray seeds blend into mud. <b>Birds have trouble seeing them</b>, so they eat fewer.'}},
@@ -340,7 +340,7 @@ var GAMES={
   /* 第 3 關：Count。點停在地上的做記號；飛的、只有叫聲的不算；做了記號的飛走了，點牠的記號擦掉 */
   count:function(area,i,l){
     var B=[{x:70,y:140},{x:140,y:160},{x:214,y:132},{x:258,y:168}].map(function(p){return {x:p.x,y:p.y,st:'g'}}),
-        tags=[],F=[],bub=null,t=0,step=0,marks=0,done=false,tries=0,endT=0,hinted=0,B1=B[1];
+        tags=[],F=[],bub=null,t=0,step=0,marks=0,done=false,tries=0,endT=0,hinted=0,B1=B[1],remindAt=Date.now()+14000;
     var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="74" width="1200" height="160" fill="'+WATER+'"/>';
     for(var k=0;k<14;k++)s+='<ellipse cx="'+(20+(k*67)%290)+'" cy="'+(92+(k*29)%90)+'" rx="8" ry="3" fill="'+LING2+'" opacity=".55"/>';
     for(var k=0;k<9;k++)s+='<path d="M'+(276+k*5)+' 156Q'+(274+k*5)+' 140 '+(268+k*6)+' '+(124+(k%3)*4)+'" stroke="'+(k%2?GRASS:GRASS2)+'" stroke-width="3" fill="none" stroke-linecap="round"/>';
@@ -369,6 +369,8 @@ var GAMES={
       if(bub){bub.life-=dt;if(bub.life<=0)bub=null}
       B.forEach(function(b){if(b.st==='in'||b.st==='out'){b.u=Math.min(1,b.u+dt/(reduce?.6:1.8));b.x=lerp(b.a[0],b.z[0],b.u);b.y=lerp(b.a[1],b.z[1],b.u);
         if(b.u>=1)b.st=b.st==='in'?'g':'gone'}});
+      if(Date.now()>=remindAt&&B.some(function(b){return b.st==='g'&&!b.mk})){
+        remindAt=Date.now()+8000;say(msg,'Look again. Some birds on the ground still need marks.',1)}
       if(step===6&&t>endT){var miss=B.filter(function(b){return b.st==='g'&&!b.mk}).length;
         if(!miss&&!tags.length){done=true;draw();lvDone(area,i,l,msg,'Every bird on the ground marked! Total '+marks+' birds!');return false}
         if(t-endT>5&&hinted<2){hinted=2;say(msg,tags.length?'A marked bird <b>flew away</b>. Tap the faint mark it left behind to erase it.':'Look again. Some birds on the ground still need marks.',1)}}
@@ -380,7 +382,7 @@ var GAMES={
       F.forEach(function(f){c(f,f.x,f.y-24,'fly')});
       if(bub)c(bub,bub.x,bub.y,'bub');
       return best}
-    drag(svg,function(ty,p){if(done||ty!=='down')return;tries++;var h=pickAt(p);
+    drag(svg,function(ty,p){if(done||ty!=='down')return;tries++;remindAt=Date.now()+8000;var h=pickAt(p);
       if(!h){say(msg,'Tap a jacana <b>on the ground</b> to mark it.',1);return}
       if(h.k==='tag'){tags.splice(tags.indexOf(h.o),1);marks--;draw();say(msg,'Erased! A bird that flew away no longer counts.');return}
       if(h.k==='fly'||h.k==='out'){say(msg,'Birds in the air <b>don’t count</b>. Only those on the ground do.',1);return}
@@ -455,7 +457,7 @@ var GAMES={
       bar.style.width=(done?100:wk/3*90)+'%'}
     draw();
     anim(function(dt){lt+=dt;var h='';
-      if(land){var x=PX[land];for(var k=0;k<3;k++){h+=sb(x-22+k*20,160+(k%2)*6,1.4)}}
+      if(land!==null){var x=PX[land];for(var k=0;k<3;k++){h+=sb(x-22+k*20,160+(k%2)*6,1.4)}}
       else for(var k=0;k<3;k++){var a=lt*1.2+k*2.1;h+=sb(160+Math.cos(a)*120,40+Math.sin(a*1.4)*10,1,1)}
       sbg.innerHTML=h});
     drag(svg,function(t,p){if(done)return;

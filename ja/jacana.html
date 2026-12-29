@@ -201,9 +201,9 @@ var LV=[
    q:{t:'数えていいのはどの鳥？',o:['田におりた鳥','頭の上を飛ぶ鳥','声だけ聞こえる鳥'],a:0,hint:'リーダーの話では、姿が見えて、地面にいることが大事だよ。',
       e:'正解！<b>地面にいる</b>姿が見えた鳥だけだよ。'}},
   {cam:[0,0,300,225],kick:'ステージ4・種をまいた田',h:'種もみに鉄の服を着せよう',
-   html:'<p>官田ではヒシの後にお米を作るよ。12月半ばから1月末、どろの田に種もみをそのまままくんだ。これを<b><ruby>直播<rt>じかまき</rt></ruby></b>というよ。</p><p>鳥も種もみが大好き。昔は農薬をつけたもみや、あぜの<b>毒えさ</b>を食べ、レンカクや<b>バン</b>が死んでしまったよ。今は種もみに<b><ruby>鉄粉<rt>てっぷん</rt></ruby></b>をつけ、灰色にして鳥から見えにくくする農家もあるんだ。</p><p class="note">おとなの方へ　李文珍ほか『台湾林業』49巻1号（2023年）によると、官田ではヒシと稲の輪作で秋の収穫後に直播をします。過去に鳥よけに使われたカルボフランの毒えさでレンカク、タマシギ、バンが死にました。『農政与農情』280号（2015年）に一期作の種まきは12月半ばから1月末、2009～2010年の冬に85羽が中毒死との記録があります。鉄粉は公共テレビ2023年11月29日を参照。鳥の動きはゲーム用です。</p>',
+   html:'<p>官田ではヒシの後にお米を作るよ。12月半ばから1月末にかけて、多くの農家がどろの田に種もみをそのまままくんだ。これを<b><ruby>直播<rt>じかまき</rt></ruby></b>というよ。</p><p>鳥も種もみが大好き。昔は農薬をつけたもみや、あぜの<b>毒えさ</b>を食べ、レンカクや<b>バン</b>が死んでしまったよ。今は種もみに<b><ruby>鉄粉<rt>てっぷん</rt></ruby></b>をつけ、灰色にして鳥から見えにくくする農家もあるんだ。</p><p class="note">おとなの方へ　李文珍ほか『台湾林業』49巻1号（2023年）によると、官田ではヒシと稲の輪作で秋の収穫後に直播をします。過去に鳥よけに使われたカルボフランの毒えさでレンカク、タマシギ、バンが死にました。『農政与農情』280号（2015年）に一期作の種まきは12月半ばから1月末、2009～2010年の冬に85羽が中毒死との記録があります。鉄粉は公共テレビ2023年11月29日を参照。鳥の動きはゲーム用です。</p>',
    task:'バンが<b>きらきら</b>の種もみをさがしているよ！鳥が来る前に金色の種もみをタップして<b>鉄粉</b>をつけよう。',game:'iron',stamp:['seed','鉄粉をつけた'],
-   win:'全部が鉄のような灰色に。バンは見つけられずに立ち去ったよ。',
+   win:'種もみが全部鉄のような灰色になったね。バンは見つけられずに立ち去ったよ。実際には、農家の人はまず種もみに鉄粉をつけてから、田んぼにまくよ。',
    why:['昔、何があったの？','2009～2010年の冬、官田で毒のついた種もみを食べたレンカクが<b>85羽</b>死んだよ。その後、農家と鳥を守る人たちが毒を使わずに種もみを守る方法を考えたんだ。'],
    q:{t:'種もみに鉄粉をつけると？',o:['鳥から見えにくい','稲が高くのびる','味がおいしくなる'],a:0,hint:'種もみは何色になった？',
       e:'正解！灰色の種もみはどろにまぎれて<b>鳥から見えにくい</b>から、食べられにくいよ。'}},
@@ -340,7 +340,7 @@ var GAMES={
   /* 第 3 關：数えよう。點停在地上的做記號；飛的、只有叫聲的不算；做了記號的飛走了，點牠的記號擦掉 */
   count:function(area,i,l){
     var B=[{x:70,y:140},{x:140,y:160},{x:214,y:132},{x:258,y:168}].map(function(p){return {x:p.x,y:p.y,st:'g'}}),
-        tags=[],F=[],bub=null,t=0,step=0,marks=0,done=false,tries=0,endT=0,hinted=0,B1=B[1];
+        tags=[],F=[],bub=null,t=0,step=0,marks=0,done=false,tries=0,endT=0,hinted=0,B1=B[1],remindAt=Date.now()+14000;
     var s='<svg class="mini" viewBox="0 0 320 190" style="background:'+SKY+'"><rect x="-400" y="74" width="1200" height="160" fill="'+WATER+'"/>';
     for(var k=0;k<14;k++)s+='<ellipse cx="'+(20+(k*67)%290)+'" cy="'+(92+(k*29)%90)+'" rx="8" ry="3" fill="'+LING2+'" opacity=".55"/>';
     for(var k=0;k<9;k++)s+='<path d="M'+(276+k*5)+' 156Q'+(274+k*5)+' 140 '+(268+k*6)+' '+(124+(k%3)*4)+'" stroke="'+(k%2?GRASS:GRASS2)+'" stroke-width="3" fill="none" stroke-linecap="round"/>';
@@ -369,6 +369,8 @@ var GAMES={
       if(bub){bub.life-=dt;if(bub.life<=0)bub=null}
       B.forEach(function(b){if(b.st==='in'||b.st==='out'){b.u=Math.min(1,b.u+dt/(reduce?.6:1.8));b.x=lerp(b.a[0],b.z[0],b.u);b.y=lerp(b.a[1],b.z[1],b.u);
         if(b.u>=1)b.st=b.st==='in'?'g':'gone'}});
+      if(Date.now()>=remindAt&&B.some(function(b){return b.st==='g'&&!b.mk})){
+        remindAt=Date.now()+8000;say(msg,'地面にまだ印のない鳥がいるよ。もう一度見てね。',1)}
       if(step===6&&t>endT){var miss=B.filter(function(b){return b.st==='g'&&!b.mk}).length;
         if(!miss&&!tags.length){done=true;draw();lvDone(area,i,l,msg,'地面の鳥を全部数えたよ。合計 '+marks+' 羽！');return false}
         if(t-endT>5&&hinted<2){hinted=2;say(msg,tags.length?'印をつけた1羽が<b>飛び去った</b>よ。残ったうすい印をタップして消そう。':'地面にまだ印のない鳥がいるよ。もう一度見てね。',1)}}
@@ -380,7 +382,7 @@ var GAMES={
       F.forEach(function(f){c(f,f.x,f.y-24,'fly')});
       if(bub)c(bub,bub.x,bub.y,'bub');
       return best}
-    drag(svg,function(ty,p){if(done||ty!=='down')return;tries++;var h=pickAt(p);
+    drag(svg,function(ty,p){if(done||ty!=='down')return;tries++;remindAt=Date.now()+8000;var h=pickAt(p);
       if(!h){say(msg,'<b>地面にいる</b>レンカクをタップして印をつけよう。',1);return}
       if(h.k==='tag'){tags.splice(tags.indexOf(h.o),1);marks--;draw();say(msg,'消せたよ。飛び去った鳥はもう数えないよ。');return}
       if(h.k==='fly'||h.k==='out'){say(msg,'飛んでいる鳥は<b>数えない</b>よ。地面にいる鳥だけだよ。',1);return}
@@ -455,7 +457,7 @@ var GAMES={
       bar.style.width=(done?100:wk/3*90)+'%'}
     draw();
     anim(function(dt){lt+=dt;var h='';
-      if(land){var x=PX[land];for(var k=0;k<3;k++){h+=sb(x-22+k*20,160+(k%2)*6,1.4)}}
+      if(land!==null){var x=PX[land];for(var k=0;k<3;k++){h+=sb(x-22+k*20,160+(k%2)*6,1.4)}}
       else for(var k=0;k<3;k++){var a=lt*1.2+k*2.1;h+=sb(160+Math.cos(a)*120,40+Math.sin(a*1.4)*10,1,1)}
       sbg.innerHTML=h});
     drag(svg,function(t,p){if(done)return;

@@ -396,7 +396,7 @@ var GAMES={
 
   /* 第 4 關：One Plaque。(1) 毛筆一筆寫「一」：Slow＝粗、Fast＝細，頭尾要Slow、中間要Fast；(2) 從right上角逆時針滑一圈，小字一個一個亮起來 */
   brush:function(area,i,l){
-    var X0=88,X1=232,Y0=95,UP=18,pts=[],pen=null,lastP=null,lastT=0,v=0,ph=1,fail=0,done=false,tries=0,prog=0,on=false,ink=null,finger=null,back=0;
+    var heldStart=false,startAt=0,X0=88,X1=232,Y0=95,UP=18,pts=[],pen=null,lastP=null,lastT=0,v=0,ph=1,fail=0,done=false,tries=0,prog=0,on=false,ink=null,finger=null,back=0;
     var B={x:46,y:38,w:228,h:114},N=[],a=58,b=262,c=50,d=140,k;
     for(k=0;k<12;k++)N.push({x:b-(b-a)*k/12,y:c});for(k=0;k<5;k++)N.push({x:a,y:c+(d-c)*k/5});for(k=0;k<12;k++)N.push({x:a+(b-a)*k/12,y:d});for(k=0;k<5;k++)N.push({x:b,y:d-(d-c)*k/5});
     var s='<svg class="mini" viewBox="0 0 320 190" style="overflow:visible;background:#8A3A2C"><rect x="-400" y="-100" width="1200" height="600" fill="#8A3A2C"/><path d="M-60 20H380M-60 -40H380" stroke="#6A2A20" stroke-width="8"/><path d="M-60 176H380" stroke="#6A2A20" stroke-width="10"/>'+
@@ -421,13 +421,13 @@ var GAMES={
       var tk=card.querySelector('.task');if(tk)tk.innerHTML='Start at the circle at the <b>top right</b>. Slide left all the way around to light up the small characters.';
       say(msg,'What a strong stroke! Now for the <b>small characters</b>. Slide left from the top right, all the way around.')}
     function judge(){var mid=pts.filter(function(p){return p.x>140&&p.x<184}),m=mid.reduce(function(q,p){return q+p.w},0)/(mid.length||1),
-          st0=mx(function(p){return p.x<122}),en=mx(function(p){return p.x>202}),x0=pts[0].x,x1=pts[pts.length-1].x;
+          x0=pts[0].x,st0=heldStart?25:mx(function(p){return p.x>=x0+12&&p.x<x0+28}),en=mx(function(p){return p.x>202}),x1=pts[pts.length-1].x;
       function no(t){fail++;pts=[];pen=null;drawIk();drawPn();say(msg,t,1)}
       if(x0>124)return no('Start from the <b>left</b>.');
       if(x1<204)return no('Write to the right in <b>one stroke</b>. Don’t lift your finger.');
       if(pts.some(function(p){return Math.abs(p.y-Y0)>25}))return no('It went crooked. Follow the dashed line straight to the right.');
-      if(fail<3){if(st0<m+3.5)return no('The start is too thin. Hold and <b>pause</b>, then move slowly right.');
-        if(m>18.5)return no('The middle is too thick. Move <b>a little faster</b> there.');
+      if(fail<3){if(m>18.5)return no('The middle is too thick. Move <b>a little faster</b> there.');
+        if(st0<m+3.5)return no('The start is too thin. Hold and <b>pause</b>, then move slowly right.');
         if(en<m+3.5)return no('The end is too thin. <b>Slow down</b> near the right, then let go.')}
       pen=null;phase2()}
     anim(function(){if(done)return false;if(pen&&ph===1&&performance.now()-lastT>50){v*=.8;put(pen.x,pen.y);drawIk()}});
@@ -436,8 +436,8 @@ var GAMES={
     drag(svg,function(t,p,e){if(done)return;
       if(ph===2){if(t==='down'){tries++;back=0;if(dist(p,N[prog])>30)say(msg,'Pick up again from the dashed <b>circle</b>.',1);on=true;sweep(p)}else if(t==='move'&&on)sweep(p);else if(t==='up'){on=false}return}
       var q={x:clamp(p.x,56,264),y:clamp(p.y-UP,44,146)};
-      if(t==='down'){tries++;pts=[];v=0;lastT=performance.now();lastP=q;pen=q;put(q.x,q.y);drawIk();drawPn();return}
-      if(t==='move'&&pen){var n=performance.now(),dt=Math.max(4,n-lastT)/1000,iv=dist(q,lastP)/dt;v=v*.55+iv*.45;lastT=n;lastP=q;pen=q;put(q.x,q.y);drawIk();drawPn();return}
+      if(t==='down'){tries++;pts=[];v=0;heldStart=false;startAt=lastT=performance.now();lastP=q;pen=q;put(q.x,q.y);drawIk();drawPn();return}
+      if(t==='move'&&pen){var n=performance.now(),dt=Math.max(4,n-lastT)/1000,iv=dist(q,lastP)/dt;if(lastP.x<=pts[0].x+3&&n-startAt>=150)heldStart=true;v=v*.55+iv*.45;lastT=n;lastP=q;pen=q;put(q.x,q.y);drawIk();drawPn();return}
       if(t==='up'&&pen)judge()});
     svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Plaque. Press Enter to write “one”, then Enter again to light the small characters');
     svg.addEventListener('keydown',function(e){if(done)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();if(ph===1)phase2();else{prog=N.length;fin()}}});

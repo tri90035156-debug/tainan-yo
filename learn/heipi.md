@@ -34,7 +34,7 @@
 - **2002 年**：
   - 政府公告曾文溪口一帶約 634 公頃是黑琵的「**重要棲息環境**」。
   - 前臺南縣政府公告**曾文溪口北岸黑面琵鷺保護區**，大約 300 公頃。
-- **2009 年 12 月 28 日**，**台江國家公園**成立，是臺灣第 8 座國家公園，和保護區一起管理。
+- **台江國家公園**管理處記載，內政部在 **2009 年 10 月 15 日**公告成立台江國家公園。同年 **12 月 28 日**，管理處正式揭牌。
 
 ## 魚塭也能幫黑琵
 - 林業及自然保育署 **2021 年**起推動「**生態服務給付**」：保護重要的動物和棲地，就給農民、漁民一份「生態薪水」。
@@ -51,7 +51,7 @@
 - 林保署正在研究：魚塭裡魚蝦大量死亡時要通報，免得病菌擴散。
 
 ## 去七股看黑琵
-- **黑面琵鷺生態展示館**：綠建築，設計時就考慮不要驚擾水鳥；**週三休館**。
+- **黑面琵鷺生態展示館**：綠建築，設計時就考慮不要驚擾水鳥。出發前先查展示館的開放時間。
 - **賞鳥亭**屬於台江國家公園，有**高倍望遠鏡**，志工會定時解說。
 - 賞鳥季可以搭**台灣好行 99 台江線**。
 - 最好 **10 月到隔年 3 月**去，記得**小聲**、不要靠太近。
@@ -67,10 +67,10 @@
 - 繁殖地、蛋、食物：[導覽網站] Thai National Parks https://www.thainationalparks.com/species/black-faced-spoonbill
 - 6 種琵鷺、三大度冬地：[新聞] Mongabay https://news.mongabay.com/2015/11/the-black-faced-spoonbill-asias-beloved-wading-bird-fights-for-space/
 - 保護區：[政府] 林業及自然保育署 https://conservation.forest.gov.tw/File.aspx?fno=78143；[導覽網站] Protected Planet https://protectedplanet.net/555594041
-- 台江國家公園：[政府] 國家公園資料（網址待補）
+- 台江國家公園：[政府] 台江國家公園管理處 https://www.tjnp.gov.tw/ch/sglarticle/establishment-history
 - 生態服務給付：[新聞] 聯合報 https://udn.com/news/story/7470/9421830；[新聞] 微笑台灣 https://smiletaiwan.cw.com.tw/article/6966；[新聞] 公視 https://news.pts.org.tw/article/764663
 - 生態展示館：[政府] 臺南旅遊網 https://www.twtainan.net/en/attractions/detail/4618
 - 賞鳥亭、台灣好行：[新聞] 微笑台灣 https://smiletaiwan.cw.com.tw/article/2910
 
 ---
-出處：臺南yo（https://tainanyo.tw/learn/heipi.html），最後更新 2026-10-19。
+出處：臺南yo（https://tainanyo.tw/learn/heipi.html），最後更新 2026-12-29。
